@@ -60,3 +60,36 @@ it('is idempotent — a second run with no new change creates no duplicate', fun
     $this->service->run();
     expect(KbChangeAlert::count())->toBe(1);
 });
+
+it('ignores a stale row stored under another build label', function () {
+    seedReclassified('Uncertain significance', 'Uncertain significance');
+    $current = ClinVarVariant::sole();
+    ClinVarVariant::create([...$current->only($current->getFillable()), 'genome_build' => '1', 'clinical_significance' => 'Pathogenic']);
+    $current->delete();
+    ClinVarVariant::create($current->only($current->getFillable()));
+
+    expect($this->service->run())->toBe(0);
+});
+
+it('alerts every patient who has the reclassified variant', function () {
+    $first = seedReclassified('Uncertain significance', 'Pathogenic');
+    $second = GenomicVariant::factory()->create(['gene' => 'TESTGENEX']);
+    VariantCanonicalId::factory()->create([...VariantCanonicalId::sole()->only([
+        'clinvar_variation_id', 'baseline_significance', 'baseline_review_status', 'baselined_at',
+    ]), 'genomic_variant_id' => $second->id]);
+
+    expect($this->service->run())->toBe(2);
+    expect(KbChangeAlert::pluck('patient_id')->sort()->values()->all())->toBe(collect([$first->patient_id, $second->patient_id])->sort()->values()->all());
+    expect($this->service->run())->toBe(0);
+});
+
+it('reports a change that recurs after being reversed', function () {
+    seedReclassified('Uncertain significance', 'Pathogenic');
+
+    // The fourth change repeats the second exactly, stars included.
+    foreach (['Pathogenic', 'Uncertain significance', 'Pathogenic', 'Uncertain significance'] as $significance) {
+        $this->travel(1)->months();
+        ClinVarVariant::sole()->update(['clinical_significance' => $significance]);
+        expect($this->service->run())->toBe(1);
+    }
+});

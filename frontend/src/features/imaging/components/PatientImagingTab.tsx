@@ -54,8 +54,8 @@ export default function PatientImagingTab({ patientId }: PatientImagingTabProps)
     return (
       <div className="rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] p-10 text-center">
         <ScanLine size={28} className="text-[#1C1C48] mx-auto mb-3" />
-        <p className="text-sm text-[#4A5068]">No imaging studies found for this patient.</p>
-        <p className="text-xs text-[#4A5068] mt-1">
+        <p className="text-sm text-[var(--text-muted)]">No imaging studies found for this patient.</p>
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Studies will appear here once DICOM data is imported and linked to this patient.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function PatientImagingTab({ patientId }: PatientImagingTabProps)
           <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
             <div className="flex items-center gap-2 mb-2">
               <ScanLine size={14} className="text-[#60A5FA]" />
-              <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">Studies</span>
+              <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Studies</span>
             </div>
             <p className="text-lg text-[#60A5FA] font-semibold font-mono">
               {timeline.summary.total_studies}
@@ -86,7 +86,7 @@ export default function PatientImagingTab({ patientId }: PatientImagingTabProps)
           <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
             <div className="flex items-center gap-2 mb-2">
               <Ruler size={14} className="text-[#2DD4BF]" />
-              <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">Measurements</span>
+              <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Measurements</span>
             </div>
             <p className="text-lg text-[#2DD4BF] font-semibold font-mono">
               {timeline.summary.total_measurements}
@@ -101,7 +101,7 @@ export default function PatientImagingTab({ patientId }: PatientImagingTabProps)
           <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
             <div className="flex items-center gap-2 mb-2">
               <Activity size={14} className="text-[#A78BFA]" />
-              <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">Date Range</span>
+              <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Date Range</span>
             </div>
             <p className="text-xs text-[#B4BAC8] mt-2">
               {timeline.summary.date_range.first

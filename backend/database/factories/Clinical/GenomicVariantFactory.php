@@ -7,7 +7,7 @@ use App\Models\Clinical\GenomicVariant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Clinical\GenomicVariant>
+ * @extends Factory<GenomicVariant>
  */
 class GenomicVariantFactory extends Factory
 {

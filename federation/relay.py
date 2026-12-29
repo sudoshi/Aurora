@@ -1,21 +1,39 @@
 """
 Federation relay -- routes queries between Aurora instances.
-mTLS-authenticated, signed messages, k-anonymity enforced.
+Signed messages and aggregate suppression. A separate proxy must enforce mTLS.
 """
 
 import asyncio
-import base64
 import logging
+import secrets
 import time
 from contextlib import asynccontextmanager
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, Field
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from pydantic import BaseModel, Field, ValidationError
 
+from cohort import (
+    K_FLOOR,
+    AggregateResult,
+    CohortUnavailableError,
+    JsonCohortProvider,
+    QueryPayloadError,
+    compute_aggregate,
+    parse_payload,
+)
 from config import settings
-from crypto import hash_patient_id, verify_signature
+from crypto import hash_patient_id
+from envelope import (
+    QueryEnvelope,
+    RequestGuard,
+    audit,
+    build_query,
+    is_authentic,
+    load_signing_key,
+    signed,
+)
 from registry import FederationRegistry, PeerInstitution
 
 logger = logging.getLogger(__name__)
@@ -54,6 +72,7 @@ class FederationResponsePayload(BaseModel):
     query_id: str = ""
     results: list[dict[str, Any]] = []
     patient_count: int = 0
+    aggregate: AggregateResult | None = None
     signature: str = ""
 
 
@@ -61,6 +80,12 @@ class SimilarityQueryRequest(BaseModel):
     embedding: list[float] = Field(
         ...,
         description="Embedding vector for similarity search",
+    )
+    embedding_model: str = Field(
+        ...,
+        min_length=1,
+        max_length=128,
+        description="Model that produced the embedding, e.g. 'fingerprint:clinical:v1.0'",
     )
     filters: dict[str, Any] = Field(
         default_factory=dict,
@@ -91,8 +116,14 @@ class FederatedResult(BaseModel):
     aggregate_info: dict[str, Any] = {}
 
 
+class InstitutionAggregate(AggregateResult):
+    institution_id: str
+    institution_name: str
+
+
 class SimilarityResponse(BaseModel):
     results: list[FederatedResult]
+    aggregates: list[InstitutionAggregate] = []
     total_results: int
     peers_queried: int
     peers_responded: int
@@ -108,6 +139,10 @@ class PeerRegistrationRequest(BaseModel):
         default=["similarity", "aggregate_stats"],
         description="Supported query types",
     )
+    allowed_inbound: list[str] = Field(
+        default_factory=list,
+        description="Query types this peer may run against local data",
+    )
 
 
 class PeerResponse(BaseModel):
@@ -118,6 +153,7 @@ class PeerResponse(BaseModel):
     registered_at: str
     last_seen_at: str
     capabilities: list[str]
+    allowed_inbound: list[str] = []
 
 
 class HealthResponse(BaseModel):
@@ -133,6 +169,8 @@ class HealthResponse(BaseModel):
 
 _start_time: float = 0.0
 _registry: FederationRegistry | None = None
+_guard = RequestGuard()
+_cohort: JsonCohortProvider | None = None
 
 
 def get_registry() -> FederationRegistry:
@@ -143,11 +181,53 @@ def get_registry() -> FederationRegistry:
     return _registry
 
 
+def get_cohort() -> JsonCohortProvider:
+    """Return the cohort provider for the configured snapshot."""
+    global _cohort
+    if _cohort is None:
+        _cohort = JsonCohortProvider(settings.local_cohort_path)
+    return _cohort
+
+
+def _validate_configuration() -> None:
+    """Refuse to start half-configured rather than fail open at query time."""
+    if not (settings.signing_key_path or settings.respond_enabled):
+        return
+    required = ["institution_id", "signing_key_path", "local_api_token"]
+    if settings.respond_enabled:
+        required.append("local_cohort_path")
+    missing = [f"FEDERATION_{n.upper()}" for n in required if not getattr(settings, n)]
+    if missing:
+        raise RuntimeError(f"Federation configuration incomplete: {missing}")
+    load_signing_key()
+    if settings.respond_enabled:
+        if settings.min_k_anonymity < K_FLOOR:
+            raise RuntimeError(f"FEDERATION_MIN_K_ANONYMITY must be >= {K_FLOOR}")
+        get_cohort().load()
+
+
+async def require_local_caller(
+    x_federation_token: str = Header(default=""),
+) -> None:
+    """Restrict endpoints that spend this instance's identity or edit its peers.
+
+    Without this, anyone reaching the port could register their own key and
+    then query local data as a trusted peer.
+    """
+    if not (settings.signing_key_path or settings.respond_enabled):
+        return
+    if not settings.local_api_token or not secrets.compare_digest(
+        x_federation_token.encode(), settings.local_api_token.encode()
+    ):
+        raise HTTPException(status_code=401, detail="Invalid federation token")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Initialize the federation relay on startup."""
     global _start_time, _registry
     _start_time = time.monotonic()
+    _validate_configuration()
     _registry = FederationRegistry()
     logger.info(
         "Federation relay started with %d registered peers",
@@ -180,8 +260,19 @@ def _validate_query_type(query_type: str) -> None:
         )
 
 
-def _validate_source_institution(source_id: str) -> PeerInstitution:
-    """Validate the source institution is registered and active."""
+def _validate_source_institution(source_id: str) -> None:
+    """Validate the query comes from this institution, or a registered one.
+
+    A relay with a configured identity signs outbound queries as itself, so it
+    must not relay on behalf of anyone else.
+    """
+    if settings.institution_id:
+        if source_id != settings.institution_id:
+            raise HTTPException(
+                status_code=403,
+                detail="Queries may only originate from this relay's own institution",
+            )
+        return
     registry = get_registry()
     peer = registry.get_peer(source_id)
     if peer is None:
@@ -195,22 +286,6 @@ def _validate_source_institution(source_id: str) -> PeerInstitution:
             detail=f"Institution '{source_id}' status is '{peer.status}', not active",
         )
     registry.update_last_seen(source_id)
-    return peer
-
-
-def _verify_request_signature(
-    payload_bytes: bytes, signature_b64: str, public_key_hex: str
-) -> bool:
-    """Verify the Ed25519 signature on a request payload."""
-    if not signature_b64:
-        return False
-    try:
-        signature = base64.b64decode(signature_b64)
-        public_key = bytes.fromhex(public_key_hex)
-        return verify_signature(payload_bytes, signature, public_key)
-    except Exception as exc:
-        logger.warning("Signature verification failed: %s", exc)
-        return False
 
 
 def _enforce_k_anonymity(
@@ -267,6 +342,49 @@ def _deidentify_results(
     return deidentified
 
 
+def _accept_response(
+    peer: PeerInstitution, query: dict[str, Any], body: Any
+) -> dict[str, Any] | None:
+    """Return a peer's response only if it is signed, bound to our query and safe."""
+    if not isinstance(body, dict) or not is_authentic(body, peer.public_key):
+        logger.warning("Peer %s response rejected: bad signature", peer.id)
+        return None
+    try:
+        parsed = FederationResponsePayload.model_validate(body)
+    except ValidationError:
+        logger.warning("Peer %s response rejected: malformed", peer.id)
+        return None
+    if parsed.institution_id != peer.id or parsed.query_id != query["query_id"]:
+        logger.warning("Peer %s response rejected: wrong query or sender", peer.id)
+        return None
+    return parsed.model_dump()
+
+
+def _collect_aggregates(
+    peer_results: list[tuple[PeerInstitution, dict[str, Any] | None]],
+) -> list[InstitutionAggregate]:
+    """Label each peer's aggregate, dropping any below our own k threshold."""
+    collected = []
+    for peer, result in peer_results:
+        aggregate = (result or {}).get("aggregate")
+        if not aggregate or aggregate["suppressed"]:
+            continue
+        cells = [
+            aggregate["patient_count"],
+            *aggregate["condition_counts"].values(),
+            *aggregate["age_band_counts"].values(),
+        ]
+        if min(cells) < settings.min_k_anonymity:
+            logger.warning("Dropping aggregate from %s: cell below k", peer.id)
+            continue
+        collected.append(
+            InstitutionAggregate(
+                **aggregate, institution_id=peer.id, institution_name=peer.name
+            )
+        )
+    return collected
+
+
 async def _fan_out_query(
     peers: list[PeerInstitution],
     path: str,
@@ -275,15 +393,19 @@ async def _fan_out_query(
 ) -> list[tuple[PeerInstitution, dict[str, Any] | None]]:
     """Send a query to multiple peers concurrently, returning results."""
     results: list[tuple[PeerInstitution, dict[str, Any] | None]] = []
+    signing_key = load_signing_key() if settings.signing_key_path else None
 
     async def _query_peer(
         client: httpx.AsyncClient, peer: PeerInstitution
     ) -> tuple[PeerInstitution, dict[str, Any] | None]:
         url = f"{peer.endpoint_url.rstrip('/')}{path}"
+        query = build_query(payload, peer.id)
+        if signing_key is not None:
+            query = signed(query, signing_key)
         try:
-            resp = await client.post(url, json=payload, timeout=timeout)
+            resp = await client.post(url, json=query, timeout=timeout)
             if resp.status_code == 200:
-                return peer, resp.json()
+                return peer, _accept_response(peer, query, resp.json())
             logger.warning(
                 "Peer %s returned status %d: %s",
                 peer.id,
@@ -323,7 +445,7 @@ async def health_check() -> HealthResponse:
     )
 
 
-@app.post("/federation/query")
+@app.post("/federation/query", dependencies=[Depends(require_local_caller)])
 async def federation_query(request: FederationQueryRequest) -> dict[str, Any]:
     """Receive a query, fan out to peers, merge and return results.
 
@@ -332,7 +454,7 @@ async def federation_query(request: FederationQueryRequest) -> dict[str, Any]:
     de-identified, k-anonymity is enforced, and merged results returned.
     """
     _validate_query_type(request.query_type)
-    source = _validate_source_institution(request.source_institution_id)
+    _validate_source_institution(request.source_institution_id)
 
     registry = get_registry()
     active_peers = [
@@ -376,6 +498,7 @@ async def federation_query(request: FederationQueryRequest) -> dict[str, Any]:
 
     return {
         "results": merged,
+        "aggregates": [a.model_dump() for a in _collect_aggregates(peer_results)],
         "total_results": len(merged),
         "peers_queried": len(peers_to_query),
         "peers_responded": peers_responded,
@@ -383,30 +506,103 @@ async def federation_query(request: FederationQueryRequest) -> dict[str, Any]:
     }
 
 
-@app.post("/federation/respond")
-async def federation_respond(
+async def _authenticate_query(
     request: Request,
-) -> dict[str, Any]:
-    """Peer responds to a relayed query.
+) -> tuple[QueryEnvelope, PeerInstitution]:
+    """Authenticate a peer's signed envelope, or raise without saying why."""
+    try:
+        body = await request.json()
+        envelope = QueryEnvelope.model_validate(body)
+    except (ValueError, RecursionError):
+        audit("malformed")
+        raise HTTPException(status_code=422, detail="Malformed query") from None
 
-    Called by peer Aurora instances to provide their local results
-    for a federated query. Results are de-identified before returning.
+    peer = get_registry().get_peer(envelope.source_institution_id)
+    if (
+        peer is None
+        or peer.status != "active"
+        or envelope.target_institution_id != settings.institution_id
+        or not is_authentic(body, peer.public_key)
+        or not _guard.is_fresh(peer.id, envelope.query_id, envelope.issued_at)
+    ):
+        audit(
+            "unauthenticated",
+            source=envelope.source_institution_id,
+            query_id=envelope.query_id,
+        )
+        raise HTTPException(status_code=401, detail="Query not authenticated")
+    return envelope, peer
+
+
+@app.post("/federation/respond")
+async def federation_respond(request: Request) -> dict[str, Any]:
+    """Answer an authenticated peer with an aggregate over the local cohort.
+
+    Off unless FEDERATION_RESPOND_ENABLED is set. Each peer must also be granted
+    the query type through allowed_inbound. No patient-level rows are returned.
     """
-    body = await request.json()
-    query_type = body.get("query_type", "")
-    _validate_query_type(query_type)
+    if not settings.respond_enabled:
+        raise HTTPException(status_code=403, detail="Federated responses are disabled")
 
-    # In a real deployment, the peer would run its local similarity search
-    # and return results. This endpoint is the interface peers implement.
-    # For the relay itself, this is a stub that returns empty results.
-    return {
-        "institution_id": "local",
-        "results": [],
-        "patient_count": 0,
-    }
+    envelope, peer = await _authenticate_query(request)
+
+    def refuse(status_code: int, outcome: str, detail: str) -> HTTPException:
+        audit(
+            outcome,
+            source=peer.id,
+            query_id=envelope.query_id,
+            query_type=envelope.query_type,
+            payload=envelope.payload,
+        )
+        return HTTPException(status_code=status_code, detail=detail)
+
+    if (
+        envelope.query_type not in settings.allowed_query_types
+        or envelope.query_type not in peer.allowed_inbound
+    ):
+        raise refuse(403, "policy_denied", "Query type not permitted for this peer")
+    if not _guard.within_rate(peer.id, settings.respond_rate_limit_per_hour):
+        raise refuse(429, "rate_limited", "Query rate limit exceeded")
+
+    try:
+        aggregate = compute_aggregate(
+            get_cohort().load(),
+            envelope.query_type,
+            parse_payload(envelope.payload),
+            k=settings.min_k_anonymity,
+            similarity_threshold=settings.respond_similarity_threshold,
+        )
+        signing_key = load_signing_key()
+    except QueryPayloadError as exc:
+        raise refuse(422, "invalid_payload", str(exc)) from exc
+    except (CohortUnavailableError, RuntimeError) as exc:
+        logger.error("Cannot answer federated query: %s", exc)
+        raise refuse(503, "unavailable", "Local cohort unavailable") from exc
+
+    # Audited before release: if the record cannot be written, nothing is sent.
+    audit(
+        "answered",
+        source=peer.id,
+        query_id=envelope.query_id,
+        query_type=envelope.query_type,
+        payload=envelope.payload,
+        suppressed=aggregate.suppressed,
+    )
+    get_registry().update_last_seen(peer.id)
+    response = FederationResponsePayload(
+        institution_id=settings.institution_id,
+        query_id=envelope.query_id,
+        patient_count=aggregate.patient_count,
+        aggregate=aggregate,
+    )
+    return signed(response.model_dump(exclude={"signature"}), signing_key)
 
 
-@app.post("/federation/similarity", response_model=SimilarityResponse)
+@app.post(
+    "/federation/similarity",
+    response_model=SimilarityResponse,
+    dependencies=[Depends(require_local_caller)],
+)
 async def federated_similarity(request: SimilarityQueryRequest) -> SimilarityResponse:
     """Federated 'Patients Like This' similarity search.
 
@@ -438,6 +634,7 @@ async def federated_similarity(request: SimilarityQueryRequest) -> SimilarityRes
             "query_type": "similarity",
             "payload": {
                 "embedding": request.embedding,
+                "embedding_model": request.embedding_model,
                 "filters": request.filters,
                 "top_k": min(request.top_k, settings.max_results_per_peer),
             },
@@ -503,6 +700,7 @@ async def federated_similarity(request: SimilarityQueryRequest) -> SimilarityRes
 
     return SimilarityResponse(
         results=federated_results,
+        aggregates=_collect_aggregates(peer_results),
         total_results=len(federated_results),
         peers_queried=len(peers_to_query),
         peers_responded=peers_responded,
@@ -510,7 +708,11 @@ async def federated_similarity(request: SimilarityQueryRequest) -> SimilarityRes
     )
 
 
-@app.get("/federation/peers", response_model=list[PeerResponse])
+@app.get(
+    "/federation/peers",
+    response_model=list[PeerResponse],
+    dependencies=[Depends(require_local_caller)],
+)
 async def list_peers() -> list[PeerResponse]:
     """List all registered peers (admin only)."""
     registry = get_registry()
@@ -525,12 +727,17 @@ async def list_peers() -> list[PeerResponse]:
                 registered_at=peer.registered_at,
                 last_seen_at=peer.last_seen_at,
                 capabilities=peer.capabilities,
+                allowed_inbound=peer.allowed_inbound,
             )
         )
     return peers
 
 
-@app.post("/federation/peers/register", response_model=PeerResponse)
+@app.post(
+    "/federation/peers/register",
+    response_model=PeerResponse,
+    dependencies=[Depends(require_local_caller)],
+)
 async def register_peer(request: PeerRegistrationRequest) -> PeerResponse:
     """Register a new peer institution."""
     registry = get_registry()
@@ -541,6 +748,7 @@ async def register_peer(request: PeerRegistrationRequest) -> PeerResponse:
         endpoint_url=request.endpoint_url,
         public_key=request.public_key,
         capabilities=request.capabilities,
+        allowed_inbound=request.allowed_inbound,
     )
 
     try:
@@ -556,10 +764,11 @@ async def register_peer(request: PeerRegistrationRequest) -> PeerResponse:
         registered_at=institution.registered_at,
         last_seen_at=institution.last_seen_at,
         capabilities=institution.capabilities,
+        allowed_inbound=institution.allowed_inbound,
     )
 
 
-@app.delete("/federation/peers/{peer_id}")
+@app.delete("/federation/peers/{peer_id}", dependencies=[Depends(require_local_caller)])
 async def remove_peer(peer_id: str) -> dict[str, str]:
     """Remove a peer institution from the registry."""
     registry = get_registry()

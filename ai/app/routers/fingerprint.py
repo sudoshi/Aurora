@@ -2,7 +2,7 @@
 
 import logging
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from app.models.fingerprint import (
     ClinicalEncodeRequest,
@@ -16,6 +16,7 @@ from app.models.fingerprint import (
 )
 from app.services.fingerprint_encoder import (
     encode_clinical,
+    encoder_version,
     encode_genomic,
     encode_volumetric,
 )
@@ -40,23 +41,17 @@ async def encode_genomic_endpoint(request: GenomicEncodeRequest) -> EncodeRespon
             vector=vector_str,
             confidence=confidence,
             dimension="genomic",
+            encoder_version=encoder_version(),
         )
     except ValueError as exc:
-        logger.warning("Genomic encoding failed: %s", exc)
-        return EncodeResponse(
-            patient_id=request.patient_id,
-            vector="",
-            confidence=0.0,
-            dimension="genomic",
-        )
+        raise HTTPException(
+            status_code=422, detail="Patient has no usable genomic inputs"
+        ) from exc
     except Exception as exc:
-        logger.error("Genomic encoding error: %s", exc)
-        return EncodeResponse(
-            patient_id=request.patient_id,
-            vector="",
-            confidence=0.0,
-            dimension="genomic",
-        )
+        logger.error("Fingerprint encoder unavailable (%s)", type(exc).__name__)
+        raise HTTPException(
+            status_code=503, detail="Fingerprint encoder unavailable"
+        ) from exc
 
 
 @router.post("/encode/volumetric", response_model=EncodeResponse)
@@ -74,15 +69,17 @@ async def encode_volumetric_endpoint(
             vector=vector_str,
             confidence=confidence,
             dimension="volumetric",
+            encoder_version=encoder_version(),
         )
-    except (ValueError, Exception) as exc:
-        logger.error("Volumetric encoding error: %s", exc)
-        return EncodeResponse(
-            patient_id=request.patient_id,
-            vector="",
-            confidence=0.0,
-            dimension="volumetric",
-        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422, detail="Patient has no usable volumetric inputs"
+        ) from exc
+    except Exception as exc:
+        logger.error("Fingerprint encoder unavailable (%s)", type(exc).__name__)
+        raise HTTPException(
+            status_code=503, detail="Fingerprint encoder unavailable"
+        ) from exc
 
 
 @router.post("/encode/clinical", response_model=EncodeResponse)
@@ -102,29 +99,34 @@ async def encode_clinical_endpoint(request: ClinicalEncodeRequest) -> EncodeResp
             vector=vector_str,
             confidence=confidence,
             dimension="clinical",
+            encoder_version=encoder_version(),
         )
-    except (ValueError, Exception) as exc:
-        logger.error("Clinical encoding error: %s", exc)
-        return EncodeResponse(
-            patient_id=request.patient_id,
-            vector="",
-            confidence=0.0,
-            dimension="clinical",
-        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422, detail="Patient has no usable clinical inputs"
+        ) from exc
+    except Exception as exc:
+        logger.error("Fingerprint encoder unavailable (%s)", type(exc).__name__)
+        raise HTTPException(
+            status_code=503, detail="Fingerprint encoder unavailable"
+        ) from exc
 
 
 @router.post("/outcome/compute", response_model=OutcomeComputeResponse)
-async def compute_outcome_endpoint(
+def compute_outcome_endpoint(
     request: OutcomeComputeRequest,
 ) -> OutcomeComputeResponse:
     """Compute trajectory sub-scores for a patient."""
     try:
-        # compute_outcome is synchronous (uses `with get_session()`, not async)
         scores = compute_outcome(request.patient_id)
-        return OutcomeComputeResponse(patient_id=request.patient_id, **scores)
+        return OutcomeComputeResponse.model_validate(
+            {"patient_id": request.patient_id, **scores}
+        )
     except Exception as exc:
-        logger.error("Outcome computation error: %s", exc)
-        return OutcomeComputeResponse(patient_id=request.patient_id)
+        logger.error("Outcome computation failed (%s)", type(exc).__name__)
+        raise HTTPException(
+            status_code=503, detail="Outcome computation unavailable"
+        ) from exc
 
 
 @router.post("/explain", response_model=ExplainResponse)
@@ -137,7 +139,7 @@ async def explain_endpoint(request: ExplainRequest) -> ExplainResponse:
         )
         return ExplainResponse(explanations=explanations)
     except Exception as exc:
-        logger.error("Explanation generation error: %s", exc)
+        logger.error("Explanation generation error (%s)", type(exc).__name__)
         return ExplainResponse(
             explanations=[None] * len(request.similar_patient_ids),
         )

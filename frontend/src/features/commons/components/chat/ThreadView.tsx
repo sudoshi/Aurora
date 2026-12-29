@@ -1,10 +1,11 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSanitize from "rehype-sanitize";
-import { Send } from "lucide-react";
-import { useReplies, useSendMessage } from "../../api";
+import { Loader2, Send } from "lucide-react";
+import { fetchReplies, useReplies, useSendMessage } from "../../api/messages";
 import type { Message } from "../../types";
+import { AttachmentDisplay } from "./AttachmentDisplay";
 import { ReactionPills } from "./ReactionPills";
 
 interface ThreadViewProps {
@@ -15,16 +16,81 @@ interface ThreadViewProps {
 
 export function ThreadView({ parentMessage, slug, currentUserId }: ThreadViewProps) {
   void currentUserId;
-  const { data: replies = [], isLoading } = useReplies(slug, parentMessage.id);
+  const { data: latestPage, isLoading } = useReplies(slug, parentMessage.id);
   const sendMessage = useSendMessage();
   const [replyBody, setReplyBody] = useState("");
+  const [olderReplies, setOlderReplies] = useState<Message[]>([]);
+  const [olderCursor, setOlderCursor] = useState<{
+    hasMore: boolean;
+    nextBeforeId: number | null;
+  } | null>(null);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const [olderError, setOlderError] = useState<string | null>(null);
+  const [sendError, setSendError] = useState<string | null>(null);
+
+  // Reset pagination state when switching threads or channels
+  useEffect(() => {
+    setOlderReplies([]);
+    setOlderCursor(null);
+    setOlderError(null);
+    setLoadingOlder(false);
+  }, [slug, parentMessage.id]);
+
+  const replies = useMemo(() => {
+    const byId = new Map<number, Message>();
+    for (const r of olderReplies) {
+      byId.set(r.id, r);
+    }
+    for (const r of latestPage?.data ?? []) {
+      byId.set(r.id, r);
+    }
+    return Array.from(byId.values()).sort((a, b) => a.id - b.id);
+  }, [olderReplies, latestPage]);
+
+  const hasMore = olderCursor
+    ? olderCursor.hasMore
+    : (latestPage?.meta.has_more ?? false);
+  const nextBeforeId = olderCursor
+    ? olderCursor.nextBeforeId
+    : (latestPage?.meta.next_before_id ?? null);
+
+  async function handleLoadOlder() {
+    if (!hasMore || nextBeforeId == null || loadingOlder) return;
+    setLoadingOlder(true);
+    setOlderError(null);
+    try {
+      const page = await fetchReplies(slug, parentMessage.id, nextBeforeId);
+      setOlderReplies((prev) => {
+        const byId = new Map<number, Message>();
+        for (const r of page.data) {
+          byId.set(r.id, r);
+        }
+        for (const r of prev) {
+          byId.set(r.id, r);
+        }
+        return Array.from(byId.values()).sort((a, b) => a.id - b.id);
+      });
+      setOlderCursor({
+        hasMore: page.meta.has_more,
+        nextBeforeId: page.meta.next_before_id,
+      });
+    } catch {
+      setOlderError("Unable to load older replies. Please try again.");
+    } finally {
+      setLoadingOlder(false);
+    }
+  }
 
   function handleSendReply() {
     const trimmed = replyBody.trim();
     if (!trimmed) return;
+    setSendError(null);
     sendMessage.mutate(
       { slug, body: trimmed, parentId: parentMessage.id },
-      { onSuccess: () => setReplyBody("") },
+      {
+        onSuccess: () => setReplyBody(""),
+        onError: () => setSendError("Failed to send reply. Please try again."),
+      },
     );
   }
 
@@ -43,9 +109,32 @@ export function ThreadView({ parentMessage, slug, currentUserId }: ThreadViewPro
         <span>
           {isLoading
             ? "Loading..."
-            : `${replies.length} ${replies.length === 1 ? "reply" : "replies"}`}
+            : `${replies.length} ${replies.length === 1 ? "reply" : "replies"}${hasMore ? "+" : ""}`}
         </span>
       </div>
+
+      {!isLoading && hasMore && nextBeforeId != null && (
+        <div className="border-b border-border bg-muted/30 px-3 py-1.5">
+          <button
+            type="button"
+            onClick={() => void handleLoadOlder()}
+            disabled={loadingOlder}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline disabled:opacity-50"
+          >
+            {loadingOlder && <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />}
+            {loadingOlder ? "Loading older replies..." : "Load older replies"}
+          </button>
+        </div>
+      )}
+
+      {olderError && (
+        <div
+          role="alert"
+          className="border-b border-border bg-[var(--critical-bg)] px-3 py-1.5 text-xs text-[var(--critical-light)]"
+        >
+          {olderError}
+        </div>
+      )}
 
       <div className="divide-y divide-border">
         {!isLoading &&
@@ -55,7 +144,7 @@ export function ThreadView({ parentMessage, slug, currentUserId }: ThreadViewPro
               className="px-3 py-2"
               style={{ paddingLeft: reply.depth === 2 ? 36 : 12 }}
             >
-              {reply.deleted_at ? (
+              {reply.deleted_at != null ? (
                 <p className="text-xs italic text-muted-foreground">
                   [message deleted]
                 </p>
@@ -63,7 +152,7 @@ export function ThreadView({ parentMessage, slug, currentUserId }: ThreadViewPro
                 <>
                   <div className="flex items-baseline gap-2">
                     <span className="text-xs font-semibold text-foreground">
-                      {reply.user.name}
+                      {reply.user?.name ?? "Unknown"}
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {new Date(reply.created_at).toLocaleTimeString([], {
@@ -83,6 +172,9 @@ export function ThreadView({ parentMessage, slug, currentUserId }: ThreadViewPro
                       {reply.body}
                     </ReactMarkdown>
                   </div>
+                  {reply.attachments && reply.attachments.length > 0 && (
+                    <AttachmentDisplay attachments={reply.attachments} />
+                  )}
                   {reply.reactions && (
                     <ReactionPills
                       messageId={reply.id}
@@ -95,9 +187,19 @@ export function ThreadView({ parentMessage, slug, currentUserId }: ThreadViewPro
           ))}
       </div>
 
+      {sendError && (
+        <div
+          role="alert"
+          className="border-t border-border bg-[var(--critical-bg)] px-3 py-1.5 text-xs text-[var(--critical-light)]"
+        >
+          {sendError}
+        </div>
+      )}
+
       {/* Compact reply composer */}
       <div className="flex gap-2 px-3 py-2 border-t border-border">
         <textarea
+          aria-label="Reply to thread"
           value={replyBody}
           onChange={(e) => setReplyBody(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -106,11 +208,13 @@ export function ThreadView({ parentMessage, slug, currentUserId }: ThreadViewPro
           className="flex-1 resize-none rounded border border-border bg-muted px-2 py-1 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
         />
         <button
+          type="button"
+          aria-label="Send reply"
           onClick={handleSendReply}
           disabled={sendMessage.isPending || !replyBody.trim()}
           className="rounded bg-primary px-2 py-1 text-xs text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
         >
-          <Send className="h-3.5 w-3.5" />
+          <Send className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
     </div>

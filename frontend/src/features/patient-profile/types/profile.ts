@@ -117,20 +117,48 @@ export interface GenomicVariant {
   actionability: string | null;
 }
 
+export type PatientProfileSection =
+  | "conditions"
+  | "medications"
+  | "procedures"
+  | "measurements"
+  | "observations"
+  | "visits"
+  | "notes"
+  | "imaging"
+  | "genomics"
+  | "condition_eras"
+  | "drug_eras"
+  | "observation_periods";
+
+export interface EventPageMeta {
+  total: number;
+  has_more: boolean;
+  next_cursor: string | null;
+}
+
+export type PatientEventPages = Partial<Record<ClinicalDomain, EventPageMeta>>;
+
+export interface PatientEventsPageResponse {
+  data: ClinicalEvent[];
+  meta: EventPageMeta;
+}
+
 export interface PatientProfile {
   patient: ClinicalPatient;
-  conditions: ClinicalEvent[];
-  medications: ClinicalEvent[];
-  procedures: ClinicalEvent[];
-  measurements: ClinicalEvent[];
-  observations: ClinicalEvent[];
-  visits: ClinicalEvent[];
-  notes: ClinicalNote[];
-  imaging: ImagingStudy[];
-  genomics: GenomicVariant[];
+  conditions?: ClinicalEvent[];
+  medications?: ClinicalEvent[];
+  procedures?: ClinicalEvent[];
+  measurements?: ClinicalEvent[];
+  observations?: ClinicalEvent[];
+  visits?: ClinicalEvent[];
+  notes?: ClinicalNote[];
+  imaging?: ImagingStudy[];
+  genomics?: GenomicVariant[];
   observation_periods?: ObservationPeriod[];
   condition_eras?: ConditionEra[];
   drug_eras?: DrugEra[];
+  event_pages?: PatientEventPages;
 }
 
 export interface PatientStats {
@@ -143,6 +171,8 @@ export interface PatientStats {
   notes: number;
   imaging: number;
   genomics: number;
+  imaging_studies: number;
+  genomic_variants: number;
 }
 
 export interface PaginationMeta {

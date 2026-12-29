@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { draftDecision, recordDecision } from "../api/decisionDraftApi";
-import type { DraftSource } from "../types/decisionDraft";
+import type { RecordDecisionPayload } from "../types/decisionDraft";
 
 export function useDraftDecision(caseId: number) {
   return useMutation({
@@ -11,17 +11,11 @@ export function useDraftDecision(caseId: number) {
 export function useRecordDecision(caseId: number) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (payload: {
-      decision_type: string;
-      recommendation: string;
-      rationale: string;
-      ai_generated: true;
-      ai_model: string;
-      ai_confidence: number;
-      ai_sources: DraftSource[];
-    }) => recordDecision(caseId, payload),
+    mutationFn: (payload: RecordDecisionPayload) => recordDecision(caseId, payload),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["decisions", caseId] });
+      void qc.invalidateQueries({ queryKey: ["decisions"] });
+      void qc.invalidateQueries({ queryKey: ["cases"] });
+      void qc.invalidateQueries({ queryKey: ["cases", caseId] });
     },
   });
 }

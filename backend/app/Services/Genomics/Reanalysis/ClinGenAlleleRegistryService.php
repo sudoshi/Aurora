@@ -16,6 +16,11 @@ class ClinGenAlleleRegistryService
     public function resolveByHgvs(string $hgvs): ?array
     {
         $base = (string) config('services.clingen_ar.base');
+        // The lookup sends the variant to ClinGen, so a synthetic or unconfigured site makes none.
+        if ($base === '' || config('beta.synthetic')) {
+            return null;
+        }
+
         try {
             $response = Http::timeout(15)->acceptJson()->get($base.'/allele', ['hgvs' => $hgvs]);
             if (! $response->successful()) {

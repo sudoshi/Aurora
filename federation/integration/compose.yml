@@ -1,0 +1,106 @@
+# Two isolated synthetic Aurora instances and their federation relays.
+# Run it with smoke.py, which picks a unique project name and removes everything.
+#
+#   a-db -- a-app -> [a-snapshot] -> a-relay <== peering ==> b-relay <- [b-snapshot] <- b-app -- b-db
+#
+# Every network is internal and no port is published, so nothing here can reach
+# the host, the internet or another Docker project.
+
+x-db: &db
+  image: pgvector/pgvector:pg17
+  environment:
+    POSTGRES_DB: aurora_smoke
+    POSTGRES_USER: smoke
+    # No password exists: only the paired app container can reach this network.
+    POSTGRES_HOST_AUTH_METHOD: trust
+  command: ["postgres", "-c", "fsync=off"]
+  tmpfs: [/var/lib/postgresql/data]
+  healthcheck:
+    # -h: the entrypoint's temporary init server listens on the socket only.
+    test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "smoke", "-d", "aurora_smoke"]
+    interval: 1s
+    timeout: 3s
+    retries: 60
+
+x-app: &app
+  image: aurora-federation-smoke-php:local
+  build:
+    context: ../..
+    dockerfile: federation/integration/php.Dockerfile
+  profiles: [tools]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-app-env: &app-env
+  APP_ENV: testing
+  APP_DEBUG: "false"
+  DB_CONNECTION: pgsql
+  DB_PORT: "5432"
+  DB_DATABASE: aurora_smoke
+  DB_USERNAME: smoke
+  DB_PASSWORD: ""
+  DB_MIGRATIONS_TABLE: public.migrations
+  CACHE_STORE: array
+  SESSION_DRIVER: array
+  QUEUE_CONNECTION: sync
+  BROADCAST_CONNECTION: "null"
+  LOG_CHANNEL: stderr
+  FEDERATION_EXPORT_PATH: /snapshot/cohort.json
+
+x-relay: &relay
+  image: aurora-federation-smoke-relay:local
+  build:
+    context: ../..
+    dockerfile: federation/integration/relay.Dockerfile
+  command: ["python", "/app/integration/start_relay.py"]
+  # Not /app: the relay reads .env from its working directory.
+  working_dir: /run/federation
+  # www-data in the PHP image, the owner of the 0600 snapshot.
+  user: "82:82"
+  read_only: true
+  tmpfs: ["/run/federation:uid=82,gid=82,mode=0700"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [peering]
+  healthcheck:
+    test: ["CMD", "python", "/app/integration/call.py", "GET", "/federation/health"]
+    interval: 1s
+    timeout: 5s
+    retries: 30
+
+services:
+  a-db:
+    <<: *db
+    networks: [a-private]
+  b-db:
+    <<: *db
+    networks: [b-private]
+
+  a-app:
+    <<: *app
+    environment: { <<: *app-env, DB_HOST: a-db }
+    networks: [a-private]
+    volumes: ["a-snapshot:/snapshot"]
+  b-app:
+    <<: *app
+    environment: { <<: *app-env, DB_HOST: b-db }
+    networks: [b-private]
+    volumes: ["b-snapshot:/snapshot"]
+
+  a-relay:
+    <<: *relay
+    environment: { FEDERATION_INSTITUTION_ID: a }
+    volumes: ["a-snapshot:/snapshot:ro"]
+  b-relay:
+    <<: *relay
+    environment: { FEDERATION_INSTITUTION_ID: b }
+    volumes: ["b-snapshot:/snapshot:ro"]
+
+networks:
+  a-private: { internal: true }
+  b-private: { internal: true }
+  peering: { internal: true }
+
+volumes:
+  a-snapshot:
+  b-snapshot:

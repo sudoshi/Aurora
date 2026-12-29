@@ -21,17 +21,23 @@ class MmeProfileSerializer
 
         $genomicFeatures = GenomicVariant::where('patient_id', $odyssey->patient_id)
             ->whereNotNull('gene')
+            ->where('gene', '!=', GenomicVariant::UNKNOWN_GENE)
             ->get()
             ->map(fn ($v) => array_filter([
                 'gene' => ['id' => $v->gene],
-                'variant' => array_filter([
-                    'assembly' => 'GRCh38',
+                // MME requires an assembly with coordinates, so an unknown build shares the gene only.
+                'variant' => $v->genome_build === null ? null : array_filter([
+                    'assembly' => $v->genome_build,
                     'referenceName' => $v->chromosome ? ltrim((string) $v->chromosome, 'chr') : null,
                     'start' => $v->position !== null ? (int) $v->position - 1 : null,
                     'referenceBases' => $v->ref_allele,
                     'alternateBases' => $v->alt_allele,
                 ], fn ($x) => $x !== null && $x !== ''),
-                'zygosity' => str_contains(strtolower((string) $v->zygosity), 'homo') ? 2 : 1,
+                'zygosity' => match (strtolower((string) $v->zygosity)) {
+                    'homozygous' => 2,
+                    'heterozygous', 'hemizygous' => 1,
+                    default => null,
+                },
             ], fn ($x) => $x !== null && $x !== []))->values()->all();
 
         return [

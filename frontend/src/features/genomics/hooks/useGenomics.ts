@@ -7,6 +7,7 @@ import {
   matchPersons,
   importToOmop,
   listVariants,
+  getPatientVariantSummary,
   listCriteria,
   createCriterion,
   deleteCriterion,
@@ -27,6 +28,13 @@ export function useGenomicsStats() {
   return useQuery({
     queryKey: ["genomics", "stats"],
     queryFn: getGenomicsStats,
+    refetchInterval: (query) => {
+      const byStatus = query.state.data?.uploads_by_status;
+      if (!byStatus) return false;
+      const activeCount = (byStatus.pending ?? 0) + (byStatus.parsing ?? 0);
+      return activeCount > 0 ? 3000 : false;
+    },
+    refetchIntervalInBackground: false,
   });
 }
 
@@ -40,6 +48,14 @@ export function useGenomicUploads(params?: {
   return useQuery({
     queryKey: ["genomics", "uploads", params],
     queryFn: () => listUploads(params),
+    refetchInterval: (query) => {
+      const items = query.state.data?.data ?? [];
+      const hasActive = items.some(
+        (u) => u.status === "pending" || u.status === "parsing",
+      );
+      return hasActive ? 3000 : false;
+    },
+    refetchIntervalInBackground: false,
   });
 }
 
@@ -112,6 +128,14 @@ export function useGenomicVariants(params?: {
   });
 }
 
+export function usePatientVariantSummary(patientId: number | null) {
+  return useQuery({
+    queryKey: ["genomics", "patient-variant-summary", patientId],
+    queryFn: () => getPatientVariantSummary(patientId!),
+    enabled: patientId != null && patientId > 0,
+  });
+}
+
 // -- Cohort criteria --------------------------------------------------------
 
 export function useGenomicCriteria(type?: CriteriaType) {
@@ -144,6 +168,11 @@ export function useClinVarStatus() {
     queryKey: ["genomics", "clinvar", "status"],
     queryFn: getClinVarStatus,
     staleTime: 60_000,
+    refetchInterval: (query) => {
+      const s = query.state.data?.sync_status;
+      return s === "queued" || s === "running" ? 3000 : false;
+    },
+    refetchIntervalInBackground: false,
   });
 }
 
@@ -165,7 +194,7 @@ export function useClinVarSearch(params?: {
 export function useSyncClinVar() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (papuOnly: boolean) => syncClinVar(papuOnly),
+    mutationFn: () => syncClinVar(),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["genomics", "clinvar"] });
     },

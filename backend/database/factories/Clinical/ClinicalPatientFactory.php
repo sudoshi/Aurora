@@ -6,7 +6,7 @@ use App\Models\Clinical\ClinicalPatient;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Clinical\ClinicalPatient>
+ * @extends Factory<ClinicalPatient>
  */
 class ClinicalPatientFactory extends Factory
 {

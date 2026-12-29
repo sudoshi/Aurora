@@ -1,9 +1,12 @@
 <?php
 
 use App\Models\User;
+use Database\Seeders\SuperuserSeeder;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
 
 beforeEach(function () {
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
     $this->admin = User::where('email', 'admin@acumenus.net')->first();
 });
 
@@ -75,4 +78,22 @@ describe('GET /api/admin/system-health', function () {
             expect($response->json('metrics'))->toBeArray();
         }
     });
+});
+
+it('checks the canonical AI health route and distinguishes a missing model', function () {
+    config(['services.ai.base_url' => 'http://ai.test/']);
+    Http::preventStrayRequests();
+    Http::fake(['http://ai.test/api/ai/health' => Http::response([
+        'status' => 'ok', 'llm' => ['status' => 'unavailable'],
+    ])]);
+    $this->actingAs($this->admin, 'sanctum')
+        ->getJson('/api/admin/system-health/ai')->assertOk()
+        ->assertJsonPath('service.status', 'degraded')->assertJsonPath('metrics.llm.status', 'unavailable');
+});
+
+it('reads queue depth from the configured driver', function () {
+    Queue::fake();
+    $this->actingAs($this->admin, 'sanctum')
+        ->getJson('/api/admin/system-health/queue')->assertOk()
+        ->assertJsonPath('service.details.pending', 0)->assertJsonPath('service.status', 'healthy');
 });

@@ -61,11 +61,11 @@ export default function ImagingStudyPage() {
   return (
     <div className="space-y-6">
       {/* Back nav */}
-      <div className="flex items-center gap-4">
-        {(cameFromPatient ?? study.person_id) ? (
+      <div className="flex items-center justify-between gap-4">
+        {cameFromPatient ? (
           <Link
-            to={`/profiles/${cameFromPatient ?? study.person_id}`}
-            className="inline-flex items-center gap-1.5 text-sm text-[#7A8298] hover:text-[#E8ECF4] transition-colors"
+            to={`/profiles/${cameFromPatient}`}
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[#E8ECF4] transition-colors"
           >
             <ArrowLeft size={14} />
             Back to Patient
@@ -73,24 +73,36 @@ export default function ImagingStudyPage() {
         ) : (
           <Link
             to="/imaging"
-            className="inline-flex items-center gap-1.5 text-sm text-[#7A8298] hover:text-[#E8ECF4] transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[#E8ECF4] transition-colors"
           >
             <ArrowLeft size={14} />
             Back to Imaging
           </Link>
         )}
+        {!cameFromPatient && study.person_id && (
+          <Link
+            to={`/profiles/${study.person_id}`}
+            className="text-xs font-medium text-[#2DD4BF] hover:underline"
+          >
+            View Patient #{study.person_id} Profile
+          </Link>
+        )}
       </div>
 
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
           <div className="flex items-center justify-center w-9 h-9 rounded-md bg-[#60A5FA]/12 flex-shrink-0">
             <ScanLine size={18} style={{ color: "#60A5FA" }} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[#E8ECF4]">DICOM Study</h1>
-            <p className="text-sm text-[#4A5068] font-mono mt-0.5 truncate max-w-xl">
-              {study.study_instance_uid}
+            <h1 className="text-xl font-bold text-[#E8ECF4]">
+              {study.study_description || `${study.modality ?? "DICOM"} Study`}
+            </h1>
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
+              {[study.modality, bodyPart !== "--" ? bodyPart : null, study.study_date]
+                .filter(Boolean)
+                .join(" · ") || study.study_instance_uid}
             </p>
           </div>
         </div>
@@ -149,7 +161,7 @@ export default function ImagingStudyPage() {
             className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${
               activeTab === tab.id
                 ? "border-[#2DD4BF] text-[#2DD4BF]"
-                : "border-transparent text-[#4A5068] hover:text-[#7A8298]"
+                : "border-transparent text-[var(--text-muted)] hover:text-[#7A8298]"
             }`}
           >
             <tab.icon size={14} />
@@ -182,7 +194,7 @@ export default function ImagingStudyPage() {
         </div>
       )}
 
-      {activeTab !== "viewer" && (
+      {activeTab === "metadata" && (
       <>
       {/* Metadata */}
       <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
@@ -190,7 +202,7 @@ export default function ImagingStudyPage() {
         <dl className="grid grid-cols-2 gap-x-8 gap-y-2.5">
           {fields.map(({ label, value }) => (
             <div key={label} className="flex gap-3">
-              <dt className="text-[#4A5068] text-xs w-36 shrink-0 pt-0.5">{label}</dt>
+              <dt className="text-[var(--text-muted)] text-xs w-36 shrink-0 pt-0.5">{label}</dt>
               <dd className="text-xs font-medium text-[#B4BAC8] break-all">{String(value)}</dd>
             </div>
           ))}
@@ -214,7 +226,7 @@ export default function ImagingStudyPage() {
                     (h) => (
                       <th
                         key={h}
-                        className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider"
+                        className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider"
                       >
                         {h}
                       </th>
@@ -238,7 +250,7 @@ export default function ImagingStudyPage() {
                     <td className="px-4 py-3 text-[#7A8298] text-xs">
                       {s.slice_thickness_mm != null ? `${s.slice_thickness_mm} mm` : "--"}
                     </td>
-                    <td className="px-4 py-3 text-[#4A5068] text-xs">
+                    <td className="px-4 py-3 text-[var(--text-muted)] text-xs">
                       {[s.manufacturer, s.manufacturer_model].filter(Boolean).join(" · ") || "--"}
                     </td>
                   </tr>
@@ -263,7 +275,7 @@ export default function ImagingStudyPage() {
                   {["Finding", "Type", "Body Site", "Value", "Confidence", "OMOP"].map((h) => (
                     <th
                       key={h}
-                      className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider"
+                      className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider"
                     >
                       {h}
                     </th>
@@ -275,7 +287,7 @@ export default function ImagingStudyPage() {
                   <tr key={f.id} className="hover:bg-[#16163A] transition-colors">
                     <td className="px-4 py-3 font-medium text-[#E8ECF4] text-xs">{f.feature_name}</td>
                     <td className="px-4 py-3">
-                      <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-medium bg-[#1C1C48] text-[#7A8298]">
+                      <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-medium bg-[#1C1C48] text-[var(--text-muted)]">
                         {f.feature_type}
                       </span>
                     </td>
@@ -288,7 +300,7 @@ export default function ImagingStudyPage() {
                     <td className="px-4 py-3 text-xs text-[#7A8298]">
                       {f.confidence !== null ? `${Math.round(f.confidence * 100)}%` : "--"}
                     </td>
-                    <td className="px-4 py-3 text-xs font-mono text-[#4A5068]">
+                    <td className="px-4 py-3 text-xs font-mono text-[var(--text-muted)]">
                       {f.value_concept_id ?? "--"}
                     </td>
                   </tr>

@@ -100,10 +100,7 @@ class GoldenCohortSeeder extends Seeder
             );
 
             foreach ($s['measurements'] ?? [] as $m) {
-                ImagingMeasurement::updateOrCreate(
-                    ['imaging_study_id' => $study->id, 'measurement_type' => $m['measurement_type'], 'measured_at' => $m['measured_at'] ?? null],
-                    $m
-                );
+                $this->seedImagingMeasurement($study, $m);
             }
 
             foreach ($s['segmentations'] ?? [] as $seg) {
@@ -113,6 +110,25 @@ class GoldenCohortSeeder extends Seeder
                 );
             }
         }
+    }
+
+    /**
+     * One study can hold several lesions of the same type and date, so each row
+     * is found by its own source_id.
+     */
+    private function seedImagingMeasurement(ImagingStudy $study, array $measurement): void
+    {
+        $rows = ImagingMeasurement::where('imaging_study_id', $study->id);
+
+        // Rows seeded before source_id existed are taken over, not duplicated.
+        // Rows entered or computed in the app carry a source_type.
+        $row = (clone $rows)->where('source_id', $measurement['source_id'])->first()
+            ?? (clone $rows)->whereNull('source_id')->whereNull('source_type')->where(
+                array_diff_key($measurement, ['source_id' => 1, 'target_lesion_number' => 1])
+            )->first()
+            ?? new ImagingMeasurement(['imaging_study_id' => $study->id]);
+
+        $row->fill($measurement)->save();
     }
 
     private function seedMeasurements(ClinicalPatient $patient, array $measurements): void

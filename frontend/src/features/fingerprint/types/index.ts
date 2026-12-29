@@ -28,10 +28,10 @@ export interface PatientFingerprint {
   patient_id: number;
   has_fingerprint: boolean;
   dimensions: DimensionState;
-  confidence: DimensionConfidence;
-  encoded_at: DimensionTimestamps;
-  encoder_version: string;
-  dimension_count: number;
+  confidence?: DimensionConfidence | null;
+  encoded_at?: DimensionTimestamps | null;
+  encoder_version?: string | null;
+  dimension_count?: number;
 }
 
 // ── Similarity Search ───────────────────────────────────────────────
@@ -55,8 +55,8 @@ export interface SimilarPatientResult {
     mrn: string;
     first_name: string;
     last_name: string;
-    sex: string;
-    date_of_birth: string;
+    sex: string | null;
+    date_of_birth: string | null;
     primary_conditions: string[];
   } | null;
   outcome: {
@@ -69,11 +69,12 @@ export interface SimilarPatientResult {
 }
 
 export interface SearchMeta {
-  query_patient_id: number;
-  weights_used: DimensionWeights;
-  weights_customized: boolean;
-  dimensions_available: boolean[];
-  result_count: number;
+  query_patient_id?: number;
+  weights_used?: DimensionWeights;
+  weights_customized?: boolean;
+  dimensions_available?: boolean[] | DimensionState;
+  result_count?: number;
+  error?: string;
 }
 
 export interface SimilaritySearchResponse {

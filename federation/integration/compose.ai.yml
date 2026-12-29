@@ -1,0 +1,79 @@
+# Adds each instance's real AI service to compose.yml. Run it with smoke_ai.py.
+#
+#   a-db -- a-ai -> [a-local] -> a-relay <== peering ==> tap <==> b-relay <- [b-local] <- b-ai -- b-db
+#
+# The tap records every message between the relays, so the test can inspect what
+# actually left. Neither AI service joins the peering network.
+
+x-ai: &ai
+  image: aurora-federation-smoke-ai:local
+  build:
+    context: ../../ai
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8100/api/ai/health', timeout=4)"]
+    interval: 1s
+    timeout: 5s
+    retries: 60
+
+x-ai-env: &ai-env
+  BIOMCP_ENABLED: "false"
+  # smoke_ai.py sets these after the relays have created their tokens.
+  FEDERATION_ENABLED: "${SMOKE_AI_FEDERATION:-false}"
+  FEDERATION_QUERY_APPROVED_SOURCES: synthetic
+
+x-tap: &tap
+  image: aurora-federation-smoke-relay:local
+  command: ["python", "/app/integration/tap.py"]
+  user: "82:82"
+  read_only: true
+  tmpfs: ["/run/federation:uid=82,gid=82,mode=0700"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [peering]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8200), 2)"]
+    interval: 1s
+    timeout: 5s
+    retries: 30
+
+services:
+  a-ai:
+    <<: *ai
+    environment:
+      <<: *ai-env
+      DATABASE_URL: postgresql://smoke@a-db:5432/aurora_smoke
+      AI_SERVICE_TOKEN: "${SMOKE_A_AI_TOKEN:-}"
+      FEDERATION_INSTITUTION_ID: a
+      FEDERATION_RELAY_URL: http://a-relay:8200
+      FEDERATION_LOCAL_API_TOKEN: "${SMOKE_A_TOKEN:-}"
+    networks: [a-private, a-local]
+  b-ai:
+    <<: *ai
+    environment:
+      <<: *ai-env
+      DATABASE_URL: postgresql://smoke@b-db:5432/aurora_smoke
+      AI_SERVICE_TOKEN: "${SMOKE_B_AI_TOKEN:-}"
+      FEDERATION_INSTITUTION_ID: b
+      FEDERATION_RELAY_URL: http://b-relay:8200
+      FEDERATION_LOCAL_API_TOKEN: "${SMOKE_B_TOKEN:-}"
+    networks: [b-private, b-local]
+
+  a-relay:
+    networks: [peering, a-local]
+  b-relay:
+    networks: [peering, b-local]
+
+  a-tap:
+    <<: *tap
+    environment: { TAP_TARGET: "http://a-relay:8200" }
+  b-tap:
+    <<: *tap
+    environment: { TAP_TARGET: "http://b-relay:8200" }
+
+networks:
+  a-local: { internal: true }
+  b-local: { internal: true }

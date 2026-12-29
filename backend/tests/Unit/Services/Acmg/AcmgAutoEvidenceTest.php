@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Clinical\ClinVarVariant;
 use App\Services\Genomics\Acmg\AcmgAutoEvidence;
 use App\Services\Genomics\Acmg\GeneSpecificationResolver;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -45,7 +46,7 @@ it('proposes nothing in-silico for the intermediate gray zone', function () {
 });
 
 it('proposes PS1 for the same amino-acid change as a known pathogenic ClinVar variant', function () {
-    \App\Models\Clinical\ClinVarVariant::create([
+    ClinVarVariant::create([
         'chromosome' => '17', 'position' => 43000000, 'reference_allele' => 'G', 'alternate_allele' => 'A',
         'gene_symbol' => 'TP53', 'hgvs' => 'NP_000537.3:p.Arg175His', 'is_pathogenic' => true,
         'clinical_significance' => 'Pathogenic',
@@ -56,7 +57,7 @@ it('proposes PS1 for the same amino-acid change as a known pathogenic ClinVar va
 });
 
 it('proposes PM5 for a novel change at a residue with a different known pathogenic missense', function () {
-    \App\Models\Clinical\ClinVarVariant::create([
+    ClinVarVariant::create([
         'chromosome' => '17', 'position' => 43000000, 'reference_allele' => 'G', 'alternate_allele' => 'T',
         'gene_symbol' => 'TP53', 'hgvs' => 'NP_000537.3:p.Arg175Leu', 'is_pathogenic' => true,
         'clinical_significance' => 'Pathogenic',
@@ -69,7 +70,7 @@ it('proposes PM5 for a novel change at a residue with a different known pathogen
 });
 
 it('matches a ClinVar variant stored in the parenthesized predicted-consequence form', function () {
-    \App\Models\Clinical\ClinVarVariant::create([
+    ClinVarVariant::create([
         'chromosome' => '17', 'position' => 43000000, 'reference_allele' => 'G', 'alternate_allele' => 'A',
         'gene_symbol' => 'TP53', 'hgvs' => 'NP_000537.3:p.(Arg175His)', 'is_pathogenic' => true,
         'clinical_significance' => 'Pathogenic',

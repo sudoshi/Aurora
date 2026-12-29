@@ -16,23 +16,29 @@
   if (window.parent === window) return; // Not in an iframe — do nothing
 
   function sanitizeMeasurement(m) {
+    // OHIF 3.9 keeps the numbers in `data`, keyed by the image they were measured on.
+    var values = Object.values(m.data || {})[0] || {};
+    function number(name) {
+      var value = m[name] != null ? m[name] : values[name];
+      return typeof value === 'number' && isFinite(value) ? value : null;
+    }
     return {
       uid: m.uid || m.id || '',
       SOPInstanceUID: m.SOPInstanceUID || '',
-      SeriesInstanceUID: m.SeriesInstanceUID || '',
-      StudyInstanceUID: m.StudyInstanceUID || '',
+      SeriesInstanceUID: m.SeriesInstanceUID || m.referenceSeriesUID || '',
+      StudyInstanceUID: m.StudyInstanceUID || m.referenceStudyUID || '',
       label: m.label || m.text || '',
       type: m.toolName || m.type || 'unknown',
       displayText: m.displayText || [],
-      length: m.length != null ? m.length : null,
-      area: m.area != null ? m.area : null,
-      longestDiameter: m.longestDiameter != null ? m.longestDiameter : null,
-      shortestDiameter: m.shortestDiameter != null ? m.shortestDiameter : null,
-      mean: m.mean != null ? m.mean : null,
-      stdDev: m.stdDev != null ? m.stdDev : null,
-      min: m.min != null ? m.min : null,
-      max: m.max != null ? m.max : null,
-      unit: m.unit || 'mm',
+      length: number('length'),
+      area: number('area'),
+      longestDiameter: number('longestDiameter'),
+      shortestDiameter: number('shortestDiameter'),
+      mean: number('mean'),
+      stdDev: number('stdDev'),
+      min: number('min'),
+      max: number('max'),
+      unit: m.unit || values.unit || null,
     };
   }
 
@@ -51,7 +57,8 @@
       try {
         var servicesManager =
           (window.ohif && window.ohif.app && window.ohif.app.servicesManager) ||
-          (window.__ohif_app__ && window.__ohif_app__.servicesManager);
+          (window.__ohif_app__ && window.__ohif_app__.servicesManager) ||
+          (window.services && { services: window.services });
 
         if (!servicesManager) return;
 
@@ -67,26 +74,26 @@
           ms.subscribe(ms.EVENTS.MEASUREMENT_ADDED, function (evt) {
             window.parent.postMessage(
               { type: 'ohif:measurement:added', payload: sanitizeMeasurement(evt.measurement || evt) },
-              '*'
+              window.location.origin
             );
           });
 
           ms.subscribe(ms.EVENTS.MEASUREMENT_UPDATED, function (evt) {
             window.parent.postMessage(
               { type: 'ohif:measurement:updated', payload: sanitizeMeasurement(evt.measurement || evt) },
-              '*'
+              window.location.origin
             );
           });
 
           ms.subscribe(ms.EVENTS.MEASUREMENT_REMOVED, function (evt) {
             window.parent.postMessage(
-              { type: 'ohif:measurement:removed', payload: { measurementId: evt.measurementId || evt.uid } },
-              '*'
+              { type: 'ohif:measurement:removed', payload: { measurementId: evt.measurementId || evt.uid || (evt.measurement && evt.measurement.uid) } },
+              window.location.origin
             );
           });
         }
 
-        window.parent.postMessage({ type: 'ohif:bridge:ready' }, '*');
+        window.parent.postMessage({ type: 'ohif:bridge:ready' }, window.location.origin);
         console.log('[Aurora Bridge] Measurement bridge active');
       } catch (e) {
         // Services not ready yet — retry

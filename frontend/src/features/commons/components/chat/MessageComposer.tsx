@@ -186,6 +186,7 @@ export function MessageComposer({ channelName, onSend, disabled, onKeyDown, memb
         <input
           ref={fileInputRef}
           type="file"
+          aria-label="Attach files"
           multiple
           onChange={handleFilesChosen}
           className="hidden"
@@ -200,14 +201,16 @@ export function MessageComposer({ channelName, onSend, disabled, onKeyDown, memb
                 key={`${file.name}-${i}`}
                 className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] text-foreground"
               >
-                <Paperclip className="h-3 w-3 text-muted-foreground" />
+                <Paperclip className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
                 <span className="max-w-[120px] truncate">{file.name}</span>
                 <span className="text-muted-foreground">({formatFileSize(file.size)})</span>
                 <button
+                  type="button"
+                  aria-label={`Remove attachment ${file.name}`}
                   onClick={() => handleRemoveFile(i)}
                   className="ml-0.5 rounded-full hover:bg-muted-foreground/20"
                 >
-                  <X className="h-3 w-3" />
+                  <X className="h-3 w-3" aria-hidden="true" />
                 </button>
               </span>
             ))}
@@ -273,6 +276,7 @@ export function MessageComposer({ channelName, onSend, disabled, onKeyDown, memb
 
         <textarea
           ref={textareaRef}
+          aria-label={`Message #${channelName}`}
           value={body}
           onChange={(e) => handleChange(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -315,10 +319,11 @@ function ToolbarButton({
     <button
       type="button"
       title={title}
+      aria-label={title}
       onClick={onClick}
       className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
     >
-      <Icon className="h-3.5 w-3.5" />
+      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
     </button>
   );
 }

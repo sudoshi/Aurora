@@ -21,6 +21,7 @@ services:
       - DB_PASSWORD=${DB_PASSWORD:-aurora}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - AI_SERVICE_TOKEN=${AI_SERVICE_TOKEN:?Set a dedicated internal token}
       - AI_SERVICE_URL=http://ai:8100
       - RESEND_API_KEY=${RESEND_API_KEY}
       - CACHE_DRIVER=redis
@@ -76,6 +77,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.ai
     environment:
+      - AI_SERVICE_TOKEN=${AI_SERVICE_TOKEN:?Set a dedicated internal token}
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       - DATABASE_URL=postgresql://aurora:${DB_PASSWORD:-aurora}@db:5432/aurora
       - CLAUDE_API_KEY=${CLAUDE_API_KEY}
@@ -102,6 +104,7 @@ services:
       - DB_PASSWORD=${DB_PASSWORD:-aurora}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - AI_SERVICE_TOKEN=${AI_SERVICE_TOKEN:?Set a dedicated internal token}
       - AI_SERVICE_URL=http://ai:8100
       - RESEND_API_KEY=${RESEND_API_KEY}
       - CACHE_DRIVER=redis

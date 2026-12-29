@@ -12,7 +12,7 @@ async function toggleReaction(
   emoji: string,
 ): Promise<ReactionSummary> {
   const { data } = await apiClient.post<{ data: ReactionSummary }>(
-    `/api/commons/messages/${messageId}/reactions`,
+    `/commons/messages/${messageId}/reactions`,
     { emoji },
   );
   return data.data;

@@ -3,6 +3,7 @@
 use App\Models\Commons\Channel;
 use App\Models\Commons\ChannelMember;
 use App\Models\User;
+use Database\Seeders\SuperuserSeeder;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,7 +29,7 @@ use App\Models\User;
 beforeEach(function () {
     // Seeds the sanctum-guard roles so authorize() behaves as in the rest of
     // the suite (mirrors CommonsBroadcastTest / CaseControllerTest).
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
 
     // Swap off the no-op null broadcaster so the channel callbacks in
     // routes/channels.php actually run. Pusher auth resolves entirely

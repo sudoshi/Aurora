@@ -4,10 +4,23 @@ export type UploadStatus = 'pending' | 'parsing' | 'mapped' | 'review' | 'import
 export type MappingStatus = 'mapped' | 'unmapped' | 'review';
 export type CriteriaType = 'gene_mutation' | 'tmb' | 'msi' | 'fusion' | 'pathogenicity' | 'treatment_episode';
 
+export interface GenomicParseSummary {
+  skipped?: number;
+  duplicates?: number;
+  errors?: string[];
+}
+
+export interface GenomicUploadLastResult extends Record<string, unknown> {
+  operation?: string;
+  status?: string;
+  parse?: GenomicParseSummary | null;
+}
+
 export interface GenomicUpload {
   id: number;
   source_id: number;
-  created_by: number;
+  created_by: number | null;
+  uploaded_by?: number | null;
   filename: string;
   original_filename?: string;
   file_format: FileFormat;
@@ -22,7 +35,7 @@ export interface GenomicUpload {
   unmapped_variants?: number;
   review_required: number;
   error_message: string | null;
-  last_result?: Record<string, unknown> | null;
+  last_result?: GenomicUploadLastResult | null;
   matched_at?: string | null;
   clinvar_annotated_at?: string | null;
   parsed_at: string | null;
@@ -67,12 +80,14 @@ export interface GenomicVariant {
   source_id: number;
   person_id: number | null;
   sample_id: string | null;
-  chromosome: string;
-  position: number;
-  reference_allele: string;
-  alternate_allele: string;
+  chromosome: string | null;
+  position: number | null;
+  reference_allele: string | null;
+  alternate_allele: string | null;
   genome_build: GenomeBuild | null;
   gene_symbol: string | null;
+  gene?: string | null;
+  variant?: string | null;
   hgvs_c: string | null;
   hgvs_p: string | null;
   variant_type: string | null;
@@ -85,10 +100,25 @@ export interface GenomicVariant {
   read_depth: number | null;
   clinvar_id: string | null;
   clinvar_significance: string | null;
+  clinical_significance?: string | null;
+  clinvar_disease?: string | null;
+  clinvar_review_status?: string | null;
   cosmic_id: string | null;
-  measurement_concept_id: number;
+  measurement_concept_id: number | null;
   mapping_status: MappingStatus;
   created_at: string;
+}
+
+export interface PatientVariantSummary {
+  total_variant_count: number;
+  pathogenic_count: number;
+  uncertain_count: number;
+  unclassified_count: number;
+  other_count: number;
+  pathogenic: GenomicVariant[];
+  uncertain: GenomicVariant[];
+  pathogenic_truncated: boolean;
+  uncertain_truncated: boolean;
 }
 
 export interface GenomicCohortCriterion {
@@ -126,10 +156,10 @@ export interface ClinVarVariant {
   id: number;
   variation_id: string | null;
   rs_id: string | null;
-  chromosome: string;
-  position: number;
-  reference_allele: string;
-  alternate_allele: string;
+  chromosome: string | null;
+  position: number | null;
+  reference_allele: string | null;
+  alternate_allele: string | null;
   genome_build: string;
   gene_symbol: string | null;
   hgvs: string | null;
@@ -140,13 +170,17 @@ export interface ClinVarVariant {
   last_synced_at: string | null;
 }
 
+export type ClinVarSyncStatus = 'queued' | 'running' | 'completed' | 'failed' | null;
+
 export interface ClinVarSyncLogEntry {
   id: number;
   genome_build: string;
   papu_only: boolean;
-  status: 'running' | 'completed' | 'failed';
+  status: 'queued' | 'running' | 'completed' | 'failed';
   variants_inserted: number;
   variants_updated: number;
+  variants_skipped?: number;
+  variants_retired?: number;
   error_message: string | null;
   started_at: string | null;
   finished_at: string | null;
@@ -158,6 +192,8 @@ export interface ClinVarStatus {
   last_sync: string | null;
   last_sync_build: string | null;
   last_sync_papu: boolean | null;
+  sync_status?: ClinVarSyncStatus;
+  sync_error?: string | null;
   syncs: ClinVarSyncLogEntry[];
 }
 

@@ -3,6 +3,7 @@
 namespace App\Models\Clinical;
 
 use App\Models\User;
+use Database\Factories\Clinical\ImagingResponseAssessmentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,13 +18,14 @@ class ImagingResponseAssessment extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\ImagingResponseAssessmentFactory::new();
+        return ImagingResponseAssessmentFactory::new();
     }
 
     protected $fillable = [
         'patient_id',
         'criteria_type',
         'assessment_date',
+        'calculation_version',
         'body_site',
         'baseline_study_id',
         'current_study_id',

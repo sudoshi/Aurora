@@ -1,0 +1,79 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+tests:
+  - name: stalled worker, disconnected Reverb, queue and one failed job
+    interval: 1m
+    input_series:
+      - series: 'aurora_heartbeat_up{role="worker"}'
+        values: '0+0x12'
+      - series: 'aurora_reverb_up'
+        values: '0+0x12'
+      - series: 'aurora_queue_pending_jobs'
+        values: '51+0x12'
+      - series: 'aurora_jobs_failed_total'
+        values: '0 0 0 1 1 1 1'
+      - series: 'aurora_metrics_store_up'
+        values: '0+0x12'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: AuroraReverbUnavailable
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: AuroraServiceUnavailable
+        exp_alerts:
+          - exp_labels: { severity: critical, owner: operations, role: worker }
+            exp_annotations: { summary: "A monitored Aurora service, dependency or heartbeat is down" }
+      - eval_time: 2m
+        alertname: AuroraReverbUnavailable
+        exp_alerts:
+          - exp_labels: { severity: warning, owner: operations }
+            exp_annotations: { summary: "The configured Reverb listener is unreachable" }
+      - eval_time: 4m
+        alertname: AuroraJobFailure
+        exp_alerts:
+          - exp_labels: { severity: warning, owner: operations }
+            exp_annotations: { summary: "A job reached its last attempt in the past five minutes" }
+      - eval_time: 3m
+        alertname: AuroraQueueTelemetryMissing
+        exp_alerts:
+          - exp_labels: { severity: warning, owner: operations }
+            exp_annotations: { summary: "Job counts or request metrics cannot be collected" }
+      - eval_time: 9m
+        alertname: AuroraQueueBacklog
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: AuroraQueueBacklog
+        exp_alerts:
+          - exp_labels: { severity: warning, owner: operations }
+            exp_annotations: { summary: "More than 50 jobs remain in the queue" }
+  - name: reference staleness excludes a disconnected beta and unknown freshness
+    interval: 1m
+    input_series:
+      - series: 'aurora_sync_fresh{profile="synthetic",source="dicom_sync"}'
+        values: '0+0x31'
+      - series: 'aurora_sync_fresh{profile="connected",source="clinvar_sync"}'
+        values: '0+0x31'
+      - series: 'aurora_sync_fresh{profile="connected",source="oncokb_sync"}'
+        values: '-1+0x31'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: AuroraReferenceStale
+        exp_alerts:
+          - exp_labels: { severity: warning, owner: data, profile: connected, source: clinvar_sync }
+            exp_annotations: { summary: "A configured reference or imaging index is overdue or failed" }
+  - name: sustained 5xx errors exclude low-volume test runs
+    interval: 1m
+    input_series:
+      - series: 'aurora_http_requests_total{job="aurora-api",instance="busy",status="5xx"}'
+        values: '0+2x15'
+      - series: 'aurora_http_requests_total{job="aurora-api",instance="busy",status="2xx"}'
+        values: '0+18x15'
+      - series: 'aurora_http_requests_total{job="aurora-api",instance="quiet",status="5xx"}'
+        values: '0+1x15'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: AuroraServerErrors
+        exp_alerts:
+          - exp_labels: { severity: critical, owner: operations, job: aurora-api, instance: busy }
+            exp_annotations: { summary: "More than 5% of API responses are server errors" }

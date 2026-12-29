@@ -1,5 +1,12 @@
 import { type Page, expect } from "@playwright/test";
 
+export function fixturePassword(account: "admin" | "reviewer"): string {
+  const name = account === "admin" ? "AURORA_INITIAL_ADMIN_PASSWORD" : "AURORA_REVIEWER_PASSWORD";
+  const password = process.env[name];
+  if (!password) throw new Error('Set ' + name + ' for your isolated test workspace.');
+  return password;
+}
+
 /**
  * Log in as the admin superuser. Navigates to login, fills credentials,
  * and waits for the dashboard to load.
@@ -32,38 +39,22 @@ export async function loginAsAdmin(page: Page): Promise<void> {
 
   await page.goto("/login");
   await page.getByLabel(/email/i).fill("admin@acumenus.net");
-  await page.getByLabel(/password/i).fill("superuser");
+  await page.getByLabel(/password/i).fill(fixturePassword("admin"));
   await page.getByRole("button", { name: /^sign in$/i }).click();
   // Wait for navigation away from login page
   await expect(page).not.toHaveURL(/\/login/);
 }
 
-/**
- * Navigate to a sidebar item by its visible text.
- */
-export async function navigateTo(page: Page, label: string): Promise<void> {
-  const itemName = new RegExp(label, "i");
-  const directLink = page.getByRole("link", { name: itemName });
-
-  if (await directLink.first().isVisible({ timeout: 1_000 }).catch(() => false)) {
-    await directLink.first().click();
+/** Scope selectors to the main navigation so a case author's name cannot match. */
+export async function navigateTo(page: Page, label: "Copilot" | "Admin" | "Commons"): Promise<void> {
+  const navigation = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(navigation).toBeVisible();
+  if (label === "Commons") {
+    await navigation.getByRole("link", {name: "Commons", exact:true}).click();
     return;
   }
-
-  for (const group of ["Clinical", "Intelligence", "Admin"]) {
-    const groupButton = page.getByRole("button", { name: new RegExp(group, "i") });
-    if (! await groupButton.first().isVisible({ timeout: 1_000 }).catch(() => false)) {
-      continue;
-    }
-
-    await groupButton.first().click();
-
-    const menuItem = page.getByRole("menuitem", { name: itemName });
-    if (await menuItem.first().isVisible({ timeout: 1_000 }).catch(() => false)) {
-      await menuItem.first().click();
-      return;
-    }
-  }
-
-  throw new Error(`Could not find navigation item "${label}"`);
+  const group = label === "Admin" ? "Admin" : "Intelligence";
+  const item = label === "Admin" ? "Admin Dashboard" : "AI Copilot";
+  await navigation.getByRole("button", {name: group, exact: true}).click();
+  await page.getByRole("menuitem", {name: item, exact: true}).click();
 }

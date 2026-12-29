@@ -1,14 +1,19 @@
 """Imaging AI router for segmentation, volumetrics, response assessment, and feature extraction."""
 
+import asyncio
 import json
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+
 from pydantic import BaseModel, Field
 
 import httpx
 
 from app.config import settings
+from app.db import get_engine
 from app.services.segmentation_service import run_segmentation
 from app.services.volumetric_service import compute_volume
 from app.services.response_assessment import assess_response
@@ -21,8 +26,7 @@ router = APIRouter()
 # Aurora's imaging AI outputs are NOT verified clinical measurements. Every
 # response carries machine-readable provenance flags (``data_source``,
 # ``verified``, ``disclaimer``) so no consumer can mistake mock or AI-derived
-# output for a verified clinical finding. Labeling is additive only — the
-# underlying algorithms and numeric outputs are unchanged.
+# output for a verified clinical finding.
 
 SEGMENTATION_DISCLAIMER = (
     "Experimental: simulated segmentation, not a verified clinical measurement. "
@@ -67,6 +71,8 @@ class SegmentResponse(BaseModel):
     # structures/volumes are deterministic and unaffected either way.
     ai_status: str = "ok"
     data_source: str
+    mock: bool = True
+    computed: bool = False
     verified: bool = False
     disclaimer: str
 
@@ -83,6 +89,10 @@ class VolumeResponse(BaseModel):
     longest_diameter_mm: float | None = None
     perpendicular_diameter_mm: float | None = None
     measurement_count: int
+    source_date: str | None = None
+    source_target: int | None = None
+    source_site: str | None = None
+    source_side: str | None = None
     interpretation: str | None = None
     data_source: str
     verified: bool = False
@@ -109,6 +119,7 @@ class ResponseResult(BaseModel):
     current_study_id: int
     criteria: str
     response_category: str  # CR, PR, SD, PD, NE
+    rationale: str
     percent_change: float | None = None
     measurements_comparison: MeasurementComparison
     ai_analysis: dict[str, Any] | None = None
@@ -120,7 +131,7 @@ class ResponseResult(BaseModel):
 class TrendPoint(BaseModel):
     date: str
     value: float
-    unit: str
+    unit: str | None
     study_id: int
 
 
@@ -135,10 +146,10 @@ class FeatureRequest(BaseModel):
 
 
 class ExtractedFeature(BaseModel):
-    feature_name: str
-    category: str
-    value: str
-    confidence: float
+    feature_name: str = Field(min_length=1, max_length=255)
+    category: str = Field(min_length=1, max_length=50)
+    value: str = Field(min_length=1)
+    confidence: float = Field(ge=0, le=1)
 
 
 class FeatureResponse(BaseModel):
@@ -150,95 +161,62 @@ class FeatureResponse(BaseModel):
     disclaimer: str
 
 
-# ── Helper: Fetch measurements from Aurora backend DB via internal API ───────
-
-
-async def _fetch_study_measurements(study_id: int) -> list[dict[str, Any]]:
-    """Fetch imaging measurements for a study from the Aurora database.
-
-    Queries the PostgreSQL database directly via asyncpg for performance.
-    Falls back to empty list if unavailable.
-    """
+def _rows(query: str, params: dict[str, Any]) -> list[dict[str, Any]]:
+    """Use the configured SQLAlchemy pool, including the installed pg driver."""
     try:
-        import asyncpg
+        with get_engine().connect() as conn:
+            return [dict(row) for row in conn.execute(text(query), params).mappings()]
+    except SQLAlchemyError as exc:
+        raise HTTPException(503, "Imaging measurements are unavailable.") from exc
 
-        conn = await asyncpg.connect(settings.database_url)
-        try:
-            rows = await conn.fetch(
-                """
-                SELECT measurement_type, target_lesion, value_numeric, unit,
-                       measured_by, measured_at
-                FROM clinical.imaging_measurements
-                WHERE imaging_study_id = $1
-                ORDER BY measured_at ASC
-                """,
-                study_id,
-            )
-            return [
-                {
-                    "measurement_type": row["measurement_type"],
-                    "target_lesion": row["target_lesion"],
-                    "value_numeric": float(row["value_numeric"])
-                    if row["value_numeric"]
-                    else 0.0,
-                    "unit": row["unit"],
-                    "measured_by": row["measured_by"],
-                    "measured_at": row["measured_at"].isoformat()
-                    if row["measured_at"]
-                    else None,
-                }
-                for row in rows
-            ]
-        finally:
-            await conn.close()
-    except Exception:
-        return []
+
+async def _fetch_study_measurements(
+    study_id: int, patient_id: int | None = None
+) -> list[dict[str, Any]]:
+    params = {"study_id": study_id}
+    if patient_id is not None:
+        params["patient_id"] = patient_id
+    return await asyncio.to_thread(
+        _rows,
+        """
+        SELECT im.measurement_type, im.target_lesion, im.value_numeric::double precision AS value_numeric,
+               im.unit, im.source_type, im.measured_at::text AS measured_at,
+               im.target_lesion_number, im.measurement_name, im.body_site, im.laterality,
+               s.study_date::text AS study_date
+        FROM clinical.imaging_measurements im
+        JOIN clinical.imaging_studies s ON s.id = im.imaging_study_id
+        WHERE im.imaging_study_id = :study_id AND im.source_type IS DISTINCT FROM 'ai_extraction'
+        """
+        # Do not silently discard a missing target value during comparison.
+        + (
+            " AND s.patient_id = :patient_id"
+            if patient_id is not None
+            else " AND im.value_numeric IS NOT NULL"
+        )
+        + " ORDER BY im.measured_at ASC NULLS FIRST, im.id",
+        params,
+    )
 
 
 async def _fetch_patient_trends(
     patient_id: int,
     measurement_type: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Fetch longitudinal measurement data for a patient."""
-    try:
-        import asyncpg
-
-        conn = await asyncpg.connect(settings.database_url)
-        try:
-            query = """
-                SELECT im.value_numeric, im.unit, im.measured_at, im.measurement_type,
-                       ist.id as study_id, ist.study_date
-                FROM clinical.imaging_measurements im
-                JOIN clinical.imaging_studies ist ON ist.id = im.imaging_study_id
-                WHERE ist.patient_id = $1
-            """
-            params: list[Any] = [patient_id]
-
-            if measurement_type:
-                query += " AND im.measurement_type = $2"
-                params.append(measurement_type)
-
-            query += " ORDER BY COALESCE(im.measured_at, ist.study_date::timestamp) ASC"
-
-            rows = await conn.fetch(query, *params)
-            return [
-                {
-                    "date": (row["measured_at"] or row["study_date"]).isoformat()
-                    if (row["measured_at"] or row["study_date"])
-                    else None,
-                    "value": float(row["value_numeric"])
-                    if row["value_numeric"]
-                    else 0.0,
-                    "unit": row["unit"],
-                    "study_id": row["study_id"],
-                }
-                for row in rows
-                if (row["measured_at"] or row["study_date"]) is not None
-            ]
-        finally:
-            await conn.close()
-    except Exception:
-        return []
+    query = """
+        SELECT im.value_numeric::double precision AS value, im.unit, im.measurement_type,
+               ist.id AS study_id, COALESCE(im.measured_at, ist.study_date::timestamp)::text AS date
+        FROM clinical.imaging_measurements im
+        JOIN clinical.imaging_studies ist ON ist.id = im.imaging_study_id
+        WHERE ist.patient_id = :patient_id AND im.value_numeric IS NOT NULL
+          AND im.source_type IS DISTINCT FROM 'ai_extraction'
+          AND (im.measured_at IS NOT NULL OR ist.study_date IS NOT NULL)
+    """
+    params: dict[str, Any] = {"patient_id": patient_id}
+    if measurement_type:
+        query += " AND im.measurement_type = :measurement_type"
+        params["measurement_type"] = measurement_type
+    query += " ORDER BY COALESCE(im.measured_at, ist.study_date::timestamp), im.id"
+    return await asyncio.to_thread(_rows, query, params)
 
 
 # ── Endpoints ────────────────────────────────────────────────────────────────
@@ -286,6 +264,11 @@ async def compute_volume_endpoint(request: VolumeRequest) -> VolumeResponse:
         measurements=measurements,
     )
 
+    if result["volume_cm3"] is None and result["longest_diameter_mm"] is None:
+        reason = result.get("interpretation", "")
+        if not reason.startswith("No values reported."):
+            reason = "No compatible recorded measurements are available for this study."
+        raise HTTPException(422, reason)
     return VolumeResponse(
         **result,
         data_source="computed_from_measurements",
@@ -296,12 +279,23 @@ async def compute_volume_endpoint(request: VolumeRequest) -> VolumeResponse:
 
 @router.post("/imaging/response", response_model=ResponseResult)
 async def response_assessment(request: ResponseRequest) -> ResponseResult:
-    """Assess treatment response by comparing baseline and current imaging studies.
+    """Compare recorded baseline target diameters for research.
 
-    Supports RECIST 1.1, Lugano, Deauville, and RANO criteria.
+    The limited RECIST comparison omits nadir and new and non-target lesions.
+    Unsupported criteria yield NE. No model interpretation is generated.
     """
-    baseline_measurements = await _fetch_study_measurements(request.baseline_study_id)
-    current_measurements = await _fetch_study_measurements(request.current_study_id)
+    if request.baseline_study_id == request.current_study_id:
+        raise HTTPException(422, "Choose two distinct studies for comparison.")
+    baseline_measurements = await _fetch_study_measurements(
+        request.baseline_study_id, request.patient_id
+    )
+    current_measurements = await _fetch_study_measurements(
+        request.current_study_id, request.patient_id
+    )
+    if not baseline_measurements or not current_measurements:
+        raise HTTPException(
+            422, "Both studies need recorded measurements for this patient."
+        )
 
     result = await assess_response(
         patient_id=request.patient_id,
@@ -318,6 +312,7 @@ async def response_assessment(request: ResponseRequest) -> ResponseResult:
         current_study_id=result["current_study_id"],
         criteria=result["criteria"],
         response_category=result["response_category"],
+        rationale=result["rationale"],
         percent_change=result["percent_change"],
         measurements_comparison=MeasurementComparison(
             **result["measurements_comparison"]
@@ -364,8 +359,9 @@ FEATURE_EXTRACTION_PROMPT = """You are a radiology AI assistant extracting imagi
 Study ID: {study_id}
 Available measurements: {measurements}
 
-Extract clinical imaging features including morphological characteristics, density/intensity
-patterns, and any notable findings. Respond in JSON format:
+Summarize only the supplied measurements. No image data is available.
+Do not infer morphological or visual characteristics, diagnoses, or treatments.
+If no feature is supported, return an empty features array. Respond in JSON format:
 {{
   "features": [
     {{
@@ -388,12 +384,14 @@ async def extract_features(request: FeatureRequest) -> FeatureResponse:
     """
     measurements = await _fetch_study_measurements(request.study_id)
 
+    if not measurements:
+        raise HTTPException(422, "Record a measurement before requesting features.")
     features: list[ExtractedFeature] = []
 
     try:
         prompt = FEATURE_EXTRACTION_PROMPT.format(
             study_id=request.study_id,
-            measurements=json.dumps(measurements[:20]),
+            measurements=json.dumps(measurements[-20:]),
         )
         async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
             response = await client.post(
@@ -412,33 +410,17 @@ async def extract_features(request: FeatureRequest) -> FeatureResponse:
             for f in parsed.get("features", []):
                 features.append(
                     ExtractedFeature(
-                        feature_name=f.get("feature_name", "unknown"),
+                        feature_name=f.get("feature_name") or "",
                         category=f.get("category", "other"),
                         value=f.get("value", ""),
                         confidence=float(f.get("confidence", 0.0)),
                     )
                 )
-    except Exception:
-        # Graceful fallback: generate features from available measurements
-        for m in measurements:
-            features.append(
-                ExtractedFeature(
-                    feature_name=f"{m['measurement_type']} measurement",
-                    category="measurement",
-                    value=f"{m['value_numeric']} {m['unit']}",
-                    confidence=0.9,
-                )
-            )
+    except (httpx.HTTPError, TypeError, ValueError, AttributeError) as exc:
+        raise HTTPException(503, "Feature extraction is unavailable.") from exc
 
-        if not features:
-            features.append(
-                ExtractedFeature(
-                    feature_name="No measurements available",
-                    category="other",
-                    value="Study has no recorded measurements for feature extraction",
-                    confidence=0.0,
-                )
-            )
+    if not features:
+        raise HTTPException(422, "No imaging features were extracted.")
 
     return FeatureResponse(
         study_id=request.study_id,

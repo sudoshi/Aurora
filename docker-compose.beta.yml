@@ -1,0 +1,192 @@
+# Standalone synthetic environment. Use scripts/beta.sh so the repository's
+# .env, production services and bind mounts are never used.
+name: aurora-beta
+x-app: &app
+  APP_ENV: beta
+  APP_DEBUG: "false"
+  APP_KEY: "${BETA_APP_KEY:?Use scripts/beta.sh init}"
+  APP_URL: "${BETA_URL:?}"
+  APP_NAME: Aurora
+  AURORA_SYNTHETIC_BETA: "true"
+  LOG_CHANNEL: json
+  LOG_LEVEL: warning
+  REQUEST_METRICS_ENABLED: "true"
+  METRICS_TOKEN: "${BETA_METRICS_TOKEN:-}"
+  DB_CONNECTION: pgsql
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_DATABASE: aurora_beta
+  DB_USERNAME: aurora
+  DB_PASSWORD: "${BETA_DATABASE_PASSWORD:?}"
+  DB_MIGRATIONS_TABLE: public.migrations
+  REDIS_CLIENT: predis
+  REDIS_HOST: redis
+  REDIS_PREFIX: aurora_beta_
+  CACHE_STORE: redis
+  QUEUE_CONNECTION: redis
+  REDIS_QUEUE_RETRY_AFTER: "3660"
+  SESSION_DRIVER: redis
+  SESSION_SECURE_COOKIE: "${BETA_SECURE_COOKIE:-false}"
+  MAIL_MAILER: array
+  LOCAL_AUTH_ENABLED: "true"
+  OIDC_ENABLED: "false"
+  CLINICAL_DATA_ADAPTER: manual
+  AI_SERVICE_URL: http://ai:8100
+  AI_SERVICE_TOKEN: "${BETA_AI_TOKEN:?Generate a dedicated beta AI service token}"
+  MME_ENABLED: "false"
+  BEACON_ENABLED: "false"
+  FEDERATION_EXPORT_ENABLED: "false"
+  IMAGING_VIEWER_ENABLED: "false"
+  ORTHANC_URL: ""
+  FEDERATION_URL: ""
+  BROADCAST_CONNECTION: reverb
+  REVERB_APP_ID: aurora-beta
+  REVERB_APP_KEY: "${BETA_REALTIME_KEY:?}"
+  REVERB_APP_SECRET: "${BETA_REALTIME_SECRET:?}"
+  REVERB_HOST: reverb
+  REVERB_PORT: "8080"
+  REVERB_SCHEME: http
+  REVERB_SERVER_HOST: 0.0.0.0
+  REVERB_SERVER_PORT: "8080"
+  REVERB_ALLOWED_ORIGINS: "${BETA_HOST:?}"
+
+x-service: &service
+  image: "${COMPOSE_PROJECT_NAME}-php:local"
+  environment: *app
+  networks: [private]
+  restart: unless-stopped
+  init: true
+  volumes:
+    - private-files:/var/www/html/storage/app/private
+    - public-files:/var/www/html/storage/app/public
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    initialize: {condition: service_completed_successfully}
+
+x-health: &health
+  interval: 10s
+  timeout: 5s
+  retries: 8
+  start_period: 10s
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    networks: [private]
+    environment:
+      POSTGRES_DB: aurora_beta
+      POSTGRES_USER: aurora
+      POSTGRES_PASSWORD: "${BETA_DATABASE_PASSWORD:?}"
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "pg_isready", "-U", "aurora", "-d", "aurora_beta"]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks: [private]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [cache:/data]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "redis-cli", "ping"]
+
+  initialize:
+    <<: *service
+    restart: "no"
+    build: {context: ., dockerfile: docker/beta/php.Dockerfile}
+    environment:
+      <<: *app
+      AURORA_INITIAL_ADMIN_PASSWORD: "${BETA_ADMIN_PASSWORD:?}"
+      AURORA_REVIEWER_PASSWORD: "${BETA_REVIEWER_PASSWORD:?}"
+    command: ["/usr/local/bin/aurora-initialize"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  php:
+    <<: *service
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "SCRIPT_NAME=/fpm-ping SCRIPT_FILENAME=/fpm-ping REQUEST_METHOD=GET cgi-fcgi -bind -connect 127.0.0.1:9000 | grep -q pong"]
+
+  worker:
+    <<: *service
+    command: ["php", "artisan", "queue:work", "redis", "--queue=default,genomics,imaging", "--timeout=${BETA_WORKER_TIMEOUT:-300}", "--sleep=2", "--tries=${BETA_WORKER_TRIES:-3}", "--backoff=10", "--max-time=3600"]
+    stop_grace_period: 3610s
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "php artisan beta:check-worker"]
+      start_period: 75s
+
+  scheduler:
+    <<: *service
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "php artisan beta:check-scheduler"]
+      start_period: 75s
+
+  reverb:
+    <<: *service
+    command: ["php", "artisan", "reverb:start", "--host=0.0.0.0", "--port=8080"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 8080) ? 0 : 1);"]
+
+  ai:
+    build: {context: ai}
+    image: "${COMPOSE_PROJECT_NAME}-ai:local"
+    restart: unless-stopped
+    networks: [private]
+    environment:
+      DATABASE_URL: "postgresql://aurora:${BETA_DATABASE_PASSWORD:?}@db:5432/aurora_beta"
+      OLLAMA_BASE_URL: http://127.0.0.1:1
+      AI_SERVICE_TOKEN: "${BETA_AI_TOKEN:?}"
+      BIOMCP_ENABLED: "false"
+      METRICS_TOKEN: "${BETA_METRICS_TOKEN:-}"
+      FINGERPRINT_ENCODER: structured
+      AGENCY_API_BASE_URL: ""
+      FEDERATION_ENABLED: "false"
+    depends_on:
+      initialize: {condition: service_completed_successfully}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8100/api/ai/health', timeout=4)"]
+
+  web:
+    image: "${COMPOSE_PROJECT_NAME}-web:local"
+    build:
+      context: .
+      dockerfile: docker/beta/web.Dockerfile
+      args:
+        VITE_REVERB_APP_KEY: "${BETA_REALTIME_KEY:?}"
+        VITE_REVERB_HOST: "${BETA_HOST:?}"
+        VITE_REVERB_PORT: "${BETA_BROWSER_PORT:?}"
+        VITE_REVERB_SCHEME: "${BETA_SCHEME:?}"
+    environment:
+      AURORA_INGRESS_SCHEME: "${BETA_SCHEME:?}"
+    networks: [private, gateway]
+    restart: unless-stopped
+    ports: ["127.0.0.1:${BETA_PORT:?}:8080"]
+    volumes: [public-files:/var/www/html/storage:ro]
+    depends_on:
+      php: {condition: service_healthy}
+      reverb: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health/ready"]
+
+volumes:
+  database:
+  cache:
+  private-files:
+  public-files:
+
+networks:
+  private:
+    internal: true
+  gateway:

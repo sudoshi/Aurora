@@ -28,13 +28,14 @@ class UserController extends Controller
 
         $query = User::with('roles')
             ->addSelect(['users.*', 'last_active_at' => $lastActiveSubquery])
-            ->when($request->search, fn ($q, $s) => $q->where('users.name', 'ilike', "%{$s}%")
-                ->orWhere('users.email', 'ilike', "%{$s}%"))
+            ->withCasts(['last_active_at' => 'datetime'])
+            ->when($request->search, fn ($q, $s) => $q->where(fn ($names) => $names
+                ->where('users.name', 'ilike', "%{$s}%")->orWhere('users.email', 'ilike', "%{$s}%")))
             ->when($request->role, fn ($q, $r) => $q->role($r))
             ->orderBy($sortBy, $sortDir);
 
         return response()->json(
-            $query->paginate($request->per_page ?? 25)->through(fn ($user) => $this->formatUser($user))
+            $query->paginate(max(1, min(100, $request->integer('per_page', 25))))->through(fn ($user) => $this->formatUser($user))
         );
     }
 
@@ -56,12 +57,16 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
             'send_temp_password' => 'boolean',
-            'password' => ['nullable', Password::min(8)->mixedCase()->numbers()],
+            'password' => ['required_if:send_temp_password,false', 'nullable', Password::min(8)->mixedCase()->numbers()],
             'roles' => 'array',
             'roles.*' => 'string|exists:roles,name',
         ]);
 
+        $this->authorizeAccountChange($request, null, $validated['roles'] ?? []);
         $sendTemp = $validated['send_temp_password'] ?? true;
+        if ($sendTemp && config('beta.synthetic')) {
+            return response()->json(['message' => 'Email is disabled in the synthetic beta. Assign an initial password for this test account.'], 422);
+        }
         $plainPassword = $sendTemp
             ? $this->generateTempPassword()
             : $validated['password'];
@@ -70,7 +75,7 @@ class UserController extends Controller
             'name' => $validated['name'],
             'email' => strtolower($validated['email']),
             'password' => Hash::make($plainPassword),
-            'must_change_password' => $sendTemp,
+            'must_change_password' => $sendTemp || config('beta.synthetic'),
         ]);
 
         if (! empty($validated['roles'])) {
@@ -81,7 +86,7 @@ class UserController extends Controller
             // Send temp password via Resend API
             try {
                 Http::withHeaders([
-                    'Authorization' => 'Bearer '.config('services.resend.key'),
+                    'Authorization' => 'Bearer '.(config('services.resend.api_key') ?: config('services.resend.key')),
                     'Content-Type' => 'application/json',
                 ])->post('https://api.resend.com/emails', [
                     'from' => 'Aurora <noreply@acumenus.net>',
@@ -104,13 +109,12 @@ class UserController extends Controller
     private function formatUser(User $user): array
     {
         $lastActive = $user->last_active_at ?? $user->last_login_at ?? null;
-        $isActive = $lastActive !== null && $lastActive >= now()->subDays(30);
 
         return [
             ...$user->toArray(),
             'roles' => $user->getRoleNames(),
             'last_active_at' => $lastActive?->toIso8601String(),
-            'is_active' => $isActive,
+            'is_active' => $user->is_active,
         ];
     }
 
@@ -137,11 +141,13 @@ class UserController extends Controller
             'roles.*' => 'string|exists:roles,name',
         ]);
 
+        $this->authorizeAccountChange($request, $user, $validated['roles'] ?? []);
         if (isset($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
+            if (config('beta.synthetic') && ! $user->isSuperuser()) {
+                $validated['must_change_password'] = true;
+            }
         }
-
-        $user->update(array_filter($validated, fn ($v, $k) => $k !== 'roles', ARRAY_FILTER_USE_BOTH));
 
         if (array_key_exists('roles', $validated)) {
             // Prevent removing super-admin from the last super-admin account.
@@ -155,11 +161,25 @@ class UserController extends Controller
             $user->syncRoles($validated['roles']);
         }
 
+        $user->update(array_diff_key($validated, ['roles' => null]));
+        if (isset($validated['password']) && config('beta.synthetic')) {
+            $user->tokens()->delete();
+        }
+
         return response()->json($this->formatUser($user->load('roles')));
     }
 
-    public function destroy(User $user): JsonResponse
+    private function authorizeAccountChange(Request $request, ?User $target, array $roles = []): void
     {
+        if (! $request->user()->hasRole('super-admin')
+            && ($target?->hasRole('super-admin') || in_array('super-admin', $roles, true))) {
+            abort(403, 'Only a super-admin can manage super-admin accounts.');
+        }
+    }
+
+    public function destroy(Request $request, User $user): JsonResponse
+    {
+        $this->authorizeAccountChange($request, $user);
         // Prevent deleting the last super-admin.
         if ($user->hasRole('super-admin')) {
             $remaining = User::role('super-admin')->where('id', '!=', $user->id)->count();
@@ -182,6 +202,7 @@ class UserController extends Controller
             'roles.*' => 'string|exists:roles,name',
         ]);
 
+        $this->authorizeAccountChange($request, $user, $validated['roles']);
         if ($user->hasRole('super-admin') && ! in_array('super-admin', $validated['roles'])) {
             $remaining = User::role('super-admin')->where('id', '!=', $user->id)->count();
             if ($remaining === 0) {

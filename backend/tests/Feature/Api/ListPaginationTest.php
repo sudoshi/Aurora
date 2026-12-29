@@ -3,13 +3,14 @@
 use App\Models\Clinical\GeneDrugInteraction;
 use App\Models\Clinical\KbChangeAlert;
 use App\Models\User;
+use Database\Seeders\SuperuserSeeder;
 
 /**
  * W11-T03: proves previously-unbounded list endpoints now cap their result sets,
  * so no single request can materialize an entire growable clinical table.
  */
 beforeEach(function () {
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
     $this->user = User::where('email', 'admin@acumenus.net')->first();
 });
 

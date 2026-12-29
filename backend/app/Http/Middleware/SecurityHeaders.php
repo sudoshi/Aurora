@@ -26,13 +26,25 @@ class SecurityHeaders
 
         // Content Security Policy
         if (app()->environment('local')) {
+            // Artisan serves the SPA on a different port from the local socket.
+            // Only add the explicitly configured loopback Reverb destination.
+            $connect = "connect-src 'self' ws://localhost:5173 wss://localhost:5173 http://localhost:5173";
+            $socket = config('broadcasting.connections.reverb.options');
+            $host = $socket['host'] ?? null;
+            $port = (int) ($socket['port'] ?? 0);
+            if (config('broadcasting.default') === 'reverb'
+                && in_array($host, ['127.0.0.1', 'localhost'], true)
+                && $port > 0 && $port <= 65535) {
+                $scheme = ($socket['scheme'] ?? 'https') === 'https' ? 'wss' : 'ws';
+                $connect .= " {$scheme}://{$host}:{$port}";
+            }
             $csp = implode('; ', [
                 "default-src 'self'",
                 "script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:5173",
                 "style-src 'self' 'unsafe-inline'",
                 "img-src 'self' data: blob:",
                 "font-src 'self'",
-                "connect-src 'self' ws://localhost:5173 wss://localhost:5173 http://localhost:5173",
+                $connect,
                 "frame-src 'self'",
                 "object-src 'none'",
                 "base-uri 'self'",

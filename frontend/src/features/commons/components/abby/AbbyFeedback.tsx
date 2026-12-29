@@ -23,16 +23,27 @@ export default function AbbyFeedback({
   );
   const [comment, setComment] = useState(existingFeedback?.comment ?? "");
   const [showNegativeForm, setShowNegativeForm] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(!!existingFeedback);
+  const [error, setError] = useState<string | null>(null);
 
-  const handlePositive = useCallback(() => {
-    setRating("helpful");
+  const handlePositive = useCallback(async () => {
+    setSubmitting(true);
+    setError(null);
     setShowNegativeForm(false);
-    setSubmitted(true);
-    onSubmit({ message_id: messageId, rating: "helpful" });
+    try {
+      await onSubmit({ message_id: messageId, rating: "helpful" });
+      setRating("helpful");
+      setSubmitted(true);
+    } catch {
+      setError("Failed to save feedback. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }, [messageId, onSubmit]);
 
   const handleNegative = useCallback(() => {
+    setError(null);
     setRating("not_helpful");
     setShowNegativeForm(true);
   }, []);
@@ -43,40 +54,50 @@ export default function AbbyFeedback({
     );
   }, []);
 
-  const handleNegativeSubmit = useCallback(() => {
-    setSubmitted(true);
-    setShowNegativeForm(false);
-    onSubmit({
-      message_id: messageId,
-      rating: "not_helpful",
-      categories: selectedCategories.length ? selectedCategories : undefined,
-      comment: comment.trim() || undefined,
-    });
+  const handleNegativeSubmit = useCallback(async () => {
+    setSubmitting(true);
+    setError(null);
+    try {
+      await onSubmit({
+        message_id: messageId,
+        rating: "not_helpful",
+        categories: selectedCategories.length ? selectedCategories : undefined,
+        comment: comment.trim() || undefined,
+      });
+      setSubmitted(true);
+      setShowNegativeForm(false);
+    } catch {
+      setError("Failed to save feedback. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }, [messageId, selectedCategories, comment, onSubmit]);
 
   return (
     <div className="mt-2.5 pt-2.5 border-t border-border">
       <div className="flex items-center gap-2">
         <button
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] border transition-all duration-150 cursor-pointer ${
+          type="button"
+          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] border transition-all duration-150 cursor-pointer disabled:opacity-50 ${
             rating === "helpful"
               ? "bg-emerald-500/15 text-emerald-400 border-transparent"
               : "bg-transparent text-muted-foreground border-border hover:bg-muted"
           }`}
-          onClick={handlePositive}
-          disabled={submitted && rating === "helpful"}
+          onClick={() => void handlePositive()}
+          disabled={submitting || (submitted && rating === "helpful")}
         >
           Helpful
         </button>
 
         <button
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] border transition-all duration-150 cursor-pointer ${
+          type="button"
+          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] border transition-all duration-150 cursor-pointer disabled:opacity-50 ${
             rating === "not_helpful"
               ? "bg-red-500/15 text-red-400 border-transparent"
               : "bg-transparent text-muted-foreground border-border hover:bg-muted"
           }`}
           onClick={handleNegative}
-          disabled={submitted}
+          disabled={submitting || submitted}
         >
           Not helpful
         </button>
@@ -88,6 +109,12 @@ export default function AbbyFeedback({
         )}
       </div>
 
+      {error && (
+        <p role="alert" className="mt-1.5 text-xs text-[var(--critical-light)]">
+          {error}
+        </p>
+      )}
+
       {showNegativeForm && !submitted && (
         <div className="mt-2.5 p-3 bg-muted/50 rounded-lg">
           <p className="text-[11px] text-muted-foreground mb-2">
@@ -97,6 +124,7 @@ export default function AbbyFeedback({
           <div className="flex flex-wrap gap-1.5 mb-3">
             {FEEDBACK_CATEGORIES.map(({ value, label }) => (
               <button
+                type="button"
                 key={value}
                 className={`px-2 py-0.5 rounded text-[10px] border transition-all duration-150 cursor-pointer ${
                   selectedCategories.includes(value)
@@ -117,13 +145,15 @@ export default function AbbyFeedback({
               onChange={(e) => setComment(e.target.value)}
               placeholder="Optional: add a note..."
               className="flex-1 h-8 px-2.5 text-[11px] bg-card border border-border rounded text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40"
-              onKeyDown={(e) => e.key === "Enter" && handleNegativeSubmit()}
+              onKeyDown={(e) => e.key === "Enter" && void handleNegativeSubmit()}
             />
             <button
-              className="h-8 px-3 text-[11px] font-medium bg-foreground text-background rounded hover:bg-foreground/80 transition-colors duration-150 cursor-pointer"
-              onClick={handleNegativeSubmit}
+              type="button"
+              disabled={submitting}
+              className="h-8 px-3 text-[11px] font-medium bg-foreground text-background rounded hover:bg-foreground/80 transition-colors duration-150 cursor-pointer disabled:opacity-50"
+              onClick={() => void handleNegativeSubmit()}
             >
-              Submit
+              {submitting ? "Saving..." : "Submit"}
             </button>
           </div>
         </div>

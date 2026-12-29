@@ -29,10 +29,13 @@ class ObjectReferenceController extends Controller
     /**
      * Get all messages that reference a specific object.
      */
-    public function discussions(string $type, int $id): JsonResponse
+    public function discussions(Request $request, string $type, int $id): JsonResponse
     {
         $refs = ObjectReference::where('referenceable_type', $type)
             ->where('referenceable_id', $id)
+            ->whereHas('message', fn ($m) => $m
+                ->whereNull('deleted_at')
+                ->whereHas('channel', fn ($c) => $c->visibleTo($request->user())))
             ->with(['message.user:id,name', 'message.channel:id,slug'])
             ->orderByDesc('created_at')
             ->limit(50)

@@ -1,4 +1,7 @@
-"""Compute outcome trajectory sub-scores from patient clinical data."""
+"""Compute outcome trajectory sub-scores from patient clinical data.
+
+A sub-score that the data cannot support is None and is left out of the composite.
+"""
 
 import logging
 from typing import Any
@@ -17,6 +20,9 @@ OUTCOME_WEIGHTS: dict[str, float] = {
     "disease_stability": 0.15,
     "care_intensity": 0.15,
 }
+
+# Other categories, such as NE (not evaluable), carry no response.
+RECIST_SCORES: dict[str, float] = {"CR": 1.0, "PR": 0.75, "SD": 0.5, "PD": 0.0}
 
 
 def compute_outcome(patient_id: int) -> dict[str, float | None]:
@@ -54,41 +60,31 @@ def compute_outcome(patient_id: int) -> dict[str, float | None]:
 
 
 def _tumor_response(session: Any, patient_id: int) -> float | None:
-    """RECIST category + volume change adjustment. Clamp to [0, 1]."""
+    """Best confirmed RECIST response. Unreviewed computed rows are excluded.
+
+    Lesion sizes in ``imaging_measurements`` are not a response. Turning them into one is
+    the job of the response assessment, so without an assessment there is no score.
+    """
     result = session.execute(
         text("""
-            SELECT im.measurement_type, im.value_numeric,
-                   iseg.volume_mm3
-            FROM clinical.imaging_studies ist
-            LEFT JOIN clinical.imaging_measurements im ON im.imaging_study_id = ist.id
-            LEFT JOIN clinical.imaging_segmentations iseg ON iseg.imaging_study_id = ist.id
-            WHERE ist.patient_id = :pid
-            ORDER BY ist.study_date DESC
+            SELECT response_category
+            FROM clinical.imaging_response_assessments
+            WHERE patient_id = :pid AND is_confirmed = TRUE AND assessed_by IS NOT NULL
+              AND source_type = 'manual'
+              AND LOWER(TRIM(criteria_type)) IN ('recist', 'recist 1.1', 'recist1.1')
         """),
         {"pid": patient_id},
     )
-    rows = result.fetchall()
-    if not rows:
-        return None
-
-    # Simple RECIST mapping — find best response
-    recist_map = {"CR": 1.0, "PR": 0.75, "SD": 0.5, "PD": 0.0}
-    best = 0.0
-    for row in rows:
-        if row.measurement_type == "RECIST" and row.value_numeric is not None:
-            # Map string-like values
-            for key, val in recist_map.items():
-                if val > best:
-                    best = val
-
-    return round(max(0.0, min(1.0, best)), 4)
+    categories = [row.response_category.strip().upper() for row in result.fetchall()]
+    recorded = [RECIST_SCORES[c] for c in categories if c in RECIST_SCORES]
+    return max(recorded, default=None)
 
 
 def _treatment_tolerance(session: Any, patient_id: int) -> float | None:
     """Drug era completion ratio."""
     result = session.execute(
         text("""
-            SELECT drug_name, era_start, era_end, gap_days
+            SELECT era_start, era_end
             FROM clinical.drug_eras
             WHERE patient_id = :pid AND era_start IS NOT NULL
         """),
@@ -100,7 +96,8 @@ def _treatment_tolerance(session: Any, patient_id: int) -> float | None:
 
     completion_ratios = []
     for era in eras:
-        if era.era_start and era.era_end:
+        # An era that ends before it starts is a data error, not poor tolerance
+        if era.era_end and era.era_end >= era.era_start:
             days = (era.era_end - era.era_start).days
             # Simple heuristic: longer era = better tolerance
             completion_ratios.append(min(days / 180.0, 1.0))
@@ -118,7 +115,7 @@ def _lab_trajectory(session: Any, patient_id: int) -> float | None:
             SELECT measurement_name, value_numeric, reference_range_low, reference_range_high
             FROM clinical.measurements
             WHERE patient_id = :pid AND value_numeric IS NOT NULL
-            ORDER BY measured_at DESC
+            ORDER BY measured_at DESC NULLS LAST
             LIMIT 20
         """),
         {"pid": patient_id},
@@ -136,7 +133,7 @@ def _lab_trajectory(session: Any, patient_id: int) -> float | None:
                 in_range += 1
 
     if total == 0:
-        return 0.5  # no reference ranges available
+        return None  # no reference ranges available
 
     return round(in_range / total, 4)
 
@@ -186,6 +183,10 @@ def _care_intensity(session: Any, patient_id: int) -> float | None:
     emergency = type_counts.get("emergency", 0)
     inpatient = type_counts.get("inpatient", 0)
     outpatient = type_counts.get("outpatient", 0)
+
+    # Without a visit type that has a weight there is no intensity to measure
+    if emergency + inpatient + outpatient == 0:
+        return None
 
     # Weighted intensity score (higher = more intensive care)
     intensity = emergency * 3 + inpatient * 2 + outpatient * 0.5

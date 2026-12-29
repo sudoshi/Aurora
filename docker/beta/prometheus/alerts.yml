@@ -1,0 +1,51 @@
+groups:
+  - name: aurora
+    interval: 1m
+    rules:
+      - alert: AuroraServiceUnavailable
+        expr: up{job=~"aurora-(api|ai)"} == 0 or aurora_dependency_up == 0 or aurora_heartbeat_up == 0
+        for: 2m
+        labels: { severity: critical, owner: operations }
+        annotations: { summary: "A monitored Aurora service, dependency or heartbeat is down" }
+
+      - alert: AuroraQueueBacklog
+        expr: aurora_queue_pending_jobs > 50
+        for: 10m
+        labels: { severity: warning, owner: operations }
+        annotations: { summary: "More than 50 jobs remain in the queue" }
+
+      - alert: AuroraQueueTelemetryMissing
+        expr: aurora_queue_pending_jobs < 0 or aurora_failed_jobs < 0 or aurora_metrics_store_up == 0
+        for: 3m
+        labels: { severity: warning, owner: operations }
+        annotations: { summary: "Job counts or request metrics cannot be collected" }
+
+      - alert: AuroraJobFailure
+        expr: increase(aurora_jobs_failed_total[5m]) > 0
+        labels: { severity: warning, owner: operations }
+        annotations: { summary: "A job reached its last attempt in the past five minutes" }
+
+      - alert: AuroraReferenceStale
+        # Enable only for sources that operators expect to update on this installation.
+        expr: aurora_sync_fresh{profile="connected"} == 0
+        for: 30m
+        labels: { severity: warning, owner: data }
+        annotations: { summary: "A configured reference or imaging index is overdue or failed" }
+
+      - alert: AuroraServerErrors
+        expr: |
+          (
+            sum by (job, instance) (rate(aurora_http_requests_total{status="5xx"}[5m]))
+            / sum by (job, instance) (rate(aurora_http_requests_total[5m])) > 0.05
+          )
+          and
+          sum by (job, instance) (increase(aurora_http_requests_total[5m])) >= 20
+        for: 5m
+        labels: { severity: critical, owner: operations }
+        annotations: { summary: "More than 5% of API responses are server errors" }
+
+      - alert: AuroraReverbUnavailable
+        expr: aurora_reverb_up == 0
+        for: 2m
+        labels: { severity: warning, owner: operations }
+        annotations: { summary: "The configured Reverb listener is unreachable" }

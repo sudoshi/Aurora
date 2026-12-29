@@ -7,6 +7,7 @@ use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\KbChangeAlert;
 use App\Models\PatientTask;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -20,8 +21,14 @@ class GeneValidityReanalysisService
 {
     public function __construct(private ClinGenGdvService $gdv) {}
 
+    /**
+     * Downloads current curations first; if that fails, nothing is compared or changed.
+     *
+     * @throws GeneValidityRefreshException
+     */
     public function run(): int
     {
+        $curations = $this->currentByGene($this->gdv->refresh());
         $alerts = 0;
 
         $genes = GenomicVariant::whereNotNull('patient_id')
@@ -30,12 +37,33 @@ class GeneValidityReanalysisService
             ->pluck('gene');
 
         foreach ($genes as $gene) {
-            foreach ($this->gdv->byGene($gene) as $curation) {
+            foreach ($curations[strtoupper($gene)] ?? [] as $curation) {
                 $alerts += $this->evaluateCuration($gene, $curation);
             }
         }
 
         return $alerts;
+    }
+
+    /**
+     * One curation per gene and disease, which is all the baseline table can hold.
+     * ClinGen may list a pair more than once: comparing each row in turn against one
+     * baseline would report a change on every run. The latest curation of each mode
+     * of inheritance counts, and the strongest of those represents the pair.
+     *
+     * @param  list<array<string, string>>  $rows
+     * @return array<string, list<array<string, string>>>
+     */
+    private function currentByGene(array $rows): array
+    {
+        return collect($rows)
+            ->sortByDesc('classification_date')
+            ->unique(fn (array $row) => implode('|', [strtoupper($row['gene_symbol']), $row['disease_label'], $row['moi']]))
+            ->sortByDesc(fn (array $row) => GeneValidityClassification::rank($row['classification']))
+            ->unique(fn (array $row) => strtoupper($row['gene_symbol']).'|'.$row['disease_label'])
+            ->groupBy(fn (array $row) => strtoupper($row['gene_symbol']))
+            ->map(fn ($group) => $group->values()->all())
+            ->all();
     }
 
     /**
@@ -57,7 +85,7 @@ class GeneValidityReanalysisService
         try {
             $rawDate = $curation['classification_date'] ?? null;
             if ($rawDate !== null && $rawDate !== '') {
-                $classificationDate = \Illuminate\Support\Carbon::parse($rawDate);
+                $classificationDate = Carbon::parse($rawDate);
             }
         } catch (\Throwable $e) {
             Log::warning('GeneValidityReanalysisService: failed to parse classification_date', [
@@ -122,6 +150,8 @@ class GeneValidityReanalysisService
                 $baseline,
                 $curation['classification'],
                 $patientId,
+                // Without the date, a change that recurs after being reversed is never reported.
+                $curation['classification_date'],
             ]));
 
             if (KbChangeAlert::where('delta_hash', $deltaHash)->exists()) {

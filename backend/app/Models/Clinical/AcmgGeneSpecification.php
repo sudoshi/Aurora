@@ -4,6 +4,9 @@ namespace App\Models\Clinical;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property array<string, array<string, mixed>>|null $criteria_overrides
+ */
 class AcmgGeneSpecification extends Model
 {
     protected $table = 'clinical.acmg_gene_specifications';

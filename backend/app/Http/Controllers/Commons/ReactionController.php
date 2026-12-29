@@ -57,19 +57,6 @@ class ReactionController extends Controller
             $action,
         ))->toOthers();
 
-        // Return updated reaction summary for this message
-        $reactions = Reaction::where('message_id', $message->id)
-            ->selectRaw('emoji, COUNT(*) as count')
-            ->groupBy('emoji')
-            ->get()
-            ->mapWithKeys(fn ($r) => [$r->emoji => [
-                'count' => $r->count,
-                'reacted' => Reaction::where('message_id', $message->id)
-                    ->where('user_id', $user->id)
-                    ->where('emoji', $r->emoji)
-                    ->exists(),
-            ]]);
-
-        return response()->json(['data' => $reactions]);
+        return response()->json(['data' => (object) $message->reactionSummary($user->id)]);
     }
 }

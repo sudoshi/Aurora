@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useSessions, useCreateSession } from "../hooks/useSessions";
 import { SessionForm } from "../components/SessionForm";
 import type { Session, SessionFilters, CreateSessionData, UpdateSessionData } from "../types/session";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 // ── Color maps ───────────────────────────────────────────────────────────────
 
@@ -30,8 +31,8 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
 
 function SessionCard({ session }: { session: Session }) {
   const navigate = useNavigate();
-  const typeCfg = TYPE_COLORS[session.session_type] ?? { bg: "#2A2A6020", text: "#7A8298" };
-  const statusCfg = STATUS_COLORS[session.status] ?? { bg: "#2A2A6020", text: "#7A8298" };
+  const typeCfg = TYPE_COLORS[session.session_type] ?? { bg: "#2A2A6020", text: "#9AA3BA" };
+  const statusCfg = STATUS_COLORS[session.status] ?? { bg: "#2A2A6020", text: "#9AA3BA" };
 
   const scheduledDate = new Date(session.scheduled_at);
   const dateStr = scheduledDate.toLocaleDateString("en-US", {
@@ -89,27 +90,27 @@ function SessionCard({ session }: { session: Session }) {
       {/* Bottom row */}
       <div className="flex items-center justify-between border-t border-[#16163A] pt-3">
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1 text-[10px] text-[#4A5068]">
+          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
             <Calendar size={10} />
             <span className="font-['IBM_Plex_Mono',monospace]">{dateStr}</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[10px] text-[#4A5068]">
+          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
             <Clock size={10} />
             <span className="font-['IBM_Plex_Mono',monospace]">{timeStr}</span>
           </span>
-          <span className="text-[10px] text-[#4A5068]">
+          <span className="text-[10px] text-[var(--text-muted)]">
             ({session.duration_minutes}m)
           </span>
         </div>
         <div className="flex items-center gap-3">
           {caseCount > 0 && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[#4A5068]">
+            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
               <Briefcase size={10} />
               {caseCount} case{caseCount !== 1 ? "s" : ""}
             </span>
           )}
           {participantCount > 0 && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[#4A5068]">
+            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
               <Users size={10} />
               {participantCount}
             </span>
@@ -127,7 +128,7 @@ export default function SessionListPage() {
   const [showForm, setShowForm] = useState(false);
   const [showPast, setShowPast] = useState(false);
 
-  const { data, isLoading } = useSessions(filters);
+  const { data, isLoading, isError, isFetching, refetch } = useSessions(filters);
   const createSession = useCreateSession();
 
   const sessions = data?.data ?? [];
@@ -167,9 +168,16 @@ export default function SessionListPage() {
 
       {/* Loading */}
       {isLoading ? (
-        <div className="flex items-center justify-center py-16">
-          <Loader2 size={24} className="animate-spin text-[#4A5068]" />
+        <div className="flex items-center justify-center gap-2 py-16 text-sm text-[var(--text-muted)]">
+          <Loader2 size={24} className="animate-spin text-[var(--text-muted)]" aria-hidden="true" />
+          <span>Loading sessions...</span>
         </div>
+      ) : isError ? (
+        <QueryErrorState
+          message="Unable to load review sessions. Please try again."
+          onRetry={() => void refetch()}
+          isRetrying={isFetching}
+        />
       ) : sessions.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-16">
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#16163A]">
@@ -194,7 +202,7 @@ export default function SessionListPage() {
           <div>
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
               Upcoming &amp; Live
-              <span className="ml-2 font-['IBM_Plex_Mono',monospace] text-[#4A5068]">
+              <span className="ml-2 font-['IBM_Plex_Mono',monospace] text-[var(--text-muted)]">
                 ({upcoming.length})
               </span>
             </h2>
@@ -205,7 +213,7 @@ export default function SessionListPage() {
                 ))}
               </div>
             ) : (
-              <p className="rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-8 text-center text-sm text-[#4A5068]">
+              <p className="rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-8 text-center text-sm text-[var(--text-muted)]">
                 No upcoming sessions
               </p>
             )}
@@ -220,7 +228,7 @@ export default function SessionListPage() {
                 className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#7A8298] transition-colors hover:text-[#B4BAC8]"
               >
                 Past Sessions
-                <span className="font-['IBM_Plex_Mono',monospace] text-[#4A5068]">
+                <span className="font-['IBM_Plex_Mono',monospace] text-[var(--text-muted)]">
                   ({past.length})
                 </span>
                 {showPast ? <ChevronUp size={12} /> : <ChevronDown size={12} />}

@@ -8,12 +8,13 @@ interface DimensionBarProps {
 }
 
 export function DimensionBar({ label, value, color, className }: DimensionBarProps) {
-  const percent = value !== null ? Math.round(value * 100) : 0;
-  const hasValue = value !== null;
+  const hasValue = typeof value === "number" && Number.isFinite(value);
+  const clamped = hasValue ? Math.min(1, Math.max(0, value)) : 0;
+  const percent = hasValue ? Math.round(clamped * 100) : 0;
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
-      <span className="text-xs text-[#7A8298] w-20 shrink-0 truncate">{label}</span>
+      <span className="text-xs text-[var(--text-muted)] w-20 shrink-0 truncate">{label}</span>
       <div className="flex-1 h-2 rounded-full bg-[#1C1C48] overflow-hidden">
         {hasValue && (
           <div
@@ -22,7 +23,10 @@ export function DimensionBar({ label, value, color, className }: DimensionBarPro
           />
         )}
       </div>
-      <span className="text-xs font-mono w-10 text-right" style={{ color: hasValue ? color : "#7A8298" }}>
+      <span
+        className="text-xs font-mono w-10 text-right"
+        style={{ color: hasValue ? color : "#9AA3BA" }}
+      >
         {hasValue ? `${percent}%` : "N/A"}
       </span>
     </div>

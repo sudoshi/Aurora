@@ -44,7 +44,7 @@ async def trial_match_endpoint(request: TrialMatchRequest) -> TrialMatchResponse
             suggestions=suggestions,
         )
     except Exception as exc:
-        logger.error("Trial matching failed: %s", exc)
+        logger.error("Trial matching failed (%s)", type(exc).__name__)
         return TrialMatchResponse(
             patient_id=request.patient_id,
             suggestions=[],
@@ -66,7 +66,7 @@ async def guideline_check_endpoint(
         )
         return GuidelineCheckResponse(result=result)
     except Exception as exc:
-        logger.error("Guideline check failed: %s", exc)
+        logger.error("Guideline check failed (%s)", type(exc).__name__)
         return GuidelineCheckResponse(
             error=f"Guideline checker service unavailable: {type(exc).__name__}",
             ai_status=AI_STATUS_DEGRADED,
@@ -85,7 +85,7 @@ async def drug_interaction_endpoint(
         )
         return DrugInteractionResponse(interactions=interactions)
     except Exception as exc:
-        logger.error("Drug interaction check failed: %s", exc)
+        logger.error("Drug interaction check failed (%s)", type(exc).__name__)
         return DrugInteractionResponse(
             interactions=[],
             error=f"Drug interaction service unavailable: {type(exc).__name__}",
@@ -106,7 +106,7 @@ async def variant_interpret_endpoint(
         )
         return VariantInterpretResponse(interpretation=interpretation)
     except Exception as exc:
-        logger.error("Variant interpretation failed: %s", exc)
+        logger.error("Variant interpretation failed (%s)", type(exc).__name__)
         return VariantInterpretResponse(
             error=f"Variant interpreter service unavailable: {type(exc).__name__}",
             ai_status=AI_STATUS_DEGRADED,
@@ -122,7 +122,7 @@ async def prognosis_endpoint(
         scores = await calculate_scores(request.patient_data)
         return PrognosticScoreResponse(scores=scores)
     except Exception as exc:
-        logger.error("Prognostic scoring failed: %s", exc)
+        logger.error("Prognostic scoring failed (%s)", type(exc).__name__)
         return PrognosticScoreResponse(
             scores=[],
             error=f"Prognostic scorer service unavailable: {type(exc).__name__}",
@@ -142,7 +142,7 @@ async def rare_disease_endpoint(
         )
         return RareDiseaseMatchResponse(matches=matches)
     except Exception as exc:
-        logger.error("Rare disease matching failed: %s", exc)
+        logger.error("Rare disease matching failed (%s)", type(exc).__name__)
         return RareDiseaseMatchResponse(
             matches=[],
             error=f"Rare disease matcher service unavailable: {type(exc).__name__}",
@@ -158,8 +158,8 @@ async def genomic_briefing_endpoint(
     try:
         return await generate_briefing(request)
     except Exception as exc:
-        logger.error("Genomic briefing failed: %s", exc)
+        logger.error("Genomic briefing failed (%s)", type(exc).__name__)
         return GenomicBriefingResponse(
-            error=f"Genomic briefing service unavailable: {type(exc).__name__}",
+            error="Genomic briefing service unavailable.",
             ai_status=AI_STATUS_DEGRADED,
         )

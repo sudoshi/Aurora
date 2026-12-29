@@ -3,6 +3,7 @@ import { Bot, ChevronDown, ChevronUp, Eye, EyeOff, Loader2, Radio } from "lucide
 import { Panel } from "@/components/ui/Panel";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { isSyntheticBeta } from "@/lib/syntheticBeta";
 import type { AiProviderSetting } from "../api/adminApi";
 import {
   useActivateAiProvider,
@@ -89,7 +90,13 @@ interface TestResult {
   details?: Record<string, unknown>;
 }
 
-function ProviderCard({ provider }: { provider: AiProviderSetting }) {
+function ProviderCard({
+  provider,
+  readOnly = false,
+}: {
+  provider: AiProviderSetting;
+  readOnly?: boolean;
+}) {
   const meta = PROVIDER_META[provider.provider_type] ?? {
     region: "US" as const,
     regionBadge: "info" as const,
@@ -118,6 +125,7 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
   const testMutation = useTestAiProvider();
 
   function handleSave() {
+    if (readOnly) return;
     const settings: Record<string, string> = {};
     if (meta.hasApiKey) settings.api_key = apiKey;
     if (meta.hasBaseUrl) settings.base_url = baseUrl;
@@ -129,6 +137,7 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
   }
 
   function handleTest() {
+    if (readOnly) return;
     setTestResult(null);
     testMutation.mutate(provider.provider_type, {
       onSuccess: (r) => setTestResult(r),
@@ -161,16 +170,19 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
 
         {/* Enable toggle */}
         <label
-          className="relative inline-flex cursor-pointer items-center"
+          className={`relative inline-flex items-center ${readOnly ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
           onClick={(e) => e.stopPropagation()}
         >
           <input
             type="checkbox"
+            aria-label={`Enable ${provider.display_name}`}
             className="peer sr-only"
             checked={provider.is_enabled}
-            onChange={(e) =>
-              toggleMutation.mutate({ type: provider.provider_type, enabled: e.target.checked })
-            }
+            disabled={readOnly}
+            onChange={(e) => {
+              if (readOnly) return;
+              toggleMutation.mutate({ type: provider.provider_type, enabled: e.target.checked });
+            }}
           />
           <div className="peer h-5 w-9 rounded-full bg-[#2A2A60] after:absolute after:left-[2px] after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#2DD4BF] peer-checked:after:translate-x-4" />
           <span className="ml-2 text-sm text-[#7A8298]">
@@ -194,9 +206,12 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
               <label className="mb-1 block text-sm font-medium text-[#E8ECF4]">Model</label>
               {meta.models.length > 0 ? (
                 <select
-                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+                  aria-label={`${provider.display_name} model`}
+                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] disabled:opacity-60 disabled:cursor-not-allowed"
                   value={model}
+                  disabled={readOnly}
                   onChange={(e) => {
+                    if (readOnly) return;
                     setModel(e.target.value);
                     setDirty(true);
                   }}
@@ -208,9 +223,13 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
               ) : (
                 <input
                   type="text"
-                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+                  aria-label={`${provider.display_name} model`}
+                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] disabled:opacity-60 disabled:cursor-not-allowed"
                   value={model}
+                  readOnly={readOnly}
+                  disabled={readOnly}
                   onChange={(e) => {
+                    if (readOnly) return;
                     setModel(e.target.value);
                     setDirty(true);
                   }}
@@ -225,23 +244,30 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
                 <label className="mb-1 block text-sm font-medium text-[#E8ECF4]">API Key</label>
                 <div className="relative">
                   <input
-                    type={showKey ? "text" : "password"}
-                    className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 pr-10 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+                    type={showKey && !readOnly ? "text" : "password"}
+                    aria-label={`${provider.display_name} API key`}
+                    className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 pr-10 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] disabled:opacity-60 disabled:cursor-not-allowed"
                     value={apiKey}
+                    readOnly={readOnly}
+                    disabled={readOnly}
                     onChange={(e) => {
+                      if (readOnly) return;
                       setApiKey(e.target.value);
                       setDirty(true);
                     }}
                     placeholder="sk-..."
                     autoComplete="off"
                   />
-                  <button
-                    type="button"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#7A8298] hover:text-[#E8ECF4]"
-                    onClick={() => setShowKey((v) => !v)}
-                  >
-                    {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
+                  {!readOnly && (
+                    <button
+                      type="button"
+                      aria-label={showKey ? "Hide API key" : "Show API key"}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#7A8298] hover:text-[#E8ECF4]"
+                      onClick={() => setShowKey((v) => !v)}
+                    >
+                      {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -253,9 +279,13 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
                 </label>
                 <input
                   type="text"
-                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+                  aria-label={`${provider.display_name} base URL`}
+                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] disabled:opacity-60 disabled:cursor-not-allowed"
                   value={baseUrl}
+                  readOnly={readOnly}
+                  disabled={readOnly}
                   onChange={(e) => {
+                    if (readOnly) return;
                     setBaseUrl(e.target.value);
                     setDirty(true);
                   }}
@@ -283,21 +313,24 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
             <Button
               variant="secondary"
               size="sm"
-              onClick={() => activateMutation.mutate(provider.provider_type)}
-              disabled={provider.is_active || activateMutation.isPending}
+              onClick={() => {
+                if (readOnly) return;
+                activateMutation.mutate(provider.provider_type);
+              }}
+              disabled={readOnly || provider.is_active || activateMutation.isPending}
             >
               <Radio className="h-3.5 w-3.5 mr-1" />
               {provider.is_active ? "Currently Active" : "Set as Active"}
             </Button>
 
-            {dirty && (
+            {dirty && !readOnly && (
               <Button variant="primary" size="sm" onClick={handleSave} disabled={isSaving}>
                 {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" />}
                 Save
               </Button>
             )}
 
-            <Button variant="secondary" size="sm" onClick={handleTest} disabled={isTesting}>
+            <Button variant="secondary" size="sm" onClick={handleTest} disabled={readOnly || isTesting}>
               {isTesting && <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" />}
               Test Connection
             </Button>
@@ -312,6 +345,7 @@ function ProviderCard({ provider }: { provider: AiProviderSetting }) {
 
 export default function AiProvidersPage() {
   const { data: providers, isLoading } = useAiProviders();
+  const syntheticBeta = isSyntheticBeta();
 
   const activeProvider = providers?.find((p) => p.is_active);
 
@@ -324,6 +358,15 @@ export default function AiProvidersPage() {
           stored encrypted.
         </p>
       </div>
+
+      {syntheticBeta && (
+        <div
+          role="note"
+          className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+        >
+          Offline synthetic beta: AI provider configuration is read-only. Editing, enabling/disabling, activating, and connection testing are disabled.
+        </div>
+      )}
 
       {/* Active provider banner */}
       {activeProvider && (
@@ -352,7 +395,7 @@ export default function AiProvidersPage() {
       ) : (
         <div className="space-y-3">
           {(providers ?? []).map((p) => (
-            <ProviderCard key={p.provider_type} provider={p} />
+            <ProviderCard key={p.provider_type} provider={p} readOnly={syntheticBeta} />
           ))}
         </div>
       )}

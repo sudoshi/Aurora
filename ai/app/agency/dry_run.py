@@ -57,7 +57,7 @@ TOOL_DESCRIPTIONS: dict[str, Any] = {
     },
     "team_add_member": lambda step: {
         "would_add": "team_member",
-        "team_id": step.parameters.get("team_id"),
+        "case_id": step.parameters.get("case_id"),
         "user_id": step.parameters.get("user_id"),
     },
     "note_create": lambda step: {

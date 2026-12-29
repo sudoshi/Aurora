@@ -6,6 +6,7 @@ import type { AuthProviderDiscovery } from "@/features/auth/api/authApi";
 import { useAuthStore } from "@/stores/authStore";
 import { AxiosError } from "axios";
 import AuthLayout from "@/features/auth/components/AuthLayout";
+import { isSyntheticBeta } from "@/lib/syntheticBeta";
 
 const AUTHENTIK_REDIRECT_PATH = "/api/auth/oidc/redirect";
 
@@ -132,10 +133,16 @@ export default function LoginPage() {
         <span>Login with Authentik</span>
       </a>
 
-      <p className="auth-footer">
-        Don&apos;t have an account?{" "}
-        <Link to="/register">Create Account</Link>
-      </p>
+      {isSyntheticBeta() ? (
+        <p className="auth-footer" role="note">
+          Assigned test accounts only &mdash; self-registration and external email are disabled in this beta.
+        </p>
+      ) : (
+        <p className="auth-footer">
+          Don&apos;t have an account?{" "}
+          <Link to="/register">Create Account</Link>
+        </p>
+      )}
     </AuthLayout>
   );
 }

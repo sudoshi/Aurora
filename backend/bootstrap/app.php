@@ -1,8 +1,22 @@
 <?php
 
+use App\Http\Middleware\AuthenticateMmePeer;
+use App\Http\Middleware\LogPhiAccess;
+use App\Http\Middleware\RecordRequestMetrics;
+use App\Http\Middleware\RequestId;
+use App\Http\Middleware\RequireAssignedAccount;
+use App\Http\Middleware\SecurityHeaders;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleMiddleware;
+use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,23 +29,24 @@ return Application::configure(basePath: dirname(__DIR__))
         __DIR__.'/../routes/channels.php',
         // SPA uses Sanctum bearer tokens, so the broadcast-auth route must run
         // under the sanctum guard (not the default session/web guard).
-        ['middleware' => ['auth:sanctum']],
+        ['middleware' => ['auth:sanctum', RequireAssignedAccount::class]],
     )
     ->withMiddleware(function (Middleware $middleware) {
         // Run first so a correlation id is available to all other middleware/logs.
-        $middleware->prepend(\App\Http\Middleware\RequestId::class);
-        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        $middleware->prepend(RequestId::class);
+        $middleware->append(RecordRequestMetrics::class);
+        $middleware->append(SecurityHeaders::class);
 
         $middleware->alias([
-            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
-            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
-            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
-            'mme.peer' => \App\Http\Middleware\AuthenticateMmePeer::class,
-            'audit.phi' => \App\Http\Middleware\LogPhiAccess::class,
+            'role' => RoleMiddleware::class,
+            'permission' => PermissionMiddleware::class,
+            'role_or_permission' => RoleOrPermissionMiddleware::class,
+            'mme.peer' => AuthenticateMmePeer::class,
+            'audit.phi' => LogPhiAccess::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        $exceptions->renderable(function (\Illuminate\Database\Eloquent\ModelNotFoundException $e, $request) {
+        $exceptions->renderable(function (ModelNotFoundException $e, $request) {
             if ($request->expectsJson() || $request->is('api/*')) {
                 return response()->json([
                     'success' => false,
@@ -41,7 +56,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->renderable(function (\Illuminate\Validation\ValidationException $e, $request) {
+        $exceptions->renderable(function (ValidationException $e, $request) {
             if ($request->expectsJson() || $request->is('api/*')) {
                 return response()->json([
                     'success' => false,
@@ -51,7 +66,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->renderable(function (\Illuminate\Auth\AuthenticationException $e, $request) {
+        $exceptions->renderable(function (AuthenticationException $e, $request) {
             if ($request->expectsJson() || $request->is('api/*')) {
                 return response()->json([
                     'success' => false,
@@ -61,7 +76,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->renderable(function (\Illuminate\Auth\Access\AuthorizationException $e, $request) {
+        $exceptions->renderable(function (AuthorizationException $e, $request) {
             if ($request->expectsJson() || $request->is('api/*')) {
                 return response()->json([
                     'success' => false,
@@ -71,7 +86,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->renderable(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, $request) {
+        $exceptions->renderable(function (HttpExceptionInterface $e, $request) {
             if ($request->expectsJson() || $request->is('api/*')) {
                 $status = $e->getStatusCode();
 
@@ -83,9 +98,9 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->renderable(function (\Throwable $e, $request) {
+        $exceptions->renderable(function (Throwable $e, $request) {
             if ($request->expectsJson() || $request->is('api/*')) {
-                $message = app()->environment('production')
+                $message = ! config('app.debug') || app()->environment(['production', 'beta'])
                     ? 'An unexpected error occurred.'
                     : $e->getMessage();
 

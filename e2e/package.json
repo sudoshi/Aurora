@@ -8,6 +8,10 @@
     "test:debug": "playwright test --debug"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
   }
 }

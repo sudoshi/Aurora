@@ -54,7 +54,7 @@ function DecisionRow({ decision }: { decision: PatientDecision }) {
         >
           {statusCfg.label}
         </span>
-        <span className="rounded bg-[#1C1C48] px-1.5 py-0.5 text-[10px] font-medium text-[#7A8298]">
+        <span className="rounded bg-[#1C1C48] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
           {decision.decision_type.replace(/_/g, " ")}
         </span>
       </div>
@@ -65,14 +65,14 @@ function DecisionRow({ decision }: { decision: PatientDecision }) {
       {/* Footer */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         {decision.proposer && (
-          <span className="text-[10px] text-[#4A5068]">
+          <span className="text-[10px] text-[var(--text-muted)]">
             <span className="text-[#7A8298]">{decision.proposer.name}</span>
             {" · "}
             <span className="font-['IBM_Plex_Mono',monospace]">{date}</span>
           </span>
         )}
         {hasVotes && (
-          <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[#4A5068]">
+          <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[var(--text-muted)]">
             {agree} agree · {disagree} disagree · {abstain} abstain
           </span>
         )}
@@ -114,7 +114,7 @@ export function SessionDecisionLog({
             {/* Group header */}
             <div className="flex items-center gap-2 py-2">
               <span className="text-xs font-semibold text-[#B4BAC8]">{groupLabel}</span>
-              <span className="rounded-full bg-[#1C1C48] px-2 py-0.5 font-['IBM_Plex_Mono',monospace] text-[10px] text-[#7A8298]">
+              <span className="rounded-full bg-[#1C1C48] px-2 py-0.5 font-['IBM_Plex_Mono',monospace] text-[10px] text-[var(--text-muted)]">
                 {groupDecisions.length}
               </span>
             </div>
@@ -127,7 +127,7 @@ export function SessionDecisionLog({
                 ))}
               </div>
             ) : (
-              <p className="rounded-lg border border-dashed border-[#1C1C48] bg-[#10102A] px-3 py-4 text-center text-xs text-[#4A5068]">
+              <p className="rounded-lg border border-dashed border-[#1C1C48] bg-[#10102A] px-3 py-4 text-center text-xs text-[var(--text-muted)]">
                 No decisions captured yet
               </p>
             )}

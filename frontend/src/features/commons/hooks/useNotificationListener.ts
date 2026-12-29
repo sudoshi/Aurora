@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { getEcho } from "@/lib/echo";
+import { useRealtimeStatus } from "@/lib/useRealtime";
 import { useAuthStore } from "@/stores/authStore";
 import { toast } from "@/components/ui/Toast";
 import type { CommonsNotification } from "../types";
@@ -28,11 +29,12 @@ const TYPE_LABEL: Record<string, string> = {
  */
 export function useNotificationListener(): void {
   const userId = useAuthStore((s) => s.user?.id);
+  const realtimeStatus = useRealtimeStatus();
   const qc = useQueryClient();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!userId) return;
+    if (!userId || realtimeStatus === "disabled") return;
 
     const echo = getEcho();
     if (!echo) return;
@@ -80,5 +82,5 @@ export function useNotificationListener(): void {
     return () => {
       echo.leave(`App.Models.User.${userId}`);
     };
-  }, [userId, qc, navigate]);
+  }, [userId, qc, navigate, realtimeStatus]);
 }

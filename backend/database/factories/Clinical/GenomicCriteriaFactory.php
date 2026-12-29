@@ -6,7 +6,7 @@ use App\Models\Clinical\GenomicCriteria;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Clinical\GenomicCriteria>
+ * @extends Factory<GenomicCriteria>
  */
 class GenomicCriteriaFactory extends Factory
 {

@@ -56,7 +56,12 @@ function StatPill({ icon, label, value, sub, color, onClick }: StatPillProps) {
 
 export function PatientSummaryStats({ profile, stats: domainStats, onDrillDown }: PatientSummaryStatsProps) {
   const stats = useMemo(() => {
-    const { conditions, medications, procedures, measurements, observations, visits } = profile;
+    const conditions = profile.conditions ?? [];
+    const medications = profile.medications ?? [];
+    const procedures = profile.procedures ?? [];
+    const measurements = profile.measurements ?? [];
+    const observations = profile.observations ?? [];
+    const visits = profile.visits ?? [];
 
     const conditionTotal = domainStats?.conditions ?? conditions.length;
     const medicationTotal = domainStats?.medications ?? medications.length;
@@ -113,7 +118,7 @@ export function PatientSummaryStats({ profile, stats: domainStats, onDrillDown }
         icon={<Stethoscope size={16} />}
         label="Conditions"
         value={stats.uniqueConditions}
-        sub={`${profile.conditions.length} occurrences`}
+        sub={`${(profile.conditions ?? []).length} occurrences`}
         color="var(--domain-condition)"
         onClick={onDrillDown ? () => onDrillDown("list", "condition") : undefined}
       />
@@ -121,7 +126,7 @@ export function PatientSummaryStats({ profile, stats: domainStats, onDrillDown }
         icon={<Pill size={16} />}
         label="Medications"
         value={stats.uniqueMedications}
-        sub={`${profile.medications.length} exposures`}
+        sub={`${(profile.medications ?? []).length} exposures`}
         color="var(--domain-drug)"
         onClick={onDrillDown ? () => onDrillDown("list", "medication") : undefined}
       />

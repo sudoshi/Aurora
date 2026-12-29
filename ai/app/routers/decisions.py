@@ -89,7 +89,7 @@ def _fetch_clinical_context(patient_id: int) -> dict:
             }
             for r in rows(
                 "SELECT drug_name, dose_value, dose_unit FROM clinical.medications "
-                "WHERE patient_id = :pid AND (status IS NULL OR status <> 'stopped') "
+                "WHERE patient_id = :pid AND status = 'active' "
                 "ORDER BY start_date DESC NULLS LAST"
             )
         ]

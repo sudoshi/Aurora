@@ -7,6 +7,7 @@ use App\Models\Clinical\KbChangeAlert;
 use App\Models\Clinical\VariantCanonicalId;
 use App\Models\PatientTask;
 use App\Models\User;
+use App\Services\Genomics\ClinVarSyncService;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -36,7 +37,11 @@ class ReanalysisService
 
     private function evaluate(VariantCanonicalId $canonical): bool
     {
-        $current = ClinVarVariant::where('variation_id', $canonical->clinvar_variation_id)->first();
+        $current = ClinVarVariant::current()
+            ->where('variation_id', $canonical->clinvar_variation_id)
+            // The cache's build, not the patient's: a VariationID means the same on every build.
+            ->where('genome_build', ClinVarSyncService::BUILD)
+            ->first();
         if ($current === null) {
             return false;
         }
@@ -59,6 +64,8 @@ class ReanalysisService
 
         $deltaHash = hash('sha256', implode('|', [
             $canonical->clinvar_variation_id, $fromBucket, $toBucket, $fromStars, $toStars,
+            // Without these, a second patient with the variant, or a repeat of an earlier change, gets no alert.
+            $canonical->genomic_variant_id, $canonical->baselined_at,
         ]));
 
         if (KbChangeAlert::where('delta_hash', $deltaHash)->exists()) {

@@ -3,7 +3,6 @@
 namespace App\Events\Commons;
 
 use App\Models\Commons\Message;
-use App\Models\Commons\Reaction;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
@@ -16,8 +15,7 @@ use Illuminate\Queue\SerializesModels;
  * Frontend contract: useChannelSubscription listens for "ReactionUpdated" with
  * `{ message_id, emoji, user: {id,name}, action, summary }`, where summary is
  * Record<emoji, {count, users: [{id,name}]}>. The client derives the local
- * `reacted` flag from the users list, so the broadcast carries users (the HTTP
- * response to the actor keeps the lighter {count, reacted} shape).
+ * reacted flag from the users list, since it differs for every viewer.
  */
 class ReactionUpdated implements ShouldBroadcastNow
 {
@@ -48,24 +46,12 @@ class ReactionUpdated implements ShouldBroadcastNow
      */
     public function broadcastWith(): array
     {
-        $summary = Reaction::where('message_id', $this->message->id)
-            ->with('user:id,name')
-            ->get()
-            ->groupBy('emoji')
-            ->map(fn ($group) => [
-                'count' => $group->count(),
-                'users' => $group->map(fn (Reaction $r) => [
-                    'id' => $r->user_id,
-                    'name' => $r->user?->name,
-                ])->values(),
-            ]);
-
         return [
             'message_id' => $this->message->id,
             'emoji' => $this->emoji,
             'user' => $this->user,
             'action' => $this->action,
-            'summary' => $summary,
+            'summary' => $this->message->reactionSummary(),
         ];
     }
 }

@@ -27,6 +27,8 @@ class PeerInstitution:
     registered_at: str = ""
     last_seen_at: str = ""
     capabilities: list[str] = field(default_factory=lambda: ["similarity", "aggregate_stats"])
+    # Query types this peer may run against our data. Empty = none.
+    allowed_inbound: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         if not self.registered_at:

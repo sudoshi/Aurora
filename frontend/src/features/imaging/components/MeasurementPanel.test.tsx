@@ -35,10 +35,17 @@ function mockMeasurement(
 const measurements: ImagingMeasurement[] = [
   mockMeasurement(1, "clinician", "Clinician lesion"),
   mockMeasurement(2, "computed", "AI lesion"),
+  mockMeasurement(3, null, "Legacy unattributed lesion"),
 ];
 
 vi.mock("../hooks/useImaging", () => ({
-  useStudyMeasurements: () => ({ data: measurements, isLoading: false }),
+  useStudyMeasurements: () => ({
+    data: measurements,
+    isLoading: false,
+    isError: false,
+    isFetching: false,
+    refetch: vi.fn(),
+  }),
   useCreateMeasurement: () => ({ mutate: vi.fn(), isPending: false }),
   useDeleteMeasurement: () => ({ mutate: vi.fn(), isPending: false }),
   useAiExtractMeasurements: () => ({
@@ -65,5 +72,6 @@ describe("MeasurementPanel source provenance", () => {
     // Not color-only: each provenance is conveyed by an explicit text label.
     expect(screen.getByText("Clinician")).toBeInTheDocument();
     expect(screen.getByText("AI / computed")).toBeInTheDocument();
+    expect(screen.getByText("Unspecified")).toBeInTheDocument();
   });
 });

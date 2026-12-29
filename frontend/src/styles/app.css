@@ -2,6 +2,29 @@
 @import "./tokens-dark.css";
 @import "./tokens-base.css";
 
+@theme {
+  --color-background: var(--surface-base);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--surface-raised);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--surface-overlay);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--surface-darkest);
+  --color-secondary: var(--surface-overlay);
+  --color-secondary-foreground: var(--text-secondary);
+  --color-muted: var(--surface-overlay);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--critical);
+  --color-destructive-foreground: var(--surface-darkest);
+  --color-border: var(--border-default);
+  --color-input: var(--border-default);
+  --color-ring: var(--accent);
+  --color-text-muted: var(--text-muted);
+}
+
 /* Component styles */
 @import "./components/layout.css";
 @import "./components/navigation.css";

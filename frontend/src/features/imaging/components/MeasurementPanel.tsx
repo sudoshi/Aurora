@@ -1,29 +1,54 @@
 import { useState } from "react";
-import { Ruler, Plus, Trash2, Loader2, Target, Sparkles, Cpu, UserRound } from "lucide-react";
+import { Ruler, Plus, Trash2, Loader2, Target, Sparkles, Cpu, UserRound, HelpCircle } from "lucide-react";
 import { useStudyMeasurements, useCreateMeasurement, useDeleteMeasurement, useAiExtractMeasurements } from "../hooks/useImaging";
 import type { ImagingMeasurement, MeasurementType, MeasurementSource } from "../types";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 // Provenance badge: computed (AI/algorithm) is styled as experimental/muted to
-// match the Research-Use-Only posture; clinician-entered reads as authoritative.
+// match the Research-Use-Only posture; clinician-entered reads as authoritative;
+// null/unattributed measurements are labeled Unspecified rather than assumed clinician.
 // Never color-only — each badge carries an icon and an explicit text label.
-function MeasurementSourceBadge({ source }: { source: MeasurementSource | null }) {
-  const isComputed = source === "computed";
-  const label = isComputed ? "AI / computed" : "Clinician";
-  const title = isComputed
-    ? "AI- or algorithm-computed measurement (research use only — verify before clinical use)"
-    : "Clinician-entered measurement";
+function MeasurementSourceBadge({
+  source,
+  algorithmName,
+}: {
+  source: MeasurementSource | null;
+  algorithmName?: string | null;
+}) {
+  const isComputed = source === "computed" || (source == null && Boolean(algorithmName));
+  const isClinician = source === "clinician";
+
+  if (isComputed) {
+    return (
+      <span
+        title="AI- or algorithm-computed measurement (research use only — verify before clinical use)"
+        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium border border-dashed border-[#A78BFA]/40 bg-[#A78BFA]/10 text-[#A78BFA]"
+      >
+        <Cpu size={10} aria-hidden="true" />
+        AI / computed
+      </span>
+    );
+  }
+
+  if (isClinician) {
+    return (
+      <span
+        title="Clinician-entered measurement"
+        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 text-[#2DD4BF]"
+      >
+        <UserRound size={10} aria-hidden="true" />
+        Clinician
+      </span>
+    );
+  }
 
   return (
     <span
-      title={title}
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
-        isComputed
-          ? "border border-dashed border-[#A78BFA]/40 bg-[#A78BFA]/10 text-[#A78BFA]"
-          : "border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 text-[#2DD4BF]"
-      }`}
+      title="Measurement source was not recorded"
+      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium border border-[#2A2A60] bg-[#1C1C48] text-[var(--text-muted)]"
     >
-      {isComputed ? <Cpu size={10} aria-hidden="true" /> : <UserRound size={10} aria-hidden="true" />}
-      {label}
+      <HelpCircle size={10} aria-hidden="true" />
+      Unspecified
     </span>
   );
 }
@@ -85,7 +110,13 @@ interface MeasurementPanelProps {
 }
 
 export default function MeasurementPanel({ studyId, personId }: MeasurementPanelProps) {
-  const { data: measurements, isLoading } = useStudyMeasurements(studyId);
+  const {
+    data: measurements,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useStudyMeasurements(studyId);
   const createMutation = useCreateMeasurement();
   const deleteMutation = useDeleteMeasurement();
   const aiExtractMutation = useAiExtractMeasurements();
@@ -194,7 +225,7 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
               }`}
             >
               <p className="text-xs font-medium text-[#E8ECF4]">{preset.label}</p>
-              <p className="text-[10px] text-[#4A5068] mt-0.5">{preset.description}</p>
+              <p className="text-[10px] text-[var(--text-muted)] mt-0.5">{preset.description}</p>
             </button>
           ))}
         </div>
@@ -224,7 +255,7 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
             <div>
               <label className="block text-xs text-[#7A8298] mb-1">Type</label>
               <input
-                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:outline-none focus:border-[#2DD4BF] transition-colors"
+                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
                 value={formType}
                 onChange={(e) => setFormType(e.target.value)}
                 placeholder="e.g. tumor_volume"
@@ -233,7 +264,7 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
             <div>
               <label className="block text-xs text-[#7A8298] mb-1">Name</label>
               <input
-                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:outline-none focus:border-[#2DD4BF] transition-colors"
+                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
                 placeholder="e.g. Right upper lobe lesion"
@@ -245,13 +276,13 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
                 <input
                   type="number"
                   step="any"
-                  className="flex-1 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:outline-none focus:border-[#2DD4BF] transition-colors font-mono"
+                  className="flex-1 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors font-mono"
                   value={formValue}
                   onChange={(e) => setFormValue(e.target.value)}
                   placeholder="0.0"
                 />
                 <input
-                  className="w-16 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:outline-none focus:border-[#2DD4BF] transition-colors"
+                  className="w-16 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
                   value={formUnit}
                   onChange={(e) => setFormUnit(e.target.value)}
                   placeholder="mm"
@@ -339,12 +370,27 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
 
       {/* Existing measurements table */}
       {isLoading && (
-        <div className="flex items-center gap-2 py-6 justify-center">
-          <Loader2 size={16} className="animate-spin text-[#2DD4BF]" />
+        <div className="flex items-center gap-2 py-6 justify-center text-xs text-[var(--text-muted)]">
+          <Loader2 size={16} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
+          <span>Loading measurements...</span>
         </div>
       )}
 
-      {measurements && measurements.length > 0 && (
+      {!isLoading && isError && (
+        <QueryErrorState
+          message="Unable to load study measurements. Please try again."
+          onRetry={() => void refetch()}
+          isRetrying={isFetching}
+        />
+      )}
+
+      {!isLoading && !isError && measurements && measurements.length === 0 && (
+        <div className="rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-8 text-center text-xs text-[var(--text-muted)]">
+          No measurements recorded for this study yet.
+        </div>
+      )}
+
+      {!isLoading && !isError && measurements && measurements.length > 0 && (
         <div className="rounded-lg border border-[#1C1C48] bg-[#10102A]">
           <div className="px-4 py-3 border-b border-[#1C1C48]">
             <h3 className="text-sm font-semibold text-[#E8ECF4] flex items-center gap-2">
@@ -357,7 +403,7 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
               <thead>
                 <tr className="border-b border-[#1C1C48]">
                   {["Type", "Name", "Source", "Value", "Body Site", "Target", "Date", ""].map(h => (
-                    <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider">
+                    <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
                       {h}
                     </th>
                   ))}
@@ -367,13 +413,13 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
                 {measurements.map((m: ImagingMeasurement) => (
                   <tr key={m.id} className="hover:bg-[#16163A] transition-colors">
                     <td className="px-4 py-3">
-                      <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-medium bg-[#1C1C48] text-[#7A8298]">
+                      <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-medium bg-[#1C1C48] text-[var(--text-muted)]">
                         {m.measurement_type}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-[#E8ECF4] text-xs font-medium">{m.measurement_name}</td>
                     <td className="px-4 py-3">
-                      <MeasurementSourceBadge source={m.source} />
+                      <MeasurementSourceBadge source={m.source} algorithmName={m.algorithm_name} />
                     </td>
                     <td className="px-4 py-3 text-[#B4BAC8] text-xs font-mono">
                       {m.value_as_number != null ? m.value_as_number.toFixed(2) : "--"} {m.unit}
@@ -387,7 +433,7 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
                           T{m.target_lesion_number ?? ""}
                         </span>
                       ) : (
-                        <span className="text-[#4A5068]">--</span>
+                        <span className="text-[var(--text-muted)]">--</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-[#7A8298] text-xs">
@@ -398,7 +444,7 @@ export default function MeasurementPanel({ studyId, personId }: MeasurementPanel
                         type="button"
                         onClick={() => deleteMutation.mutate(m.id)}
                         disabled={deleteMutation.isPending}
-                        className="p-1.5 rounded text-[#4A5068] hover:text-[#F0607A] hover:bg-[#F0607A]/10 disabled:opacity-40 transition-colors"
+                        className="p-1.5 rounded text-[var(--text-muted)] hover:text-[#F0607A] hover:bg-[#F0607A]/10 disabled:opacity-40 transition-colors"
                         title="Delete measurement"
                       >
                         <Trash2 size={13} />

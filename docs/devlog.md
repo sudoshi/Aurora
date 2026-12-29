@@ -1,5 +1,15 @@
 # Aurora Devlog
 
+## 2026-12-29 — Assigned-account synthetic beta
+
+The approved [internal site](deployment/hosted-beta.md) opened with 33 fictional patients, a Cardiac Heart Team case and two operator fixtures. The launch uses dedicated application, queue, scheduler, cache, database and file services. The [second build](testing/verification.md) added name-based case assignment and immediate file delivery in Commons with a retry that preserves the original message.
+
+- Coordinators can provide [an individual account and a worksheet](testing/team-invite.md) for each participant. No external messaging is enabled.
+- The [local acceptance record](testing/verification.md) includes 56 browser checks, a separate two-person rehearsal and [five concurrent browsers](testing/performance.md). The shared host experienced a storage stall during an earlier rehearsal. The complete suite passed after recovery.
+- Both launch accounts signed in over HTTPS, opened a generated profile and used live subscriptions over WSS. [Restore tests](deployment/restore-drill.md) verified checkpoints before and after the update.
+- The [application checklist](../.planning/comprehensive-app-completion-todo.md) tracks 185 rows. The [GA register](../.planning/GA-READINESS-PLAN.md) retains all 101 task IDs. Shared-system decisions, independent review and hosted CI remain separate from internal testing.
+
+
 ## 2026-06-21 — Worklist swarm-audit + check-off pass
 
 **Branch:** `main`

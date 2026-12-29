@@ -52,104 +52,56 @@ class SimilarPatient:
         }
 
 
-def _fetch_patient_clinical_sets(patient_id: int) -> dict[str, Any]:
-    """Fetch clinical data sets for domain-level comparison.
-
-    Returns conditions, medications, genomic observations, lab names,
-    and demographics for a single patient.
-    """
+def _clinical_sets(patient_ids: list[int]) -> dict[int, dict[str, Any]]:
+    """Retrieve the reranking inputs and bounded outcome text in one round trip."""
+    if not patient_ids:
+        return {}
     with get_session() as session:
-        # Demographics
-        demo = session.execute(
+        rows = session.execute(
             text("""
-                SELECT date_of_birth, gender
-                FROM clinical.patients
-                WHERE id = :pid
+                SELECT p.id, p.sex AS gender,
+                    EXTRACT(YEAR FROM AGE(p.date_of_birth))::integer AS age,
+                    ARRAY(SELECT DISTINCT concept_name FROM clinical.conditions
+                          WHERE patient_id = p.id AND concept_name IS NOT NULL) AS conditions,
+                    ARRAY(SELECT DISTINCT drug_name FROM clinical.medications
+                          WHERE patient_id = p.id AND drug_name IS NOT NULL) AS medications,
+                    ARRAY(SELECT DISTINCT gene FROM clinical.genomic_variants
+                          WHERE patient_id = p.id AND gene IS NOT NULL) AS genomics,
+                    ARRAY(SELECT DISTINCT measurement_name FROM clinical.measurements
+                          WHERE patient_id = p.id AND measurement_name IS NOT NULL) AS labs,
+                    (SELECT LEFT(content, 201) FROM clinical.clinical_notes
+                     WHERE patient_id = p.id AND note_type = 'outcome'
+                     ORDER BY authored_at DESC NULLS LAST, id DESC LIMIT 1) AS outcome
+                FROM clinical.patients p
+                WHERE p.id = ANY(:ids)
             """),
-            {"pid": patient_id},
-        ).fetchone()
+            {"ids": patient_ids},
+        ).fetchall()
 
-        # Conditions
-        conditions = {
-            r.condition_name
-            for r in session.execute(
-                text("""
-                    SELECT DISTINCT condition_name
-                    FROM clinical.conditions
-                    WHERE patient_id = :pid
-                """),
-                {"pid": patient_id},
-            ).fetchall()
+    output: dict[int, dict[str, Any]] = {}
+    for row in rows:
+        outcome = row.outcome
+        output[row.id] = {
+            "conditions": set(row.conditions),
+            "medications": set(row.medications),
+            "genomics": set(row.genomics),
+            "labs": set(row.labs),
+            "age": row.age,
+            "gender": row.gender,
+            "outcome": (outcome[:200] + "..." if len(outcome) > 200 else outcome)
+            if outcome
+            else None,
         }
+    return output
 
-        # Medications
-        medications = {
-            r.medication_name
-            for r in session.execute(
-                text("""
-                    SELECT DISTINCT medication_name
-                    FROM clinical.medications
-                    WHERE patient_id = :pid
-                """),
-                {"pid": patient_id},
-            ).fetchall()
-        }
 
-        # Genomic observations
-        genomics = {
-            r.observation_name
-            for r in session.execute(
-                text("""
-                    SELECT DISTINCT observation_name
-                    FROM clinical.observations
-                    WHERE patient_id = :pid AND category = 'genomic'
-                """),
-                {"pid": patient_id},
-            ).fetchall()
-        }
-
-        # Lab measurement names
-        labs = {
-            r.measurement_name
-            for r in session.execute(
-                text("""
-                    SELECT DISTINCT measurement_name
-                    FROM clinical.measurements
-                    WHERE patient_id = :pid
-                """),
-                {"pid": patient_id},
-            ).fetchall()
-        }
-
-    age = None
-    gender = None
-    if demo:
-        gender = demo.gender
-        if demo.date_of_birth:
-            from datetime import datetime
-
-            today = datetime.now().date()
-            dob = demo.date_of_birth
-            age = (
-                today.year
-                - dob.year
-                - ((today.month, today.day) < (dob.month, dob.day))
-            )
-
-    return {
-        "conditions": conditions,
-        "medications": medications,
-        "genomics": genomics,
-        "labs": labs,
-        "age": age,
-        "gender": gender,
-    }
+def _fetch_patient_clinical_sets(patient_id: int) -> dict[str, Any]:
+    return _clinical_sets([patient_id])[patient_id]
 
 
 def _jaccard_similarity(set_a: set[str], set_b: set[str]) -> float:
     """Compute Jaccard similarity between two sets."""
-    if not set_a and not set_b:
-        return 1.0
+    # Two missing sets are not evidence of a shared clinical finding.
     if not set_a or not set_b:
         return 0.0
     intersection = set_a & set_b
@@ -191,7 +143,6 @@ def compute_domain_similarity(
     )
 
     # Demographics similarity (age proximity + gender match)
-    demo_score = 0.0
     age_a = patient_a.get("age")
     age_b = patient_b.get("age")
     gender_a = patient_a.get("gender")
@@ -201,7 +152,7 @@ def compute_domain_similarity(
     age_proximity = 0.0
     if age_a is not None and age_b is not None:
         age_diff = abs(age_a - age_b)
-        # Full score if within 5 years, linear decay to 0 at 30 years
+        # Linear decay to zero at 30 years.
         age_proximity = max(0.0, 1.0 - age_diff / 30.0) * 0.5
 
     demo_score = gender_match + age_proximity
@@ -262,31 +213,6 @@ def _identify_differences(data_a: dict[str, Any], data_b: dict[str, Any]) -> lis
     return differences
 
 
-def _fetch_outcome_summary(patient_id: int) -> str | None:
-    """Fetch a brief outcome summary for a patient from their notes."""
-    with get_session() as session:
-        row = session.execute(
-            text("""
-                SELECT note_text
-                FROM clinical.notes
-                WHERE patient_id = :pid
-                    AND note_type = 'outcome'
-                ORDER BY note_date DESC NULLS LAST
-                LIMIT 1
-            """),
-            {"pid": patient_id},
-        ).fetchone()
-
-    if row and row.note_text:
-        # Return first 200 chars as summary
-        summary = row.note_text[:200]
-        if len(row.note_text) > 200:
-            summary += "..."
-        return summary
-
-    return None
-
-
 def _build_filter_clauses(filters: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     """Build SQL WHERE clauses from filter parameters.
 
@@ -321,11 +247,25 @@ def _build_filter_clauses(filters: dict[str, Any]) -> tuple[str, dict[str, Any]]
             EXISTS (
                 SELECT 1 FROM clinical.conditions c
                 WHERE c.patient_id = p.id
-                AND c.condition_name IN ({placeholders})
+                AND c.concept_name IN ({placeholders})
             )
         """)
         for i, cond in enumerate(condition_filter):
             params[f"cond_{i}"] = cond
+
+    # Federated queries use coded conditions on both sides of the relay.
+    codes = filters.get("condition_codes")
+    if codes:
+        placeholders = ", ".join(f":code_{i}" for i in range(len(codes)))
+        clauses.append(f"""
+            EXISTS (
+                SELECT 1 FROM clinical.conditions c
+                WHERE c.patient_id = p.id
+                AND upper(trim(c.vocabulary) || ':' || trim(c.concept_code)) IN ({placeholders})
+            )
+        """)
+        for i, code in enumerate(codes):
+            params[f"code_{i}"] = code
 
     # Genomic filter — patient must have at least one of these variants
     genomic_filter = filters.get("genomics")
@@ -333,10 +273,9 @@ def _build_filter_clauses(filters: dict[str, Any]) -> tuple[str, dict[str, Any]]
         placeholders = ", ".join(f":gen_{i}" for i in range(len(genomic_filter)))
         clauses.append(f"""
             EXISTS (
-                SELECT 1 FROM clinical.observations o
+                SELECT 1 FROM clinical.genomic_variants o
                 WHERE o.patient_id = p.id
-                AND o.category = 'genomic'
-                AND o.observation_name IN ({placeholders})
+                AND o.gene IN ({placeholders})
             )
         """)
         for i, gen in enumerate(genomic_filter):
@@ -354,6 +293,7 @@ def search_by_embedding(
     top_k: int = 20,
     filters: dict[str, Any] | None = None,
     exclude_patient_id: int | None = None,
+    model_version: str | None = None,
 ) -> list[dict[str, Any]]:
     """Search for similar patients by embedding vector using pgvector cosine distance.
 
@@ -371,16 +311,22 @@ def search_by_embedding(
         exclude_sql = "AND pe.patient_id != :exclude_pid"
         filter_params["exclude_pid"] = exclude_patient_id
 
+    model_sql = ""
+    if model_version is not None:
+        model_sql = "AND pe.model_version = :model"
+        filter_params["model"] = model_version
+
     query = f"""
         SELECT
             pe.patient_id,
-            1 - (pe.embedding <=> :embedding::vector) AS cosine_similarity
+            1 - (pe.embedding <=> CAST(:embedding AS vector)) AS cosine_similarity
         FROM clinical.patient_embeddings pe
         JOIN clinical.patients p ON p.id = pe.patient_id
-        WHERE 1=1
+        WHERE pe.embedding IS NOT NULL
             {exclude_sql}
+            {model_sql}
             {filter_sql}
-        ORDER BY pe.embedding <=> :embedding::vector
+        ORDER BY pe.embedding <=> CAST(:embedding AS vector), pe.patient_id
         LIMIT :top_k
     """
 
@@ -417,9 +363,9 @@ def search_similar(
     with get_session() as session:
         row = session.execute(
             text("""
-                SELECT embedding::text
+                SELECT embedding::text, model_version
                 FROM clinical.patient_embeddings
-                WHERE patient_id = :pid
+                WHERE patient_id = :pid AND embedding IS NOT NULL
             """),
             {"pid": patient_id},
         ).fetchone()
@@ -428,6 +374,9 @@ def search_similar(
         raise ValueError(
             f"Patient {patient_id} has no embedding. Run /similarity/embed first."
         )
+
+    if not row[1] or not row[1].strip() or row[1].lower().endswith(":latest"):
+        raise ValueError("Embedding model is unconfirmed. Recompute the embedding.")
 
     # Parse the embedding from the text representation
     embedding_text = row[0]  # "[0.1,0.2,...]"
@@ -440,13 +389,17 @@ def search_similar(
         top_k=candidate_k,
         filters=filters,
         exclude_patient_id=patient_id,
+        model_version=row[1],
     )
 
     if not raw_results:
         return []
 
     # Fetch clinical data for the query patient
-    query_data = _fetch_patient_clinical_sets(patient_id)
+    snapshots = _clinical_sets(
+        [patient_id, *(result["patient_id"] for result in raw_results)]
+    )
+    query_data = snapshots[patient_id]
 
     # Re-rank with domain-specific scores
     enriched: list[SimilarPatient] = []
@@ -454,10 +407,8 @@ def search_similar(
         cand_pid = result["patient_id"]
         cosine_sim = result["cosine_similarity"]
 
-        try:
-            cand_data = _fetch_patient_clinical_sets(cand_pid)
-        except Exception as e:
-            logger.warning("Failed to fetch data for patient %d: %s", cand_pid, e)
+        cand_data = snapshots.get(cand_pid)
+        if cand_data is None:
             continue
 
         domain_scores = compute_domain_similarity(query_data, cand_data)
@@ -470,7 +421,7 @@ def search_similar(
             query_data.get("medications", set()) & cand_data.get("medications", set())
         )
         key_differences = _identify_differences(query_data, cand_data)
-        outcome_summary = _fetch_outcome_summary(cand_pid)
+        outcome_summary = cand_data["outcome"]
 
         enriched.append(
             SimilarPatient(
@@ -500,7 +451,7 @@ def get_embedding_stats() -> dict[str, Any]:
         embedded_patients = (
             session.execute(
                 text(
-                    "SELECT COUNT(DISTINCT patient_id) FROM clinical.patient_embeddings"
+                    "SELECT COUNT(DISTINCT patient_id) FROM clinical.patient_embeddings WHERE embedding IS NOT NULL"
                 )
             ).scalar()
             or 0
@@ -508,22 +459,23 @@ def get_embedding_stats() -> dict[str, Any]:
 
         model_counts = session.execute(
             text("""
-                SELECT model_name, COUNT(*) as cnt
+                SELECT COALESCE(model_version, 'unknown') AS model_name, COUNT(*) as cnt
                 FROM clinical.patient_embeddings
-                GROUP BY model_name
+                WHERE embedding IS NOT NULL
+                GROUP BY model_version
                 ORDER BY cnt DESC
             """)
         ).fetchall()
 
         oldest = session.execute(
             text("""
-                SELECT MIN(created_at) FROM clinical.patient_embeddings
+                SELECT MIN(COALESCE(computed_at, created_at)) FROM clinical.patient_embeddings WHERE embedding IS NOT NULL
             """)
         ).scalar()
 
         newest = session.execute(
             text("""
-                SELECT MAX(created_at) FROM clinical.patient_embeddings
+                SELECT MAX(COALESCE(computed_at, created_at)) FROM clinical.patient_embeddings WHERE embedding IS NOT NULL
             """)
         ).scalar()
 

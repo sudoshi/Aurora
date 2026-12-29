@@ -19,7 +19,7 @@ const URGENCY_COLORS: Record<string, { bg: string; text: string }> = {
 };
 
 const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
-  draft:     { bg: "#2A2A6020", text: "#7A8298" },
+  draft:     { bg: "#2A2A6020", text: "#9AA3BA" },
   active:    { bg: "#2DD4BF15", text: "#2DD4BF" },
   in_review: { bg: "#60A5FA15", text: "#60A5FA" },
   closed:    { bg: "#4A506815", text: "#4A5068" },
@@ -28,7 +28,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
 
 function SpecialtyLabel({ specialty }: { specialty: string }) {
   const label = specialty.replace(/_/g, " ");
-  const colors = SPECIALTY_COLORS[specialty] ?? { bg: "#2A2A6020", text: "#7A8298" };
+  const colors = SPECIALTY_COLORS[specialty] ?? { bg: "#2A2A6020", text: "#9AA3BA" };
   return (
     <span
       className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
@@ -40,7 +40,7 @@ function SpecialtyLabel({ specialty }: { specialty: string }) {
 }
 
 function UrgencyDot({ urgency }: { urgency: string }) {
-  const colors = URGENCY_COLORS[urgency] ?? { bg: "#2A2A6020", text: "#7A8298" };
+  const colors = URGENCY_COLORS[urgency] ?? { bg: "#2A2A6020", text: "#9AA3BA" };
   return (
     <span
       className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
@@ -57,7 +57,7 @@ function UrgencyDot({ urgency }: { urgency: string }) {
 
 function StatusBadge({ status }: { status: string }) {
   const label = status.replace(/_/g, " ");
-  const colors = STATUS_COLORS[status] ?? { bg: "#2A2A6020", text: "#7A8298" };
+  const colors = STATUS_COLORS[status] ?? { bg: "#2A2A6020", text: "#9AA3BA" };
   return (
     <span
       className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium capitalize"
@@ -116,26 +116,26 @@ export function CaseCard({ clinicalCase, className }: CaseCardProps) {
         <div className="flex items-center gap-3">
           {/* Team avatars (stacked) */}
           {teamCount > 0 && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[#4A5068]">
+            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
               <Users size={12} />
               {teamCount}
             </span>
           )}
           {(clinicalCase.discussions_count ?? 0) > 0 && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[#4A5068]">
+            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
               <MessageSquare size={12} />
               {clinicalCase.discussions_count}
             </span>
           )}
           {(clinicalCase.documents_count ?? 0) > 0 && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[#4A5068]">
+            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
               <FileText size={12} />
               {clinicalCase.documents_count}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] text-[#4A5068]">
+        <div className="flex items-center gap-2 text-[10px] text-[var(--text-muted)]">
           <Clock size={10} />
           <span className="font-['IBM_Plex_Mono',monospace]">{createdDate}</span>
           {clinicalCase.creator && (

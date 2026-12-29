@@ -16,13 +16,13 @@ const ROLE_COLORS: Record<string, string> = {
   "data-steward":     "#A78BFA",
   "clinical-reviewer": "#F59E0B",
   "case-manager":     "#10B981",
-  "viewer":           "#7A8298",
+  "viewer":           "#9AA3BA",
 };
 
 // ── Sub-components ───────────────────────────────────────────────────────────
 
 function RoleBadge({ role }: { role: string }) {
-  const color = ROLE_COLORS[role] ?? "#7A8298";
+  const color = ROLE_COLORS[role] ?? "#9AA3BA";
   return (
     <span
       className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium"
@@ -61,11 +61,13 @@ function EmptyState({ loading }: { loading: boolean }) {
 function DeleteConfirmModal({
   user,
   isPending,
+  error,
   onConfirm,
   onCancel,
 }: {
   user: User;
   isPending: boolean;
+  error: string | null;
   onConfirm: () => void;
   onCancel: () => void;
 }) {
@@ -84,16 +86,24 @@ function DeleteConfirmModal({
           <button
             type="button"
             onClick={onCancel}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-[#4A5068] transition-colors hover:bg-[#222256] hover:text-[#7A8298]"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[#222256] hover:text-[#7A8298]"
           >
             <X size={16} />
           </button>
         </div>
         {/* Body */}
-        <div className="px-5 py-4">
+        <div className="space-y-3 px-5 py-4">
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg border border-[var(--critical-border)] bg-[var(--critical-bg)] px-3 py-2 text-xs text-[var(--critical-light)]"
+            >
+              {error}
+            </div>
+          )}
           <p className="text-sm text-[#7A8298]">
             <span className="font-semibold text-[#B4BAC8]">{user.name}</span>{" "}
-            <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[#4A5068]">
+            <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
               ({user.email})
             </span>{" "}
             will be permanently deleted and all their API tokens revoked.{" "}
@@ -113,7 +123,7 @@ function DeleteConfirmModal({
             type="button"
             disabled={isPending}
             onClick={onConfirm}
-            className="rounded-lg bg-[#00D68F] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#B52238] disabled:opacity-50"
+            className="btn btn-danger rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50"
           >
             {isPending ? "Deleting..." : "Delete"}
           </button>
@@ -141,6 +151,7 @@ export default function UsersPage() {
     open: false, user: null,
   });
   const [deleteConfirm, setDeleteConfirm] = useState<User | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const { data, isLoading } = useUsers({ ...filters, search: search || undefined });
   const { data: roles } = useAvailableRoles();
@@ -182,19 +193,20 @@ export default function UsersPage() {
       <div className="flex flex-wrap items-center gap-3">
         {/* Search */}
         <div className="relative max-w-xs flex-1">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4A5068]" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
+            aria-label="Search users by name or email"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setFilters((f) => ({ ...f, page: 1 })); }}
             placeholder="Search name or email..."
-            className="w-full rounded-lg border border-[#1C1C48] bg-[#10102A] py-2 pl-9 pr-8 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
+            className="w-full rounded-lg border border-[#1C1C48] bg-[#10102A] py-2 pl-9 pr-8 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5068] hover:text-[#7A8298]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[#7A8298]"
             >
               <X size={12} />
             </button>
@@ -203,6 +215,7 @@ export default function UsersPage() {
 
         {/* Role filter */}
         <select
+          aria-label="Filter users by role"
           value={filters.role ?? ""}
           onChange={(e) => setFilters((f) => ({ ...f, role: e.target.value || undefined, page: 1 }))}
           className="rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#B4BAC8] focus:border-[#2DD4BF] focus:outline-none transition-colors"
@@ -289,7 +302,7 @@ export default function UsersPage() {
                             flexShrink: 0,
                           }}
                         />
-                        <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[#4A5068]">
+                        <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
                           {activeAt ? new Date(activeAt).toLocaleString("en-US", {
                             month: "short", day: "numeric",
                             hour: "2-digit", minute: "2-digit",
@@ -300,7 +313,7 @@ export default function UsersPage() {
 
                     {/* Joined */}
                     <td className="px-4 py-3">
-                      <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[#4A5068]">
+                      <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
                         {new Date(user.created_at).toLocaleDateString("en-US", {
                           month: "short", day: "numeric", year: "numeric",
                         })}
@@ -316,7 +329,7 @@ export default function UsersPage() {
                             return <RoleBadge key={name} role={name} />;
                           })
                         ) : (
-                          <span className="text-xs text-[#4A5068]">--</span>
+                          <span className="text-xs text-[var(--text-muted)]">--</span>
                         )}
                       </div>
                     </td>
@@ -328,15 +341,21 @@ export default function UsersPage() {
                           type="button"
                           onClick={(e) => { e.stopPropagation(); setModalState({ open: true, user }); }}
                           title="Edit user"
-                          className="flex h-7 w-7 items-center justify-center rounded-md text-[#4A5068] transition-colors hover:bg-[#1C1C48] hover:text-[#7A8298]"
+                          aria-label={`Edit ${user.name}`}
+                          className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[#1C1C48] hover:text-[#E8ECF4]"
                         >
-                          <Pencil size={14} />
+                          <Pencil size={14} aria-hidden="true" />
                         </button>
                         <button
                           type="button"
-                          onClick={(e) => { e.stopPropagation(); setDeleteConfirm(user); }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDeleteError(null);
+                            setDeleteConfirm(user);
+                          }}
                           title="Delete user"
-                          className="flex h-7 w-7 items-center justify-center rounded-md text-[#4A5068] transition-colors hover:bg-[#00D68F15] hover:text-[#F0607A]"
+                          aria-label={`Delete ${user.name}`}
+                          className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--critical-bg)] hover:text-[#F0607A]"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -352,7 +371,7 @@ export default function UsersPage() {
 
       {/* Pagination */}
       {data && data.last_page > 1 && (
-        <div className="flex items-center justify-between text-sm text-[#4A5068]">
+        <div className="flex items-center justify-between text-sm text-[var(--text-muted)]">
           <span>
             Page{" "}
             <span className="font-['IBM_Plex_Mono',monospace] text-[#7A8298]">
@@ -371,19 +390,21 @@ export default function UsersPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-label="Previous users page"
               disabled={data.current_page === 1}
               onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) - 1 }))}
               className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={16} aria-hidden="true" />
             </button>
             <button
               type="button"
+              aria-label="Next users page"
               disabled={data.current_page === data.last_page}
               onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) + 1 }))}
               className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -403,17 +424,33 @@ export default function UsersPage() {
         <DeleteConfirmModal
           user={deleteConfirm}
           isPending={deleteUser.isPending}
-          onConfirm={() =>
-            deleteUser.mutate(deleteConfirm.id, { onSuccess: () => setDeleteConfirm(null) })
-          }
-          onCancel={() => setDeleteConfirm(null)}
+          error={deleteError}
+          onConfirm={() => {
+            setDeleteError(null);
+            deleteUser.mutate(deleteConfirm.id, {
+              onSuccess: () => {
+                setDeleteConfirm(null);
+                setDeleteError(null);
+              },
+              onError: (err: unknown) => {
+                const msg =
+                  (err as { response?: { data?: { message?: string } }; message?: string })
+                    ?.response?.data?.message ?? "Unable to delete user.";
+                setDeleteError(msg);
+              },
+            });
+          }}
+          onCancel={() => {
+            setDeleteConfirm(null);
+            setDeleteError(null);
+          }}
         />
       )}
 
       {/* Loading overlay */}
       {isLoading && users.length > 0 && (
         <div className="flex justify-center">
-          <Loader2 size={18} className="animate-spin text-[#4A5068]" />
+          <Loader2 size={18} className="animate-spin text-[var(--text-muted)]" />
         </div>
       )}
     </div>

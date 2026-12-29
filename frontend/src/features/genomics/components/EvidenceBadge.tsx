@@ -40,7 +40,7 @@ export function EvidenceBadge({ evidenceLevel, source, lastVerifiedAt, className
         Level {evidenceLevel}
       </span>
       {source && (
-        <span className="text-[10px] text-[#4A5068] uppercase">
+        <span className="text-[10px] text-[var(--text-muted)] uppercase">
           {source}
         </span>
       )}

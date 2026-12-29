@@ -11,7 +11,7 @@ import type { UserAuditEntry, AuditFilters } from "../api/adminApi";
 type LucideIcon = React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }>;
 const ACTION_CONFIG: Record<string, { color: string; icon: LucideIcon; label: string }> = {
   login:            { color: "#2DD4BF", icon: LogIn,     label: "Login" },
-  logout:           { color: "#7A8298", icon: LogOut,    label: "Logout" },
+  logout:           { color: "#9AA3BA", icon: LogOut,    label: "Logout" },
   password_changed: { color: "#F59E0B", icon: KeyRound,  label: "Password Changed" },
   password_reset:   { color: "#F0607A", icon: Shield,    label: "Password Reset" },
   api_access:       { color: "#60A5FA", icon: Activity,  label: "Feature Access" },
@@ -42,14 +42,14 @@ function StatCard({
         >
           {value}
         </p>
-        <p className="text-[10px] text-[#4A5068] uppercase tracking-wider">{label}</p>
+        <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">{label}</p>
       </div>
     </div>
   );
 }
 
 function ActionBadge({ action }: { action: string }) {
-  const cfg = ACTION_CONFIG[action] ?? { color: "#7A8298", icon: Activity, label: action };
+  const cfg = ACTION_CONFIG[action] ?? { color: "#9AA3BA", icon: Activity, label: action };
   const Icon = cfg.icon;
   return (
     <span
@@ -146,7 +146,7 @@ export default function UserAuditPage() {
       {/* Top features bar */}
       {summary?.top_features && summary.top_features.length > 0 && (
         <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3">
-          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#4A5068]">
+          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Most Accessed Features -- Last 7 Days
           </p>
           <div className="flex flex-wrap gap-2">
@@ -158,7 +158,7 @@ export default function UserAuditPage() {
                 className="inline-flex items-center gap-1.5 rounded border border-[#222256] bg-[#16163A] px-2.5 py-1 text-xs text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8]"
               >
                 <span className="font-['IBM_Plex_Mono',monospace]">{f.feature}</span>
-                <span className="text-[10px] text-[#4A5068]">x{f.count}</span>
+                <span className="text-[10px] text-[var(--text-muted)]">x{f.count}</span>
               </button>
             ))}
           </div>
@@ -169,19 +169,19 @@ export default function UserAuditPage() {
       <div className="flex flex-wrap items-center gap-3">
         {/* Search */}
         <div className="relative max-w-xs flex-1">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4A5068]" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search user, feature, IP..."
-            className="w-full rounded-lg border border-[#1C1C48] bg-[#10102A] py-2 pl-9 pr-8 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
+            className="w-full rounded-lg border border-[#1C1C48] bg-[#10102A] py-2 pl-9 pr-8 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5068] hover:text-[#7A8298]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[#7A8298]"
             >
               <X size={12} />
             </button>
@@ -190,6 +190,7 @@ export default function UserAuditPage() {
 
         {/* Action filter */}
         <select
+          aria-label="Filter audit log by action"
           value={filters.action ?? ""}
           onChange={(e) =>
             setFilters((f) => ({ ...f, action: e.target.value || undefined, page: 1 }))
@@ -207,6 +208,7 @@ export default function UserAuditPage() {
         {/* Date from */}
         <input
           type="date"
+          aria-label="Filter from date"
           value={filters.date_from ?? ""}
           onChange={(e) =>
             setFilters((f) => ({ ...f, date_from: e.target.value || undefined, page: 1 }))
@@ -217,6 +219,7 @@ export default function UserAuditPage() {
         {/* Date to */}
         <input
           type="date"
+          aria-label="Filter to date"
           value={filters.date_to ?? ""}
           onChange={(e) =>
             setFilters((f) => ({ ...f, date_to: e.target.value || undefined, page: 1 }))
@@ -232,7 +235,7 @@ export default function UserAuditPage() {
               setSearch("");
               setFilters({ page: 1, per_page: 50 });
             }}
-            className="text-sm text-[#4A5068] transition-colors hover:text-[#7A8298]"
+            className="text-sm text-[var(--text-muted)] transition-colors hover:text-[#7A8298]"
           >
             Clear all
           </button>
@@ -272,7 +275,7 @@ export default function UserAuditPage() {
                 >
                   {/* Time */}
                   <td className="px-4 py-3">
-                    <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[#4A5068]">
+                    <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
                       {new Date(entry.occurred_at).toLocaleString("en-US", {
                         month: "short", day: "numeric",
                         hour: "2-digit", minute: "2-digit", second: "2-digit",
@@ -285,12 +288,12 @@ export default function UserAuditPage() {
                     {entry.user_name ? (
                       <div>
                         <p className="text-sm font-medium text-[#B4BAC8]">{entry.user_name}</p>
-                        <p className="font-['IBM_Plex_Mono',monospace] text-xs text-[#4A5068]">
+                        <p className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
                           {entry.user_email}
                         </p>
                       </div>
                     ) : (
-                      <span className="text-xs text-[#4A5068]">--</span>
+                      <span className="text-xs text-[var(--text-muted)]">--</span>
                     )}
                   </td>
 
@@ -312,13 +315,13 @@ export default function UserAuditPage() {
                         {entry.feature}
                       </button>
                     ) : (
-                      <span className="text-xs text-[#4A5068]">--</span>
+                      <span className="text-xs text-[var(--text-muted)]">--</span>
                     )}
                   </td>
 
                   {/* IP */}
                   <td className="px-4 py-3">
-                    <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[#4A5068]">
+                    <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
                       {entry.ip_address ?? "--"}
                     </span>
                   </td>
@@ -331,7 +334,7 @@ export default function UserAuditPage() {
 
       {/* Pagination */}
       {data && data.meta.last_page > 1 && (
-        <div className="flex items-center justify-between text-sm text-[#4A5068]">
+        <div className="flex items-center justify-between text-sm text-[var(--text-muted)]">
           <span>
             Page{" "}
             <span className="font-['IBM_Plex_Mono',monospace] text-[#7A8298]">
@@ -350,19 +353,21 @@ export default function UserAuditPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-label="Previous audit log page"
               disabled={data.meta.current_page === 1}
               onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) - 1 }))}
               className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={16} aria-hidden="true" />
             </button>
             <button
               type="button"
+              aria-label="Next audit log page"
               disabled={data.meta.current_page === data.meta.last_page}
               onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) + 1 }))}
               className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={16} aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -6,7 +6,7 @@ use App\Models\Clinical\GeneDrugInteraction;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Clinical\GeneDrugInteraction>
+ * @extends Factory<GeneDrugInteraction>
  */
 class GeneDrugInteractionFactory extends Factory
 {

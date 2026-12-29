@@ -188,6 +188,7 @@ export function GenomicCriteriaPanel({ onAdd, onCancel }: Props) {
         <div className="flex items-center gap-2">
           <span className="text-xs text-gray-400">TMB</span>
           <select
+            aria-label="TMB comparison operator"
             value={tmbOp}
             onChange={(e) => setTmbOp(e.target.value as typeof tmbOp)}
             className="bg-[#0A0A18] border border-[#1C1C48] rounded px-2 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500"

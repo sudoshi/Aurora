@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Loader2, Lock, CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/authStore";
-import apiClient from "@/lib/api-client";
+import { authApi } from "@/features/auth/api/authApi";
 
 interface Toast {
   id: number;
@@ -12,6 +12,7 @@ interface Toast {
 
 export function AccountSecurityTab() {
   const user = useAuthStore((s) => s.user);
+  const setAuth = useAuthStore((s) => s.setAuth);
   const updateUser = useAuthStore((s) => s.updateUser);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,12 +45,17 @@ export function AccountSecurityTab() {
     setIsSubmitting(true);
 
     try {
-      const { data } = await apiClient.post("/api/auth/change-password", {
-        current_password: form.current_password,
-        new_password: form.new_password,
-        new_password_confirmation: form.new_password_confirmation,
-      });
-      if (data.user) updateUser(data.user);
+      const { data } = await authApi.changePassword(
+        form.current_password,
+        form.new_password,
+        form.new_password_confirmation,
+      );
+      const nextToken = data.token ?? data.access_token;
+      if (nextToken && data.user) {
+        setAuth(nextToken, data.user);
+      } else if (data.user) {
+        updateUser(data.user);
+      }
       setForm({ current_password: "", new_password: "", new_password_confirmation: "" });
       showToast("Password changed successfully", "success");
     } catch (err: unknown) {
@@ -64,7 +70,7 @@ export function AccountSecurityTab() {
 
   const inputClass = cn(
     "w-full rounded-lg border border-[#1C1C48] bg-[#0A0A18] px-3 py-2 text-sm",
-    "text-[#E8ECF4] placeholder:text-[#4A5068]",
+    "text-[#E8ECF4] placeholder:text-[var(--text-ghost)]",
     "focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40",
   );
 
@@ -77,18 +83,22 @@ export function AccountSecurityTab() {
             <Mail size={18} className="text-[#2DD4BF]" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-[#E8ECF4]">Email Address</h3>
-            <p className="text-xs text-[#7A8298]">Your login email cannot be changed here</p>
+            <h2 className="text-sm font-semibold text-[#E8ECF4]">Email Address</h2>
+            <p className="text-xs text-[var(--text-muted)]">Your login email cannot be changed here</p>
           </div>
         </div>
         <div className="space-y-1.5">
+          <label htmlFor="account-email" className="sr-only">
+            Email Address
+          </label>
           <input
+            id="account-email"
             type="email"
             value={user?.email ?? ""}
             disabled
             className={cn(inputClass, "opacity-60 cursor-not-allowed")}
           />
-          <p className="text-xs text-[#4A5068]">Contact your administrator to change your email address.</p>
+          <p className="text-xs text-[var(--text-muted)]">Contact your administrator to change your email address.</p>
         </div>
       </section>
 
@@ -99,17 +109,18 @@ export function AccountSecurityTab() {
             <Lock size={18} className="text-[#2DD4BF]" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-[#E8ECF4]">Change Password</h3>
-            <p className="text-xs text-[#7A8298]">Update your password regularly for security</p>
+            <h2 className="text-sm font-semibold text-[#E8ECF4]">Change Password</h2>
+            <p className="text-xs text-[var(--text-muted)]">Update your password regularly for security</p>
           </div>
         </div>
 
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
+            <label htmlFor="account-current-password" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Current Password
             </label>
             <input
+              id="account-current-password"
               type="password"
               value={form.current_password}
               onChange={(e) => setForm((prev) => ({ ...prev, current_password: e.target.value }))}
@@ -119,10 +130,11 @@ export function AccountSecurityTab() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
+            <label htmlFor="account-new-password" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               New Password
             </label>
             <input
+              id="account-new-password"
               type="password"
               value={form.new_password}
               onChange={(e) => setForm((prev) => ({ ...prev, new_password: e.target.value }))}
@@ -132,10 +144,11 @@ export function AccountSecurityTab() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
+            <label htmlFor="account-confirm-password" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Confirm New Password
             </label>
             <input
+              id="account-confirm-password"
               type="password"
               value={form.new_password_confirmation}
               onChange={(e) =>
@@ -145,7 +158,7 @@ export function AccountSecurityTab() {
               placeholder="Re-enter new password"
             />
             {form.new_password_confirmation && !passwordsMatch && (
-              <p className="text-xs text-[#F0607A]">Passwords do not match</p>
+              <p role="alert" className="text-xs text-[#F0607A]">Passwords do not match</p>
             )}
           </div>
         </div>

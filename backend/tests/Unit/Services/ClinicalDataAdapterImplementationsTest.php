@@ -184,5 +184,5 @@ it('selects the configured clinical data adapter in PatientService', function ()
 it('fails fast for an unsupported configured clinical data adapter', function () {
     config(['clinical.adapter' => 'unknown']);
 
-    expect(fn () => new PatientService)->toThrow(\InvalidArgumentException::class);
+    expect(fn () => new PatientService)->toThrow(InvalidArgumentException::class);
 });

@@ -20,6 +20,8 @@ class MmeMatchRequest extends FormRequest
             'patient.id' => ['required', 'string', 'max:255'],
             'patient.features' => ['nullable', 'array'],
             'patient.features.*.id' => ['required_with:patient.features', 'string', 'regex:/^HP:\d{7}$/'],
+            // Listed so validated() keeps it: without it an absent phenotype scores as present.
+            'patient.features.*.observed' => ['nullable', 'in:yes,no'],
             'patient.genomicFeatures' => ['nullable', 'array'],
             'patient.genomicFeatures.*.gene.id' => ['required_with:patient.genomicFeatures', 'string'],
         ];

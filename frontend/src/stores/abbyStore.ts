@@ -7,6 +7,10 @@ export interface Message {
   content: string;
   timestamp: Date;
   suggestions?: string[];
+  aiStatus?: "ok" | "degraded" | "unavailable";
+  evidenceGrade?: string | null;
+  disclaimer?: string | null;
+  retryText?: string;
 }
 
 export interface ConversationSummary {

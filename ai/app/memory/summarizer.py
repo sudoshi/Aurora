@@ -1,6 +1,6 @@
 """Conversation summarizer — compresses old turns for context window management.
 
-Uses a simple token estimation heuristic (characters / 4) to decide when
+Uses a deliberately high token estimate (one per character) to decide when
 the conversation is approaching the context window limit, then splits the
 history into "old turns to summarize" and "recent turns to keep verbatim".
 
@@ -69,7 +69,7 @@ class ConversationSummarizer:
     # ------------------------------------------------------------------
 
     def estimate_tokens(self, messages: list[dict[str, Any]]) -> int:
-        """Rough token estimate: (total characters / 4) + per-message overhead."""
+        """Rough token estimate: total characters + per-message overhead."""
         total = 0
         for msg in messages:
             content = msg.get("content", "") or ""
@@ -129,7 +129,9 @@ class ConversationSummarizer:
         ]
         for msg in messages:
             role = msg.get("role", "unknown").capitalize()
-            content = msg.get("content", "")
+            content = msg.get("content")
+            if not content:
+                continue
             lines.append(f"{role}: {content}")
 
         lines += [

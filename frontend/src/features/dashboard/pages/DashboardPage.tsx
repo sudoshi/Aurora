@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Users,
   Briefcase,
@@ -16,6 +16,7 @@ import { Panel } from "@/components/ui/Panel";
 import { Badge } from "@/components/ui/Badge";
 import { StatusDot } from "@/components/ui/StatusDot";
 import { useDashboardStats } from "../hooks/useDashboard";
+import { useAuthStore } from "@/stores/authStore";
 
 const URGENCY_COLORS: Record<string, string> = {
   emergent: "#F0607A",
@@ -39,6 +40,8 @@ const SPECIALTY_LABELS: Record<string, string> = {
 };
 
 export default function DashboardPage() {
+  const navigate = useNavigate();
+  const isAdmin = useAuthStore((s) => s.isAdmin);
   const { data: stats, isLoading, error } = useDashboardStats();
 
   return (
@@ -76,7 +79,7 @@ export default function DashboardPage() {
           <MetricCard
             label="Total Patients"
             value={stats?.total_patients ?? 0}
-            description="In clinical schema"
+            description="Registered patients"
             icon={<Users size={18} />}
             to="/profiles"
           />
@@ -144,14 +147,22 @@ export default function DashboardPage() {
                     {(stats?.recent_cases ?? []).map((c, i) => (
                       <tr
                         key={c.id}
-                        className={`border-t border-[#16163A] transition-colors hover:bg-[#16163A]/50 cursor-pointer ${
+                        tabIndex={0}
+                        role="link"
+                        className={`border-t border-[#16163A] transition-colors hover:bg-[#16163A]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer ${
                           i % 2 === 0 ? "bg-[#10102A]" : "bg-[#16163A]"
                         }`}
-                        onClick={() => window.location.href = `/cases/${c.id}`}
+                        onClick={() => navigate(`/cases/${c.id}`)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            navigate(`/cases/${c.id}`);
+                          }
+                        }}
                       >
                         <td className="px-4 py-2.5">
                           <div className="text-sm font-medium text-[#B4BAC8]">{c.title}</div>
-                          <div className="text-[10px] text-[#4A5068] mt-0.5">by {c.creator_name}</div>
+                          <div className="text-xs text-[var(--text-muted)] mt-0.5">by {c.creator_name}</div>
                         </td>
                         <td className="px-4 py-2.5">
                           <Badge variant="default">
@@ -175,7 +186,7 @@ export default function DashboardPage() {
                             {c.urgency}
                           </span>
                         </td>
-                        <td className="px-4 py-2.5 font-['IBM_Plex_Mono',monospace] text-xs text-[#4A5068]">
+                        <td className="px-4 py-2.5 font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
                           {new Date(c.created_at).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
@@ -188,7 +199,7 @@ export default function DashboardPage() {
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center py-12">
-                <Briefcase size={32} className="mb-3 text-[#4A5068]" />
+                <Briefcase size={32} className="mb-3 text-[var(--text-muted)]" />
                 <p className="text-sm font-medium text-[#B4BAC8]">No cases yet</p>
                 <p className="mt-1 text-xs text-[#7A8298]">
                   Cases will appear here as they are created.
@@ -243,12 +254,14 @@ export default function DashboardPage() {
             header={
               <div className="flex items-center justify-between w-full">
                 <span className="text-sm font-semibold text-[#E8ECF4]">System Health</span>
-                <Link
-                  to="/admin/system-health"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#2DD4BF] transition-colors hover:text-[#25B8A5]"
-                >
-                  Details <ArrowRight size={12} />
-                </Link>
+                {isAdmin() && (
+                  <Link
+                    to="/admin/system-health"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#2DD4BF] transition-colors hover:text-[#25B8A5]"
+                  >
+                    Details <ArrowRight size={12} />
+                  </Link>
+                )}
               </div>
             }
           >

@@ -55,7 +55,8 @@ describe('Admin auth provider management', function () {
         $update->assertOk()
             ->assertJsonPath('provider_type', 'oidc')
             ->assertJsonPath('settings.client_id', 'aurora-test-client')
-            ->assertJsonPath('settings.redirect_uri', '/api/auth/oidc/callback');
+            // Merging settings must preserve the absolute URL registered with Authentik.
+            ->assertJsonPath('settings.redirect_uri', 'https://aurora.acumenus.net/api/auth/oidc/callback');
 
         $enable = $this->actingAs($superuser, 'sanctum')
             ->postJson('/api/admin/auth-providers/oidc/enable');

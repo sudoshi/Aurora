@@ -4,6 +4,11 @@ namespace App\Models\Clinical;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property string $genomic_weight
+ * @property string $volumetric_weight
+ * @property string $clinical_weight
+ */
 class FusionWeightConfig extends Model
 {
     protected $connection = 'pgsql';

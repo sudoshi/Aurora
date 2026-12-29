@@ -34,6 +34,9 @@ class ActivityController extends Controller
     public function global(Request $request): JsonResponse
     {
         $query = Activity::with(['user:id,name', 'channel:id,slug,name'])
+            ->where(fn ($q) => $q
+                ->whereNull('channel_id')
+                ->orWhereHas('channel', fn ($c) => $c->visibleTo($request->user())))
             ->orderByDesc('created_at');
 
         if ($request->filled('type')) {

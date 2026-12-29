@@ -2,6 +2,7 @@
 
 namespace App\Models\Clinical;
 
+use Database\Factories\Clinical\ClassificationCriterionFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +15,7 @@ class ClassificationCriterion extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\ClassificationCriterionFactory::new();
+        return ClassificationCriterionFactory::new();
     }
 
     protected $fillable = [

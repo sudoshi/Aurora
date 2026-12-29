@@ -16,3 +16,15 @@ it('sets hardening headers on API responses', function () {
         ->toContain("frame-ancestors 'none'")
         ->toContain("object-src 'none'");
 });
+
+it('includes only the configured local Reverb socket in the development policy', function () {
+    app()->detectEnvironment(fn () => 'local');
+    config([
+        'broadcasting.default' => 'reverb',
+        'broadcasting.connections.reverb.options' => ['scheme' => 'http', 'host' => '127.0.0.1', 'port' => 8092],
+    ]);
+    $policy = fn () => $this->getJson('/api/health')->headers->get('Content-Security-Policy');
+    expect($policy())->toContain('ws://127.0.0.1:8092')->toContain("frame-src 'self'");
+    config(['broadcasting.connections.reverb.options.host' => 'external.example']);
+    expect($policy())->not->toContain('external.example');
+});

@@ -3,6 +3,7 @@
 use App\Services\RareDisease\HpoService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 
 beforeEach(function () {
     Cache::flush();
@@ -32,9 +33,9 @@ it('returns an empty array for a blank query without calling the API', function 
     Http::assertNothingSent();
 });
 
-it('returns an empty array when the upstream API fails', function () {
+it('reports an upstream failure instead of an empty result', function () {
     Http::fake(['ontology.jax.org/*' => Http::response('err', 500)]);
-    expect($this->service->search('seizure'))->toBe([]);
+    expect(fn () => $this->service->search('seizure'))->toThrow(ServiceUnavailableHttpException::class);
 });
 
 it('caches results so a second identical query hits no HTTP', function () {

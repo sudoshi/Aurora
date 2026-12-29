@@ -14,6 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getUpload } from "../api/genomicsApi";
 import { useGenomicVariants, useMatchPersons, useImportToOmop } from "../hooks/useGenomics";
 import type { GenomicVariant, UploadStatus } from "../types";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 const STATUS_COLOR: Record<UploadStatus, string> = {
   pending: "text-[#7A8298]",
@@ -27,7 +28,7 @@ const STATUS_COLOR: Record<UploadStatus, string> = {
 const MAPPING_BADGE: Record<string, string> = {
   mapped: "bg-[#2DD4BF]/15 text-[#2DD4BF]",
   review: "bg-amber-400/15 text-amber-400",
-  unmapped: "bg-[#1C1C48] text-[#4A5068]",
+  unmapped: "bg-[#1C1C48] text-[var(--text-muted)]",
 };
 
 const CLINVAR_COLOR: Record<string, string> = {
@@ -39,8 +40,17 @@ const CLINVAR_COLOR: Record<string, string> = {
 };
 
 function apiErrorMessage(error: unknown): string {
-  const maybe = error as { response?: { data?: { message?: string } }; message?: string };
-  return maybe.response?.data?.message ?? maybe.message ?? "Request failed";
+  const maybe = error as {
+    response?: { status?: number; data?: { message?: string } };
+  };
+  const status = maybe.response?.status;
+  if (status === 403) {
+    return "You do not have permission to perform this action on this upload.";
+  }
+  if (status && status >= 400 && status < 500 && typeof maybe.response?.data?.message === "string") {
+    return maybe.response.data.message;
+  }
+  return "Action could not be completed. Please try again.";
 }
 
 export default function UploadDetailPage() {
@@ -52,7 +62,13 @@ export default function UploadDetailPage() {
     text: string;
   } | null>(null);
 
-  const { data: upload, isLoading: uploadLoading } = useQuery({
+  const {
+    data: upload,
+    isLoading: uploadLoading,
+    isError: uploadError,
+    isFetching: uploadFetching,
+    refetch: refetchUpload,
+  } = useQuery({
     queryKey: ["genomics", "uploads", uploadId],
     queryFn: () => getUpload(uploadId),
     enabled: !!uploadId,
@@ -65,7 +81,13 @@ export default function UploadDetailPage() {
   const matchPersons = useMatchPersons();
   const importOmop = useImportToOmop();
 
-  const { data: variantsPage, isLoading: variantsLoading } = useGenomicVariants({
+  const {
+    data: variantsPage,
+    isLoading: variantsLoading,
+    isError: variantsError,
+    isFetching: variantsFetching,
+    refetch: refetchVariants,
+  } = useGenomicVariants({
     upload_id: uploadId,
     per_page: 100,
   });
@@ -82,8 +104,29 @@ export default function UploadDetailPage() {
 
   if (uploadLoading) {
     return (
-      <div className="flex items-center justify-center py-24">
-        <Loader2 size={28} className="animate-spin text-[#2DD4BF]" />
+      <div className="flex items-center justify-center gap-2 py-24 text-sm text-[var(--text-muted)]">
+        <Loader2 size={24} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
+        <span>Loading upload details...</span>
+      </div>
+    );
+  }
+
+  if (uploadError) {
+    return (
+      <div className="space-y-4">
+        <button
+          type="button"
+          onClick={() => navigate("/genomics")}
+          className="inline-flex items-center gap-1.5 text-sm text-[#7A8298] hover:text-[#E8ECF4] transition-colors"
+        >
+          <ArrowLeft size={14} aria-hidden="true" />
+          Back to Genomics
+        </button>
+        <QueryErrorState
+          message="Unable to load genomic upload status. Please try again."
+          onRetry={() => void refetchUpload()}
+          isRetrying={uploadFetching}
+        />
       </div>
     );
   }
@@ -118,7 +161,7 @@ export default function UploadDetailPage() {
             <h1 className="text-xl font-bold text-[#E8ECF4] font-mono">{upload.filename}</h1>
             <div className="flex items-center gap-2 text-sm text-[#7A8298] mt-0.5">
               <span className="uppercase text-xs">{upload.file_format}</span>
-              {upload.genome_build && <span>-- {upload.genome_build}</span>}
+              <span>-- {upload.genome_build ?? "Unknown build"}</span>
               {upload.sample_id && <span>-- {upload.sample_id}</span>}
             </div>
           </div>
@@ -199,13 +242,79 @@ export default function UploadDetailPage() {
 
       {/* Error banner */}
       {upload.error_message && (
-        <div className="rounded-lg border border-[#F0607A]/30 bg-[#F0607A]/10 p-4 text-[#F0607A] text-sm">
+        <div
+          role="alert"
+          className="rounded-lg border border-[#F0607A]/30 bg-[#F0607A]/10 p-4 text-[#F0607A] text-sm"
+        >
           <strong>Parse error:</strong> {upload.error_message}
         </div>
       )}
 
+      {/* Review banner */}
+      {upload.status === "review" && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-lg border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200"
+        >
+          <AlertCircle size={16} className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+          <div>
+            <strong className="text-amber-300">Review required:</strong>{" "}
+            {(upload.review_required ?? upload.unmapped_variants ?? 0).toLocaleString()} staged variant(s) are unmatched or require patient verification before importing to OMOP. Run <strong>Match Persons</strong> after confirming sample or patient identifiers.
+          </div>
+        </div>
+      )}
+
+      {/* Parse summary (preserved across all stages, including imported) */}
+      {(() => {
+        const parse = upload.last_result?.parse;
+        if (!parse) return null;
+        const skipped = parse.skipped ?? 0;
+        const duplicates = parse.duplicates ?? 0;
+        const parseErrors = Array.isArray(parse.errors) ? parse.errors : [];
+        if (skipped === 0 && duplicates === 0 && parseErrors.length === 0) return null;
+
+        return (
+          <div
+            role="status"
+            data-testid="upload-parse-summary"
+            className="rounded-lg border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200 space-y-2"
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <strong className="text-amber-300">Parse summary:</strong>
+              {skipped > 0 && (
+                <span>
+                  <strong className="font-['IBM_Plex_Mono',monospace]">{skipped.toLocaleString()}</strong> skipped row{skipped === 1 ? "" : "s"}
+                </span>
+              )}
+              {duplicates > 0 && (
+                <span>
+                  <strong className="font-['IBM_Plex_Mono',monospace]">{duplicates.toLocaleString()}</strong> duplicate{duplicates === 1 ? "" : "s"}
+                </span>
+              )}
+              {parseErrors.length > 0 && (
+                <span>
+                  <strong className="font-['IBM_Plex_Mono',monospace]">{parseErrors.length.toLocaleString()}</strong> parse error{parseErrors.length === 1 ? "" : "s"}
+                </span>
+              )}
+            </div>
+            {parseErrors.length > 0 && (
+              <ul className="list-disc pl-5 space-y-1 text-xs text-amber-100/90 max-h-40 overflow-y-auto">
+                {parseErrors.map((err, idx) => (
+                  <li key={`${idx}-${err}`} className="font-mono">
+                    {err}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })()}
+
       {actionNotice && (
-        <div className={`rounded-lg border p-4 text-sm ${noticeClass}`}>
+        <div
+          role={actionNotice.type === "error" ? "alert" : "status"}
+          className={`rounded-lg border p-4 text-sm ${noticeClass}`}
+        >
           {actionNotice.text}
         </div>
       )}
@@ -218,7 +327,7 @@ export default function UploadDetailPage() {
           { label: "Needs Review", value: (upload.review_required ?? 0).toLocaleString(), color: "#F59E0B" },
         ].map((c) => (
           <div key={c.label} className="rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3">
-            <p className="text-[10px] text-[#4A5068] uppercase tracking-wider mb-1">{c.label}</p>
+            <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider mb-1">{c.label}</p>
             <p
               className="text-2xl font-semibold font-['IBM_Plex_Mono',monospace]"
               style={{ color: c.color }}
@@ -233,16 +342,30 @@ export default function UploadDetailPage() {
       <div className="rounded-lg border border-[#1C1C48] bg-[#10102A]">
         <div className="px-4 py-3 border-b border-[#1C1C48] flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#E8ECF4]">Variants</h2>
-          <span className="text-xs text-[#4A5068]">{(variants.length ?? 0).toLocaleString()} shown</span>
+          <span className="text-xs text-[var(--text-muted)]">{(variants.length ?? 0).toLocaleString()} shown</span>
         </div>
 
         {variantsLoading ? (
-          <div className="flex items-center justify-center py-12">
-            <Loader2 size={22} className="animate-spin text-[#2DD4BF]" />
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-[var(--text-muted)]">
+            <Loader2 size={20} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
+            <span>Loading parsed variants...</span>
+          </div>
+        ) : variantsError ? (
+          <div className="p-4">
+            <QueryErrorState
+              compact
+              message="Unable to load variants for this upload."
+              onRetry={() => void refetchVariants()}
+              isRetrying={variantsFetching}
+            />
           </div>
         ) : variants.length === 0 ? (
           <div className="text-center py-12 text-[#7A8298] text-sm">
-            {upload.status === "parsing" ? "Parsing in progress..." : "No variants available"}
+            {upload.status === "parsing"
+              ? "Parsing in progress..."
+              : upload.status === "review"
+                ? "Variants are awaiting review and person matching before OMOP import."
+                : "No variants available"}
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -252,7 +375,7 @@ export default function UploadDetailPage() {
                   {["Gene", "Variant", "HGVS", "Type", "Zygosity", "AF", "ClinVar", "OMOP"].map((h) => (
                     <th
                       key={h}
-                      className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider"
+                      className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider"
                     >
                       {h}
                     </th>
@@ -264,7 +387,18 @@ export default function UploadDetailPage() {
                   <tr key={v.id} className="hover:bg-[#16163A] transition-colors">
                     <td className="px-4 py-2.5 font-semibold text-[#A78BFA]">{v.gene_symbol ?? "\u2014"}</td>
                     <td className="px-4 py-2.5 font-mono text-[#B4BAC8]">
-                      {v.chromosome}:{v.position} {v.reference_allele}{"\u2192"}{v.alternate_allele}
+                      {[
+                        v.chromosome
+                          ? v.position != null
+                            ? `${v.chromosome}:${v.position}`
+                            : v.chromosome
+                          : null,
+                        v.reference_allele || v.alternate_allele
+                          ? `${v.reference_allele ?? "?"}\u2192${v.alternate_allele ?? "?"}`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" ") || "\u2014"}
                     </td>
                     <td
                       className="px-4 py-2.5 font-mono text-[#7A8298] max-w-[180px] truncate"
@@ -289,7 +423,7 @@ export default function UploadDetailPage() {
                           {v.clinvar_significance}
                         </span>
                       ) : (
-                        <span className="text-[#2A2A60]">{"\u2014"}</span>
+                        <span className="text-[var(--text-muted)]">{"\u2014"}</span>
                       )}
                     </td>
                     <td className="px-4 py-2.5">

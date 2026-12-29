@@ -13,6 +13,7 @@ use App\Models\Commons\ObjectReference;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class MessageController extends Controller
 {
@@ -26,9 +27,9 @@ class MessageController extends Controller
         $query = Message::where('channel_id', $channel->id)
             ->whereNull('deleted_at')
             ->whereNull('parent_id')
-            ->with(['user:id,name', 'objectReferences', 'attachments'])
-            ->withCount('replies')
-            ->withMax('replies', 'created_at')
+            ->with(['user:id,name', 'objectReferences', 'attachments', 'reactions.user:id,name'])
+            ->withCount(['replies' => fn ($q) => $q->whereNull('deleted_at')])
+            ->withMax(['replies' => fn ($q) => $q->whereNull('deleted_at')], 'created_at')
             ->orderByDesc('id');
 
         if ($request->has('before')) {
@@ -39,7 +40,10 @@ class MessageController extends Controller
         $messages = $query->limit($limit)->get();
 
         // Rename the withMax column for cleaner JSON
-        $messages->each(function ($msg) {
+        $messages->each(function ($msg) use ($request) {
+            $summary = $msg->reactionSummary($request->user()->id);
+            $msg->unsetRelation('reactions')->setAttribute('reactions', (object) $summary);
+            $msg->setAttribute('reply_count', $msg->replies_count);
             $msg->setAttribute('latest_reply_at', $msg->getAttribute('replies_max_created_at'));
             unset($msg->replies_max_created_at);
         });
@@ -63,7 +67,7 @@ class MessageController extends Controller
 
         $depth = 0;
         if (! empty($validated['parent_id'])) {
-            $parent = Message::findOrFail($validated['parent_id']);
+            $parent = $channel->messages()->whereNull('deleted_at')->findOrFail($validated['parent_id']);
             $depth = min($parent->depth + 1, 2);
         }
 
@@ -88,10 +92,15 @@ class MessageController extends Controller
                     ]);
                 }
             }
-            $message->load('objectReferences');
         }
 
-        $message->load('user:id,name');
+        // Reload database defaults before the first broadcast. Otherwise the
+        // receiving client sees an absent deleted_at instead of an active row.
+        $message->refresh()->load(['user:id,name', 'objectReferences', 'attachments']);
+        $message->setAttribute('reply_count', 0);
+        $message->setAttribute('replies_count', 0);
+        $message->setAttribute('latest_reply_at', null);
+        $message->setAttribute('reactions', (object) []);
 
         broadcast(new MessageSent($message))->toOthers();
 
@@ -103,7 +112,7 @@ class MessageController extends Controller
                     'user_id' => $parent->user_id,
                     'type' => 'thread_reply',
                     'title' => 'New reply to your message',
-                    'body' => \Illuminate\Support\Str::limit($message->body, 140),
+                    'body' => Str::limit($message->body, 140),
                     'channel_id' => $channel->id,
                     'message_id' => $message->id,
                     'actor_id' => $message->user_id,
@@ -159,24 +168,43 @@ class MessageController extends Controller
         $channel = Channel::where('slug', $slug)->firstOrFail();
         $this->authorize('view', $channel);
 
-        $parent = Message::where('id', $messageId)
-            ->where('channel_id', $channel->id)
-            ->firstOrFail();
+        $request->validate([
+            'before_id' => 'sometimes|integer|min:1',
+            'per_page' => 'sometimes|integer|between:1,100',
+        ]);
+        $parent = $channel->messages()->whereNull('deleted_at')->findOrFail($messageId);
 
-        // Fetch depth-1 children and depth-2 grandchildren (max depth = 2)
-        $childIds = Message::where('parent_id', $parent->id)
-            ->pluck('id');
-
-        $replies = Message::where('channel_id', $channel->id)
+        // Keep the descendant lookup in SQL. A large thread must not load all
+        // child IDs into PHP before it can return a single page.
+        $childIds = Message::where('channel_id', $channel->id)
+            ->where('parent_id', $parent->id)
+            ->select('id');
+        $limit = $request->integer('per_page', 100);
+        $page = Message::where('channel_id', $channel->id)
+            ->whereNull('deleted_at')
+            ->when($request->filled('before_id'), fn ($q) => $q->where('id', '<', $request->integer('before_id')))
             ->where(function ($q) use ($parent, $childIds) {
                 $q->where('parent_id', $parent->id)
                     ->orWhereIn('parent_id', $childIds);
             })
-            ->with('user:id,name')
-            ->orderBy('created_at', 'asc')
+            ->with(['user:id,name', 'objectReferences', 'attachments', 'reactions.user:id,name'])
+            ->orderByDesc('id')
+            ->limit($limit + 1)
             ->get();
+        $hasMore = $page->count() > $limit;
+        $replies = $page->take($limit)->reverse()->values();
+        $replies->each(function ($reply) use ($request) {
+            $summary = $reply->reactionSummary($request->user()->id);
+            $reply->unsetRelation('reactions')->setAttribute('reactions', (object) $summary);
+        });
 
-        return response()->json(['data' => $replies]);
+        return response()->json([
+            'data' => $replies,
+            'meta' => [
+                'has_more' => $hasMore,
+                'next_before_id' => $hasMore ? $replies->first()->id : null,
+            ],
+        ]);
     }
 
     public function search(Request $request): JsonResponse
@@ -188,6 +216,7 @@ class MessageController extends Controller
 
         $query = Message::whereNull('deleted_at')
             ->whereNull('parent_id')
+            ->whereHas('channel', fn ($query) => $query->visibleTo($request->user()))
             ->whereRaw("to_tsvector('english', body) @@ plainto_tsquery('english', ?)", [$request->input('q')])
             ->with(['user:id,name', 'channel:id,slug,name'])
             ->orderByDesc('created_at')

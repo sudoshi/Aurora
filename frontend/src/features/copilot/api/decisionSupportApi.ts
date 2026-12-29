@@ -1,84 +1,133 @@
 import apiClient from "@/lib/api-client";
 import type {
   TrialMatchResponse,
-  ConcordanceResult,
+  GuidelineCheckResponse,
   DrugInteractionResponse,
-  VariantInterpretation,
+  VariantInterpretResponse,
   PrognosticResponse,
   PatientContext,
 } from "../types/decision-support";
 
-// ---------------------------------------------------------------------------
-// Trial matching
-// ---------------------------------------------------------------------------
-
-export async function matchTrials(
-  patientId: number,
-  conditionFocus?: string,
-): Promise<TrialMatchResponse> {
-  const { data } = await apiClient.post("/ai/decision-support/trials", {
-    patient_id: patientId,
-    condition_focus: conditionFocus ?? null,
-  });
-  return data.data ?? data;
+function unwrap<T>(raw: unknown): T {
+  if (raw && typeof raw === "object" && "data" in raw && "success" in raw) {
+    return (raw as { data: T }).data;
+  }
+  return raw as T;
 }
 
 // ---------------------------------------------------------------------------
-// Guideline concordance
+// 1. Trial matching — POST /ai/decision-support/trial-match
+// ---------------------------------------------------------------------------
+
+export async function matchTrials(
+  patientContext: PatientContext,
+  conditionFocus?: string,
+): Promise<TrialMatchResponse> {
+  const { data } = await apiClient.post<unknown>("/ai/decision-support/trial-match", {
+    patient_id: patientContext.patient_id,
+    condition_focus: conditionFocus ?? null,
+    diagnosis: patientContext.conditions[0] ?? null,
+    prior_treatments: patientContext.medications,
+    age: patientContext.age ?? null,
+    sex: patientContext.sex ?? null,
+  });
+  const payload = unwrap<Partial<TrialMatchResponse> & { trials?: TrialMatchResponse["suggestions"] }>(data);
+  return {
+    patient_id: payload.patient_id ?? patientContext.patient_id,
+    suggestions: payload.suggestions ?? payload.trials ?? [],
+    error: payload.error ?? null,
+    evidence_grade: payload.evidence_grade,
+    disclaimer: payload.disclaimer,
+    ai_status: payload.ai_status ?? "ok",
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. Guideline concordance — POST /ai/decision-support/guidelines
 // ---------------------------------------------------------------------------
 
 export async function checkGuidelines(
   recommendation: string,
   patientContext: PatientContext,
-): Promise<ConcordanceResult> {
-  const { data } = await apiClient.post("/ai/decision-support/guidelines", {
+  guideline?: string,
+): Promise<GuidelineCheckResponse> {
+  const { data } = await apiClient.post<unknown>("/ai/decision-support/guidelines", {
     recommendation,
     patient_context: patientContext,
+    guideline: guideline ?? null,
   });
-  return data.data ?? data;
+  const payload = unwrap<GuidelineCheckResponse>(data);
+  return {
+    result: payload.result ?? null,
+    error: payload.error ?? null,
+    evidence_grade: payload.evidence_grade,
+    disclaimer: payload.disclaimer,
+    ai_status: payload.ai_status ?? "ok",
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Drug interactions
+// 3. Drug interactions — POST /ai/decision-support/drug-interactions
 // ---------------------------------------------------------------------------
 
 export async function checkDrugInteractions(
   medications: string[],
   proposedMedication?: string,
 ): Promise<DrugInteractionResponse> {
-  const { data } = await apiClient.post("/ai/decision-support/drug-interactions", {
+  const { data } = await apiClient.post<unknown>("/ai/decision-support/drug-interactions", {
     medications,
     proposed_medication: proposedMedication ?? null,
   });
-  return data.data ?? data;
+  const payload = unwrap<DrugInteractionResponse>(data);
+  return {
+    interactions: payload.interactions ?? [],
+    error: payload.error ?? null,
+    evidence_grade: payload.evidence_grade,
+    disclaimer: payload.disclaimer,
+    ai_status: payload.ai_status ?? "ok",
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Genomic variant interpretation
+// 4. Genomic variant interpretation — POST /ai/decision-support/variant-interpret
 // ---------------------------------------------------------------------------
 
 export async function interpretVariant(
   gene: string,
   variant: string,
   cancerType?: string,
-): Promise<VariantInterpretation> {
-  const { data } = await apiClient.post("/ai/decision-support/variant", {
+): Promise<VariantInterpretResponse> {
+  const { data } = await apiClient.post<unknown>("/ai/decision-support/variant-interpret", {
     gene,
     variant,
     cancer_type: cancerType ?? null,
   });
-  return data.data ?? data;
+  const payload = unwrap<VariantInterpretResponse>(data);
+  return {
+    interpretation: payload.interpretation ?? null,
+    error: payload.error ?? null,
+    evidence_grade: payload.evidence_grade,
+    disclaimer: payload.disclaimer,
+    ai_status: payload.ai_status ?? "ok",
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Prognostic scores
+// 5. Prognostic scores — POST /ai/decision-support/prognosis
 // ---------------------------------------------------------------------------
 
 export async function calculatePrognosticScores(
   patientData: PatientContext,
 ): Promise<PrognosticResponse> {
-  const { data } = await apiClient.post("/ai/decision-support/prognosis", {
-    patient_context: patientData,
+  const { data } = await apiClient.post<unknown>("/ai/decision-support/prognosis", {
+    patient_data: patientData,
   });
-  return data.data ?? data;
+  const payload = unwrap<PrognosticResponse>(data);
+  return {
+    scores: payload.scores ?? [],
+    error: payload.error ?? null,
+    evidence_grade: payload.evidence_grade,
+    disclaimer: payload.disclaimer,
+    ai_status: payload.ai_status ?? "ok",
+  };
 }

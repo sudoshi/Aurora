@@ -66,7 +66,8 @@ class ReviewRequestController extends Controller
 
     public function resolve(Request $request, int $id): JsonResponse
     {
-        $review = ReviewRequest::findOrFail($id);
+        $review = ReviewRequest::with('channel')->findOrFail($id);
+        $this->authorize('view', $review->channel);
 
         $request->validate([
             'status' => 'required|in:approved,changes_requested',

@@ -9,7 +9,7 @@ import { ACTIVITIES_KEY } from "./keys";
 
 async function fetchActivities(slug: string): Promise<ActivityItem[]> {
   const { data } = await apiClient.get<{ data: ActivityItem[] }>(
-    `/api/commons/channels/${slug}/activities`,
+    `/commons/channels/${slug}/activities`,
   );
   return data.data;
 }

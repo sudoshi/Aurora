@@ -1,83 +1,28 @@
-# Rollback runbook (W3-T09)
+# Rollback procedure
 
-How to revert a bad Aurora deploy. Prod is **Apache (TLS) → docker nginx:8085 →
-docker stack** (`php`, `nginx`, `redis`, optional `reverb`), served from
-`/home/smudoshi/Github/Aurora`, deployed via `./deploy.sh` (or the CI deploy job
-on push to `main`). DB is host PostgreSQL `aurora` (see `backup-restore.md`).
+Use this runbook when sign-in, access boundaries, data integrity, event delivery or health checks regress after a release. Obtain direct approval before touching a live service. Record the target revision, cause, last good revision, existing database schema and recovery owner.
 
-> Golden rule: **code rolls back freely; migrations do not.** Prefer rolling
-> forward for schema. Only restore the database if a migration or bug corrupted
-> data — and back up first.
+## Containment
 
----
+Pause invitations and writes through the approved site procedure. Preserve current logs, source revision, image references, release settings and a fresh backup. Keep private material in the restricted operations system. If a shared dependency is involved, coordinate its owner before changing it.
 
-## 1. Code-only rollback (no schema change in the bad deploy)
+## Choose the recovery path
 
-This is the common case and is safe.
+| Condition | Action |
+|---|---|
+| New code, compatible schema | Rehearse the previous pinned image set against a restored copy. Check sign-in, a case, a viewer-disabled study, a message and the job queue. Redeploy the matching web, PHP, Reverb, worker and AI versions as one approved change. |
+| Additive columns, old code tolerates them | Retain new columns and audit rows. Roll back application code only after a compatibility test. Stop if old behavior would ignore consent or release flags. |
+| Data conversion, removed fields or incompatible semantics | Restore the last good database **and** matching storage to a separate target. Reconcile writes since the backup. Switch only when counts, histories and access controls are verified. |
+| No trustworthy previous revision | Keep the service unavailable and escalate. Do not substitute the nearest tag or an unreviewed branch. |
 
-```bash
-cd /home/smudoshi/Github/Aurora
-git log --oneline -10                     # find the last-good commit
-git revert --no-edit <bad_sha>            # or: git revert <range>
-git push origin main                      # CI redeploys, or run ./deploy.sh
-./deploy.sh                               # rebuilds frontend, clears caches, reloads
-curl -fsS http://127.0.0.1:8085/api/health/ready
-```
+A downgrade that drops consent events, disclosure records or board reviews is refused when the tables or fields contain data. Code predating release membership can re-expose retired ClinVar rows. Earlier unknown-build behavior, viewer access rules and the historical Orthanc proxy make blind rollback to a June tag inappropriate.
 
-`deploy.sh` rebuilds `backend/public/build` from source each run, so the frontend
-assets roll back with the code — no separate asset step needed. `restart_reverb`
-and `verify_static_frontend` run automatically.
+## Independent rehearsal
 
-If you must revert *without* a new commit (emergency), check out the last-good
-SHA and redeploy, then reconcile `main` afterward:
+For the synthetic stack use `scripts/beta.sh backup` and `scripts/beta.sh restore-test` before upgrading. The [restore drill](restore-drill.md) uses a separate database and never switches the running stack. A previous candidate can be started in a second project with its own state directory and port. A fresh project has no access to the first project's volumes.
 
-```bash
-git checkout <good_sha> -- .   # or: git reset --hard <good_sha> on a hotfix branch
-./deploy.sh
-```
+For a connected release use the [site backup procedure](backup-restore.md), rehearse on an approved recovery host and verify compatibility before any switch. Never improvise a reverse migration over the active database. The workflow's deployment is manual and does not run on a normal push.
 
----
+## Verify and close
 
-## 2. Rollback involving a migration
-
-`deploy.sh` runs `php artisan migrate --force`. Laravel migrations are
-**authoritative** and are written expand/contract where possible, but a bad
-migration still needs care.
-
-1. **Reversible migration (has a correct `down()`):**
-   ```bash
-   cd /home/smudoshi/Github/Aurora
-   docker compose exec -T php php artisan migrate:rollback --step=1 --force
-   ```
-   Then revert the code (section 1). Confirm the rolled-back migration's `down()`
-   actually restores the prior schema (test on the scratch DB first if unsure).
-
-2. **Irreversible / destructive migration (dropped a column, transformed data):**
-   Do **not** trust `down()`. Restore the database from the pre-deploy backup:
-   ```bash
-   docker compose stop php nginx
-   pg_restore -h localhost -U smudoshi -d aurora --clean --if-exists --no-owner \
-     /var/backups/aurora/aurora-<pre-deploy-STAMP>.dump
-   git revert --no-edit <bad_sha> && ./deploy.sh
-   ```
-   Always take a fresh `pg_dump` immediately **before** any deploy that includes
-   a destructive migration so this path exists.
-
----
-
-## 3. Decision guide
-
-| Symptom | Action |
-|---------|--------|
-| 5xx / broken UI, no schema change | Section 1 (revert code + `./deploy.sh`) |
-| Bad but reversible migration | Section 2.1 (`migrate:rollback`) then revert code |
-| Data corrupted / destructive migration | Section 2.2 (DB restore) — confirm with owner |
-| Realtime broken only | `BROADCAST_CONNECTION=log` + rebuild frontend; app keeps working via polling |
-| Site down (nginx) | `docker compose up -d nginx php` and check `/api/health/ready` |
-
-## 4. After any rollback
-
-- Confirm `GET /api/health/ready` returns `200 ready`.
-- Confirm the admin System Health page shows all green.
-- Record the incident + root cause in `docs/devlog.md`.
-- Open a follow-up to fix-forward properly (rollbacks are temporary).
+Check readiness, migration compatibility, audit writes, worker and scheduler, failed jobs, websocket delivery, generated assets and the correct environment markers. Test both an operator and an ordinary account. Confirm optional services remain disabled unless independently approved. Record downtime, reconciliation, recovery time, unresolved items and the next owner before reopening access.

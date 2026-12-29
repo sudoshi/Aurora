@@ -6,10 +6,7 @@ artifacts from the Aurora institutional knowledge base, filtered by semantic dis
 
 from __future__ import annotations
 
-import logging
 from typing import Any
-
-logger = logging.getLogger(__name__)
 
 
 class KnowledgeSurfacer:
@@ -51,13 +48,8 @@ class KnowledgeSurfacer:
         list[dict]
             Filtered list of artifact dicts, ordered by similarity.
         """
-        try:
-            raw = self._knowledge_capture.search_similar(query, limit=max_results)
-        except Exception:
-            logger.exception("search_similar failed for query=%r", query[:80])
-            return []
-
-        return [r for r in raw if r.get("distance", 0.0) <= max_distance]
+        raw = self._knowledge_capture.search_similar(query, limit=max_results)
+        return [r for r in raw if r["distance"] <= max_distance]
 
     def format_for_prompt(self, suggestions: list[dict[str, Any]]) -> str:
         """Format a list of artifact suggestions for inclusion in a system prompt.

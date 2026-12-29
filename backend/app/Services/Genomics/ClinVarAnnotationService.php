@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\DB;
 /**
  * Cross-references uploaded variants against the local ClinVar cache
  * and fills in clinvar significance, disease, and review status.
+ *
+ * Coordinates are compared within one assembly only. A variant
+ * whose build is unknown is left unannotated.
  */
 class ClinVarAnnotationService
 {
@@ -31,6 +34,8 @@ class ClinVarAnnotationService
               AND gv.position = cv.position
               AND gv.ref_allele = cv.reference_allele
               AND gv.alt_allele = cv.alternate_allele
+              AND cv.genome_build = gv.genome_build
+              AND cv.is_current
               AND gv.clinical_significance IS NULL
         ', [$patientId]);
 
@@ -58,6 +63,8 @@ class ClinVarAnnotationService
               AND gv.position = cv.position
               AND gv.ref_allele = cv.reference_allele
               AND gv.alt_allele = cv.alternate_allele
+              AND cv.genome_build = gv.genome_build
+              AND cv.is_current
               AND gv.clinical_significance IS NULL
         ');
 

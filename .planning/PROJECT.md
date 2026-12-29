@@ -1,107 +1,21 @@
-# Aurora — Project Overview & Current Phase
+# Aurora project overview
 
-Last updated: 2026-06-20
+Reviewed 2026-12-29. Aurora supports multidisciplinary case review for research. A tester can build a case from a synthetic patient, collect findings, work with a team, schedule a review, propose and vote on a decision, and track follow-up. See the [current state](STATE.md) and [architecture](../docs/architecture/beta.md).
 
-> This file describes Aurora **as it is now** and the phase it is in. The
-> authoritative, agent-executable roadmap is **`.planning/GA-READINESS-PLAN.md`**
-> (workstreams W0–W14). The active milestone state is `.planning/STATE.md` and the
-> product sequence is `.planning/ROADMAP.md`. The previous "March stabilization"
-> framing of this file is retired — that work is complete.
+## Active release boundary
 
-## What Aurora Is
+The private beta uses an independent PostgreSQL database, Redis, a worker and scheduler, Reverb, the Laravel API, the compiled React application and a local FastAPI service. The web endpoint binds to loopback. The [approved site](../docs/deployment/hosted-beta.md) adds an Apache HTTPS proxy at `aurora.acumenus.net`. Every participant sees a synthetic-data notice and research-use labeling. Assigned accounts replace self-enrollment in that environment. Standard registration and mandatory password changes retain their existing flow.
 
-Aurora is a secure, real-time collaboration platform for multidisciplinary
-clinical teams (tumor boards, surgical planning, rare-disease diagnostic
-odysseys, complex medical reviews) to coordinate patient care. It unifies:
+The trial includes local patient and study metadata, uploaded synthetic genomic variants, local analyses, Commons and a Heart Team board. The ordinary beta cannot query an external PACS, send email, contact model providers or share records with other institutions. Dedicated offline integration tests exercise the optional image viewer and two-site aggregate exchange.
 
-- **Patient intelligence** — demographics, conditions, medications, labs,
-  imaging, genomics, notes, and a longitudinal timeline in one workspace.
-- **Collaboration** — Commons channels with threaded discussions, presence,
-  reactions, and notifications; real-time transport via Laravel Reverb.
-- **Decision support (Abby)** — evidence-grounded decision drafting plus
-  LLM-advisory trial matching, guideline concordance, drug-interaction and
-  variant interpretation, and "Patients Like This" similarity.
-- **Structured decision capture** — recommendations, votes, finalization, and
-  follow-up tracking with audit trails.
+## Engineering decisions
 
-It is open-source, vendor-agnostic, and standards-based: **FHIR R4**, **OMOP
-CDM v5.4**, and GA4GH interoperability surfaces (**Matchmaker Exchange**,
-**Beacon v2**, **Phenopackets v2**, ACMG/AMP, ClinVar/ClinGen).
+- Patient access follows the shared research workspace model in [the threat model](../docs/security/threat-model.md). Team membership or appropriate authority limits case content. Sessions expose only the case detail the viewer may read.
+- Unknown builds remain unknown. Variant annotation requires a matching build and an active reference row. Import summaries retain skipped and duplicate counts.
+- Service boundaries use explicit configuration. The web application authenticates to FastAPI separately from user and relay credentials. Unsupported or unavailable capabilities must state what happened.
+- Manual, FHIR and OMOP modes project local data. OMOP vocabulary tables are read-only. Identity and export boundaries require institutional review before any real-data use.
+- Evidence review is a human action. Measured editing and confidence differences are workflow observations. No algorithm in this beta is approved to direct patient care.
 
-## Tech Stack
+## Planning sources
 
-| Layer | Technology |
-|-------|-----------|
-| Backend | Laravel 12, PHP 8.4+, Sanctum auth, Spatie RBAC |
-| Frontend | React 19, TypeScript (strict), Vite 6, Tailwind 4, Zustand, TanStack Query |
-| AI service | Python 3.12 (FastAPI), SapBERT, Ollama/MedGemma, Claude API |
-| Federation | Python FastAPI relay (mTLS, opt-in) |
-| Database | PostgreSQL 16 + pgvector (host PG; `app`/`clinical`/`public` schemas) |
-| Real-time | Laravel Reverb (Pusher-protocol) |
-| Infra | Docker Compose (dev) / Apache + host php-fpm static serving (prod) |
-
-See `README.md` for the public-facing description and `.claude/CLAUDE.md` for
-the developer context.
-
-## Current Phase: GA Readiness
-
-The original stabilization/verification milestone and the v2 feature build are
-complete. Aurora is **demo-/UAT-ready (~80–85% feature-complete)** and is now in
-a **GA-readiness hardening phase** driven by `.planning/GA-READINESS-PLAN.md`.
-
-"GA" here means **safe, supportable, observable production for research/MDT
-use** — explicitly **not** FDA/CE regulated-medical-device clearance. Items that
-would be required for device clearance are deferred behind "Research Use Only"
-labeling (`[OUT-OF-GA]` in the plan).
-
-### Where things stand
-
-- **Real-time collaboration (W1):** Reverb is wired end-to-end — broadcasting
-  events, channel authorization, real `echo.ts`, presence/typing, a polling
-  fallback, and a backend broadcast test + a two-context Playwright spec.
-  Production *activation* (systemd unit + Apache WS proxy) is authored and
-  handed to the operator (requires sudo).
-- **CI integrity (W0):** the `continue-on-error` masks on mypy / npm-audit /
-  pip-audit are removed, E2E now gates `main` (not PR-only), and a gitleaks
-  secret-scan job hard-fails on findings. Backend/frontend/AI coverage floors
-  are still being ratcheted in.
-- **Security model (W2 + threat model):** implemented per decisions **D1/D2**
-  recorded in `docs/security/threat-model.md`:
-  - **D1 = open clinical workspace** — cases are team-scoped (CasePolicy);
-    patient/genomics/imaging/odyssey records are broadly visible to
-    authenticated clinical users, with **PHI-access audit logging** as the
-    compensating control (W2-T11, open).
-  - **D2 = internal identified, external de-identified** — internal FHIR/exports
-    stay identified; MME + Beacon are de-identified and k-anonymized.
-  - Security headers, rate limiting, secret-at-boot validation, and Orthanc
-    credential externalization are done; credential rotation + git-history
-    scrub remain operator tasks.
-- **Standards & interoperability:** FHIR/OMOP adapter read projections and the
-  first outbound FHIR Genomics report export are shipped; FHIR conformance
-  validation and inbound parsing are open (W6).
-
-The honest status: feature-rich but unevenly productized; several **GA blockers**
-and **operator items** remain open. Track them in the GA plan, not here.
-
-## Key Constraints
-
-- **Research Use Only.** Mock/advisory surfaces (e.g. mock segmentation,
-  LLM-only CDS) must be labeled or hidden; no stub presents as authoritative.
-- **Auth system is frozen.** Read `.claude/rules/auth-system.md` before touching
-  anything under auth — the temp-password/Resend flow and the forced
-  `must_change_password` modal are sacred. Additions only.
-- **Non-destructive only.** Soft deletes; no `migrate --force`; scoped `--path=`
-  migrations; never modify the read-only `omop` schema.
-- **Host uses `sudo-rs`** (no `-A`). Elevated operations are handed to the
-  operator — do not attempt interactive sudo.
-- **Tooling gates:** Pint (PHP); both `tsc --noEmit` and `vite build` (TS);
-  ruff + mypy (Python).
-
-## Authoritative Roadmap
-
-`.planning/GA-READINESS-PLAN.md` — workstreams W0–W14, status markers, decisions
-D1/D2, sequencing (GA-0 harness → GA-1 security+realtime → GA-2 operability →
-GA-3 honest product surface → GA-4 GA cut), and GA exit criteria.
-
----
-*Supersedes the 2026-03-25 "Stabilization & Verification" PROJECT.md.*
+The [product checklist](comprehensive-app-completion-todo.md) and [GA register](GA-READINESS-PLAN.md) serve different release scopes. The [roadmap](ROADMAP.md) orders them. The [devlog](../docs/devlog.md) retains previous work. The March requirements and June state are historical baselines.

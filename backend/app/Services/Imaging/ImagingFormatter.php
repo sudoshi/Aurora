@@ -136,6 +136,8 @@ class ImagingFormatter
             'is_confirmed' => $assessment->is_confirmed,
             'source_type' => $assessment->source_type,
             'source_id' => $assessment->source_id,
+            'calculation_version' => $assessment->calculation_version,
+            'requires_recalculation' => false,
             'created_at' => $assessment->created_at?->toISOString(),
             'baseline_study' => $baselineStudy ? $this->formatStudy($baselineStudy) : null,
             'current_study' => $currentStudy ? $this->formatStudy($currentStudy) : null,

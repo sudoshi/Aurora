@@ -1,8 +1,8 @@
 # Aurora API Reference
 
-Base URL: `https://aurora.acumenus.net/api`
+The application uses same-origin `/api` routes. [OpenAPI](openapi.md) describes the complete route set. This page lists frequently used endpoints across both deployment types. Exercise writes only in a dedicated synthetic workspace.
 
-All authenticated endpoints require a `Authorization: Bearer {token}` header (Laravel Sanctum).
+Use an assigned test account and a Sanctum bearer header on ordinary authenticated requests. The viewer, metrics and MME endpoints have separate access controls. Never record raw credentials or requests. The [internal beta](../BETA-READINESS.md) disables registration, password delivery, provider writes, exchange and remote imaging.
 
 ---
 
@@ -10,13 +10,17 @@ All authenticated endpoints require a `Authorization: Bearer {token}` header (La
 
 | Method | Endpoint | Rate Limit | Description |
 |--------|----------|------------|-------------|
-| POST | `/auth/register` | 3/min | Register (name, email, phone). Temp password emailed via Resend. |
+| POST | `/auth/register` | 3/min | Connected mode only. Registration and temporary password delivery require an enabled mail service. |
 | POST | `/auth/login` | 5/min | Login with email + password. Returns Sanctum token. |
 | GET | `/auth/user` | -- | Get authenticated user profile. |
 | POST | `/auth/logout` | -- | Revoke all tokens. |
 | POST | `/auth/change-password` | -- | Change password (forced on first login). |
 
-### Auth Flow
+### Assigned beta accounts
+
+The operator creates the user with an initial password and `send_temp_password: false`. The tester signs in, completes the required change and uses the replacement login returned by the application. Sign out at the end of the session. The [operator handoff](../deployment/hosted-beta.md) describes assignment and disabled services.
+
+### Connected registration
 
 1. Register with name + email (no password field).
 2. Receive temp password via email.
@@ -43,6 +47,7 @@ All authenticated endpoints require a `Authorization: Bearer {token}` header (La
 | GET | `/cases/{id}` | Show case with all relations. |
 | PUT | `/cases/{id}` | Update a case. |
 | DELETE | `/cases/{id}` | Archive/soft-delete a case. |
+| GET | `/cases/{id}/team/candidates` | Find up to 15 active users outside this team using `q` (2–80 display-name characters). Returns ID and name. Requires team management access. |
 | POST | `/cases/{id}/team` | Add team member (`user_id`, `role`). |
 | DELETE | `/cases/{id}/team/{userId}` | Remove team member. |
 
@@ -98,6 +103,8 @@ All authenticated endpoints require a `Authorization: Bearer {token}` header (La
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/patients/search` | Search patients by name or MRN. |
+| GET | `/patients/{id}/events` | Page a single event domain. Follow `next_cursor` with the same domain and patient. |
+| GET | `/patients/{id}/events.csv` | Download the full domain or complete history as [CSV](../testing/patient-profile.md) with authentication. |
 | GET | `/patients/{id}/profile` | Full patient profile with clinical data. |
 | GET | `/patients/{id}/stats` | Patient statistics summary. |
 | POST | `/patients` | Create patient record. |
@@ -223,7 +230,9 @@ All authenticated endpoints require a `Authorization: Bearer {token}` header (La
 | PUT | `/admin/roles/{id}` | Update role. |
 | DELETE | `/admin/roles/{id}` | Delete role. |
 
-### AI Providers (super-admin only)
+### AI providers
+
+Super-admin configuration is read-only in the beta. Changes and connectivity tests require a connected deployment.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|

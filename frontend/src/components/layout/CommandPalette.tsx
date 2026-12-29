@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { useUiStore } from "@/stores/uiStore";
 import { useAbbyStore } from "@/stores/abbyStore";
+import { useAuthStore } from "@/stores/authStore";
 import apiClient from "@/lib/api-client";
 import {
   LayoutDashboard,
@@ -17,9 +18,15 @@ import {
   Briefcase,
   Calendar,
   CheckCircle2,
+  ScanLine,
+  Dna,
+  Microscope,
+  BellRing,
+  Cpu,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 interface CommandItem {
   id: string;
@@ -35,20 +42,24 @@ export function CommandPalette() {
   const navigate = useNavigate();
   const { commandPaletteOpen, setCommandPaletteOpen } = useUiStore();
   const toggleAbbyPanel = useAbbyStore((s) => s.togglePanel);
+  const isAdmin = useAuthStore((s) => s.isAdmin);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [searchResults, setSearchResults] = useState<CommandItem[]>([]);
   const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const fetchSearchResults = useCallback(
     async (q: string) => {
       if (q.length < 2) {
         setSearchResults([]);
+        setSearchError(false);
         return;
       }
       setSearching(true);
+      setSearchError(false);
       try {
         const res = await apiClient.get<{
           data: {
@@ -77,6 +88,7 @@ export function CommandPalette() {
         setSearchResults(items);
       } catch {
         setSearchResults([]);
+        setSearchError(true);
       } finally {
         setSearching(false);
       }
@@ -84,28 +96,43 @@ export function CommandPalette() {
     [navigate],
   );
 
-  const commands = useMemo<CommandItem[]>(
-    () => [
-      { id: "dashboard", label: "Dashboard", group: "Navigation", icon: LayoutDashboard, action: () => navigate("/"), shortcut: "g d", keywords: "home overview" },
-      { id: "cases", label: "Cases", group: "Navigation", icon: Briefcase, action: () => navigate("/cases"), shortcut: "g c", keywords: "case tumor board surgical review clinical" },
-      { id: "sessions", label: "Sessions", group: "Navigation", icon: Calendar, action: () => navigate("/sessions"), shortcut: "g e", keywords: "session meeting tumor board mdc" },
-      { id: "profiles", label: "Patient Profiles", group: "Navigation", icon: Users, action: () => navigate("/profiles"), shortcut: "g p", keywords: "patient person timeline clinical" },
+  const commands = useMemo<CommandItem[]>(() => {
+    const base: CommandItem[] = [
+      { id: "dashboard", label: "Dashboard", group: "Navigation", icon: LayoutDashboard, action: () => navigate("/"), keywords: "home overview" },
+      { id: "cases", label: "Cases", group: "Navigation", icon: Briefcase, action: () => navigate("/cases"), keywords: "case tumor board surgical review clinical" },
+      { id: "sessions", label: "Sessions", group: "Navigation", icon: Calendar, action: () => navigate("/sessions"), keywords: "session meeting tumor board mdc" },
+      { id: "profiles", label: "Patient Profiles", group: "Navigation", icon: Users, action: () => navigate("/profiles"), keywords: "patient person timeline clinical" },
+      { id: "rare-disease", label: "Rare Disease Odysseys", group: "Navigation", icon: Microscope, action: () => navigate("/rare-disease"), keywords: "odyssey hpo phenotype phenopacket" },
+      { id: "kb-alerts", label: "Reanalysis Alerts", group: "Navigation", icon: BellRing, action: () => navigate("/kb-alerts"), keywords: "clinvar clingen variant alert" },
       { id: "decisions", label: "Decisions", group: "Navigation", icon: CheckCircle2, action: () => navigate("/decisions"), keywords: "decision vote recommendation follow-up" },
-      { id: "commons", label: "Commons", group: "Navigation", icon: MessageSquare, action: () => navigate("/commons"), keywords: "discussion chat channels" },
-      { id: "admin", label: "Admin", group: "Navigation", icon: Shield, action: () => navigate("/admin"), keywords: "users roles settings administration" },
-      { id: "settings", label: "Settings", group: "Navigation", icon: Settings, action: () => navigate("/settings"), shortcut: "g s", keywords: "preferences configuration" },
-      { id: "ai", label: "Open AI Assistant", group: "Actions", icon: Sparkles, action: () => toggleAbbyPanel(), shortcut: "Ctrl Shift A", keywords: "abby chat ai assistant" },
-    ],
-    [navigate, toggleAbbyPanel],
-  );
+      { id: "imaging", label: "Imaging", group: "Navigation", icon: ScanLine, action: () => navigate("/imaging"), keywords: "dicom ohif ct mr scan radiomics" },
+      { id: "genomics", label: "Genomics", group: "Navigation", icon: Dna, action: () => navigate("/genomics"), keywords: "vcf maf variant clinvar tumor board" },
+      { id: "copilot", label: "AI Copilot", group: "Navigation", icon: Cpu, action: () => navigate("/copilot"), keywords: "trials guidelines drug interactions prognosis" },
+      { id: "commons", label: "Commons", group: "Navigation", icon: MessageSquare, action: () => navigate("/commons"), keywords: "discussion chat channels wiki announcements" },
+      { id: "settings", label: "Settings", group: "Navigation", icon: Settings, action: () => navigate("/settings"), keywords: "preferences profile notifications security" },
+      { id: "ai", label: "Open AI Assistant", group: "Actions", icon: Sparkles, action: () => toggleAbbyPanel(), shortcut: "Ctrl+Shift+A", keywords: "abby chat ai assistant" },
+    ];
+    if (isAdmin()) {
+      base.splice(base.length - 1, 0, {
+        id: "admin",
+        label: "Admin",
+        group: "Navigation",
+        icon: Shield,
+        action: () => navigate("/admin"),
+        keywords: "users roles settings administration health audit",
+      });
+    }
+    return base;
+  }, [navigate, toggleAbbyPanel, isAdmin]);
 
   // Debounced search
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     if (query.trim().length >= 2) {
-      debounceRef.current = setTimeout(() => fetchSearchResults(query.trim()), 300);
+      debounceRef.current = setTimeout(() => void fetchSearchResults(query.trim()), 300);
     } else {
       setSearchResults([]);
+      setSearchError(false);
     }
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -141,6 +168,7 @@ export function CommandPalette() {
     if (commandPaletteOpen) {
       setQuery("");
       setSelectedIndex(0);
+      setSearchError(false);
       setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [commandPaletteOpen]);
@@ -183,7 +211,7 @@ export function CommandPalette() {
         className="command-palette-backdrop"
         onClick={() => setCommandPaletteOpen(false)}
       />
-      <div className="command-palette" role="dialog" aria-label="Command palette">
+      <div className="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
         <div className="flex items-center" style={{ padding: "0 var(--space-4)" }}>
           <Search size={18} style={{ color: "var(--text-ghost)", flexShrink: 0 }} />
           <input
@@ -197,8 +225,24 @@ export function CommandPalette() {
           />
         </div>
         <div style={{ borderTop: "1px solid var(--border-default)" }} />
-        <div className="command-palette-list">
-          {filtered.length === 0 && (
+        <div className="command-palette-list" role="listbox" aria-label="Commands and search results">
+          {searchError && query.trim().length >= 2 && (
+            <div className="p-2">
+              <QueryErrorState
+                key={query.trim()}
+                compact
+                message="Live search is temporarily unavailable. Navigation commands remain available."
+                onRetry={() => void fetchSearchResults(query.trim())}
+                isRetrying={searching}
+              />
+            </div>
+          )}
+          {searching && filtered.length > 0 && (
+            <div className="px-4 py-1.5 text-xs text-[var(--text-muted)]" role="status">
+              Searching records...
+            </div>
+          )}
+          {filtered.length === 0 && !searchError && (
             <div style={{ padding: "var(--space-6)", textAlign: "center", color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>
               {searching ? "Searching..." : "No results found"}
             </div>
@@ -211,6 +255,8 @@ export function CommandPalette() {
                 return (
                   <div
                     key={item.id}
+                    role="option"
+                    aria-selected={selectedIndex === idx}
                     className={cn("command-palette-item")}
                     data-selected={selectedIndex === idx ? "true" : undefined}
                     onClick={() => {

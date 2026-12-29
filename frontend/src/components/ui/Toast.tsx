@@ -35,6 +35,7 @@ function notify() {
   listeners.forEach((l) => l([...toasts]));
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const toast = {
   show(variant: ToastVariant, message: string, duration = 5000, action?: ToastAction) {
     const id = crypto.randomUUID();

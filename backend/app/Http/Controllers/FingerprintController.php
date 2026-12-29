@@ -3,13 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\ApiResponse;
+use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\FusionWeightConfig;
 use App\Models\Clinical\OutcomeTrajectory;
 use App\Models\Clinical\PatientFingerprint;
 use App\Services\FingerprintService;
 use App\Services\OutcomeService;
+use DomainException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use UnexpectedValueException;
 
 class FingerprintController extends Controller
 {
@@ -25,7 +28,7 @@ class FingerprintController extends Controller
     {
         $request->validate([
             'patient_id' => 'required|integer|exists:clinical.patients,id',
-            'weights' => 'sometimes|array',
+            'weights' => 'sometimes|array:genomic,volumetric,clinical',
             'weights.genomic' => 'sometimes|numeric|min:0|max:1',
             'weights.volumetric' => 'sometimes|numeric|min:0|max:1',
             'weights.clinical' => 'sometimes|numeric|min:0|max:1',
@@ -64,12 +67,18 @@ class FingerprintController extends Controller
      */
     public function showFingerprint(int $id): JsonResponse
     {
-        $fingerprint = PatientFingerprint::where('patient_id', $id)->first();
+        ClinicalPatient::findOrFail($id, ['id']);
 
-        if (! $fingerprint) {
+        return $this->fingerprintResponse($id, PatientFingerprint::where('patient_id', $id)->first());
+    }
+
+    private function fingerprintResponse(int $id, ?PatientFingerprint $fingerprint): JsonResponse
+    {
+        if (! $fingerprint || ! $fingerprint->isUsable()) {
             return ApiResponse::success([
                 'patient_id' => $id,
                 'has_fingerprint' => false,
+                'dimension_count' => 0,
                 'dimensions' => ['genomic' => false, 'volumetric' => false, 'clinical' => false],
             ], 'No fingerprint for this patient');
         }
@@ -83,9 +92,9 @@ class FingerprintController extends Controller
                 'clinical' => $fingerprint->clinical_available,
             ],
             'confidence' => [
-                'genomic' => $fingerprint->genomic_confidence,
-                'volumetric' => $fingerprint->volumetric_confidence,
-                'clinical' => $fingerprint->clinical_confidence,
+                'genomic' => $fingerprint->genomic_confidence === null ? null : (float) $fingerprint->genomic_confidence,
+                'volumetric' => $fingerprint->volumetric_confidence === null ? null : (float) $fingerprint->volumetric_confidence,
+                'clinical' => $fingerprint->clinical_confidence === null ? null : (float) $fingerprint->clinical_confidence,
             ],
             'encoded_at' => [
                 'genomic' => $fingerprint->genomic_encoded_at,
@@ -102,22 +111,13 @@ class FingerprintController extends Controller
      */
     public function encode(int $id): JsonResponse
     {
-        $fingerprint = $this->fingerprintService->encodePatient($id);
-
-        return ApiResponse::success([
-            'patient_id' => $id,
-            'dimensions' => [
-                'genomic' => $fingerprint->genomic_available,
-                'volumetric' => $fingerprint->volumetric_available,
-                'clinical' => $fingerprint->clinical_available,
-            ],
-            'confidence' => [
-                'genomic' => $fingerprint->genomic_confidence,
-                'volumetric' => $fingerprint->volumetric_confidence,
-                'clinical' => $fingerprint->clinical_confidence,
-            ],
-            'dimension_count' => $fingerprint->available_dimension_count,
-        ], 'Patient fingerprint encoded');
+        try {
+            return $this->fingerprintResponse($id, $this->fingerprintService->encodePatient($id));
+        } catch (DomainException) {
+            return ApiResponse::error('No usable fingerprint inputs for this patient.', 422);
+        } catch (UnexpectedValueException) {
+            return ApiResponse::error('Fingerprint encoder unavailable. Existing data was preserved.', 503);
+        }
     }
 
     /**
@@ -127,12 +127,20 @@ class FingerprintController extends Controller
     {
         $request->validate([
             'patient_ids' => 'required|array|min:1|max:100',
-            'patient_ids.*' => 'integer|exists:clinical.patients,id',
+            'patient_ids.*' => 'integer|distinct|exists:clinical.patients,id',
         ]);
 
         $results = [];
         foreach ($request->input('patient_ids') as $patientId) {
-            $fp = $this->fingerprintService->encodePatient($patientId);
+            try {
+                $fp = $this->fingerprintService->encodePatient($patientId);
+            } catch (DomainException|UnexpectedValueException $error) {
+                return ApiResponse::error(
+                    $error instanceof DomainException ? 'Batch stopped due to missing inputs.' : 'Fingerprint encoder unavailable.',
+                    $error instanceof DomainException ? 422 : 503,
+                    ['completed' => count($results), 'stopped_at_index' => count($results)]
+                );
+            }
             $results[] = [
                 'patient_id' => $patientId,
                 'dimension_count' => $fp->available_dimension_count,
@@ -147,6 +155,7 @@ class FingerprintController extends Controller
      */
     public function showOutcome(int $id): JsonResponse
     {
+        ClinicalPatient::findOrFail($id, ['id']);
         $trajectory = $this->outcomeService->getTrajectory($id);
 
         if (! $trajectory) {
@@ -175,6 +184,7 @@ class FingerprintController extends Controller
             'hindsight_note' => 'sometimes|string|max:5000',
         ]);
 
+        ClinicalPatient::findOrFail($id, ['id']);
         $trajectory = $this->outcomeService->saveAssessment(
             patientId: $id,
             assessedBy: auth()->id(),
@@ -230,8 +240,8 @@ class FingerprintController extends Controller
 
         $patientIds = array_column($results, 'patient_id');
 
-        $patients = \App\Models\Clinical\ClinicalPatient::whereIn('id', $patientIds)
-            ->with(['conditions' => fn ($q) => $q->where('domain', 'oncology')->limit(3)])
+        $patients = ClinicalPatient::whereIn('id', $patientIds)
+            ->with(['conditions' => fn ($q) => $q->orderByDesc('onset_date')->orderByDesc('id')->limit(3)])
             ->get()
             ->keyBy('id');
 
@@ -254,11 +264,12 @@ class FingerprintController extends Controller
             ] : null;
 
             $result['outcome'] = $outcome ? [
-                'composite_score' => $outcome->composite_score,
+                'composite_score' => $outcome->currentComposite(),
                 'clinician_rating' => $outcome->clinician_rating,
                 'decision_tags' => $outcome->decision_tags ?? [],
                 'hindsight_note' => $outcome->hindsight_note,
                 'sub_scores' => $outcome->sub_scores,
+                'calculation_version' => $outcome->currentCalculation() ? $outcome->calculation_version : null,
             ] : null;
 
             return $result;

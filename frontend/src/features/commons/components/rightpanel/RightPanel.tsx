@@ -36,9 +36,9 @@ export function RightPanel({
   currentMember,
 }: RightPanelProps) {
   return (
-    <div className="flex w-[280px] shrink-0 flex-col border-l border-white/[0.04] bg-[#0c0c10]">
+    <div className="flex w-[280px] shrink-0 flex-col border-l border-border bg-[var(--surface-raised)]">
       {/* Unified header: channel identity (left) + tab icons (right) */}
-      <div className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-2.5 min-w-0">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-2.5 min-w-0">
         {/* Channel identity */}
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {channel ? (

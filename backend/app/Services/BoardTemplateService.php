@@ -36,6 +36,8 @@ class BoardTemplateService
             }
             if ($present && ! $this->typeMatches($field['type'] ?? 'string', $data[$key])) {
                 $warnings[] = "Field '{$key}' expected type ".($field['type'] ?? 'string').'.';
+            } elseif ($present && isset($field['options']) && ! in_array($data[$key], $field['options'], true)) {
+                $warnings[] = "Field '{$key}' is not one of the listed options.";
             }
         }
 
@@ -46,7 +48,7 @@ class BoardTemplateService
     {
         return match ($type) {
             'string' => is_string($value),
-            'number' => is_int($value) || is_float($value),
+            'number' => is_numeric($value) && is_finite((float) $value),
             'boolean' => is_bool($value),
             'array' => is_array($value),
             default => true,

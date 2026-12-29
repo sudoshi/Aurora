@@ -145,7 +145,7 @@ describe('CaseService::addTeamMember', function () {
 
         // Attempt duplicate
         expect(fn () => $this->service->addTeamMember($case, $otherUser->id, 'specialist'))
-            ->toThrow(\InvalidArgumentException::class, 'User is already a team member');
+            ->toThrow(InvalidArgumentException::class, 'User is already a team member');
     });
 });
 
@@ -181,7 +181,7 @@ describe('CaseService::removeTeamMember', function () {
         ]);
 
         expect(fn () => $this->service->removeTeamMember($case, $this->user->id))
-            ->toThrow(\InvalidArgumentException::class, 'Cannot remove the case creator');
+            ->toThrow(InvalidArgumentException::class, 'Cannot remove the case creator');
     });
 
     it('throws InvalidArgumentException when user is not a team member', function () {
@@ -192,7 +192,7 @@ describe('CaseService::removeTeamMember', function () {
         $otherUser = User::factory()->create();
 
         expect(fn () => $this->service->removeTeamMember($case, $otherUser->id))
-            ->toThrow(\InvalidArgumentException::class, 'User is not a team member');
+            ->toThrow(InvalidArgumentException::class, 'User is not a team member');
     });
 });
 

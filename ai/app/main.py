@@ -4,6 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
+from .service_access import install as install_service_access
+from .observability import install as install_telemetry
 from .routers.abby import router as abby_router
 from .routers.clinical_nlp import router as clinical_nlp_router
 from .routers.copilot import router as copilot_router
@@ -30,6 +32,9 @@ app = FastAPI(
     openapi_url="/api/ai/openapi.json",
     lifespan=lifespan,
 )
+
+install_service_access(app)
+install_telemetry(app)
 
 app.add_middleware(
     CORSMiddleware,

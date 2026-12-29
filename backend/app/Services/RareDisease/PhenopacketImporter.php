@@ -3,6 +3,7 @@
 namespace App\Services\RareDisease;
 
 use App\Models\DiagnosticOdyssey;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Imports GA4GH Phenopackets v2 phenotypicFeatures into an odyssey.
@@ -22,37 +23,57 @@ class PhenopacketImporter
             throw new InvalidPhenopacketException('phenotypicFeatures must be an array.');
         }
 
-        $existing = $odyssey->phenotypeFeatures()->pluck('hpo_id')->all();
-        $imported = 0;
-        $skipped = 0;
+        // Validate everything first so a bad entry cannot leave a partial import.
+        $rows = array_map($this->toRow(...), array_values($features));
 
-        foreach ($features as $feature) {
-            $hpoId = $feature['type']['id'] ?? null;
-            if (! is_string($hpoId) || ! preg_match('/^HP:\d{7}$/', $hpoId)) {
-                throw new InvalidPhenopacketException('Invalid HPO id in phenotypicFeatures: '.json_encode($hpoId));
+        return DB::transaction(function () use ($odyssey, $rows, $actorId): array {
+            $existing = $odyssey->phenotypeFeatures()->pluck('hpo_id')->all();
+            $new = collect($rows)->unique('hpo_id')->whereNotIn('hpo_id', $existing);
+
+            foreach ($new as $row) {
+                $odyssey->phenotypeFeatures()->create($row + ['evidence' => null, 'recorded_by' => $actorId]);
             }
 
-            if (in_array($hpoId, $existing, true)) {
-                $skipped++;
+            return ['imported' => $new->count(), 'skipped' => count($rows) - $new->count()];
+        });
+    }
 
-                continue;
-            }
-
-            $odyssey->phenotypeFeatures()->create([
-                'hpo_id' => $hpoId,
-                'hpo_label' => $feature['type']['label'] ?? $hpoId,
-                'excluded' => (bool) ($feature['excluded'] ?? false),
-                'onset_hpo_id' => $feature['onset']['ontologyClass']['id'] ?? null,
-                'severity_hpo_id' => $feature['severity']['id'] ?? null,
-                'frequency_hpo_id' => $feature['frequency']['id'] ?? null,
-                'evidence' => null,
-                'recorded_by' => $actorId,
-            ]);
-
-            $existing[] = $hpoId;
-            $imported++;
+    /** @return array<string, mixed> */
+    private function toRow(mixed $feature): array
+    {
+        if (! is_array($feature)) {
+            throw new InvalidPhenopacketException('Each phenotypicFeatures entry must be an object.');
         }
 
-        return ['imported' => $imported, 'skipped' => $skipped];
+        $hpoId = $this->termId(data_get($feature, 'type.id'), 'type')
+            ?? throw new InvalidPhenopacketException('Invalid HPO id in phenotypicFeatures: null');
+        $excluded = $feature['excluded'] ?? false;
+        if (! is_bool($excluded)) {
+            // Casting "false" to bool would record an absent phenotype as its opposite.
+            throw new InvalidPhenopacketException("excluded must be a boolean for {$hpoId}.");
+        }
+        $label = data_get($feature, 'type.label');
+
+        return [
+            'hpo_id' => $hpoId,
+            'hpo_label' => is_string($label) && $label !== '' ? mb_substr($label, 0, 255) : $hpoId,
+            'excluded' => $excluded,
+            'onset_hpo_id' => $this->termId(data_get($feature, 'onset.ontologyClass.id'), 'onset'),
+            'severity_hpo_id' => $this->termId(data_get($feature, 'severity.id'), 'severity'),
+            'frequency_hpo_id' => $this->termId(data_get($feature, 'frequency.id'), 'frequency'),
+        ];
+    }
+
+    private function termId(mixed $id, string $field): ?string
+    {
+        if ($id === null || $id === '') {
+            return null;
+        }
+
+        if (! is_string($id) || ! preg_match('/^HP:\d{7}$/', $id)) {
+            throw new InvalidPhenopacketException("Invalid HPO id in phenotypicFeatures ({$field}): ".json_encode($id));
+        }
+
+        return $id;
     }
 }

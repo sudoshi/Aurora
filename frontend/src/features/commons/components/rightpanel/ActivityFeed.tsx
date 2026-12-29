@@ -46,8 +46,8 @@ export function ActivityFeed({ slug }: ActivityFeedProps) {
           <Zap className="h-6 w-6 text-muted-foreground/30" />
         </div>
         <div>
-          <p className="text-[13px] text-muted-foreground/70">No activity yet</p>
-          <p className="text-[11px] text-muted-foreground/40 mt-1">
+          <p className="text-[13px] text-muted-foreground">No activity yet</p>
+          <p className="text-[11px] text-muted-foreground mt-1">
             Channel events will appear here
           </p>
         </div>

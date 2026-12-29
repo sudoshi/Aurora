@@ -181,7 +181,7 @@ export function AbbyAiPanel({ isOpen, onClose, onApply }: AbbyAiPanelProps) {
                       >
                         <ChevronRight
                           size={12}
-                          className="text-[#4A5068] group-hover:text-[#2DD4BF] transition-colors shrink-0"
+                          className="text-[var(--text-muted)] group-hover:text-[#2DD4BF] transition-colors shrink-0"
                         />
                         <span>{example}</span>
                       </button>
@@ -325,7 +325,7 @@ export function AbbyAiPanel({ isOpen, onClose, onApply }: AbbyAiPanelProps) {
                         rows={3}
                         className={cn(
                           "w-full rounded-lg border border-[#A78BFA]/30 bg-[#10102A] px-3 py-2.5",
-                          "text-sm text-[#E8ECF4] placeholder:text-[#4A5068]",
+                          "text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)]",
                           "focus:outline-none focus:border-[#A78BFA]/60",
                           "resize-none transition-colors",
                         )}
@@ -374,14 +374,14 @@ export function AbbyAiPanel({ isOpen, onClose, onApply }: AbbyAiPanelProps) {
                 disabled={isLoading}
                 className={cn(
                   "w-full rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2.5",
-                  "text-sm text-[#E8ECF4] placeholder:text-[#4A5068]",
+                  "text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)]",
                   "focus:outline-none focus:border-[#2DD4BF]/40",
                   "resize-none transition-colors",
                   "disabled:opacity-50",
                 )}
               />
               <div className="flex items-center justify-between">
-                <span className="text-[10px] text-[#4A5068]">
+                <span className="text-[10px] text-[var(--text-muted)]">
                   {prompt.length}/{MAX_CHARS}
                 </span>
                 <button

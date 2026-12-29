@@ -5,10 +5,10 @@ Analyses the clinical schema for data completeness, domain density,
 temporal coverage, and produces human-readable gap warnings.
 
 Aurora uses a clinical schema with tables for conditions, medications,
-procedures, lab results, and vital signs mapped from various source formats.
+procedures, measurements, observations and visits. A failed query raises
+``StoreUnavailable``: an outage must not look like an empty database.
 """
 
-import logging
 from dataclasses import dataclass
 from datetime import date
 from typing import Any
@@ -16,7 +16,9 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-logger = logging.getLogger(__name__)
+from app.memory.store_errors import visible_failure
+
+_STORE = "Clinical data"
 
 ALLOWED_SCHEMAS = {
     "vocab",
@@ -33,10 +35,9 @@ _DOMAIN_TABLES = [
     "conditions",
     "medications",
     "procedures",
-    "lab_results",
-    "vital_signs",
-    "allergies",
-    "immunizations",
+    "measurements",
+    "observations",
+    "visits",
 ]
 
 # Thresholds
@@ -79,48 +80,36 @@ class DataProfileService:
     def get_patient_count(self) -> int:
         """Return the total number of patients in the clinical schema."""
         sql = text(f"SELECT COUNT(*) FROM {self.clinical_schema}.patients")
-        try:
-            with self.engine.connect() as conn:
-                result = conn.execute(sql)
-                return int(result.scalar() or 0)
-        except Exception:
-            logger.exception("get_patient_count failed")
-            return 0
+        with visible_failure(_STORE), self.engine.connect() as conn:
+            result = conn.execute(sql)
+            return int(result.scalar() or 0)
 
     def get_temporal_coverage(self) -> dict[str, Any]:
-        """Return the earliest and latest clinical record dates."""
+        """Return the earliest and latest condition onset dates."""
         sql = text(
-            f"SELECT MIN(recorded_date) AS min_date,"
-            f"       MAX(recorded_date) AS max_date"
+            f"SELECT MIN(onset_date) AS min_date,"
+            f"       MAX(onset_date) AS max_date"
             f" FROM {self.clinical_schema}.conditions"
         )
-        try:
-            with self.engine.connect() as conn:
-                result = conn.execute(sql)
-                row = result.fetchone()
-                if row is None:
-                    return {"min_date": None, "max_date": None}
-                row_mapping = row._mapping
-                return {
-                    "min_date": row_mapping["min_date"],
-                    "max_date": row_mapping["max_date"],
-                }
-        except Exception:
-            logger.exception("get_temporal_coverage failed")
-            return {"min_date": None, "max_date": None}
+        with visible_failure(_STORE), self.engine.connect() as conn:
+            result = conn.execute(sql)
+            row = result.fetchone()
+            if row is None:
+                return {"min_date": None, "max_date": None}
+            row_mapping = row._mapping
+            return {
+                "min_date": row_mapping["min_date"],
+                "max_date": row_mapping["max_date"],
+            }
 
     def get_domain_density(self) -> list[dict[str, Any]]:
         """Return record counts per domain table, sorted descending."""
         results: list[dict[str, Any]] = []
         for table in _DOMAIN_TABLES:
             sql = text(f"SELECT COUNT(*) FROM {self.clinical_schema}.{table}")
-            try:
-                with self.engine.connect() as conn:
-                    count = int(conn.execute(sql).scalar() or 0)
-                    results.append({"domain": table, "record_count": count})
-            except Exception:
-                logger.exception("get_domain_density failed for table %s", table)
-                results.append({"domain": table, "record_count": 0})
+            with visible_failure(_STORE), self.engine.connect() as conn:
+                count = int(conn.execute(sql).scalar() or 0)
+                results.append({"domain": table, "record_count": count})
 
         return sorted(results, key=lambda x: x["record_count"], reverse=True)
 

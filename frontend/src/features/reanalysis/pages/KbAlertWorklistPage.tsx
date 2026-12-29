@@ -4,11 +4,12 @@ import { useKbAlertWorklist } from "../hooks/useReanalysis";
 import { KbAlertSeverityBadge } from "../components/KbAlertSeverityBadge";
 import { BUCKET_LABEL } from "../types";
 import type { KbAlertSeverity, KbAlertStatus } from "../types";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 export default function KbAlertWorklistPage() {
   const [status, setStatus] = useState<KbAlertStatus | undefined>(undefined);
   const [severity, setSeverity] = useState<KbAlertSeverity | undefined>(undefined);
-  const { data, isLoading } = useKbAlertWorklist({ status, severity });
+  const { data, isLoading, isError, isFetching, refetch } = useKbAlertWorklist({ status, severity });
 
   const rows = data?.data ?? [];
 
@@ -18,9 +19,10 @@ export default function KbAlertWorklistPage() {
         <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Reanalysis Alerts</h1>
         <div className="flex items-center gap-2">
           <select
+            aria-label="Filter alerts by status"
             value={status ?? ""}
             onChange={(e) => setStatus((e.target.value as KbAlertStatus) || undefined)}
-            className="rounded-md border border-[var(--surface-elevated)] bg-[var(--surface)] px-2 py-1 text-sm text-[var(--text-secondary)]"
+            className="rounded-md border border-[var(--border-default)] bg-[var(--surface-overlay)] px-2.5 py-1.5 text-sm text-[var(--text-secondary)]"
           >
             <option value="">All statuses</option>
             <option value="new">New</option>
@@ -28,9 +30,10 @@ export default function KbAlertWorklistPage() {
             <option value="dismissed">Dismissed</option>
           </select>
           <select
+            aria-label="Filter alerts by severity"
             value={severity ?? ""}
             onChange={(e) => setSeverity((e.target.value as KbAlertSeverity) || undefined)}
-            className="rounded-md border border-[var(--surface-elevated)] bg-[var(--surface)] px-2 py-1 text-sm text-[var(--text-secondary)]"
+            className="rounded-md border border-[var(--border-default)] bg-[var(--surface-overlay)] px-2.5 py-1.5 text-sm text-[var(--text-secondary)]"
           >
             <option value="">All severities</option>
             <option value="high">High</option>
@@ -40,7 +43,14 @@ export default function KbAlertWorklistPage() {
       </div>
 
       {isLoading && <p className="text-[var(--text-muted)]">Loading alerts…</p>}
-      {!isLoading && rows.length === 0 && (
+      {!isLoading && isError && (
+        <QueryErrorState
+          message="Unable to load reanalysis alerts. Please try again."
+          onRetry={() => void refetch()}
+          isRetrying={isFetching}
+        />
+      )}
+      {!isLoading && !isError && rows.length === 0 && (
         <p className="text-[var(--text-muted)]">No reanalysis alerts match the selected filters.</p>
       )}
 

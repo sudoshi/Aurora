@@ -39,7 +39,7 @@ describe('AuthService::login', function () {
             'email' => 'nobody@example.com',
             'password' => 'anything',
         ]);
-    })->throws(\RuntimeException::class, 'credentials do not match');
+    })->throws(RuntimeException::class, 'credentials do not match');
 
     it('throws RuntimeException for wrong password', function () {
         User::factory()->create([
@@ -52,7 +52,7 @@ describe('AuthService::login', function () {
             'email' => 'user@example.com',
             'password' => 'wrongpassword',
         ]);
-    })->throws(\RuntimeException::class, 'credentials do not match');
+    })->throws(RuntimeException::class, 'credentials do not match');
 
     it('throws RuntimeException for inactive user', function () {
         User::factory()->create([
@@ -65,7 +65,7 @@ describe('AuthService::login', function () {
             'email' => 'inactive@example.com',
             'password' => 'secret123',
         ]);
-    })->throws(\RuntimeException::class, 'deactivated');
+    })->throws(RuntimeException::class, 'deactivated');
 
     it('updates last_login_at timestamp', function () {
         $user = User::factory()->create([
@@ -178,7 +178,7 @@ describe('AuthService::changePassword', function () {
         ]);
 
         $this->authService->changePassword($user, 'wrongpassword', 'newone123');
-    })->throws(\RuntimeException::class, 'incorrect');
+    })->throws(RuntimeException::class, 'incorrect');
 
     it('throws RuntimeException when new password is same as current', function () {
         $user = User::factory()->create([
@@ -186,7 +186,7 @@ describe('AuthService::changePassword', function () {
         ]);
 
         $this->authService->changePassword($user, 'samepassword', 'samepassword');
-    })->throws(\RuntimeException::class, 'must be different');
+    })->throws(RuntimeException::class, 'must be different');
 
     it('revokes all old tokens before issuing new one', function () {
         $user = User::factory()->create([

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Clinical\ClinicalPatient;
+use App\Models\Clinical\GeneDrugInteraction;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\ImagingStudy;
 use Illuminate\Support\Collection;
@@ -94,7 +95,7 @@ class RadiogenomicsService
     {
         // Query gene-drug interactions from the evidence database
         $geneList = $variants->pluck('gene')->map(fn ($g) => strtoupper($g))->unique()->values()->all();
-        $dbInteractions = \App\Models\Clinical\GeneDrugInteraction::whereIn('gene', $geneList)->get();
+        $dbInteractions = GeneDrugInteraction::whereIn('gene', $geneList)->get();
 
         $knownInteractions = [];
         foreach ($dbInteractions as $row) {

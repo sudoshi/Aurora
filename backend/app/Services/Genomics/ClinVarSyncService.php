@@ -4,51 +4,81 @@ namespace App\Services\Genomics;
 
 use App\Models\Clinical\ClinVarSyncLog;
 use App\Models\Clinical\ClinVarVariant;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
+use RuntimeException;
 
 /**
- * Downloads and parses ClinVar VCF files from NCBI FTP into the clinvar_variants table.
+ * Replaces the local ClinVar cache with the current GRCh38 release from NCBI.
  *
- * Supports streaming gzip decompression so the full 181 MB file never loads into memory.
- * Uses upsert keyed on (chromosome, position, reference_allele, alternate_allele, genome_build)
- * so re-runs are safe and idempotent.
+ * The file is read in small pieces and stored in one transaction: readers keep seeing
+ * the previous release until the whole file has loaded, and any fault leaves it in place.
+ * Upserts are keyed on coordinates, alleles and build, so re-runs are safe. Variants missing
+ * from the new release are kept but marked is_current = false, so they no longer match patients.
  */
 class ClinVarSyncService
 {
-    private const FTP_BASE = 'https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38';
+    private const SOURCE_URL = 'https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz';
+
+    /** The build of the file at SOURCE_URL; rows labelled otherwise never match a patient variant. */
+    public const BUILD = 'GRCh38';
 
     private const BATCH = 1000;
 
+    /** Column width, shared with patient variants. A shortened allele would be a different variant. */
+    private const MAX_ALLELE_LENGTH = 500;
+
+    public function __construct(private readonly ClinVarVcfReader $reader) {}
+
     /**
-     * @return array{inserted: int, updated: int, errors: int, log_id: int}
+     * @param  bool  $papuOnly  no longer supported; kept so old callers get an explanation
+     * @return array{inserted: int, updated: int, skipped: int, retired: int, errors: int, log_id: int}
      */
-    public function sync(bool $papuOnly = false, string $build = 'GRCh38'): array
+    public function sync(bool $papuOnly = false, string $build = self::BUILD): array
     {
-        $filename = $papuOnly ? 'clinvar_papu.vcf.gz' : 'clinvar.vcf.gz';
-        $url = self::FTP_BASE.'/'.$filename;
+        if ($papuOnly) {
+            throw new InvalidArgumentException(
+                'The PAPU file covers only pseudoautosomal regions, alternate loci, patches and unplaced sequences, not pathogenic variants. Request a full ClinVar sync instead.'
+            );
+        }
+        if ($build !== self::BUILD) {
+            throw new InvalidArgumentException('Only the '.self::BUILD.' ClinVar file is available.');
+        }
+        if (config('beta.synthetic')) {
+            throw new RuntimeException('ClinVar is not downloaded in a synthetic environment.');
+        }
 
         $syncLog = ClinVarSyncLog::create([
             'genome_build' => $build,
-            'papu_only' => $papuOnly,
-            'source_url' => $url,
+            'papu_only' => false,
+            'source_url' => self::SOURCE_URL,
             'status' => 'running',
             'started_at' => now(),
         ]);
 
         try {
-            $tmpPath = $this->download($url);
-            $counts = $this->parseAndUpsert($tmpPath, $build, $syncLog->id);
-            @unlink($tmpPath);
+            $path = tempnam(sys_get_temp_dir(), 'clinvar_');
+            try {
+                $this->download($path);
 
-            $syncLog->update([
-                'status' => 'completed',
-                'variants_inserted' => $counts['inserted'],
-                'variants_updated' => $counts['updated'],
-                'finished_at' => now(),
-            ]);
+                return DB::transaction(function () use ($path, $build, $syncLog): array {
+                    $counts = $this->import($path, $build, $syncLog->id);
+                    $syncLog->update([
+                        'status' => 'completed',
+                        'variants_inserted' => $counts['inserted'],
+                        'variants_updated' => $counts['updated'],
+                        'variants_skipped' => $counts['skipped'],
+                        'variants_retired' => $counts['retired'],
+                        'finished_at' => now(),
+                    ]);
 
-            return array_merge($counts, ['log_id' => $syncLog->id]);
+                    return array_merge($counts, ['log_id' => $syncLog->id]);
+                });
+            } finally {
+                @unlink($path);
+            }
         } catch (\Throwable $e) {
             $syncLog->update([
                 'status' => 'failed',
@@ -59,96 +89,89 @@ class ClinVarSyncService
         }
     }
 
-    private function download(string $url): string
+    private function download(string $path): void
     {
-        $tmp = tempnam(sys_get_temp_dir(), 'clinvar_').'.vcf.gz';
+        Log::info('ClinVarSyncService: downloading', ['url' => self::SOURCE_URL]);
 
-        Log::info('ClinVarSyncService: downloading', ['url' => $url, 'tmp' => $tmp]);
+        $response = Http::timeout(600)->withOptions(['sink' => $path])->get(self::SOURCE_URL);
 
-        $response = Http::timeout(600)->withOptions(['sink' => $tmp])->get($url);
-
-        if ($response->failed()) {
-            throw new \RuntimeException("ClinVar download failed: HTTP {$response->status()} from {$url}");
+        if (! $response->successful()) {
+            throw new RuntimeException("ClinVar download failed: HTTP {$response->status()}.");
         }
-
-        return $tmp;
     }
 
     /**
-     * @return array{inserted: int, updated: int, errors: int}
+     * @return array{inserted: int, updated: int, skipped: int, retired: int, errors: int}
      */
-    private function parseAndUpsert(string $gzPath, string $build, int $logId): array
+    private function import(string $path, string $build, int $release): array
     {
-        $fh = @gzopen($gzPath, 'rb');
-        if ($fh === false) {
-            throw new \RuntimeException("Cannot open gzip file: {$gzPath}");
+        // Two imports at once would block or deadlock on each other's rows.
+        if (! DB::scalar("select pg_try_advisory_xact_lock(hashtext('clinvar-sync'))")) {
+            throw new RuntimeException('Another ClinVar sync is already running.');
         }
 
-        $inserted = 0;
-        $updated = 0;
-        $errors = 0;
-        $batch = [];
+        // Downloads can finish out of order. Do not replace a newer committed
+        // release with the response from an earlier request.
+        if (ClinVarSyncLog::where('genome_build', $build)->where('status', 'completed')
+            ->where('papu_only', false)->where('id', '>', $release)->exists()) {
+            throw new RuntimeException('A newer ClinVar import has already completed.');
+        }
+
+        $before = ClinVarVariant::toBase()
+            ->selectRaw('count(*) as total, count(*) filter (where is_current and genome_build = ?) as current', [$build])
+            ->first();
         $syncedAt = now()->toDateTimeString();
+        $stored = 0;
+        $skipped = 0;
+        $batch = [];
 
-        try {
-            while (($line = gzgets($fh)) !== false) {
-                $line = rtrim($line, "\r\n");
+        foreach ($this->reader->rows($path, $build) as $fields) {
+            $row = $this->parseVcfRow($fields, $build, $syncedAt);
+            if ($row === null) {
+                $skipped++;
 
-                if ($line === '' || str_starts_with($line, '#')) {
-                    continue;
-                }
-
-                $fields = explode("\t", $line);
-                if (count($fields) < 8) {
-                    continue;
-                }
-
-                try {
-                    $row = $this->parseVcfRow($fields, $build, $syncedAt);
-                    if ($row === null) {
-                        continue;
-                    }
-                    $batch[] = $row;
-                } catch (\Throwable $e) {
-                    $errors++;
-
-                    continue;
-                }
-
-                if (count($batch) >= self::BATCH) {
-                    [$ins, $upd] = $this->flushBatch($batch);
-                    $inserted += $ins;
-                    $updated += $upd;
-                    $batch = [];
-
-                    ClinVarSyncLog::where('id', $logId)->update([
-                        'variants_inserted' => $inserted,
-                        'variants_updated' => $updated,
-                    ]);
-                }
+                continue;
             }
-        } finally {
-            gzclose($fh);
+            $row['last_sync_id'] = $release;
+            $batch[] = $row;
+            if (count($batch) >= self::BATCH) {
+                $stored += $this->flushBatch($batch);
+                $batch = [];
+            }
         }
-
         if ($batch !== []) {
-            [$ins, $upd] = $this->flushBatch($batch);
-            $inserted += $ins;
-            $updated += $upd;
+            $stored += $this->flushBatch($batch);
+        }
+        if ($stored === 0) {
+            throw new RuntimeException('The ClinVar file contained no usable variants.');
         }
 
-        return ['inserted' => $inserted, 'updated' => $updated, 'errors' => $errors];
+        // Everything missing from this file is about to be retired, so doubt a sudden collapse.
+        if ($stored < $before->current / 2) {
+            throw new RuntimeException("The ClinVar file has only {$stored} usable variants; {$before->current} are current.");
+        }
+
+        $retired = ClinVarVariant::current()
+            ->where('genome_build', $build)
+            ->whereRaw('last_sync_id is distinct from ?', [$release])
+            ->update(['is_current' => false]);
+        $inserted = ClinVarVariant::count() - $before->total;
+
+        return [
+            'inserted' => $inserted, 'updated' => $stored - $inserted,
+            'skipped' => $skipped, 'retired' => $retired, 'errors' => 0,
+        ];
     }
 
     /**
      * @param  string[]  $fields
-     * @return array<string, mixed>|null
+     * @return array<string, mixed>|null null when the variant cannot be stored exactly
      */
     private function parseVcfRow(array $fields, string $build, string $syncedAt): ?array
     {
         [$chrom, $pos, $vcfId, $ref, $alt] = $fields;
 
-        if (str_contains($alt, ',')) {
+        if (str_contains($alt, ',') || max(strlen($ref), strlen($alt)) > self::MAX_ALLELE_LENGTH) {
             return null;
         }
 
@@ -166,8 +189,8 @@ class ClinVarSyncService
             'rs_id' => $rsId ? substr($rsId, 0, 30) : null,
             'chromosome' => substr(ltrim($chrom, 'chr'), 0, 10),
             'position' => (int) $pos,
-            'reference_allele' => substr($ref, 0, 500),
-            'alternate_allele' => substr($alt, 0, 500),
+            'reference_allele' => $ref,
+            'alternate_allele' => $alt,
             'genome_build' => $build,
             'gene_symbol' => $gene ? substr($gene, 0, 100) : null,
             'hgvs' => $hgvs ? substr($hgvs, 0, 500) : null,
@@ -175,14 +198,15 @@ class ClinVarSyncService
             'disease_name' => $disease,
             'review_status' => $revStatus ? substr($revStatus, 0, 200) : null,
             'is_pathogenic' => $this->isPathogenic($sig),
+            'is_current' => true,
             'last_synced_at' => $syncedAt,
             'created_at' => $syncedAt,
             'updated_at' => $syncedAt,
         ];
     }
 
-    /** @param array<string, mixed>[] $batch @return array{0: int, 1: int} */
-    private function flushBatch(array $batch): array
+    /** @param array<string, mixed>[] $batch @return int rows stored */
+    private function flushBatch(array $batch): int
     {
         $deduped = [];
         foreach ($batch as $row) {
@@ -191,23 +215,16 @@ class ClinVarSyncService
                 $deduped[$key] = $row;
             }
         }
-        $batch = array_values($deduped);
-
         $keys = ['chromosome', 'position', 'reference_allele', 'alternate_allele', 'genome_build'];
         $update = [
             'variation_id', 'rs_id', 'gene_symbol', 'hgvs',
             'clinical_significance', 'disease_name', 'review_status',
-            'is_pathogenic', 'last_synced_at', 'updated_at',
+            'is_pathogenic', 'is_current', 'last_sync_id', 'last_synced_at', 'updated_at',
         ];
 
-        $before = ClinVarVariant::count();
-        ClinVarVariant::upsert($batch, $keys, $update);
-        $after = ClinVarVariant::count();
+        ClinVarVariant::upsert(array_values($deduped), $keys, $update);
 
-        $inserted = max(0, $after - $before);
-        $updated = count($batch) - $inserted;
-
-        return [$inserted, max(0, $updated)];
+        return count($deduped);
     }
 
     /** @return array<string, string> */

@@ -5,11 +5,16 @@ Each template method returns a list of step dicts compatible with
 institutional knowledge about the correct order of operations for standard
 clinical case workflows so users and the LLM do not need to build plans from
 scratch.
+
+A value of ``None`` marks something the caller must fill in. The plan engine
+refuses steps with missing values, and nothing fills them in later.
 """
 
 from __future__ import annotations
 
 from typing import Any
+
+from app.agency.tool_registry import ToolRegistry
 
 
 class WorkflowTemplates:
@@ -33,13 +38,14 @@ class WorkflowTemplates:
         session_title: str,
         team_member_ids: list[int] | None = None,
         decision_type: str = "treatment_plan",
+        member_role: str = "observer",
     ) -> list[dict[str, Any]]:
         """Generate steps for a full clinical case review workflow.
 
         Workflow:
         1. Look up the case to verify it exists and load details.
-        2. Create a review session for the case.
-        3. Add team members to the session (if provided).
+        2. Create a review session.
+        3. Add team members to the case (if provided).
         4. Run a patient analysis for the case's patient.
         5. Propose a clinical decision based on the analysis.
 
@@ -53,6 +59,8 @@ class WorkflowTemplates:
             Optional list of user IDs to add to the case team.
         decision_type:
             Type of decision to propose (default ``"treatment_plan"``).
+        member_role:
+            Case team role for the added members.
 
         Returns
         -------
@@ -73,8 +81,9 @@ class WorkflowTemplates:
 
         # Step 2 — create review session
         session_params: dict[str, Any] = {
-            "case_id": case_id,
             "title": session_title,
+            "scheduled_at": None,
+            "session_type": None,
         }
         steps.append(
             {
@@ -93,8 +102,9 @@ class WorkflowTemplates:
                         "step_id": f"team_add_member_{i}",
                         "tool_name": "team_add_member",
                         "parameters": {
-                            "team_id": None,  # resolved at runtime from case
+                            "case_id": case_id,
                             "user_id": user_id,
+                            "role": member_role,
                         },
                         "depends_on": ["session_create"],
                     }
@@ -106,7 +116,7 @@ class WorkflowTemplates:
                 "step_id": "run_patient_analysis",
                 "tool_name": "run_patient_analysis",
                 "parameters": {
-                    "patient_id": None,  # resolved at runtime from case
+                    "patient_id": None,
                     "analysis_type": "comprehensive",
                     "name": f"Analysis for case {case_id}",
                 },
@@ -122,8 +132,8 @@ class WorkflowTemplates:
                 "parameters": {
                     "case_id": case_id,
                     "decision_type": decision_type,
-                    "summary": None,  # resolved at runtime from analysis
-                    "rationale": None,  # resolved at runtime from analysis
+                    "summary": None,
+                    "rationale": None,
                 },
                 "depends_on": ["run_patient_analysis"],
             }
@@ -168,7 +178,6 @@ class WorkflowTemplates:
                 "tool_name": "patient_search",
                 "parameters": {
                     "query": str(patient_id),
-                    "filters": {"patient_id": patient_id},
                 },
                 "depends_on": [],
             }
@@ -216,7 +225,7 @@ class WorkflowTemplates:
                 "tool_name": "export_results",
                 "parameters": {
                     "entity_type": "analyses",
-                    "entity_id": None,  # resolved at runtime
+                    "entity_id": None,
                     "format": "json",
                 },
                 "depends_on": ["run_risk_assessment"],
@@ -232,7 +241,7 @@ class WorkflowTemplates:
                     "parameters": {
                         "patient_id": patient_id,
                         "note_type": "risk_assessment_summary",
-                        "content": None,  # resolved at runtime from analysis
+                        "content": None,
                     },
                     "depends_on": ["run_risk_assessment"],
                 }
@@ -244,15 +253,13 @@ class WorkflowTemplates:
     def case_comparison(
         case_a_id: int,
         case_b_id: int,
-        export_format: str = "json",
     ) -> list[dict[str, Any]]:
         """Generate steps for comparing two clinical cases side-by-side.
 
         Workflow:
         1. Look up case A.
         2. Look up case B.
-        3. Compare the two cases.
-        4. Export the comparison results.
+        3. Compare the two cases. The result holds both records.
 
         Parameters
         ----------
@@ -260,8 +267,6 @@ class WorkflowTemplates:
             ID of the first case.
         case_b_id:
             ID of the second case.
-        export_format:
-            Export format for the comparison results (default ``"json"``).
 
         Returns
         -------
@@ -303,20 +308,6 @@ class WorkflowTemplates:
             }
         )
 
-        # Step 4 — export comparison
-        steps.append(
-            {
-                "step_id": "export_results",
-                "tool_name": "export_results",
-                "parameters": {
-                    "entity_type": "case-comparisons",
-                    "entity_id": None,  # resolved at runtime
-                    "format": export_format,
-                },
-                "depends_on": ["compare_cases"],
-            }
-        )
-
         return steps
 
     # ------------------------------------------------------------------
@@ -325,36 +316,63 @@ class WorkflowTemplates:
 
     @staticmethod
     def list_templates() -> list[dict[str, str]]:
-        """Return metadata for all available workflow templates.
+        """Return metadata for the templates whose tools are all available.
 
         Returns
         -------
         list[dict[str, str]]
             Each entry has ``name`` and ``description`` keys.
         """
-        return [
-            {
-                "name": "case_review",
-                "description": (
-                    "Full clinical case review: case lookup -> create session "
-                    "-> add team -> patient analysis -> propose decision."
-                ),
-            },
-            {
-                "name": "patient_risk_assessment",
-                "description": (
-                    "Patient risk assessment: verify patient -> comprehensive "
-                    "analysis -> risk model -> export results -> clinical note."
-                ),
-            },
-            {
-                "name": "case_comparison",
-                "description": (
-                    "Compare two clinical cases: look up both cases -> "
-                    "side-by-side comparison -> export results."
-                ),
-            },
+        catalogue: list[tuple[set[str], dict[str, str]]] = [
+            (
+                {
+                    "case_lookup",
+                    "session_create",
+                    "team_add_member",
+                    "run_patient_analysis",
+                    "decision_propose",
+                },
+                {
+                    "name": "case_review",
+                    "description": (
+                        "Full clinical case review: case lookup -> create session "
+                        "-> add team -> patient analysis -> propose decision."
+                    ),
+                },
+            ),
+            (
+                {
+                    "patient_search",
+                    "run_patient_analysis",
+                    "run_risk_assessment",
+                    "export_results",
+                    "note_create",
+                },
+                {
+                    "name": "patient_risk_assessment",
+                    "description": (
+                        "Patient risk assessment: verify patient -> comprehensive "
+                        "analysis -> risk model -> export results -> clinical note."
+                    ),
+                },
+            ),
+            (
+                {"case_lookup", "compare_cases"},
+                {
+                    "name": "case_comparison",
+                    "description": (
+                        "Compare two clinical cases: look up both cases -> "
+                        "side-by-side comparison."
+                    ),
+                },
+            ),
         ]
+        usable = {
+            t.name
+            for t in ToolRegistry.default().list_tools()
+            if not t.unavailable_reason
+        }
+        return [entry for tools, entry in catalogue if tools <= usable]
 
     @staticmethod
     def format_for_prompt() -> str:

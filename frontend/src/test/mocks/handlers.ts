@@ -106,6 +106,20 @@ export const handlers = [
     });
   }),
 
+  http.get("/api/commons/notifications", () => {
+    return HttpResponse.json({
+      success: true,
+      data: [],
+    });
+  }),
+
+  http.get("/api/commons/notifications/unread-count", () => {
+    return HttpResponse.json({
+      success: true,
+      data: { count: 0 },
+    });
+  }),
+
   http.get("/api/genomics/interactions", () => {
     return HttpResponse.json({
       success: true,

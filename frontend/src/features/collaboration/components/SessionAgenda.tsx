@@ -29,6 +29,7 @@ interface SessionCase {
 interface SessionAgendaProps {
   sessionId: number;
   sessionCases: SessionCase[];
+  locked?: boolean;
   onReorder?: (caseId: number, newOrder: number) => void;
   onRemove?: (caseId: number) => void;
 }
@@ -86,13 +87,13 @@ function AgendaCaseRow({
           <span
             className={cn(
               "text-sm font-semibold text-[#E8ECF4]",
-              sc.status === "skipped" && "line-through text-[#4A5068]",
+              sc.status === "skipped" && "line-through text-[var(--text-muted)]",
             )}
           >
             {displayName}
           </span>
           {patient && (
-            <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[#4A5068]">
+            <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[var(--text-muted)]">
               MRN {patient.mrn}
             </span>
           )}
@@ -101,18 +102,18 @@ function AgendaCaseRow({
         {/* Meta row */}
         <div className="mt-1 flex flex-wrap items-center gap-3">
           {/* Specialty */}
-          <span className="rounded bg-[#1C1C48] px-1.5 py-0.5 text-[10px] font-medium text-[#7A8298]">
+          <span className="rounded bg-[#1C1C48] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
             {sc.clinical_case.specialty}
           </span>
 
           {/* Time allotment */}
-          <span className="rounded bg-[#1C1C48] px-1.5 py-0.5 font-['IBM_Plex_Mono',monospace] text-[10px] text-[#7A8298]">
+          <span className="rounded bg-[#1C1C48] px-1.5 py-0.5 font-['IBM_Plex_Mono',monospace] text-[10px] text-[var(--text-muted)]">
             {sc.time_allotted_minutes} min
           </span>
 
           {/* Presenter */}
           {sc.presenter && (
-            <span className="flex items-center gap-1 text-[10px] text-[#4A5068]">
+            <span className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
               <User size={10} />
               {sc.presenter.name}
             </span>
@@ -153,7 +154,7 @@ function AgendaCaseRow({
             type="button"
             onClick={onMoveUp}
             disabled={isFirst}
-            className="flex h-6 w-6 items-center justify-center rounded text-[#4A5068] transition-colors hover:bg-[#1C1C48] hover:text-[#7A8298] disabled:pointer-events-none disabled:opacity-30"
+            className="flex h-6 w-6 items-center justify-center rounded text-[var(--text-muted)] transition-colors hover:bg-[#1C1C48] hover:text-[#7A8298] disabled:pointer-events-none disabled:opacity-30"
             aria-label="Move case up"
           >
             <ChevronUp size={14} />
@@ -162,7 +163,7 @@ function AgendaCaseRow({
             type="button"
             onClick={onMoveDown}
             disabled={isLast}
-            className="flex h-6 w-6 items-center justify-center rounded text-[#4A5068] transition-colors hover:bg-[#1C1C48] hover:text-[#7A8298] disabled:pointer-events-none disabled:opacity-30"
+            className="flex h-6 w-6 items-center justify-center rounded text-[var(--text-muted)] transition-colors hover:bg-[#1C1C48] hover:text-[#7A8298] disabled:pointer-events-none disabled:opacity-30"
             aria-label="Move case down"
           >
             <ChevronDown size={14} />
@@ -177,12 +178,14 @@ function AgendaCaseRow({
 
 export function SessionAgenda({
   sessionCases,
+  locked = false,
   onReorder,
 }: SessionAgendaProps) {
   const sorted = [...sessionCases].sort((a, b) => a.order - b.order);
+  const canReorder = !locked && Boolean(onReorder);
 
   const handleMove = (sc: SessionCase, direction: "up" | "down") => {
-    if (!onReorder) return;
+    if (!canReorder || !onReorder) return;
     const idx = sorted.findIndex((c) => c.id === sc.id);
     const swapIdx = direction === "up" ? idx - 1 : idx + 1;
     if (swapIdx < 0 || swapIdx >= sorted.length) return;
@@ -194,7 +197,9 @@ export function SessionAgenda({
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-12">
         <p className="text-sm text-[#7A8298]">No cases on the agenda</p>
-        <p className="mt-1 text-xs text-[#4A5068]">Add cases to build the session agenda.</p>
+        {!locked && (
+          <p className="mt-1 text-xs text-[var(--text-muted)]">Add cases to build the session agenda.</p>
+        )}
       </div>
     );
   }
@@ -207,8 +212,8 @@ export function SessionAgenda({
           sc={sc}
           isFirst={idx === 0}
           isLast={idx === sorted.length - 1}
-          onMoveUp={onReorder ? () => handleMove(sc, "up") : undefined}
-          onMoveDown={onReorder ? () => handleMove(sc, "down") : undefined}
+          onMoveUp={canReorder ? () => handleMove(sc, "up") : undefined}
+          onMoveDown={canReorder ? () => handleMove(sc, "down") : undefined}
         />
       ))}
     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\MmePeerFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,7 +15,7 @@ class MmePeer extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\MmePeerFactory::new();
+        return MmePeerFactory::new();
     }
 
     protected $fillable = [

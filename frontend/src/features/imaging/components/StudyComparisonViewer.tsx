@@ -143,7 +143,7 @@ function StudyLabel({ label, study, color }: { label: string; study: AnyStudy; c
       <span className="text-[10px] text-[#7A8298] truncate max-w-[200px]">
         {study.study_description ?? study.body_part_examined ?? "--"}
       </span>
-      <span className="text-[10px] text-[#4A5068] ml-auto">
+      <span className="text-[10px] text-[var(--text-muted)] ml-auto">
         {formatDate(getStudyDate(study))}
       </span>
     </div>

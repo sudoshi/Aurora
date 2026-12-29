@@ -19,15 +19,16 @@ class VariantInput(BaseModel):
 
 
 class GenomicEncodeRequest(BaseModel):
-    patient_id: int
+    patient_id: int = Field(gt=0)
     variants: list[VariantInput]
 
 
 class EncodeResponse(BaseModel):
-    patient_id: int
+    patient_id: int = Field(gt=0)
     vector: str  # pgvector-compatible string: "[0.1, 0.2, ...]"
     confidence: float = Field(ge=0.0, le=1.0)
     dimension: str
+    encoder_version: str
 
 
 # ── Volumetric Encoding ──────────────────────────────────────────────
@@ -55,7 +56,7 @@ class StudyInput(BaseModel):
 
 
 class VolumetricEncodeRequest(BaseModel):
-    patient_id: int
+    patient_id: int = Field(gt=0)
     studies: list[StudyInput]
 
 
@@ -94,7 +95,7 @@ class VisitInput(BaseModel):
 
 
 class ClinicalEncodeRequest(BaseModel):
-    patient_id: int
+    patient_id: int = Field(gt=0)
     conditions: list[ConditionInput] = []
     medications: list[MedicationInput] = []
     drug_eras: list[DrugEraInput] = []
@@ -106,17 +107,18 @@ class ClinicalEncodeRequest(BaseModel):
 
 
 class OutcomeComputeRequest(BaseModel):
-    patient_id: int
+    patient_id: int = Field(gt=0)
 
 
 class OutcomeComputeResponse(BaseModel):
-    patient_id: int
-    tumor_response: float | None = None
-    treatment_tolerance: float | None = None
-    lab_trajectory: float | None = None
-    disease_stability: float | None = None
-    care_intensity: float | None = None
-    composite: float | None = None
+    calculation_version: str = "confirmed-assessments-v2"
+    patient_id: int = Field(gt=0)
+    tumor_response: float | None = Field(ge=0, le=1, allow_inf_nan=False)
+    treatment_tolerance: float | None = Field(ge=0, le=1, allow_inf_nan=False)
+    lab_trajectory: float | None = Field(ge=0, le=1, allow_inf_nan=False)
+    disease_stability: float | None = Field(ge=0, le=1, allow_inf_nan=False)
+    care_intensity: float | None = Field(ge=0, le=1, allow_inf_nan=False)
+    composite: float | None = Field(ge=0, le=1, allow_inf_nan=False)
 
 
 # ── Explanation ──────────────────────────────────────────────────────

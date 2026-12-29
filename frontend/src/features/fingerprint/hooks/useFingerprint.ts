@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAuthStore } from "@/stores/authStore";
 import {
   assessOutcome,
   encodeBatch,
@@ -12,18 +13,43 @@ import {
 } from "../api/fingerprintApi";
 import type { DimensionWeights, OutcomeAssessmentPayload, SearchContext } from "../types";
 
+export interface FingerprintPermissions {
+  canView: boolean;
+  canSearch: boolean;
+  canEncode: boolean;
+  canAssess: boolean;
+}
+
+export function useFingerprintPermissions(): FingerprintPermissions {
+  const user = useAuthStore((s) => s.user);
+  const isSuperAdmin = Boolean(user && (user.roles ?? []).includes("super-admin"));
+  const perms = user?.permissions ?? [];
+
+  return {
+    canView: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.view"))),
+    canSearch: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.search"))),
+    canEncode: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.encode"))),
+    canAssess: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.assess"))),
+  };
+}
+
 // -- Search -----------------------------------------------------------------
 
-export function useSimilarPatients(params: {
-  patient_id: number;
-  weights?: Partial<DimensionWeights>;
-  limit?: number;
-  context?: SearchContext;
-}) {
+export function useSimilarPatients(
+  params: {
+    patient_id: number;
+    weights?: Partial<DimensionWeights>;
+    limit?: number;
+    context?: SearchContext;
+  },
+  options?: { enabled?: boolean },
+) {
+  const { canView, canSearch } = useFingerprintPermissions();
+
   return useQuery({
     queryKey: ["fingerprint", "search", params],
     queryFn: () => searchSimilar(params),
-    enabled: params.patient_id > 0,
+    enabled: canView && canSearch && params.patient_id > 0 && (options?.enabled ?? true),
     refetchOnWindowFocus: false, // POST endpoint logs searches — avoid duplicate audit entries
     staleTime: 5 * 60 * 1000, // 5 minutes — similarity results don't change frequently
   });
@@ -31,11 +57,16 @@ export function useSimilarPatients(params: {
 
 // -- Fingerprint ------------------------------------------------------------
 
-export function usePatientFingerprint(patientId: number) {
+export function usePatientFingerprint(
+  patientId: number,
+  options?: { enabled?: boolean },
+) {
+  const { canView } = useFingerprintPermissions();
+
   return useQuery({
     queryKey: ["fingerprint", "patient", patientId],
     queryFn: () => getFingerprint(patientId),
-    enabled: patientId > 0,
+    enabled: canView && patientId > 0 && (options?.enabled ?? true),
   });
 }
 
@@ -43,7 +74,10 @@ export function useEncodePatient() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (patientId: number) => encodePatient(patientId),
-    onSuccess: (_data, patientId) => {
+    onSuccess: (encoded, patientId) => {
+      if (encoded && typeof encoded === "object") {
+        qc.setQueryData(["fingerprint", "patient", patientId], encoded);
+      }
       qc.invalidateQueries({ queryKey: ["fingerprint", "patient", patientId] });
       qc.invalidateQueries({ queryKey: ["fingerprint", "search"] });
       qc.invalidateQueries({ queryKey: ["fingerprint", "stats"] });
@@ -63,11 +97,16 @@ export function useEncodeBatch() {
 
 // -- Outcomes ---------------------------------------------------------------
 
-export function usePatientOutcome(patientId: number) {
+export function usePatientOutcome(
+  patientId: number,
+  options?: { enabled?: boolean },
+) {
+  const { canView } = useFingerprintPermissions();
+
   return useQuery({
     queryKey: ["fingerprint", "outcome", patientId],
     queryFn: () => getOutcome(patientId),
-    enabled: patientId > 0,
+    enabled: canView && patientId > 0 && (options?.enabled ?? true),
   });
 }
 
@@ -85,25 +124,34 @@ export function useAssessOutcome() {
 
 // -- Weights ----------------------------------------------------------------
 
-export function useWeightPresets() {
+export function useWeightPresets(options?: { enabled?: boolean }) {
+  const { canView } = useFingerprintPermissions();
+
   return useQuery({
     queryKey: ["fingerprint", "weights"],
     queryFn: listWeights,
+    enabled: canView && (options?.enabled ?? true),
   });
 }
 
-export function useActiveWeights() {
+export function useActiveWeights(options?: { enabled?: boolean }) {
+  const { canView } = useFingerprintPermissions();
+
   return useQuery({
     queryKey: ["fingerprint", "weights", "active"],
     queryFn: getActiveWeights,
+    enabled: canView && (options?.enabled ?? true),
   });
 }
 
 // -- Stats ------------------------------------------------------------------
 
-export function useFingerprintStats() {
+export function useFingerprintStats(options?: { enabled?: boolean }) {
+  const { canView } = useFingerprintPermissions();
+
   return useQuery({
     queryKey: ["fingerprint", "stats"],
     queryFn: getFingerprintStats,
+    enabled: canView && (options?.enabled ?? true),
   });
 }

@@ -37,13 +37,16 @@ return [
     ],
 
     'ai' => [
+        'token' => env('AI_SERVICE_TOKEN'),
         'base_url' => env('AI_SERVICE_URL', 'http://localhost:8100'),
+        'context_days' => (int) env('ABBY_CONTEXT_DAYS', 30),
     ],
 
     // Prometheus /metrics scrape token (W3-T05). When set, the /metrics endpoint
-    // requires `Authorization: Bearer <token>`; when blank it is open (dev/local).
+    // requires an Authorization bearer token. A blank token disables scraping.
     'metrics' => [
         'token' => env('METRICS_TOKEN'),
+        'enabled' => (bool) env('REQUEST_METRICS_ENABLED', false),
     ],
 
     'orthanc' => [
@@ -79,6 +82,7 @@ return [
     ],
 
     'mme' => [
+        'enabled' => filter_var(env('MME_ENABLED', false), FILTER_VALIDATE_BOOL),
         'contact' => [
             'name' => env('MME_CONTACT_NAME', 'Aurora MDT'),
             'href' => env('MME_CONTACT_HREF', 'mailto:mdt@example.org'),
@@ -88,6 +92,7 @@ return [
     ],
 
     'beacon' => [
+        'enabled' => filter_var(env('BEACON_ENABLED', false), FILTER_VALIDATE_BOOL),
         'id' => env('BEACON_ID', 'org.aurora.beacon'),
         'name' => env('BEACON_NAME', 'Aurora Beacon'),
         'org_id' => env('BEACON_ORG_ID', 'org.aurora'),
@@ -110,7 +115,7 @@ return [
     'sync_freshness' => [
         'oncokb_days' => (int) env('SYNC_FRESHNESS_ONCOKB_DAYS', 30),
         'clinvar_days' => (int) env('SYNC_FRESHNESS_CLINVAR_DAYS', 30),
-        'clingen_days' => (int) env('SYNC_FRESHNESS_CLINGEN_DAYS', 30),
+        'clingen_days' => (int) env('SYNC_FRESHNESS_CLINGEN_DAYS', 35),
         'dicom_days' => (int) env('SYNC_FRESHNESS_DICOM_DAYS', 7),
     ],
 

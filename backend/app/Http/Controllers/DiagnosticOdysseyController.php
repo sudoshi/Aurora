@@ -87,8 +87,14 @@ class DiagnosticOdysseyController extends Controller
 
     public function worklist(Request $request): JsonResponse
     {
+        $request->validate([
+            'per_page' => 'sometimes|integer|between:1,100',
+            'page' => 'sometimes|integer|min:1',
+        ]);
+
         $query = DiagnosticOdyssey::query()
-            ->with('patient:id,first_name,last_name,mrn')
+            // Conditions feed the patient's category; without them it runs a query per row.
+            ->with(['patient:id,first_name,last_name,mrn', 'patient.conditions:id,patient_id,concept_name'])
             ->withCount('phenotypeFeatures')
             ->orderByDesc('updated_at');
 
@@ -99,7 +105,14 @@ class DiagnosticOdysseyController extends Controller
             $query->where('progress_status', $request->string('progress_status'));
         }
 
-        return ApiResponse::paginated($query->paginate($request->integer('per_page', 25)));
+        $odysseys = $query->paginate($request->integer('per_page', 25))
+            ->through(function (DiagnosticOdyssey $odyssey): DiagnosticOdyssey {
+                $odyssey->patient?->makeHidden('conditions');
+
+                return $odyssey;
+            });
+
+        return ApiResponse::paginated($odysseys);
     }
 
     public function importPhenopacket(Request $request, int $odyssey): JsonResponse

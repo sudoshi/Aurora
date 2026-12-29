@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\CaseTemplate;
+use App\Models\ClinicalCase;
+use App\Models\User;
 use Database\Seeders\SpecialtyTemplateSeeder;
 
 // Harness quirk: under DatabaseTruncation the in-test `$this->seed(...)` runs the
@@ -37,9 +39,9 @@ it('seeds four templates idempotently with engine fields', function () {
 });
 
 it('creates a case bound to a template with the template initial state', function () {
-    $this->seed(\Database\Seeders\SpecialtyTemplateSeeder::class);
-    $user = \App\Models\User::factory()->create();
-    $tpl = \App\Models\CaseTemplate::where('slug', 'rare-disease-diagnostic-odyssey')->first();
+    $this->seed(SpecialtyTemplateSeeder::class);
+    $user = User::factory()->create();
+    $tpl = CaseTemplate::where('slug', 'rare-disease-diagnostic-odyssey')->first();
 
     $res = $this->actingAs($user)->postJson('/api/cases', [
         'title' => 'Undiagnosed myopathy',
@@ -50,16 +52,16 @@ it('creates a case bound to a template with the template initial state', functio
     ]);
 
     $res->assertCreated();
-    $case = \App\Models\ClinicalCase::first();
+    $case = ClinicalCase::first();
     expect($case->template_id)->toBe($tpl->id);
     expect($case->state)->toBe('referral');
     expect($case->structured_data)->toBe(['hpo_terms' => 'HP:0003198']);
 });
 
 it('surfaces soft validation warnings in meta without rejecting', function () {
-    $this->seed(\Database\Seeders\SpecialtyTemplateSeeder::class);
-    $user = \App\Models\User::factory()->create();
-    $tpl = \App\Models\CaseTemplate::where('slug', 'complex-surgical-planning')->first();
+    $this->seed(SpecialtyTemplateSeeder::class);
+    $user = User::factory()->create();
+    $tpl = CaseTemplate::where('slug', 'complex-surgical-planning')->first();
 
     $res = $this->actingAs($user)->postJson('/api/cases', [
         'title' => 'Whipple candidacy',
@@ -74,9 +76,9 @@ it('surfaces soft validation warnings in meta without rejecting', function () {
 });
 
 it('lists only active templates when ?active=1', function () {
-    $this->seed(\Database\Seeders\SpecialtyTemplateSeeder::class);
-    \App\Models\CaseTemplate::where('slug', 'complex-medical-case-review')->update(['is_active' => false]);
-    $user = \App\Models\User::factory()->create();
+    $this->seed(SpecialtyTemplateSeeder::class);
+    CaseTemplate::where('slug', 'complex-medical-case-review')->update(['is_active' => false]);
+    $user = User::factory()->create();
 
     $res = $this->actingAs($user)->getJson('/api/case-templates?active=1');
     $res->assertOk();

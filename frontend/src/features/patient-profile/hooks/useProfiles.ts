@@ -6,7 +6,9 @@ import {
   fetchPatientStats,
   searchPatients,
   fetchPatientNotes,
+  type FetchPatientProfileOptions,
 } from "../api/profileApi";
+import type { PatientProfileSection } from "../types/profile";
 
 export function usePatients(page = 1, perPage = 50) {
   return useQuery({
@@ -16,10 +18,17 @@ export function usePatients(page = 1, perPage = 50) {
   });
 }
 
-export function usePatientProfile(patientId: number | null) {
+export function usePatientProfile(
+  patientId: number | null,
+  sections?: readonly PatientProfileSection[],
+  options?: FetchPatientProfileOptions,
+) {
+  const sectionsKey = sections && sections.length > 0 ? sections.join(",") : "full";
+  const eventLimitKey = options?.eventLimit ?? "all";
+  const recordsOnlyKey = options?.recordsOnly === false ? "raw" : "records_only";
   return useQuery({
-    queryKey: ["patient-profile", patientId],
-    queryFn: () => fetchPatientProfile(patientId!),
+    queryKey: ["patient-profile", patientId, sectionsKey, eventLimitKey, recordsOnlyKey],
+    queryFn: () => fetchPatientProfile(patientId!, sections, options),
     enabled: patientId != null && patientId > 0,
   });
 }

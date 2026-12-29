@@ -140,6 +140,29 @@ DOMAIN_KEYWORDS: dict[str, list[str]] = {
     ],
 }
 
+# Other keywords also match inside longer words, so that "adenocarcinoma" counts. These
+# would match unrelated ones: imaging, staging, coincidence, genotype 1.
+STANDALONE_KEYWORDS = frozenset(
+    {
+        "aging",
+        "heart",
+        "incidence",
+        "lung",
+        "snp",
+        "stroke",
+        "type 1",
+        "type 2",
+        "variant",
+    }
+)
+
+
+def _mentions(keyword: str, lowered_text: str) -> bool:
+    if keyword not in STANDALONE_KEYWORDS:
+        return keyword in lowered_text
+    return re.search(rf"\b{re.escape(keyword)}s?\b", lowered_text) is not None
+
+
 # ---------------------------------------------------------------------------
 # Verbosity / style preference indicators
 # ---------------------------------------------------------------------------
@@ -214,14 +237,31 @@ BEGINNER_KEYWORDS: list[str] = [
 # ---------------------------------------------------------------------------
 # Entity extraction for frequently used items
 # ---------------------------------------------------------------------------
-CONCEPT_SET_PATTERN = re.compile(
-    r'(?:concept set|phenotype|cohort)[:\s]+"?([A-Za-z0-9_\- ]+)"?',
-    re.IGNORECASE,
+# Only explicit names count: quoted, or after a colon up to the next connecting word.
+# Anything looser would store parts of ordinary sentences, which can describe a patient.
+_CONNECTING_WORDS = (
+    "and|as|at|by|for|from|has|in|is|of|on|or|that|to|using|was|where|which|who|with"
 )
-DATASET_PATTERN = re.compile(
-    r'(?:dataset|database|data source)[:\s]+"?([A-Za-z0-9_\- ]+)"?',
-    re.IGNORECASE,
-)
+_CONCEPT_SET_KINDS = "concept set|phenotype|cohort"
+_DATASET_KINDS = "dataset|database|data source"
+_NAME_END = rf"(?:{_CONNECTING_WORDS})\b|(?:{_CONCEPT_SET_KINDS}|{_DATASET_KINDS})\s*:"
+
+
+def _entity_pattern(kinds: str) -> re.Pattern[str]:
+    return re.compile(
+        rf"""\b(?:{kinds})\s*(?::\s*)?"([^"\n]{{1,80}})\""""
+        rf"|\b(?:{kinds})\s*:\s*"
+        rf"([A-Za-z0-9_\-]+(?:[ ]+(?!{_NAME_END})[A-Za-z0-9_\-]+)*)",
+        re.IGNORECASE,
+    )
+
+
+CONCEPT_SET_PATTERN = _entity_pattern(_CONCEPT_SET_KINDS)
+DATASET_PATTERN = _entity_pattern(_DATASET_KINDS)
+
+
+def _entity_names(pattern: re.Pattern[str], message: str) -> list[str]:
+    return [(quoted or plain).strip() for quoted, plain in pattern.findall(message)]
 
 
 # ---------------------------------------------------------------------------
@@ -287,10 +327,18 @@ class ProfileLearner:
     """Extracts and updates a UserProfile from conversation messages.
 
     All methods return new UserProfile objects — inputs are never mutated.
+
+    Corrections are counted. Their text is kept only with ``keep_correction_text``,
+    because it is the user's own wording and can describe a patient.
     """
 
-    def __init__(self, min_interactions_for_calibration: int = 3) -> None:
+    def __init__(
+        self,
+        min_interactions_for_calibration: int = 3,
+        keep_correction_text: bool = False,
+    ) -> None:
         self.min_interactions_for_calibration = min_interactions_for_calibration
+        self.keep_correction_text = keep_correction_text
 
     # ------------------------------------------------------------------
     # Public API
@@ -320,7 +368,7 @@ class ProfileLearner:
 
         # Extract only user messages for analysis
         user_messages = [m["content"] for m in messages if m.get("role") == "user"]
-        combined_text = " ".join(user_messages)
+        combined_text = "\n".join(user_messages)
         combined_lower = combined_text.lower()
 
         new_profile = self._learn_interests(new_profile, combined_lower)
@@ -340,12 +388,10 @@ class ProfileLearner:
         """Add domain interests detected in the lowercased text."""
         new_interests = list(profile.research_interests)
         for domain, keywords in DOMAIN_KEYWORDS.items():
-            if any(kw in combined_lower for kw in keywords):
-                # Use the first matching keyword as the interest label
-                matched_kw = next(kw for kw in keywords if kw in combined_lower)
-                label = matched_kw  # e.g. "diabetes", "type 2"
-                if label not in new_interests:
-                    new_interests.append(label)
+            # The first matching keyword is the label, e.g. "diabetes" or "type 2"
+            label = next((kw for kw in keywords if _mentions(kw, combined_lower)), None)
+            if label is not None and label not in new_interests:
+                new_interests.append(label)
 
         return UserProfile(
             research_interests=new_interests,
@@ -363,7 +409,7 @@ class ProfileLearner:
 
         terse_count = 0
         verbose_count = 0
-        new_corrections: list[str] = list(new_prefs.get("corrections", []))
+        new_corrections: list[str] = []
 
         for msg in user_messages:
             for pattern in TERSE_INDICATORS:
@@ -385,7 +431,14 @@ class ProfileLearner:
             new_prefs["verbosity"] = "verbose"
 
         if new_corrections:
-            new_prefs["corrections"] = new_corrections
+            new_prefs["correction_count"] = new_prefs.get("correction_count", 0) + len(
+                new_corrections
+            )
+            if self.keep_correction_text:
+                new_prefs["corrections"] = [
+                    *new_prefs.get("corrections", []),
+                    *new_corrections,
+                ]
 
         return UserProfile(
             research_interests=list(profile.research_interests),
@@ -401,22 +454,20 @@ class ProfileLearner:
         """Extract entity mentions (concept sets, datasets) from original-case text."""
         new_frequently_used = {k: list(v) for k, v in profile.frequently_used.items()}
 
-        concept_matches = CONCEPT_SET_PATTERN.findall(combined_text)
+        concept_matches = _entity_names(CONCEPT_SET_PATTERN, combined_text)
         if concept_matches:
             existing = new_frequently_used.get("concept_sets", [])
             for match in concept_matches:
-                cleaned = match.strip()
-                if cleaned and cleaned not in existing:
-                    existing.append(cleaned)
+                if match and match not in existing:
+                    existing.append(match)
             new_frequently_used["concept_sets"] = existing
 
-        dataset_matches = DATASET_PATTERN.findall(combined_text)
+        dataset_matches = _entity_names(DATASET_PATTERN, combined_text)
         if dataset_matches:
             existing = new_frequently_used.get("datasets", [])
             for match in dataset_matches:
-                cleaned = match.strip()
-                if cleaned and cleaned not in existing:
-                    existing.append(cleaned)
+                if match and match not in existing:
+                    existing.append(match)
             new_frequently_used["datasets"] = existing
 
         return UserProfile(

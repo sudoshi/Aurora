@@ -204,7 +204,9 @@ export interface ImagingResponseAssessment {
   rationale: string | null;
   assessed_by: number | null;
   is_confirmed: boolean;
-  created_at: string;
+  source_type?: 'computed' | 'manual' | string | null;
+  requires_recalculation?: boolean;
+  created_at: string | null;
   baseline_study?: Pick<ImagingStudy, 'id' | 'study_date' | 'modality'>;
   current_study?: Pick<ImagingStudy, 'id' | 'study_date' | 'modality'>;
 }

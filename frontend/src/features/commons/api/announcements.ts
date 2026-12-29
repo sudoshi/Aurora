@@ -15,7 +15,7 @@ async function fetchAnnouncements(
   if (channelSlug) params.set("channel", channelSlug);
   if (category) params.set("category", category);
   const { data } = await apiClient.get<{ data: Announcement[] }>(
-    `/api/commons/announcements?${params.toString()}`,
+    `/commons/announcements?${params.toString()}`,
   );
   return data.data;
 }
@@ -29,7 +29,7 @@ async function createAnnouncement(payload: {
   expires_at?: string;
 }): Promise<Announcement> {
   const { data } = await apiClient.post<{ data: Announcement }>(
-    "/api/commons/announcements",
+    "/commons/announcements",
     payload,
   );
   return data.data;
@@ -40,19 +40,19 @@ async function updateAnnouncement(
   payload: { title?: string; body?: string; category?: string; is_pinned?: boolean; expires_at?: string | null },
 ): Promise<Announcement> {
   const { data } = await apiClient.patch<{ data: Announcement }>(
-    `/api/commons/announcements/${id}`,
+    `/commons/announcements/${id}`,
     payload,
   );
   return data.data;
 }
 
 async function deleteAnnouncement(id: number): Promise<void> {
-  await apiClient.delete(`/api/commons/announcements/${id}`);
+  await apiClient.delete(`/commons/announcements/${id}`);
 }
 
 async function toggleBookmark(id: number): Promise<{ bookmarked: boolean }> {
   const { data } = await apiClient.post<{ data: { bookmarked: boolean } }>(
-    `/api/commons/announcements/${id}/bookmark`,
+    `/commons/announcements/${id}/bookmark`,
   );
   return data.data;
 }

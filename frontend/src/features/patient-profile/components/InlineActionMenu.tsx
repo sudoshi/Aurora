@@ -100,7 +100,7 @@ export function InlineActionMenu({
           setOpen((v) => !v);
           setActiveForm(null);
         }}
-        className="flex items-center justify-center w-6 h-6 rounded text-[#4A5068] hover:text-[#B4BAC8] hover:bg-[#1E2235] transition-colors"
+        className="flex items-center justify-center w-6 h-6 rounded text-[var(--text-muted)] hover:text-[#B4BAC8] hover:bg-[#1E2235] transition-colors"
       >
         <MoreVertical size={14} />
       </button>
@@ -133,7 +133,7 @@ export function InlineActionMenu({
                   onChange={(e) => setFlagTitle(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleFlagSubmit()}
                   autoFocus
-                  className="mt-2 w-full rounded border border-[#2A2F45] bg-[#0E1120] px-2 py-1 text-[12px] text-[#E8ECF4] placeholder-[#4A5068] focus:border-[#A78BFA]/50 focus:outline-none"
+                  className="mt-2 w-full rounded border border-[#2A2F45] bg-[#0E1120] px-2 py-1 text-[12px] text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#A78BFA]/50 focus:outline-none"
                 />
                 <select
                   value={flagSeverity}
@@ -193,7 +193,7 @@ export function InlineActionMenu({
                   onChange={(e) => setTaskTitle(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleTaskSubmit()}
                   autoFocus
-                  className="mt-2 w-full rounded border border-[#2A2F45] bg-[#0E1120] px-2 py-1 text-[12px] text-[#E8ECF4] placeholder-[#4A5068] focus:border-[#A78BFA]/50 focus:outline-none"
+                  className="mt-2 w-full rounded border border-[#2A2F45] bg-[#0E1120] px-2 py-1 text-[12px] text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#A78BFA]/50 focus:outline-none"
                 />
                 <button
                   type="button"

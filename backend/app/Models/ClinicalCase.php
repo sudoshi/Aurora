@@ -102,6 +102,16 @@ class ClinicalCase extends Model
         return $query->where('status', $status);
     }
 
+    /**
+     * Cases the user may open — the query form of CasePolicy::view.
+     */
+    public function scopeAccessibleTo(Builder $query, User $user): Builder
+    {
+        return $user->hasAnyRole(['admin', 'super-admin'])
+            ? $query
+            : $query->forUser($user->id);
+    }
+
     public function scopeForUser(Builder $query, int $userId): Builder
     {
         return $query->where('created_by', $userId)

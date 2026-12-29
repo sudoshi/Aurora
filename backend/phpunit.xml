@@ -10,6 +10,7 @@
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <directory>tests/Performance</directory>
         </testsuite>
     </testsuites>
     <source>
@@ -22,6 +23,9 @@
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
+        <!-- Only opt the isolated exchange fixtures into the discovery endpoints. -->
+        <env name="BEACON_ENABLED" value="true" force="true"/>
+        <env name="MME_ENABLED" value="true" force="true"/>
         <!-- Disable Beacon k-anonymity by default so match-logic tests are
              deterministic; the dedicated k-anon test overrides this to 5. -->
         <env name="BEACON_K_ANONYMITY" value="1"/>

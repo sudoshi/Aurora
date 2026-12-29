@@ -4,6 +4,7 @@ import type {
   CaseFilters,
   CreateCaseData,
   UpdateCaseData,
+  CaseTeamCandidate,
   CaseTeamMember,
   CaseDiscussion,
   CaseAnnotation,
@@ -64,10 +65,46 @@ export const createCase = (data: CreateCaseData) =>
 export const updateCase = (id: number, data: UpdateCaseData) =>
   apiClient.put(`/cases/${id}`, data).then((r) => unwrap<ClinicalCase>(r));
 
+export interface CaseUpdateWithMetaResult {
+  caseData: ClinicalCase;
+  warnings: string[];
+}
+
+export const updateCaseWithMeta = (
+  id: number,
+  data: UpdateCaseData,
+): Promise<CaseUpdateWithMetaResult> =>
+  apiClient.put(`/cases/${id}`, data).then((r) => {
+    const rawWarnings = r.data?.meta?.warnings;
+    const warnings = Array.isArray(rawWarnings)
+      ? rawWarnings.filter((w: unknown): w is string => typeof w === "string" && w.trim().length > 0)
+      : [];
+    return {
+      caseData: unwrap<ClinicalCase>(r),
+      warnings,
+    };
+  });
+
+export const transitionCase = (
+  id: number,
+  payload: { from: string; to: string },
+): Promise<ClinicalCase> =>
+  apiClient
+    .post(`/cases/${id}/transition`, payload)
+    .then((r) => unwrap<ClinicalCase>(r));
+
 export const deleteCase = (id: number) =>
   apiClient.delete(`/cases/${id}`);
 
 // ── Team Members ─────────────────────────────────────────────────────────────
+
+export const searchTeamCandidates = (
+  caseId: number,
+  query: string,
+): Promise<CaseTeamCandidate[]> =>
+  apiClient
+    .get(`/cases/${caseId}/team/candidates`, { params: { q: query } })
+    .then((r) => unwrap<CaseTeamCandidate[]>(r) ?? []);
 
 export const addTeamMember = (
   caseId: number,

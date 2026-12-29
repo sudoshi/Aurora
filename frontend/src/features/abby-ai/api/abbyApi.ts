@@ -9,46 +9,37 @@ import type {
 } from "../types/abby";
 import type { AbbyProfileResponse, AbbyProfileUpdateRequest } from "../types/memory";
 
-const BASE = "/api/abby";
+const BASE = "/abby";
+
+const EXPERIMENTAL_UNAVAILABLE_MESSAGE =
+  "Experimental Abby expression tooling is currently unavailable. Use Abby Chat instead.";
 
 export async function analyzeCase(
-  data: AbbyAnalyzeRequest,
+  _data: AbbyAnalyzeRequest,
 ): Promise<AbbyAnalyzeResponse> {
-  const { data: result } = await apiClient.post<AbbyAnalyzeResponse>(
-    `${BASE}/analyze-case`,
-    data,
-  );
-  return result;
+  void _data;
+  throw new Error(EXPERIMENTAL_UNAVAILABLE_MESSAGE);
 }
 
 export async function suggestFindings(
-  data: AbbySuggestRequest,
+  _data: AbbySuggestRequest,
 ): Promise<AbbySuggestResponse> {
-  const { data: result } = await apiClient.post<AbbySuggestResponse>(
-    `${BASE}/suggest-findings`,
-    data,
-  );
-  return result;
+  void _data;
+  throw new Error(EXPERIMENTAL_UNAVAILABLE_MESSAGE);
 }
 
 export async function explainExpression(
-  expression: Record<string, unknown>,
+  _expression: Record<string, unknown>,
 ): Promise<AbbyExplainResponse> {
-  const { data: result } = await apiClient.post<AbbyExplainResponse>(
-    `${BASE}/explain`,
-    { expression },
-  );
-  return result;
+  void _expression;
+  throw new Error(EXPERIMENTAL_UNAVAILABLE_MESSAGE);
 }
 
 export async function refineAnalysis(
-  data: AbbyRefineRequest,
+  _data: AbbyRefineRequest,
 ): Promise<AbbyAnalyzeResponse> {
-  const { data: result } = await apiClient.post<AbbyAnalyzeResponse>(
-    `${BASE}/refine`,
-    data,
-  );
-  return result;
+  void _data;
+  throw new Error(EXPERIMENTAL_UNAVAILABLE_MESSAGE);
 }
 
 export async function fetchAbbyProfile(): Promise<AbbyProfileResponse> {

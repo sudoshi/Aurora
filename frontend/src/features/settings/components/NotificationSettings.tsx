@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   AlertCircle,
   Bell,
+  Info,
+  RotateCcw,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -53,8 +55,13 @@ const GRANULAR_LABELS: {
   },
 ];
 
+function extractErrorMessage(err: unknown, fallback: string): string {
+  const maybe = err as { response?: { data?: { message?: string } }; message?: string };
+  return maybe.response?.data?.message ?? maybe.message ?? fallback;
+}
+
 export function NotificationSettings() {
-  const { data, isLoading, error } = useNotificationPreferences();
+  const { data, isLoading, error, refetch, isFetching } = useNotificationPreferences();
   const updateMutation = useUpdateNotificationPreferences();
 
   const [form, setForm] = useState<NotificationPreferences>({
@@ -71,6 +78,10 @@ export function NotificationSettings() {
     },
   });
 
+  const [saveFeedback, setSaveFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const showToast = (message: string, type: "success" | "error") => {
@@ -83,13 +94,18 @@ export function NotificationSettings() {
 
   useEffect(() => {
     if (data) {
-      setForm(data);
+      setForm({
+        ...data,
+        notification_email: Boolean(data.notification_email),
+        notification_sms: Boolean(data.notification_sms),
+      });
     }
   }, [data]);
 
   const handleToggle = (
     field: "notification_email" | "notification_sms",
   ) => {
+    setSaveFeedback(null);
     setForm((prev) => ({ ...prev, [field]: !prev[field] }));
   };
 
@@ -98,6 +114,7 @@ export function NotificationSettings() {
   ) => {
     const current = form.notification_preferences[key];
     if (typeof current !== "boolean") return;
+    setSaveFeedback(null);
     setForm((prev) => ({
       ...prev,
       notification_preferences: {
@@ -108,16 +125,25 @@ export function NotificationSettings() {
   };
 
   const handlePhoneChange = (value: string) => {
+    setSaveFeedback(null);
     setForm((prev) => ({ ...prev, phone_number: value || null }));
   };
 
   const handleSave = () => {
+    setSaveFeedback(null);
     updateMutation.mutate(form, {
       onSuccess: () => {
-        showToast("Notification preferences saved successfully", "success");
+        const msg = "Notification preferences saved successfully";
+        setSaveFeedback({ type: "success", message: msg });
+        showToast(msg, "success");
       },
-      onError: () => {
-        showToast("Failed to save notification preferences", "error");
+      onError: (err) => {
+        const msg = extractErrorMessage(
+          err,
+          "Failed to save notification preferences. Please try again.",
+        );
+        setSaveFeedback({ type: "error", message: msg });
+        showToast(msg, "error");
       },
     });
   };
@@ -125,39 +151,81 @@ export function NotificationSettings() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 size={24} className="animate-spin text-[#7A8298]" />
+        <Loader2 size={24} className="animate-spin text-[var(--text-muted)]" aria-label="Loading notification preferences" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-center">
-          <AlertCircle size={24} className="mx-auto text-[#F0607A] mb-2" />
-          <p className="text-[#F0607A]">Failed to load notification preferences</p>
+      <div
+        role="alert"
+        className="max-w-2xl rounded-lg border border-[#F0607A]/30 bg-[#F0607A]/10 p-6 space-y-3"
+      >
+        <div className="flex items-start gap-3">
+          <AlertCircle size={20} className="text-[#F0607A] mt-0.5 shrink-0" aria-hidden="true" />
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold text-[#F0607A]">
+              Failed to load notification preferences
+            </h2>
+            <p className="text-xs text-[#B4BAC8]">
+              {extractErrorMessage(
+                error,
+                "Could not retrieve saved preferences from the server.",
+              )}
+            </p>
+          </div>
         </div>
+        <button
+          type="button"
+          onClick={() => void refetch()}
+          disabled={isFetching}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#222256] bg-[#10102A] px-3 py-1.5 text-xs font-medium text-[#E8ECF4] hover:border-[#2A2A60] disabled:opacity-50"
+        >
+          <RotateCcw size={12} aria-hidden="true" />
+          {isFetching ? "Retrying..." : "Retry"}
+        </button>
       </div>
     );
   }
 
   return (
     <div className="max-w-2xl space-y-8">
+      {/* Beta delivery status notice */}
+      <div
+        role="note"
+        className="flex items-start gap-3 rounded-lg border border-[#F0B040]/30 bg-[#F0B040]/10 px-4 py-3 text-sm text-[#F5C060]"
+      >
+        <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <div>
+          <p className="font-medium">Preferences saved only — external delivery disabled in beta</p>
+          <p className="mt-0.5 text-xs text-[#B4BAC8]">
+            Your email and SMS opt-in preferences are stored in your profile, but outbound email and SMS delivery are not provisioned in this beta environment. Both channels remain off by default.
+          </p>
+        </div>
+      </div>
+
       {/* Email Notifications */}
       <section className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-6 space-y-5">
         <div className="flex items-center gap-3">
           <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#2DD4BF]/10">
-            <Mail size={18} className="text-[#2DD4BF]" />
+            <Mail size={18} className="text-[#2DD4BF]" aria-hidden="true" />
           </div>
           <div className="flex-1">
-            <h3 className="text-sm font-semibold text-[#E8ECF4]">
-              Email Notifications
-            </h3>
-            <p className="text-xs text-[#7A8298]">
-              Receive notifications via email
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 id="email-notifications-heading" className="text-sm font-semibold text-[#E8ECF4]">
+                Email Notifications
+              </h2>
+              <span className="rounded-full border border-[#F0B040]/30 bg-[#F0B040]/10 px-2 py-0.5 text-xs text-[#F5C060]">
+                Delivery disabled
+              </span>
+            </div>
+            <p className="text-xs text-[var(--text-muted)]">
+              Opt-in preference saved for when email delivery is provisioned
             </p>
           </div>
           <ToggleSwitch
+            ariaLabel="Email notifications"
             checked={form.notification_email}
             onChange={() => handleToggle("notification_email")}
           />
@@ -166,14 +234,11 @@ export function NotificationSettings() {
         {form.notification_email && (
           <div className="ml-12 space-y-3 border-l-2 border-[#1C1C48] pl-4">
             {GRANULAR_LABELS.map((item) => (
-              <label
-                key={item.key}
-                className="flex items-start gap-3 cursor-pointer group"
-              >
+              <div key={item.key} className="flex items-start gap-3">
                 <ToggleSwitch
+                  ariaLabel={`${item.label} (email)`}
                   checked={
-                    typeof form.notification_preferences[item.key] ===
-                    "boolean"
+                    typeof form.notification_preferences[item.key] === "boolean"
                       ? (form.notification_preferences[item.key] as boolean)
                       : false
                   }
@@ -181,20 +246,18 @@ export function NotificationSettings() {
                   size="sm"
                 />
                 <div>
-                  <span className="text-sm text-[#B4BAC8] group-hover:text-[#E8ECF4] transition-colors">
-                    {item.label}
-                  </span>
-                  <p className="text-xs text-[#4A5068]">{item.description}</p>
+                  <span className="text-sm text-[#B4BAC8]">{item.label}</span>
+                  <p className="text-xs text-[var(--text-muted)]">{item.description}</p>
                 </div>
-              </label>
+              </div>
             ))}
 
             {/* Daily digest mode selector */}
             {form.notification_preferences.daily_digest && (
-              <div className="mt-3 ml-1 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
+              <fieldset className="mt-3 ml-1 space-y-2">
+                <legend className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Digest Frequency
-                </p>
+                </legend>
                 {(
                   [
                     {
@@ -236,11 +299,11 @@ export function NotificationSettings() {
                       <span className="text-sm text-[#B4BAC8] group-hover:text-[#E8ECF4] transition-colors">
                         {opt.label}
                       </span>
-                      <p className="text-xs text-[#4A5068]">{opt.desc}</p>
+                      <p className="text-xs text-[var(--text-muted)]">{opt.desc}</p>
                     </div>
                   </label>
                 ))}
-              </div>
+              </fieldset>
             )}
           </div>
         )}
@@ -250,17 +313,23 @@ export function NotificationSettings() {
       <section className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-6 space-y-5">
         <div className="flex items-center gap-3">
           <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#A78BFA]/10">
-            <Smartphone size={18} className="text-[#A78BFA]" />
+            <Smartphone size={18} className="text-[#A78BFA]" aria-hidden="true" />
           </div>
           <div className="flex-1">
-            <h3 className="text-sm font-semibold text-[#E8ECF4]">
-              SMS Notifications
-            </h3>
-            <p className="text-xs text-[#7A8298]">
-              Receive notifications via text message
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 id="sms-notifications-heading" className="text-sm font-semibold text-[#E8ECF4]">
+                SMS Notifications
+              </h2>
+              <span className="rounded-full border border-[#F0B040]/30 bg-[#F0B040]/10 px-2 py-0.5 text-xs text-[#F5C060]">
+                Delivery disabled
+              </span>
+            </div>
+            <p className="text-xs text-[var(--text-muted)]">
+              Opt-in preference saved for when SMS delivery is provisioned
             </p>
           </div>
           <ToggleSwitch
+            ariaLabel="SMS notifications"
             checked={form.notification_sms}
             onChange={() => handleToggle("notification_sms")}
           />
@@ -270,17 +339,21 @@ export function NotificationSettings() {
           <div className="ml-12 space-y-4 border-l-2 border-[#1C1C48] pl-4">
             {/* Phone number */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
+              <label
+                htmlFor="notification-phone-number"
+                className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+              >
                 Phone Number
               </label>
               <input
+                id="notification-phone-number"
                 type="tel"
                 value={form.phone_number ?? ""}
                 onChange={(e) => handlePhoneChange(e.target.value)}
                 placeholder="+1 (555) 000-0000"
                 className={cn(
                   "w-full rounded-lg border border-[#1C1C48] bg-[#0A0A18] px-3 py-2 text-sm",
-                  "text-[#E8ECF4] placeholder:text-[#4A5068]",
+                  "text-[#E8ECF4] placeholder:text-[var(--text-ghost)]",
                   "focus:border-[#A78BFA] focus:outline-none focus:ring-1 focus:ring-[#A78BFA]/40",
                 )}
               />
@@ -288,33 +361,47 @@ export function NotificationSettings() {
 
             {/* Granular toggles */}
             <div className="space-y-3">
-              {GRANULAR_LABELS.map((item) => (
-                <label
-                  key={item.key}
-                  className="flex items-start gap-3 cursor-pointer group"
-                >
-                  {(() => {
-                    const checkedValue = form.notification_preferences[item.key];
-                    return (
-                  <ToggleSwitch
-                    checked={typeof checkedValue === "boolean" ? checkedValue : false}
-                    onChange={() => handleGranularToggle(item.key)}
-                    size="sm"
-                  />
-                    );
-                  })()}
-                  <div>
-                    <span className="text-sm text-[#B4BAC8] group-hover:text-[#E8ECF4] transition-colors">
-                      {item.label}
-                    </span>
-                    <p className="text-xs text-[#4A5068]">{item.description}</p>
+              {GRANULAR_LABELS.map((item) => {
+                const checkedValue = form.notification_preferences[item.key];
+                return (
+                  <div key={item.key} className="flex items-start gap-3">
+                    <ToggleSwitch
+                      ariaLabel={`${item.label} (SMS)`}
+                      checked={typeof checkedValue === "boolean" ? checkedValue : false}
+                      onChange={() => handleGranularToggle(item.key)}
+                      size="sm"
+                    />
+                    <div>
+                      <span className="text-sm text-[#B4BAC8]">{item.label}</span>
+                      <p className="text-xs text-[var(--text-muted)]">{item.description}</p>
+                    </div>
                   </div>
-                </label>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
       </section>
+
+      {/* Inline save feedback */}
+      {saveFeedback && (
+        <div
+          role={saveFeedback.type === "error" ? "alert" : "status"}
+          className={cn(
+            "flex items-center gap-2 rounded-lg border px-4 py-3 text-sm",
+            saveFeedback.type === "success"
+              ? "border-[#2DD4BF]/30 bg-[#2DD4BF]/10 text-[#2DD4BF]"
+              : "border-[#F0607A]/30 bg-[#F0607A]/10 text-[#F0607A]",
+          )}
+        >
+          {saveFeedback.type === "success" ? (
+            <CheckCircle2 size={16} aria-hidden="true" className="shrink-0" />
+          ) : (
+            <AlertCircle size={16} aria-hidden="true" className="shrink-0" />
+          )}
+          <span>{saveFeedback.message}</span>
+        </div>
+      )}
 
       {/* Save */}
       <div className="flex items-center justify-end">
@@ -328,9 +415,9 @@ export function NotificationSettings() {
           )}
         >
           {updateMutation.isPending ? (
-            <Loader2 size={14} className="animate-spin" />
+            <Loader2 size={14} className="animate-spin" aria-hidden="true" />
           ) : (
-            <Bell size={14} />
+            <Bell size={14} aria-hidden="true" />
           )}
           Save Preferences
         </button>
@@ -341,6 +428,7 @@ export function NotificationSettings() {
         {toasts.map((toast) => (
           <div
             key={toast.id}
+            role={toast.type === "error" ? "alert" : "status"}
             className={cn(
               "flex items-center gap-2 rounded-lg border px-4 py-3 text-sm shadow-lg animate-in slide-in-from-bottom-2",
               toast.type === "success"
@@ -349,9 +437,9 @@ export function NotificationSettings() {
             )}
           >
             {toast.type === "success" ? (
-              <CheckCircle2 size={16} />
+              <CheckCircle2 size={16} aria-hidden="true" />
             ) : (
-              <AlertCircle size={16} />
+              <AlertCircle size={16} aria-hidden="true" />
             )}
             {toast.message}
           </div>
@@ -366,10 +454,12 @@ export function NotificationSettings() {
 // ---------------------------------------------------------------------------
 
 function ToggleSwitch({
+  ariaLabel,
   checked,
   onChange,
   size = "md",
 }: {
+  ariaLabel: string;
   checked: boolean;
   onChange: () => void;
   size?: "sm" | "md";
@@ -379,6 +469,7 @@ function ToggleSwitch({
     <button
       type="button"
       role="switch"
+      aria-label={ariaLabel}
       aria-checked={checked}
       onClick={onChange}
       className={cn(
@@ -388,6 +479,7 @@ function ToggleSwitch({
       )}
     >
       <span
+        aria-hidden="true"
         className={cn(
           "pointer-events-none inline-block transform rounded-full bg-white shadow transition duration-200 ease-in-out",
           isSmall

@@ -4,8 +4,8 @@ KnowledgeGraphService — OMOP concept hierarchy traversal with Redis caching.
 Queries the vocabulary schema for concept hierarchies, relationships, and
 siblings using concept_ancestor and concept_relationship tables.
 
-Aurora uses the same OMOP vocabulary tables in the clinical schema for
-conditions, medications, and procedures.
+Aurora's migrations do not create these OMOP vocabulary tables. Without them, lookups
+raise ``StoreUnavailable``. A failing cache is only logged: answers stay correct.
 """
 
 import json
@@ -15,7 +15,11 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
+from app.memory.store_errors import visible_failure
+
 logger = logging.getLogger(__name__)
+
+_STORE = "Vocabulary"
 
 ALLOWED_SCHEMAS = {
     "vocab",
@@ -80,7 +84,7 @@ class KnowledgeGraphService:
 
     def _row_to_dict(self, row: Any) -> dict[str, Any]:
         """Convert a SQLAlchemy Row to a plain dict."""
-        return dict(zip(row.keys(), (row[k] for k in row.keys())))
+        return dict(row._mapping)
 
     # ------------------------------------------------------------------
     # Concept lookup
@@ -98,18 +102,14 @@ class KnowledgeGraphService:
             f" FROM {self.vocab_schema}.concept"
             f" WHERE concept_id = :cid"
         )
-        try:
-            with self.engine.connect() as conn:
-                row = conn.execute(sql, {"cid": concept_id}).fetchone()
-                if row is None:
-                    self._set_cached(key, [])
-                    return None
-                result = self._row_to_dict(row)
-                self._set_cached(key, [result])
-                return result
-        except Exception:
-            logger.exception("get_concept failed for concept_id=%s", concept_id)
-            return None
+        with visible_failure(_STORE), self.engine.connect() as conn:
+            row = conn.execute(sql, {"cid": concept_id}).fetchone()
+            if row is None:
+                self._set_cached(key, [])
+                return None
+            result = self._row_to_dict(row)
+            self._set_cached(key, [result])
+            return result
 
     # ------------------------------------------------------------------
     # Hierarchy traversal
@@ -136,15 +136,11 @@ class KnowledgeGraphService:
             f"   AND ca.min_levels_of_separation <= :max_levels"
             f" ORDER BY ca.min_levels_of_separation"
         )
-        try:
-            with self.engine.connect() as conn:
-                rows = conn.execute(sql, {"cid": concept_id, "max_levels": max_levels})
-                result = [self._row_to_dict(r) for r in rows]
-                self._set_cached(key, result)
-                return result
-        except Exception:
-            logger.exception("get_ancestors failed for concept_id=%s", concept_id)
-            return []
+        with visible_failure(_STORE), self.engine.connect() as conn:
+            rows = conn.execute(sql, {"cid": concept_id, "max_levels": max_levels})
+            result = [self._row_to_dict(r) for r in rows]
+            self._set_cached(key, result)
+            return result
 
     def get_descendants(
         self,
@@ -168,15 +164,11 @@ class KnowledgeGraphService:
             f" ORDER BY ca.min_levels_of_separation"
             f" LIMIT 50"
         )
-        try:
-            with self.engine.connect() as conn:
-                rows = conn.execute(sql, {"cid": concept_id, "max_levels": max_levels})
-                result = [self._row_to_dict(r) for r in rows]
-                self._set_cached(key, result)
-                return result
-        except Exception:
-            logger.exception("get_descendants failed for concept_id=%s", concept_id)
-            return []
+        with visible_failure(_STORE), self.engine.connect() as conn:
+            rows = conn.execute(sql, {"cid": concept_id, "max_levels": max_levels})
+            result = [self._row_to_dict(r) for r in rows]
+            self._set_cached(key, result)
+            return result
 
     def get_siblings(self, concept_id: int) -> list[dict[str, Any]]:
         """Return sibling concepts (same direct parent)."""
@@ -185,21 +177,17 @@ class KnowledgeGraphService:
         if cached is not None:
             return cached
 
-        try:
-            parents = self.get_ancestors(concept_id, max_levels=1)
-            if not parents:
-                self._set_cached(key, [])
-                return []
-
-            parent_id = parents[0]["concept_id"]
-            siblings = self.get_descendants(parent_id, max_levels=1)
-            # Exclude the concept itself
-            result = [s for s in siblings if s["concept_id"] != concept_id]
-            self._set_cached(key, result)
-            return result
-        except Exception:
-            logger.exception("get_siblings failed for concept_id=%s", concept_id)
+        parents = self.get_ancestors(concept_id, max_levels=1)
+        if not parents:
+            self._set_cached(key, [])
             return []
+
+        parent_id = parents[0]["concept_id"]
+        siblings = self.get_descendants(parent_id, max_levels=1)
+        # Exclude the concept itself
+        result = [s for s in siblings if s["concept_id"] != concept_id]
+        self._set_cached(key, result)
+        return result
 
     # ------------------------------------------------------------------
     # Relationships
@@ -234,15 +222,11 @@ class KnowledgeGraphService:
             f"   AND cr.invalid_reason IS NULL"
             f"{type_clause}"
         )
-        try:
-            with self.engine.connect() as conn:
-                rows = conn.execute(sql, params)
-                result = [self._row_to_dict(r) for r in rows]
-                self._set_cached(key, result)
-                return result
-        except Exception:
-            logger.exception("find_related failed for concept_id=%s", concept_id)
-            return []
+        with visible_failure(_STORE), self.engine.connect() as conn:
+            rows = conn.execute(sql, params)
+            result = [self._row_to_dict(r) for r in rows]
+            self._set_cached(key, result)
+            return result
 
     # ------------------------------------------------------------------
     # Formatting helpers for LLM prompts

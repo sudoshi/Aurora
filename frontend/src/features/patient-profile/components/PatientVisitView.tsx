@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { ChevronDown, ChevronRight, Hospital } from "lucide-react";
 import type { ClinicalEvent, ClinicalDomain } from "../types/profile";
 import { InlineActionMenu } from "./InlineActionMenu";
+import { groupEventsByVisit, type VisitGroup } from "../utils/visitGrouping";
 
 const DOMAIN_CONFIG: Record<
   ClinicalDomain,
@@ -27,11 +28,6 @@ function daysBetween(start: string, end: string): number {
   return Math.max(0, Math.round(
     (new Date(end).getTime() - new Date(start).getTime()) / (1000 * 60 * 60 * 24),
   ));
-}
-
-interface VisitGroup {
-  visit: ClinicalEvent;
-  events: ClinicalEvent[];
 }
 
 function DomainTag({ domain, count }: { domain: ClinicalDomain; count: number }) {
@@ -192,34 +188,10 @@ interface PatientVisitViewProps {
 export function PatientVisitView({ events, patientId }: PatientVisitViewProps) {
   const [showUnassociated, setShowUnassociated] = useState(false);
 
-  const { visitGroups, unassociated } = useMemo(() => {
-    const visits = [...events.filter((e) => e.domain === "visit")].sort(
-      (a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime(),
-    );
-
-    const nonVisitEvents = events.filter((e) => e.domain !== "visit");
-    const assignedIds = new Set<number>();
-    const groups: VisitGroup[] = visits.map((visit) => {
-      const visitStart = new Date(visit.start_date).getTime();
-      const visitEnd = visit.end_date ? new Date(visit.end_date).getTime() : visitStart;
-
-      const binned: ClinicalEvent[] = [];
-      nonVisitEvents.forEach((e, idx) => {
-        if (assignedIds.has(idx)) return;
-        const eDate = new Date(e.start_date).getTime();
-        if (eDate >= visitStart && eDate <= visitEnd) {
-          binned.push(e);
-          assignedIds.add(idx);
-        }
-      });
-
-      return { visit, events: binned };
-    });
-
-    const unassociated = nonVisitEvents.filter((_, idx) => !assignedIds.has(idx));
-
-    return { visitGroups: groups, unassociated };
-  }, [events]);
+  const { visitGroups, unassociated } = useMemo(
+    () => groupEventsByVisit(events),
+    [events],
+  );
 
   if (visitGroups.length === 0) {
     return (

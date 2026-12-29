@@ -6,7 +6,7 @@
 :root {
   /* 3.1 Font Stack */
   --font-display: 'Inter', 'Helvetica Neue', sans-serif;
-  --font-body:    'Source Sans 3', 'Helvetica Neue', sans-serif;
+  --font-body:    'Source Sans 3 Variable', 'Source Sans 3', 'Inter', 'Helvetica Neue', sans-serif;
   --font-mono:    'JetBrains Mono', Consolas, monospace;
 
   /* 3.2 Type Scale */

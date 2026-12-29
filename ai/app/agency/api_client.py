@@ -8,6 +8,7 @@ such as ``/cases`` rather than the full URL.
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any, Optional
 
 import httpx
@@ -18,6 +19,13 @@ logger = logging.getLogger(__name__)
 
 _DEFAULT_TIMEOUT = 30.0
 
+# Plain names and ids only, so a value cannot redirect a call to another endpoint.
+_SAFE_PATH = re.compile(r"/?[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*")
+
+
+def _failure(status: int, error: str) -> dict[str, Any]:
+    return {"success": False, "status": status, "error": error}
+
 
 class AgencyApiClient:
     """Async HTTP client for Aurora Laravel API calls made by the agency module.
@@ -27,11 +35,14 @@ class AgencyApiClient:
     base_url:
         Root URL of the Aurora Laravel application
         (e.g. ``https://aurora.acumenus.net``).
-        Defaults to ``settings.agency_api_base_url``.
+        Defaults to ``settings.agency_api_base_url``. If blank, every call
+        fails without sending anything.
     """
 
     def __init__(self, base_url: Optional[str] = None) -> None:
-        self._base_url = (base_url or settings.agency_api_base_url).rstrip("/")
+        self._base_url = (
+            settings.agency_api_base_url if base_url is None else base_url
+        ).rstrip("/")
 
     def _build_url(self, path: str) -> str:
         """Resolve a short path to a full ``/api/`` URL."""
@@ -44,6 +55,7 @@ class AgencyApiClient:
         path: str,
         auth_token: str,
         data: Optional[dict[str, Any]] = None,
+        params: Optional[dict[str, Any]] = None,
         timeout: float = _DEFAULT_TIMEOUT,
     ) -> dict[str, Any]:
         """Execute an authenticated API call against the Aurora Laravel backend.
@@ -60,6 +72,8 @@ class AgencyApiClient:
         data:
             Request body serialised as JSON.  Ignored for ``GET``/``DELETE``
             unless the caller explicitly passes it (forwarded as JSON body).
+        params:
+            Query string values.
         timeout:
             Request timeout in seconds.
 
@@ -67,10 +81,16 @@ class AgencyApiClient:
         -------
         dict
             ``{"success": True, "status": <int>, "data": <payload>}`` on a
-            2xx response, or
+            2xx JSON response, where ``data`` is the content of Aurora's
+            ``{success, message, data}`` envelope, or
             ``{"success": False, "status": <int>, "error": <message>}`` on any
-            non-2xx or network error.
+            other response, a network error, a missing base URL or an unsafe path.
         """
+        if not self._base_url:
+            return _failure(0, "Agency API address is not configured")
+        if not _SAFE_PATH.fullmatch(path):
+            return _failure(0, "Unsafe API path refused")
+
         url = self._build_url(path)
         headers = {
             "Authorization": f"Bearer {auth_token}",
@@ -86,13 +106,26 @@ class AgencyApiClient:
                     url,
                     headers=headers,
                     json=data,
+                    params=params,
                 )
 
             if response.is_success:
-                try:
-                    payload = response.json()
-                except Exception:
-                    payload = response.text
+                payload = None
+                if response.content:
+                    try:
+                        payload = response.json()
+                    except ValueError:
+                        # For example a login page: not proof that the call worked.
+                        return _failure(
+                            response.status_code, "Aurora did not return JSON"
+                        )
+                if isinstance(payload, dict) and "success" in payload:
+                    if payload["success"] is not True:
+                        return _failure(
+                            response.status_code,
+                            payload.get("message") or "Aurora reported a failure",
+                        )
+                    payload = payload.get("data")
                 return {
                     "success": True,
                     "status": response.status_code,

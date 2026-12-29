@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Helpers\ApiResponse;
 use App\Models\Clinical\ClinicalPatient;
+use App\Models\ClinicalCase;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +34,7 @@ class DashboardController extends Controller
             $recentCases = DB::table('app.cases')
                 ->join('app.users', 'app.cases.created_by', '=', 'app.users.id')
                 ->whereNull('app.cases.deleted_at')
+                ->whereIn('app.cases.id', ClinicalCase::accessibleTo($request->user())->select('id')->toBase())
                 ->orderBy('app.cases.created_at', 'desc')
                 ->limit(20)
                 ->select([

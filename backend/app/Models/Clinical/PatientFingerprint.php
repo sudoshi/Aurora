@@ -5,6 +5,12 @@ namespace App\Models\Clinical;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string $encoder_version
+ * @property bool $genomic_available
+ * @property bool $volumetric_available
+ * @property bool $clinical_available
+ */
 class PatientFingerprint extends Model
 {
     protected $connection = 'pgsql';
@@ -31,6 +37,17 @@ class PatientFingerprint extends Model
     public function patient(): BelongsTo
     {
         return $this->belongsTo(ClinicalPatient::class, 'patient_id');
+    }
+
+    public function isUsable(): bool
+    {
+        return $this->available_dimension_count > 0 && self::supportsVersion($this->encoder_version);
+    }
+
+    public static function supportsVersion(?string $version): bool
+    {
+        return $version === 'structured-v2' || (! config('beta.synthetic')
+            && $version !== null && preg_match('/^(?:ollama|sapbert)-v2-[a-f0-9]{16}$/D', $version) === 1);
     }
 
     public function getDimensionMaskAttribute(): array

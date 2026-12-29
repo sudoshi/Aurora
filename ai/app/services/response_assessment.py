@@ -1,16 +1,17 @@
-"""Response assessment service implementing RECIST 1.1, Lugano, Deauville, and RANO criteria.
+"""Rule-based comparison of target lesion diameters between two imaging studies.
 
-Evaluates treatment response by comparing baseline and follow-up imaging measurements.
+Only the RECIST arithmetic is implemented. Anything the recorded measurements
+cannot support is reported as not evaluable (NE), without sums or percentages.
+No model is called. Keep in step with ImagingResponseAssessmentService.php.
 """
 
-import json
-from collections.abc import Callable
+from decimal import Decimal, InvalidOperation
 from enum import Enum
+from math import isfinite
 from typing import Any
 
-import httpx
-
-from app.config import settings
+Measurement = dict[str, Any]
+LesionKey = tuple[str, ...]
 
 
 class ResponseCategory(str, Enum):
@@ -21,198 +22,97 @@ class ResponseCategory(str, Enum):
     NE = "NE"  # Not Evaluable
 
 
-RESPONSE_ANALYSIS_PROMPT = """You are a radiology AI assistant performing treatment response assessment.
-
-Criteria: {criteria}
-Baseline measurements: {baseline}
-Current measurements: {current}
-Calculated percent change: {percent_change}%
-Preliminary category: {preliminary_category}
-
-Provide a detailed response assessment. Respond in JSON format:
-{{
-  "response_category": "CR/PR/SD/PD/NE",
-  "confidence": 0.0 to 1.0,
-  "reasoning": "explanation of response classification",
-  "clinical_notes": ["relevant observations"],
-  "recommendations": ["suggested next steps"]
-}}
-"""
+class InsufficientEvidence(ValueError):
+    """The recorded measurements do not support a comparison."""
 
 
-def _sum_diameters(measurements: list[dict[str, Any]]) -> float | None:
-    """Sum longest diameters of all target lesions."""
-    target = [m for m in measurements if m.get("target_lesion", False)]
-    if not target:
-        return None
-    return sum(float(m.get("value_numeric", 0)) for m in target)
+def _targets(measurements: list[Measurement]) -> list[Measurement]:
+    """Target lesions someone recorded. Model output is not evidence."""
+    return [
+        m
+        for m in measurements
+        if m.get("target_lesion") and m.get("source_type") != "ai_extraction"
+    ]
 
 
-def _assess_recist(
-    baseline_sum: float | None,
-    current_sum: float | None,
-    baseline_measurements: list[dict[str, Any]],
-    current_measurements: list[dict[str, Any]],
-) -> tuple[ResponseCategory, float | None]:
-    """Apply RECIST 1.1 criteria.
+def _text(value: Any) -> str:
+    return " ".join(str(value).lower().split()) if value is not None else ""
 
-    CR: Disappearance of all target lesions
-    PR: >= 30% decrease in sum of diameters from baseline
-    PD: >= 20% increase in sum of diameters + >= 5mm absolute increase
-    SD: Neither sufficient shrinkage for PR nor increase for PD
-    """
-    if baseline_sum is None or current_sum is None:
-        return ResponseCategory.NE, None
 
-    if baseline_sum == 0:
-        if current_sum == 0:
-            return ResponseCategory.CR, 0.0
-        return ResponseCategory.PD, None
+def _length(measurement: Measurement) -> Decimal:
+    if _text(measurement.get("unit")) != "mm":
+        raise InsufficientEvidence("A target lesion is not recorded in mm.")
+    if _text(measurement.get("measurement_type")) == "perpendicular_diameter":
+        raise InsufficientEvidence("A target lesion has no longest diameter.")
+    value = measurement.get("value_numeric")
+    try:
+        # Through text, so 9.8 is exactly 9.8 when compared with a threshold.
+        length = Decimal("NaN") if isinstance(value, bool) else Decimal(str(value))
+    except InvalidOperation:
+        length = Decimal("NaN")
+    if not length.is_finite() or length < 0 or not isfinite(float(length)):
+        raise InsufficientEvidence("A target lesion has no usable measurement.")
+    return length
 
-    percent_change = ((current_sum - baseline_sum) / baseline_sum) * 100.0
-    absolute_change = current_sum - baseline_sum
 
-    # Check for CR: all target lesions disappeared
-    current_targets = [m for m in current_measurements if m.get("target_lesion", False)]
-    all_disappeared = all(
-        float(m.get("value_numeric", 0)) == 0 for m in current_targets
+def _key(measurement: Measurement) -> LesionKey:
+    """What identifies a lesion: its number, otherwise how it was labelled."""
+    number = measurement.get("target_lesion_number")
+    if number is not None:
+        return ("number", _text(number))
+    kind = _text(measurement.get("measurement_type"))
+    name = _text(measurement.get("measurement_name"))
+    return (
+        "label",
+        kind,
+        "" if name == kind else name,  # the name defaults to the type
+        _text(measurement.get("body_site")),
+        _text(measurement.get("laterality")),
     )
-    if all_disappeared and len(current_targets) > 0:
-        return ResponseCategory.CR, percent_change
-
-    # PR: >= 30% decrease
-    if percent_change <= -30.0:
-        return ResponseCategory.PR, percent_change
-
-    # PD: >= 20% increase AND >= 5mm absolute increase
-    if percent_change >= 20.0 and absolute_change >= 5.0:
-        return ResponseCategory.PD, percent_change
-
-    # SD: between PR and PD
-    return ResponseCategory.SD, percent_change
 
 
-def _assess_lugano(
-    baseline_measurements: list[dict[str, Any]],
-    current_measurements: list[dict[str, Any]],
-) -> tuple[ResponseCategory, float | None]:
-    """Apply Lugano criteria for lymphoma response assessment.
-
-    Simplified implementation based on sum of product diameters (SPD).
-    """
-    baseline_sum = _sum_diameters(baseline_measurements)
-    current_sum = _sum_diameters(current_measurements)
-
-    if baseline_sum is None or current_sum is None:
-        return ResponseCategory.NE, None
-
-    if baseline_sum == 0:
-        return (
-            (ResponseCategory.CR, 0.0)
-            if current_sum == 0
-            else (ResponseCategory.PD, None)
+def _lesions(measurements: list[Measurement], study: str) -> dict[LesionKey, Any]:
+    targets = _targets(measurements)
+    if not targets:
+        raise InsufficientEvidence(f"The {study} study has no target lesions.")
+    lesions = {_key(m): m for m in targets}
+    if len(lesions) != len(targets):
+        raise InsufficientEvidence(
+            f"Target lesions in the {study} study cannot be told apart."
         )
-
-    percent_change = ((current_sum - baseline_sum) / baseline_sum) * 100.0
-
-    if percent_change <= -100.0:
-        return ResponseCategory.CR, percent_change
-    if percent_change <= -50.0:
-        return ResponseCategory.PR, percent_change
-    if percent_change >= 50.0:
-        return ResponseCategory.PD, percent_change
-
-    return ResponseCategory.SD, percent_change
+    return lesions
 
 
-def _assess_deauville(
-    baseline_measurements: list[dict[str, Any]],
-    current_measurements: list[dict[str, Any]],
-) -> tuple[ResponseCategory, float | None]:
-    """Apply Deauville 5-point scale (PET/CT) for lymphoma.
-
-    Simplified: uses measurement values as SUV proxy.
-    Scores 1-3 = CR/PR, 4-5 = SD/PD.
-    """
-    baseline_sum = _sum_diameters(baseline_measurements)
-    current_sum = _sum_diameters(current_measurements)
-
-    if baseline_sum is None or current_sum is None:
-        return ResponseCategory.NE, None
-
+def _comparable_sums(
+    baseline: list[Measurement], current: list[Measurement]
+) -> tuple[Decimal, Decimal]:
+    before, after = _lesions(baseline, "baseline"), _lesions(current, "current")
+    if before.keys() != after.keys():
+        raise InsufficientEvidence("The two studies do not list the same lesions.")
+    for key, lesion in before.items():
+        for field in ("body_site", "laterality"):
+            sites = _text(lesion.get(field)), _text(after[key].get(field))
+            if all(sites) and sites[0] != sites[1]:
+                raise InsufficientEvidence(
+                    "A lesion is recorded at different sites in the two studies."
+                )
+    baseline_sum = sum((_length(m) for m in before.values()), Decimal(0))
+    current_sum = sum((_length(m) for m in after.values()), Decimal(0))
     if baseline_sum == 0:
-        return (
-            (ResponseCategory.CR, 0.0)
-            if current_sum == 0
-            else (ResponseCategory.PD, None)
-        )
-
-    percent_change = ((current_sum - baseline_sum) / baseline_sum) * 100.0
-
-    if percent_change <= -75.0:
-        return ResponseCategory.CR, percent_change
-    if percent_change <= -25.0:
-        return ResponseCategory.PR, percent_change
-    if percent_change >= 25.0:
-        return ResponseCategory.PD, percent_change
-
-    return ResponseCategory.SD, percent_change
+        raise InsufficientEvidence("The baseline sum is zero.")
+    return baseline_sum, current_sum
 
 
-def _assess_rano(
-    baseline_measurements: list[dict[str, Any]],
-    current_measurements: list[dict[str, Any]],
-) -> tuple[ResponseCategory, float | None]:
-    """Apply RANO criteria for brain tumor response assessment.
-
-    Based on product of perpendicular diameters.
-    CR: complete disappearance of all enhancing measurable disease
-    PR: >= 50% decrease
-    PD: >= 25% increase
-    SD: between PR and PD
-    """
-    baseline_sum = _sum_diameters(baseline_measurements)
-    current_sum = _sum_diameters(current_measurements)
-
-    if baseline_sum is None or current_sum is None:
-        return ResponseCategory.NE, None
-
-    if baseline_sum == 0:
-        return (
-            (ResponseCategory.CR, 0.0)
-            if current_sum == 0
-            else (ResponseCategory.PD, None)
-        )
-
-    percent_change = ((current_sum - baseline_sum) / baseline_sum) * 100.0
-
-    current_targets = [m for m in current_measurements if m.get("target_lesion", False)]
-    all_disappeared = all(
-        float(m.get("value_numeric", 0)) == 0 for m in current_targets
-    )
-    if all_disappeared and len(current_targets) > 0:
-        return ResponseCategory.CR, percent_change
-
-    if percent_change <= -50.0:
-        return ResponseCategory.PR, percent_change
-    if percent_change >= 25.0:
-        return ResponseCategory.PD, percent_change
-
-    return ResponseCategory.SD, percent_change
-
-
-# RECIST is handled separately above (it takes precomputed sums + measurements),
-# so this map holds only the uniform 2-arg assessors dispatched by name.
-_Assessor = Callable[
-    [list[dict[str, Any]], list[dict[str, Any]]],
-    tuple["ResponseCategory", float | None],
-]
-
-CRITERIA_ASSESSORS: dict[str, _Assessor] = {
-    "lugano": _assess_lugano,
-    "deauville": _assess_deauville,
-    "rano": _assess_rano,
-}
+def _recist_category(baseline: Decimal, current: Decimal) -> ResponseCategory:
+    """Target lesion sums only, compared with baseline rather than the nadir."""
+    if current == 0:
+        return ResponseCategory.CR
+    if current * 10 <= baseline * 7:  # at least 30% smaller
+        return ResponseCategory.PR
+    # At least 20% and 5 mm larger
+    if current * 10 >= baseline * 12 and current - baseline >= 5:
+        return ResponseCategory.PD
+    return ResponseCategory.SD
 
 
 async def assess_response(
@@ -220,79 +120,52 @@ async def assess_response(
     baseline_study_id: int,
     current_study_id: int,
     criteria: str,
-    baseline_measurements: list[dict[str, Any]],
-    current_measurements: list[dict[str, Any]],
+    baseline_measurements: list[Measurement],
+    current_measurements: list[Measurement],
 ) -> dict[str, Any]:
-    """Assess treatment response comparing baseline and current studies."""
-    criteria_lower = criteria.lower().strip()
+    """Compare two studies, or say why they cannot be compared."""
+    category = ResponseCategory.NE
+    baseline_sum = current_sum = percent_change = None
 
-    baseline_sum = _sum_diameters(baseline_measurements)
-    current_sum = _sum_diameters(current_measurements)
-
-    if criteria_lower == "recist":
-        category, percent_change = _assess_recist(
-            baseline_sum, current_sum, baseline_measurements, current_measurements
-        )
-    elif criteria_lower in CRITERIA_ASSESSORS:
-        category, percent_change = CRITERIA_ASSESSORS[criteria_lower](
-            baseline_measurements, current_measurements
-        )
-    else:
-        category = ResponseCategory.NE
-        percent_change = None
-
-    # Build measurement comparison
-    comparison = {
-        "baseline_sum_diameters": baseline_sum,
-        "current_sum_diameters": current_sum,
-        "baseline_target_count": len(
-            [m for m in baseline_measurements if m.get("target_lesion")]
-        ),
-        "current_target_count": len(
-            [m for m in current_measurements if m.get("target_lesion")]
-        ),
-    }
-
-    # Attempt AI-enhanced analysis
-    ai_analysis = None
     try:
-        prompt = RESPONSE_ANALYSIS_PROMPT.format(
-            criteria=criteria,
-            baseline=json.dumps(baseline_measurements[:10]),
-            current=json.dumps(current_measurements[:10]),
-            percent_change=f"{percent_change:.1f}"
-            if percent_change is not None
-            else "N/A",
-            preliminary_category=category.value,
+        if _text(criteria) != "recist":
+            raise InsufficientEvidence("Only RECIST can be calculated.")
+        if baseline_measurements and current_measurements:
+            first = baseline_measurements[0]
+            last = current_measurements[0]
+            if "study_date" in first or "study_date" in last:
+                start, end = first.get("study_date"), last.get("study_date")
+                if not start or not end or end <= start:
+                    raise InsufficientEvidence(
+                        "The current study is not dated after the baseline."
+                    )
+        before, after = _comparable_sums(baseline_measurements, current_measurements)
+        change = float((after - before) / before * 100)
+        if not isfinite(change):
+            raise InsufficientEvidence("The change is too large to calculate.")
+        category = _recist_category(before, after)
+        baseline_sum, current_sum = float(before), float(after)
+        percent_change = round(change, 2)
+        rationale = (
+            "Target lesion sums compared with baseline. The nadir, other lesions "
+            "and new lesions are not assessed."
         )
-        async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
-            response = await client.post(
-                f"{settings.ollama_base_url}/api/generate",
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": prompt,
-                    "stream": False,
-                    "format": "json",
-                },
-            )
-            response.raise_for_status()
-            result = response.json()
-            ai_analysis = json.loads(result.get("response", "{}"))
-    except Exception:
-        ai_analysis = {
-            "reasoning": f"Assessment based on {criteria.upper()} criteria calculation.",
-            "confidence": 0.85 if category != ResponseCategory.NE else 0.0,
-        }
+    except InsufficientEvidence as reason:
+        rationale = f"Not evaluable: {reason}"
 
     return {
         "patient_id": patient_id,
         "baseline_study_id": baseline_study_id,
         "current_study_id": current_study_id,
-        "criteria": criteria.upper(),
+        "criteria": criteria.strip().upper(),
         "response_category": category.value,
-        "percent_change": round(percent_change, 2)
-        if percent_change is not None
-        else None,
-        "measurements_comparison": comparison,
-        "ai_analysis": ai_analysis,
+        "percent_change": percent_change,
+        "rationale": rationale,
+        "measurements_comparison": {
+            "baseline_sum_diameters": baseline_sum,
+            "current_sum_diameters": current_sum,
+            "baseline_target_count": len(_targets(baseline_measurements)),
+            "current_target_count": len(_targets(current_measurements)),
+        },
+        "ai_analysis": None,  # kept for API compatibility; never model-generated
     }

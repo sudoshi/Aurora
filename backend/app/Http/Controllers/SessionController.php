@@ -3,14 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\ApiResponse;
+use App\Models\ClinicalCase;
 use App\Models\Session;
 use App\Models\SessionCase;
 use App\Models\SessionParticipant;
+use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class SessionController extends Controller
 {
+    use AuthorizesRequests;
+
     /**
      * GET /api/sessions
      * List sessions (paginated, filterable by status/type, upcoming first).
@@ -24,7 +31,7 @@ class SessionController extends Controller
         ]);
 
         $query = Session::with(['creator:id,name'])
-            ->withCount(['sessionCases', 'participants'])
+            ->withCount(['sessionCases', 'participants' => fn ($query) => $query->whereNull('left_at')])
             ->when($request->input('status'), fn ($q, $status) => $q->where('status', $status))
             ->when($request->input('session_type'), fn ($q, $type) => $q->byType($type))
             ->orderByRaw("CASE WHEN status = 'live' THEN 0 WHEN status = 'scheduled' THEN 1 ELSE 2 END")
@@ -62,14 +69,24 @@ class SessionController extends Controller
     /**
      * GET /api/sessions/{session}
      */
-    public function show(Session $session): JsonResponse
+    public function show(Request $request, Session $session): JsonResponse
     {
         $session->load([
+            'sessionCases' => fn ($query) => $query->orderBy('order')->orderBy('id'),
             'sessionCases.clinicalCase',
             'sessionCases.presenter:id,name',
             'participants.user:id,name,email',
             'creator:id,name',
         ]);
+
+        // Joining a session is open to everyone, so it must not reveal case
+        // content: each case is shown only to users who may open that case.
+        $user = $request->user();
+        $session->sessionCases->each(function (SessionCase $sessionCase) use ($user): void {
+            if ($sessionCase->clinicalCase && $user->cannot('view', $sessionCase->clinicalCase)) {
+                $sessionCase->setRelation('clinicalCase', null);
+            }
+        });
 
         return ApiResponse::success($session, 'Session retrieved');
     }
@@ -79,6 +96,8 @@ class SessionController extends Controller
      */
     public function update(Request $request, Session $session): JsonResponse
     {
+        $this->authorize('manage', $session);
+
         $validated = $request->validate([
             'title' => 'sometimes|string|max:255',
             'description' => 'nullable|string',
@@ -100,6 +119,8 @@ class SessionController extends Controller
      */
     public function destroy(Session $session): JsonResponse
     {
+        $this->authorize('manage', $session);
+
         $session->delete();
 
         return ApiResponse::success(null, 'Session deleted');
@@ -110,16 +131,27 @@ class SessionController extends Controller
      */
     public function start(Session $session): JsonResponse
     {
-        if ($session->status !== 'scheduled') {
+        $this->authorize('manage', $session);
+
+        if (! Session::whereKey($session->id)->where('status', 'scheduled')->update([
+            'status' => 'live',
+            'started_at' => now(),
+        ])) {
             return ApiResponse::error('Only scheduled sessions can be started', 422);
         }
 
-        $session->update([
-            'status' => 'live',
-            'started_at' => now(),
-        ]);
+        return ApiResponse::success($session->refresh(), 'Session started');
+    }
 
-        return ApiResponse::success($session, 'Session started');
+    /** Cancel an upcoming session while preserving its agenda and history. */
+    public function cancel(Session $session): JsonResponse
+    {
+        $this->authorize('manage', $session);
+        if (! Session::whereKey($session->id)->where('status', 'scheduled')->update(['status' => 'cancelled'])) {
+            return ApiResponse::error('Only scheduled sessions can be cancelled', 422);
+        }
+
+        return ApiResponse::success($session->refresh(), 'Session cancelled');
     }
 
     /**
@@ -127,16 +159,43 @@ class SessionController extends Controller
      */
     public function end(Session $session): JsonResponse
     {
-        if ($session->status !== 'live') {
+        $this->authorize('manage', $session);
+
+        if (! Session::whereKey($session->id)->where('status', 'live')->update([
+            'status' => 'completed',
+            'ended_at' => now(),
+        ])) {
             return ApiResponse::error('Only live sessions can be ended', 422);
         }
 
-        $session->update([
-            'status' => 'completed',
-            'ended_at' => now(),
-        ]);
+        return ApiResponse::success($session->refresh(), 'Session ended');
+    }
 
-        return ApiResponse::success($session, 'Session ended');
+    /** Replace the order atomically using clinical case IDs, not agenda row IDs. */
+    public function reorderCases(Request $request, Session $session): JsonResponse
+    {
+        $this->authorize('manage', $session);
+        $input = $request->validate([
+            'case_ids' => ['required', 'array', 'list', 'max:500'],
+            'case_ids.*' => ['required', 'integer', 'min:1', 'distinct'],
+        ]);
+        $ordered = array_map('intval', $input['case_ids']);
+
+        return DB::transaction(function () use ($session, $ordered) {
+            $current = Session::lockForUpdate()->findOrFail($session->id);
+            if (! in_array($current->status, ['scheduled', 'live'], true)) {
+                return ApiResponse::error('The session agenda is closed.', 422);
+            }
+            $rows = $current->sessionCases()->lockForUpdate()->get()->keyBy('case_id');
+            if ($rows->count() !== count($ordered) || array_diff($ordered, $rows->keys()->all())) {
+                return ApiResponse::error('Provide each case from the current agenda exactly once.', 422);
+            }
+            foreach ($ordered as $offset => $id) {
+                $rows->get($id)->update(['order' => $offset + 1]);
+            }
+
+            return ApiResponse::success(['case_ids' => $ordered], 'Session agenda reordered');
+        });
     }
 
     /**
@@ -144,12 +203,18 @@ class SessionController extends Controller
      */
     public function addCase(Request $request, Session $session): JsonResponse
     {
+        if (! in_array($session->status, ['scheduled', 'live'], true)) {
+            return ApiResponse::error('The session agenda is closed.', 422);
+        }
         $validated = $request->validate([
             'case_id' => 'required|integer|exists:app.cases,id',
             'order' => 'sometimes|integer|min:0',
             'presenter_id' => 'nullable|integer|exists:app.users,id',
             'time_allotted_minutes' => 'sometimes|integer|min:1|max:120',
         ]);
+
+        // Any clinician may submit a case to a session, but only one they can open.
+        $this->authorize('view', ClinicalCase::findOrFail($validated['case_id']));
 
         $validated['session_id'] = $session->id;
 
@@ -172,9 +237,14 @@ class SessionController extends Controller
      */
     public function updateCase(Request $request, Session $session, SessionCase $sessionCase): JsonResponse
     {
+        if (! in_array($session->status, ['scheduled', 'live'], true)) {
+            return ApiResponse::error('The session agenda is closed.', 422);
+        }
         if ($sessionCase->session_id !== $session->id) {
             return ApiResponse::error('Session case does not belong to this session', 404);
         }
+
+        $this->authorize('manage', $session);
 
         $validated = $request->validate([
             'order' => 'sometimes|integer|min:0',
@@ -191,10 +261,20 @@ class SessionController extends Controller
     /**
      * DELETE /api/sessions/{session}/cases/{sessionCase}
      */
-    public function removeCase(Session $session, SessionCase $sessionCase): JsonResponse
+    public function removeCase(Request $request, Session $session, SessionCase $sessionCase): JsonResponse
     {
+        if (! in_array($session->status, ['scheduled', 'live'], true)) {
+            return ApiResponse::error('The session agenda is closed.', 422);
+        }
         if ($sessionCase->session_id !== $session->id) {
             return ApiResponse::error('Session case does not belong to this session', 404);
+        }
+
+        // The session's manager, or anyone who may open the case, can withdraw it.
+        $user = $request->user();
+        $canWithdraw = $sessionCase->clinicalCase && $user->can('view', $sessionCase->clinicalCase);
+        if (! $canWithdraw) {
+            $this->authorize('manage', $session);
         }
 
         $sessionCase->delete();
@@ -202,35 +282,66 @@ class SessionController extends Controller
         return ApiResponse::success(null, 'Case removed from session');
     }
 
-    /**
-     * POST /api/sessions/{session}/join
-     */
+    /** Invite an active user. Invitation is distinct from recorded attendance. */
+    public function invite(Request $request, Session $session): JsonResponse
+    {
+        $this->authorize('manage', $session);
+        $input = $request->validate([
+            'user_id' => ['required', 'integer', Rule::exists(User::class, 'id')->where('is_active', true)],
+            'role' => 'required|string|in:moderator,presenter,reviewer,observer',
+        ]);
+
+        return $this->enroll($session, (int) $input['user_id'], $input['role'], false);
+    }
+
+    /** Remove an invitation or end attendance. Keep the participation record. */
+    public function removeParticipant(Session $session, int $userId): JsonResponse
+    {
+        $this->authorize('manage', $session);
+        if (! in_array($session->status, ['scheduled', 'live'], true)) {
+            return ApiResponse::error('The session is closed.', 422);
+        }
+        if (! $session->participants()->where('user_id', $userId)->whereNull('left_at')->update(['left_at' => now()])) {
+            return ApiResponse::error('Participant not found in this session.', 404);
+        }
+
+        return ApiResponse::success(null, 'Participant removed');
+    }
+
+    /** Join, accept an invitation or return after leaving. */
     public function join(Request $request, Session $session): JsonResponse
     {
         $validated = $request->validate([
             'role' => 'sometimes|string|in:moderator,presenter,reviewer,observer',
         ]);
 
-        $userId = $request->user()->id;
+        return $this->enroll($session, $request->user()->id, $validated['role'] ?? 'observer', true);
+    }
 
-        $existing = SessionParticipant::where('session_id', $session->id)
-            ->where('user_id', $userId)
-            ->first();
+    private function enroll(Session $session, int $userId, string $role, bool $attending): JsonResponse
+    {
+        return DB::transaction(function () use ($session, $userId, $role, $attending) {
+            $current = Session::lockForUpdate()->findOrFail($session->id);
+            if (! in_array($current->status, ['scheduled', 'live'], true)) {
+                return ApiResponse::error('The session is closed.', 422);
+            }
 
-        if ($existing) {
-            return ApiResponse::error('Already joined this session', 422);
-        }
+            $participant = SessionParticipant::firstOrNew(['session_id' => $current->id, 'user_id' => $userId]);
+            if ($participant->exists && $participant->left_at === null) {
+                if (! $attending || $participant->joined_at !== null) {
+                    return ApiResponse::error('Already part of this session.', 422);
+                }
+                $role = $participant->role;
+            }
+            $participant->fill([
+                'role' => $role,
+                'joined_at' => $attending ? now() : null,
+                'left_at' => null,
+            ])->save();
+            $participant->load('user:id,name,email');
 
-        $participant = SessionParticipant::create([
-            'session_id' => $session->id,
-            'user_id' => $userId,
-            'role' => $validated['role'] ?? 'observer',
-            'joined_at' => now(),
-        ]);
-
-        $participant->load('user:id,name,email');
-
-        return ApiResponse::success($participant, 'Joined session', 201);
+            return ApiResponse::success($participant, $attending ? 'Joined session' : 'Participant invited', 201);
+        });
     }
 
     /**
@@ -240,6 +351,7 @@ class SessionController extends Controller
     {
         $participant = SessionParticipant::where('session_id', $session->id)
             ->where('user_id', $request->user()->id)
+            ->whereNull('left_at')
             ->first();
 
         if (! $participant) {

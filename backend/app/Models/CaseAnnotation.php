@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Clinical\ClinicalPatient;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -36,7 +37,7 @@ class CaseAnnotation extends Model
 
     public function patient(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Clinical\ClinicalPatient::class, 'patient_id');
+        return $this->belongsTo(ClinicalPatient::class, 'patient_id');
     }
 
     public function user(): BelongsTo

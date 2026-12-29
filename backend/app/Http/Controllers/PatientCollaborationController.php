@@ -13,9 +13,11 @@ class PatientCollaborationController extends Controller
     {
         $patientModel = ClinicalPatient::findOrFail($patient);
         $domain = $request->get('domain');
+        $user = $request->user();
 
         // Discussions for this patient
         $discussionsQuery = $patientModel->discussions()
+            ->visibleTo($user)
             ->with(['user:id,name,avatar'])
             ->orderByDesc('created_at')
             ->limit(10);
@@ -35,6 +37,7 @@ class PatientCollaborationController extends Controller
 
         // Follow-ups from decisions
         $followUpsQuery = $patientModel->followUps()
+            ->visibleTo($user)
             ->with(['assignee:id,name', 'decision:id,recommendation'])
             ->whereIn('status', ['pending', 'in_progress'])
             ->orderByDesc('created_at')
@@ -52,6 +55,7 @@ class PatientCollaborationController extends Controller
 
         // Decisions
         $decisionsQuery = $patientModel->decisions()
+            ->visibleTo($user)
             ->with(['proposer:id,name', 'votes:id,decision_id,user_id,vote', 'clinicalCase:id,title'])
             ->orderByDesc('created_at')
             ->limit(10);
@@ -65,11 +69,13 @@ class PatientCollaborationController extends Controller
         ]);
     }
 
-    public function decisions(int $patient): JsonResponse
+    public function decisions(Request $request, int $patient): JsonResponse
     {
         $patientModel = ClinicalPatient::findOrFail($patient);
+        $user = $request->user();
 
         $decisions = $patientModel->decisions()
+            ->visibleTo($user)
             ->with(['proposer:id,name', 'votes', 'followUps', 'clinicalCase:id,title', 'session:id,title'])
             ->orderByDesc('created_at')
             ->get();

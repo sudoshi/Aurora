@@ -1,6 +1,14 @@
 // ---------------------------------------------------------------------------
 // Decision Support Types — Aurora Copilot
+// Aligned with ai/app/models/decision_support.py & ai/app/routers/decision_support.py
 // ---------------------------------------------------------------------------
+
+export interface AdvisoryEnvelope {
+  error?: string | null;
+  evidence_grade?: string;
+  disclaimer?: string;
+  ai_status?: "ok" | "degraded";
+}
 
 export interface TrialSuggestion {
   trial_type: string;
@@ -10,9 +18,9 @@ export interface TrialSuggestion {
   confidence: "high" | "medium" | "low";
 }
 
-export interface TrialMatchResponse {
+export interface TrialMatchResponse extends AdvisoryEnvelope {
   patient_id: number;
-  trials: TrialSuggestion[];
+  suggestions: TrialSuggestion[];
 }
 
 export interface ConcordanceResult {
@@ -24,6 +32,10 @@ export interface ConcordanceResult {
   confidence: "high" | "medium" | "low";
 }
 
+export interface GuidelineCheckResponse extends AdvisoryEnvelope {
+  result: ConcordanceResult | null;
+}
+
 export interface DrugInteraction {
   drug_a: string;
   drug_b: string;
@@ -33,9 +45,7 @@ export interface DrugInteraction {
   recommendation: string;
 }
 
-export interface DrugInteractionResponse {
-  medications: string[];
-  proposed_medication: string | null;
+export interface DrugInteractionResponse extends AdvisoryEnvelope {
   interactions: DrugInteraction[];
 }
 
@@ -47,6 +57,11 @@ export interface VariantInterpretation {
   actionable: boolean;
   targeted_therapies: string[];
   clinical_trials: string[];
+  references?: string[];
+}
+
+export interface VariantInterpretResponse extends AdvisoryEnvelope {
+  interpretation: VariantInterpretation | null;
 }
 
 export interface PrognosticScore {
@@ -54,10 +69,10 @@ export interface PrognosticScore {
   value: number;
   interpretation: string;
   category: "low_risk" | "intermediate" | "high_risk";
+  components?: Record<string, number | string>;
 }
 
-export interface PrognosticResponse {
-  patient_id: number;
+export interface PrognosticResponse extends AdvisoryEnvelope {
   scores: PrognosticScore[];
 }
 

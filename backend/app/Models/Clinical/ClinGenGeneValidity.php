@@ -2,6 +2,7 @@
 
 namespace App\Models\Clinical;
 
+use Database\Factories\Clinical\ClinGenGeneValidityFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,7 +14,7 @@ class ClinGenGeneValidity extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\ClinGenGeneValidityFactory::new();
+        return ClinGenGeneValidityFactory::new();
     }
 
     protected $fillable = [

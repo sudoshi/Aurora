@@ -3,6 +3,7 @@
 namespace App\Models\Clinical;
 
 use App\Models\User;
+use Database\Factories\Clinical\ImagingCriteriaFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,7 +18,7 @@ class ImagingCriteria extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\ImagingCriteriaFactory::new();
+        return ImagingCriteriaFactory::new();
     }
 
     protected $fillable = [

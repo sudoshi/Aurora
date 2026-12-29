@@ -41,10 +41,14 @@ export function MessageActionMenu({
   return (
     <div ref={menuRef} className="relative">
       <button
+        type="button"
+        aria-label="Message actions"
+        aria-expanded={open}
+        aria-haspopup="menu"
         onClick={() => setOpen(!open)}
-        className="rounded-md p-1 text-muted-foreground/60 hover:bg-white/[0.06] hover:text-foreground transition-all"
+        className="rounded-md p-1 text-muted-foreground hover:bg-white/[0.06] hover:text-foreground transition-all"
       >
-        <MoreHorizontal className="h-4 w-4" />
+        <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
       </button>
 
       {open && (

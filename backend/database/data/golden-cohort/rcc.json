@@ -41,8 +41,8 @@
         "study_uid": "1.2.840.GC-RCC-01.1",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-02-15", "description": "Baseline CT abdomen pelvis with contrast"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 65.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-15"},
-          {"measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-15"}
+          {"source_id": "1.2.840.GC-RCC-01.1.M1", "measurement_type": "RECIST", "value_numeric": 65.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-02-15"},
+          {"source_id": "1.2.840.GC-RCC-01.1.M2", "measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-02-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-01.S1", "algorithm": "manual", "label": "renal_mass", "volume_mm3": 95000.0},
@@ -53,7 +53,7 @@
         "study_uid": "1.2.840.GC-RCC-01.2",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-07-10", "description": "Post-nephrectomy restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-10"}
+          {"source_id": "1.2.840.GC-RCC-01.2.M1", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-07-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-01.S3", "algorithm": "AI_v2", "label": "retroperitoneal_node", "volume_mm3": 3200.0}
@@ -63,7 +63,7 @@
         "study_uid": "1.2.840.GC-RCC-01.3",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-11-20", "description": "Second restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-11-20"}
+          {"source_id": "1.2.840.GC-RCC-01.3.M1", "measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-11-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-01.S4", "algorithm": "AI_v2", "label": "retroperitoneal_node", "volume_mm3": 0.0}
@@ -73,7 +73,7 @@
         "study_uid": "1.2.840.GC-RCC-01.4",
         "study": {"modality": "CT", "body_part": "chest", "study_date": "2026-02-10", "description": "Chest CT confirming no pulmonary metastases"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": false, "measured_at": "2026-02-10"}
+          {"source_id": "1.2.840.GC-RCC-01.4.M1", "measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": false, "measured_at": "2026-02-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-01.S5", "algorithm": "AI_v2", "label": "lung_surveillance", "volume_mm3": 0.0}
@@ -155,9 +155,9 @@
         "study_uid": "1.2.840.GC-RCC-02.1",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-03-05", "description": "Baseline CT chest abdomen pelvis"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 72.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-05"},
-          {"measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-05"},
-          {"measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-05"}
+          {"source_id": "1.2.840.GC-RCC-02.1.M1", "measurement_type": "RECIST", "value_numeric": 72.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-03-05"},
+          {"source_id": "1.2.840.GC-RCC-02.1.M2", "measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-03-05"},
+          {"source_id": "1.2.840.GC-RCC-02.1.M3", "measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-03-05"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-02.S1", "algorithm": "manual", "label": "renal_mass", "volume_mm3": 120000.0},
@@ -169,9 +169,9 @@
         "study_uid": "1.2.840.GC-RCC-02.2",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-07-20", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 72.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-20"},
-          {"measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-20"},
-          {"measurement_type": "RECIST", "value_numeric": 7.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-20"}
+          {"source_id": "1.2.840.GC-RCC-02.2.M1", "measurement_type": "RECIST", "value_numeric": 72.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-07-20"},
+          {"source_id": "1.2.840.GC-RCC-02.2.M2", "measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-07-20"},
+          {"source_id": "1.2.840.GC-RCC-02.2.M3", "measurement_type": "RECIST", "value_numeric": 7.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-07-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-02.S4", "algorithm": "AI_v2", "label": "renal_mass", "volume_mm3": 110000.0},
@@ -183,8 +183,8 @@
         "study_uid": "1.2.840.GC-RCC-02.3",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-11-15", "description": "Second restaging CT showing PR"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 55.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-11-15"},
-          {"measurement_type": "RECIST", "value_numeric": 6.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-11-15"}
+          {"source_id": "1.2.840.GC-RCC-02.3.M1", "measurement_type": "RECIST", "value_numeric": 55.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-11-15"},
+          {"source_id": "1.2.840.GC-RCC-02.3.M2", "measurement_type": "RECIST", "value_numeric": 6.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-11-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-02.S7", "algorithm": "AI_v2", "label": "renal_mass", "volume_mm3": 72000.0},
@@ -264,8 +264,8 @@
         "study_uid": "1.2.840.GC-RCC-03.1",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-04-10", "description": "Baseline CT abdomen pelvis with contrast"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 58.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-04-10"},
-          {"measurement_type": "RECIST", "value_numeric": 22.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-04-10"}
+          {"source_id": "1.2.840.GC-RCC-03.1.M1", "measurement_type": "RECIST", "value_numeric": 58.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-04-10"},
+          {"source_id": "1.2.840.GC-RCC-03.1.M2", "measurement_type": "RECIST", "value_numeric": 22.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-04-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-03.S1", "algorithm": "manual", "label": "renal_mass", "volume_mm3": 68000.0},
@@ -276,8 +276,8 @@
         "study_uid": "1.2.840.GC-RCC-03.2",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-08-20", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 55.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-20"},
-          {"measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-20"}
+          {"source_id": "1.2.840.GC-RCC-03.2.M1", "measurement_type": "RECIST", "value_numeric": 55.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-08-20"},
+          {"source_id": "1.2.840.GC-RCC-03.2.M2", "measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-08-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-03.S3", "algorithm": "AI_v2", "label": "renal_mass", "volume_mm3": 62000.0},
@@ -288,7 +288,7 @@
         "study_uid": "1.2.840.GC-RCC-03.3",
         "study": {"modality": "MRI", "body_part": "spine", "study_date": "2025-04-15", "description": "Spine MRI for bone metastasis evaluation"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-04-15"}
+          {"source_id": "1.2.840.GC-RCC-03.3.M1", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-04-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-03.S5", "algorithm": "manual", "label": "L3_vertebral_metastasis", "volume_mm3": 2800.0}
@@ -369,8 +369,8 @@
         "study_uid": "1.2.840.GC-RCC-04.1",
         "study": {"modality": "CT", "body_part": "abdomen", "study_date": "2024-12-10", "description": "Baseline CT showing metastatic RCC"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 45.0, "unit": "mm", "target_lesion": true, "measured_at": "2024-12-10"},
-          {"measurement_type": "RECIST", "value_numeric": 30.0, "unit": "mm", "target_lesion": true, "measured_at": "2024-12-10"}
+          {"source_id": "1.2.840.GC-RCC-04.1.M1", "measurement_type": "RECIST", "value_numeric": 45.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2024-12-10"},
+          {"source_id": "1.2.840.GC-RCC-04.1.M2", "measurement_type": "RECIST", "value_numeric": 30.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2024-12-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-04.S1", "algorithm": "manual", "label": "liver_metastasis_1", "volume_mm3": 35000.0},
@@ -381,9 +381,9 @@
         "study_uid": "1.2.840.GC-RCC-04.2",
         "study": {"modality": "CT", "body_part": "abdomen", "study_date": "2025-05-20", "description": "CT showing PD on sunitinib"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 58.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-05-20"},
-          {"measurement_type": "RECIST", "value_numeric": 40.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-05-20"},
-          {"measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-05-20"}
+          {"source_id": "1.2.840.GC-RCC-04.2.M1", "measurement_type": "RECIST", "value_numeric": 58.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-05-20"},
+          {"source_id": "1.2.840.GC-RCC-04.2.M2", "measurement_type": "RECIST", "value_numeric": 40.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-05-20"},
+          {"source_id": "1.2.840.GC-RCC-04.2.M3", "measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-05-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-04.S3", "algorithm": "AI_v2", "label": "liver_metastasis_1", "volume_mm3": 55000.0},
@@ -395,9 +395,9 @@
         "study_uid": "1.2.840.GC-RCC-04.3",
         "study": {"modality": "CT", "body_part": "abdomen", "study_date": "2025-09-10", "description": "CT on everolimus showing continued PD"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 65.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-09-10"},
-          {"measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-09-10"},
-          {"measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-09-10"}
+          {"source_id": "1.2.840.GC-RCC-04.3.M1", "measurement_type": "RECIST", "value_numeric": 65.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-09-10"},
+          {"source_id": "1.2.840.GC-RCC-04.3.M2", "measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-09-10"},
+          {"source_id": "1.2.840.GC-RCC-04.3.M3", "measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-09-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-04.S6", "algorithm": "AI_v2", "label": "liver_metastasis_1", "volume_mm3": 72000.0},
@@ -475,9 +475,9 @@
         "study_uid": "1.2.840.GC-RCC-05.1",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-03-20", "description": "Baseline CT chest abdomen pelvis"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 50.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-20"},
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-20"},
-          {"measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-20"}
+          {"source_id": "1.2.840.GC-RCC-05.1.M1", "measurement_type": "RECIST", "value_numeric": 50.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-03-20"},
+          {"source_id": "1.2.840.GC-RCC-05.1.M2", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-03-20"},
+          {"source_id": "1.2.840.GC-RCC-05.1.M3", "measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-03-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-05.S1", "algorithm": "manual", "label": "renal_mass", "volume_mm3": 45000.0},
@@ -489,9 +489,9 @@
         "study_uid": "1.2.840.GC-RCC-05.2",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-07-25", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-25"},
-          {"measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-25"},
-          {"measurement_type": "RECIST", "value_numeric": 5.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-25"}
+          {"source_id": "1.2.840.GC-RCC-05.2.M1", "measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-07-25"},
+          {"source_id": "1.2.840.GC-RCC-05.2.M2", "measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-07-25"},
+          {"source_id": "1.2.840.GC-RCC-05.2.M3", "measurement_type": "RECIST", "value_numeric": 5.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-07-25"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-05.S4", "algorithm": "AI_v2", "label": "renal_mass", "volume_mm3": 22000.0},
@@ -503,8 +503,8 @@
         "study_uid": "1.2.840.GC-RCC-05.3",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-11-30", "description": "Second restaging CT confirming PR"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-11-30"},
-          {"measurement_type": "RECIST", "value_numeric": 5.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-11-30"}
+          {"source_id": "1.2.840.GC-RCC-05.3.M1", "measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-11-30"},
+          {"source_id": "1.2.840.GC-RCC-05.3.M2", "measurement_type": "RECIST", "value_numeric": 5.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-11-30"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-RCC-05.S7", "algorithm": "AI_v2", "label": "renal_mass", "volume_mm3": 14500.0},

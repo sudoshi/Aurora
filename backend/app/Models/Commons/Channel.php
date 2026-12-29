@@ -3,6 +3,7 @@
 namespace App\Models\Commons;
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -30,6 +31,19 @@ class Channel extends Model
         return [
             'archived_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Channels the user may read — the query form of ChannelPolicy::view.
+     *
+     * @param  Builder<Channel>  $query
+     * @return Builder<Channel>
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $query->where(fn (Builder $q) => $q
+            ->where('visibility', 'public')
+            ->orWhereHas('members', fn (Builder $m) => $m->where('user_id', $user->id)));
     }
 
     /** @return BelongsTo<User, $this> */

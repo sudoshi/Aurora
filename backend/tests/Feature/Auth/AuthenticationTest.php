@@ -1,21 +1,24 @@
 <?php
 
 use App\Models\User;
+use Database\Seeders\SuperuserSeeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 beforeEach(function () {
     // Run the seeder synchronously. A PendingCommand from $this->artisan(...)
     // in beforeEach is not guaranteed to execute before the test body here,
     // which left the superuser unseeded; call the seeder directly instead.
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    config(['beta.admin_password' => Str::random(32)]);
+    app(SuperuserSeeder::class)->run();
 });
 
 describe('POST /api/auth/login', function () {
     it('superuser can login', function () {
         $response = $this->postJson('/api/auth/login', [
             'email' => 'admin@acumenus.net',
-            'password' => 'superuser',
+            'password' => config('beta.admin_password'),
         ]);
 
         $response->assertStatus(200)

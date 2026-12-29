@@ -8,9 +8,11 @@ use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SystemHealthController;
 use App\Http\Controllers\Admin\UserAuditController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\AiDecisionController;
 use App\Http\Controllers\AiProxyController;
 use App\Http\Controllers\Auth\OidcController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Beacon\BeaconController;
 use App\Http\Controllers\CaseAnnotationController;
 use App\Http\Controllers\CaseController;
 use App\Http\Controllers\CaseDiscussionController;
@@ -31,16 +33,33 @@ use App\Http\Controllers\Commons\ReviewRequestController;
 use App\Http\Controllers\Commons\WikiController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DecisionController;
+use App\Http\Controllers\DiagnosticOdysseyController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FingerprintController;
+use App\Http\Controllers\GenomicAnalysisController;
 use App\Http\Controllers\GenomicsController;
+use App\Http\Controllers\HealthController;
+use App\Http\Controllers\HpoTermController;
 use App\Http\Controllers\ImagingController;
+use App\Http\Controllers\ImagingViewerController;
+use App\Http\Controllers\MetricsController;
+use App\Http\Controllers\Mme\MatchController;
+use App\Http\Controllers\Mme\MmeSearchController;
 use App\Http\Controllers\PatientCollaborationController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\PatientEventController;
 use App\Http\Controllers\PatientFlagController;
 use App\Http\Controllers\PatientTaskController;
+use App\Http\Controllers\PhenotypeFeatureController;
 use App\Http\Controllers\RadiogenomicsController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\UserSettingsController;
+use App\Http\Controllers\VariantClassificationController;
+use App\Http\Controllers\VariantReanalysisController;
+use App\Http\Middleware\RequireAssignedAccount;
+use App\Http\Middleware\RequireConnectedMode;
+use App\Http\Middleware\RequireDiscoveryEnabled;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -50,101 +69,125 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Health checks (public) — liveness + dependency readiness.
-Route::get('/health', [\App\Http\Controllers\HealthController::class, 'live']);
-Route::get('/health/ready', [\App\Http\Controllers\HealthController::class, 'ready']);
+Route::get('/health', [HealthController::class, 'live']);
+Route::get('/health/ready', [HealthController::class, 'ready']);
 
-// Prometheus metrics (public — NOT behind sanctum; scrapers send a token, not a
-// session). Optional bearer-token gate enforced in the controller via
-// config('services.metrics.token'). Throttled so it can't be hammered.
-Route::get('/metrics', [\App\Http\Controllers\MetricsController::class, 'index'])
+// The metrics controller uses an independent scraper token. Only local and
+// testing environments allow an unconfigured scraper.
+Route::get('/metrics', [MetricsController::class, 'index'])
     ->middleware('throttle:60,1');
 
 // MME (MatchMaker Exchange) — public inbound endpoint, peer-token authenticated
-Route::post('/mme/v1/match', [\App\Http\Controllers\Mme\MatchController::class, 'match'])->middleware('mme.peer');
+Route::post('/mme/v1/match', [MatchController::class, 'match'])
+    ->middleware([RequireDiscoveryEnabled::class.':mme', 'mme.peer']);
 
 // Beacon v2 — GA4GH public discovery endpoints (no auth required)
-Route::prefix('beacon')->group(function () {
-    Route::get('/', [\App\Http\Controllers\Beacon\BeaconController::class, 'index']);
-    Route::get('/info', [\App\Http\Controllers\Beacon\BeaconController::class, 'info']);
-    Route::get('/service-info', [\App\Http\Controllers\Beacon\BeaconController::class, 'serviceInfo']);
-    Route::get('/configuration', [\App\Http\Controllers\Beacon\BeaconController::class, 'configuration']);
-    Route::get('/map', [\App\Http\Controllers\Beacon\BeaconController::class, 'map']);
-    Route::get('/entry_types', [\App\Http\Controllers\Beacon\BeaconController::class, 'entryTypes']);
-    Route::get('/filtering_terms', [\App\Http\Controllers\Beacon\BeaconController::class, 'filteringTerms']);
-    Route::get('/g_variants', [\App\Http\Controllers\Beacon\BeaconController::class, 'gVariants'])->middleware('throttle:60,1');
+Route::prefix('beacon')->middleware(RequireDiscoveryEnabled::class.':beacon')->group(function () {
+    Route::get('/', [BeaconController::class, 'index']);
+    Route::get('/info', [BeaconController::class, 'info']);
+    Route::get('/service-info', [BeaconController::class, 'serviceInfo']);
+    Route::get('/configuration', [BeaconController::class, 'configuration']);
+    Route::get('/map', [BeaconController::class, 'map']);
+    Route::get('/entry_types', [BeaconController::class, 'entryTypes']);
+    Route::get('/filtering_terms', [BeaconController::class, 'filteringTerms']);
+    Route::get('/g_variants', [BeaconController::class, 'gVariants'])->middleware('throttle:60,1');
 });
 
 // Auth (public — tightly throttled)
-Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:3,1');
+Route::post('/auth/register', [AuthController::class, 'register'])->middleware([RequireConnectedMode::class, 'throttle:3,1']);
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::get('/auth/providers', [OidcController::class, 'providers']);
-Route::get('/auth/oidc/redirect', [OidcController::class, 'redirect'])->middleware('throttle:20,1');
-Route::get('/auth/oidc/callback', [OidcController::class, 'callback'])->middleware('throttle:20,1');
-Route::post('/auth/oidc/exchange', [OidcController::class, 'exchange'])->middleware('throttle:20,1');
+Route::get('/auth/oidc/redirect', [OidcController::class, 'redirect'])->middleware([RequireConnectedMode::class, 'throttle:20,1']);
+Route::get('/auth/oidc/callback', [OidcController::class, 'callback'])->middleware([RequireConnectedMode::class, 'throttle:20,1']);
+Route::post('/auth/oidc/exchange', [OidcController::class, 'exchange'])->middleware([RequireConnectedMode::class, 'throttle:20,1']);
+
+// Nginx checks a short-lived, study-scoped viewer grant for every image.
+// Each series can require hundreds of requests. The controller audits grants.
+Route::middleware('throttle:6000,1')
+    ->get('/imaging/viewer-authorization/{studyUid}', [ImagingViewerController::class, 'authorizeStudy'])
+    ->where('studyUid', '[0-9.]+');
 
 // Auth (protected)
-Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'])->group(function () {
+    Route::post('/imaging/viewer-session', [ImagingViewerController::class, 'store'])->middleware('audit.phi:imaging');
     Route::get('/auth/user', [AuthController::class, 'user']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::post('/auth/change-password', [AuthController::class, 'changePassword']);
 
+    Route::prefix('user')->controller(UserSettingsController::class)->group(function () {
+        Route::put('/profile', 'updateProfile');
+        Route::post('/avatar', 'uploadAvatar')->middleware('throttle:10,1');
+        Route::delete('/avatar', 'removeAvatar');
+        Route::get('/notification-preferences', 'preferences');
+        Route::put('/notification-preferences', 'updatePreferences');
+    });
+
     // Dashboard
-    Route::get('/dashboard/stats', [DashboardController::class, 'stats']);
+    Route::get('/search', [SearchController::class, 'index'])->middleware('audit.phi:search');
+    Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->middleware('audit.phi:dashboard');
 
     // AI Service Proxy (forwards to FastAPI — rate limited: 30/min)
-    Route::prefix('ai')->middleware('throttle:30,1')->group(function () {
-        Route::post('{path}', [AiProxyController::class, 'proxy'])->where('path', '.*');
-        Route::get('{path}', [AiProxyController::class, 'proxyGet'])->where('path', '.*');
+    Route::prefix('ai')->middleware('throttle:30,1')->middleware('audit.phi:ai')->group(function () {
+        Route::post('{path}', [AiProxyController::class, 'proxy'])->where('path', '[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*');
+        Route::get('{path}', [AiProxyController::class, 'proxyGet'])->where('path', '[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*');
     });
 
     // Abby AI (conversation CRUD — handled by Laravel directly)
-    Route::prefix('abby')->group(function () {
+    Route::prefix('abby')->middleware('audit.phi:abby')->group(function () {
         Route::get('/conversations', [AbbyController::class, 'conversations']);
         Route::post('/conversations', [AbbyController::class, 'createConversation']);
         Route::get('/conversations/{id}', [AbbyController::class, 'showConversation']);
         Route::delete('/conversations/{id}', [AbbyController::class, 'deleteConversation']);
-        Route::post('/chat', [AbbyController::class, 'chat']);
+        Route::post('/chat', [AbbyController::class, 'chat'])->middleware('throttle:30,1');
+        Route::get('/profile', [AbbyController::class, 'profile']);
+        Route::put('/profile', [AbbyController::class, 'updateProfile']);
+        Route::post('/profile/reset', [AbbyController::class, 'resetProfile']);
         Route::post('/conversations/{id}/title', [AbbyController::class, 'generateTitle']);
     });
 
     // Patient Flags
-    Route::get('/patients/{patient}/flags', [PatientFlagController::class, 'index']);
-    Route::post('/patients/{patient}/flags', [PatientFlagController::class, 'store']);
-    Route::patch('/flags/{flag}', [PatientFlagController::class, 'update']);
-    Route::delete('/flags/{flag}', [PatientFlagController::class, 'destroy']);
+    Route::middleware('audit.phi:patients')->group(function () {
+        Route::get('/patients/{patient}/flags', [PatientFlagController::class, 'index']);
+        Route::post('/patients/{patient}/flags', [PatientFlagController::class, 'store']);
+        Route::patch('/flags/{flag}', [PatientFlagController::class, 'update']);
+        Route::delete('/flags/{flag}', [PatientFlagController::class, 'destroy']);
+    });
 
     // ── Rare Disease — Diagnostic Odyssey ──────────────────────────────
     // PHI access (open clinical workspace): audited via audit.phi:odyssey.
     Route::middleware('audit.phi:odyssey')->group(function () {
-        Route::get('/patients/{patient}/odysseys', [\App\Http\Controllers\DiagnosticOdysseyController::class, 'index']);
-        Route::post('/patients/{patient}/odysseys', [\App\Http\Controllers\DiagnosticOdysseyController::class, 'store']);
-        Route::get('/odysseys', [\App\Http\Controllers\DiagnosticOdysseyController::class, 'worklist']);
-        Route::post('/odysseys/{odyssey}/import-phenopacket', [\App\Http\Controllers\DiagnosticOdysseyController::class, 'importPhenopacket']);
-        Route::get('/odysseys/{odyssey}', [\App\Http\Controllers\DiagnosticOdysseyController::class, 'show']);
-        Route::post('/odysseys/{odyssey}/transition', [\App\Http\Controllers\DiagnosticOdysseyController::class, 'transition']);
-        Route::get('/odysseys/{odyssey}/phenopacket', [\App\Http\Controllers\DiagnosticOdysseyController::class, 'phenopacket']);
-        Route::get('/odysseys/{odyssey}/phenotypes', [\App\Http\Controllers\PhenotypeFeatureController::class, 'index']);
-        Route::post('/odysseys/{odyssey}/phenotypes', [\App\Http\Controllers\PhenotypeFeatureController::class, 'store']);
-        Route::delete('/phenotypes/{phenotype}', [\App\Http\Controllers\PhenotypeFeatureController::class, 'destroy']);
+        Route::get('/patients/{patient}/odysseys', [DiagnosticOdysseyController::class, 'index']);
+        Route::post('/patients/{patient}/odysseys', [DiagnosticOdysseyController::class, 'store']);
+        Route::get('/odysseys', [DiagnosticOdysseyController::class, 'worklist']);
+        Route::post('/odysseys/{odyssey}/import-phenopacket', [DiagnosticOdysseyController::class, 'importPhenopacket']);
+        Route::get('/odysseys/{odyssey}', [DiagnosticOdysseyController::class, 'show']);
+        Route::post('/odysseys/{odyssey}/transition', [DiagnosticOdysseyController::class, 'transition']);
+        Route::get('/odysseys/{odyssey}/phenopacket', [DiagnosticOdysseyController::class, 'phenopacket']);
+        Route::get('/odysseys/{odyssey}/phenotypes', [PhenotypeFeatureController::class, 'index']);
+        Route::post('/odysseys/{odyssey}/phenotypes', [PhenotypeFeatureController::class, 'store']);
+        Route::delete('/phenotypes/{phenotype}', [PhenotypeFeatureController::class, 'destroy']);
 
         // ── MME outbound search + match listing ──────────────────────────────
-        Route::post('/odysseys/{odyssey}/mme-search', [\App\Http\Controllers\Mme\MmeSearchController::class, 'search']);
-        Route::get('/odysseys/{odyssey}/mme-matches', [\App\Http\Controllers\Mme\MmeSearchController::class, 'list']);
+        Route::post('/odysseys/{odyssey}/mme-search', [MmeSearchController::class, 'search'])
+            ->middleware(RequireDiscoveryEnabled::class.':mme');
+        Route::get('/odysseys/{odyssey}/mme-matches', [MmeSearchController::class, 'list']);
     });
 
     // Rare Disease — HPO terminology proxy
-    Route::get('/hpo/search', [\App\Http\Controllers\HpoTermController::class, 'search'])
+    Route::get('/hpo/search', [HpoTermController::class, 'search'])
         ->middleware('throttle:60,1');
 
     // Patient Tasks
-    Route::get('/patients/{patient}/tasks', [PatientTaskController::class, 'index']);
-    Route::post('/patients/{patient}/tasks', [PatientTaskController::class, 'store']);
-    Route::patch('/tasks/{task}', [PatientTaskController::class, 'update']);
-    Route::delete('/tasks/{task}', [PatientTaskController::class, 'destroy']);
+    Route::middleware('audit.phi:patients')->group(function () {
+        Route::get('/patients/{patient}/tasks', [PatientTaskController::class, 'index']);
+        Route::post('/patients/{patient}/tasks', [PatientTaskController::class, 'store']);
+        Route::patch('/tasks/{task}', [PatientTaskController::class, 'update']);
+        Route::delete('/tasks/{task}', [PatientTaskController::class, 'destroy']);
 
-    // Patient Collaboration (aggregate)
-    Route::get('/patients/{patient}/collaboration', [PatientCollaborationController::class, 'index']);
-    Route::get('/patients/{patient}/decisions', [PatientCollaborationController::class, 'decisions']);
+        // Patient Collaboration (aggregate)
+        Route::get('/patients/{patient}/collaboration', [PatientCollaborationController::class, 'index']);
+        Route::get('/patients/{patient}/decisions', [PatientCollaborationController::class, 'decisions']);
+    });
 
     // Patient routes
     // PHI access (open clinical workspace): audited via audit.phi:patients.
@@ -152,6 +195,8 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('/', [PatientController::class, 'index']);
         Route::get('/search', [PatientController::class, 'search']);
         Route::get('/{patient}/profile', [PatientController::class, 'profile']);
+        Route::get('/{patient}/events', [PatientEventController::class, 'index'])->whereNumber('patient');
+        Route::get('/{patient}/events.csv', [PatientEventController::class, 'export'])->whereNumber('patient');
         Route::get('/{patient}/stats', [PatientController::class, 'stats']);
         Route::get('/{patient}/notes', [PatientController::class, 'notes']);
         Route::post('/', [PatientController::class, 'store']);
@@ -205,6 +250,10 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     // ── Genomics ──────────────────────────────────────────────────────────
     // PHI access (open clinical workspace): audited via audit.phi:genomics.
     Route::prefix('genomics')->middleware('audit.phi:genomics')->group(function () {
+        Route::get('/analysis/survival', [GenomicAnalysisController::class, 'survival']);
+        Route::get('/analysis/treatment-matrix', [GenomicAnalysisController::class, 'treatmentMatrix']);
+        Route::get('/analysis/characterization', [GenomicAnalysisController::class, 'characterization']);
+        Route::get('/tumor-board/{patient}', [GenomicAnalysisController::class, 'tumorBoard'])->whereNumber('patient');
         Route::get('/stats', [GenomicsController::class, 'stats']);
         Route::get('/uploads', [GenomicsController::class, 'listUploads']);
         Route::post('/uploads', [GenomicsController::class, 'storeUpload']);
@@ -215,6 +264,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('/uploads/{id}/annotate-clinvar', [GenomicsController::class, 'annotateClinVar']);
         Route::get('/variants', [GenomicsController::class, 'listVariants']);
         Route::get('/variants/{id}', [GenomicsController::class, 'showVariant']);
+        Route::get('/patients/{patient}/variant-summary', [GenomicsController::class, 'variantSummary'])->whereNumber('patient');
         Route::get('/patients/{patient}/fhir-report', [GenomicsController::class, 'fhirReport']);
         Route::get('/criteria', [GenomicsController::class, 'listCriteria']);
         Route::post('/criteria', [GenomicsController::class, 'storeCriterion']);
@@ -227,28 +277,30 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     });
 
     // ── Radiogenomics ─────────────────────────────────────────────────────
-    Route::prefix('radiogenomics')->group(function () {
+    Route::prefix('radiogenomics')->middleware('audit.phi:radiogenomics')->group(function () {
         Route::get('/patients/{patientId}', [RadiogenomicsController::class, 'patientPanel']);
         Route::get('/variant-drug-interactions', [RadiogenomicsController::class, 'variantDrugInteractions']);
     });
 
     // ── Variant reanalysis (KB-change alerts) ───────────────────────────
-    Route::post('/genomic-variants/{variant}/canonicalize', [\App\Http\Controllers\VariantReanalysisController::class, 'canonicalize']);
-    Route::get('/patients/{patient}/kb-alerts', [\App\Http\Controllers\VariantReanalysisController::class, 'patientAlerts']);
-    Route::get('/kb-alerts', [\App\Http\Controllers\VariantReanalysisController::class, 'worklist']);
-    Route::post('/kb-alerts/{alert}/acknowledge', [\App\Http\Controllers\VariantReanalysisController::class, 'acknowledge']);
+    Route::middleware('audit.phi:genomics')->group(function () {
+        Route::post('/genomic-variants/{variant}/canonicalize', [VariantReanalysisController::class, 'canonicalize']);
+        Route::get('/patients/{patient}/kb-alerts', [VariantReanalysisController::class, 'patientAlerts']);
+        Route::get('/kb-alerts', [VariantReanalysisController::class, 'worklist']);
+        Route::post('/kb-alerts/{alert}/acknowledge', [VariantReanalysisController::class, 'acknowledge']);
 
-    // ── ACMG variant classification ─────────────────────────────────────
-    Route::get('/acmg/criteria', [\App\Http\Controllers\VariantClassificationController::class, 'catalog']);
-    Route::post('/genomic-variants/{variant}/classifications', [\App\Http\Controllers\VariantClassificationController::class, 'store']);
-    Route::get('/classifications/{classification}', [\App\Http\Controllers\VariantClassificationController::class, 'show']);
-    Route::post('/classifications/{classification}/criteria', [\App\Http\Controllers\VariantClassificationController::class, 'addCriterion']);
-    Route::delete('/classification-criteria/{criterion}', [\App\Http\Controllers\VariantClassificationController::class, 'destroyCriterion']);
-    Route::post('/classifications/{classification}/confirm', [\App\Http\Controllers\VariantClassificationController::class, 'confirm']);
+        // ── ACMG variant classification ─────────────────────────────────────
+        Route::get('/acmg/criteria', [VariantClassificationController::class, 'catalog']);
+        Route::post('/genomic-variants/{variant}/classifications', [VariantClassificationController::class, 'store']);
+        Route::get('/classifications/{classification}', [VariantClassificationController::class, 'show']);
+        Route::post('/classifications/{classification}/criteria', [VariantClassificationController::class, 'addCriterion']);
+        Route::delete('/classification-criteria/{criterion}', [VariantClassificationController::class, 'destroyCriterion']);
+        Route::post('/classifications/{classification}/confirm', [VariantClassificationController::class, 'confirm']);
+    });
 
     // ── Fingerprint (Similarity Engine) ──────────────────────────────────
-    Route::prefix('fingerprint')->group(function () {
-        // View-level access (any authenticated clinician)
+    Route::prefix('fingerprint')->middleware(['audit.phi:fingerprint', 'permission:fingerprint.view'])->group(function () {
+        // Reading the view also requires a role that can review fingerprint data.
         Route::get('/weights', [FingerprintController::class, 'listWeights']);
         Route::get('/weights/active', [FingerprintController::class, 'activeWeights']);
         Route::get('/stats', [FingerprintController::class, 'stats']);
@@ -275,42 +327,58 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::apiResource('events', EventController::class);
 
     // ── Cases ─────────────────────────────────────────────────────────────
-    Route::apiResource('cases', CaseController::class);
-    Route::post('cases/{case}/team', [CaseController::class, 'addTeamMember']);
-    Route::delete('cases/{case}/team/{user}', [CaseController::class, 'removeTeamMember']);
+    Route::middleware('audit.phi:cases')->group(function () {
+        Route::apiResource('cases', CaseController::class);
+        Route::post('cases/{case}/transition', [CaseController::class, 'transition'])->whereNumber('case');
+        Route::get('cases/{case}/team/candidates', [CaseController::class, 'teamCandidates'])->whereNumber('case');
+        Route::post('cases/{case}/team', [CaseController::class, 'addTeamMember']);
+        Route::delete('cases/{case}/team/{user}', [CaseController::class, 'removeTeamMember']);
 
-    // Case sub-resources
-    Route::get('cases/{case}/discussions', [CaseDiscussionController::class, 'index']);
-    Route::post('cases/{case}/discussions', [CaseDiscussionController::class, 'store']);
-    Route::get('cases/{case}/annotations', [CaseAnnotationController::class, 'index']);
-    Route::post('cases/{case}/annotations', [CaseAnnotationController::class, 'store']);
-    Route::get('cases/{case}/documents', [CaseDocumentController::class, 'index']);
-    Route::post('cases/{case}/documents', [CaseDocumentController::class, 'store'])->middleware('throttle:10,1');
-    Route::delete('documents/{document}', [CaseDocumentController::class, 'destroy']);
+        // Case sub-resources
+        Route::get('cases/{case}/discussions', [CaseDiscussionController::class, 'index']);
+        Route::post('cases/{case}/discussions', [CaseDiscussionController::class, 'store']);
+        Route::get('cases/{case}/annotations', [CaseAnnotationController::class, 'index']);
+        Route::post('cases/{case}/annotations', [CaseAnnotationController::class, 'store']);
+        Route::get('cases/{case}/documents', [CaseDocumentController::class, 'index']);
+        Route::post('cases/{case}/documents', [CaseDocumentController::class, 'store'])->middleware('throttle:10,1');
+        Route::delete('documents/{document}', [CaseDocumentController::class, 'destroy']);
+    });
 
     // ── Sessions ─────────────────────────────────────────────────────────
-    Route::apiResource('sessions', SessionController::class);
-    Route::post('sessions/{session}/start', [SessionController::class, 'start']);
-    Route::post('sessions/{session}/end', [SessionController::class, 'end']);
-    Route::post('sessions/{session}/cases', [SessionController::class, 'addCase']);
-    Route::patch('sessions/{session}/cases/{sessionCase}', [SessionController::class, 'updateCase']);
-    Route::delete('sessions/{session}/cases/{sessionCase}', [SessionController::class, 'removeCase']);
-    Route::post('sessions/{session}/join', [SessionController::class, 'join']);
-    Route::post('sessions/{session}/leave', [SessionController::class, 'leave']);
+    Route::middleware('audit.phi:sessions')->group(function () {
+        Route::apiResource('sessions', SessionController::class);
+        Route::post('sessions/{session}/start', [SessionController::class, 'start']);
+        Route::post('sessions/{session}/end', [SessionController::class, 'end']);
+        Route::post('sessions/{session}/cancel', [SessionController::class, 'cancel']);
+        Route::post('sessions/{session}/cases', [SessionController::class, 'addCase']);
+        Route::put('sessions/{session}/cases/reorder', [SessionController::class, 'reorderCases']);
+        Route::patch('sessions/{session}/cases/{sessionCase}', [SessionController::class, 'updateCase']);
+        Route::delete('sessions/{session}/cases/{sessionCase}', [SessionController::class, 'removeCase']);
+        Route::post('sessions/{session}/join', [SessionController::class, 'join']);
+        Route::post('sessions/{session}/leave', [SessionController::class, 'leave']);
+        Route::post('sessions/{session}/participants', [SessionController::class, 'invite']);
+        Route::delete('sessions/{session}/participants/{userId}', [SessionController::class, 'removeParticipant'])->whereNumber('userId');
+    });
 
     // ── Decisions ────────────────────────────────────────────────────────
-    Route::get('decisions/dashboard', [DecisionController::class, 'dashboard']);
-    Route::get('cases/{case}/decisions', [DecisionController::class, 'index']);
-    Route::post('cases/{case}/decisions/draft', [\App\Http\Controllers\AiDecisionController::class, 'draft']);
-    Route::post('cases/{case}/decisions', [DecisionController::class, 'store']);
-    Route::patch('decisions/{decision}', [DecisionController::class, 'update']);
-    Route::post('decisions/{decision}/vote', [DecisionController::class, 'vote']);
-    Route::post('decisions/{decision}/finalize', [DecisionController::class, 'finalize']);
-    Route::post('decisions/{decision}/follow-ups', [DecisionController::class, 'addFollowUp']);
-    Route::patch('follow-ups/{followUp}', [DecisionController::class, 'updateFollowUp']);
+    Route::middleware('audit.phi:decisions')->group(function () {
+        Route::get('decisions/dashboard', [DecisionController::class, 'dashboard']);
+        Route::get('decisions/{decision}', [DecisionController::class, 'show'])->whereNumber('decision');
+        Route::get('decisions/{decision}/votes', [DecisionController::class, 'votes']);
+        Route::get('decisions/{decision}/follow-ups', [DecisionController::class, 'followUps']);
+        Route::get('cases/{case}/decisions', [DecisionController::class, 'index']);
+        Route::post('cases/{case}/decisions/draft', [AiDecisionController::class, 'draft']);
+        Route::post('cases/{case}/decisions', [DecisionController::class, 'store']);
+        Route::patch('decisions/{decision}', [DecisionController::class, 'update']);
+        Route::post('decisions/{decision}/vote', [DecisionController::class, 'vote']);
+        Route::post('decisions/{decision}/finalize', [DecisionController::class, 'finalize']);
+        Route::post('decisions/{decision}/follow-ups', [DecisionController::class, 'addFollowUp']);
+        Route::patch('follow-ups/{followUp}', [DecisionController::class, 'updateFollowUp']);
+    });
 
     // ── Commons Workspace ────────────────────────────────────────────────
-    Route::prefix('commons')->group(function () {
+    Route::prefix('commons')->middleware('audit.phi:commons')->group(function () {
+        Route::post('/abby/feedback', [AbbyController::class, 'feedback']);
         // Channels
         Route::get('channels', [ChannelController::class, 'index']);
         Route::post('channels', [ChannelController::class, 'store']);
@@ -419,7 +487,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         });
 
         // Auth provider configuration (super-admin only)
-        Route::middleware('role:super-admin')->prefix('auth-providers')->group(function () {
+        Route::middleware(['role:super-admin', RequireConnectedMode::class.':read-only'])->prefix('auth-providers')->group(function () {
             Route::get('/', [AuthProviderController::class, 'index']);
             Route::get('/{providerType}', [AuthProviderController::class, 'show']);
             Route::put('/{providerType}', [AuthProviderController::class, 'update']);
@@ -429,7 +497,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         });
 
         // AI provider configuration (super-admin only)
-        Route::middleware('role:super-admin')->prefix('ai-providers')->group(function () {
+        Route::middleware(['role:super-admin', RequireConnectedMode::class.':read-only'])->prefix('ai-providers')->group(function () {
             Route::get('/', [AiProviderController::class, 'index']);
             Route::get('/{type}', [AiProviderController::class, 'show']);
             Route::put('/{type}', [AiProviderController::class, 'update']);

@@ -42,7 +42,7 @@ class RoleController extends Controller
             'permissions.*' => 'string|exists:permissions,name',
         ]);
 
-        $role = Role::create(['name' => $validated['name'], 'guard_name' => 'web']);
+        $role = Role::create(['name' => $validated['name'], 'guard_name' => 'sanctum']);
 
         if (! empty($validated['permissions'])) {
             $role->syncPermissions($validated['permissions']);

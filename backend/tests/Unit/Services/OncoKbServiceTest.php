@@ -69,7 +69,7 @@ describe('OncoKbService::syncInteractions', function () {
 
         Http::fake([
             'oncokb.org/*' => function () {
-                throw new \RuntimeException('Connection timeout');
+                throw new RuntimeException('Connection timeout');
             },
         ]);
 

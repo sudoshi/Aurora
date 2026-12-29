@@ -8,12 +8,12 @@ import { DM_KEY } from "./keys";
 // ---------------------------------------------------------------------------
 
 async function fetchDirectMessages(): Promise<DirectMessage[]> {
-  const { data } = await apiClient.get<{ data: DirectMessage[] }>("/api/commons/dm");
+  const { data } = await apiClient.get<{ data: DirectMessage[] }>("/commons/dm");
   return data.data;
 }
 
 async function createDirectMessage(userId: number): Promise<Channel> {
-  const { data } = await apiClient.post<{ data: Channel }>("/api/commons/dm", {
+  const { data } = await apiClient.post<{ data: Channel }>("/commons/dm", {
     user_id: userId,
   });
   return data.data;

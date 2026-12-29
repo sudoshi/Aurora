@@ -1,52 +1,32 @@
-# Aurora AI Service
+# Aurora AI service
 
-FastAPI service for Aurora's AI features: Abby copilot, evidence-grounded
-decision drafting (Claude + BioMCP), imaging AI (segmentation/volumetrics/
-response assessment), genomic briefing, and LLM advisory decision support.
+Laravel calls this private FastAPI service using a dedicated service identity. A normal browser talks to Laravel. The synthetic beta uses local structured-record calculations and explicit unavailable states. External inference, agent execution, reference lookups and peer exchange are off.
 
-> **Research Use Only.** AI outputs are labeled with machine-readable provenance:
-> imaging responses carry `data_source`/`verified`/`disclaimer`; advisory
-> decision-support carries `evidence_grade="llm_advisory"`; every Ollama-dependent
-> endpoint reports `ai_status` (`ok` | `degraded`) so a degraded LLM is never
-> mistaken for a verified result.
+- [Service configuration](../docs/ai/service-access.md) describes client authentication and the private boundary.
+- [Fingerprints](../docs/ai/fingerprints.md) documents the structured encoder, comparable versions and outcome limits.
+- [Image comparisons](../docs/ai/response-comparisons.md) describes missing, ambiguous and unsupported inputs.
+- [Decision review](../docs/ai/decision-quality.md) describes provenance and human review.
+- [Relay tests](../docs/federation/compose-smoke.md) cover local results when peer exchange is unavailable.
 
-## Toolchain & the canonical test path (W0-T05)
+## Run checks
 
-**Use the Docker image, not host Python, for tests/lint/type-checks.** Host
-Python 3.14 on this machine cannot build the pinned dependency set —
-`pydantic-core==2.27.2` has no 3.14 wheel and its PyO3 build fails. The service
-targets **Python 3.12**, which is what the `aurora-ai:dev` image provides.
+The image uses Python 3.12. The workflow also runs Python 3.13. The requirements and constraints files travel together. From the repository root, build the service and run its unit and contract suite without runtime network access.
 
 ```bash
-# From the ai/ directory. The image has the pinned deps (Python 3.12) baked in;
-# the bind-mount runs your working-tree code against them.
-
-# Tests + coverage (CI parity — pytest.ini enforces --cov=app --cov-fail-under)
-docker run --rm -v "$PWD":/work -w /work aurora-ai:dev python -m pytest tests/ -q
-
-# Lint, format check, and type check (CI runs these unmasked)
-docker run --rm -v "$PWD":/work -w /work aurora-ai:dev sh -c \
-  "pip install -q ruff mypy >/dev/null 2>&1; \
-   ruff check app/ --select E,F,W --ignore E501 && \
-   ruff format app/ --check && \
-   mypy app/ --ignore-missing-imports --no-error-summary"
+docker build -t aurora-ai-check:local ai
+docker run --rm --network none aurora-ai-check:local sh -ec '
+  python -m pip check
+  ruff check app/ --select E,F,W --ignore E501
+  ruff format app/ --check
+  mypy app/ --ignore-missing-imports --no-error-summary
+  python -m pytest tests/ -q
+'
 ```
 
-If the `aurora-ai:dev` image is missing, build it from the service Dockerfile
-(`docker/Dockerfile.ai`) — it pins Python 3.12 and installs `requirements.txt`.
+Alternatively run `scripts/bootstrap-ai.sh`, then `(cd ai && .venv/bin/python -m pytest tests/ -q)`. The bootstrap requires uv or Python 3.12 and uses `ai/.venv`. The older `ai/venv` is independent. Keep site environment files outside the test checkout. The [coverage configuration](pytest.ini) includes all of `app` and requires 70%.
 
-### Why not a host venv?
-A host venv only works on a Python 3.12 interpreter. If you must run locally
-without Docker, create the venv with an explicit 3.12 (e.g. `python3.12 -m venv
-.venv`), not the system `python3` (3.14). The Docker path above is the supported,
-reproducible one and matches CI.
+For PostgreSQL integration, use `scripts/beta.sh contracts` in a disposable [beta stack](../docs/deployment/beta.md). It verifies the UI call paths against FastAPI, then executes tests against a migrated database. Do not connect a developer instance to a hosted or clinical database.
 
-## Coverage note
-`pytest.ini` measures the whole `app/` package (`--cov=app`). The current floor
-is intentionally honest (whole-package, not a curated subset); see the ratchet
-TODO in `pytest.ini` to raise it toward 70% as module coverage improves.
+## Activation boundaries
 
-## CI
-The `ai` job in `.github/workflows/ci.yml` runs ruff (lint + format), mypy, and
-pytest on Python 3.13 in GitHub Actions. The Docker image (3.12) is the local
-equivalent; both must stay green (no `continue-on-error` masks).
+Tests for knowledge capture, memory and planning cover internal libraries. They do not connect those libraries to user actions. Production use would require reviewed schemas, approval by the person taking an action, cross-worker plan ownership, controlled sharing, retention and audit controls. The current beta does not give an assistant authority to perform writes on a user's behalf.

@@ -98,9 +98,11 @@ class DAGPlan:
         Raises
         ------
         ValueError
-            If a dependency cycle is detected in the graph.
+            If ids repeat, a dependency is unknown or there is a cycle.
         """
         step_by_id: dict[str, DAGStep] = {s.id: s for s in self.steps}
+        if len(step_by_id) != len(self.steps):
+            raise ValueError("Step ids must be unique")
 
         # Build in-degree map and adjacency list (dependency -> dependents).
         in_degree: dict[str, int] = {s.id: 0 for s in self.steps}
@@ -162,8 +164,11 @@ class DAGExecutor:
 
     Each wave is computed via :meth:`DAGPlan.get_execution_waves`.  Steps
     within a wave run in parallel via :func:`asyncio.gather`.  If any step in
-    a wave fails (raises an exception), all steps that depend on it (directly
-    or transitively) are marked as ``"skipped"`` and not executed.
+    a wave fails, all steps that depend on it (directly or transitively) are
+    marked as ``"skipped"`` and not executed.
+
+    A step succeeds only if its result has ``"success": True``, which is how
+    agency tools report. This class does not check approval: PlanEngine does.
     """
 
     async def execute(
@@ -179,20 +184,28 @@ class DAGExecutor:
             The :class:`DAGPlan` to execute.
         step_executor:
             An async callable ``(DAGStep) -> dict`` invoked for each step.
-            Raising an exception marks the step as failed.
+            An exception, or a result without ``"success": True``, marks the
+            step as failed.
 
         Returns
         -------
         DAGPlan
             The same *plan* object with updated step statuses and results.
+
+        Raises
+        ------
+        ValueError
+            If the graph is invalid or any step has already run.
         """
+        if any(step.status != "pending" for step in plan.steps):
+            raise ValueError("This plan has already run")
         waves = plan.get_execution_waves()
 
-        # Track which step IDs have failed so dependents can be skipped.
-        failed_ids: set[str] = set()
+        # Failed and skipped step IDs, whose dependents must be skipped.
+        blocked_ids: set[str] = set()
 
         for wave in waves:
-            await self._execute_wave(wave, step_executor, failed_ids, plan)
+            await self._execute_wave(wave, step_executor, blocked_ids)
 
         return plan
 
@@ -204,15 +217,14 @@ class DAGExecutor:
         self,
         wave: list[DAGStep],
         step_executor: StepExecutor,
-        failed_ids: set[str],
-        plan: DAGPlan,
+        blocked_ids: set[str],
     ) -> None:
         """Run all steps in *wave* concurrently, respecting prior failures."""
         skipped_steps = []
         active_steps = []
 
         for step in wave:
-            if any(dep in failed_ids for dep in step.depends_on):
+            if any(dep in blocked_ids for dep in step.depends_on):
                 skipped_steps.append(step)
             else:
                 active_steps.append(step)
@@ -220,6 +232,7 @@ class DAGExecutor:
         # Mark skipped immediately.
         for step in skipped_steps:
             step.status = "skipped"
+            blocked_ids.add(step.id)
             logger.info("Step '%s' skipped due to upstream failure", step.id)
 
         if not active_steps:
@@ -235,8 +248,13 @@ class DAGExecutor:
             if isinstance(outcome, BaseException):
                 step.status = "failed"
                 step.result = {"error": str(outcome)}
-                failed_ids.add(step.id)
+                blocked_ids.add(step.id)
                 logger.error("Step '%s' raised an exception: %s", step.id, outcome)
+            elif not isinstance(outcome, dict) or outcome.get("success") is not True:
+                step.status = "failed"
+                step.result = outcome
+                blocked_ids.add(step.id)
+                logger.warning("Step '%s' did not report success", step.id)
             else:
                 step.status = "success"
                 step.result = outcome

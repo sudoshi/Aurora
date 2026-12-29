@@ -2,6 +2,7 @@
 
 namespace App\Models\Clinical;
 
+use Database\Factories\Clinical\VariantClassificationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,7 +17,7 @@ class VariantClassification extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\VariantClassificationFactory::new();
+        return VariantClassificationFactory::new();
     }
 
     protected $fillable = [

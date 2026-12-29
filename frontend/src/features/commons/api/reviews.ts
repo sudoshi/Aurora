@@ -9,7 +9,7 @@ import { REVIEWS_KEY } from "./keys";
 
 async function fetchReviews(slug: string): Promise<ReviewRequest[]> {
   const { data } = await apiClient.get<{ data: ReviewRequest[] }>(
-    `/api/commons/channels/${slug}/reviews`,
+    `/commons/channels/${slug}/reviews`,
   );
   return data.data;
 }
@@ -20,7 +20,7 @@ async function createReviewRequest(
   reviewerId?: number,
 ): Promise<ReviewRequest> {
   const { data } = await apiClient.post<{ data: ReviewRequest }>(
-    `/api/commons/channels/${slug}/reviews`,
+    `/commons/channels/${slug}/reviews`,
     { message_id: messageId, reviewer_id: reviewerId ?? null },
   );
   return data.data;
@@ -32,7 +32,7 @@ async function resolveReview(
   comment?: string,
 ): Promise<ReviewRequest> {
   const { data } = await apiClient.patch<{ data: ReviewRequest }>(
-    `/api/commons/reviews/${id}/resolve`,
+    `/commons/reviews/${id}/resolve`,
     { status, comment: comment ?? null },
   );
   return data.data;

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\UserAuditLog;
 use Closure;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
@@ -71,7 +72,7 @@ class LogPhiAccess
                 'metadata' => [
                     'method' => $request->method(),
                     'path' => $request->path(),
-                    'route_params' => $route !== null ? $route->parameters() : [],
+                    'route_params' => $this->routeKeys($route?->parameters() ?? []),
                 ],
                 'occurred_at' => now(),
             ]);
@@ -85,5 +86,20 @@ class LogPhiAccess
                 // Logging itself failed; nothing more we can safely do.
             }
         }
+    }
+
+    /**
+     * Reduce bound models to their keys, so the trail records which record was
+     * touched without copying its clinical content into the audit log.
+     *
+     * @param  array<string, mixed>  $parameters
+     * @return array<string, mixed>
+     */
+    private function routeKeys(array $parameters): array
+    {
+        return array_map(
+            fn (mixed $value): mixed => $value instanceof Model ? $value->getKey() : $value,
+            $parameters,
+        );
     }
 }

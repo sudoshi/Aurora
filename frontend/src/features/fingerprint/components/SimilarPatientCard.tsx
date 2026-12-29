@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { SimilarPatientResult } from "../types";
@@ -9,14 +10,23 @@ interface SimilarPatientCardProps {
   className?: string;
 }
 
-function formatAge(dob: string): string {
-  const diff = Date.now() - new Date(dob).getTime();
-  return `${Math.floor(diff / 31557600000)}y`;
+function formatAge(dob: string | null | undefined): string | null {
+  if (!dob) return null;
+  const ts = new Date(dob).getTime();
+  if (Number.isNaN(ts)) return null;
+  const years = Math.floor((Date.now() - ts) / 31557600000);
+  return years >= 0 ? `${years}y` : null;
+}
+
+function clampScorePercent(score: number): number {
+  if (!Number.isFinite(score)) return 0;
+  return Math.min(100, Math.max(0, Math.round(score * 100)));
 }
 
 export function SimilarPatientCard({ result, className }: SimilarPatientCardProps) {
   const { patient, outcome } = result;
-  const compositePercent = Math.round(result.composite_score * 100);
+  const compositePercent = clampScorePercent(result.composite_score);
+  const ageLabel = formatAge(patient?.date_of_birth);
   const isPoorOutcome =
     outcome?.clinician_rating === "poor" || outcome?.clinician_rating === "failure";
 
@@ -34,22 +44,21 @@ export function SimilarPatientCard({ result, className }: SimilarPatientCardProp
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            {patient ? (
-              <span className="text-sm font-semibold text-[#E8ECF4] truncate">
-                {patient.last_name}, {patient.first_name}
-              </span>
-            ) : (
-              <span className="text-sm font-semibold text-[#E8ECF4]">
-                Patient #{result.patient_id}
-              </span>
-            )}
+            <Link
+              to={`/profiles/${result.patient_id}`}
+              className="text-sm font-semibold text-[#E8ECF4] hover:text-[#2DD4BF] transition-colors truncate"
+            >
+              {patient
+                ? `${patient.last_name}, ${patient.first_name}`
+                : `Patient #${result.patient_id}`}
+            </Link>
             <OutcomeBadge rating={outcome?.clinician_rating ?? null} />
           </div>
           {patient && (
-            <div className="flex items-center gap-2 mt-0.5 text-xs text-[#7A8298]">
+            <div className="flex items-center gap-2 mt-0.5 text-xs text-[var(--text-muted)]">
               <span className="font-mono">{patient.mrn}</span>
-              <span>{patient.sex}</span>
-              <span>{formatAge(patient.date_of_birth)}</span>
+              {patient.sex && <span>{patient.sex}</span>}
+              {ageLabel && <span>{ageLabel}</span>}
             </div>
           )}
           {patient?.primary_conditions && patient.primary_conditions.length > 0 && (
@@ -59,7 +68,7 @@ export function SimilarPatientCard({ result, className }: SimilarPatientCardProp
           )}
         </div>
 
-        {/* Composite score */}
+        {/* Composite record similarity score */}
         <div className="text-right shrink-0">
           <div
             className="text-2xl font-bold tabular-nums"
@@ -76,8 +85,8 @@ export function SimilarPatientCard({ result, className }: SimilarPatientCardProp
           >
             {compositePercent}%
           </div>
-          <div className="text-[10px] text-[#7A8298] uppercase tracking-wider">
-            Match
+          <div className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
+            Record Match
           </div>
         </div>
       </div>
@@ -108,12 +117,12 @@ export function SimilarPatientCard({ result, className }: SimilarPatientCardProp
         </p>
       )}
 
-      {/* Cautionary flag */}
+      {/* Recorded clinician hindsight note */}
       {isPoorOutcome && outcome?.hindsight_note && (
         <div className="flex items-start gap-2 rounded-lg bg-[#F97316]/8 border border-[#F97316]/20 px-3 py-2 mt-2">
-          <AlertTriangle size={14} className="text-[#F97316] shrink-0 mt-0.5" />
+          <AlertTriangle size={14} className="text-[#F97316] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <span className="text-xs font-medium text-[#F97316]">Caution: </span>
+            <span className="text-xs font-medium text-[#F97316]">Recorded note: </span>
             <span className="text-xs text-[#B4BAC8]">{outcome.hindsight_note}</span>
           </div>
         </div>

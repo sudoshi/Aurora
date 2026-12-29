@@ -4,14 +4,15 @@ use App\Models\Clinical\GenomicVariant;
 use App\Models\DiagnosticOdyssey;
 use App\Models\PhenotypeFeature;
 use App\Services\Matchmaker\MmeProfileSerializer;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 it('serializes an odyssey into an MME patient profile', function () {
     $odyssey = DiagnosticOdyssey::factory()->create();
     PhenotypeFeature::factory()->create(['odyssey_id' => $odyssey->id, 'hpo_id' => 'HP:0001250', 'hpo_label' => 'Seizure', 'excluded' => false]);
     PhenotypeFeature::factory()->create(['odyssey_id' => $odyssey->id, 'hpo_id' => 'HP:0001263', 'excluded' => true]);
-    GenomicVariant::factory()->create(['patient_id' => $odyssey->patient_id, 'gene' => 'TESTGENEX', 'chromosome' => '17', 'position' => 43045712, 'ref_allele' => 'G', 'alt_allele' => 'A']);
+    GenomicVariant::factory()->create(['patient_id' => $odyssey->patient_id, 'gene' => 'TESTGENEX', 'chromosome' => '17', 'position' => 43045712, 'ref_allele' => 'G', 'alt_allele' => 'A', 'genome_build' => 'GRCh38']);
 
     $profile = app(MmeProfileSerializer::class)->serialize($odyssey);
 

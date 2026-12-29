@@ -1,0 +1,73 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "aurora-genomics-components",
+  "url": "https://aurora.acumenus.net/fhir/CodeSystem/aurora-genomics-components",
+  "version": "1.0.0",
+  "name": "AuroraGenomicsComponents",
+  "title": "Aurora genomics components",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-29",
+  "publisher": "Acumenus Data Sciences",
+  "description": "Observation components that carry Aurora's stored variant fields beside the standard LOINC components of the HL7 Genomics Reporting variant profile.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 11,
+  "concept": [
+    {
+      "code": "gene",
+      "display": "Gene",
+      "definition": "Gene symbol as stored in Aurora."
+    },
+    {
+      "code": "variant",
+      "display": "Variant",
+      "definition": "Variant name as stored in Aurora, such as a protein change. Free text, not validated HGVS."
+    },
+    {
+      "code": "variant_type",
+      "display": "Variant type",
+      "definition": "Variant type label as stored in Aurora, such as SNV or indel."
+    },
+    {
+      "code": "chromosome",
+      "display": "Chromosome",
+      "definition": "Chromosome name without a chr prefix."
+    },
+    {
+      "code": "position",
+      "display": "Position",
+      "definition": "1-based genomic start position. Meaningful only with the reference sequence assembly."
+    },
+    {
+      "code": "reference_allele",
+      "display": "Reference allele",
+      "definition": "Reference allele bases."
+    },
+    {
+      "code": "alternate_allele",
+      "display": "Alternate allele",
+      "definition": "Alternate allele bases."
+    },
+    {
+      "code": "zygosity",
+      "display": "Zygosity",
+      "definition": "Zygosity label as stored in Aurora."
+    },
+    {
+      "code": "allele_frequency",
+      "display": "Allele frequency",
+      "definition": "Variant allele frequency in the sample, as a fraction from 0 to 1."
+    },
+    {
+      "code": "clinical_significance",
+      "display": "Clinical significance",
+      "definition": "Clinical significance label as stored in Aurora, from the source file or ClinVar."
+    },
+    {
+      "code": "actionability",
+      "display": "Actionability",
+      "definition": "Actionability note as stored in Aurora."
+    }
+  ]
+}

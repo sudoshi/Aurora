@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      deploy_production:
+        description: "Deploy this exact main revision after all gates pass"
+        type: boolean
+        default: false
       run_migrations:
         description: "Run database migrations during deploy (migrate --force)"
         type: boolean
@@ -20,6 +24,9 @@ env:
   PHP_VERSION: "8.4"
   NODE_VERSION: "22"
   PYTHON_VERSION: "3.13"
+
+permissions:
+  contents: read
 
 # ─────────────────────────────────────────────────────────────────────────────
 jobs:
@@ -56,12 +63,17 @@ jobs:
 
       - name: PHPStan (static analysis)
         working-directory: backend
+        run: ./vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+      - name: Check beta contracts
         run: |
-          if [ -f vendor/bin/phpstan ]; then
-            ./vendor/bin/phpstan analyse --memory-limit=512M
-          else
-            echo "PHPStan not installed, skipping"
-          fi
+          scripts/check-beta-contracts.sh
+          python3 scripts/check-milestones.py
+          python3 scripts/build-tester-kit.py --check
+
+      - name: Verify OpenAPI operations and access requirements
+        working-directory: backend
+        run: vendor/bin/pest tests/openapi
 
   backend-test:
     name: Backend Tests
@@ -71,7 +83,7 @@ jobs:
 
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: pgvector/pgvector:pg17
         env:
           POSTGRES_DB: aurora_test
           POSTGRES_USER: aurora
@@ -116,9 +128,9 @@ jobs:
         working-directory: backend
         run: cp .env.example .env && php artisan key:generate
 
-      - name: Run migrations
+      - name: Run test migrations
         working-directory: backend
-        run: php artisan migrate --force
+        run: php artisan migrate --no-interaction
         env:
           DB_CONNECTION: pgsql
           DB_HOST: 127.0.0.1
@@ -128,15 +140,11 @@ jobs:
           DB_PASSWORD: secret
           DB_MIGRATIONS_TABLE: public.migrations
 
-      # Coverage floor is a ratchet: --min is set just below current line
-      # coverage (measured 59.4% via pcov, 2026-06-20) so CI enforces
-      # "don't regress" without forcing a big test-writing push. xdebug is
-      # installed (coverage: xdebug above); XDEBUG_MODE=coverage lets Pest
-      # collect. memory_limit is raised because coverage report generation
-      # OOMs at PHP's 128M default. Ratchet --min up toward 70% over time. [W0-T07]
+      # PCOV in the isolated image and Xdebug here cover the same app directory.
+      # Increase the memory limit for the coverage report. [W0-T07]
       - name: Pest tests
         working-directory: backend
-        run: php -d memory_limit=1G ./vendor/bin/pest --exclude-group=mockery-alias --coverage --min=55
+        run: php -d memory_limit=1G ./vendor/bin/pest --coverage --min=65
         env:
           XDEBUG_MODE: coverage
           DB_CONNECTION: pgsql
@@ -148,6 +156,25 @@ jobs:
           DB_MIGRATIONS_TABLE: public.migrations
           REDIS_HOST: 127.0.0.1
           REDIS_PORT: 6379
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Validate synthetic FHIR R4 exports
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: aurora_test
+          DB_USERNAME: aurora
+          DB_PASSWORD: secret
+          DB_MIGRATIONS_TABLE: public.migrations
+        run: |
+          export FHIR_VALIDATOR_JAR="$RUNNER_TEMP/validator_cli.jar"
+          curl -fsSL --retry 3 https://github.com/hapifhir/org.hl7.fhir.core/releases/download/6.9.10/validator_cli.jar -o "$FHIR_VALIDATOR_JAR"
+          echo "176e814c62e72820c4bdbbe0ad6998dcda038d7af32ad902aba97a4d58b9473c  $FHIR_VALIDATOR_JAR" | sha256sum --check
+          bash backend/tests/fhir/validate.sh
 
   # ── Frontend: typecheck + test + build ─────────────────────────────────────
   frontend:
@@ -172,6 +199,10 @@ jobs:
       - name: TypeScript check
         working-directory: frontend
         run: npx tsc --noEmit
+
+      - name: ESLint
+        working-directory: frontend
+        run: npx eslint src/ --max-warnings 0
 
       # --coverage enforces the ratchet thresholds in vite.config.ts
       # (test.coverage.thresholds). CI fails if any metric regresses below the
@@ -216,15 +247,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: pip-${{ hashFiles('ai/requirements.txt') }}
+          key: pip-${{ hashFiles('ai/requirements.txt', 'ai/requirements.lock') }}
           restore-keys: pip-
 
       - name: Install
         working-directory: ai
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install ruff mypy
+          pip install -r requirements.txt -c requirements.lock
 
       - name: Ruff (lint)
         working-directory: ai
@@ -240,7 +270,7 @@ jobs:
 
       - name: pytest
         working-directory: ai
-        run: pytest tests/ -v --tb=short
+        run: python -m pytest tests/ -v --tb=short
 
   # ── Federation: lint + tests ───────────────────────────────────────────────
   federation:
@@ -265,6 +295,16 @@ jobs:
       - name: pytest
         working-directory: federation
         run: pytest tests/ -v --tb=short
+
+      - name: Two isolated databases, exporters and relays
+        run: |
+          python federation/integration/smoke.py
+          python federation/integration/smoke_ai.py
+
+      - name: Isolated Phen2Gene program with fictional reference data
+        run: |
+          docker build -t aurora-phen2gene:47ab30af0751 docker/phen2gene
+          python3 -B -m unittest discover -v docker/phen2gene
 
   # ── Security audit ────────────────────────────────────────────────────────
   security:
@@ -296,27 +336,14 @@ jobs:
         working-directory: backend
         run: composer install --no-interaction --no-progress && composer audit
 
-      - name: pip audit
-        working-directory: ai
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Python service dependencies
         run: |
-          pip install pip-audit
-          # Audit ONLY the declared dependency set (-r requirements.txt), NOT the
-          # ambient environment. Without -r, pip-audit also scans the runner's
-          # pre-installed OS Python packages (cryptography, twisted, requests,
-          # urllib3, …) — dozens of false positives that have nothing to do with
-          # Aurora's supply chain.
-          #
-          # W0-T03b cleared the transitive CVEs by pinning fastapi 0.138 (drops
-          # the starlette<1.0 cap), starlette 1.3.1, mcp[cli] 1.28.0, pydantic
-          # 2.13.4 (+ markdown 3.8.1, pytest 9.0.3, python-dotenv 1.2.2).
-          # Validated against the live BioMCP evidence path (PubMed/trials/variants).
-          #
-          # Only diskcache CVE-2025-69872 remains: no upstream fix exists (5.6.3
-          # is the latest release AND biomcp-python's required minimum), so it
-          # cannot be cleared without dropping biomcp-python. Kept ignored.
-          # Any NEW or non-listed vulnerability still fails this job.
-          pip-audit -r requirements.txt \
-            --ignore-vuln CVE-2025-69872
+          python -m pip install pip-audit
+          pip-audit -r ai/requirements.lock --progress-spinner=off
+          pip-audit -r federation/requirements.txt --progress-spinner=off
 
   # ── Secret scan ────────────────────────────────────────────────────────────
   secret-scan:
@@ -328,9 +355,10 @@ jobs:
 
       - name: Install gitleaks
         run: |
-          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" \
-            | tar -xz gitleaks
-          sudo install gitleaks /usr/local/bin/gitleaks
+          curl -fsSL --retry 3 "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" -o "$RUNNER_TEMP/gitleaks.tgz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
       - name: Scan working tree
         # --no-git scans files on disk (not history) so the job is not blocked by
@@ -338,125 +366,73 @@ jobs:
         # full-history scanning (drop --no-git) after the W2-T03 history scrub.
         run: gitleaks detect --no-git --redact --no-banner --source . --config .gitleaks.toml
 
-  # ── E2E (Playwright) — runs after frontend build ──────────────────────────
+  # Use exactly the local synthetic stack, including FPM, Redis, queue,
+  # scheduler, same-origin Reverb, the production SPA build and FastAPI.
   e2e:
     name: E2E Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    needs: [backend-test, frontend]
-    # Runs on PRs and on pushes (incl. main) so it can gate deploy.
-
-    services:
-      postgres:
-        image: pgvector/pgvector:pg16
-        env:
-          POSTGRES_DB: aurora_e2e
-          POSTGRES_USER: aurora
-          POSTGRES_PASSWORD: secret
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd="pg_isready -U aurora"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=5
-      redis:
-        image: redis:7-alpine
-        ports: ["6379:6379"]
-        options: >-
-          --health-cmd="redis-cli ping"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=5
-
+    timeout-minutes: 40
+    needs: [backend-test, frontend, ai]
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/setup-node@v4
         with:
-          php-version: ${{ env.PHP_VERSION }}
-          extensions: pdo, pdo_pgsql, pgsql, mbstring, bcmath, intl, pcntl, zip, redis
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-
-      - name: Download frontend build
-        uses: actions/download-artifact@v4
-        with:
-          name: frontend-build
-          path: backend/public/build/
-
-      - name: Install backend
-        working-directory: backend
-        run: |
-          composer install --prefer-dist --no-interaction --no-progress
-          cp .env.example .env
-          php artisan key:generate
-
-      - name: Seed E2E database
-        working-directory: backend
-        run: |
-          php artisan migrate --force
-          php artisan db:seed
-        env:
-          DB_CONNECTION: pgsql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 5432
-          DB_DATABASE: aurora_e2e
-          DB_USERNAME: aurora
-          DB_PASSWORD: secret
-
-      - name: Start Laravel server
-        working-directory: backend
-        run: php artisan serve --port=8085 &
-        env:
-          DB_CONNECTION: pgsql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 5432
-          DB_DATABASE: aurora_e2e
-          DB_USERNAME: aurora
-          DB_PASSWORD: secret
-          REDIS_HOST: 127.0.0.1
-          # `artisan serve` uses PHP's built-in server, single-threaded by
-          # default. The SPA fires a config request on mount, and a second
-          # request (e.g. the login POST) then queues behind it until timeout —
-          # which is why the invalid-credentials test saw no error render.
-          # Allow concurrent request handling.
-          PHP_CLI_SERVER_WORKERS: "4"
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
 
       - name: Install Playwright
         working-directory: e2e
         run: |
           npm ci
+          node check-api.cjs
           npx playwright install chromium --with-deps
+          npx tsc --noEmit
+          node check-worksheet.cjs
 
-      - name: Run E2E tests
-        working-directory: e2e
-        run: npx playwright test --reporter=html
+      - name: Initialize independent synthetic fixtures
+        run: |
+          scripts/beta.sh init
+          scripts/beta.sh validate
+          scripts/beta.sh build
+          scripts/beta.sh up
+
+      - name: Verify FastAPI against the migrated PostgreSQL schema
+        run: scripts/beta.sh contracts
+
+      - name: Verify private metrics and service heartbeats
+        run: scripts/beta.sh metrics
+
+      - name: Validate monitoring rules, routing and synthetic cardiac demo
+        run: |
+          scripts/check-monitoring.sh
+          scripts/beta.sh cardiac-demo
+
+      - name: Playwright including two live Reverb clients
         env:
-          BASE_URL: http://127.0.0.1:8085
+          AURORA_BETA_CARDIAC: "1"
+        run: scripts/beta.sh test
 
-      - name: Upload E2E report
+      - name: Test backup and isolated restore
+        run: |
+          scripts/beta.sh backup
+          scripts/beta.sh restore-test
+
+      - name: Check container status
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-report
-          path: e2e/playwright-report/
-          retention-days: 14
+        run: scripts/beta.sh status
 
-  # ── Deploy — MANUAL ONLY (workflow_dispatch), after all checks pass ────────
-  # Intentionally NOT triggered by push: production is deployed deliberately via
-  # the hardened ./deploy.sh (in-container composer, migrations gated behind an
-  # explicit --db, env_file reloaded via `up -d`). Run from the Actions tab →
-  # "Aurora CI" → "Run workflow", optionally ticking run_migrations.
+      - name: Stop test services
+        if: always()
+        run: scripts/beta.sh stop
+
+  # Deploy only after manual selection on main and only for the tested SHA.
   deploy:
     name: Deploy to Production
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [backend-test, frontend, ai, security, e2e]
-    if: github.event_name == 'workflow_dispatch'
+    needs: [backend-test, frontend, ai, federation, secret-scan, security, e2e]
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_production && github.ref == 'refs/heads/main'
 
     steps:
       - name: Deploy via SSH (delegates to ./deploy.sh)
@@ -467,6 +443,10 @@ jobs:
           key: ${{ secrets.DEPLOY_KEY }}
           script: |
             cd /home/smudoshi/Github/Aurora
-            git pull origin main
+            set -e
+            test "$(git branch --show-current)" = main
+            test -z "$(git status --porcelain)"
+            git pull --ff-only origin main
+            test "$(git rev-parse HEAD)" = "${{ github.sha }}"
             ./deploy.sh --all ${{ inputs.run_migrations && '--db' || '' }}
             echo "Deployed at $(date)"

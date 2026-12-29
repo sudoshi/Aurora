@@ -10,8 +10,8 @@ abstract class TestCase extends BaseTestCase
         'migrations',
         'roles',
         'permissions',
-        'model_has_roles',
-        'model_has_permissions',
+        // User IDs restart on every truncation. Keep role definitions only,
+        // otherwise the next fixture inherits the previous user's roles.
         'role_has_permissions',
     ];
 
@@ -32,13 +32,25 @@ abstract class TestCase extends BaseTestCase
      */
     public function createApplication()
     {
+        // The OIDC settings cast can resolve the encrypter during provider boot.
+        // Give this process a single transient key before Laravel is bootstrapped.
+        if (empty($_SERVER['APP_KEY']) && empty($_ENV['APP_KEY']) && ! getenv('APP_KEY')) {
+            $_SERVER['APP_KEY'] = $_ENV['APP_KEY'] = 'base64:'.base64_encode(random_bytes(32));
+        }
         $app = parent::createApplication();
+        $app['config']->set('services.ai.token', bin2hex(random_bytes(32)));
 
         foreach ((array) $app['config']->get('database.connections') as $name => $config) {
             if (($config['driver'] ?? null) !== 'pgsql') {
                 continue;
             }
 
+            // DATABASE_URL-style DSNs take precedence over individual settings.
+            // The isolated fixture supplies separate host, user and database fields.
+            if (! empty($config['url'])) {
+                $app['config']->set("database.connections.{$name}.url", null);
+                $app['db']->purge($name);
+            }
             $database = (string) ($config['database'] ?? '');
             if ($database !== '' && ! str_ends_with($database, '_test')) {
                 $app['config']->set("database.connections.{$name}.database", $database.'_test');

@@ -8,7 +8,7 @@ import { UNREAD_KEY } from "./keys";
 
 async function fetchUnreadCounts(): Promise<Record<string, number>> {
   const { data } = await apiClient.get<{ data: Record<string, number> }>(
-    "/api/commons/channels/unread",
+    "/commons/channels/unread",
   );
   return data.data;
 }

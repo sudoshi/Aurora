@@ -1,4 +1,4 @@
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import {
   matchTrials,
   checkGuidelines,
@@ -8,49 +8,32 @@ import {
 } from "../api/decisionSupportApi";
 import type { PatientContext } from "../types/decision-support";
 
-// ---------------------------------------------------------------------------
-// Trial matching
-// ---------------------------------------------------------------------------
+// All five decision-support tools run on explicit clinician action so selecting
+// a patient or switching tabs never fires an unsolicited LLM request.
 
-export function useTrialMatch(patientId: number | null, conditionFocus?: string) {
-  return useQuery({
-    queryKey: ["trial-match", patientId, conditionFocus],
-    queryFn: () => matchTrials(patientId!, conditionFocus),
-    enabled: patientId != null,
-    staleTime: 10 * 60_000,
+export function useTrialMatch() {
+  return useMutation({
+    mutationFn: ({
+      patientContext,
+      conditionFocus,
+    }: {
+      patientContext: PatientContext;
+      conditionFocus?: string;
+    }) => matchTrials(patientContext, conditionFocus),
   });
 }
-
-// ---------------------------------------------------------------------------
-// Guideline concordance (mutation — on demand)
-// ---------------------------------------------------------------------------
 
 export function useGuidelineCheck() {
   return useMutation({
     mutationFn: ({
       recommendation,
       patientContext,
+      guideline,
     }: {
       recommendation: string;
       patientContext: PatientContext;
-    }) => checkGuidelines(recommendation, patientContext),
-  });
-}
-
-// ---------------------------------------------------------------------------
-// Drug interactions
-// ---------------------------------------------------------------------------
-
-export function useDrugInteractions(
-  medications: string[],
-  proposedMedication?: string,
-  enabled = true,
-) {
-  return useQuery({
-    queryKey: ["drug-interactions", medications, proposedMedication],
-    queryFn: () => checkDrugInteractions(medications, proposedMedication),
-    enabled: enabled && medications.length > 0,
-    staleTime: 10 * 60_000,
+      guideline?: string;
+    }) => checkGuidelines(recommendation, patientContext, guideline),
   });
 }
 
@@ -66,10 +49,6 @@ export function useDrugInteractionCheck() {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Variant interpretation (mutation — on demand)
-// ---------------------------------------------------------------------------
-
 export function useVariantInterpretation() {
   return useMutation({
     mutationFn: ({
@@ -84,15 +63,9 @@ export function useVariantInterpretation() {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Prognostic scores
-// ---------------------------------------------------------------------------
-
-export function usePrognosticScores(patientData: PatientContext | null) {
-  return useQuery({
-    queryKey: ["prognostic-scores", patientData?.patient_id],
-    queryFn: () => calculatePrognosticScores(patientData!),
-    enabled: patientData != null,
-    staleTime: 10 * 60_000,
+export function usePrognosticScores() {
+  return useMutation({
+    mutationFn: (patientData: PatientContext) =>
+      calculatePrognosticScores(patientData),
   });
 }

@@ -1,215 +1,39 @@
-# Aurora Deployment Guide
+# Installation and operation
 
-## System Requirements
+Choose an environment before running a command. Aurora has two separate deployment paths and one historical reference file.
 
-| Component | Minimum Version |
-|-----------|----------------|
-| PHP | 8.4 with extensions: pdo_pgsql, mbstring, openssl, tokenizer, xml, ctype, json, bcmath, gd |
-| Composer | 2.x |
-| Node.js | 22.x (LTS) |
-| pnpm | 9.x |
-| Python | 3.13 |
-| PostgreSQL | 16 with pgvector extension |
-| Ollama | Latest (for Abby AI) |
-| Apache or Nginx | 2.4+ / 1.24+ |
+| Target | Entry point | Database and assets |
+|---|---|---|
+| Local synthetic beta, demonstrations and E2E | [Beta guide](beta.md) and `scripts/beta.sh` | Dedicated database container and named volumes. The static build lives inside the web image. |
+| [Hosted synthetic workspace](hosted-beta.md) | `scripts/hosted-beta.sh` from a frozen source directory | Independent project and generated settings. Apache sends HTTPS and WSS traffic to the loopback listener on 8085. |
+| Existing host installation | Approved change window, `docker-compose.yml` and `deploy.sh` | Host database, private Laravel environment and existing site configuration. The SPA is served from `backend/public/build`. |
+| Historical standalone production design | `docker-compose.prod.yml` | Reference only. Neither supported entry point selects this file. |
 
-## Step-by-Step Local Setup
+## Private beta from zero
 
-### 1. Database
+The [private beta instructions](beta.md) cover everything from generating an isolated environment to testing recovery. For verification see [the release record](../BETA-READINESS.md). Keep the existing site's database, certificates, OIDC provider, PACS, environment and storage out of the exercise.
 
-```bash
-# Create the PostgreSQL database and enable pgvector
-sudo -u postgres createdb aurora
-sudo -u postgres psql -d aurora -c "CREATE EXTENSION IF NOT EXISTS vector;"
-```
+## Existing host installation
 
-### 2. Backend (Laravel)
+Only use this path with explicit deployment approval and a reviewed target. A reverse proxy can make a loopback listener public immediately. Port 8085 currently belongs to the hosted synthetic service. An existing-host deployment on this machine would need a separate approved target or cutover. Never start both on the same port. Verify both the HTTP and WebSocket routing before opening access.
 
-```bash
-cd backend
-cp .env.example .env
+1. Confirm the exact release revision, clean checkout and image references. Verify the [GA operator checklist](ga-operator-checklist.md), approved backup and isolated restore. Fail closed if the target database or storage identity is uncertain.
+2. Provision the site-specific variables in the approved secret store. Reconcile `backend/.env.example`, `.env.example` and `ai/.env.example` with the environment matrix below. Keep production debug off. Never copy beta settings into the site.
+3. Build the PHP runtime, install locked Composer dependencies and verify the selected database and cache configuration. Plan pending schema changes separately. A fresh deployment requires the supporting PostgreSQL extensions and a migration review. Never seed the demo dataset into a populated environment.
+4. The host script uses `--frontend` to publish a production SPA build, `--php` for the PHP refresh and `--all` for the combined application rollout. A separate `--db` switch runs pending migrations with force and requires separate authorization. Use the reviewed scoped migration procedure instead for an incremental upgrade.
+5. Confirm supervision of the queue worker and exactly one scheduler. In the connected profile the scheduler runs external evidence jobs. Approve those data flows before enabling it. Configure [Reverb](realtime-reverb.md) for the intended origin.
+6. Verify readiness, versioned static assets, login, user-level permissions, service status and assigned-user smoke tests on the actual origin. Never use the synthetic mutation suite on a real site. Keep previous assets and configuration until rollback is no longer needed.
 
-# Edit .env with your database credentials:
-#   DB_CONNECTION=pgsql
-#   DB_HOST=127.0.0.1
-#   DB_PORT=5432
-#   DB_DATABASE=aurora
-#   DB_USERNAME=your_user
-#   DB_PASSWORD=your_password
-#   RESEND_API_KEY=re_xxxxxxxx
+## Environment matrix
 
-composer install
-php artisan key:generate
-php artisan migrate --seed
-php artisan serve --port=8000
-```
+| Setting group | Synthetic | Connected site |
+|---|---|---|
+| Environment | `APP_ENV=beta`, debug off, `VITE_SYNTHETIC_BETA=true`, `AURORA_SYNTHETIC_BETA=true` | Production environment, debug off, both synthetic flags unset |
+| Identity | Assigned accounts and local session handling | Site owner selects local/OIDC and configures the approved registration and temporary-password delivery process |
+| Database | `db:5432/aurora_beta`, `public.migrations`, manual adapter | Approved read/write app and clinical schemas. Keep OMOP read-only. Choose [driver](../interop/clinical-adapters.md). |
+| Queue | Private Redis, worker and minute heartbeat | Supervised worker and scheduler. Reservation must exceed maximum job timeout. |
+| AI | Internal `AI_SERVICE_TOKEN`, no cloud or evidence credentials | Separate [AI service identity](../ai/service-access.md), named local tag and provider model, approved destinations only |
+| Monitoring | Private listener and dedicated metrics token | Protected collector network and approved routing |
+| Discovery and imaging | Disabled | Separate per-channel approval, opt-in policy and managed credentials |
 
-### 3. Frontend (React SPA)
-
-```bash
-cd frontend
-pnpm install
-pnpm dev   # Starts Vite dev server on port 5173
-```
-
-### 4. AI Service (Abby)
-
-```bash
-cd ai
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8100
-```
-
-### 5. Ollama
-
-```bash
-# Install Ollama (https://ollama.ai)
-curl -fsSL https://ollama.ai/install.sh | sh
-
-# Pull the default model
-ollama pull llama3.2
-
-# Ollama runs on http://localhost:11434 by default
-```
-
-## Docker Setup
-
-```bash
-# From the repo root
-docker compose up -d
-
-# Run migrations inside the backend container
-docker compose exec backend php artisan migrate --seed
-```
-
-The Docker Compose file starts all services:
-- **backend** -- Laravel on port 8000
-- **frontend** -- Vite/Nginx on port 5173 (dev) or port 80 (production)
-- **ai** -- FastAPI on port 8100
-- **db** -- PostgreSQL 16 on port 5432
-- **meilisearch** -- Search engine on port 7700
-- **ollama** -- AI model server on port 11434
-
-## Environment Variables Reference
-
-### Backend (.env)
-
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `APP_NAME` | Application name | `Aurora` |
-| `APP_ENV` | Environment | `production` |
-| `APP_KEY` | Laravel encryption key | Generated by `php artisan key:generate` |
-| `APP_URL` | Public URL | `https://aurora.acumenus.net` |
-| `DB_CONNECTION` | Database driver | `pgsql` |
-| `DB_HOST` | Database host | `127.0.0.1` |
-| `DB_PORT` | Database port | `5432` |
-| `DB_DATABASE` | Database name | `aurora` |
-| `DB_USERNAME` | Database user | `aurora` |
-| `DB_PASSWORD` | Database password | (secret) |
-| `RESEND_API_KEY` | Resend email API key | `re_xxxxxxxx` |
-| `AI_SERVICE_URL` | FastAPI URL | `http://127.0.0.1:8100` |
-| `OLLAMA_HOST` | Ollama server URL | `http://127.0.0.1:11434` |
-| `MEILISEARCH_HOST` | Meilisearch URL | `http://127.0.0.1:7700` |
-| `MEILISEARCH_KEY` | Meilisearch master key | (secret) |
-| `SANCTUM_STATEFUL_DOMAINS` | Allowed SPA domains | `localhost:5173,aurora.acumenus.net` |
-| `SESSION_DRIVER` | Session backend | `database` |
-| `CACHE_DRIVER` | Cache backend | `database` |
-| `QUEUE_CONNECTION` | Queue backend | `database` |
-
-### AI Service
-
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `OLLAMA_BASE_URL` | Ollama API URL | `http://localhost:11434` |
-| `OLLAMA_MODEL` | Default model | `llama3.2` |
-| `DATABASE_URL` | PostgreSQL connection | `postgresql://user:pass@localhost/aurora` |
-
-## Apache Configuration
-
-```apache
-<VirtualHost *:443>
-    ServerName aurora.acumenus.net
-    DocumentRoot /path/to/Aurora/backend/public
-
-    SSLEngine on
-    SSLCertificateFile /etc/letsencrypt/live/aurora.acumenus.net/fullchain.pem
-    SSLCertificateKeyFile /etc/letsencrypt/live/aurora.acumenus.net/privkey.pem
-
-    <Directory /path/to/Aurora/backend/public>
-        AllowOverride All
-        Require all granted
-    </Directory>
-
-    # Proxy AI service
-    ProxyPass /api/ai http://127.0.0.1:8100
-    ProxyPassReverse /api/ai http://127.0.0.1:8100
-
-    # Proxy Meilisearch (internal only)
-    ProxyPass /meilisearch http://127.0.0.1:7700
-    ProxyPassReverse /meilisearch http://127.0.0.1:7700
-
-    ErrorLog ${APACHE_LOG_DIR}/aurora-error.log
-    CustomLog ${APACHE_LOG_DIR}/aurora-access.log combined
-</VirtualHost>
-```
-
-## Nginx Configuration
-
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name aurora.acumenus.net;
-
-    ssl_certificate /etc/letsencrypt/live/aurora.acumenus.net/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/aurora.acumenus.net/privkey.pem;
-
-    root /path/to/Aurora/backend/public;
-    index index.php;
-
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
-    location ~ \.php$ {
-        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-        include fastcgi_params;
-    }
-
-    location /api/ai {
-        proxy_pass http://127.0.0.1:8100;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
-```
-
-## SSL/TLS Setup
-
-```bash
-# Install certbot
-sudo apt install certbot python3-certbot-apache
-
-# Obtain certificate
-sudo certbot --apache -d aurora.acumenus.net
-
-# Auto-renewal is configured via systemd timer
-sudo systemctl status certbot.timer
-```
-
-## Ollama Model Installation
-
-```bash
-# List available models
-ollama list
-
-# Pull recommended models for Aurora/Abby
-ollama pull llama3.2          # General-purpose (default)
-ollama pull llama3.2:70b      # Higher quality, more VRAM required
-ollama pull codellama:13b     # Code analysis tasks
-
-# Verify the model is ready
-ollama run llama3.2 "Hello, Abby here."
-```
+[Metrics](metrics.md) · [Worker response](beta-monitoring.md) · [Backup](backup-restore.md) · [Rollback](rollback.md) · [Release process](release-process.md)

@@ -22,7 +22,7 @@ export function ReviewList({ slug }: ReviewListProps) {
       <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
         <ClipboardCheck className="h-8 w-8 text-muted-foreground/40" />
         <p className="text-sm text-muted-foreground">No review requests yet</p>
-        <p className="text-xs text-muted-foreground/60">
+        <p className="text-xs text-muted-foreground">
           Use the message menu to request a review
         </p>
       </div>

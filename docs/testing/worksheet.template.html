@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Aurora · Internal beta worksheet</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f1d;--panel:#12192d;--line:#36405a;--text:#f2f6ff;--muted:#bdc9df;--mint:#65ead8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main,header,footer{max-width:1030px;margin:auto;padding:0 clamp(16px,4vw,44px)}
+header{padding-top:26px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.18}
+h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;margin:34px 0 14px}
+h2{font-size:23px;letter-spacing:-.02em}
+h3{font-size:18px;margin:3px 0 8px}
+p{max-width:76ch;color:var(--muted)}
+strong,b,code{color:var(--text)}
+a{color:var(--mint)}
+:focus-visible{outline:3px solid #ffdf90;outline-offset:4px}
+.brand,.tools,.progress,.result{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:730;letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand small{margin-left:auto;font-size:13px;color:var(--mint);letter-spacing:0;font-weight:650}
+.brand img{width:38px;height:38px}
+.tools{margin:22px 0 24px}
+.action,button,select{font:inherit;font-size:15px;font-weight:650;border-radius:8px;border:1px solid #7584a3;padding:10px 15px;background:var(--panel);color:var(--text);text-decoration:none;cursor:pointer}
+.primary{color:#081f25;background:var(--mint);border-color:var(--mint)}
+button:hover,.action:hover,select:hover{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+aside{padding:18px 20px;background:var(--panel);border-left:3px solid #ffdf90;border-radius:0 10px 10px 0}
+aside p+p{margin-top:8px}aside b{color:#ffdf90}
+details{padding:17px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;color:var(--mint);font-weight:650}details p{padding:10px 0 2px}
+.progress{justify-content:space-between;margin:36px 0 15px}
+#count{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;border:0;border-radius:99px;overflow:hidden;height:7px;background:var(--line);accent-color:var(--mint)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--mint)}
+ol{padding:0;margin:10px 0 0;list-style:none}
+li{display:grid;grid-template-columns:36px 1fr 145px;gap:20px;border-bottom:1px solid var(--line);padding:24px 0;break-inside:avoid}
+.number{color:var(--mint);font:600 19px/1.4 ui-monospace,monospace}
+.task{min-width:0;overflow-wrap:anywhere}
+.expect{font-size:15px;margin-top:8px}.expect b{color:var(--mint);margin-right:5px}
+.result{align-self:start;gap:4px}
+.result label{font-size:14px;color:var(--muted)}
+select{width:100%;min-height:44px;padding:8px 10px}
+select[data-state=Pass]{color:var(--mint)}select[data-state=Issue]{color:#ffacc0}select[data-state=Blocked]{color:#ffdf90}
+footer{padding-top:28px;padding-bottom:60px}
+footer p{font-size:15px;margin:10px 0}footer .tools{margin-top:18px}
+@media(max-width:690px){li{grid-template-columns:26px 1fr;gap:14px}.result{grid-column:2;gap:12px}.result select{width:auto;min-width:130px}.brand{gap:6px}.brand small{width:100%;margin:2px 0 0}}
+.paper{display:none}
+@media print{
+:root{color-scheme:light;--bg:white;--text:#102038;--muted:#23354a;--panel:white;--line:#c9d0d8;--mint:#075f59}
+@page{margin:12mm}
+body{font-size:10pt;line-height:1.3}header,main,footer{padding:0}h1{font-size:25pt;margin:12px 0}h2{font-size:15pt}h3{font-size:12pt}
+.tools,progress,.brand img,details,.interactive{display:none}
+.paper{display:block}.brand{padding-bottom:8px}h3{margin:1px 0 4px}p{max-width:none}
+#count{font-size:9.5pt}li:nth-child(6){break-before:page}.expect{margin-top:5px}
+select[data-state=Untested]{color:transparent!important}
+aside{border:1px solid #c9d0d8;padding:10px;margin:10px 0}aside b{color:#102038}
+.progress{margin:15px 0 6px}li{padding:8px 0;grid-template-columns:22px 1fr 95px;gap:10px}
+.result{grid-column:auto}select{appearance:none;font-size:10pt;color:#102038!important;min-height:0;min-width:0;width:100%;padding:7px}
+.expect,footer p{font-size:10pt}.result label{font-size:9pt}.number{font-size:12pt}
+footer{margin-top:12px;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><img alt="" src="data:image/svg+xml;base64,{{LOGO}}">Aurora <small>Internal beta · Research use only</small></div>
+<h1>Team testing worksheet</h1>
+<p>Work with a teammate in separate browser profiles. Each person needs their own assigned account. Change your initial password if prompted.<span class="interactive"> Keep this worksheet open in a separate tab.</span></p>
+<p class="paper">Open <b>https://aurora.acumenus.net/login</b>. Record Pass, Issue or Blocked in the boxes.</p>
+<div class="tools">
+<a class="action primary" target="_blank" rel="noopener noreferrer" href="https://aurora.acumenus.net/login">Open Aurora ↗</a>
+<a class="action" download="review-example.vcf" href="data:application/octet-stream;base64,{{SAMPLE}}">Download fictional upload</a>
+</div>
+<aside>
+<p><b>Use fictional data only.</b> Check for “Synthetic beta · No real patient data” on the login page and throughout the workspace. Keep real names, addresses, photos, documents and patient information out of the exercise.</p>
+<p>If the notice is missing, you encounter real information or you see unexpected access, stop and contact your coordinator privately.</p>
+</aside>
+</header>
+<main>
+<details><summary>How to test the example upload</summary><p>{{UPLOAD}}</p></details>
+<details><summary>Optional exercise with phenotype search</summary><p>{{LOOKUP}}</p></details>
+<div class="progress"><h2>Test the workflow</h2><span id="count" role="status">0 of 12 checked</span></div>
+<progress aria-label="Checks completed" max="12" value="0"></progress>
+<ol>{{TASKS}}
+</ol>
+</main>
+<footer>
+<h2>Record your results</h2>
+<p class="interactive">Selections stay in this tab. Download before closing or reloading. The text file includes check names and outcomes only. Send it through the coordinator's private feedback channel.</p>
+<p class="paper">Give this sheet to the coordinator privately. Leave any steps you did not try blank.</p>
+<p>For an issue, report the step number, time and time zone, role, browser, expected behavior and actual result separately. Leave out names, passwords, tokens, request contents and screenshots of records.</p>
+<div class="tools"><button id="save" class="primary" type="button">Download results</button><button id="print" type="button">Print worksheet</button></div>
+<noscript>Open this worksheet in a browser with JavaScript enabled to download results, or use the browser's Print command.</noscript>
+</footer>
+<script>
+const checks = Array.from(document.querySelectorAll("select"));
+function refresh(){
+  let complete=0, issues=0, blocked=0;
+  for (const item of checks) {
+    item.dataset.state=item.value;
+    if(item.value !== "Untested") complete++;
+    if(item.value === "Issue") issues++;
+    if(item.value === "Blocked") blocked++;
+  }
+  document.querySelector("progress").value=complete;
+  document.querySelector("#count").textContent=complete+" of "+checks.length+" checked · Issues "+issues+" · Blocked "+blocked;
+}
+for (const item of checks) item.addEventListener("change",refresh);
+refresh();
+document.getElementById("save").onclick=()=>{
+  const results=checks.map((item, index)=>[index+1, item.closest("li").querySelector("h3").textContent, item.value].join("\t"));
+  const data=["Aurora internal beta","Step\tCheck\tResult",...results,""].join("\n");
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));
+  link.download="aurora-results.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+document.getElementById("print").onclick=()=>window.print();
+</script>
+</body>
+</html>

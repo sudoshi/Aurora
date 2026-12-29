@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Admin\SystemHealthController;
 use App\Models\ClinicalCase;
 use App\Models\User;
+use App\Services\RequestMetrics;
+use App\Services\SystemHealth\QueueHealth;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -16,21 +19,15 @@ use Illuminate\Support\Facades\Redis;
  * point-in-time on each scrape. Every probe is individually guarded so a downed
  * dependency yields a 0/-1 gauge rather than failing the scrape — the handler
  * must never 500.
- *
- * TODO(W3-T05): request-latency/error-rate histograms need a Redis-backed
- * prometheus client (PHP-FPM workers don't share memory, so latency histograms
- * require cross-request shared storage). Point-in-time gauges only for now.
  */
 class MetricsController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request, RequestMetrics $metrics, SystemHealthController $health): Response
     {
-        // Optional bearer-token gate. Prometheus scrapers send a static token,
-        // not a session — so this is NOT behind auth:sanctum. When the token is
-        // configured (env METRICS_TOKEN) a matching bearer is required; when
-        // unset, the endpoint is open for dev/local convenience. Production
-        // should set the token AND restrict scraping by network.
         $token = config('services.metrics.token');
+        if (empty($token) && ! in_array(config('app.env'), ['local', 'testing'], true)) {
+            return response('', 404);
+        }
         if (! empty($token) && ! hash_equals((string) $token, (string) $request->bearerToken())) {
             return response("# forbidden\n", 403)
                 ->header('Content-Type', 'text/plain; version=0.0.4; charset=utf-8');
@@ -48,8 +45,8 @@ class MetricsController extends Controller
         $this->gauge(
             $lines,
             'aurora_queue_pending_jobs',
-            'Number of pending jobs in the database queue (queue depth). -1 if unavailable.',
-            $this->safeCount(fn () => DB::table((string) config('queue.connections.database.table', 'jobs'))->count()),
+            'Jobs in the configured default, genomics and imaging queues. -1 if unavailable.',
+            $this->safeCount(fn () => QueueHealth::pending()),
         );
 
         $this->gauge(
@@ -75,6 +72,27 @@ class MetricsController extends Controller
             $up = $this->probe($probe) ? 1 : 0;
             $lines[] = 'aurora_dependency_up{dependency="'.$this->escapeLabel($name).'"} '.$up;
         }
+
+        $lines[] = '# TYPE aurora_sync_fresh gauge';
+        foreach ($health->syncStatus() as $key => $state) {
+            $value = match ($state) {
+                'healthy' => 1,
+                'unknown' => -1,
+                default => 0,
+            };
+            $lines[] = 'aurora_sync_fresh{source="'.$key.'"} '.$value;
+        }
+        if (config('broadcasting.default') === 'reverb') {
+            $this->gauge($lines, 'aurora_reverb_up', 'Whether the Reverb server is reachable.', $this->probe(fn () => $health->realtimeReachable()) ? 1 : 0);
+        }
+        if (config('beta.synthetic')) {
+            $lines[] = '# HELP aurora_heartbeat_up Whether the beta worker or scheduler has reported within 150 seconds.';
+            $lines[] = '# TYPE aurora_heartbeat_up gauge';
+            foreach (['scheduler', 'worker'] as $role) {
+                $lines[] = 'aurora_heartbeat_up{role="'.$role.'"} '.(int) $this->probe(fn () => QueueHealth::hasHeartbeat($role));
+            }
+        }
+        array_push($lines, ...$metrics->export());
 
         $users = $this->safeCount(fn () => User::query()->count());
         if ($users >= 0) {

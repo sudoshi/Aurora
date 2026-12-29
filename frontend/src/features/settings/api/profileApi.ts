@@ -21,20 +21,20 @@ interface AvatarResponse {
 }
 
 export async function updateProfile(payload: UpdateProfilePayload): Promise<ProfileResponse> {
-  const { data } = await apiClient.put<ProfileResponse>("/api/user/profile", payload);
+  const { data } = await apiClient.put<ProfileResponse>("/user/profile", payload);
   return data;
 }
 
 export async function uploadAvatar(file: File): Promise<AvatarResponse> {
   const formData = new FormData();
   formData.append("avatar", file);
-  const { data } = await apiClient.post<AvatarResponse>("/api/user/avatar", formData, {
+  const { data } = await apiClient.post<AvatarResponse>("/user/avatar", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
   return data;
 }
 
 export async function deleteAvatar(): Promise<{ message: string }> {
-  const { data } = await apiClient.delete<{ message: string }>("/api/user/avatar");
+  const { data } = await apiClient.delete<{ message: string }>("/user/avatar");
   return data;
 }

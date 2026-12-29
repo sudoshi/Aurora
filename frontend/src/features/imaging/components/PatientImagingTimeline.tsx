@@ -42,7 +42,7 @@ export default function PatientImagingTimeline() {
           <label className="block text-xs text-[#7A8298] mb-1.5">Patient Person ID</label>
           <div className="flex gap-2">
             <input
-              className="flex-1 rounded-lg bg-[#10102A] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors font-mono"
+              className="flex-1 rounded-lg bg-[#10102A] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors font-mono"
               placeholder="Enter OMOP person_id..."
               value={personIdInput}
               onChange={(e) => setPersonIdInput(e.target.value)}
@@ -73,7 +73,7 @@ export default function PatientImagingTimeline() {
             <button
               type="button"
               onClick={() => setSelectedPersonId(0)}
-              className="ml-auto text-xs text-[#4A5068] hover:text-[#7A8298] transition-colors"
+              className="ml-auto text-xs text-[var(--text-muted)] hover:text-[#7A8298] transition-colors"
             >
               Back to patient list
             </button>
@@ -108,7 +108,7 @@ export default function PatientImagingTimeline() {
               Patients with Longitudinal Imaging
             </h3>
             <div className="flex items-center gap-2 ml-auto">
-              <label className="text-[10px] text-[#4A5068] uppercase tracking-wider">Min studies</label>
+              <label className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Min studies</label>
               <select
                 className="rounded-lg bg-[#10102A] border border-[#1C1C48] px-2 py-1 text-xs text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors"
                 value={minStudies}
@@ -123,14 +123,14 @@ export default function PatientImagingTimeline() {
           </div>
 
           {patientsLoading && (
-            <div className="flex items-center gap-2 py-8 justify-center text-[#4A5068]">
+            <div className="flex items-center gap-2 py-8 justify-center text-[var(--text-muted)]">
               <Loader2 size={16} className="animate-spin text-[#2DD4BF]" />
               <span className="text-sm">Loading patients...</span>
             </div>
           )}
 
           {!patientsLoading && (!patients?.data || patients.data.length === 0) && (
-            <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-10 text-center text-sm text-[#4A5068]">
+            <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-10 text-center text-sm text-[var(--text-muted)]">
               No patients with linked imaging studies found.
             </div>
           )}
@@ -142,7 +142,7 @@ export default function PatientImagingTimeline() {
                   <thead>
                     <tr className="border-b border-[#1C1C48]">
                       {["Person ID", "Studies", "Modalities", "First Study", "Last Study", ""].map(h => (
-                        <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider">
+                        <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
                           {h}
                         </th>
                       ))}
@@ -176,7 +176,7 @@ export default function PatientImagingTimeline() {
                   </tbody>
                 </table>
               </div>
-              <div className="px-4 py-2.5 text-xs text-[#4A5068] border-t border-[#1C1C48]">
+              <div className="px-4 py-2.5 text-xs text-[var(--text-muted)] border-t border-[#1C1C48]">
                 {patients.total} patients · page {patients.current_page} of {patients.last_page}
               </div>
             </div>

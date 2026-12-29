@@ -108,7 +108,8 @@ class ManualAdapter implements ClinicalDataAdapter
             ->toArray();
     }
 
-    public function getFullProfile(string $patientId): array
+    /** This adapter adds no projection, so $recordsOnly makes no difference. */
+    public function getFullProfile(string $patientId, ?array $sections = null, bool $recordsOnly = false): array
     {
         $patient = $this->getPatient($patientId);
 
@@ -116,24 +117,55 @@ class ManualAdapter implements ClinicalDataAdapter
             return [];
         }
 
-        return [
-            'patient' => $patient,
-            'conditions' => $this->normalizeConditions($this->getConditions($patientId)),
-            'medications' => $this->normalizeMedications($this->getMedications($patientId)),
-            'procedures' => $this->normalizeProcedures($this->getProcedures($patientId)),
-            'measurements' => $this->normalizeMeasurements($this->getMeasurements($patientId)),
-            'observations' => $this->normalizeObservations($this->getObservations($patientId)),
-            'visits' => $this->normalizeVisits($this->getVisits($patientId)),
+        $profile = ['patient' => $patient];
+        foreach (self::PROFILE_SECTIONS as $section) {
+            if ($sections === null || in_array($section, $sections, true)) {
+                $profile[$section] = $this->profileSection($section, $patientId);
+            }
+        }
+
+        return $profile;
+    }
+
+    private function profileSection(string $section, string $patientId): array
+    {
+        return match ($section) {
+            'conditions' => $this->normalizeEvents($section, $this->getConditions($patientId)),
+            'medications' => $this->normalizeEvents($section, $this->getMedications($patientId)),
+            'procedures' => $this->normalizeEvents($section, $this->getProcedures($patientId)),
+            'measurements' => $this->normalizeEvents($section, $this->getMeasurements($patientId)),
+            'observations' => $this->normalizeEvents($section, $this->getObservations($patientId)),
+            // Notes have their own section, so the profile does not load them again per visit.
+            'visits' => $this->normalizeEvents(
+                $section,
+                Visit::where('patient_id', $patientId)->orderByDesc('admission_date')->get()->toArray()
+            ),
             'notes' => $this->getNotes($patientId),
             'imaging' => $this->getImaging($patientId),
             'genomics' => $this->getGenomics($patientId),
-            'condition_eras' => [],
-            'drug_eras' => [],
-            'observation_periods' => [],
-        ];
+            'condition_eras', 'drug_eras', 'observation_periods' => [],
+        };
     }
 
     // ── Normalization helpers ────────────────────────────────────────────
+
+    /**
+     * Rows of an event section in the shape that the profile returns.
+     *
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return list<array<string, mixed>>
+     */
+    public function normalizeEvents(string $section, array $rows): array
+    {
+        return array_values(match ($section) {
+            'conditions' => $this->normalizeConditions($rows),
+            'medications' => $this->normalizeMedications($rows),
+            'procedures' => $this->normalizeProcedures($rows),
+            'measurements' => $this->normalizeMeasurements($rows),
+            'observations' => $this->normalizeObservations($rows),
+            'visits' => $this->normalizeVisits($rows),
+        });
+    }
 
     private function normalizeConditions(array $rows): array
     {
@@ -142,6 +174,7 @@ class ManualAdapter implements ClinicalDataAdapter
             'domain' => 'condition',
             'concept_name' => $r['concept_name'],
             'concept_code' => $r['concept_code'] ?? null,
+            'vocabulary' => $r['vocabulary'] ?? null,
             'start_date' => $r['onset_date'],
             'end_date' => $r['resolution_date'] ?? null,
             'type_name' => $r['status'] ?? null,
@@ -156,6 +189,7 @@ class ManualAdapter implements ClinicalDataAdapter
             'domain' => 'medication',
             'concept_name' => $r['drug_name'],
             'concept_code' => $r['concept_code'] ?? null,
+            'vocabulary' => $r['vocabulary'] ?? null,
             'start_date' => $r['start_date'] ?? $r['created_at'],
             'end_date' => $r['end_date'] ?? null,
             'drug_name' => $r['drug_name'],
@@ -174,6 +208,7 @@ class ManualAdapter implements ClinicalDataAdapter
             'domain' => 'procedure',
             'concept_name' => $r['procedure_name'],
             'concept_code' => $r['concept_code'] ?? null,
+            'vocabulary' => $r['vocabulary'] ?? null,
             'start_date' => $r['performed_date'],
             'end_date' => null,
             'type_name' => $r['status'] ?? null,
@@ -187,6 +222,7 @@ class ManualAdapter implements ClinicalDataAdapter
             'domain' => 'measurement',
             'concept_name' => $r['measurement_name'],
             'concept_code' => $r['concept_code'] ?? null,
+            'vocabulary' => $r['vocabulary'] ?? null,
             'start_date' => $r['measured_at'],
             'end_date' => null,
             'value_numeric' => isset($r['value_numeric']) ? (float) $r['value_numeric'] : null,
@@ -205,6 +241,7 @@ class ManualAdapter implements ClinicalDataAdapter
             'domain' => 'observation',
             'concept_name' => $r['observation_name'],
             'concept_code' => $r['concept_code'] ?? null,
+            'vocabulary' => $r['vocabulary'] ?? null,
             'start_date' => $r['observed_at'],
             'end_date' => null,
             'value_as_string' => $r['value_text'] ?? null,
@@ -239,8 +276,11 @@ class ManualAdapter implements ClinicalDataAdapter
                     $sub->where('concept_name', 'ilike', $searchTerm);
                 });
         })
+            // Conditions feed the patient's category; without them it runs a query per patient.
+            ->with('conditions:id,patient_id,concept_name')
             ->limit($limit)
             ->get()
+            ->makeHidden('conditions')
             ->toArray();
     }
 }

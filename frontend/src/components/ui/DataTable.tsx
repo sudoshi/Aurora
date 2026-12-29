@@ -41,27 +41,45 @@ export function DataTable<T>({
       <table className="data-table">
         <thead>
           <tr>
-            {columns.map((col) => (
-              <th
-                key={col.key}
-                className={cn(
-                  col.sortable && "sortable",
-                  sortKey === col.key && "sorted",
-                )}
-                style={col.width ? { width: col.width } : undefined}
-                onClick={col.sortable && onSort ? () => onSort(col.key) : undefined}
-              >
-                <span className="inline-flex items-center gap-1">
-                  {col.header}
-                  {col.sortable && sortKey === col.key && (
-                    sortDir === "asc" ? <ChevronUp size={12} /> : <ChevronDown size={12} />
+            {columns.map((col) => {
+              const isSorted = sortKey === col.key;
+              const ariaSort = col.sortable
+                ? isSorted
+                  ? sortDir === "asc"
+                    ? "ascending"
+                    : "descending"
+                  : "none"
+                : undefined;
+
+              return (
+                <th
+                  key={col.key}
+                  aria-sort={ariaSort}
+                  className={cn(
+                    col.sortable && "sortable",
+                    isSorted && "sorted",
                   )}
-                  {col.sortable && sortKey !== col.key && (
-                    <ChevronsUpDown size={12} className="opacity-30" />
+                  style={col.width ? { width: col.width } : undefined}
+                >
+                  {col.sortable && onSort ? (
+                    <button
+                      type="button"
+                      onClick={() => onSort(col.key)}
+                      className="inline-flex items-center gap-1 bg-transparent border-0 p-0 text-inherit font-inherit uppercase tracking-inherit cursor-pointer"
+                    >
+                      {col.header}
+                      {isSorted ? (
+                        sortDir === "asc" ? <ChevronUp size={12} /> : <ChevronDown size={12} />
+                      ) : (
+                        <ChevronsUpDown size={12} className="opacity-40" />
+                      )}
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1">{col.header}</span>
                   )}
-                </span>
-              </th>
-            ))}
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody>
@@ -78,11 +96,22 @@ export function DataTable<T>({
               return (
                 <tr
                   key={key}
+                  tabIndex={onRowClick ? 0 : undefined}
                   className={cn(
                     onRowClick && "clickable",
                     isSelected && "selected",
                   )}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  onKeyDown={
+                    onRowClick
+                      ? (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onRowClick(row);
+                          }
+                        }
+                      : undefined
+                  }
                 >
                   {columns.map((col) => (
                     <td key={col.key} className={cn(col.mono && "mono")}>

@@ -70,3 +70,29 @@ test.describe.serial("Case lifecycle", () => {
     ).toBeVisible({ timeout: 10_000 });
   });
 });
+
+test("record a decision, vote, approve and verify the saved state after reload", async ({page}) => {
+  const proposal = "Synthetic board review " + Date.now();
+  await page.goto("/cases/1?tab=decisions");
+  await expect(page.getByRole("tab", {name:"Decisions"})).toHaveAttribute("aria-selected","true");
+  await page.getByRole("button", {name: "Propose Decision"}).click();
+  await page.getByPlaceholder("What is the recommendation?").fill(proposal);
+  await page.getByPlaceholder("Supporting rationale...").fill("Workflow validation for a synthetic case");
+  const created = page.waitForResponse(response => response.url().endsWith("/api/cases/1/decisions") && response.request().method() === "POST");
+  await page.getByRole("button", {name:"Propose", exact:true}).click();
+  const response = await created;
+  expect(response.status()).toBe(201);
+  const decision = (await response.json()).data;
+  const row = page.getByText(proposal, {exact:true}).locator("xpath=ancestor::div[.//button[starts-with(normalize-space(.), 'Agree')]][1]");
+  await expect(row).toBeVisible();
+  const voted = page.waitForResponse(r => r.url().endsWith("/api/decisions/" + decision.id + "/vote"));
+  await row.getByRole("button", {name:/^Agree/}).click();
+  expect((await voted).ok()).toBe(true);
+  await expect(row.getByText("1 vote", {exact:true})).toBeVisible();
+  const finalized = page.waitForResponse(r => r.url().endsWith("/api/decisions/" + decision.id + "/finalize"));
+  await row.getByRole("button", {name: "Approve", exact:true}).click();
+  expect((await finalized).ok()).toBe(true);
+  await page.reload();
+  await expect(page.getByText(proposal, {exact:true})).toBeVisible();
+  await expect(page.getByText(proposal, {exact:true}).locator('xpath=ancestor::div[.//span[normalize-space(.)="approved"]][1]')).toBeVisible();
+});

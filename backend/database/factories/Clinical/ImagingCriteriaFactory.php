@@ -6,7 +6,7 @@ use App\Models\Clinical\ImagingCriteria;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Clinical\ImagingCriteria>
+ * @extends Factory<ImagingCriteria>
  */
 class ImagingCriteriaFactory extends Factory
 {

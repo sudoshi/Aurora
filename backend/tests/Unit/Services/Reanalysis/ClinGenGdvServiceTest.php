@@ -1,7 +1,7 @@
 <?php
 
 use App\Services\Genomics\Reanalysis\ClinGenGdvService;
-use Illuminate\Support\Facades\Cache;
+use App\Services\Genomics\Reanalysis\GeneValidityRefreshException;
 use Illuminate\Support\Facades\Http;
 
 // Fixture CSV: 5 preamble/separator lines + column header + separator + 2 data rows
@@ -18,16 +18,15 @@ $gdvFixtureCsv = implode("\n", [
 ]);
 
 beforeEach(function () use ($gdvFixtureCsv) {
-    Cache::flush();
     config(['services.clingen_gdv.csv_url' => 'https://clingen.test/gdv.csv']);
     $this->service = new ClinGenGdvService;
     $this->fixtureCsv = $gdvFixtureCsv;
 });
 
-it('parses fixture CSV and returns both data rows via fetchAll', function () {
+it('parses fixture CSV and returns both data rows via refresh', function () {
     Http::fake(['https://clingen.test/gdv.csv' => Http::response($this->fixtureCsv, 200)]);
 
-    $rows = $this->service->fetchAll();
+    $rows = $this->service->refresh();
 
     expect($rows)->toHaveCount(2);
     expect($rows[0]['gene_symbol'])->toBe('BRCA1');
@@ -37,46 +36,54 @@ it('parses fixture CSV and returns both data rows via fetchAll', function () {
     expect($rows[1]['classification'])->toBe('Limited');
 });
 
-it('byGene returns matching rows case-insensitively', function () {
-    Http::fake(['https://clingen.test/gdv.csv' => Http::response($this->fixtureCsv, 200)]);
+it('downloads a fresh copy on every call', function () {
+    Http::fake(['https://clingen.test/gdv.csv' => Http::sequence()
+        ->push($this->fixtureCsv)
+        ->push(str_replace('"Limited"', '"Moderate"', $this->fixtureCsv))]);
 
-    $result = $this->service->byGene('BRCA1');
-
-    expect($result)->toHaveCount(1);
-    expect($result[0]['classification'])->toBe('Definitive');
-    expect($result[0]['gene_hgnc'])->toBe('HGNC:1100');
+    expect($this->service->refresh()[1]['classification'])->toBe('Limited');
+    expect($this->service->refresh()[1]['classification'])->toBe('Moderate');
 });
 
-it('byGene is case-insensitive for gene symbol lookup', function () {
-    Http::fake(['https://clingen.test/gdv.csv' => Http::response($this->fixtureCsv, 200)]);
+it('refuses a response it cannot trust', function (string $case, string $reason) {
+    $csv = $this->fixtureCsv;
+    Http::fake(['https://clingen.test/gdv.csv' => match ($case) {
+        'server error' => Http::response($csv, 500),
+        'no connection' => Http::failedConnection(),
+        'web page' => Http::response('<html>Maintenance</html>'),
+        'empty body' => Http::response(''),
+        'header without rows' => Http::response(strstr($csv, '"BRCA1"', true)),
+        'reordered columns' => Http::response(str_replace('"SOP","CLASSIFICATION"', '"CLASSIFICATION","SOP"', $csv)),
+        'cut off mid-row' => Http::response(strstr($csv, '"Limited"', true)),
+    }]);
 
-    $result = $this->service->byGene('brca1');
+    expect(fn () => $this->service->refresh())->toThrow(GeneValidityRefreshException::class, $reason);
+})->with([
+    ['server error', 'HTTP 500'],
+    ['no connection', 'could not be reached'],
+    ['web page', 'expected columns and rows'],
+    ['empty body', 'expected columns and rows'],
+    ['header without rows', 'expected columns and rows'],
+    ['reordered columns', 'expected columns and rows'],
+    ['cut off mid-row', 'incomplete row'],
+]);
 
-    expect($result)->toHaveCount(1);
-    expect($result[0]['gene_symbol'])->toBe('BRCA1');
-});
+it('makes no request when unconfigured or synthetic', function (array $config) {
+    Http::fake();
+    config($config);
 
-it('returns empty array when upstream returns 500', function () {
-    Http::fake(['https://clingen.test/gdv.csv' => Http::response('Internal Server Error', 500)]);
-
-    $result = $this->service->fetchAll();
-
-    expect($result)->toBe([]);
-});
-
-it('caches the result so the HTTP call is made only once', function () {
-    Http::fake(['https://clingen.test/gdv.csv' => Http::response($this->fixtureCsv, 200)]);
-
-    $this->service->fetchAll();
-    $this->service->fetchAll(); // second call should hit cache
-
-    Http::assertSentCount(1);
-});
+    expect($this->service->unavailableReason())->not->toBeNull();
+    expect(fn () => $this->service->refresh())->toThrow(GeneValidityRefreshException::class);
+    Http::assertNothingSent();
+})->with([
+    'blank address' => [['services.clingen_gdv.csv_url' => '']],
+    'synthetic beta' => [['beta.synthetic' => true]],
+]);
 
 it('skips preamble and header lines (no HGNC ids in those rows)', function () {
     Http::fake(['https://clingen.test/gdv.csv' => Http::response($this->fixtureCsv, 200)]);
 
-    $rows = $this->service->fetchAll();
+    $rows = $this->service->refresh();
 
     // Only the 2 real data rows should come through; preamble lines have no HGNC:\d+
     foreach ($rows as $row) {

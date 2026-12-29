@@ -39,11 +39,13 @@ export function ChannelList({ channels, activeSlug }: ChannelListProps) {
           Channels
         </p>
         <button
+          type="button"
           onClick={() => setShowCreateModal(true)}
+          aria-label="Create channel"
           title="Create channel"
           className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
         >
-          <Plus className="h-3.5 w-3.5" />
+          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
       {topicChannels.map((ch) => (
@@ -87,7 +89,7 @@ export function ChannelList({ channels, activeSlug }: ChannelListProps) {
 
       <SectionLabel>Direct Messages</SectionLabel>
       {dms.length === 0 ? (
-        <p className="px-4 text-xs italic text-muted-foreground/60">
+        <p className="px-4 text-xs italic text-muted-foreground">
           Click a user to start a conversation
         </p>
       ) : (
@@ -153,7 +155,7 @@ function ChannelItem({
           ? "border-l-2 border-primary bg-primary/10 text-foreground shadow-[inset_0_0_20px_rgba(13,148,136,0.06)]"
           : hasUnread
             ? "border-l-2 border-transparent text-foreground hover:bg-white/[0.04]"
-            : "border-l-2 border-transparent text-muted-foreground/70 hover:bg-white/[0.04] hover:text-foreground"
+            : "border-l-2 border-transparent text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"
       }`}
     >
       <span className={`truncate ${hasUnread ? "font-bold" : ""}`}>

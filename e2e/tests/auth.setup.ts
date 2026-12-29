@@ -1,22 +1,24 @@
 import { test as setup, expect } from "@playwright/test";
+import { fixturePassword } from "./helpers";
 import fs from "fs";
 import path from "path";
 
-const authFile = path.join(__dirname, "..", ".auth", "admin.json");
+const authFile = process.env.E2E_AUTH_FILE || path.join(__dirname, "..", ".auth", "admin.json");
 
-function tokenFromStoredState(): string | null {
+function tokenFromStoredState(origin: string): string | null {
   if (!fs.existsSync(authFile)) return null;
 
   try {
     const storageState = JSON.parse(fs.readFileSync(authFile, "utf8")) as {
       origins?: Array<{
+        origin: string;
         localStorage?: Array<{ name: string; value: string }>;
       }>;
     };
 
     const authItem = storageState.origins
-      ?.flatMap((origin) => origin.localStorage ?? [])
-      .find((item) => item.name === "aurora-auth");
+      ?.find((entry) => entry.origin === origin)?.localStorage
+      ?.find((item) => item.name === "aurora-auth");
     if (!authItem) return null;
 
     const authState = JSON.parse(authItem.value) as {
@@ -33,8 +35,8 @@ function tokenFromStoredState(): string | null {
   }
 }
 
-setup("authenticate as admin", async ({ page, request }) => {
-  const storedToken = tokenFromStoredState();
+setup("authenticate as admin", async ({ page, request, baseURL }) => {
+  const storedToken = baseURL && tokenFromStoredState(new URL(baseURL).origin);
   if (storedToken) {
     const response = await request.get("/api/auth/user", {
       headers: { Authorization: `Bearer ${storedToken}` },
@@ -47,7 +49,7 @@ setup("authenticate as admin", async ({ page, request }) => {
 
   await page.goto("/login");
   await page.getByLabel(/email/i).fill("admin@acumenus.net");
-  await page.getByLabel(/password/i).fill("superuser");
+  await page.getByLabel(/password/i).fill(fixturePassword("admin"));
   await page.getByRole("button", { name: /sign in/i }).click();
 
   // Wait for successful login

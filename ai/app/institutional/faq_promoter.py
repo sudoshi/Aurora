@@ -8,11 +8,17 @@ a ``faq`` artifact so future users can benefit from the collective wisdom.
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any, Optional
 
 from sqlalchemy import text
 
+from app.institutional.sharing import require_sharing_approval
+from app.memory.store_errors import visible_failure
+
 logger = logging.getLogger(__name__)
+
+_STORE = "Knowledge base"
 
 
 class FAQPromoter:
@@ -47,7 +53,9 @@ class FAQPromoter:
             threshold = settings.institutional_faq_threshold
         self._threshold = threshold
 
-    def check_and_promote(self, question: str, answer: str) -> bool:
+    def check_and_promote(
+        self, question: str, answer: str, *, approved_for_sharing: bool = False
+    ) -> bool:
         """Check if *question* has been asked enough times to warrant FAQ promotion.
 
         Counts distinct users in ``app.abby_messages`` (joined to conversations) whose
@@ -61,64 +69,65 @@ class FAQPromoter:
             The question text to evaluate.
         answer:
             The answer to associate with the FAQ artifact if promoted.
+        approved_for_sharing:
+            Whether a person approved this question and answer for all users.
+            Without it, a question raises ``SharingNotApproved``.
 
         Returns
         -------
         bool
             ``True`` if the question was promoted to an FAQ, ``False`` otherwise.
         """
-        # Strip to a keyword for the ILIKE pattern (first 100 chars)
-        pattern = f"%{question[:100]}%"
-
-        try:
-            with self._engine.connect() as conn:
-                row = conn.execute(
-                    text(
-                        """
-                        SELECT COUNT(DISTINCT c.user_id)
-                        FROM app.abby_messages m
-                        JOIN app.abby_conversations c ON c.id = m.conversation_id
-                        WHERE m.role = 'user'
-                          AND m.content ILIKE :pattern
-                        """
-                    ),
-                    {"pattern": pattern},
-                ).fetchone()
-                count = int(row[0]) if row else 0
-
-            if count < self._threshold:
-                return False
-
-            # Promote to FAQ
-            with self._engine.connect() as conn:
-                conn.execute(
-                    text(
-                        """
-                        INSERT INTO app.abby_knowledge_artifacts
-                            (type, title, summary, status)
-                        VALUES
-                            ('faq', :title, :summary, 'active')
-                        ON CONFLICT DO NOTHING
-                        """
-                    ),
-                    {
-                        "title": question[:255],
-                        "summary": answer[:1000],
-                    },
-                )
-                conn.commit()
-            logger.info(
-                "FAQ promoted: question=%r (asked by %d distinct users)",
-                question[:80],
-                count,
-            )
-            return True
-
-        except Exception:
-            logger.exception(
-                "FAQ promotion check failed for question=%r", question[:80]
-            )
+        question = question.strip()
+        if not question:
             return False
+        require_sharing_approval(approved_for_sharing, "FAQ")
+
+        # Match the first 100 characters literally, not as wildcards
+        literal = re.sub(r"([\\%_])", r"\\\1", question[:100])
+        pattern = f"%{literal}%"
+
+        with visible_failure(_STORE), self._engine.connect() as conn:
+            row = conn.execute(
+                text(
+                    """
+                    SELECT COUNT(DISTINCT c.user_id)
+                    FROM app.abby_messages m
+                    JOIN app.abby_conversations c ON c.id = m.conversation_id
+                    WHERE m.role = 'user'
+                      AND m.content ILIKE :pattern
+                    """
+                ),
+                {"pattern": pattern},
+            ).fetchone()
+            count = int(row[0]) if row else 0
+
+        if count < self._threshold:
+            return False
+
+        # Promote to FAQ
+        with visible_failure(_STORE), self._engine.connect() as conn:
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO app.abby_knowledge_artifacts
+                        (type, title, summary, status)
+                    VALUES
+                        ('faq', :title, :summary, 'active')
+                    ON CONFLICT DO NOTHING
+                    """
+                ),
+                {
+                    "title": question[:255],
+                    "summary": answer[:1000],
+                },
+            )
+            conn.commit()
+        logger.info(
+            "FAQ promoted (asked by %d distinct users)",
+            count,
+        )
+        return True
 
     def get_faqs(self, limit: int = 20) -> list[dict[str, Any]]:
         """Return active FAQ artifacts from the institutional knowledge base.
@@ -135,22 +144,18 @@ class FAQPromoter:
             ``app.abby_knowledge_artifacts`` where ``type = 'faq'`` and
             ``status = 'active'``.
         """
-        try:
-            with self._engine.connect() as conn:
-                rows = conn.execute(
-                    text(
-                        """
-                        SELECT id, type, title, summary, usage_count, status
-                        FROM app.abby_knowledge_artifacts
-                        WHERE type = 'faq'
-                          AND status = 'active'
-                        ORDER BY usage_count DESC
-                        LIMIT :limit
-                        """
-                    ),
-                    {"limit": limit},
-                ).fetchall()
-            return [dict(row._mapping) for row in rows]
-        except Exception:
-            logger.exception("get_faqs query failed")
-            return []
+        with visible_failure(_STORE), self._engine.connect() as conn:
+            rows = conn.execute(
+                text(
+                    """
+                    SELECT id, type, title, summary, usage_count, status
+                    FROM app.abby_knowledge_artifacts
+                    WHERE type = 'faq'
+                      AND status = 'active'
+                    ORDER BY usage_count DESC
+                    LIMIT :limit
+                    """
+                ),
+                {"limit": limit},
+            ).fetchall()
+        return [dict(row._mapping) for row in rows]

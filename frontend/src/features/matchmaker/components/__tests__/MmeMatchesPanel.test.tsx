@@ -34,4 +34,25 @@ describe("MmeMatchesPanel", () => {
     renderWithProviders(<MmeMatchesPanel odysseyId={5} />);
     await waitFor(() => expect(screen.getByText(/no matchmaker matches/i)).toBeInTheDocument());
   });
+
+  it("surfaces server 403 opt-in required message when matchmaker search is forbidden", async () => {
+    server.use(
+      http.get("/api/odysseys/5/mme-matches", () =>
+        HttpResponse.json({ success: true, data: [] }),
+      ),
+      http.post("/api/odysseys/5/mme-search", () =>
+        HttpResponse.json(
+          { message: "Patient opt-in consent is required for Matchmaker Exchange search." },
+          { status: 403 },
+        ),
+      ),
+    );
+
+    renderWithProviders(<MmeMatchesPanel odysseyId={5} />);
+    fireEvent.click(screen.getByRole("button", { name: /search matchmaker/i }));
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/opt-in required/i);
+    expect(alert).toHaveTextContent(/patient opt-in consent is required/i);
+  });
 });

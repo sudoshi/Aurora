@@ -15,6 +15,8 @@ class ClinVarSyncLog extends Model
         'status',
         'variants_inserted',
         'variants_updated',
+        'variants_skipped',
+        'variants_retired',
         'error_message',
         'started_at',
         'finished_at',
@@ -26,6 +28,8 @@ class ClinVarSyncLog extends Model
             'papu_only' => 'boolean',
             'variants_inserted' => 'integer',
             'variants_updated' => 'integer',
+            'variants_skipped' => 'integer',
+            'variants_retired' => 'integer',
             'started_at' => 'datetime',
             'finished_at' => 'datetime',
         ];

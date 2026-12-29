@@ -92,7 +92,8 @@ class AcmgAutoEvidence
         // Same-residue (PS1/PM5) matches must contain the residue number in their HGVS,
         // so prefilter on it to avoid loading every pathogenic record for hot genes
         // (BRCA1/TP53 hold thousands); the exact parse below still confirms ref+position.
-        $candidates = ClinVarVariant::where('gene_symbol', $gene)
+        $candidates = ClinVarVariant::current()
+            ->where('gene_symbol', $gene)
             ->where('is_pathogenic', true)
             ->whereNotNull('hgvs')
             ->where('hgvs', 'like', '%'.$target['position'].'%')

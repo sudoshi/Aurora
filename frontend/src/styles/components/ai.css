@@ -95,7 +95,7 @@
 .ai-input .ai-send-btn {
   display: flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: var(--radius-sm);
-  border: none; background: var(--primary); color: var(--text-primary);
+  border: none; background: var(--primary); color: var(--surface-darkest);
   cursor: pointer; flex-shrink: 0;
   transition: background var(--duration-fast), box-shadow var(--duration-fast);
 }

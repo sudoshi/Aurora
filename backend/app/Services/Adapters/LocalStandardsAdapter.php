@@ -22,55 +22,55 @@ abstract class LocalStandardsAdapter implements ClinicalDataAdapter
 
     public function getConditions(string $patientId): array
     {
-        return $this->decorateCollection('conditions', $this->manualAdapter->getConditions($patientId));
+        return $this->decorateCollection('conditions', $this->manualAdapter->getConditions($patientId), $patientId);
     }
 
     public function getMedications(string $patientId): array
     {
-        return $this->decorateCollection('medications', $this->manualAdapter->getMedications($patientId));
+        return $this->decorateCollection('medications', $this->manualAdapter->getMedications($patientId), $patientId);
     }
 
     public function getProcedures(string $patientId): array
     {
-        return $this->decorateCollection('procedures', $this->manualAdapter->getProcedures($patientId));
+        return $this->decorateCollection('procedures', $this->manualAdapter->getProcedures($patientId), $patientId);
     }
 
     public function getMeasurements(string $patientId): array
     {
-        return $this->decorateCollection('measurements', $this->manualAdapter->getMeasurements($patientId));
+        return $this->decorateCollection('measurements', $this->manualAdapter->getMeasurements($patientId), $patientId);
     }
 
     public function getObservations(string $patientId): array
     {
-        return $this->decorateCollection('observations', $this->manualAdapter->getObservations($patientId));
+        return $this->decorateCollection('observations', $this->manualAdapter->getObservations($patientId), $patientId);
     }
 
     public function getVisits(string $patientId): array
     {
-        return $this->decorateCollection('visits', $this->manualAdapter->getVisits($patientId));
+        return $this->decorateCollection('visits', $this->manualAdapter->getVisits($patientId), $patientId);
     }
 
     public function getNotes(string $patientId, int $page = 1, int $perPage = 50): array
     {
-        return $this->decorateNotes($this->manualAdapter->getNotes($patientId, $page, $perPage));
+        return $this->decorateNotes($this->manualAdapter->getNotes($patientId, $page, $perPage), $patientId);
     }
 
     public function getImaging(string $patientId): array
     {
-        return $this->decorateCollection('imaging', $this->manualAdapter->getImaging($patientId));
+        return $this->decorateCollection('imaging', $this->manualAdapter->getImaging($patientId), $patientId);
     }
 
     public function getGenomics(string $patientId): array
     {
-        return $this->decorateCollection('genomics', $this->manualAdapter->getGenomics($patientId));
+        return $this->decorateCollection('genomics', $this->manualAdapter->getGenomics($patientId), $patientId);
     }
 
-    public function getFullProfile(string $patientId): array
+    public function getFullProfile(string $patientId, ?array $sections = null, bool $recordsOnly = false): array
     {
-        $profile = $this->manualAdapter->getFullProfile($patientId);
+        $profile = $this->manualAdapter->getFullProfile($patientId, $sections, $recordsOnly);
 
-        if ($profile === []) {
-            return [];
+        if ($profile === [] || $recordsOnly) {
+            return $profile;
         }
 
         $profile['patient'] = $this->decoratePatient($profile['patient']);
@@ -85,10 +85,14 @@ abstract class LocalStandardsAdapter implements ClinicalDataAdapter
             'imaging',
             'genomics',
         ] as $domain) {
-            $profile[$domain] = $this->decorateCollection($domain, $profile[$domain] ?? []);
+            if (isset($profile[$domain])) {
+                $profile[$domain] = $this->decorateCollection($domain, $profile[$domain], $patientId);
+            }
         }
 
-        $profile['notes'] = $this->decorateNotes($profile['notes'] ?? []);
+        if (isset($profile['notes'])) {
+            $profile['notes'] = $this->decorateNotes($profile['notes'], $patientId);
+        }
 
         return $profile;
     }
@@ -99,13 +103,18 @@ abstract class LocalStandardsAdapter implements ClinicalDataAdapter
     }
 
     /**
+     * Full-profile rows are normalized without a patient_id, so the owning
+     * patient is supplied here; without it a projection has no subject.
+     *
      * @param  array<int, mixed>  $records
      * @return array<int, array<string, mixed>>
      */
-    protected function decorateCollection(string $domain, array $records): array
+    protected function decorateCollection(string $domain, array $records, ?string $patientId = null): array
     {
+        $context = $patientId === null ? [] : ['patient_id' => (int) $patientId];
+
         return array_map(
-            fn (mixed $record): array => $this->decorateRecord($domain, $this->recordToArray($record)),
+            fn (mixed $record): array => $this->decorateRecord($domain, $this->recordToArray($record) + $context),
             $records
         );
     }
@@ -114,13 +123,13 @@ abstract class LocalStandardsAdapter implements ClinicalDataAdapter
      * @param  array<string, mixed>  $notes
      * @return array<string, mixed>
      */
-    protected function decorateNotes(array $notes): array
+    protected function decorateNotes(array $notes, ?string $patientId = null): array
     {
         if (! array_key_exists('data', $notes) || ! is_array($notes['data'])) {
             return $notes;
         }
 
-        $notes['data'] = $this->decorateCollection('notes', $notes['data']);
+        $notes['data'] = $this->decorateCollection('notes', $notes['data'], $patientId);
 
         return $notes;
     }

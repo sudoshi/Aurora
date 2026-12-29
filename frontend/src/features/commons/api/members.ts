@@ -9,14 +9,14 @@ import { CHANNELS_KEY, MEMBERS_KEY } from "./keys";
 
 async function fetchMembers(slug: string): Promise<ChannelMember[]> {
   const { data } = await apiClient.get<{ data: ChannelMember[] }>(
-    `/api/commons/channels/${slug}/members`,
+    `/commons/channels/${slug}/members`,
   );
   return data.data;
 }
 
 async function joinChannel(slug: string): Promise<ChannelMember> {
   const { data } = await apiClient.post<{ data: ChannelMember }>(
-    `/api/commons/channels/${slug}/members`,
+    `/commons/channels/${slug}/members`,
   );
   return data.data;
 }
@@ -27,7 +27,7 @@ async function updateNotificationPreference(
   preference: "all" | "mentions" | "none",
 ): Promise<ChannelMember> {
   const { data } = await apiClient.patch<{ data: ChannelMember }>(
-    `/api/commons/channels/${slug}/members/${memberId}`,
+    `/commons/channels/${slug}/members/${memberId}`,
     { notification_preference: preference },
   );
   return data.data;

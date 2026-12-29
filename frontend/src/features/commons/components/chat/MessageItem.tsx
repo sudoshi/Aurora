@@ -44,8 +44,10 @@ export function MessageItem({
     minute: "2-digit",
   });
 
-  const isAuthor = message.user.id === currentUserId;
-  const isDeleted = message.deleted_at !== null;
+  const authorId = message.user?.id ?? 0;
+  const authorName = message.user?.name ?? "Unknown";
+  const isAuthor = authorId === currentUserId;
+  const isDeleted = message.deleted_at != null;
 
   return (
     <>
@@ -54,7 +56,7 @@ export function MessageItem({
           {!isDeleted && (
             <div className="absolute -top-3.5 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-10">
               <div className="flex items-center gap-0.5 rounded-lg border border-white/[0.08] bg-[#1a1a24] px-1 py-0.5 shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-xl">
-                <ActionBarButton icon={SmilePlus} label="React" onClick={() => {}} />
+                <ActionBarButton icon={SmilePlus} label="React" onClick={() => toggleReaction.mutate({ messageId: message.id, emoji: "thumbsup" })} />
                 <ActionBarButton icon={Reply} label="Reply" onClick={() => setShowThread(true)} />
                 <ActionBarButton icon={Pin} label="Pin" onClick={() => pinMessage.mutate({ slug, messageId: message.id })} />
                 <MessageActionMenu
@@ -72,14 +74,14 @@ export function MessageItem({
           )}
         <div
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
-          style={{ backgroundColor: avatarColor(message.user.id) }}
+          style={{ backgroundColor: avatarColor(authorId) }}
         >
-          {getInitials(message.user.name)}
+          {getInitials(authorName)}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <span className="text-[13px] font-semibold text-foreground">
-              {message.user.name}
+              {authorName}
             </span>
             <span className="ml-1 text-[11px] text-muted-foreground">{time}</span>
             {message.is_edited && !isDeleted && (
@@ -167,10 +169,10 @@ export function MessageItem({
               <span>
                 {message.reply_count} {message.reply_count === 1 ? "reply" : "replies"}
               </span>
-              <span className="text-muted-foreground/50 group-hover/thread:text-muted-foreground transition-colors">
+              <span className="text-muted-foreground group-hover/thread:text-foreground transition-colors">
                 View thread
               </span>
-              <ChevronDown className="h-3 w-3 text-muted-foreground/40" />
+              <ChevronDown className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -202,7 +204,7 @@ function ActionBarButton({ icon: Icon, label, onClick }: { icon: React.Component
     <button
       onClick={onClick}
       title={label}
-      className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground/60 hover:bg-white/[0.08] hover:text-foreground transition-colors"
+      className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-white/[0.08] hover:text-foreground transition-colors"
     >
       <Icon className="h-3.5 w-3.5" />
     </button>

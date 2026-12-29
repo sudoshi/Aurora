@@ -1,170 +1,70 @@
 # Aurora Federation Guide
 
-Federation enables opt-in cross-institution data sharing for clinical case collaboration. It is **disabled by default** and requires explicit activation at every level (system, institution, case).
+Federation lets Aurora instances ask each other how many similar patients they have,
+without sharing patient records. It is **off by default**, and nothing is shared until
+an operator enables each step below.
 
-## Architecture Overview
+Setup commands and settings are in [`federation/README.md`](../../federation/README.md).
 
-```
- Institution A                          Institution B
- +--------------+                       +--------------+
- |  Aurora API  |<-- mTLS + JWT ------->|  Aurora API  |
- |              |                       |              |
- |  Local DB    |                       |  Local DB    |
- +--------------+                       +--------------+
-       |                                       |
-       +----------- Federation Broker ---------+
-                    (optional hub)
-```
-
-### Design Principles
-
-1. **Opt-in at every level** -- Federation is off by default. Admins enable it system-wide, then per-institution, then per-case.
-2. **Data stays local** -- Patient data never leaves the origin institution. Only de-identified case summaries and decision metadata are shared.
-3. **Mutual TLS** -- All federation traffic uses certificate-pinned mTLS connections.
-4. **Signed payloads** -- Every federated message is signed with the origin institution's private key.
-5. **Audit everything** -- All federated queries and responses are logged in the audit trail.
-
-## Certificate Generation
-
-Each Aurora instance needs a unique certificate pair for federation identity.
-
-```bash
-# Generate a private key
-openssl genrsa -out federation.key 4096
-
-# Generate a Certificate Signing Request
-openssl req -new -key federation.key -out federation.csr \
-  -subj "/CN=aurora.your-institution.org/O=Your Institution/C=US"
-
-# Self-sign (for development) or submit CSR to your CA
-openssl x509 -req -in federation.csr -signkey federation.key \
-  -out federation.crt -days 365 -sha256
-
-# Store in a secure location
-mkdir -p storage/federation/certs
-mv federation.key federation.crt storage/federation/certs/
-chmod 600 storage/federation/certs/federation.key
-```
-
-### Environment Configuration
-
-```env
-FEDERATION_ENABLED=false
-FEDERATION_CERT_PATH=storage/federation/certs/federation.crt
-FEDERATION_KEY_PATH=storage/federation/certs/federation.key
-FEDERATION_INSTITUTION_ID=your-institution-uuid
-FEDERATION_BROKER_URL=https://federation.acumenus.net
-```
-
-## Peer Registration
-
-Before two institutions can communicate, they must exchange certificates and register as peers.
-
-### 1. Export Your Public Certificate
-
-```bash
-# Share this file with the peer institution (NOT the .key file)
-cat storage/federation/certs/federation.crt
-```
-
-### 2. Register a Peer
-
-```bash
-# Via admin API
-curl -X POST https://aurora.your-institution.org/api/admin/federation/peers \
-  -H "Authorization: Bearer $TOKEN" \
-  -F "name=Partner Hospital" \
-  -F "endpoint=https://aurora.partner-hospital.org/api/federation" \
-  -F "certificate=@partner-hospital.crt"
-```
-
-### 3. Accept Peer Request (on the other side)
-
-The peer institution must also register your certificate and approve the connection.
-
-## Query Flow
+## How it works
 
 ```
-1. Clinician creates federated case query
-   |
-2. Aurora validates permissions (user role + case federation flag)
-   |
-3. Request signed with institution private key
-   |
-4. mTLS connection established to peer
-   |
-5. Peer validates certificate + signature
-   |
-6. Peer checks its own federation policies
-   |
-7. Peer returns de-identified response
-   |
-8. Origin Aurora logs the exchange in audit trail
-   |
-9. Results displayed to clinician (with source attribution)
+ Institution A                               Institution B
+ Aurora -> relay A  -- signed query -->  relay B -> snapshot file
+ Aurora <- relay A  <- signed aggregate --  relay B
 ```
 
-### Request Format
+1. Institution B exports a de-identified snapshot of approved patient sources with
+   `php artisan federation:export-snapshot`. Its relay reads that file and never
+   connects to the clinical database.
+2. Each institution registers the other's relay URL and Ed25519 public key.
+3. A's relay sends a signed query containing a fingerprint vector and filters.
+4. B's relay checks the signature, the permission granted to A and the rate limit,
+   then computes an aggregate and records the decision in its audit log.
+5. A's relay verifies B's signature and returns the aggregate.
 
-```json
-{
-  "query_id": "uuid",
-  "origin_institution": "uuid",
-  "query_type": "case_match",
-  "parameters": {
-    "specialty": "oncology",
-    "conditions": ["BRAF V600E melanoma"],
-    "intent": "treatment_precedent"
-  },
-  "signature": "base64-encoded-signature",
-  "timestamp": "2026-03-21T12:00:00Z"
-}
-```
+## What must be switched on
 
-### Response Format
+| Control | Where | Default |
+|---|---|---|
+| Snapshot export | `FEDERATION_EXPORT_ENABLED` (backend) | off |
+| Patient sources allowed in the export | `FEDERATION_EXPORT_APPROVED_SOURCES` (backend) | none |
+| Named approver for each export | `--approved-by`, recorded in the Laravel log | required |
+| Answering peers | `FEDERATION_RESPOND_ENABLED` (relay) | off |
+| What each peer may ask | `allowed_inbound` at registration | nothing |
 
-```json
-{
-  "query_id": "uuid",
-  "responding_institution": "uuid",
-  "matches": [
-    {
-      "case_summary": "De-identified case description...",
-      "outcome": "Complete response after combination immunotherapy",
-      "decision_type": "treatment_recommendation",
-      "specialty": "oncology"
-    }
-  ],
-  "match_count": 1,
-  "signature": "base64-encoded-signature",
-  "timestamp": "2026-03-21T12:00:01Z"
-}
-```
+`--approved-by` records a name. It does not verify who typed it.
 
-## Security Model
+## What leaves the institution
+
+- **In a query:** one patient's fingerprint vector, any filters and the vector's model
+  name. There is no patient ID, but the vector is derived from that patient's record.
+- **In an answer:** a patient count, mean similarity, and counts by diagnosis code and
+  ten-year age band. Counts are floored to a multiple of k (at least 5) and smaller
+  groups are left out. Too few matches looks the same as none.
+
+Patient rows, names, record numbers, dates and free text are not sent.
+
+## Security controls
 
 | Layer | Mechanism |
-|-------|-----------|
-| Transport | mTLS with certificate pinning |
-| Authentication | Institution certificate identity |
-| Authorization | Peer allowlist + per-case federation flag |
-| Integrity | RSA signature on every payload |
-| Confidentiality | TLS 1.3 encryption in transit |
-| Data Minimization | Only de-identified summaries shared |
-| Audit | Every query/response logged with full metadata |
+|---|---|
+| Integrity and authentication | Ed25519 signature on every query and answer |
+| Replay | Single-use query IDs, two-minute time window |
+| Authorization | Registered peers only, with per-peer query permissions |
+| Abuse | Hourly query limit per peer |
+| Local access | `X-Federation-Token` on query and peer admin endpoints |
+| Audit | Outcome, peer and payload digest for each inbound query |
 
-### Threat Mitigations
+To cut off a peer, delete it from the registry:
+`DELETE /federation/peers/{id}`.
 
-- **Unauthorized access** -- Only registered and mutually-authenticated peers can communicate.
-- **Data leakage** -- PHI never leaves the origin; only de-identified summaries cross the wire.
-- **Replay attacks** -- Timestamps and query IDs prevent replay; responses expire after 5 minutes.
-- **Certificate compromise** -- Immediate revocation via admin panel; peers reject revoked certs.
-- **Man-in-the-middle** -- Certificate pinning prevents interception even with compromised CAs.
+## Not implemented
 
-## Privacy Guarantees
+Do not connect a real partner institution until the first item is in place.
 
-1. **No PHI in transit** -- Patient identifiers (name, MRN, DOB) are stripped before any federated response.
-2. **Opt-in consent chain** -- System admin enables federation, institution admin approves peers, case owner enables federation per case.
-3. **Right to disconnect** -- Any institution can revoke federation at any time; all cached peer data is purged.
-4. **Audit transparency** -- Users can see which cases were queried by which peers and when.
-5. **Data retention limits** -- Federated query results are ephemeral and not stored beyond the session.
+- **TLS is not enforced by the relay.** `FEDERATION_REQUIRE_MTLS` has no effect. Use a
+  proxy that terminates mutual TLS.
+- There is no broker, per-case consent flag, admin screen or free-text case matching.
+- Snapshots are not refreshed automatically. Re-run the export to update or withdraw
+  patients.

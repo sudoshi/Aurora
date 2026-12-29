@@ -22,11 +22,13 @@ services:
     ports:
       - "8100:8100"
     environment:
+      AI_SERVICE_TOKEN: "${AI_SERVICE_TOKEN:-}"
       DATABASE_URL: "${AI_DATABASE_URL:-postgresql://smudoshi@host.docker.internal:5432/aurora}"
       CLAUDE_API_KEY: "${CLAUDE_API_KEY:-}"
-      CLAUDE_MODEL: "${CLAUDE_MODEL:-claude-sonnet-4-6}"
-      BIOMCP_ENABLED: "true"
+      CLAUDE_MODEL: "${CLAUDE_MODEL:-claude-sonnet-4-20250514}"
+      BIOMCP_ENABLED: "${BIOMCP_ENABLED:-false}"
       OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    restart: unless-stopped
+    restart: "no"

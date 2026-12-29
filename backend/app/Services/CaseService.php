@@ -62,20 +62,18 @@ class CaseService
      */
     public function addTeamMember(ClinicalCase $case, int $userId, string $role): CaseTeamMember
     {
-        $existing = CaseTeamMember::where('case_id', $case->id)
-            ->where('user_id', $userId)
-            ->first();
-
-        if ($existing) {
-            throw new \InvalidArgumentException('User is already a team member of this case.');
-        }
-
-        return CaseTeamMember::create([
+        $member = CaseTeamMember::firstOrCreate([
             'case_id' => $case->id,
             'user_id' => $userId,
+        ], [
             'role' => $role,
             'invited_at' => Carbon::now(),
         ]);
+        if (! $member->wasRecentlyCreated) {
+            throw new \InvalidArgumentException('User is already a team member of this case.');
+        }
+
+        return $member;
     }
 
     /**
@@ -106,7 +104,8 @@ class CaseService
     public function getCasesForUser(int $userId, array $filters = []): LengthAwarePaginator
     {
         $query = ClinicalCase::forUser($userId)
-            ->with(['creator', 'patient'])
+            // The patient's category is derived from conditions; loading them here avoids a query per case.
+            ->with(['creator', 'patient.conditions:id,patient_id,concept_name'])
             ->withCount(['teamMembers', 'discussions', 'annotations', 'documents', 'decisions']);
 
         if (! empty($filters['status'])) {
@@ -126,6 +125,11 @@ class CaseService
         }
 
         return $query->orderBy('updated_at', 'desc')
-            ->paginate((int) ($filters['per_page'] ?? 15));
+            ->paginate((int) ($filters['per_page'] ?? 15))
+            ->through(function (ClinicalCase $case): ClinicalCase {
+                $case->patient?->makeHidden('conditions');
+
+                return $case;
+            });
     }
 }

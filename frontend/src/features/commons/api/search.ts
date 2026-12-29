@@ -14,7 +14,7 @@ async function searchMessages(
   const params = new URLSearchParams({ q: query });
   if (channel) params.set("channel", channel);
   const { data } = await apiClient.get<{ data: SearchResult[] }>(
-    `/api/commons/messages/search?${params.toString()}`,
+    `/commons/messages/search?${params.toString()}`,
   );
   return data.data;
 }
@@ -26,7 +26,7 @@ async function searchObjects(
   const params = new URLSearchParams({ q: query });
   if (type) params.set("type", type);
   const { data } = await apiClient.get<{ data: ObjectSearchResult[] }>(
-    `/api/commons/objects/search?${params.toString()}`,
+    `/commons/objects/search?${params.toString()}`,
   );
   return data.data;
 }

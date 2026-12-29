@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, renderHook } from "@testing-library/react";
+import { cleanup, render, renderHook } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import type { ReactElement, ReactNode } from "react";
 import { useAuthStore } from "@/stores/authStore";
@@ -55,6 +55,9 @@ export function renderHookWithProviders<TResult>(
 }
 
 export function resetStores(): void {
+  // Unmount any rendered trees before resetting Zustand stores so mounted
+  // subscribers do not trigger out-of-act state updates during teardown.
+  cleanup();
   useAuthStore.setState({ token: null, user: null, isAuthenticated: false });
   useProfileStore.setState({ recentProfiles: [] });
   useUiStore.setState({ commandPaletteOpen: false });

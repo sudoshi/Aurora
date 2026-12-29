@@ -1,20 +1,25 @@
-"""PostgreSQL-backed conversation store with pgvector semantic search.
+"""Conversation store on the ``app.abby_conversations`` and ``app.abby_messages`` tables.
 
-All SQL uses the ``app.`` schema prefix and ``sqlalchemy.text()`` for queries.
-Methods degrade gracefully — exceptions are logged, not re-raised (callers get
-empty results rather than a 500 error).
+Laravel owns both tables. They hold no embeddings, so similarity is computed here over
+the user's recent messages. Database failures raise ``StoreUnavailable``.
 """
 
 from __future__ import annotations
 
-import logging
+import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-logger = logging.getLogger(__name__)
+from app.memory.store_errors import visible_failure
+
+_STORE = "Conversation store"
+
+# Each search embeds its candidates, so their number must stay bounded.
+_SEARCH_CANDIDATES = 200
 
 
 @dataclass
@@ -29,8 +34,17 @@ class MessageResult:
     created_at: Any = None
 
 
+def _cosine_distance(a: Sequence[float], b: Sequence[float]) -> float:
+    norms = math.sqrt(sum(float(x) ** 2 for x in a)) * math.sqrt(
+        sum(float(y) ** 2 for y in b)
+    )
+    if norms == 0:
+        return 1.0
+    return 1.0 - sum(float(x) * float(y) for x, y in zip(a, b, strict=True)) / norms
+
+
 class ConversationStore:
-    """Stores conversation messages in PostgreSQL with pgvector embeddings.
+    """Reads and writes a user's own conversation messages.
 
     Parameters
     ----------
@@ -39,23 +53,12 @@ class ConversationStore:
     embedder:
         Any object exposing ``encode(texts: list[str]) -> list[list[float]]``.
         Typically a ``sentence_transformers.SentenceTransformer`` instance.
-    embedding_dim:
-        Dimensionality expected from the embedder (default 384 for all-MiniLM-L6-v2).
+        Only ``search_similar`` uses it.
     """
 
-    def __init__(
-        self,
-        engine: Engine,
-        embedder: Any,
-        embedding_dim: int = 384,
-    ) -> None:
+    def __init__(self, engine: Engine, embedder: Any) -> None:
         self._engine = engine
         self._embedder = embedder
-        self._embedding_dim = embedding_dim
-
-    # ------------------------------------------------------------------
-    # Write path
-    # ------------------------------------------------------------------
 
     def store_message(
         self,
@@ -63,45 +66,36 @@ class ConversationStore:
         conversation_id: int,
         role: str,
         content: str,
-        user_id: int | None = None,
-    ) -> None:
-        """Embed ``content`` and persist the message to ``app.conversation_messages``.
+        user_id: int,
+    ) -> int:
+        """Add a message to the user's own conversation and return its id.
 
-        Uses a ctid sub-query pattern to avoid the PostgreSQL limitation that
-        UPDATE does not support LIMIT.
+        Raises ``LookupError`` if the user has no such conversation.
         """
-        try:
-            embedding = self._embedder.encode([content])[0]
-            embedding_str = "[" + ",".join(str(v) for v in embedding) + "]"
-
-            with self._engine.connect() as conn:
-                conn.execute(
-                    text(
-                        """
-                        INSERT INTO app.conversation_messages
-                            (conversation_id, role, content, embedding, user_id)
-                        VALUES
-                            (:conversation_id, :role, :content, :embedding::vector, :user_id)
-                        """
-                    ),
-                    {
-                        "conversation_id": conversation_id,
-                        "role": role,
-                        "content": content,
-                        "embedding": embedding_str,
-                        "user_id": user_id,
-                    },
-                )
-                conn.commit()
-        except Exception:
-            logger.exception(
-                "ConversationStore.store_message failed for conversation_id=%s",
-                conversation_id,
-            )
-
-    # ------------------------------------------------------------------
-    # Read paths
-    # ------------------------------------------------------------------
+        with visible_failure(_STORE), self._engine.connect() as conn:
+            row = conn.execute(
+                text(
+                    """
+                    INSERT INTO app.abby_messages
+                        (conversation_id, role, content, created_at)
+                    SELECT c.id, :role, :content, CURRENT_TIMESTAMP
+                    FROM app.abby_conversations c
+                    WHERE c.id = :conversation_id
+                      AND c.user_id = :user_id
+                    RETURNING id
+                    """
+                ),
+                {
+                    "conversation_id": conversation_id,
+                    "role": role,
+                    "content": content,
+                    "user_id": user_id,
+                },
+            ).fetchone()
+            conn.commit()
+        if row is None:
+            raise LookupError(f"Conversation {conversation_id} not found for this user")
+        return int(row[0])
 
     def search_similar(
         self,
@@ -111,55 +105,33 @@ class ConversationStore:
         limit: int = 10,
         distance_threshold: float = 1.0,
     ) -> list[MessageResult]:
-        """Return messages semantically similar to ``query`` using cosine distance.
+        """Return the user's recent messages closest to ``query``, closest first.
 
-        Results are ordered by ascending cosine distance (closer = more similar).
+        Uses cosine distance over the user's latest messages only.
         """
-        try:
-            query_embedding = self._embedder.encode([query])[0]
-            embedding_str = "[" + ",".join(str(v) for v in query_embedding) + "]"
-
-            with self._engine.connect() as conn:
-                rows = conn.execute(
-                    text(
-                        """
-                        SELECT
-                            cm.id,
-                            cm.role,
-                            cm.content,
-                            cm.embedding <=> :query_vec::vector AS distance,
-                            cm.conversation_id
-                        FROM app.conversation_messages cm
-                        JOIN app.conversations c ON c.id = cm.conversation_id
-                        WHERE c.user_id = :user_id
-                          AND cm.embedding <=> :query_vec::vector < :threshold
-                        ORDER BY distance ASC
-                        LIMIT :limit
-                        """
-                    ),
-                    {
-                        "query_vec": embedding_str,
-                        "user_id": user_id,
-                        "threshold": distance_threshold,
-                        "limit": limit,
-                    },
-                ).fetchall()
-
-            return [
-                MessageResult(
-                    id=row[0],
-                    role=row[1],
-                    content=row[2],
-                    distance=row[3],
-                    conversation_id=row[4],
-                )
-                for row in rows
-            ]
-        except Exception:
-            logger.exception(
-                "ConversationStore.search_similar failed for user_id=%s", user_id
-            )
+        candidates = self.get_recent(user_id=user_id, limit=_SEARCH_CANDIDATES)
+        if not candidates:
             return []
+        query_vector, *vectors = self._embedder.encode(
+            [query, *(message.content for message in candidates)]
+        )
+        scored = [
+            MessageResult(
+                id=message.id,
+                role=message.role,
+                content=message.content,
+                distance=_cosine_distance(query_vector, vector),
+                conversation_id=message.conversation_id,
+                created_at=message.created_at,
+            )
+            for message, vector in zip(candidates, vectors, strict=True)
+        ]
+        close = [
+            m
+            for m in scored
+            if m.distance is not None and m.distance < distance_threshold
+        ]
+        return sorted(close, key=lambda m: m.distance or 0.0)[:limit]
 
     def get_recent(
         self,
@@ -169,44 +141,35 @@ class ConversationStore:
         conversation_id: int | None = None,
     ) -> list[MessageResult]:
         """Return the most recent messages for a user, newest first."""
-        try:
-            filters = "c.user_id = :user_id"
-            params: dict[str, Any] = {"user_id": user_id, "limit": limit}
+        conversation_filter = ""
+        params: dict[str, Any] = {"user_id": user_id, "limit": limit}
+        if conversation_id is not None:
+            conversation_filter = "AND m.conversation_id = :conversation_id"
+            params["conversation_id"] = conversation_id
 
-            if conversation_id is not None:
-                filters += " AND cm.conversation_id = :conversation_id"
-                params["conversation_id"] = conversation_id
+        with visible_failure(_STORE), self._engine.connect() as conn:
+            rows = conn.execute(
+                text(
+                    f"""
+                    SELECT m.id, m.role, m.content, m.created_at, m.conversation_id
+                    FROM app.abby_messages m
+                    JOIN app.abby_conversations c ON c.id = m.conversation_id
+                    WHERE c.user_id = :user_id
+                    {conversation_filter}
+                    ORDER BY m.created_at DESC NULLS LAST, m.id DESC
+                    LIMIT :limit
+                    """
+                ),
+                params,
+            ).fetchall()
 
-            with self._engine.connect() as conn:
-                rows = conn.execute(
-                    text(
-                        f"""
-                        SELECT
-                            cm.id,
-                            cm.role,
-                            cm.content,
-                            cm.created_at
-                        FROM app.conversation_messages cm
-                        JOIN app.conversations c ON c.id = cm.conversation_id
-                        WHERE {filters}
-                        ORDER BY cm.created_at DESC
-                        LIMIT :limit
-                        """
-                    ),
-                    params,
-                ).fetchall()
-
-            return [
-                MessageResult(
-                    id=row[0],
-                    role=row[1],
-                    content=row[2],
-                    created_at=row[3],
-                )
-                for row in rows
-            ]
-        except Exception:
-            logger.exception(
-                "ConversationStore.get_recent failed for user_id=%s", user_id
+        return [
+            MessageResult(
+                id=row[0],
+                role=row[1],
+                content=row[2],
+                created_at=row[3],
+                conversation_id=row[4],
             )
-            return []
+            for row in rows
+        ]

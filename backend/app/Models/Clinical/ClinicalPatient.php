@@ -2,6 +2,14 @@
 
 namespace App\Models\Clinical;
 
+use App\Models\CaseDiscussion;
+use App\Models\Decision;
+use App\Models\DiagnosticOdyssey;
+use App\Models\FollowUp;
+use App\Models\PatientFlag;
+use App\Models\PatientTask;
+use Database\Factories\Clinical\ClinicalPatientFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,7 +23,7 @@ class ClinicalPatient extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\ClinicalPatientFactory::new();
+        return ClinicalPatientFactory::new();
     }
 
     protected $guarded = [];
@@ -36,9 +44,9 @@ class ClinicalPatient extends Model
      * and reachable by id (imaging views, cases), just not listed/counted in
      * the roster. Null source_type (manually-created patients) stays visible.
      */
-    public function scopeRosterVisible(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    public function scopeRosterVisible(Builder $query): Builder
     {
-        return $query->where(function (\Illuminate\Database\Eloquent\Builder $q) {
+        return $query->where(function (Builder $q) {
             $q->where('source_type', '!=', 'tcia')->orWhereNull('source_type');
         });
     }
@@ -91,106 +99,127 @@ class ClinicalPatient extends Model
         return 'complex_medical';
     }
 
+    /** @return HasMany<PatientIdentifier, $this> */
     public function identifiers(): HasMany
     {
         return $this->hasMany(PatientIdentifier::class, 'patient_id');
     }
 
+    /** @return HasMany<Condition, $this> */
     public function conditions(): HasMany
     {
         return $this->hasMany(Condition::class, 'patient_id');
     }
 
+    /** @return HasMany<Medication, $this> */
     public function medications(): HasMany
     {
         return $this->hasMany(Medication::class, 'patient_id');
     }
 
+    /** @return HasMany<Procedure, $this> */
     public function procedures(): HasMany
     {
         return $this->hasMany(Procedure::class, 'patient_id');
     }
 
+    /** @return HasMany<Measurement, $this> */
     public function measurements(): HasMany
     {
         return $this->hasMany(Measurement::class, 'patient_id');
     }
 
+    /** @return HasMany<Observation, $this> */
     public function observations(): HasMany
     {
         return $this->hasMany(Observation::class, 'patient_id');
     }
 
+    /** @return HasMany<Visit, $this> */
     public function visits(): HasMany
     {
         return $this->hasMany(Visit::class, 'patient_id');
     }
 
+    /** @return HasMany<ClinicalNote, $this> */
     public function clinicalNotes(): HasMany
     {
         return $this->hasMany(ClinicalNote::class, 'patient_id');
     }
 
+    /** @return HasMany<ImagingStudy, $this> */
     public function imagingStudies(): HasMany
     {
         return $this->hasMany(ImagingStudy::class, 'patient_id');
     }
 
+    /** @return HasMany<GenomicVariant, $this> */
     public function genomicVariants(): HasMany
     {
         return $this->hasMany(GenomicVariant::class, 'patient_id');
     }
 
+    /** @return HasMany<ConditionEra, $this> */
     public function conditionEras(): HasMany
     {
         return $this->hasMany(ConditionEra::class, 'patient_id');
     }
 
+    /** @return HasMany<DrugEra, $this> */
     public function drugEras(): HasMany
     {
         return $this->hasMany(DrugEra::class, 'patient_id');
     }
 
+    /** @return HasOne<PatientEmbedding, $this> */
     public function embedding(): HasOne
     {
         return $this->hasOne(PatientEmbedding::class, 'patient_id');
     }
 
+    /** @return HasMany<PatientFlag, $this> */
     public function flags(): HasMany
     {
-        return $this->hasMany(\App\Models\PatientFlag::class, 'patient_id');
+        return $this->hasMany(PatientFlag::class, 'patient_id');
     }
 
+    /** @return HasMany<PatientTask, $this> */
     public function tasks(): HasMany
     {
-        return $this->hasMany(\App\Models\PatientTask::class, 'patient_id');
+        return $this->hasMany(PatientTask::class, 'patient_id');
     }
 
+    /** @return HasMany<Decision, $this> */
     public function decisions(): HasMany
     {
-        return $this->hasMany(\App\Models\Decision::class, 'patient_id');
+        return $this->hasMany(Decision::class, 'patient_id');
     }
 
+    /** @return HasMany<FollowUp, $this> */
     public function followUps(): HasMany
     {
-        return $this->hasMany(\App\Models\FollowUp::class, 'patient_id');
+        return $this->hasMany(FollowUp::class, 'patient_id');
     }
 
+    /** @return HasMany<CaseDiscussion, $this> */
     public function discussions(): HasMany
     {
-        return $this->hasMany(\App\Models\CaseDiscussion::class, 'patient_id');
+        return $this->hasMany(CaseDiscussion::class, 'patient_id');
     }
 
+    /** @return HasMany<DiagnosticOdyssey, $this> */
     public function odysseys(): HasMany
     {
-        return $this->hasMany(\App\Models\DiagnosticOdyssey::class, 'patient_id');
+        return $this->hasMany(DiagnosticOdyssey::class, 'patient_id');
     }
 
+    /** @return HasOne<PatientFingerprint, $this> */
     public function fingerprint(): HasOne
     {
         return $this->hasOne(PatientFingerprint::class, 'patient_id');
     }
 
+    /** @return HasOne<OutcomeTrajectory, $this> */
     public function outcomeTrajectory(): HasOne
     {
         return $this->hasOne(OutcomeTrajectory::class, 'patient_id');

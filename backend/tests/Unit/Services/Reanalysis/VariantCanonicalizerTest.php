@@ -2,6 +2,7 @@
 
 use App\Models\Clinical\ClinVarVariant;
 use App\Models\Clinical\GenomicVariant;
+use App\Models\Clinical\VariantCanonicalId;
 use App\Services\Genomics\Reanalysis\ClinGenAlleleRegistryService;
 use App\Services\Genomics\Reanalysis\VariantCanonicalizer;
 use App\Services\Genomics\Reanalysis\VrsService;
@@ -16,7 +17,7 @@ it('persists a canonical id + ClinVar baseline by coordinate-matching the synced
     Http::fake();
     $variant = GenomicVariant::factory()->create([
         'gene' => 'TESTGENEX', 'chromosome' => '17', 'position' => 43045712,
-        'ref_allele' => 'G', 'alt_allele' => 'A',
+        'ref_allele' => 'G', 'alt_allele' => 'A', 'genome_build' => 'GRCh38',
     ]);
     ClinVarVariant::create([
         'variation_id' => '55555', 'chromosome' => '17', 'position' => 43045712,
@@ -53,7 +54,7 @@ it('is idempotent — re-canonicalizing updates the same row', function () {
     $second = $this->canon->canonicalize($variant->fresh());
 
     expect($second->id)->toBe($first->id);
-    expect(\App\Models\Clinical\VariantCanonicalId::where('genomic_variant_id', $variant->id)->count())->toBe(1);
+    expect(VariantCanonicalId::where('genomic_variant_id', $variant->id)->count())->toBe(1);
 });
 
 it('persists a VRS Allele ID when AnyVar is configured and the variant has an HGVS expression', function () {

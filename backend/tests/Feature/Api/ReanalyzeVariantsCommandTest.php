@@ -4,6 +4,7 @@ use App\Models\Clinical\ClinVarVariant;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\KbChangeAlert;
 use App\Models\Clinical\VariantCanonicalId;
+use Database\Seeders\SuperuserSeeder;
 
 beforeEach(function () {
     KbChangeAlert::where('clinvar_variation_id', '55555')->delete();
@@ -11,7 +12,7 @@ beforeEach(function () {
     VariantCanonicalId::where('clinvar_variation_id', '55555')->delete();
     GenomicVariant::where('gene', 'TESTGENEX')->delete();
 
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
 });
 
 it('runs the reanalysis loop and reports the alert count', function () {

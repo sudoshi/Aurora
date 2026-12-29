@@ -5,7 +5,13 @@ namespace App\Models\Clinical;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property Carbon|null $queued_at
+ * @property Carbon|null $started_at
+ * @property Carbon|null $finished_at
+ */
 class ImagingIngestionRun extends Model
 {
     protected $connection = 'pgsql';

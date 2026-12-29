@@ -188,10 +188,12 @@ function AbbyBubble({
           <AbbySourceAttribution sources={entry.response.sources} />
         )}
 
-        {/* Feedback — full expansion with categories for negative */}
-        {entry.response && (
-          <AbbyFeedback messageId={entry.id} onSubmit={onFeedback} />
-        )}
+        {/* Feedback — disabled on degraded placeholders or non-persisted entries */}
+        {entry.response &&
+          entry.response.ai_status !== "degraded" &&
+          Boolean(entry.response.message_id) && (
+            <AbbyFeedback messageId={entry.id} onSubmit={onFeedback} />
+          )}
       </div>
     </div>
   );
@@ -266,7 +268,7 @@ export default function AskAbbyChannel() {
       setConversation((prev) => [
         ...prev,
         {
-          id: crypto.randomUUID(),
+          id: response.message_id ?? crypto.randomUUID(),
           role: "abby",
           content: response.content,
           timestamp: new Date().toISOString(),
@@ -295,13 +297,6 @@ export default function AskAbbyChannel() {
       setInputValue("");
       inputRef.current?.focus();
 
-      const history = conversation.map((entry) => ({
-        role: (entry.role === "abby" ? "assistant" : "user") as
-          | "user"
-          | "assistant",
-        content: entry.content,
-      }));
-
       sendQuery({
         query,
         channel_id: "ask-abby",
@@ -309,19 +304,14 @@ export default function AskAbbyChannel() {
         user_name: userName,
         page_context: "commons_ask_abby",
         conversation_id: conversationId ?? undefined,
-        history,
       });
     },
-    [conversationId, inputValue, isLoading, userName, sendQuery, conversation]
+    [conversationId, inputValue, isLoading, userName, sendQuery]
   );
 
   const handleFeedback = useCallback(
     async (feedback: AbbyFeedbackRequest) => {
-      try {
-        await submitFeedback(feedback);
-      } catch (err) {
-        console.error("Failed to submit feedback:", err);
-      }
+      await submitFeedback(feedback);
     },
     []
   );

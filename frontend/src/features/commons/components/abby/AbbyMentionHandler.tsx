@@ -50,11 +50,7 @@ export default function AbbyMentionHandler({
   }, [error, onQueryError]);
 
   const handleFeedback = useCallback(async (feedback: AbbyFeedbackRequest) => {
-    try {
-      await submitFeedback(feedback);
-    } catch (err) {
-      console.error("Failed to submit Abby feedback:", err);
-    }
+    await submitFeedback(feedback);
   }, []);
 
   // Listen for message-sent custom events
@@ -79,7 +75,7 @@ export default function AbbyMentionHandler({
       {response && !isLoading && (
         <AbbyResponseCard
           message={{
-            id: crypto.randomUUID(),
+            id: response.message_id ?? crypto.randomUUID(),
             channel_id: channelId,
             user_id: "abby-system-user",
             body: response.content,
@@ -97,7 +93,11 @@ export default function AbbyMentionHandler({
           }}
           sources={response.sources}
           objectReferences={response.object_references}
-          onFeedback={handleFeedback}
+          onFeedback={
+            response.ai_status === "degraded" || !response.message_id
+              ? undefined
+              : handleFeedback
+          }
         />
       )}
 
@@ -129,6 +129,7 @@ export default function AbbyMentionHandler({
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function dispatchAbbyMentionEvent(text: string, userName: string) {
   window.dispatchEvent(
     new CustomEvent("commons:message-sent", {

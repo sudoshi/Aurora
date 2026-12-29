@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Clinical\ClinicalPatient;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,12 +29,14 @@ class Decision extends Model
         'finalized_by',
         'urgency',
         'record_refs',
+        'board_review',
         'ai_generated',
         'ai_model',
         'ai_confidence',
         'ai_rationale',
         'ai_sources',
         'ai_drafted_at',
+        'ai_review_metrics',
     ];
 
     protected function casts(): array
@@ -40,14 +44,28 @@ class Decision extends Model
         return [
             'finalized_at' => 'datetime',
             'record_refs' => 'array',
+            'board_review' => 'array',
             'ai_generated' => 'boolean',
             'ai_confidence' => 'float',
             'ai_sources' => 'array',
+            'ai_review_metrics' => 'array',
             'ai_drafted_at' => 'datetime',
         ];
     }
 
     // ── Relationships ────────────────────────────────────────────────────
+
+    /**
+     * Limit to rows whose case the user may open. Archived cases stay visible to
+     * their team so decision history is not lost; rows without a case are
+     * patient-level and follow the open-workspace model (decision D1).
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $query->where(fn (Builder $q) => $q
+            ->whereNull('case_id')
+            ->orWhereIn('case_id', ClinicalCase::withTrashed()->accessibleTo($user)->select('id')));
+    }
 
     public function clinicalCase(): BelongsTo
     {
@@ -56,7 +74,7 @@ class Decision extends Model
 
     public function patient(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Clinical\ClinicalPatient::class, 'patient_id');
+        return $this->belongsTo(ClinicalPatient::class, 'patient_id');
     }
 
     public function session(): BelongsTo

@@ -45,12 +45,21 @@
   --sidebar-bg:        #080816;
   --sidebar-bg-light:  #0E0E22;
 
-  /* 1.5 Text — Cool White */
+  /* 1.5 Text — Cool White (WCAG AA calibrated across --surface-raised & --surface-overlay) */
   --text-primary:   #E8ECF4;   /* cool blue-white */
   --text-secondary: #B4BAC8;
-  --text-muted:     #7A8298;
-  --text-ghost:     #4A5068;
-  --text-disabled:  #3A3E50;
+  --text-muted:     #8E97AE;   /* >= 4.5:1 on --surface-overlay & --surface-elevated */
+  --text-ghost:     #7D86A0;   /* >= 4.5:1 on --surface-base & --surface-raised */
+  --text-disabled:  #565E78;
+
+  /* Compatibility aliases for legacy custom-property references */
+  --surface:                var(--surface-raised);
+  --color-surface:          var(--surface-raised);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border:           var(--border-default);
+  --color-text-primary:     var(--text-primary);
+  --color-text-secondary:   var(--text-secondary);
+  --color-accent:           var(--accent);
 
   /* 1.6 Semantic — Critical / Error (reserved for clinical alerts) */
   --critical:        #F0607A;

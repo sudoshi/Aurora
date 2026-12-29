@@ -8,6 +8,7 @@ import {
 import { Panel } from "@/components/ui/Panel";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { isSyntheticBeta } from "@/lib/syntheticBeta";
 import { useAuthProviders, useToggleAuthProvider, useUpdateAuthProvider, useTestAuthProvider } from "../hooks/useAuthProviders";
 import type { AuthProviderSetting, AuthProviderType, TestResult } from "../api/adminApi";
 
@@ -70,7 +71,13 @@ function TestResultBadge({ result }: { result: TestResult }) {
   );
 }
 
-function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
+function ProviderCard({
+  provider,
+  readOnly = false,
+}: {
+  provider: AuthProviderSetting;
+  readOnly?: boolean;
+}) {
   const meta = META[provider.provider_type];
   const [open, setOpen] = useState(false);
   const [testResult, setTestResult] = useState<TestResult | null>(null);
@@ -88,6 +95,7 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
   );
 
   const handleSave = () => {
+    if (readOnly) return;
     setSaveSuccess(false);
     update.mutate(
       { type: provider.provider_type, data: { settings: settings as unknown as AuthProviderSetting["settings"] } },
@@ -96,6 +104,7 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
   };
 
   const handleTest = () => {
+    if (readOnly) return;
     setTestResult(null);
     test.mutate(provider.provider_type, { onSuccess: setTestResult });
   };
@@ -121,15 +130,18 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
 
         <div className="flex items-center gap-3 shrink-0 ml-4">
           {/* Enable / Disable toggle */}
-          <label className="flex cursor-pointer items-center gap-2">
+          <label className={`flex items-center gap-2 ${readOnly ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
             <div className="relative">
               <input
                 type="checkbox"
+                aria-label={`Enable ${provider.display_name}`}
                 className="sr-only"
                 checked={provider.is_enabled}
-                onChange={(e) =>
-                  toggle.mutate({ type: provider.provider_type, enable: e.target.checked })
-                }
+                disabled={readOnly}
+                onChange={(e) => {
+                  if (readOnly) return;
+                  toggle.mutate({ type: provider.provider_type, enable: e.target.checked });
+                }}
               />
               <div
                 className={`h-5 w-9 rounded-full transition-colors ${
@@ -146,7 +158,8 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
 
           {/* Expand / collapse */}
           <Button variant="secondary" size="sm" onClick={() => setOpen((o) => !o)}>
-            Configure {open ? <ChevronUp className="h-3 w-3 ml-1" /> : <ChevronDown className="h-3 w-3 ml-1" />}
+            {readOnly ? "View details" : "Configure"}{" "}
+            {open ? <ChevronUp className="h-3 w-3 ml-1" /> : <ChevronDown className="h-3 w-3 ml-1" />}
           </Button>
         </div>
       </div>
@@ -162,9 +175,14 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
                 </label>
                 <input
                   type={key.toLowerCase().includes("secret") || key.toLowerCase().includes("password") ? "password" : "text"}
-                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]"
+                  className="w-full rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:ring-2 focus:ring-[#2DD4BF] disabled:opacity-60 disabled:cursor-not-allowed"
                   value={value}
-                  onChange={(e) => setSettings((s) => ({ ...s, [key]: e.target.value }))}
+                  readOnly={readOnly}
+                  disabled={readOnly}
+                  onChange={(e) => {
+                    if (readOnly) return;
+                    setSettings((s) => ({ ...s, [key]: e.target.value }));
+                  }}
                   autoComplete="off"
                 />
               </div>
@@ -172,7 +190,7 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
           </div>
 
           <div className="mt-4 flex items-center gap-3">
-            <Button variant="primary" size="sm" onClick={handleSave} disabled={update.isPending}>
+            <Button variant="primary" size="sm" onClick={handleSave} disabled={readOnly || update.isPending}>
               {update.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" />}
               {saveSuccess ? "Saved!" : "Save Settings"}
             </Button>
@@ -181,7 +199,7 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
               variant="secondary"
               size="sm"
               onClick={handleTest}
-              disabled={test.isPending}
+              disabled={readOnly || test.isPending}
             >
               {test.isPending ? (
                 <Loader2 className="h-4 w-4 animate-spin mr-1" />
@@ -201,6 +219,7 @@ function ProviderCard({ provider }: { provider: AuthProviderSetting }) {
 
 export default function AuthProvidersPage() {
   const { data: providers, isLoading } = useAuthProviders();
+  const syntheticBeta = isSyntheticBeta();
 
   const ordered = [...(providers ?? [])].sort((a, b) => a.priority - b.priority);
 
@@ -213,6 +232,15 @@ export default function AuthProvidersPage() {
           username/password is always available as a fallback.
         </p>
       </div>
+
+      {syntheticBeta && (
+        <div
+          role="note"
+          className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+        >
+          Offline synthetic beta: external identity provider configuration is read-only. Editing, enabling/disabling, and connection testing are disabled — built-in Sanctum accounts only.
+        </div>
+      )}
 
       {/* Sanctum (always-on) */}
       <Panel className="opacity-70">
@@ -236,7 +264,9 @@ export default function AuthProvidersPage() {
         <p className="text-[#7A8298]">Loading providers...</p>
       ) : (
         <div className="space-y-4">
-          {ordered.map((p) => <ProviderCard key={p.provider_type} provider={p} />)}
+          {ordered.map((p) => (
+            <ProviderCard key={p.provider_type} provider={p} readOnly={syntheticBeta} />
+          ))}
         </div>
       )}
     </div>

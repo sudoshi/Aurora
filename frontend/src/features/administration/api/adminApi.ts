@@ -13,6 +13,7 @@ export interface User {
   last_active_at: string | null;
   roles: Array<string | { id: number; name: string }>;
   permissions?: Array<{ id: number; name: string }>;
+  all_permissions?: string[];
   created_at: string;
   updated_at: string;
 }
@@ -84,34 +85,117 @@ export interface UserFilters {
   sort_dir?: "asc" | "desc";
 }
 
+function normalizeRoleNames(
+  roles: unknown,
+): string[] {
+  if (!Array.isArray(roles)) return [];
+  return roles
+    .map((r) => {
+      if (typeof r === "string") return r;
+      if (r && typeof r === "object" && "name" in r && typeof (r as { name: unknown }).name === "string") {
+        return (r as { name: string }).name;
+      }
+      return null;
+    })
+    .filter((name): name is string => Boolean(name));
+}
+
+function normalizeUser(payload: unknown): User {
+  const envelope = payload as { data?: unknown };
+  const raw = (
+    envelope &&
+    typeof envelope === "object" &&
+    "data" in envelope &&
+    envelope.data &&
+    typeof envelope.data === "object" &&
+    !Array.isArray(envelope.data)
+      ? envelope.data
+      : payload
+  ) as User;
+
+  return {
+    ...raw,
+    roles: normalizeRoleNames(raw?.roles),
+  };
+}
+
 export const fetchUsers = (filters: UserFilters = {}) =>
   apiClient
-    .get<PaginatedUsers>("/admin/users", { params: filters })
-    .then((r) => r.data);
+    .get<{
+      data?: User[];
+      meta?: { total?: number; page?: number; current_page?: number; per_page?: number; last_page?: number };
+      current_page?: number;
+      last_page?: number;
+      per_page?: number;
+      total?: number;
+    }>("/admin/users", { params: filters })
+    .then((r) => {
+      const payload = r.data;
+      const items = Array.isArray(payload?.data)
+        ? payload.data.map((u) => normalizeUser(u))
+        : [];
+      return {
+        data: items,
+        current_page:
+          payload?.meta?.current_page ??
+          payload?.meta?.page ??
+          payload?.current_page ??
+          1,
+        last_page: payload?.meta?.last_page ?? payload?.last_page ?? 1,
+        per_page:
+          payload?.meta?.per_page ??
+          payload?.per_page ??
+          filters.per_page ??
+          25,
+        total: payload?.meta?.total ?? payload?.total ?? items.length,
+      } satisfies PaginatedUsers;
+    });
 
 export const fetchUser = (id: number) =>
-  apiClient.get<User>(`/admin/users/${id}`).then((r) => r.data);
+  apiClient.get<User | { data: User }>(`/admin/users/${id}`).then((r) => normalizeUser(r.data));
 
 export const createUser = (data: {
   name: string;
   email: string;
-  password: string;
+  password?: string;
+  send_temp_password?: boolean;
   roles: string[];
-}) => apiClient.post<User>("/admin/users", data).then((r) => r.data);
+}) => {
+  const payload = {
+    ...data,
+    send_temp_password:
+      data.send_temp_password ?? (data.password ? false : true),
+  };
+  return apiClient
+    .post<User | { data: User }>("/admin/users", payload)
+    .then((r) => normalizeUser(r.data));
+};
 
 export const updateUser = (
   id: number,
   data: Partial<{ name: string; email: string; password: string; roles: string[] }>,
-) => apiClient.put<User>(`/admin/users/${id}`, data).then((r) => r.data);
+) =>
+  apiClient
+    .put<User | { data: User }>(`/admin/users/${id}`, data)
+    .then((r) => normalizeUser(r.data));
 
 export const deleteUser = (id: number) =>
   apiClient.delete(`/admin/users/${id}`);
 
 export const syncUserRoles = (id: number, roles: string[]) =>
-  apiClient.put<User>(`/admin/users/${id}/roles`, { roles }).then((r) => r.data);
+  apiClient
+    .put<User | { data: User }>(`/admin/users/${id}/roles`, { roles })
+    .then((r) => normalizeUser(r.data));
 
 export const fetchAvailableRoles = () =>
-  apiClient.get<Role[]>("/admin/users/roles").then((r) => r.data);
+  apiClient.get<Role[] | { data: Role[] }>("/admin/users/roles").then((r) => {
+    const payload = r.data;
+    if (Array.isArray(payload)) return payload;
+    if (payload && typeof payload === "object" && Array.isArray(payload.data)) {
+      return payload.data;
+    }
+    return [];
+  });
 
 // ── Roles & Permissions ───────────────────────────────────────────────────────
 

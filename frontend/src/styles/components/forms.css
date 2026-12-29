@@ -37,7 +37,7 @@
   font-weight: 600;
 }
 .btn-primary:hover:not(:disabled) {
-  background-color: #33E0A8;
+  background: linear-gradient(135deg, #33E0A8, #00C281);
   box-shadow: 0 4px 20px rgba(0, 214, 143, 0.35);
 }
 
@@ -69,7 +69,7 @@
 }
 .btn-danger:hover:not(:disabled) {
   background: var(--critical);
-  color: var(--text-primary);
+  color: var(--surface-darkest);
   box-shadow: 0 4px 16px rgba(240, 96, 122, 0.25);
 }
 

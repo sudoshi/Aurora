@@ -39,7 +39,8 @@ class NotificationController extends Controller
         $query = Notification::where('user_id', $request->user()->id)
             ->whereNull('read_at');
 
-        if ($request->has('ids')) {
+        // The UI sends null for "mark all" and [] for an empty selection.
+        if ($request->input('ids') !== null) {
             $query->whereIn('id', $request->input('ids'));
         }
 

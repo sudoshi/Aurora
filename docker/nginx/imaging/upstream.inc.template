@@ -1,0 +1,14 @@
+proxy_set_header Authorization "${ORTHANC_PROXY_AUTH}";
+proxy_set_header Host $proxy_host;
+# The viewer cookie is Aurora's; the PACS has no use for it.
+proxy_set_header Cookie "";
+proxy_set_header Forwarded "";
+proxy_pass_request_body off;
+proxy_set_header Content-Length "";
+# A rejected upstream credential must not raise a browser password prompt.
+proxy_hide_header WWW-Authenticate;
+proxy_hide_header Access-Control-Allow-Origin;
+add_header Cache-Control "private, no-store" always;
+add_header X-Content-Type-Options "nosniff" always;
+proxy_connect_timeout 5s;
+proxy_read_timeout 300s;

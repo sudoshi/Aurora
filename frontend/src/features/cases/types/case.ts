@@ -4,6 +4,12 @@ export type CaseStatus = "draft" | "active" | "in_review" | "closed" | "archived
 export type CaseType = "tumor_board" | "surgical_review" | "rare_disease" | "medical_complex";
 export type TeamMemberRole = "presenter" | "reviewer" | "observer" | "coordinator";
 
+export interface CaseAgendaSession {
+  id: number;
+  title: string;
+  status: string;
+}
+
 export interface ClinicalCase {
   id: number;
   title: string;
@@ -13,8 +19,13 @@ export interface ClinicalCase {
   patient_id: number | null;
   case_type: CaseType;
   template_id?: number | null;
+  template?: CaseTemplate | null;
   state?: string | null;
-  structured_data?: Record<string, unknown> | null;
+  structured_data?: Record<string, string | number | boolean | null> | null;
+  can_update?: boolean;
+  allowed_transitions?: string[];
+  agenda_sessions?: CaseAgendaSession[];
+  annotations?: CaseAnnotation[];
   clinical_question: string | null;
   summary: string | null;
   created_by: number;
@@ -28,6 +39,11 @@ export interface ClinicalCase {
   discussions_count?: number;
   documents_count?: number;
   decisions_count?: number;
+}
+
+export interface CaseTeamCandidate {
+  id: number;
+  name: string;
 }
 
 export interface CaseTeamMember {
@@ -87,6 +103,7 @@ export interface PaginatedCases {
 export interface CaseFilters {
   status?: CaseStatus;
   specialty?: CaseSpecialty;
+  urgency?: CaseUrgency;
   search?: string;
   page?: number;
   per_page?: number;
@@ -99,7 +116,7 @@ export interface CreateCaseData {
   urgency: CaseUrgency;
   clinical_question?: string;
   summary?: string;
-  patient_id?: number;
+  patient_id?: number | null;
   template_id?: number;
   structured_data?: Record<string, unknown>;
 }
@@ -107,7 +124,7 @@ export interface CreateCaseData {
 export interface BoardTemplateField {
   key: string;
   label: string;
-  type: "string" | "number" | "boolean" | "array";
+  type: "string" | "number" | "boolean" | "array" | "select";
   required: boolean;
   options?: string[];
 }

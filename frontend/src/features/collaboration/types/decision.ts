@@ -1,6 +1,14 @@
 export type DecisionStatus = "proposed" | "under_review" | "approved" | "rejected" | "deferred";
 export type DecisionType = "treatment_recommendation" | "diagnostic_workup" | "referral" | "monitoring_plan" | "palliative" | "other";
 export type VoteType = "agree" | "disagree" | "abstain";
+export type HeartTeamCandidacy = "undecided" | "candidate" | "deferred" | "not_candidate";
+
+export interface BoardReviewData {
+  candidacy: HeartTeamCandidacy;
+  optimization_plan?: string | null;
+  procedural_plan?: string | null;
+  follow_up_plan?: string | null;
+}
 
 export interface Decision {
   id: number;
@@ -11,13 +19,17 @@ export interface Decision {
   recommendation: string;
   rationale: string | null;
   guideline_reference: string | null;
+  board_review?: BoardReviewData | null;
   status: DecisionStatus;
   finalized_at: string | null;
   urgency: string;
   created_at: string;
   proposer?: { id: number; name: string };
+  clinical_case?: { id: number; title: string };
   votes?: DecisionVote[];
   follow_ups?: FollowUp[];
+  votes_count?: number;
+  follow_ups_count?: number;
   votes_summary?: { agree: number; disagree: number; abstain: number };
 }
 
@@ -67,6 +79,7 @@ export interface CreateDecisionData {
   rationale?: string;
   guideline_reference?: string;
   urgency?: string;
+  board_review?: BoardReviewData;
 }
 
 export interface CastVoteData {

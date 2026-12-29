@@ -1,73 +1,68 @@
-import { test, expect, type BrowserContext } from "@playwright/test";
-import path from "path";
+import { test, expect, type Page } from "@playwright/test";
+import { fixturePassword } from "./helpers";
 
-/**
- * Multi-user realtime collaboration (W1-T08).
- *
- * Two independent browser contexts (separate WebSocket connections) both signed
- * in. A message posted in one must appear in the other WITHOUT a reload, within
- * a window tighter than the 8s polling fallback — so this specifically proves
- * the Reverb push path, not polling. Requires Reverb running and the frontend
- * built with VITE_REVERB_* (see docs/deployment/realtime-reverb.md); it is
- * expected to fail if realtime is disabled.
- */
-
-const authFile = path.join(__dirname, "..", ".auth", "admin.json");
-const PUSH_WINDOW_MS = 6_000; // < the 8s poll interval, so success ⇒ push
-
-// This test needs a running Reverb server AND a frontend built with VITE_REVERB_*
-// (see docs/deployment/realtime-reverb.md). CI serves a plain `artisan serve`
-// build with no reverb, so the test is opt-in: run it where realtime is actually
-// provisioned with `E2E_REALTIME=1` (prod is verified via the WS 101 handshake).
-const REALTIME_PROVISIONED = process.env.E2E_REALTIME === "1";
-
-async function openGeneralChannel(context: BrowserContext) {
-  const page = await context.newPage();
-  await page.goto("/commons/general");
-  await expect(page.getByPlaceholder(/write a message/i)).toBeVisible({
-    timeout: 15_000,
+function watchDelivery(page: Page) {
+  const frames: Array<{ event: string; body: string }> = [];
+  page.on("websocket", (socket) => {
+    socket.on("framereceived", ({ payload }) => {
+      try {
+        const { event, data } = JSON.parse(String(payload));
+        if (event === "App\\Events\\Commons\\MessageSent" || event === "NotificationSent") {
+          const parsed = typeof data === "string" ? JSON.parse(data) : data;
+          frames.push({ event, body: parsed.message?.body ?? parsed.notification?.body });
+        }
+      } catch {
+        // Ignore unrelated protocol frames.
+      }
+    });
   });
-  return page;
+  return frames;
 }
 
-test.describe("Realtime collaboration", () => {
-  test.skip(
-    !REALTIME_PROVISIONED,
-    "Realtime (Reverb) not provisioned here — set E2E_REALTIME=1 with reverb running and a VITE_REVERB_* build to exercise it.",
-  );
+test("two users see presence, a new message, a reply and its notification over Reverb", async ({
+  page: sender, browser, baseURL,
+}) => {
+  test.skip(process.env.E2E_REALTIME !== "1", "Requires the Reverb-enabled synthetic test stack.");
+  const other = await browser.newContext({ baseURL, storageState: undefined });
+  try {
+    const reader = await other.newPage();
+    const readerFrames = watchDelivery(reader);
+    const senderFrames = watchDelivery(sender);
+    await sender.goto("/commons/general");
+    await reader.goto("/login");
+    await reader.getByLabel(/email/i).fill("reviewer@aurora.example");
+    await reader.getByLabel(/password/i).fill(fixturePassword("reviewer"));
+    await reader.getByRole("button", { name: /^sign in$/i }).click();
+    await expect(reader.getByRole("heading", { name: /dashboard/i })).toBeVisible();
+    await reader.goto("/commons/general");
 
-  test("a message posted in one session appears live in another", async ({
-    browser,
-  }) => {
-    const ctxA = await browser.newContext({ storageState: authFile });
-    const ctxB = await browser.newContext({ storageState: authFile });
+    // Wait on membership and the actual channel data, never a fixed setup delay.
+    await expect(sender.getByTitle("Message Aurora Reviewer")).toBeVisible();
+    await expect(reader.getByTitle("Message Aurora Admin")).toBeVisible();
+    const composer = sender.getByPlaceholder("Write a message...");
+    await expect(reader.getByPlaceholder("Write a message...")).toBeVisible();
+    const message = "Beta case handoff " + Date.now();
+    await composer.fill(message);
+    await composer.press("Enter");
+    const received = reader.getByText(message, { exact: true });
+    await expect(received).toBeVisible({ timeout: 6000 });
+    expect(readerFrames.some((frame) => frame.body === message)).toBeTruthy();
 
-    try {
-      const pageA = await openGeneralChannel(ctxA);
-      const pageB = await openGeneralChannel(ctxB);
-
-      // Give both sockets a moment to complete the /broadcasting/auth handshake.
-      await pageA.waitForTimeout(1_500);
-
-      const unique = `live-check ${Date.now()}-${Math.floor(
-        Math.random() * 1e6,
-      )}`;
-
-      const composer = pageA.getByPlaceholder(/write a message/i);
-      await composer.click();
-      await composer.fill(unique);
-      await composer.press("Enter");
-
-      // Sender sees it (own optimistic/echoed update)…
-      await expect(pageA.getByText(unique)).toBeVisible({ timeout: 5_000 });
-
-      // …and the OTHER session receives it via push, faster than polling would.
-      await expect(pageB.getByText(unique)).toBeVisible({
-        timeout: PUSH_WINDOW_MS,
-      });
-    } finally {
-      await ctxA.close();
-      await ctxB.close();
-    }
-  });
+    // Open the thread on the specific posted message, even in a nonempty channel.
+    await received.hover();
+    await reader.locator("div.group").filter({ has: received }).getByTitle("Reply", { exact: true }).last().click();
+    const reply = "Review received " + Date.now();
+    const input = reader.getByPlaceholder("Reply...", { exact: true });
+    await input.fill(reply);
+    await input.press("Enter");
+    await expect.poll(() => senderFrames.some((frame) =>
+      frame.event === "NotificationSent" && frame.body === reply
+    ), { timeout: 6000 }).toBeTruthy();
+    await sender.getByRole("button", { name: "Notifications", exact: true }).first().click();
+    await expect(sender.getByRole("dialog", { name: "Notifications" }).getByText(reply, { exact: true })).toBeVisible();
+    await other.close();
+    await expect(sender.getByTitle("Message Aurora Reviewer")).toBeHidden();
+  } finally {
+    await other.close();
+  }
 });

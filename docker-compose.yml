@@ -35,7 +35,7 @@ services:
       retries: 3
       start_period: 20s
     networks: [aurora]
-    restart: unless-stopped
+    restart: "no"
 
   php:
     container_name: aurora-php
@@ -61,7 +61,7 @@ services:
     # acropolis-backend: shared infra net — reach the PACS by DNS
     # (parthenon-orthanc:8042) instead of host.docker.internal.
     networks: [aurora, acropolis-backend]
-    restart: unless-stopped
+    restart: "no"
 
   # Queue worker — drains the Redis queue (QUEUE_CONNECTION=redis). Runs by
   # default in prod; without it, queued jobs never process. Shares the php
@@ -89,7 +89,7 @@ services:
       retries: 3
       start_period: 15s
     networks: [aurora, acropolis-backend]
-    restart: unless-stopped
+    restart: "no"
 
   # Laravel Reverb WebSocket server. Opt-in via `--profile realtime` so the
   # default dev stack is unaffected; needs REVERB_* in backend/.env (see
@@ -113,7 +113,7 @@ services:
       start_period: 10s
     networks: [aurora]
     profiles: [realtime]
-    restart: unless-stopped
+    restart: "no"
 
   node:
     container_name: aurora-node
@@ -128,7 +128,7 @@ services:
     extra_hosts: ["host.docker.internal:host-gateway"]
     networks: [aurora]
     profiles: [dev]
-    restart: unless-stopped
+    restart: "no"
 
   redis:
     container_name: aurora-redis
@@ -144,7 +144,7 @@ services:
       timeout: 5s
       retries: 5
     networks: [aurora]
-    restart: unless-stopped
+    restart: "no"
 
   mailhog:
     container_name: aurora-mailhog

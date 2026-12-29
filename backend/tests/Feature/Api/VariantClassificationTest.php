@@ -3,9 +3,11 @@
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\VariantClassification;
 use App\Models\User;
+use Database\Seeders\AcmgGeneSpecificationSeeder;
+use Database\Seeders\SuperuserSeeder;
 
 beforeEach(function () {
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
     $this->user = User::where('email', 'admin@acumenus.net')->first();
     $this->variant = GenomicVariant::factory()->create(['gene_symbol' => 'BRCA1']);
 });
@@ -71,7 +73,7 @@ it('requires authentication', function () {
 });
 
 it('applies a gene-specific BA1 threshold from a seeded spec', function () {
-    app(\Database\Seeders\AcmgGeneSpecificationSeeder::class)->run();
+    app(AcmgGeneSpecificationSeeder::class)->run();
     $myh7 = GenomicVariant::factory()->create(['gene_symbol' => 'MYH7']);
 
     // AF 0.002 is benign-common under MYH7's stricter BA1 (0.001) but not under the 0.05 baseline.

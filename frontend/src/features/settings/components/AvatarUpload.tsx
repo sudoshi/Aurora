@@ -61,7 +61,7 @@ export function AvatarUpload() {
         <div
           className={cn(
             "w-[120px] h-[120px] rounded-full border-2 border-[#1C1C48] overflow-hidden",
-            "flex items-center justify-center bg-[#16163A] text-[#4A5068]",
+            "flex items-center justify-center bg-[#16163A] text-[var(--text-muted)]",
           )}
         >
           {isLoading ? (
@@ -85,6 +85,7 @@ export function AvatarUpload() {
         <input
           ref={fileInputRef}
           type="file"
+          aria-label="Upload profile photo"
           accept={ACCEPTED}
           onChange={handleFileSelect}
           className="hidden"
@@ -115,8 +116,8 @@ export function AvatarUpload() {
             Remove
           </button>
         )}
-        {error && <p className="text-xs text-[#F0607A]">{error}</p>}
-        <p className="text-xs text-[#4A5068]">JPEG, PNG, or WebP. Max 5MB.</p>
+        {error && <p role="alert" className="text-xs text-[#F0607A]">{error}</p>}
+        <p className="text-xs text-[var(--text-muted)]">JPEG, PNG, or WebP. Max 5MB.</p>
       </div>
     </div>
   );

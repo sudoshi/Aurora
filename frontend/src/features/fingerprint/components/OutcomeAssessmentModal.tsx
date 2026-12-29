@@ -3,7 +3,7 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
-import { useAssessOutcome } from "../hooks/useFingerprint";
+import { useAssessOutcome, useFingerprintPermissions } from "../hooks/useFingerprint";
 import { DecisionTagChips } from "./DecisionTagChips";
 import type { ClinicianRating, OutcomeAssessmentPayload } from "../types";
 
@@ -35,6 +35,7 @@ export function OutcomeAssessmentModal({
   onClose,
   patientId,
 }: OutcomeAssessmentModalProps) {
+  const { canAssess } = useFingerprintPermissions();
   const [rating, setRating] = useState<ClinicianRating | null>(null);
   const [decisionTags, setDecisionTags] = useState<string[]>([]);
   const [factors, setFactors] = useState("");
@@ -42,8 +43,12 @@ export function OutcomeAssessmentModal({
 
   const assessMutation = useAssessOutcome();
 
+  if (!canAssess) {
+    return null;
+  }
+
   const handleSave = () => {
-    if (!rating) return;
+    if (!canAssess || !rating) return;
 
     const payload: OutcomeAssessmentPayload = {
       clinician_rating: rating,

@@ -10,6 +10,7 @@ patient search, team collaboration, decision proposals, and clinical analysis.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import Enum
 from typing import Any
 
@@ -49,8 +50,10 @@ class ToolDefinition:
         If ``True`` (default), the action logger records a checkpoint that can
         be used to undo the operation.
     parameters_schema:
-        JSON-Schema dict describing accepted parameters (optional; used for
-        prompt construction and validation).
+        JSON-Schema dict describing accepted parameters. Parameters that are
+        not listed are refused.
+    unavailable_reason:
+        If set, no plan may use the tool and prompts do not offer it.
     """
 
     name: str
@@ -59,6 +62,37 @@ class ToolDefinition:
     requires_confirmation: bool = True
     rollback_capable: bool = True
     parameters_schema: dict[str, Any] = field(default_factory=dict)
+    unavailable_reason: str = ""
+
+
+_TYPES: dict[str, Any] = {
+    "integer": int,
+    "string": str,
+    "array": list,
+    "object": dict,
+}
+
+
+def _value_error(schema: dict[str, Any], value: Any) -> str | None:
+    """Check one value against the parts of JSON Schema that the tools use."""
+    kind = schema["type"]
+    if not isinstance(value, _TYPES[kind]) or isinstance(value, bool):
+        return f"must be of type {kind}"
+    if "enum" in schema and value not in schema["enum"]:
+        return f"must be one of {schema['enum']}"
+    if kind == "string" and not value.strip():
+        return "must not be blank"
+    if kind == "integer" and value < schema.get("minimum", value):
+        return f"must be at least {schema['minimum']}"
+    if kind == "integer" and value > schema.get("maximum", value):
+        return f"must be at most {schema['maximum']}"
+    if schema.get("format") == "date-time":
+        try:
+            if datetime.fromisoformat(value).tzinfo is None:
+                return "must include a time zone"
+        except ValueError:
+            return "must be an ISO 8601 date and time"
+    return None
 
 
 class ToolRegistry:
@@ -92,6 +126,34 @@ class ToolRegistry:
         """Return the :class:`ToolDefinition` for *name*, or ``None``."""
         return self._tools.get(name)
 
+    def validate_call(self, name: str, parameters: dict[str, Any]) -> None:
+        """Raise ``ValueError`` unless *name* can be called with *parameters*.
+
+        ``None`` counts as missing: nothing fills in values later.
+        """
+        tool = self.get(name)
+        if tool is None:
+            raise ValueError(
+                f"Unknown tool '{name}'. "
+                f"Registered tools: {[t.name for t in self.list_tools()]}"
+            )
+        if tool.unavailable_reason:
+            raise ValueError(
+                f"Tool '{name}' is not available: {tool.unavailable_reason}"
+            )
+        if not isinstance(parameters, dict):
+            raise ValueError(f"Tool '{name}' needs its parameters as an object")
+        properties = tool.parameters_schema.get("properties", {})
+        for key in tool.parameters_schema.get("required", []):
+            if parameters.get(key) is None:
+                raise ValueError(f"Tool '{name}' needs a value for '{key}'")
+        for key, value in parameters.items():
+            if key not in properties:
+                raise ValueError(f"Tool '{name}' does not accept '{key}'")
+            error = _value_error(properties[key], value)
+            if error:
+                raise ValueError(f"Tool '{name}': '{key}' {error}")
+
     def list_tools(self) -> list[ToolDefinition]:
         """Return all registered tools in insertion order."""
         return list(self._tools.values())
@@ -101,13 +163,15 @@ class ToolRegistry:
         return [t for t in self._tools.values() if t.risk_level == risk_level]
 
     def format_for_prompt(self) -> str:
-        """Render a human-readable summary of all tools for LLM prompts.
+        """Render a human-readable summary of the available tools for LLM prompts.
 
         Each tool appears on its own line with its name, risk level, and
         short description.
         """
         lines: list[str] = ["Available agency tools:"]
         for tool in self._tools.values():
+            if tool.unavailable_reason:
+                continue
             lines.append(
                 f"  - {tool.name} [{tool.risk_level.value}]: {tool.description}"
             )
@@ -139,7 +203,7 @@ class ToolRegistry:
                 parameters_schema={
                     "type": "object",
                     "properties": {
-                        "case_id": {"type": "integer"},
+                        "case_id": {"type": "integer", "minimum": 1},
                     },
                     "required": ["case_id"],
                 },
@@ -150,8 +214,8 @@ class ToolRegistry:
             ToolDefinition(
                 name="patient_search",
                 description=(
-                    "Search for patients by name, MRN, date of birth, or other "
-                    "demographic criteria. Returns matching patient records."
+                    "Search for patients by name or MRN. "
+                    "Returns matching patient records."
                 ),
                 risk_level=RiskLevel.LOW,
                 requires_confirmation=False,
@@ -160,8 +224,7 @@ class ToolRegistry:
                     "type": "object",
                     "properties": {
                         "query": {"type": "string"},
-                        "filters": {"type": "object"},
-                        "limit": {"type": "integer", "default": 20},
+                        "limit": {"type": "integer", "minimum": 1, "maximum": 100},
                     },
                     "required": ["query"],
                 },
@@ -181,8 +244,8 @@ class ToolRegistry:
                 parameters_schema={
                     "type": "object",
                     "properties": {
-                        "case_a_id": {"type": "integer"},
-                        "case_b_id": {"type": "integer"},
+                        "case_a_id": {"type": "integer", "minimum": 1},
+                        "case_b_id": {"type": "integer", "minimum": 1},
                     },
                     "required": ["case_a_id", "case_b_id"],
                 },
@@ -192,18 +255,16 @@ class ToolRegistry:
         registry.register(
             ToolDefinition(
                 name="export_results",
-                description=(
-                    "Export case or analysis results to a downloadable format."
-                ),
+                description=("Return the full record of one case as JSON."),
                 risk_level=RiskLevel.LOW,
                 requires_confirmation=False,
                 rollback_capable=False,
                 parameters_schema={
                     "type": "object",
                     "properties": {
-                        "entity_type": {"type": "string"},
-                        "entity_id": {"type": "integer"},
-                        "format": {"type": "string", "enum": ["csv", "json", "pdf"]},
+                        "entity_type": {"type": "string", "enum": ["cases"]},
+                        "entity_id": {"type": "integer", "minimum": 1},
+                        "format": {"type": "string", "enum": ["json"]},
                     },
                     "required": ["entity_type", "entity_id"],
                 },
@@ -218,8 +279,8 @@ class ToolRegistry:
             ToolDefinition(
                 name="session_create",
                 description=(
-                    "Create a new clinical review session for a case, bringing "
-                    "together team members for collaborative decision-making."
+                    "Schedule a clinical review session. "
+                    "It does not add cases or participants."
                 ),
                 risk_level=RiskLevel.MEDIUM,
                 requires_confirmation=True,
@@ -227,15 +288,20 @@ class ToolRegistry:
                 parameters_schema={
                     "type": "object",
                     "properties": {
-                        "case_id": {"type": "integer"},
                         "title": {"type": "string"},
                         "scheduled_at": {"type": "string", "format": "date-time"},
-                        "participants": {
-                            "type": "array",
-                            "items": {"type": "integer"},
+                        "session_type": {
+                            "type": "string",
+                            "enum": [
+                                "tumor_board",
+                                "mdc",
+                                "surgical_planning",
+                                "grand_rounds",
+                                "ad_hoc",
+                            ],
                         },
                     },
-                    "required": ["case_id", "title"],
+                    "required": ["title", "scheduled_at", "session_type"],
                 },
             )
         )
@@ -250,10 +316,11 @@ class ToolRegistry:
                 risk_level=RiskLevel.MEDIUM,
                 requires_confirmation=True,
                 rollback_capable=True,
+                unavailable_reason="AI proposals must go through the reviewed decision draft",
                 parameters_schema={
                     "type": "object",
                     "properties": {
-                        "case_id": {"type": "integer"},
+                        "case_id": {"type": "integer", "minimum": 1},
                         "decision_type": {"type": "string"},
                         "summary": {"type": "string"},
                         "rationale": {"type": "string"},
@@ -277,11 +344,19 @@ class ToolRegistry:
                 parameters_schema={
                     "type": "object",
                     "properties": {
-                        "team_id": {"type": "integer"},
-                        "user_id": {"type": "integer"},
-                        "role": {"type": "string"},
+                        "case_id": {"type": "integer", "minimum": 1},
+                        "user_id": {"type": "integer", "minimum": 1},
+                        "role": {
+                            "type": "string",
+                            "enum": [
+                                "presenter",
+                                "reviewer",
+                                "observer",
+                                "coordinator",
+                            ],
+                        },
                     },
-                    "required": ["team_id", "user_id"],
+                    "required": ["case_id", "user_id", "role"],
                 },
             )
         )
@@ -295,10 +370,11 @@ class ToolRegistry:
                 risk_level=RiskLevel.MEDIUM,
                 requires_confirmation=True,
                 rollback_capable=True,
+                unavailable_reason="Aurora has no endpoint for it",
                 parameters_schema={
                     "type": "object",
                     "properties": {
-                        "case_id": {"type": "integer"},
+                        "case_id": {"type": "integer", "minimum": 1},
                         "patient_id": {"type": "integer"},
                         "note_type": {"type": "string"},
                         "content": {"type": "string"},
@@ -323,6 +399,7 @@ class ToolRegistry:
                 risk_level=RiskLevel.MEDIUM,
                 requires_confirmation=True,
                 rollback_capable=True,
+                unavailable_reason="Aurora has no endpoint for it",
                 parameters_schema={
                     "type": "object",
                     "properties": {
@@ -349,6 +426,7 @@ class ToolRegistry:
                 risk_level=RiskLevel.MEDIUM,
                 requires_confirmation=True,
                 rollback_capable=True,
+                unavailable_reason="Aurora has no endpoint for it",
                 parameters_schema={
                     "type": "object",
                     "properties": {
@@ -375,6 +453,7 @@ class ToolRegistry:
                 risk_level=RiskLevel.HIGH,
                 requires_confirmation=True,
                 rollback_capable=False,
+                unavailable_reason="Aurora has no endpoint for it",
                 parameters_schema={
                     "type": "object",
                     "properties": {

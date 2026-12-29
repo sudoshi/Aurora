@@ -7,13 +7,9 @@ import json
 from types import SimpleNamespace
 
 import pytest
-from fastapi.testclient import TestClient
 
 import app.routers.decisions as mod
 from app.config import settings
-from app.main import app
-
-client = TestClient(app)
 
 _SNAPSHOT = {
     "patient": {
@@ -29,10 +25,20 @@ _SNAPSHOT = {
 }
 _EVIDENCE = {
     "articles": [
-        {"type": "article", "id": "PMID:100", "title": "BRAF in melanoma", "url": "https://pubmed.ncbi.nlm.nih.gov/100/"}
+        {
+            "type": "article",
+            "id": "PMID:100",
+            "title": "BRAF in melanoma",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/100/",
+        }
     ],
     "trials": [
-        {"type": "trial", "id": "NCT01", "title": "A melanoma trial", "url": "https://clinicaltrials.gov/study/NCT01"}
+        {
+            "type": "trial",
+            "id": "NCT01",
+            "title": "A melanoma trial",
+            "url": "https://clinicaltrials.gov/study/NCT01",
+        }
     ],
     "variants": [],
 }
@@ -72,7 +78,7 @@ def _patch(monkeypatch):
     monkeypatch.setattr(settings, "claude_api_key", "test-key")
 
 
-def test_returns_grounded_structured_draft():
+def test_returns_grounded_structured_draft(client):
     r = client.post("/api/ai/abby/draft-decision", json={"case_id": 1, "patient_id": 5})
     assert r.status_code == 200
     body = r.json()
@@ -86,7 +92,7 @@ def test_returns_grounded_structured_draft():
     assert body["model"]
 
 
-def test_no_phi_reaches_claude():
+def test_no_phi_reaches_claude(client):
     client.post("/api/ai/abby/draft-decision", json={"case_id": 1, "patient_id": 5})
     sent = _FakeClaude.last["message"] + _FakeClaude.last["system_prompt"]
     assert "Jane" not in sent and "Doe" not in sent  # name never leaves the building
@@ -94,7 +100,7 @@ def test_no_phi_reaches_claude():
     assert "55" in sent or "56" in sent  # derived age IS sent (born 1970)
 
 
-def test_502_when_claude_unconfigured(monkeypatch):
+def test_502_when_claude_unconfigured(monkeypatch, client):
     monkeypatch.setattr(settings, "claude_api_key", "")
     r = client.post("/api/ai/abby/draft-decision", json={"case_id": 1, "patient_id": 5})
     assert r.status_code == 502

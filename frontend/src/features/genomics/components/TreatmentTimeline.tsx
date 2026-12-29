@@ -54,14 +54,14 @@ export function TreatmentTimeline({ drugExposures, correlations }: TreatmentTime
         <div className="flex items-center gap-2">
           <Pill size={14} className="text-[#7A8298]" />
           <span className="text-sm font-medium text-[#7A8298]">Treatment History</span>
-          <span className="text-xs text-[#4A5068]">
+          <span className="text-xs text-[var(--text-muted)]">
             {drugExposures.length} drugs, {interactionCount} with genomic interactions
           </span>
         </div>
         {expanded ? (
-          <ChevronDown size={14} className="text-[#4A5068]" />
+          <ChevronDown size={14} className="text-[var(--text-muted)]" />
         ) : (
-          <ChevronRight size={14} className="text-[#4A5068]" />
+          <ChevronRight size={14} className="text-[var(--text-muted)]" />
         )}
       </button>
 
@@ -81,10 +81,10 @@ export function TreatmentTimeline({ drugExposures, correlations }: TreatmentTime
                   <div className="flex items-center gap-2">
                     <span className={cn("font-medium", colors.text)}>{drug.drug_name}</span>
                     {drug.drug_class && (
-                      <span className="text-[10px] text-[#4A5068]">({drug.drug_class})</span>
+                      <span className="text-[10px] text-[var(--text-muted)]">({drug.drug_class})</span>
                     )}
                   </div>
-                  <span className="text-[10px] text-[#4A5068] font-mono">
+                  <span className="text-[10px] text-[var(--text-muted)] font-mono">
                     {drug.start_date ?? "?"} → {drug.end_date ?? "present"}
                     {drug.total_days != null && ` (${drug.total_days}d)`}
                   </span>

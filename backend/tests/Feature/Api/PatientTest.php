@@ -4,9 +4,11 @@ use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\Condition;
 use App\Models\Clinical\Medication;
 use App\Models\User;
+use Database\Seeders\SuperuserSeeder;
+use Illuminate\Support\Facades\DB;
 
 beforeEach(function () {
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
     $this->user = User::where('email', 'admin@acumenus.net')->first();
 });
 
@@ -275,7 +277,7 @@ describe('GET /api/patients/{patient}/notes', function () {
         $patient = ClinicalPatient::factory()->create();
 
         // Insert a clinical note directly
-        \Illuminate\Support\Facades\DB::table('clinical.clinical_notes')->insert([
+        DB::table('clinical.clinical_notes')->insert([
             'patient_id' => $patient->id,
             'note_type' => 'progress',
             'content' => 'Patient is recovering well.',

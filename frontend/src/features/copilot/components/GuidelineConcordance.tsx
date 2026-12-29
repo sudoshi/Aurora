@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2, XCircle, BookOpen, Send } from "lucide-react";
+import { CheckCircle2, XCircle, BookOpen, Send, AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -169,8 +169,31 @@ export function GuidelineConcordance({ patientContext }: GuidelineConcordancePro
         </div>
       )}
 
+      {/* Degraded status */}
+      {mutation.data?.ai_status === "degraded" && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-3 text-xs text-[var(--warning-light)]"
+        >
+          <AlertTriangle size={15} className="mt-0.5 shrink-0" />
+          <div>
+            <p className="font-semibold">Guideline Concordance Degraded</p>
+            <p className="mt-0.5 text-[var(--text-secondary)]">
+              {mutation.data.error || "The language model is unavailable; concordance could not be evaluated."}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Result */}
-      {mutation.data && <ConcordanceDisplay result={mutation.data} />}
+      {mutation.data?.result && (
+        <div className="space-y-2">
+          <ConcordanceDisplay result={mutation.data.result} />
+          {mutation.data.disclaimer && (
+            <p className="text-xs text-[var(--text-muted)]">{mutation.data.disclaimer}</p>
+          )}
+        </div>
+      )}
 
       {/* Empty prompt */}
       {!mutation.data && !mutation.isPending && !mutation.isError && (

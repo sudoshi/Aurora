@@ -10,12 +10,14 @@ use App\Models\Clinical\GenomicUploadVariant;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\PatientIdentifier;
 use App\Models\User;
+use App\Services\Genomics\FhirGenomicsReportExporter;
+use Database\Seeders\SuperuserSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
     $this->user = User::where('email', 'admin@acumenus.net')->first();
 });
 
@@ -185,9 +187,9 @@ describe('GET /api/genomics/patients/{patient}/fhir-report', function () {
             ->assertJsonPath('data.type', 'collection')
             ->assertJsonPath('data.entry.0.resource.resourceType', 'Patient')
             ->assertJsonPath('data.entry.1.resource.resourceType', 'DiagnosticReport')
-            ->assertJsonPath('data.entry.1.resource.meta.profile.0', \App\Services\Genomics\FhirGenomicsReportExporter::GENOMIC_REPORT_PROFILE)
+            ->assertJsonPath('data.entry.1.resource.meta.profile.0', FhirGenomicsReportExporter::GENOMIC_REPORT_PROFILE)
             ->assertJsonPath('data.entry.2.resource.resourceType', 'Observation')
-            ->assertJsonPath('data.entry.2.resource.meta.profile.0', \App\Services\Genomics\FhirGenomicsReportExporter::VARIANT_PROFILE);
+            ->assertJsonPath('data.entry.2.resource.meta.profile.0', FhirGenomicsReportExporter::VARIANT_PROFILE);
     });
 
     it('returns 404 for a missing patient', function () {

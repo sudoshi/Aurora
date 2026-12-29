@@ -25,7 +25,7 @@ async def test_no_actionable_variants_returns_static_message():
     )
     result = await generate_briefing(request)
 
-    assert "No actionable" in result.briefing
+    assert "No pathogenic or likely pathogenic labels were supplied" in result.briefing
     assert result.actionable_count == 0
     assert result.variant_count == 1
     assert result.generated_at != ""

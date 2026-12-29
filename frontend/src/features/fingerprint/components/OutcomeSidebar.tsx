@@ -76,53 +76,21 @@ function computeTreatmentInsights(results: SimilarPatientResult[]): TreatmentIns
     .slice(0, 5);
 }
 
-function generateAbbyInsight(
+function generateDescriptiveSummary(
   results: SimilarPatientResult[],
   distribution: Record<ClinicianRating, number>,
+  totalRated: number,
 ): string {
-  const total = results.length;
-  if (total === 0) return "No similar patients found to analyze.";
+  if (results.length === 0) return "No similar records available to summarize.";
+  if (totalRated === 0) {
+    return "No clinician-assessed outcomes are recorded among these similar records yet.";
+  }
 
   const positiveCount = distribution.excellent + distribution.good;
   const negativeCount = distribution.poor + distribution.failure;
-  const positiveRate = Math.round((positiveCount / total) * 100);
+  const positiveRate = Math.round((positiveCount / totalRated) * 100);
 
-  const parts: string[] = [];
-
-  if (positiveRate >= 70) {
-    parts.push(
-      `${positiveRate}% of similar patients had good or excellent outcomes.`,
-    );
-  } else if (positiveRate <= 30) {
-    parts.push(
-      `Only ${positiveRate}% of similar patients had positive outcomes. Careful treatment selection is critical.`,
-    );
-  } else {
-    parts.push(
-      `Outcomes are mixed: ${positiveCount} positive, ${distribution.mixed} mixed, ${negativeCount} negative.`,
-    );
-  }
-
-  // Find patterns in positive outcomes
-  const positiveResults = results.filter(
-    (r) =>
-      r.outcome?.clinician_rating === "excellent" ||
-      r.outcome?.clinician_rating === "good",
-  );
-  const positiveTags = positiveResults.flatMap((r) => r.outcome?.decision_tags ?? []);
-  const tagCounts: Record<string, number> = {};
-  for (const tag of positiveTags) {
-    tagCounts[tag] = (tagCounts[tag] ?? 0) + 1;
-  }
-  const topTag = Object.entries(tagCounts).sort((a, b) => b[1] - a[1])[0];
-  if (topTag && topTag[1] >= 2) {
-    const formatted = topTag[0].replace(/-/g, " ");
-    parts.push(
-      `Among positive outcomes, "${formatted}" was the most common pattern (${topTag[1]} patients).`,
-    );
-  }
-
-  return parts.join(" ");
+  return `Among ${totalRated} of ${results.length} matched records with a recorded outcome: ${positiveCount} good/excellent (${positiveRate}%), ${distribution.mixed} mixed, ${negativeCount} poor/failure. Descriptive summary only — does not indicate clinical equivalence or treatment guidance.`;
 }
 
 function formatTagLabel(tag: string): string {
@@ -136,7 +104,7 @@ export function OutcomeSidebar({ results, className }: OutcomeSidebarProps) {
   const distribution = computeOutcomeDistribution(results);
   const totalRated = Object.values(distribution).reduce((s, n) => s + n, 0);
   const treatmentInsights = computeTreatmentInsights(results);
-  const abbyInsight = generateAbbyInsight(results, distribution);
+  const summaryText = generateDescriptiveSummary(results, distribution, totalRated);
   const hindsightNotes = results
     .filter((r) => r.outcome?.hindsight_note)
     .map((r) => ({
@@ -196,22 +164,21 @@ export function OutcomeSidebar({ results, className }: OutcomeSidebarProps) {
         )}
       </div>
 
-      {/* Abby's Insight */}
+      {/* Descriptive Outcome Summary */}
       <div className="rounded-xl border border-[#A78BFA]/20 bg-[#A78BFA]/5 p-4">
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-sm">Abby</span>
           <h4 className="text-xs font-semibold text-[#A78BFA] uppercase tracking-wider">
-            Insight
+            Descriptive Summary
           </h4>
         </div>
-        <p className="text-xs text-[#B4BAC8] leading-relaxed">{abbyInsight}</p>
+        <p className="text-xs text-[#B4BAC8] leading-relaxed">{summaryText}</p>
       </div>
 
-      {/* Treatment Response Rates */}
+      {/* Recorded Decision Tags */}
       {treatmentInsights.length > 0 && (
         <div className="rounded-xl border border-[#1C1C48] bg-[#10102A] p-4">
           <h4 className="text-xs font-semibold text-[#E8ECF4] uppercase tracking-wider mb-3">
-            What Worked
+            Recorded Decision Tags
           </h4>
           <div className="space-y-2">
             {treatmentInsights.map((t) => (

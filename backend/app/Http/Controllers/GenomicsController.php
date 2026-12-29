@@ -3,24 +3,31 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\ApiResponse;
+use App\Http\Requests\StoreGenomicUploadRequest;
 use App\Jobs\Genomics\ProcessGenomicUploadJob;
+use App\Jobs\SyncClinVar;
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\ClinVarSyncLog;
 use App\Models\Clinical\ClinVarVariant;
+use App\Models\Clinical\GeneDrugInteraction;
 use App\Models\Clinical\GenomicCriteria;
 use App\Models\Clinical\GenomicUpload;
 use App\Models\Clinical\GenomicVariant;
 use App\Services\Genomics\ClinVarSyncService;
 use App\Services\Genomics\FhirGenomicsReportExporter;
+use App\Services\Genomics\GenomeBuild;
 use App\Services\Genomics\GenomicUploadIngestionService;
+use App\Services\Genomics\RecordedSignificance;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class GenomicsController extends Controller
 {
     public function __construct(
-        private readonly ClinVarSyncService $clinVarSync,
         private readonly GenomicUploadIngestionService $uploadIngestion,
         private readonly FhirGenomicsReportExporter $fhirReportExporter,
     ) {}
@@ -31,9 +38,10 @@ class GenomicsController extends Controller
      */
     public function stats(): JsonResponse
     {
-        $total = GenomicVariant::count();
-        $pathogenic = GenomicVariant::whereRaw("LOWER(clinical_significance) IN ('pathogenic', 'likely_pathogenic')")->count();
-        $vus = GenomicVariant::whereRaw("LOWER(clinical_significance) IN ('vus', 'uncertain significance')")->count();
+        $totals = RecordedSignificance::totals();
+        $total = array_sum($totals);
+        $pathogenic = $totals['pathogenic'] ?? 0;
+        $vus = $totals['uncertain'] ?? 0;
         $uploadsByStatus = [];
         GenomicUpload::query()
             ->selectRaw('status, COUNT(*) as aggregate')
@@ -96,15 +104,8 @@ class GenomicsController extends Controller
     /**
      * POST /api/genomics/uploads
      */
-    public function storeUpload(Request $request): JsonResponse
+    public function storeUpload(StoreGenomicUploadRequest $request): JsonResponse
     {
-        $request->validate([
-            'file' => 'required|file',
-            'file_format' => 'required|string|in:vcf,maf,cbio_maf,fhir_genomics,csv,tsv',
-            'genome_build' => 'sometimes|string',
-            'sample_id' => 'sometimes|string',
-        ]);
-
         $file = $request->file('file');
         $storedPath = $file->store('genomic-uploads', 'local');
 
@@ -112,7 +113,7 @@ class GenomicsController extends Controller
             'original_filename' => $file->getClientOriginalName(),
             'stored_path' => $storedPath,
             'file_format' => $request->input('file_format'),
-            'genome_build' => $request->input('genome_build', 'GRCh38'),
+            'genome_build' => GenomeBuild::normalize($request->input('genome_build')),
             'sample_id' => $request->input('sample_id'),
             'status' => 'parsing',
             'file_size' => $file->getSize(),
@@ -145,12 +146,16 @@ class GenomicsController extends Controller
     /**
      * DELETE /api/genomics/uploads/{id}
      */
-    public function destroyUpload(int $id): JsonResponse
+    public function destroyUpload(Request $request, int $id): JsonResponse
     {
         $upload = GenomicUpload::find($id);
 
         if (! $upload) {
             return ApiResponse::error('Upload not found', 404);
+        }
+
+        if ($upload->uploaded_by !== $request->user()->id && ! $request->user()->hasAnyRole(['admin', 'super-admin'])) {
+            return ApiResponse::error('Only the uploader or an administrator can delete this upload', 403);
         }
 
         Storage::disk('local')->delete($upload->stored_path);
@@ -251,8 +256,13 @@ class GenomicsController extends Controller
             return ApiResponse::error('Upload not found', 404);
         }
 
-        if (ClinVarVariant::count() === 0) {
-            return ApiResponse::error('ClinVar cache is empty; sync ClinVar before annotating uploads', 503);
+        // The scheduled feed is GRCh38. An existing, current GRCh37 reference
+        // can still serve a GRCh37 file. Mixed files match per variant below.
+        $builds = $upload->genome_build === null ? ['GRCh37', ClinVarSyncService::BUILD] : [$upload->genome_build];
+        if (ClinVarVariant::current()->whereIn('genome_build', $builds)->doesntExist()) {
+            return ApiResponse::error($upload->genome_build === 'GRCh37'
+                ? 'No current GRCh37 ClinVar reference is available for this upload.'
+                : 'ClinVar cache is empty; sync ClinVar before annotating uploads', 503);
         }
 
         $eligible = GenomicVariant::where('source_type', 'upload')
@@ -308,11 +318,11 @@ class GenomicsController extends Controller
         }
 
         if ($request->filled('gene')) {
-            $query->where('gene', 'ilike', $request->input('gene'));
+            $query->whereRaw('lower(gene) = lower(?)', [trim($request->input('gene'))]);
         }
 
         if ($request->filled('clinvar_significance')) {
-            $query->where('clinical_significance', $request->input('clinvar_significance'));
+            RecordedSignificance::applyFilter($query, $request->input('clinvar_significance'));
         }
 
         if ($request->filled('mapping_status')) {
@@ -329,6 +339,20 @@ class GenomicsController extends Controller
             ->through(fn (GenomicVariant $variant) => $this->formatVariant($variant));
 
         return ApiResponse::paginated($paginator, 'Variants retrieved');
+    }
+
+    /**
+     * Recorded significance across the patient's complete variant history.
+     * Each list is capped at 100 and has its own count and truncation flag.
+     */
+    public function variantSummary(int $patient): JsonResponse
+    {
+        ClinicalPatient::findOrFail($patient, ['id']);
+
+        return ApiResponse::success(
+            RecordedSignificance::forPatient($patient, $this->formatVariant(...)),
+            'Recorded classifications retrieved'
+        );
     }
 
     /**
@@ -446,17 +470,36 @@ class GenomicsController extends Controller
     public function clinvarStatus(): JsonResponse
     {
         $latestSync = ClinVarSyncLog::where('status', 'completed')
+            ->where('genome_build', ClinVarSyncService::BUILD)
+            ->where('papu_only', false)
+            ->whereNotNull('finished_at')
             ->orderByDesc('finished_at')
             ->first();
+        $lastRun = ClinVarSyncLog::where('genome_build', ClinVarSyncService::BUILD)
+            ->where('papu_only', false)->latest('id')->first();
+        $state = Cache::get(SyncClinVar::STATE) ?? $lastRun?->status;
+        if ($state === 'running' && ! Cache::has(SyncClinVar::STATE.'.pending')
+            && $lastRun?->started_at?->lt(now()->subSeconds(SyncClinVar::TIMEOUT + 60))) {
+            $state = 'failed';
+        }
+        $count = fn () => ClinVarVariant::current()->where('genome_build', ClinVarSyncService::BUILD)
+            ->selectRaw('count(*) as total, count(*) filter (where is_pathogenic) as pathogenic')->first();
+        $totals = in_array($state, ['queued', 'running'], true)
+            ? Cache::remember(SyncClinVar::STATE.'.counts', 60, $count)
+            : $count();
 
         return response()->json([
             'data' => [
-                'total_variants' => ClinVarVariant::count(),
-                'pathogenic_count' => ClinVarVariant::where('is_pathogenic', true)->count(),
+                'sync_status' => $state,
+                'total_variants' => (int) $totals->total,
+                'pathogenic_count' => (int) $totals->pathogenic,
                 'last_sync' => $latestSync?->finished_at,
                 'last_sync_build' => $latestSync?->genome_build,
                 'last_sync_papu' => $latestSync?->papu_only,
-                'syncs' => ClinVarSyncLog::orderByDesc('created_at')->limit(5)->get(),
+                'syncs' => ClinVarSyncLog::latest('id')->limit(5)->get([
+                    'id', 'status', 'genome_build', 'papu_only', 'started_at', 'finished_at', 'variants_inserted', 'variants_updated',
+                    'variants_skipped', 'variants_retired',
+                ]),
             ],
         ]);
     }
@@ -474,7 +517,7 @@ class GenomicsController extends Controller
             'per_page' => 'nullable|integer|min:1|max:200',
         ]);
 
-        $query = ClinVarVariant::query();
+        $query = ClinVarVariant::current()->where('genome_build', ClinVarSyncService::BUILD);
 
         if ($request->filled('q')) {
             $term = '%'.$request->string('q').'%';
@@ -515,15 +558,39 @@ class GenomicsController extends Controller
             'papu_only' => 'nullable|boolean',
         ]);
 
-        $papuOnly = $request->boolean('papu_only', false);
-
-        try {
-            $result = $this->clinVarSync->sync($papuOnly);
-        } catch (\Throwable $e) {
-            return response()->json(['message' => 'Sync failed: '.$e->getMessage()], 500);
+        if (config('beta.synthetic')) {
+            return ApiResponse::error('External reference downloads are disabled for the synthetic beta.', 403);
+        }
+        if (! $request->user()->hasAnyRole(['admin', 'super-admin'])) {
+            return ApiResponse::error('Only an administrator can start a reference refresh.', 403);
+        }
+        if ($request->boolean('papu_only')) {
+            return ApiResponse::error('The companion file is unsupported. Request the full GRCh38 reference.', 422);
+        }
+        $driver = config('queue.default');
+        if (! in_array($driver, ['redis', 'database'], true)
+            || (int) config("queue.connections.{$driver}.retry_after") <= SyncClinVar::TIMEOUT) {
+            return ApiResponse::error('Configure the genomics worker and a retry interval above 3600 seconds.', 503);
         }
 
-        return response()->json(['data' => $result]);
+        $job = new SyncClinVar((string) Str::uuid());
+        try {
+            if (! Cache::add(SyncClinVar::STATE.'.pending', $job->id, SyncClinVar::TIMEOUT + 60)) {
+                return ApiResponse::error('A reference refresh is already queued or running.', 409);
+            }
+            Cache::put(SyncClinVar::STATE, 'queued', SyncClinVar::TIMEOUT + 60);
+            Bus::dispatch($job);
+        } catch (\Throwable $e) {
+            try {
+                $job->failed($e);
+            } catch (\Throwable) {
+                // A cache outage will also prevent releasing this expiring lease.
+            }
+
+            return ApiResponse::error('Cannot schedule a reference refresh. Check queue availability.', 503);
+        }
+
+        return ApiResponse::success(['sync_status' => 'queued'], 'Reference refresh queued', 202);
     }
 
     /**
@@ -532,7 +599,7 @@ class GenomicsController extends Controller
      */
     public function interactions(Request $request): JsonResponse
     {
-        $query = \App\Models\Clinical\GeneDrugInteraction::query();
+        $query = GeneDrugInteraction::query();
 
         if ($gene = $request->input('gene')) {
             $query->where('gene', strtoupper($gene));
@@ -627,7 +694,7 @@ class GenomicsController extends Controller
             'alternate_allele' => $variant->alt_allele,
             'ref_allele' => $variant->ref_allele,
             'alt_allele' => $variant->alt_allele,
-            'genome_build' => null,
+            'genome_build' => $variant->genome_build,
             'gene_symbol' => $variant->gene,
             'gene' => $variant->gene,
             'variant' => $variant->variant,

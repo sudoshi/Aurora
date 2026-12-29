@@ -6,3 +6,9 @@ __pycache__/
 .ruff_cache/
 .coverage
 .mypy_cache/
+.env
+.env.*
+*.log
+*.key
+*.pem
+*.sqlite*

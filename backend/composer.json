@@ -1,10 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "acumenus/aurora",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "description": "Aurora multidisciplinary research collaboration API.",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
+    "license": "proprietary",
     "require": {
         "php": "^8.2",
         "firebase/php-jwt": "^7.0",
@@ -12,11 +15,13 @@
         "laravel/reverb": "^1.10",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.9",
+        "predis/predis": "^3.0",
         "spatie/laravel-permission": "^6.24"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
         "knuckleswtf/scribe": "^5.11",
+        "larastan/larastan": "^3.0",
         "laravel/pail": "^1.1",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.26",
@@ -71,10 +76,8 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
         },
-        "audit": {
-            "ignore": {
-                "CVE-2026-48019": "Laravel CRLF injection in the default `email` validation rule. No fix is released for the 11.x line (patched only in 12.60+/13.10+); proper remediation is the tracked Laravel 12 upgrade. Aurora does not expose the affected DNS-check email path to attacker-controlled input. Re-evaluate and remove this entry when upgrading the framework."
-            }
+        "platform": {
+            "php": "8.4.0"
         }
     },
     "minimum-stability": "stable",

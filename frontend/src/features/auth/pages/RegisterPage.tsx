@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { authApi } from "@/features/auth/api/authApi";
 import { AxiosError } from "axios";
 import AuthLayout from "@/features/auth/components/AuthLayout";
+import { isSyntheticBeta } from "@/lib/syntheticBeta";
 
 export default function RegisterPage() {
+  const syntheticBeta = isSyntheticBeta();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -14,6 +16,9 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (syntheticBeta) {
+      return;
+    }
     setError("");
     setSuccess(false);
     setLoading(true);
@@ -39,10 +44,26 @@ export default function RegisterPage() {
       <div className="flex justify-center mb-6">
         <img src="/image/aurora.svg" alt="Aurora" className="w-32 h-32" />
       </div>
-      <h2>Create Account</h2>
-      <p className="auth-form-subtitle">Join Aurora</p>
+      <h2>{syntheticBeta ? "Assigned Test Accounts Only" : "Create Account"}</h2>
+      <p className="auth-form-subtitle">
+        {syntheticBeta ? "Self-registration is disabled in this synthetic beta" : "Join Aurora"}
+      </p>
 
-      {success ? (
+      {syntheticBeta ? (
+        <div className="space-y-4">
+          <div
+            role="note"
+            className="rounded-lg border border-amber-500/35 bg-amber-500/10 p-3.5 text-sm text-amber-100 leading-relaxed"
+          >
+            New account requests are disabled in this isolated synthetic beta.
+            External email delivery is turned off&mdash;sign in with your assigned
+            test account credentials instead.
+          </div>
+          <p className="auth-footer">
+            <Link to="/login">Return to Sign In</Link>
+          </p>
+        </div>
+      ) : success ? (
         <>
           <div className="auth-form-success">
             Check your email for a temporary password

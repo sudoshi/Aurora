@@ -133,7 +133,7 @@ export function AbbySuggestPanel({
                 <div className="relative flex-1">
                   <Search
                     size={14}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4A5068]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
                   />
                   <input
                     type="text"
@@ -149,7 +149,7 @@ export function AbbySuggestPanel({
                     className={cn(
                       "w-full rounded-lg border border-[#1C1C48] bg-[#10102A]",
                       "pl-9 pr-3 py-2 text-sm text-[#E8ECF4]",
-                      "placeholder:text-[#4A5068]",
+                      "placeholder:text-[var(--text-ghost)]",
                       "focus:outline-none focus:border-[#2DD4BF]/40",
                       "transition-colors",
                     )}
@@ -204,15 +204,15 @@ export function AbbySuggestPanel({
                                 "inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium",
                                 CATEGORY_COLORS[
                                   suggestion.category.toLowerCase()
-                                ] ?? "bg-[#1C1C48] text-[#7A8298]",
+                                ] ?? "bg-[#1C1C48] text-[var(--text-muted)]",
                               )}
                             >
                               {suggestion.category}
                             </span>
-                            <span className="text-[10px] text-[#4A5068]">
+                            <span className="text-[10px] text-[var(--text-muted)]">
                               {suggestion.source}
                             </span>
-                            <span className="text-[10px] text-[#4A5068]">
+                            <span className="text-[10px] text-[var(--text-muted)]">
                               ID: {suggestion.finding_id}
                             </span>
                           </div>

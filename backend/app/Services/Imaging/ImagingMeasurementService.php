@@ -5,9 +5,11 @@ namespace App\Services\Imaging;
 use App\Models\Clinical\ImagingMeasurement;
 use App\Models\Clinical\ImagingSeries;
 use App\Models\Clinical\ImagingStudy;
+use App\Services\AiServiceClient;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Measurement read/create/update/delete, patient measurement listings,
@@ -206,7 +208,7 @@ class ImagingMeasurementService
     }
 
     /**
-     * Extract AI volumetric measurements for a study.
+     * Store unit-normalized values based only on existing measurements.
      *
      * @return array{ok: bool, status?: int, message?: string, extra?: array, data?: array, detail?: string}
      */
@@ -215,63 +217,91 @@ class ImagingMeasurementService
         $aiBaseUrl = rtrim((string) config('services.ai.base_url', 'http://localhost:8100'), '/');
 
         try {
-            $response = Http::timeout(120)
+            $response = AiServiceClient::request()->timeout(120)
                 ->acceptJson()
                 ->post($aiBaseUrl.'/api/ai/imaging/volume', [
                     'study_id' => $study->id,
                     'measurement_type' => $measurementType,
                 ]);
 
-            if ($response->failed()) {
-                return ['ok' => false, 'status' => 502, 'message' => 'AI measurement extraction failed', 'extra' => ['status' => $response->status()]];
+            if ($response->status() === 422) {
+                $ambiguous = str_starts_with((string) $response->json('detail'), 'No values reported.');
+
+                return ['ok' => false, 'status' => 422, 'message' => $ambiguous
+                    ? 'The measurements differ by lesion, organ or date. Review the original records.'
+                    : 'No compatible recorded measurements are available for this study.'];
+            }
+            if (! $response->successful()) {
+                return ['ok' => false, 'status' => 503, 'message' => 'Measurement extraction is unavailable.'];
             }
 
             $payload = $response->json();
-            $measurements = collect();
-
-            if (is_numeric($payload['volume_cm3'] ?? null)) {
-                $measurements->push(ImagingMeasurement::updateOrCreate([
-                    'imaging_study_id' => $study->id,
-                    'source_type' => 'ai_extraction',
-                    'source_id' => 'ai-volume:'.$study->id.':'.$measurementType,
-                ], [
-                    'measurement_type' => $measurementType,
-                    'measurement_name' => $measurementType === 'organ_volume' ? 'Organ volume' : 'Tumor volume',
-                    'target_lesion' => $measurementType === 'tumor_volume',
-                    'value_numeric' => (float) $payload['volume_cm3'],
-                    'unit' => 'cm3',
-                    'body_site' => $study->body_part,
-                    'measured_by' => 'aurora-ai',
-                    'algorithm_name' => 'aurora-ai-volumetric',
-                    'confidence' => null,
-                    'measured_at' => now(),
-                    'source' => 'computed',
-                ]));
+            if (! is_array($payload)
+                || ($payload['study_id'] ?? null) !== $study->id
+                || ($payload['measurement_type'] ?? null) !== $measurementType
+                || ($payload['data_source'] ?? null) !== 'computed_from_measurements'
+                || ($payload['verified'] ?? null) !== false
+                || ! is_int($payload['measurement_count'] ?? null)) {
+                return ['ok' => false, 'status' => 502, 'message' => 'Measurement extraction returned invalid provenance.'];
             }
 
-            if (is_numeric($payload['longest_diameter_mm'] ?? null)) {
-                $measurements->push(ImagingMeasurement::updateOrCreate([
-                    'imaging_study_id' => $study->id,
-                    'source_type' => 'ai_extraction',
-                    'source_id' => 'ai-longest-diameter:'.$study->id.':'.$measurementType,
-                ], [
-                    'measurement_type' => 'longest_diameter',
-                    'measurement_name' => 'Longest diameter',
-                    'target_lesion' => true,
-                    'value_numeric' => (float) $payload['longest_diameter_mm'],
-                    'unit' => 'mm',
-                    'body_site' => $study->body_part,
-                    'measured_by' => 'aurora-ai',
-                    'algorithm_name' => 'aurora-ai-volumetric',
-                    'confidence' => null,
-                    'measured_at' => now(),
-                    'source' => 'computed',
-                ]));
+            $fields = [
+                'volume_cm3' => [$measurementType, $measurementType === 'organ_volume' ? 'Organ volume' : 'Tumor volume', 'cm3', 'volume'],
+            ];
+            if ($measurementType === 'tumor_volume') {
+                $fields['longest_diameter_mm'] = ['longest_diameter', 'Longest diameter', 'mm', 'longest-diameter'];
+                $fields['perpendicular_diameter_mm'] = ['perpendicular_diameter', 'Perpendicular diameter', 'mm', 'perpendicular-diameter'];
+            }
+            $available = array_filter($fields, fn ($key) => isset($payload[$key]), ARRAY_FILTER_USE_KEY);
+            if ($available === []) {
+                return ['ok' => false, 'status' => 422, 'message' => 'No measurements were extracted for this study.'];
+            }
+            if (count($available) !== $payload['measurement_count']) {
+                return ['ok' => false, 'status' => 502, 'message' => 'Inconsistent measurement count.'];
+            }
+            foreach (array_keys($available) as $key) {
+                $value = $payload[$key];
+                if ((! is_int($value) && ! is_float($value)) || ! is_finite($value) || $value < 0) {
+                    return ['ok' => false, 'status' => 502, 'message' => 'Measurement extraction returned an invalid value.'];
+                }
             }
 
-            if ($measurements->isEmpty()) {
-                return ['ok' => false, 'status' => 422, 'message' => 'AI service did not return extractable measurements for this study', 'extra' => ['ai_payload' => $payload]];
+            if (validator($payload, [
+                'source_date' => 'nullable|date_format:Y-m-d',
+                'source_target' => 'nullable|integer|min:1|max:2147483647',
+                'source_site' => 'nullable|string|max:255',
+                'source_side' => 'nullable|string|max:30',
+            ])->fails()) {
+                return ['ok' => false, 'status' => 502, 'message' => 'The source of these measurements could not be verified.'];
             }
+            $measurements = DB::transaction(function () use ($available, $study, $measurementType, $payload) {
+                ImagingStudy::whereKey($study->id)->lockForUpdate()->firstOrFail();
+
+                return collect($available)->map(function (array $definition, string $key) use ($study, $measurementType, $payload) {
+                    [$type, $name, $unit, $identifier] = $definition;
+
+                    return ImagingMeasurement::updateOrCreate([
+                        'imaging_study_id' => $study->id,
+                        'source_type' => 'ai_extraction',
+                        'source_id' => "ai-{$identifier}:{$study->id}:{$measurementType}",
+                    ], [
+                        'measurement_type' => $type,
+                        'measurement_name' => $name,
+                        // A normalized copy is never a newly observed target.
+                        'target_lesion' => false,
+                        'target_lesion_number' => $payload['source_target'] ?? null,
+                        'laterality' => $payload['source_side'] ?? null,
+                        'value_numeric' => $payload[$key],
+                        'unit' => $unit,
+                        'body_site' => $payload['source_site'] ?? $study->body_part,
+                        'measured_by' => 'aurora-ai',
+                        'algorithm_name' => 'aurora-measurement-normalization',
+                        'confidence' => null,
+                        'measured_at' => $payload['source_date'] ?? null,
+                        'source' => 'computed',
+                    ]);
+                });
+            });
 
             $measurementPayloads = $measurements
                 ->map(fn (ImagingMeasurement $measurement) => $this->formatter->formatMeasurement($measurement->load('imagingStudy')))
@@ -282,9 +312,15 @@ class ImagingMeasurementService
                 'measurement_types' => $measurementPayloads->pluck('measurement_type')->unique()->values(),
                 'measurements' => $measurementPayloads,
                 'requires_review' => true,
+                'data_source' => 'computed_from_measurements',
+                'verified' => false,
             ]];
+        } catch (ConnectionException) {
+            return ['ok' => false, 'status' => 503, 'message' => 'Measurement extraction is unavailable.'];
         } catch (\Throwable $e) {
-            return ['ok' => false, 'status' => 502, 'message' => 'Unable to extract AI measurements', 'detail' => $e->getMessage()];
+            report($e);
+
+            return ['ok' => false, 'status' => 502, 'message' => 'Unable to save extracted measurements.'];
         }
     }
 

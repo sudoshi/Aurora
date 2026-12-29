@@ -180,7 +180,20 @@ export function DrugInteractionPanel({ currentMedications }: DrugInteractionPane
       {/* Results */}
       {mutation.data && (
         <div className="space-y-3">
-          {mutation.data.interactions.length === 0 ? (
+          {mutation.data.ai_status === "degraded" ? (
+            <div
+              role="status"
+              className="flex items-start gap-2.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-3 text-xs text-[var(--warning-light)]"
+            >
+              <AlertTriangle size={15} className="mt-0.5 shrink-0" />
+              <div>
+                <p className="font-semibold">Drug Interaction Check Degraded</p>
+                <p className="mt-0.5 text-[var(--text-secondary)]">
+                  {mutation.data.error || "The language model is unavailable. Do not treat an empty result as absence of drug interactions."}
+                </p>
+              </div>
+            </div>
+          ) : mutation.data.interactions.length === 0 ? (
             <div className="rounded-lg border border-[#2DD4BF]/20 bg-[#2DD4BF]/5 p-4 text-center">
               <p className="text-sm text-[#2DD4BF] font-medium">No interactions detected</p>
               <p className="text-xs text-[var(--text-muted)] mt-1">
@@ -191,6 +204,9 @@ export function DrugInteractionPanel({ currentMedications }: DrugInteractionPane
             mutation.data.interactions.map((interaction, i) => (
               <InteractionCard key={`${interaction.drug_a}-${interaction.drug_b}-${i}`} interaction={interaction} />
             ))
+          )}
+          {mutation.data.disclaimer && (
+            <p className="text-xs text-[var(--text-muted)]">{mutation.data.disclaimer}</p>
           )}
         </div>
       )}

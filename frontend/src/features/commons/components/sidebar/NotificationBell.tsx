@@ -1,16 +1,27 @@
 import { useState, useRef, useEffect } from "react";
-import { Bell, MessageSquare, AtSign, ClipboardCheck, Reply } from "lucide-react";
+import { Bell, MessageSquare, AtSign, ClipboardCheck, Reply, Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useNotifications, useUnreadNotificationCount, useMarkNotificationsRead } from "../../api";
 import { avatarColor } from "../../utils/avatarColor";
 import type { CommonsNotification } from "../../types";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
-export function NotificationBell() {
+interface NotificationBellProps {
+  align?: "left" | "right";
+}
+
+export function NotificationBell({ align = "left" }: NotificationBellProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { data: count = 0 } = useUnreadNotificationCount();
-  const { data: notifications = [] } = useNotifications();
+  const {
+    data: notifications = [],
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useNotifications();
   const markRead = useMarkNotificationsRead();
 
   useEffect(() => {
@@ -20,8 +31,15 @@ export function NotificationBell() {
         setOpen(false);
       }
     }
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, [open]);
 
   function handleOpen() {
@@ -46,20 +64,28 @@ export function NotificationBell() {
   return (
     <div ref={ref} className="relative">
       <button
+        type="button"
         onClick={handleOpen}
-        className="relative rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+        className="btn btn-ghost btn-icon btn-sm relative"
+        aria-label="Notifications"
+        aria-expanded={open}
+        aria-haspopup="dialog"
         title="Notifications"
       >
-        <Bell className="h-4 w-4" />
+        <Bell size={18} />
         {count > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-primary-foreground">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
             {count > 9 ? "9+" : count}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-30 mt-1 w-80 rounded-md border border-border bg-card shadow-xl">
+        <div
+          role="dialog"
+          aria-label="Notifications"
+          className={`absolute ${align === "right" ? "right-0" : "left-0"} top-full z-50 mt-1 w-80 rounded-lg border border-border bg-card shadow-xl`}
+        >
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <span className="text-xs font-semibold text-foreground">Notifications</span>
             {notifications.some((n) => !n.read_at) && (
@@ -72,7 +98,21 @@ export function NotificationBell() {
             )}
           </div>
           <div className="max-h-80 overflow-y-auto">
-            {notifications.length === 0 ? (
+            {isLoading ? (
+              <div className="flex items-center justify-center gap-2 p-4 text-xs text-muted-foreground">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                <span>Loading notifications...</span>
+              </div>
+            ) : isError ? (
+              <div className="p-2.5">
+                <QueryErrorState
+                  compact
+                  message="Unable to load notifications."
+                  onRetry={() => void refetch()}
+                  isRetrying={isFetching}
+                />
+              </div>
+            ) : notifications.length === 0 ? (
               <p className="p-4 text-center text-xs text-muted-foreground">
                 No notifications yet
               </p>

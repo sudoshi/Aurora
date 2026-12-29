@@ -21,6 +21,16 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePatients, usePatientProfile, usePatientStats, usePatientSearch } from "../hooks/useProfiles";
+import {
+  PROFILE_VIEW_SECTIONS,
+  PROFILE_EVENT_PAGE_LIMIT,
+  downloadPatientEventsCsvFromServer,
+} from "../api/profileApi";
+import {
+  ALL_EVENT_DOMAINS,
+  usePatientEventPages,
+} from "../hooks/usePatientEventPages";
+import { PartialEventsNotice } from "../components/PartialEventsNotice";
 import { PatientDemographicsCard } from "../components/PatientDemographicsCard";
 import { PatientTimeline } from "../components/PatientTimeline";
 import { ClinicalEventCard } from "../components/ClinicalEventCard";
@@ -29,12 +39,14 @@ import { PatientLabPanel } from "../components/PatientLabPanel";
 import { PatientVisitView } from "../components/PatientVisitView";
 import { PatientNotesTab } from "../components/PatientNotesTab";
 import { SimilarPatientsTab } from "@/features/fingerprint/components/SimilarPatientsTab";
+import { useFingerprintPermissions } from "@/features/fingerprint/hooks/useFingerprint";
 import PatientImagingTab from "../components/PatientImagingTab";
 import PatientGenomicsTab from "../components/PatientGenomicsTab";
 import { useProfileStore } from "@/stores/profileStore";
 import { CollaborationPanel } from '../components/CollaborationPanel';
 import { VIEW_TAB_TO_DOMAIN } from '../types/collaboration';
 import { downloadEventsAsCsv } from "../utils/csvExport";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 type ViewMode = "briefing" | "timeline" | "list" | "labs" | "visits" | "notes" | "imaging" | "genomics" | "similar";
 
@@ -83,10 +95,12 @@ export default function PatientProfilePage() {
   const [panelOpen, setPanelOpen] = useState(false);
   const [panelTab, _setPanelTab] = useState<'discuss' | 'tasks' | 'flags' | 'decisions'>('discuss');
   const [panelRecordRef, _setPanelRecordRef] = useState<string | undefined>();
+  const [isExportingCsv, setIsExportingCsv] = useState(false);
+  const [csvExportError, setCsvExportError] = useState<string | null>(null);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key === 'c') {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
         e.preventDefault();
         setPanelOpen(prev => !prev);
       }
@@ -95,40 +109,81 @@ export default function PatientProfilePage() {
     return () => window.removeEventListener('keydown', handler);
   }, []);
 
-  const { recentProfiles, clearRecentProfiles } = useProfileStore();
+  const { recentProfiles, addRecentProfile, clearRecentProfiles } = useProfileStore();
+  const { canView: canViewFingerprint } = useFingerprintPermissions();
 
   const {
     data: profile,
     isLoading: loadingProfile,
     error: profileError,
-  } = usePatientProfile(parsedPersonId);
+    isFetching: fetchingProfile,
+    refetch: refetchProfile,
+  } = usePatientProfile(parsedPersonId, PROFILE_VIEW_SECTIONS, {
+    eventLimit: PROFILE_EVENT_PAGE_LIMIT,
+  });
 
-  const { data: profileStats } = usePatientStats(parsedPersonId);
+  useEffect(() => {
+    if (profile && parsedPersonId) {
+      const fullName = [profile.patient.first_name, profile.patient.last_name]
+        .filter(Boolean)
+        .join(" ") || `Patient #${parsedPersonId}`;
+      addRecentProfile({
+        patientId: parsedPersonId,
+        name: fullName,
+        mrn: profile.patient.mrn ?? "",
+      });
+    }
+  }, [profile, parsedPersonId, addRecentProfile]);
 
-  // All events combined + sorted
-  const allEvents = useMemo(() => {
-    if (!profile) return [];
-    return [
-      ...(profile.conditions ?? []),
-      ...(profile.medications ?? []),
-      ...(profile.procedures ?? []),
-      ...(profile.measurements ?? []),
-      ...(profile.observations ?? []),
-      ...(profile.visits ?? []),
-    ].sort(
-      (a, b) =>
-        new Date(b.start_date).getTime() - new Date(a.start_date).getTime(),
-    );
-  }, [profile]);
+  const { data: profileStats, isError: statsError } = usePatientStats(parsedPersonId);
+  const hasStats = profileStats != null && !statsError;
+
+  const {
+    mergedProfile,
+    allEvents,
+    domainStatus,
+    totalLoadedCount,
+    totalServerCount,
+    hasAnyPartial,
+    supportsServerPagedEvents,
+    loadOlderForDomain,
+    loadOlderForDomains,
+  } = usePatientEventPages(parsedPersonId, profile, PROFILE_EVENT_PAGE_LIMIT);
 
   const filteredEvents = useMemo(() => {
     if (domainTab === "all") return allEvents;
     return allEvents.filter((e) => e.domain === domainTab);
   }, [allEvents, domainTab]);
 
-  const handleExportCsv = () => {
-    if (!profile || !parsedPersonId) return;
-    downloadEventsAsCsv(filteredEvents, `patient-${parsedPersonId}-${domainTab}.csv`);
+  const handleExportCsv = async () => {
+    if (!profile || !parsedPersonId || isExportingCsv) return;
+    const filename = `patient-${parsedPersonId}-${domainTab}.csv`;
+    const selectedPartial =
+      domainTab === "all" ? hasAnyPartial : domainStatus[domainTab].isPartial;
+
+    setCsvExportError(null);
+
+    // Use authenticated server CSV export when paged events are active so partial views still export complete data
+    if (supportsServerPagedEvents || selectedPartial) {
+      setIsExportingCsv(true);
+      try {
+        await downloadPatientEventsCsvFromServer(parsedPersonId, domainTab, filename);
+      } catch (err) {
+        const status = (err as { response?: { status?: number } })?.response?.status;
+        if (!selectedPartial && (status === 404 || status === 501)) {
+          downloadEventsAsCsv(filteredEvents, filename);
+        } else {
+          setCsvExportError(
+            "Unable to export complete CSV from the server. Please try again.",
+          );
+        }
+      } finally {
+        setIsExportingCsv(false);
+      }
+      return;
+    }
+
+    downloadEventsAsCsv(filteredEvents, filename);
   };
 
   // No personId: show patient list landing
@@ -151,8 +206,15 @@ export default function PatientProfilePage() {
             <ArrowLeft size={14} />
             Patient Profiles
           </button>
-          <h1 className="text-2xl font-bold text-[#E8ECF4]">Patient Profile</h1>
-          <p className="mt-1 text-sm text-[#7A8298]">Patient #{parsedPersonId}</p>
+          <h1 className="text-2xl font-bold text-[#E8ECF4]">
+            {profile?.patient
+              ? `${profile.patient.first_name ?? ""} ${profile.patient.last_name ?? ""}`.trim() || "Patient Profile"
+              : "Patient Profile"}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
+            Patient #{parsedPersonId}
+            {profile?.patient?.mrn ? ` · MRN ${profile.patient.mrn}` : ""}
+          </p>
         </div>
       </div>
 
@@ -165,22 +227,19 @@ export default function PatientProfilePage() {
 
       {/* Error */}
       {profileError && (
-        <div className="flex items-center justify-center h-48">
-          <div className="text-center">
-            <p className="text-[#F0607A] text-sm">Failed to load patient profile</p>
-            <p className="mt-1 text-xs text-[#7A8298]">
-              Patient #{parsedPersonId} may not exist.
-            </p>
-          </div>
-        </div>
+        <QueryErrorState
+          message={`Unable to load patient profile #${parsedPersonId}. Confirm the patient ID or try again.`}
+          onRetry={() => void refetchProfile()}
+          isRetrying={fetchingProfile}
+        />
       )}
 
       {/* Profile data */}
-      {profile && (
+      {profile && mergedProfile && (
         <>
           <PatientDemographicsCard
-            patient={profile.patient}
-            profile={profile}
+            patient={mergedProfile.patient}
+            profile={mergedProfile}
             stats={profileStats}
             onDrillDown={(view, domain) => {
               setViewMode(view as ViewMode);
@@ -191,39 +250,74 @@ export default function PatientProfilePage() {
           {/* View controls */}
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <span className="text-sm font-semibold text-[#E8ECF4]">
-              Clinical Events ({allEvents.length})
+              {hasAnyPartial
+                ? `Clinical Events (${totalLoadedCount.toLocaleString()} of ${totalServerCount.toLocaleString()} loaded)`
+                : `Clinical Events (${totalServerCount.toLocaleString()})`}
             </span>
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 rounded-lg border border-[#1C1C48] bg-[#0A0A18] p-0.5">
+            <div className="flex items-center gap-2 flex-wrap max-w-full">
+              <div className="flex items-center gap-1 rounded-lg border border-[#1C1C48] bg-[#0A0A18] p-0.5 overflow-x-auto max-w-full">
                 {VIEW_BUTTONS.filter((b) => {
-                  if (b.mode === "imaging" && (profile.imaging ?? []).length === 0) return false;
-                  if (b.mode === "genomics" && (profile.genomics ?? []).length === 0) return false;
+                  if (b.mode === "imaging") {
+                    if (!hasStats) return true;
+                    return Math.max(profileStats.imaging_studies, profile.imaging?.length ?? 0) > 0;
+                  }
+                  if (b.mode === "genomics") {
+                    if (!hasStats) return true;
+                    return Math.max(profileStats.genomic_variants, profile.genomics?.length ?? 0) > 0;
+                  }
+                  if (b.mode === "similar" && !canViewFingerprint) return false;
                   return true;
-                }).map(({ mode, icon, label }) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setViewMode(mode)}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                      viewMode === mode
-                        ? "bg-[#2DD4BF]/10 text-[#2DD4BF]"
-                        : "text-[#7A8298] hover:text-[#B4BAC8]",
-                    )}
-                  >
-                    {icon}
-                    {label}
-                  </button>
-                ))}
+                }).map(({ mode, icon, label }) => {
+                  const tabCount =
+                    hasStats && mode === "imaging"
+                      ? Math.max(profileStats.imaging_studies, profile.imaging?.length ?? 0)
+                      : hasStats && mode === "genomics"
+                        ? Math.max(profileStats.genomic_variants, profile.genomics?.length ?? 0)
+                        : hasStats && mode === "notes"
+                          ? profileStats.notes
+                          : null;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setViewMode(mode)}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap",
+                        viewMode === mode
+                          ? "bg-[#2DD4BF]/10 text-[#2DD4BF]"
+                          : "text-[#7A8298] hover:text-[#B4BAC8]",
+                      )}
+                    >
+                      {icon}
+                      <span>{label}</span>
+                      {tabCount != null && (
+                        <span
+                          className={cn(
+                            "text-xs",
+                            viewMode === mode ? "text-[#2DD4BF]" : "text-[#9AA3BA]",
+                          )}
+                        >
+                          ({tabCount})
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
               {viewMode === "list" && (
                 <button
                   type="button"
-                  onClick={handleExportCsv}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A2A60] px-3 py-1.5 text-xs text-[#7A8298] hover:text-[#E8ECF4] hover:border-[#4A5068] transition-colors"
+                  onClick={() => void handleExportCsv()}
+                  disabled={isExportingCsv}
+                  aria-busy={isExportingCsv}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A2A60] px-3 py-1.5 text-xs text-[#7A8298] hover:text-[#E8ECF4] hover:border-[#4A5068] disabled:opacity-50 transition-colors"
                 >
-                  <Download size={12} />
-                  Export CSV
+                  {isExportingCsv ? (
+                    <Loader2 size={12} className="animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Download size={12} aria-hidden="true" />
+                  )}
+                  {isExportingCsv ? "Exporting..." : "Export CSV"}
                 </button>
               )}
               <button
@@ -236,23 +330,72 @@ export default function PatientProfilePage() {
             </div>
           </div>
 
-          {viewMode === "briefing" && profile && (
-            <PatientBriefing
-              patientId={Number(personId)}
-              profile={profile}
-              onNavigate={(tab) => setViewMode(tab as ViewMode)}
-            />
+          {csvExportError && (
+            <div
+              role="alert"
+              className="rounded-lg border border-[#F0607A]/35 bg-[#F0607A]/10 px-4 py-2 text-xs text-[#F0607A]"
+            >
+              {csvExportError}
+            </div>
+          )}
+
+          {viewMode === "briefing" && (
+            <div className="space-y-4">
+              <PartialEventsNotice
+                contextLabel="Briefing"
+                domains={["condition", "medication"]}
+                domainStatus={domainStatus}
+                onLoadDomain={(d) => void loadOlderForDomain(d)}
+                onLoadDomains={(ds) => void loadOlderForDomains(ds)}
+              />
+              <PatientBriefing
+                patientId={Number(personId)}
+                profile={mergedProfile}
+                onNavigate={(tab) => setViewMode(tab as ViewMode)}
+              />
+            </div>
           )}
 
           {viewMode === "timeline" && (
-            <PatientTimeline
-              events={allEvents}
-              observationPeriods={profile.observation_periods}
-            />
+            <div className="space-y-4">
+              <PartialEventsNotice
+                contextLabel="Timeline"
+                domains={ALL_EVENT_DOMAINS}
+                domainStatus={domainStatus}
+                onLoadDomain={(d) => void loadOlderForDomain(d)}
+                onLoadDomains={(ds) => void loadOlderForDomains(ds)}
+              />
+              <PatientTimeline
+                events={allEvents}
+                observationPeriods={mergedProfile.observation_periods}
+              />
+            </div>
           )}
 
-          {viewMode === "labs" && parsedPersonId && <PatientLabPanel events={allEvents} patientId={parsedPersonId} />}
-          {viewMode === "visits" && parsedPersonId && <PatientVisitView events={allEvents} patientId={parsedPersonId} />}
+          {viewMode === "labs" && parsedPersonId && (
+            <div className="space-y-4">
+              <PartialEventsNotice
+                contextLabel="Labs"
+                domains={["measurement"]}
+                domainStatus={domainStatus}
+                onLoadDomain={(d) => void loadOlderForDomain(d)}
+                onLoadDomains={(ds) => void loadOlderForDomains(ds)}
+              />
+              <PatientLabPanel events={allEvents} patientId={parsedPersonId} />
+            </div>
+          )}
+          {viewMode === "visits" && parsedPersonId && (
+            <div className="space-y-4">
+              <PartialEventsNotice
+                contextLabel="Visits"
+                domains={ALL_EVENT_DOMAINS}
+                domainStatus={domainStatus}
+                onLoadDomain={(d) => void loadOlderForDomain(d)}
+                onLoadDomains={(ds) => void loadOlderForDomains(ds)}
+              />
+              <PatientVisitView events={allEvents} patientId={parsedPersonId} />
+            </div>
+          )}
           {viewMode === "notes" && parsedPersonId && (
             <PatientNotesTab patientId={parsedPersonId} />
           )}
@@ -265,19 +408,39 @@ export default function PatientProfilePage() {
             <PatientGenomicsTab patientId={parsedPersonId} />
           )}
 
-          {viewMode === "similar" && parsedPersonId && (
+          {viewMode === "similar" && canViewFingerprint && parsedPersonId && (
             <SimilarPatientsTab patientId={parsedPersonId} />
           )}
 
           {viewMode === "list" && (
             <div className="space-y-4">
+              <PartialEventsNotice
+                contextLabel={
+                  domainTab === "all"
+                    ? "Clinical Events List"
+                    : DOMAIN_TABS.find((t) => t.key === domainTab)?.label ?? "Clinical Events List"
+                }
+                domains={domainTab === "all" ? ALL_EVENT_DOMAINS : [domainTab]}
+                domainStatus={domainStatus}
+                onLoadDomain={(d) => void loadOlderForDomain(d)}
+                onLoadDomains={(ds) => void loadOlderForDomains(ds)}
+              />
+
               <div className="flex items-center gap-1 border-b border-[#1C1C48] overflow-x-auto">
                 {DOMAIN_TABS.map((tab) => {
-                  const count =
+                  const loadedCount =
                     tab.key === "all"
-                      ? allEvents.length
-                      : allEvents.filter((e) => e.domain === tab.key).length;
-                  if (tab.key !== "all" && count === 0) return null;
+                      ? totalLoadedCount
+                      : domainStatus[tab.key].loaded;
+                  const totalCount =
+                    tab.key === "all"
+                      ? totalServerCount
+                      : domainStatus[tab.key].total;
+                  const isPartial =
+                    tab.key === "all"
+                      ? hasAnyPartial
+                      : domainStatus[tab.key].isPartial;
+                  if (tab.key !== "all" && totalCount === 0) return null;
                   return (
                     <button
                       key={tab.key}
@@ -290,7 +453,17 @@ export default function PatientProfilePage() {
                           : "text-[#7A8298] hover:text-[#B4BAC8]",
                       )}
                     >
-                      {tab.label} <span className="text-[10px] opacity-60">({count})</span>
+                      {tab.label}{" "}
+                      <span
+                        className={cn(
+                          "text-xs",
+                          domainTab === tab.key ? "text-[#2DD4BF]" : "text-[#9AA3BA]",
+                        )}
+                      >
+                        {isPartial
+                          ? `(${loadedCount.toLocaleString()}/${totalCount.toLocaleString()})`
+                          : `(${totalCount.toLocaleString()})`}
+                      </span>
                       {domainTab === tab.key && (
                         <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2DD4BF]" />
                       )}

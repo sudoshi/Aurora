@@ -99,7 +99,7 @@ export function ImagingCriteriaPanel({ onAdd, onCancel }: Props) {
   };
 
   const inputCls =
-    "w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[#4A5068] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors";
+    "w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors";
   const selectCls =
     "rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors";
 
@@ -113,7 +113,7 @@ export function ImagingCriteriaPanel({ onAdd, onCancel }: Props) {
         <button
           type="button"
           onClick={onCancel}
-          className="text-[#4A5068] hover:text-[#7A8298] transition-colors"
+          className="text-[var(--text-muted)] hover:text-[#7A8298] transition-colors"
         >
           <X size={14} />
         </button>
@@ -137,7 +137,7 @@ export function ImagingCriteriaPanel({ onAdd, onCancel }: Props) {
               <Icon size={13} style={{ color: ct.color }} />
               <div>
                 <div className="font-medium">{ct.label}</div>
-                <div className="text-[#4A5068] text-[10px] mt-0.5">{ct.desc}</div>
+                <div className="text-[var(--text-muted)] text-[10px] mt-0.5">{ct.desc}</div>
               </div>
             </button>
           );
@@ -237,7 +237,7 @@ export function ImagingCriteriaPanel({ onAdd, onCancel }: Props) {
               onChange={(e) => setValue(Number(e.target.value))}
             />
             <input
-              className="w-20 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[#4A5068] focus:outline-none focus:border-[#2DD4BF] transition-colors"
+              className="w-20 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
               placeholder="unit"
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
@@ -288,7 +288,7 @@ export function ImagingCriteriaPanel({ onAdd, onCancel }: Props) {
             value={maxDoseGy}
             onChange={(e) => setMaxDoseGy(Number(e.target.value))}
           />
-          <span className="text-xs text-[#4A5068]">Gy</span>
+          <span className="text-xs text-[var(--text-muted)]">Gy</span>
         </div>
       )}
 

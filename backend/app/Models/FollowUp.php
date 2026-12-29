@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Clinical\ClinicalPatient;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,6 +35,14 @@ class FollowUp extends Model
 
     // ── Relationships ────────────────────────────────────────────────────
 
+    /** Follow-ups inherit visibility from the decision they belong to. */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $query->where(fn (Builder $q) => $q
+            ->whereNull('decision_id')
+            ->orWhereHas('decision', fn (Builder $d) => $d->visibleTo($user)));
+    }
+
     public function decision(): BelongsTo
     {
         return $this->belongsTo(Decision::class);
@@ -40,7 +50,7 @@ class FollowUp extends Model
 
     public function patient(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Clinical\ClinicalPatient::class, 'patient_id');
+        return $this->belongsTo(ClinicalPatient::class, 'patient_id');
     }
 
     public function assignee(): BelongsTo

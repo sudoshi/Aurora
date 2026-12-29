@@ -1,0 +1,66 @@
+{
+  "general": {
+    "title": "Aurora research workspace",
+    "description": "Use the search and command palette to open a page or find a patient, case or session. Only information explicitly provided to this conversation is available here. Never imply you have opened a record or run a tool without evidence."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Use a card to open the associated worklist. The recent cases list follows the signed-in user's case access."
+  },
+  "case-list": {
+    "title": "Cases",
+    "description": "Filter cases by status, urgency or specialty. Open a case to review its question, documents and recorded decisions."
+  },
+  "case-review": {
+    "title": "Case review",
+    "description": "Open Decisions to propose a recommendation. Review the sources and wording before submitting an assisted draft. A proposed decision still needs review. Follow-up tasks have their own completion status."
+  },
+  "patient-profile": {
+    "title": "Patient profiles",
+    "description": "Find a profile by name or record number. The timeline and summary present recorded events. Missing records do not establish an absent condition or a normal result."
+  },
+  "tumor-board": {
+    "title": "Molecular Tumor Board",
+    "description": "Choose a patient with recorded variants. Other records with a common gene provide a descriptive comparison. A shared gene does not establish the same variant, prognosis or response."
+  },
+  "imaging": {
+    "title": "Imaging",
+    "description": "Open a study from Studies. Metadata and measurements can be reviewed separately. When the viewer is disconnected, images cannot be opened. Simulated segmentation is unsuitable for measurements."
+  },
+  "genomics": {
+    "title": "Genomics",
+    "description": "Choose a supported file. Use Unknown if the assembly is not documented. Inspect the parser's skipped records and review patient mapping before importing. Never assume assembly from a file extension."
+  },
+  "rare-disease": {
+    "title": "Rare disease",
+    "description": "Use an odyssey to record observed and excluded phenotypes. Matchmaker requires both a configured peer and an active sharing opt-in. The synthetic beta has no external peer connection."
+  },
+  "reanalysis": {
+    "title": "Reanalysis alerts",
+    "description": "Review source, timing and recorded changes before acknowledging an alert. A reference refresh date does not establish the variant's evaluation date."
+  },
+  "mdr": {
+    "title": "Sessions",
+    "description": "Create a session, attach accessible cases, and set agenda time. The creator or administrator manages the meeting. Patient and case access rules still apply to participants."
+  },
+  "decisions": {
+    "title": "Decisions",
+    "description": "Open a case's Decisions tab to propose, vote, finalize or add a follow-up. A vote and finalization are separate actions."
+  },
+  "commons": {
+    "title": "Commons",
+    "description": "Select a channel, send a message, and use Reply to open a thread. When Reverb is disconnected, polling can delay delivery."
+  },
+  "admin": {
+    "title": "Administration",
+    "description": "Administrators can review services in System Health. Only assigned test accounts are available in the synthetic beta, and external messaging is disabled."
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Profile, account and notification settings are separate. Saving channel preferences does not confirm external delivery."
+  },
+  "copilot": {
+    "title": "Copilot",
+    "description": "Advisory outputs require independent review. If the AI service is unavailable, there is no result to interpret."
+  }
+}

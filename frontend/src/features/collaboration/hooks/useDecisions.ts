@@ -5,7 +5,6 @@ import {
   createDecision,
   updateDecisionStatus,
   finalizeDecision,
-  deleteDecision,
   castVote,
   getVotes,
   getFollowUps,
@@ -63,6 +62,7 @@ export const useUpdateDecisionStatus = () => {
     onSuccess: (_data, variables) => {
       qc.invalidateQueries({ queryKey: ["decisions"] });
       qc.invalidateQueries({ queryKey: ["decisions", variables.id] });
+      qc.invalidateQueries({ queryKey: ["cases"] });
     },
   });
 };
@@ -70,19 +70,20 @@ export const useUpdateDecisionStatus = () => {
 export const useFinalizeDecision = () => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => finalizeDecision(id),
-    onSuccess: (_data, id) => {
+    mutationFn: (
+      input:
+        | number
+        | { decisionId: number; status?: "approved" | "rejected" | "deferred" },
+    ) =>
+      typeof input === "number"
+        ? finalizeDecision(input, "approved")
+        : finalizeDecision(input.decisionId, input.status ?? "approved"),
+    onSuccess: (_data, input) => {
+      const id = typeof input === "number" ? input : input.decisionId;
       qc.invalidateQueries({ queryKey: ["decisions"] });
       qc.invalidateQueries({ queryKey: ["decisions", id] });
+      qc.invalidateQueries({ queryKey: ["cases"] });
     },
-  });
-};
-
-export const useDeleteDecision = () => {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (id: number) => deleteDecision(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["decisions"] }),
   });
 };
 
@@ -106,10 +107,12 @@ export const useCastVote = () => {
       data: CastVoteData;
     }) => castVote(decisionId, data),
     onSuccess: (_data, variables) => {
+      qc.invalidateQueries({ queryKey: ["decisions"] });
       qc.invalidateQueries({ queryKey: ["decisions", variables.decisionId] });
       qc.invalidateQueries({
         queryKey: ["decisions", variables.decisionId, "votes"],
       });
+      qc.invalidateQueries({ queryKey: ["cases"] });
     },
   });
 };
@@ -133,10 +136,13 @@ export const useCreateFollowUp = () => {
       decisionId: number;
       data: CreateFollowUpData;
     }) => createFollowUp(decisionId, data),
-    onSuccess: (_data, variables) =>
+    onSuccess: (_data, variables) => {
+      qc.invalidateQueries({ queryKey: ["decisions"] });
       qc.invalidateQueries({
         queryKey: ["decisions", variables.decisionId, "follow-ups"],
-      }),
+      });
+      qc.invalidateQueries({ queryKey: ["cases"] });
+    },
   });
 };
 
@@ -150,6 +156,9 @@ export const useUpdateFollowUpStatus = () => {
       followUpId: number;
       status: string;
     }) => updateFollowUpStatus(followUpId, status),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["decisions"] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["decisions"] });
+      qc.invalidateQueries({ queryKey: ["cases"] });
+    },
   });
 };

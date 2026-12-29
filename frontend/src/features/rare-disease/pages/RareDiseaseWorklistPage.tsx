@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { useOdysseyWorklist } from "../hooks/useRareDisease";
 import { CreateOdysseyDialog } from "../components/CreateOdysseyDialog";
 import { odysseyPatientName } from "../types";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 export default function RareDiseaseWorklistPage() {
-  const { data, isLoading } = useOdysseyWorklist();
+  const { data, isLoading, isError, isFetching, refetch } = useOdysseyWorklist();
   const [createOpen, setCreateOpen] = useState(false);
 
   return (
@@ -13,11 +14,18 @@ export default function RareDiseaseWorklistPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Rare-Disease Odysseys</h1>
         <button type="button" onClick={() => setCreateOpen(true)}
-          className="rounded-md bg-[var(--primary)] px-3 py-1.5 text-sm text-white">+ New Odyssey</button>
+          className="rounded-md bg-[var(--primary)] px-3 py-1.5 text-sm font-semibold text-[#050510] hover:bg-[var(--primary-light)] transition-colors">+ New Odyssey</button>
       </div>
 
       {isLoading && <p className="text-[var(--text-muted)]">Loading worklist…</p>}
-      {!isLoading && (data?.data.length ?? 0) === 0 && (
+      {!isLoading && isError && (
+        <QueryErrorState
+          message="Unable to load rare-disease odysseys. Please try again."
+          onRetry={() => void refetch()}
+          isRetrying={isFetching}
+        />
+      )}
+      {!isLoading && !isError && (data?.data.length ?? 0) === 0 && (
         <p className="text-[var(--text-muted)]">No odysseys yet. Create one to begin a diagnostic odyssey.</p>
       )}
 

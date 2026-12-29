@@ -54,7 +54,7 @@ class PhenopacketExporter
                     'id' => 'hp',
                     'name' => 'Human Phenotype Ontology',
                     'url' => 'http://purl.obolibrary.org/obo/hp.owl',
-                    'version' => 'latest',
+                    'version' => config('beta.synthetic') ? HpoExampleTerms::version() : 'latest',
                     'namespacePrefix' => 'HP',
                     'iriPrefix' => 'http://purl.obolibrary.org/obo/HP_',
                 ]],

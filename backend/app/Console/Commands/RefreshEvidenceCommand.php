@@ -19,27 +19,33 @@ class RefreshEvidenceCommand extends Command
         ClinVarAnnotationService $annotator,
         OncoKbService $oncokb,
     ): int {
+        if (config('beta.synthetic')) {
+            $this->warn('Evidence refresh skipped: this is a synthetic environment, which makes no external requests.');
+
+            return self::SUCCESS;
+        }
+
         $this->info('Starting evidence refresh...');
+        $failed = false;
 
         // 1. ClinVar sync (weekly cadence)
         $lastSync = ClinVarSyncLog::where('status', 'completed')
-            ->latest('finished_at')
-            ->first();
+            ->where('genome_build', ClinVarSyncService::BUILD)
+            ->where('papu_only', false)
+            ->max('finished_at');
 
-        $daysSinceSync = $lastSync
-            ? now()->diffInDays($lastSync->finished_at)
-            : 999;
-
-        if ($daysSinceSync >= 7 || $this->option('force')) {
+        // A sync finishes after its run starts, so a full 7 days would skip every other weekly run.
+        if ($this->option('force') || $lastSync === null || now()->subDays(6)->gte($lastSync)) {
             $this->info('Syncing ClinVar variants...');
             try {
-                $result = $clinvar->sync('GRCh38', true); // PAPU only for speed
-                $this->info("ClinVar: {$result['inserted']} inserted, {$result['updated']} updated");
-            } catch (\Exception $e) {
+                $result = $clinvar->sync();
+                $this->info("ClinVar: {$result['inserted']} inserted, {$result['updated']} updated, {$result['skipped']} skipped, {$result['retired']} retired");
+            } catch (\Throwable $e) {
+                $failed = true;
                 $this->error("ClinVar sync failed: {$e->getMessage()}");
             }
         } else {
-            $this->info("ClinVar sync skipped — last synced {$daysSinceSync} days ago");
+            $this->info("ClinVar sync skipped — last synced {$lastSync}");
         }
 
         // 2. OncoKB sync
@@ -56,12 +62,20 @@ class RefreshEvidenceCommand extends Command
         try {
             $annotationResult = $annotator->annotateAll();
             $this->info("ClinVar annotation: {$annotationResult['annotated']} updated, {$annotationResult['skipped']} skipped");
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            $failed = true;
             $this->error("ClinVar annotation failed: {$e->getMessage()}");
+        }
+
+        if ($failed) {
+            // A failing exit code is what makes the scheduler report this.
+            $this->error('Evidence refresh finished with failures.');
+
+            return self::FAILURE;
         }
 
         $this->info('Evidence refresh complete.');
 
-        return Command::SUCCESS;
+        return self::SUCCESS;
     }
 }

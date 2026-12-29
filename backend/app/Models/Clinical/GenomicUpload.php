@@ -3,6 +3,7 @@
 namespace App\Models\Clinical;
 
 use App\Models\User;
+use Database\Factories\Clinical\GenomicUploadFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,7 +19,7 @@ class GenomicUpload extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\GenomicUploadFactory::new();
+        return GenomicUploadFactory::new();
     }
 
     protected $fillable = [

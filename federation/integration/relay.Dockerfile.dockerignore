@@ -1,0 +1,5 @@
+# Allow-list: local .env files, keys and registries must never enter the image.
+*
+!federation/*.py
+!federation/requirements.txt
+!federation/integration/*.py

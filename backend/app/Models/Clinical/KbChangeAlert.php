@@ -3,6 +3,7 @@
 namespace App\Models\Clinical;
 
 use App\Models\PatientTask;
+use Database\Factories\Clinical\KbChangeAlertFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,7 +16,7 @@ class KbChangeAlert extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\KbChangeAlertFactory::new();
+        return KbChangeAlertFactory::new();
     }
 
     protected $fillable = [

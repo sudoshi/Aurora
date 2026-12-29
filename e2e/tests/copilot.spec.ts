@@ -4,48 +4,25 @@ import { loginAsAdmin, navigateTo } from "./helpers";
 test.describe("AI Copilot", () => {
   test.beforeEach(async ({ page }) => {
     await loginAsAdmin(page);
+    await navigateTo(page, "Copilot");
+    await expect(page.getByRole("heading", { name: "Abby Copilot" })).toBeVisible();
   });
 
-  test("navigate to AI Copilot page", async ({ page }) => {
-    await navigateTo(page, "Copilot");
-
-    await expect(
-      page
-        .getByRole("heading", { name: /copilot|ai|abby/i })
-        .or(page.getByText(/copilot|ai assistant/i).first())
-    ).toBeVisible();
+  test("provides patient search and a research-use notice", async ({ page }) => {
+    await expect(page.getByRole("combobox", {name: /search patient/i})).toBeVisible();
+    await expect(page.getByRole("heading", {name: /select a patient/i})).toBeVisible();
+    await expect(page.getByRole("note", {name:/research use only/i})).toBeVisible();
   });
 
-  test("verify copilot tabs load", async ({ page }) => {
-    await navigateTo(page, "Copilot");
-
-    await expect(
-      page.getByRole("heading", { name: "Abby Copilot" })
-    ).toBeVisible();
-    await expect(page.getByPlaceholder(/enter patient id/i)).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: /load patient/i })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: /select a patient/i })
-    ).toBeVisible();
-  });
-
-  test("switch between copilot tabs", async ({ page }) => {
-    await navigateTo(page, "Copilot");
-
-    const tabs = ["Trials", "Guidelines", "Drugs", "Genomics", "Prognosis"];
-
-    for (const tabName of tabs) {
-      const tab = page
-        .getByRole("tab", { name: new RegExp(tabName, "i") })
-        .or(page.getByRole("button", { name: new RegExp(tabName, "i") }));
-
-      if (await tab.first().isVisible({ timeout: 3000 }).catch(() => false)) {
-        await tab.first().click();
-        // Brief wait for tab content to switch
-        await page.waitForTimeout(500);
-      }
+  test("selects a synthetic patient, opens every support tab and labels each panel", async ({ page }) => {
+    const search = page.getByRole("combobox", {name: /search patient/i});
+    await search.fill("1");
+    await search.press("Enter");
+    for (const name of ["Trial Matching", "Guidelines", "Drug Interactions", "Genomics", "Prognosis"]) {
+      const tab = page.getByRole("tab", {name, exact:true});
+      await tab.click();
+      await expect(tab).toHaveAttribute("aria-selected","true");
+      await expect(page.getByRole("tabpanel", {name})).toBeVisible();
     }
   });
 });

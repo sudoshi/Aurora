@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SuperuserSeeder::class,
             AuthProviderSeeder::class,
+            CommonsChannelSeeder::class,
             SpecialtyTemplateSeeder::class,
             GeneDrugInteractionSeeder::class,
             ClinicalDemoSeeder::class,

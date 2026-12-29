@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Commons;
 use App\Http\Controllers\Controller;
 use App\Models\Commons\Channel;
 use App\Models\Commons\ChannelMember;
+use App\Models\Commons\Message;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -108,7 +109,7 @@ class MemberController extends Controller
 
         $counts = [];
         foreach ($members as $member) {
-            $query = \App\Models\Commons\Message::where('channel_id', $member->channel_id)
+            $query = Message::where('channel_id', $member->channel_id)
                 ->whereNull('deleted_at');
 
             if ($member->last_read_at) {

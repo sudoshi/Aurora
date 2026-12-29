@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export interface Tab {
@@ -15,21 +15,48 @@ export interface TabBarProps {
 }
 
 export function TabBar({ tabs, activeTab, onTabChange, className }: TabBarProps) {
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = tabs.length - 1;
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const target = tabs[nextIdx];
+      onTabChange(target.id);
+      buttonRefs.current[nextIdx]?.focus();
+    }
+  };
+
   return (
     <div className={cn("tab-bar", className)} role="tablist">
-      {tabs.map((tab) => (
-        <button
-          key={tab.id}
-          className={cn("tab-item", activeTab === tab.id && "active")}
-          onClick={() => onTabChange(tab.id)}
-          role="tab"
-          aria-selected={activeTab === tab.id}
-          aria-controls={`tabpanel-${tab.id}`}
-        >
-          {tab.icon && <span className="mr-2 inline-flex">{tab.icon}</span>}
-          {tab.label}
-        </button>
-      ))}
+      {tabs.map((tab, idx) => {
+        const isActive = activeTab === tab.id;
+        return (
+          <button
+            key={tab.id}
+            ref={(el) => {
+              buttonRefs.current[idx] = el;
+            }}
+            id={`tab-${tab.id}`}
+            type="button"
+            className={cn("tab-item", isActive && "active")}
+            onClick={() => onTabChange(tab.id)}
+            onKeyDown={(e) => handleKeyDown(e, idx)}
+            role="tab"
+            aria-selected={isActive}
+            aria-controls={`tabpanel-${tab.id}`}
+            tabIndex={isActive ? 0 : -1}
+          >
+            {tab.icon && <span className="mr-2 inline-flex">{tab.icon}</span>}
+            {tab.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -47,7 +74,7 @@ export function TabPanel({ id, active, children, className }: TabPanelProps) {
     <div
       id={`tabpanel-${id}`}
       role="tabpanel"
-      aria-labelledby={id}
+      aria-labelledby={`tab-${id}`}
       className={className}
     >
       {children}

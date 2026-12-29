@@ -3,9 +3,18 @@
 use Knuckles\Scribe\Config\AuthIn;
 use Knuckles\Scribe\Config\Defaults;
 use Knuckles\Scribe\Extracting\Strategies;
+use Tests\openapi\AuroraSpecGenerator;
+use Tests\openapi\InlineBodyRules;
+use Tests\openapi\InlineQueryRules;
+use Tests\openapi\SanctumMetadata;
 
-use function Knuckles\Scribe\Config\configureStrategy;
 use function Knuckles\Scribe\Config\removeStrategies;
+
+// Scribe is a development dependency. Laravel reads every config file
+// during bootstrap, including when a release only installs runtime packages.
+if (! class_exists(AuthIn::class)) {
+    return [];
+}
 
 // Only the most common configs are shown. See the https://scribe.knuckles.wtf/laravel/reference/config for all.
 
@@ -26,7 +35,8 @@ return [
 
     // The base URL displayed in the docs.
     // If you're using `laravel` type, you can set this to a dynamic string, like '{{ config("app.tenant_url") }}' to get a dynamic base URL.
-    'base_url' => config('app.url'),
+    // Fixed, so the committed spec does not depend on who generates it.
+    'base_url' => 'https://aurora.acumenus.net',
 
     // Routes to include in the docs
     'routes' => [
@@ -119,14 +129,14 @@ return [
 
         // The value of the parameter to be used by Scribe to authenticate response calls.
         // This will NOT be included in the generated documentation. If empty, Scribe will use a random value.
-        'use_value' => env('SCRIBE_AUTH_KEY'),
+        'use_value' => null,
 
         // Placeholder your users will see for the auth parameter in the example requests.
         // Set this to null if you want Scribe to use a random value as placeholder instead.
         'placeholder' => '{YOUR_AUTH_KEY}',
 
         // Any extra authentication-related info for your users. Markdown and HTML are supported.
-        'extra_info' => 'Aurora uses Laravel Sanctum bearer tokens. Authenticate via <code>POST /api/login</code> to obtain a token, then send it in the <code>Authorization: Bearer {token}</code> header.',
+        'extra_info' => 'Aurora uses Laravel Sanctum bearer tokens. Authenticate via <code>POST /api/auth/login</code> to obtain a token, then send it in the <code>Authorization: Bearer {token}</code> header.',
     ],
 
     // Example requests for each endpoint will be shown in each of these languages.
@@ -168,7 +178,9 @@ return [
 
         // Additional generators to use when generating the OpenAPI spec.
         // Should extend `Knuckles\Scribe\Writing\OpenApiSpecGenerators\OpenApiGenerator`.
-        'generators' => [],
+        'generators' => [
+            AuroraSpecGenerator::class,
+        ],
     ],
 
     'groups' => [
@@ -206,7 +218,7 @@ return [
         // With API resources and transformers, Scribe tries to generate example models to use in your API responses.
         // By default, Scribe will try the model's factory, and if that fails, try fetching the first from the database.
         // You can reorder or remove strategies here.
-        'models_source' => ['factoryCreate', 'factoryMake', 'databaseFirst'],
+        'models_source' => ['factoryMake'],
     ],
 
     // The strategies Scribe will use to extract information about your routes at each stage.
@@ -215,6 +227,7 @@ return [
     'strategies' => [
         'metadata' => [
             ...Defaults::METADATA_STRATEGIES,
+            SanctumMetadata::class,
         ],
         'headers' => [
             ...Defaults::HEADERS_STRATEGIES,
@@ -227,22 +240,24 @@ return [
             ...Defaults::URL_PARAMETERS_STRATEGIES,
         ],
         'queryParameters' => [
-            ...Defaults::QUERY_PARAMETERS_STRATEGIES,
+            ...removeStrategies(
+                Defaults::QUERY_PARAMETERS_STRATEGIES,
+                [Strategies\QueryParameters\GetFromInlineValidator::class],
+            ),
+            InlineQueryRules::class,
         ],
         'bodyParameters' => [
-            ...Defaults::BODY_PARAMETERS_STRATEGIES,
+            ...removeStrategies(
+                Defaults::BODY_PARAMETERS_STRATEGIES,
+                [Strategies\BodyParameters\GetFromInlineValidator::class],
+            ),
+            InlineBodyRules::class,
         ],
-        'responses' => configureStrategy(
+        // Response calls stay removed: they execute every endpoint, writes included.
+        // Setting `only: []` does not disable them, it selects all routes.
+        'responses' => removeStrategies(
             Defaults::RESPONSES_STRATEGIES,
-            // Response calls are disabled (empty `only`) so doc generation never executes
-            // live endpoints — avoids DB writes/side-effects and non-deterministic output.
-            Strategies\Responses\ResponseCalls::withSettings(
-                only: [],
-                // Recommended: disable debug mode in response calls to avoid error stack traces in responses
-                config: [
-                    'app.debug' => false,
-                ]
-            )
+            [Strategies\Responses\ResponseCalls::class],
         ),
         'responseFields' => [
             ...Defaults::RESPONSE_FIELDS_STRATEGIES,

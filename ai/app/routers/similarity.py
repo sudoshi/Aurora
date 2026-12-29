@@ -12,7 +12,12 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.services import embedding_service, similarity_service
-from app.services.federation_client import merge_results, query_federation
+from app.config import settings
+from app.services.federation_client import (
+    FederationFilters,
+    FederationResult,
+    query_federation,
+)
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["similarity"])
@@ -22,7 +27,7 @@ router = APIRouter(tags=["similarity"])
 
 
 class EmbedRequest(BaseModel):
-    patient_id: int = Field(..., description="ID of the patient to embed")
+    patient_id: int = Field(..., gt=0, description="ID of the patient to embed")
 
 
 class EmbedResponse(BaseModel):
@@ -48,7 +53,7 @@ class SearchFilters(BaseModel):
 
 
 class SearchRequest(BaseModel):
-    patient_id: int = Field(..., description="Query patient ID")
+    patient_id: int = Field(..., gt=0, description="Query patient ID")
     top_k: int = Field(default=20, ge=1, le=100, description="Number of results")
     filters: SearchFilters | None = Field(
         default=None,
@@ -96,9 +101,9 @@ class EmbeddingStatsResponse(BaseModel):
 
 
 class FederatedSearchRequest(BaseModel):
-    patient_id: int = Field(..., description="Query patient ID")
+    patient_id: int = Field(..., gt=0, description="Query patient ID")
     top_k: int = Field(default=20, ge=1, le=100, description="Number of results")
-    filters: SearchFilters | None = Field(
+    filters: FederationFilters | None = Field(
         default=None,
         description="Optional filters to narrow the search",
     )
@@ -115,8 +120,7 @@ class FederatedSearchRequest(BaseModel):
 
 
 class FederatedResultItem(BaseModel):
-    patient_id: int | None = None
-    hashed_patient_id: str | None = None
+    patient_id: int
     institution_id: str = ""
     institution_name: str = ""
     similarity_score: float = 0.0
@@ -125,7 +129,7 @@ class FederatedResultItem(BaseModel):
     shared_medications: list[str] = []
     key_differences: list[str] = []
     outcome_summary: str | None = None
-    is_local: bool = False
+    is_local: bool = True
 
 
 class FederatedSearchResponse(BaseModel):
@@ -133,7 +137,9 @@ class FederatedSearchResponse(BaseModel):
     results: list[FederatedResultItem]
     total_results: int
     local_results: int
-    remote_results: int
+    remote_results: int = 0
+    local_status: str
+    federation: FederationResult
 
 
 # ── Endpoints ────────────────────────────────────────────────────────────────
@@ -156,11 +162,15 @@ async def embed_patient(request: EmbedRequest) -> EmbedResponse:
             message="Embedding computed and stored",
         )
     except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e)) from e
+        raise HTTPException(
+            status_code=404, detail="Patient or usable embedding not found"
+        ) from e
     except RuntimeError as e:
-        raise HTTPException(status_code=503, detail=str(e)) from e
+        raise HTTPException(
+            status_code=503, detail="Embedding service unavailable"
+        ) from e
     except Exception as e:
-        logger.error("Embedding failed for patient %d: %s", request.patient_id, e)
+        logger.error("Embedding failed (%s)", type(e).__name__)
         raise HTTPException(
             status_code=500, detail="Embedding computation failed"
         ) from e
@@ -193,11 +203,11 @@ async def search_similar(request: SearchRequest) -> SearchResponse:
             filters=filters if filters else None,
         )
     except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e)) from e
+        raise HTTPException(
+            status_code=404, detail="Patient or usable embedding not found"
+        ) from e
     except Exception as e:
-        logger.error(
-            "Similarity search failed for patient %d: %s", request.patient_id, e
-        )
+        logger.error("Similarity search failed (%s)", type(e).__name__)
         raise HTTPException(status_code=500, detail="Similarity search failed") from e
 
     result_models = [
@@ -224,16 +234,16 @@ async def search_similar(request: SearchRequest) -> SearchResponse:
 async def batch_embed(request: BatchEmbedRequest) -> BatchEmbedResponse:
     """Batch-embed multiple patients.
 
-    If patient_ids is null/empty, embeds all patients that do not yet
+    If patient_ids is null, embeds all patients that do not yet
     have embeddings. Otherwise, embeds only the specified patients.
     """
     try:
-        if request.patient_ids:
+        if request.patient_ids is not None:
             counts = await embedding_service.embed_patients_by_ids(request.patient_ids)
         else:
             counts = await embedding_service.embed_all_patients()
     except Exception as e:
-        logger.error("Batch embedding failed: %s", e)
+        logger.error("Batch embedding failed (%s)", type(e).__name__)
         raise HTTPException(status_code=500, detail="Batch embedding failed") from e
 
     return BatchEmbedResponse(
@@ -254,7 +264,7 @@ async def embedding_stats() -> EmbeddingStatsResponse:
     try:
         stats = similarity_service.get_embedding_stats()
     except Exception as e:
-        logger.error("Failed to fetch embedding stats: %s", e)
+        logger.error("Embedding stats unavailable (%s)", type(e).__name__)
         raise HTTPException(
             status_code=500, detail="Failed to fetch embedding stats"
         ) from e
@@ -271,123 +281,47 @@ async def embedding_stats() -> EmbeddingStatsResponse:
 
 @router.post("/similarity/federated", response_model=FederatedSearchResponse)
 async def federated_search(request: FederatedSearchRequest) -> FederatedSearchResponse:
-    """Federated similarity search -- queries local + remote Aurora instances.
-
-    Pipeline:
-    1. Fetch the query patient's stored embedding
-    2. Search local patients (if include_local is True)
-    3. Forward embedding to federation relay for cross-institution search
-    4. Merge local + remote results, re-ranked by similarity score
-    5. Return unified results with institution labels
-    """
-    # Step 1: Fetch the query patient's embedding
-    from sqlalchemy import text as sa_text
-    from app.db import get_session
-
-    with get_session() as session:
-        row = session.execute(
-            sa_text("""
-                SELECT embedding::text
-                FROM clinical.patient_embeddings
-                WHERE patient_id = :pid
-            """),
-            {"pid": request.patient_id},
-        ).fetchone()
-
-    if row is None:
-        raise HTTPException(
-            status_code=404,
-            detail=(
-                f"Patient {request.patient_id} has no embedding. "
-                "Run /similarity/embed first."
-            ),
-        )
-
-    embedding = [float(x) for x in row[0].strip("[]").split(",")]
-
-    # Step 2: Local similarity search
-    local_results_raw: list[dict[str, Any]] = []
+    """Keep local patient matches separate from optional, aggregate peer responses."""
+    local_items: list[FederatedResultItem] = []
+    local_status = "disabled"
     if request.include_local:
-        filters: dict[str, Any] | None = None
-        if request.filters:
-            filters = {}
-            if request.filters.age_range:
-                filters["age_range"] = request.filters.age_range
-            if request.filters.conditions:
-                filters["conditions"] = request.filters.conditions
-            if request.filters.genomics:
-                filters["genomics"] = request.filters.genomics
-
+        filters = (
+            request.filters.model_dump(exclude_none=True) if request.filters else {}
+        )
+        if "conditions" in filters:
+            filters["condition_codes"] = filters.pop("conditions")
         try:
-            local_similar = similarity_service.search_similar(
+            matches = similarity_service.search_similar(
                 patient_id=request.patient_id,
                 top_k=request.top_k,
-                filters=filters if filters else None,
+                filters=filters or None,
             )
-            local_results_raw = [sp.to_dict() for sp in local_similar]
+            local_items = [
+                FederatedResultItem(
+                    **match.to_dict(),
+                    institution_id=settings.federation_institution_id or "local",
+                    institution_name="Local",
+                )
+                for match in matches
+            ]
+            local_status = "ok"
         except ValueError:
-            # No local results available (e.g., no embedding)
-            local_results_raw = []
-        except Exception as e:
-            logger.warning("Local similarity search failed: %s", e)
-            local_results_raw = []
+            local_status = "no_embedding"
+        except Exception as exc:
+            logger.warning("Local similarity unavailable (%s)", type(exc).__name__)
+            local_status = "unavailable"
 
-    # Step 3: Federation relay query
-    federation_filters: dict[str, Any] = {}
-    if request.filters:
-        if request.filters.age_range:
-            federation_filters["age_range"] = request.filters.age_range
-        if request.filters.conditions:
-            federation_filters["conditions"] = request.filters.conditions
-        if request.filters.genomics:
-            federation_filters["genomics"] = request.filters.genomics
-
-    remote_results = await query_federation(
-        embedding=embedding,
-        filters=federation_filters if federation_filters else None,
+    federation = await query_federation(
+        patient_id=request.patient_id,
+        filters=request.filters,
         top_k=request.top_k,
         timeout=request.federation_timeout,
     )
-
-    # Step 4: Merge local + remote
-    merged = merge_results(
-        local_results=local_results_raw,
-        remote_results=remote_results,
-        top_k=request.top_k,
-    )
-
-    # Step 5: Build response
-    result_items: list[FederatedResultItem] = []
-    local_count = 0
-    remote_count = 0
-
-    for item in merged:
-        is_local = item.get("is_local", False)
-        if is_local:
-            local_count += 1
-        else:
-            remote_count += 1
-
-        result_items.append(
-            FederatedResultItem(
-                patient_id=item.get("patient_id") if is_local else None,
-                hashed_patient_id=item.get("hashed_patient_id"),
-                institution_id=item.get("institution_id", ""),
-                institution_name=item.get("institution_name", ""),
-                similarity_score=item.get("similarity_score", 0.0),
-                domain_scores=item.get("domain_scores", {}),
-                shared_conditions=item.get("shared_conditions", []),
-                shared_medications=item.get("shared_medications", []),
-                key_differences=item.get("key_differences", []),
-                outcome_summary=item.get("outcome_summary"),
-                is_local=is_local,
-            )
-        )
-
     return FederatedSearchResponse(
         query_patient_id=request.patient_id,
-        results=result_items,
-        total_results=len(result_items),
-        local_results=local_count,
-        remote_results=remote_count,
+        results=local_items,
+        total_results=len(local_items),
+        local_results=len(local_items),
+        local_status=local_status,
+        federation=federation,
     )

@@ -50,7 +50,7 @@ class VariantCanonicalizer
                 'clinvar_variation_id' => $variationId,
                 'dbsnp_rs' => $dbsnp,
                 'vrs_id' => $vrsId,
-                'assembly' => 'GRCh38',
+                'assembly' => $variant->genome_build,
                 'baseline_significance' => $clinvar?->clinical_significance,
                 'baseline_review_status' => $clinvar?->review_status,
                 'baselined_at' => now(),
@@ -68,11 +68,13 @@ class VariantCanonicalizer
 
     private function matchClinVar(GenomicVariant $variant): ?ClinVarVariant
     {
-        if (! $variant->chromosome || $variant->position === null) {
+        if (! $variant->chromosome || $variant->position === null || $variant->genome_build === null) {
             return null;
         }
 
-        return ClinVarVariant::where('chromosome', $variant->chromosome)
+        return ClinVarVariant::current()
+            ->where('genome_build', $variant->genome_build)
+            ->where('chromosome', $variant->chromosome)
             ->where('position', $variant->position)
             ->where('reference_allele', $variant->ref_allele)
             ->where('alternate_allele', $variant->alt_allele)

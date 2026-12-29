@@ -8,6 +8,7 @@ import { useCases, useCreateCase } from "../hooks/useCases";
 import { CaseCard } from "../components/CaseCard";
 import { CaseForm } from "../components/CaseForm";
 import type { CaseFilters, CaseStatus, CaseSpecialty, CaseUrgency, CreateCaseData, UpdateCaseData } from "../types/case";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 // ── Filter options ───────────────────────────────────────────────────────────
 
@@ -49,10 +50,11 @@ export default function CaseListPage() {
     ...filters,
     status: statusFilter === "all" ? undefined : statusFilter,
     specialty: specialtyFilter || undefined,
+    urgency: urgencyFilter || undefined,
     search: search || undefined,
   };
 
-  const { data, isLoading } = useCases(activeFilters);
+  const { data, isLoading, isError, isFetching, refetch } = useCases(activeFilters);
   const createCase = useCreateCase();
 
   const cases = data?.data ?? [];
@@ -112,6 +114,7 @@ export default function CaseListPage() {
 
         {/* Specialty filter */}
         <select
+          aria-label="Filter by specialty"
           value={specialtyFilter}
           onChange={(e) => {
             setSpecialtyFilter(e.target.value as CaseSpecialty | "");
@@ -128,6 +131,7 @@ export default function CaseListPage() {
 
         {/* Urgency filter */}
         <select
+          aria-label="Filter by urgency"
           value={urgencyFilter}
           onChange={(e) => {
             setUrgencyFilter(e.target.value as CaseUrgency | "");
@@ -146,6 +150,7 @@ export default function CaseListPage() {
         <div className="relative ml-auto max-w-xs flex-1">
           <input
             type="text"
+            aria-label="Search cases"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -157,15 +162,18 @@ export default function CaseListPage() {
         </div>
 
         {/* View toggle */}
-        <div className="flex gap-1 rounded-lg border border-[#1C1C48] bg-[#10102A] p-0.5">
+        <div className="flex gap-1 rounded-lg border border-[#1C1C48] bg-[#10102A] p-0.5" role="group" aria-label="View mode">
           <button
             type="button"
             onClick={() => setViewMode("grid")}
+            aria-label="Grid view"
+            aria-pressed={viewMode === "grid"}
+            title="Grid view"
             className={cn(
               "flex h-7 w-7 items-center justify-center rounded-md transition-colors",
               viewMode === "grid"
                 ? "bg-[#1C1C48] text-[#2DD4BF]"
-                : "text-[#4A5068] hover:text-[#7A8298]",
+                : "text-[var(--text-muted)] hover:text-[#E8ECF4]",
             )}
           >
             <LayoutGrid size={14} />
@@ -173,11 +181,14 @@ export default function CaseListPage() {
           <button
             type="button"
             onClick={() => setViewMode("list")}
+            aria-label="List view"
+            aria-pressed={viewMode === "list"}
+            title="List view"
             className={cn(
               "flex h-7 w-7 items-center justify-center rounded-md transition-colors",
               viewMode === "list"
                 ? "bg-[#1C1C48] text-[#2DD4BF]"
-                : "text-[#4A5068] hover:text-[#7A8298]",
+                : "text-[var(--text-muted)] hover:text-[#E8ECF4]",
             )}
           >
             <List size={14} />
@@ -187,9 +198,16 @@ export default function CaseListPage() {
 
       {/* Content */}
       {isLoading ? (
-        <div className="flex items-center justify-center py-16">
-          <Loader2 size={24} className="animate-spin text-[#4A5068]" />
+        <div className="flex items-center justify-center gap-2 py-16 text-sm text-[var(--text-muted)]">
+          <Loader2 size={24} className="animate-spin text-[var(--text-muted)]" aria-hidden="true" />
+          <span>Loading cases...</span>
         </div>
+      ) : isError ? (
+        <QueryErrorState
+          message="Unable to load clinical cases. Please try again."
+          onRetry={() => void refetch()}
+          isRetrying={isFetching}
+        />
       ) : cases.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-16">
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#16163A]">
@@ -224,7 +242,7 @@ export default function CaseListPage() {
 
       {/* Pagination */}
       {data && data.last_page > 1 && (
-        <div className="flex items-center justify-between text-sm text-[#4A5068]">
+        <div className="flex items-center justify-between text-sm text-[var(--text-muted)]">
           <span>
             Page{" "}
             <span className="font-['IBM_Plex_Mono',monospace] text-[#7A8298]">
@@ -244,6 +262,7 @@ export default function CaseListPage() {
             <button
               type="button"
               disabled={data.current_page === 1}
+              aria-label="Previous page"
               onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) - 1 }))}
               className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
             >
@@ -252,6 +271,7 @@ export default function CaseListPage() {
             <button
               type="button"
               disabled={data.current_page === data.last_page}
+              aria-label="Next page"
               onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) + 1 }))}
               className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
             >

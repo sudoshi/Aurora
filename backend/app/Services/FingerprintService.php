@@ -4,10 +4,13 @@ namespace App\Services;
 
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\FusionWeightConfig;
+use App\Models\Clinical\OutcomeTrajectory;
 use App\Models\Clinical\PatientFingerprint;
 use App\Models\Clinical\SimilaritySearch;
+use DomainException;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
+use UnexpectedValueException;
 
 class FingerprintService
 {
@@ -25,23 +28,70 @@ class FingerprintService
     {
         $patient = ClinicalPatient::with([
             'genomicVariants', 'conditions', 'medications', 'drugEras',
-            'measurements', 'procedures', 'visits', 'conditionEras',
-            'imagingStudies.imagingMeasurements', 'imagingStudies.segmentations',
+            'measurements', 'visits',
+            'imagingStudies.imagingMeasurements' => fn ($q) => $q->whereRaw("source_type IS DISTINCT FROM 'ai_extraction'"),
+            'imagingStudies.segmentations',
         ])->findOrFail($patientId);
 
-        $fingerprint = PatientFingerprint::firstOrCreate(
-            ['patient_id' => $patientId],
-            ['encoder_version' => 'v1.0']
-        );
+        // Gather all responses before writing. A failed provider must not leave
+        // a row containing a mix of new and obsolete models or partial vectors.
+        $encoded = [
+            'genomic' => $this->encodeGenomicDimension($patient),
+            'volumetric' => $this->encodeVolumetricDimension($patient),
+            'clinical' => $this->encodeClinicalDimension($patient),
+        ];
+        $versions = array_unique(array_column(array_filter($encoded), 'encoder_version'));
+        if ($versions === []) {
+            throw new DomainException('No usable fingerprint inputs.');
+        }
+        if (count($versions) !== 1) {
+            throw new UnexpectedValueException('Inconsistent fingerprint encoders.');
+        }
+        $attributes = ['patient_id' => $patientId, 'encoder_version' => reset($versions)];
+        foreach ($encoded as $dimension => $data) {
+            $attributes[$dimension.'_available'] = $data !== null;
+            $attributes[$dimension.'_vector'] = $data['vector'] ?? null;
+            $attributes[$dimension.'_confidence'] = $data['confidence'] ?? null;
+            $attributes[$dimension.'_encoded_at'] = $data === null ? null : now();
+        }
+        PatientFingerprint::upsert([$attributes], ['patient_id'], array_diff(array_keys($attributes), ['patient_id']));
 
-        // Encode each dimension independently — failures don't block others
-        $this->encodeGenomicDimension($patient, $fingerprint);
-        $this->encodeVolumetricDimension($patient, $fingerprint);
-        $this->encodeClinicalDimension($patient, $fingerprint);
+        return PatientFingerprint::where('patient_id', $patientId)->firstOrFail();
+    }
 
-        $fingerprint->save();
+    private function encodeDimension(string $dimension, array $input): array
+    {
+        try {
+            $response = AiServiceClient::request()->timeout(30)->post(
+                "{$this->aiBaseUrl}/api/ai/fingerprint/encode/{$dimension}", $input
+            );
+        } catch (ConnectionException) {
+            throw new UnexpectedValueException('Fingerprint service unavailable.');
+        }
+        if ($response->status() === 422) {
+            throw new DomainException('Fingerprint inputs were rejected.');
+        }
+        $data = $response->json();
+        $version = $data['encoder_version'] ?? null;
+        if (! $response->successful() || ! is_array($data)
+            || ($data['patient_id'] ?? null) !== $input['patient_id']
+            || ($data['dimension'] ?? null) !== $dimension
+            || ! is_string($version) || ! PatientFingerprint::supportsVersion($version)
+            || ! is_numeric($data['confidence'] ?? null) || ! is_finite((float) $data['confidence'])
+            || $data['confidence'] < 0 || $data['confidence'] > 1 || ! is_string($data['vector'] ?? null)) {
+            throw new UnexpectedValueException('Invalid fingerprint response.');
+        }
+        $values = json_decode($data['vector']);
+        if (! is_array($values) || count($values) !== 256 || ! array_filter($values)) {
+            throw new UnexpectedValueException('Missing fingerprint vector.');
+        }
+        foreach ($values as $value) {
+            if ((! is_float($value) && ! is_int($value)) || ! is_finite($value) || abs($value) > 1) {
+                throw new UnexpectedValueException('Invalid fingerprint value.');
+            }
+        }
 
-        return $fingerprint->fresh();
+        return $data;
     }
 
     /**
@@ -55,24 +105,38 @@ class FingerprintService
     ): array {
         $fingerprint = PatientFingerprint::where('patient_id', $patientId)->first();
 
-        if (! $fingerprint || $fingerprint->available_dimension_count === 0) {
-            return ['results' => [], 'meta' => ['error' => 'Patient has no fingerprint data']];
+        if (! $fingerprint || ! $fingerprint->isUsable()) {
+            return ['results' => [], 'meta' => [
+                'query_patient_id' => $patientId, 'weights_used' => [],
+                'weights_customized' => ! empty($weights), 'dimensions_available' => [false, false, false],
+                'result_count' => 0, 'error' => 'Patient has no usable fingerprint data',
+            ]];
         }
 
         // Resolve weights: custom overrides or active default
         $resolvedWeights = $this->resolveWeights($weights, $fingerprint);
         $isCustom = ! empty($weights);
+        if (array_sum($resolvedWeights) <= 0) {
+            return ['results' => [], 'meta' => [
+                'query_patient_id' => $patientId, 'weights_used' => $resolvedWeights,
+                'weights_customized' => $isCustom, 'dimensions_available' => $fingerprint->dimension_mask,
+                'result_count' => 0, 'error' => 'Give an available dimension a positive weight.',
+            ]];
+        }
 
         // Build pgvector similarity query per available dimension
         $results = $this->executeSimilarityQuery($fingerprint, $resolvedWeights, $limit);
 
         // Generate explanations for top results
-        $results = $this->enrichWithExplanations($patientId, $results);
+        if (! config('beta.synthetic') && $fingerprint->encoder_version !== 'structured-v2') {
+            $results = $this->enrichWithExplanations($patientId, $results);
+        }
 
         return [
             'results' => $results,
             'meta' => [
                 'query_patient_id' => $patientId,
+                'encoder_version' => $fingerprint->encoder_version,
                 'weights_used' => $resolvedWeights,
                 'weights_customized' => $isCustom,
                 'dimensions_available' => $fingerprint->dimension_mask,
@@ -94,61 +158,44 @@ class FingerprintService
     ): array {
         $patientId = (int) $fingerprint->patient_id;
 
-        // Cast and clamp weights to safe float values
-        $gw = max(0.0, min(1.0, (float) ($weights['genomic'] ?? 0)));
-        $vw = max(0.0, min(1.0, (float) ($weights['volumetric'] ?? 0)));
-        $cw = max(0.0, min(1.0, (float) ($weights['clinical'] ?? 0)));
-
-        $selectParts = [];
+        // Only compare a dimension present on both sides with a positive
+        // weight. Columns come from this fixed list, never request parameters.
+        $parts = [];
+        $shared = [];
+        $contributions = [];
         $weightSum = 0.0;
-
-        if ($fingerprint->genomic_available && $gw > 0) {
-            $selectParts[] = "COALESCE((1 - (pf.genomic_vector <=> qf.genomic_vector)) * {$gw}, 0) AS genomic_sim";
-            $weightSum += $gw;
+        foreach (['genomic', 'volumetric', 'clinical'] as $dimension) {
+            $weight = max(0.0, min(1.0, (float) ($weights[$dimension] ?? 0)));
+            if (! $fingerprint->{$dimension.'_available'} || $weight === 0.0) {
+                continue;
+            }
+            $available = "pf.{$dimension}_available AND pf.{$dimension}_vector IS NOT NULL AND qf.{$dimension}_vector IS NOT NULL";
+            $score = "CASE WHEN {$available} THEN 1 - (pf.{$dimension}_vector <=> qf.{$dimension}_vector) END";
+            $parts[] = "{$score} AS {$dimension}_sim";
+            $shared[] = "({$available})";
+            $contributions[] = "COALESCE(({$score}) * {$weight}, 0)";
+            $weightSum += $weight;
         }
-
-        if ($fingerprint->volumetric_available && $vw > 0) {
-            $selectParts[] = "COALESCE((1 - (pf.volumetric_vector <=> qf.volumetric_vector)) * {$vw}, 0) AS volumetric_sim";
-            $weightSum += $vw;
-        }
-
-        if ($fingerprint->clinical_available && $cw > 0) {
-            $selectParts[] = "COALESCE((1 - (pf.clinical_vector <=> qf.clinical_vector)) * {$cw}, 0) AS clinical_sim";
-            $weightSum += $cw;
-        }
-
-        if (empty($selectParts) || $weightSum === 0.0) {
+        if ($parts === []) {
             return [];
         }
 
-        $simColumns = implode(",\n                ", $selectParts);
-        $compositeTerms = implode(' + ', array_map(
-            fn ($part) => explode(' AS ', $part)[0],
-            $selectParts
-        ));
-
-        // Use a CTE to fetch the query patient's vectors once (parameterized)
+        $simColumns = implode(', ', $parts);
+        $matching = implode(' OR ', $shared);
+        $compositeTerms = implode(' + ', $contributions);
         $sql = "
             WITH qf AS (
-                SELECT genomic_vector, volumetric_vector, clinical_vector
+                SELECT genomic_vector, volumetric_vector, clinical_vector, encoder_version
                 FROM clinical.patient_fingerprints
                 WHERE patient_id = :query_pid
-                LIMIT 1
             )
-            SELECT
-                pf.patient_id,
-                {$simColumns},
-                ({$compositeTerms}) / {$weightSum} AS composite_score,
-                pf.genomic_confidence,
-                pf.volumetric_confidence,
-                pf.clinical_confidence,
-                pf.genomic_available,
-                pf.volumetric_available,
-                pf.clinical_available
+            SELECT pf.patient_id, {$simColumns},
+                ({$compositeTerms}) / {$weightSum} AS composite_score
             FROM clinical.patient_fingerprints pf, qf
             WHERE pf.patient_id != :exclude_pid
-              AND (pf.genomic_available OR pf.volumetric_available OR pf.clinical_available)
-            ORDER BY composite_score DESC
+              AND pf.encoder_version = qf.encoder_version
+              AND ({$matching})
+            ORDER BY composite_score DESC, pf.patient_id
             LIMIT :lim
         ";
 
@@ -165,11 +212,10 @@ class FingerprintService
                 'genomic_similarity' => isset($row->genomic_sim) ? round((float) $row->genomic_sim, 4) : null,
                 'volumetric_similarity' => isset($row->volumetric_sim) ? round((float) $row->volumetric_sim, 4) : null,
                 'clinical_similarity' => isset($row->clinical_sim) ? round((float) $row->clinical_sim, 4) : null,
-                'dimensions_matched' => array_filter([
-                    $row->genomic_available ? 'genomic' : null,
-                    $row->volumetric_available ? 'volumetric' : null,
-                    $row->clinical_available ? 'clinical' : null,
-                ]),
+                'dimensions_matched' => array_values(array_filter(
+                    ['genomic', 'volumetric', 'clinical'],
+                    fn ($dimension) => isset($row->{$dimension.'_sim'})
+                )),
             ];
         }, $rows);
     }
@@ -179,17 +225,10 @@ class FingerprintService
      */
     private function resolveWeights(array $customWeights, PatientFingerprint $fingerprint): array
     {
-        if (! empty($customWeights)) {
-            $sum = array_sum($customWeights);
-
-            return $sum > 0 ? array_map(fn ($w) => $w / $sum, $customWeights) : $customWeights;
-        }
-
-        $active = FusionWeightConfig::active()->first();
-
-        $weights = $active
-            ? $active->dimension_weights
-            : ['genomic' => 0.34, 'volumetric' => 0.33, 'clinical' => 0.33];
+        $weights = $customWeights !== []
+            ? array_replace(['genomic' => 0, 'volumetric' => 0, 'clinical' => 0], $customWeights)
+            : (FusionWeightConfig::active()->first()?->dimension_weights
+                ?? ['genomic' => 0.34, 'volumetric' => 0.33, 'clinical' => 0.33]);
 
         // Zero out weights for missing dimensions and renormalize
         if (! $fingerprint->genomic_available) {
@@ -213,159 +252,109 @@ class FingerprintService
     /**
      * Call Python AI service to encode genomic dimension.
      */
-    private function encodeGenomicDimension(ClinicalPatient $patient, PatientFingerprint $fingerprint): void
+    private function encodeGenomicDimension(ClinicalPatient $patient): ?array
     {
-        $variants = $patient->genomicVariants;
+        $variants = $patient->genomicVariants->filter(fn ($variant) => filled($variant->gene))->values();
         if ($variants->isEmpty()) {
-            $fingerprint->genomic_available = false;
-
-            return;
+            return null;
         }
 
-        try {
-            $response = Http::timeout(30)->post("{$this->aiBaseUrl}/api/ai/fingerprint/encode/genomic", [
-                'patient_id' => $patient->id,
-                'variants' => $variants->map(fn ($v) => [
-                    'gene' => $v->gene,
-                    'variant' => $v->variant,
-                    'variant_type' => $v->variant_type,
-                    'allele_frequency' => $v->allele_frequency,
-                    'clinical_significance' => $v->clinical_significance,
-                    'zygosity' => $v->zygosity,
-                    'actionability' => $v->actionability,
-                ])->toArray(),
-            ]);
-
-            if ($response->successful()) {
-                $data = $response->json();
-                DB::connection('clinical')->statement(
-                    'UPDATE clinical.patient_fingerprints SET genomic_vector = :vector WHERE patient_id = :id',
-                    ['vector' => $data['vector'], 'id' => $patient->id]
-                );
-                $fingerprint->genomic_available = true;
-                $fingerprint->genomic_confidence = $data['confidence'] ?? 0.5;
-                $fingerprint->genomic_encoded_at = now();
-            }
-        } catch (\Exception $e) {
-            \Log::warning("Genomic encoding failed for patient {$patient->id}: {$e->getMessage()}");
-            // Leave dimension unchanged on failure
-        }
+        return $this->encodeDimension('genomic', [
+            'patient_id' => $patient->id,
+            'variants' => $variants->map(fn ($v) => [
+                'gene' => $v->gene,
+                'variant' => $v->variant,
+                'variant_type' => $v->variant_type,
+                'allele_frequency' => $v->allele_frequency,
+                'clinical_significance' => $v->clinical_significance,
+                'zygosity' => $v->zygosity,
+                'actionability' => $v->actionability,
+            ])->toArray(),
+        ]);
     }
 
     /**
      * Call Python AI service to encode volumetric dimension.
      */
-    private function encodeVolumetricDimension(ClinicalPatient $patient, PatientFingerprint $fingerprint): void
+    private function encodeVolumetricDimension(ClinicalPatient $patient): ?array
     {
         $studies = $patient->imagingStudies;
         if ($studies->isEmpty()) {
-            $fingerprint->volumetric_available = false;
-
-            return;
+            return null;
         }
 
-        try {
-            $response = Http::timeout(30)->post("{$this->aiBaseUrl}/api/ai/fingerprint/encode/volumetric", [
-                'patient_id' => $patient->id,
-                'studies' => $studies->map(fn ($s) => [
-                    'modality' => $s->modality,
-                    'body_part' => $s->body_part,
-                    'study_date' => $s->study_date,
-                    'measurements' => $s->imagingMeasurements->map(fn ($m) => [
-                        'measurement_type' => $m->measurement_type,
-                        'value_numeric' => $m->value_numeric,
-                        'unit' => $m->unit,
-                        'target_lesion' => $m->target_lesion,
-                        'measured_at' => $m->measured_at,
-                    ])->toArray(),
-                    'segmentations' => $s->segmentations->map(fn ($seg) => [
-                        'volume_mm3' => $seg->volume_mm3,
-                        'label' => $seg->label,
-                    ])->toArray(),
+        return $this->encodeDimension('volumetric', [
+            'patient_id' => $patient->id,
+            'studies' => $studies->map(fn ($s) => [
+                'modality' => $s->modality,
+                'body_part' => $s->body_part,
+                'study_date' => $s->study_date,
+                'measurements' => $s->imagingMeasurements->map(fn ($m) => [
+                    'measurement_type' => $m->measurement_type,
+                    'value_numeric' => $m->value_numeric,
+                    'unit' => $m->unit,
+                    'target_lesion' => (bool) $m->target_lesion,
+                    'measured_at' => $m->measured_at,
                 ])->toArray(),
-            ]);
-
-            if ($response->successful()) {
-                $data = $response->json();
-                DB::connection('clinical')->statement(
-                    'UPDATE clinical.patient_fingerprints SET volumetric_vector = :vector WHERE patient_id = :id',
-                    ['vector' => $data['vector'], 'id' => $patient->id]
-                );
-                $fingerprint->volumetric_available = true;
-                $fingerprint->volumetric_confidence = $data['confidence'] ?? 0.5;
-                $fingerprint->volumetric_encoded_at = now();
-            }
-        } catch (\Exception $e) {
-            \Log::warning("Volumetric encoding failed for patient {$patient->id}: {$e->getMessage()}");
-        }
+                'segmentations' => $s->segmentations->map(fn ($seg) => [
+                    'volume_mm3' => $seg->volume_mm3,
+                    'label' => $seg->label,
+                ])->toArray(),
+            ])->toArray(),
+        ]);
     }
 
     /**
      * Call Python AI service to encode clinical dimension.
      */
-    private function encodeClinicalDimension(ClinicalPatient $patient, PatientFingerprint $fingerprint): void
+    private function encodeClinicalDimension(ClinicalPatient $patient): ?array
     {
         $hasData = $patient->conditions->isNotEmpty()
                 || $patient->medications->isNotEmpty()
-                || $patient->measurements->isNotEmpty();
+                || $patient->measurements->isNotEmpty()
+                || $patient->visits->isNotEmpty()
+                || $patient->drugEras->isNotEmpty();
 
         if (! $hasData) {
-            $fingerprint->clinical_available = false;
-
-            return;
+            return null;
         }
 
-        try {
-            $response = Http::timeout(30)->post("{$this->aiBaseUrl}/api/ai/fingerprint/encode/clinical", [
-                'patient_id' => $patient->id,
-                'conditions' => $patient->conditions->map(fn ($c) => [
-                    'concept_name' => $c->concept_name,
-                    'concept_code' => $c->concept_code,
-                    'domain' => $c->domain,
-                    'status' => $c->status,
-                    'severity' => $c->severity,
-                ])->toArray(),
-                'medications' => $patient->medications->map(fn ($m) => [
-                    'drug_name' => $m->drug_name,
-                    'dose_value' => $m->dose_value,
-                    'dose_unit' => $m->dose_unit,
-                    'frequency' => $m->frequency,
-                    'status' => $m->status,
-                    'start_date' => $m->start_date,
-                    'end_date' => $m->end_date,
-                ])->toArray(),
-                'drug_eras' => $patient->drugEras->map(fn ($d) => [
-                    'drug_name' => $d->drug_name,
-                    'era_start' => $d->era_start,
-                    'era_end' => $d->era_end,
-                    'gap_days' => $d->gap_days,
-                ])->toArray(),
-                'measurements' => $patient->measurements->map(fn ($m) => [
-                    'measurement_name' => $m->measurement_name,
-                    'value_numeric' => $m->value_numeric,
-                    'unit' => $m->unit,
-                    'measured_at' => $m->measured_at,
-                ])->toArray(),
-                'visits' => $patient->visits->map(fn ($v) => [
-                    'visit_type' => $v->visit_type,
-                    'admission_date' => $v->admission_date,
-                    'discharge_date' => $v->discharge_date,
-                ])->toArray(),
-            ]);
-
-            if ($response->successful()) {
-                $data = $response->json();
-                DB::connection('clinical')->statement(
-                    'UPDATE clinical.patient_fingerprints SET clinical_vector = :vector WHERE patient_id = :id',
-                    ['vector' => $data['vector'], 'id' => $patient->id]
-                );
-                $fingerprint->clinical_available = true;
-                $fingerprint->clinical_confidence = $data['confidence'] ?? 0.5;
-                $fingerprint->clinical_encoded_at = now();
-            }
-        } catch (\Exception $e) {
-            \Log::warning("Clinical encoding failed for patient {$patient->id}: {$e->getMessage()}");
-        }
+        return $this->encodeDimension('clinical', [
+            'patient_id' => $patient->id,
+            'conditions' => $patient->conditions->map(fn ($c) => [
+                'concept_name' => $c->concept_name,
+                'concept_code' => $c->concept_code,
+                'domain' => $c->domain,
+                'status' => $c->status,
+                'severity' => $c->severity,
+            ])->toArray(),
+            'medications' => $patient->medications->map(fn ($m) => [
+                'drug_name' => $m->drug_name,
+                'dose_value' => $m->dose_value,
+                'dose_unit' => $m->dose_unit,
+                'frequency' => $m->frequency,
+                'status' => $m->status,
+                'start_date' => $m->start_date,
+                'end_date' => $m->end_date,
+            ])->toArray(),
+            'drug_eras' => $patient->drugEras->map(fn ($d) => [
+                'drug_name' => $d->drug_name,
+                'era_start' => $d->era_start,
+                'era_end' => $d->era_end,
+                'gap_days' => $d->gap_days,
+            ])->toArray(),
+            'measurements' => $patient->measurements->map(fn ($m) => [
+                'measurement_name' => $m->measurement_name,
+                'value_numeric' => $m->value_numeric,
+                'unit' => $m->unit,
+                'measured_at' => $m->measured_at,
+            ])->toArray(),
+            'visits' => $patient->visits->map(fn ($v) => [
+                'visit_type' => $v->visit_type,
+                'admission_date' => $v->admission_date,
+                'discharge_date' => $v->discharge_date,
+            ])->toArray(),
+        ]);
     }
 
     /**
@@ -378,7 +367,7 @@ class FingerprintService
         }
 
         try {
-            $response = Http::timeout(60)->post("{$this->aiBaseUrl}/api/ai/fingerprint/explain", [
+            $response = AiServiceClient::request()->timeout(60)->post("{$this->aiBaseUrl}/api/ai/fingerprint/explain", [
                 'query_patient_id' => $queryPatientId,
                 'similar_patient_ids' => array_column($results, 'patient_id'),
             ]);
@@ -390,7 +379,7 @@ class FingerprintService
                 }
             }
         } catch (\Exception $e) {
-            \Log::warning("Explanation generation failed: {$e->getMessage()}");
+            \Log::warning('Explanation service unavailable.', ['type' => $e::class]);
         }
 
         return $results;
@@ -429,11 +418,18 @@ class FingerprintService
      */
     public function getStats(): array
     {
-        $total = PatientFingerprint::count();
-        $genomic = PatientFingerprint::where('genomic_available', true)->count();
-        $volumetric = PatientFingerprint::where('volumetric_available', true)->count();
-        $clinical = PatientFingerprint::where('clinical_available', true)->count();
-        $full = PatientFingerprint::where('genomic_available', true)
+        $usable = PatientFingerprint::query()->where(function ($query) {
+            $query->where('encoder_version', 'structured-v2');
+            if (! config('beta.synthetic')) {
+                $query->orWhereRaw("encoder_version ~ '^(ollama|sapbert)-v2-[a-f0-9]{16}$'");
+            }
+        });
+        $total = (clone $usable)->where(fn ($q) => $q->where('genomic_available', true)
+            ->orWhere('clinical_available', true)->orWhere('volumetric_available', true))->count();
+        $genomic = (clone $usable)->where('genomic_available', true)->count();
+        $volumetric = (clone $usable)->where('volumetric_available', true)->count();
+        $clinical = (clone $usable)->where('clinical_available', true)->count();
+        $full = (clone $usable)->where('genomic_available', true)
             ->where('volumetric_available', true)
             ->where('clinical_available', true)
             ->count();
@@ -444,7 +440,7 @@ class FingerprintService
             'volumetric_coverage' => $volumetric,
             'clinical_coverage' => $clinical,
             'full_coverage' => $full,
-            'outcomes_annotated' => \App\Models\Clinical\OutcomeTrajectory::whereNotNull('clinician_rating')->count(),
+            'outcomes_annotated' => OutcomeTrajectory::whereNotNull('clinician_rating')->count(),
         ];
     }
 }

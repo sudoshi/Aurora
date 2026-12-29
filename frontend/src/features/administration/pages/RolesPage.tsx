@@ -60,7 +60,7 @@ function RoleEditor({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. site-coordinator"
-          className="mt-1.5 w-full rounded-lg border border-[#2A2A60] bg-[#0A0A18] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/30"
+          className="mt-1.5 w-full rounded-lg border border-[#2A2A60] bg-[#0A0A18] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/30"
         />
       </div>
 
@@ -84,8 +84,8 @@ function RoleEditor({
                     onClick={() => setExpanded((e) => ({ ...e, [domain]: !open }))}
                   >
                     {open
-                      ? <ChevronDown className="h-3 w-3 text-[#4A5068]" />
-                      : <ChevronRight className="h-3 w-3 text-[#4A5068]" />}
+                      ? <ChevronDown className="h-3 w-3 text-[var(--text-muted)]" />
+                      : <ChevronRight className="h-3 w-3 text-[var(--text-muted)]" />}
                     <input
                       type="checkbox"
                       checked={allChecked}
@@ -95,7 +95,7 @@ function RoleEditor({
                       className="h-3.5 w-3.5 accent-[#2DD4BF]"
                     />
                     <span className="text-sm font-medium capitalize text-[#B4BAC8]">{domain}</span>
-                    <span className="ml-auto text-xs text-[#4A5068]">
+                    <span className="ml-auto text-xs text-[var(--text-muted)]">
                       {perms.filter((p) => selected.has(p.name)).length}/{perms.length}
                     </span>
                   </div>
@@ -269,7 +269,7 @@ export default function RolesPage() {
                                   </span>
                                 )}
                               </div>
-                              <p className="mt-0.5 text-xs text-[#4A5068]">
+                              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                                 {role.users_count ?? 0} user{role.users_count !== 1 ? "s" : ""}{" "}
                                 &middot; {role.permissions?.length ?? 0} permissions
                               </p>
@@ -283,7 +283,7 @@ export default function RolesPage() {
                                   </span>
                                 ))}
                                 {(role.permissions?.length ?? 0) > 8 && (
-                                  <span className="text-[10px] text-[#4A5068]">
+                                  <span className="text-[10px] text-[var(--text-muted)]">
                                     +{(role.permissions?.length ?? 0) - 8} more
                                   </span>
                                 )}
@@ -296,7 +296,7 @@ export default function RolesPage() {
                                 type="button"
                                 onClick={() => setEditing(role)}
                                 title="Edit role"
-                                className="rounded-md p-1.5 text-[#4A5068] transition-colors hover:bg-[#1C1C48] hover:text-[#E8ECF4]"
+                                className="rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[#1C1C48] hover:text-[#E8ECF4]"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -306,7 +306,7 @@ export default function RolesPage() {
                                 type="button"
                                 onClick={() => setDeleteConfirm(role)}
                                 title="Delete role"
-                                className="rounded-md p-1.5 text-[#4A5068] transition-colors hover:bg-[#F0607A]/10 hover:text-[#F0607A]"
+                                className="rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[#F0607A]/10 hover:text-[#F0607A]"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -336,7 +336,7 @@ export default function RolesPage() {
               <button
                 type="button"
                 onClick={() => setDeleteConfirm(null)}
-                className="text-[#4A5068] transition-colors hover:text-[#E8ECF4]"
+                className="text-[var(--text-muted)] transition-colors hover:text-[#E8ECF4]"
               >
                 <X size={16} />
               </button>

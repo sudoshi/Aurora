@@ -35,3 +35,14 @@ it('returns null on a registry error (degrades gracefully)', function () {
     Http::fake(['reg.clinicalgenome.org/*' => Http::response('error', 500)]);
     expect($this->car->resolveByHgvs('bogus'))->toBeNull();
 });
+
+it('sends no variant to ClinGen when unconfigured or synthetic', function (array $config) {
+    Http::fake();
+    config($config);
+
+    expect($this->car->resolveByHgvs('NC_000017.11:g.43045712G>A'))->toBeNull();
+    Http::assertNothingSent();
+})->with([
+    'blank address' => [['services.clingen_ar.base' => '']],
+    'synthetic beta' => [['beta.synthetic' => true]],
+]);

@@ -42,7 +42,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
-    restart: unless-stopped
+    restart: "no"
 
   anyvar:
     container_name: aurora-anyvar
@@ -64,7 +64,7 @@ services:
       UTA_DB_URL: "postgresql://anonymous:anonymous@host.docker.internal:5432/uta/uta_20241220"
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    restart: unless-stopped
+    restart: "no"
 
 volumes:
   # Pinned to the pre-consolidation volume name so the computed-VRS objects

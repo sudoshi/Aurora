@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
 import { server } from "@/test/mocks/server";
 import { renderWithProviders, resetStores } from "@/test/utils";
 import { axe } from "@/test/a11y";
@@ -13,7 +14,20 @@ describe("a11y: auth surfaces", () => {
   });
 
   it("LoginPage has no detectable a11y violations", async () => {
+    let providersLoaded = false;
+    server.use(
+      http.get("/api/auth/providers", () => {
+        providersLoaded = true;
+        return HttpResponse.json({
+          oidc_enabled: false,
+          oidc_label: "Authentik OpenID Connect",
+          oidc_redirect_path: "/api/auth/oidc/redirect",
+        });
+      }),
+    );
+
     const { container } = renderWithProviders(<LoginPage />);
+    await waitFor(() => expect(providersLoaded).toBe(true));
     expect(await axe(container)).toHaveNoViolations();
   });
 

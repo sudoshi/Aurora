@@ -6,7 +6,7 @@ use App\Models\Clinical\GenomicUpload;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Clinical\GenomicUpload>
+ * @extends Factory<GenomicUpload>
  */
 class GenomicUploadFactory extends Factory
 {

@@ -1,10 +1,14 @@
-import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { EvidenceBadge } from "./EvidenceBadge";
 import { useVariantInterpretation } from "../hooks/useGenomics";
 import type { GenomicVariant, GeneDrugInteraction } from "../types";
 import { InlineActionMenu } from "@/features/patient-profile/components/InlineActionMenu";
 import { VariantClassificationPanel } from "@/features/variant-classification/components/VariantClassificationPanel";
+import { isSyntheticBeta } from "@/lib/syntheticBeta";
+import {
+  formatVariantAlteration,
+  getVariantIdentifierForAi,
+} from "../utils/variantClassification";
 
 interface VariantExpandedRowProps {
   variant: GenomicVariant;
@@ -12,24 +16,19 @@ interface VariantExpandedRowProps {
   patientId: number;
 }
 
-// The API may return additional ClinVar fields not yet in the TS type
-interface VariantExtended extends GenomicVariant {
-  clinvar_disease?: string | null;
-  clinvar_review_status?: string | null;
-}
-
 export function VariantExpandedRow({ variant, interactions, patientId }: VariantExpandedRowProps) {
   const interpretMutation = useVariantInterpretation();
-  const gene = variant.gene_symbol ?? "Unknown";
-  const v = variant as VariantExtended;
+  const syntheticBeta = isSyntheticBeta();
+  const gene = variant.gene_symbol ?? variant.gene ?? "Unknown";
+  const alteration = formatVariantAlteration(variant);
 
-  // Auto-fetch AI interpretation on mount
-  useEffect(() => {
+  const handleInterpret = () => {
+    if (syntheticBeta || interpretMutation.isPending) return;
     interpretMutation.mutate({
       gene,
-      variant: variant.hgvs_p ?? variant.hgvs_c ?? variant.variant_type ?? "",
+      variant: getVariantIdentifierForAi(variant),
     });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  };
 
   const geneInteractions = interactions.filter(
     (i) => i.gene.toUpperCase() === gene.toUpperCase(),
@@ -40,53 +39,57 @@ export function VariantExpandedRow({ variant, interactions, patientId }: Variant
       {/* Variant details */}
       <div className="grid grid-cols-2 gap-4 text-xs">
         <div>
-          <span className="text-[#4A5068]">Gene:</span>{" "}
+          <span className="text-[var(--text-muted)]">Gene:</span>{" "}
           <span className="text-[#E8ECF4] font-semibold">{gene}</span>
         </div>
         <div>
-          <span className="text-[#4A5068]">Alteration:</span>{" "}
-          <span className="text-[#B4BAC8] font-mono">{variant.hgvs_p ?? variant.hgvs_c ?? "—"}</span>
+          <span className="text-[var(--text-muted)]">Alteration:</span>{" "}
+          <span className="text-[#B4BAC8] font-mono">{alteration}</span>
         </div>
         <div>
-          <span className="text-[#4A5068]">Coordinates:</span>{" "}
+          <span className="text-[var(--text-muted)]">Coordinates:</span>{" "}
           <span className="text-[#7A8298] font-mono">
-            {variant.chromosome ? `Chr${variant.chromosome}:${variant.position}` : "—"}
+            {variant.chromosome
+              ? variant.position != null
+                ? `Chr${variant.chromosome}:${variant.position}`
+                : `Chr${variant.chromosome}`
+              : "—"}
           </span>
         </div>
         <div>
-          <span className="text-[#4A5068]">Alleles:</span>{" "}
+          <span className="text-[var(--text-muted)]">Alleles:</span>{" "}
           <span className="text-[#7A8298] font-mono">
             {variant.reference_allele ?? "?"} → {variant.alternate_allele ?? "?"}
           </span>
         </div>
         <div>
-          <span className="text-[#4A5068]">AF:</span>{" "}
+          <span className="text-[var(--text-muted)]">AF:</span>{" "}
           <span className="text-[#7A8298]">
             {variant.allele_frequency != null ? `${(Number(variant.allele_frequency) * 100).toFixed(1)}%` : "—"}
           </span>
         </div>
         <div>
-          <span className="text-[#4A5068]">Quality:</span>{" "}
+          <span className="text-[var(--text-muted)]">Quality:</span>{" "}
           <span className="text-[#7A8298]">
             {variant.quality ?? "—"} {variant.filter_status ? `(${variant.filter_status})` : ""}
           </span>
         </div>
-        {v.clinvar_disease && (
+        {variant.clinvar_disease && (
           <div className="col-span-2">
-            <span className="text-[#4A5068]">ClinVar Disease:</span>{" "}
-            <span className="text-[#B4BAC8]">{v.clinvar_disease}</span>
-            {v.clinvar_review_status && (
-              <span className="ml-2 text-[10px] text-[#4A5068]">({v.clinvar_review_status})</span>
+            <span className="text-[var(--text-muted)]">ClinVar Disease:</span>{" "}
+            <span className="text-[#B4BAC8]">{variant.clinvar_disease}</span>
+            {variant.clinvar_review_status && (
+              <span className="ml-2 text-[10px] text-[var(--text-muted)]">({variant.clinvar_review_status})</span>
             )}
           </div>
         )}
       </div>
 
-      {/* Therapy matches */}
+      {/* Reference gene-drug associations */}
       {geneInteractions.length > 0 && (
         <div>
-          <h4 className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5068] mb-2">
-            Matched Therapies
+          <h4 className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+            Reference Gene-Drug Associations (RUO)
           </h4>
           <div className="space-y-1">
             {geneInteractions.map((inter) => (
@@ -99,29 +102,48 @@ export function VariantExpandedRow({ variant, interactions, patientId }: Variant
         </div>
       )}
 
-      {/* AI Interpretation */}
+      {/* AI Interpretation (explicit request only) */}
       <div>
-        <h4 className="text-[10px] font-semibold uppercase tracking-wider text-[#A78BFA] mb-2">
-          AI Interpretation
-        </h4>
-        {interpretMutation.isPending && (
+        <div className="flex items-center justify-between mb-2">
+          <h4 className="text-[10px] font-semibold uppercase tracking-wider text-[#A78BFA]">
+            AI Interpretation (Advisory)
+          </h4>
+          {!syntheticBeta && (
+            <button
+              type="button"
+              onClick={handleInterpret}
+              disabled={interpretMutation.isPending}
+              className="text-xs text-[#A78BFA] hover:text-[#C4B5FD] disabled:opacity-45 transition-colors"
+            >
+              {interpretMutation.data?.interpretation ? "Re-run AI Interpret" : "Run AI Interpret"}
+            </button>
+          )}
+        </div>
+        {syntheticBeta && (
+          <p className="text-xs text-[var(--text-muted)]">
+            AI variant interpretation is disabled in the synthetic preview environment.
+          </p>
+        )}
+        {!syntheticBeta && interpretMutation.isPending && (
           <div className="flex items-center gap-2">
-            <Loader2 size={12} className="animate-spin text-[#A78BFA]" />
+            <Loader2 size={12} className="animate-spin text-[#A78BFA]" aria-hidden="true" />
             <span className="text-xs text-[#7A8298]">Interpreting...</span>
           </div>
         )}
-        {interpretMutation.data?.interpretation && (
+        {!syntheticBeta && interpretMutation.data?.interpretation && (
           <div className="text-xs text-[#B4BAC8] space-y-1">
             <p>{interpretMutation.data.interpretation.clinical_significance}</p>
             {interpretMutation.data.interpretation.targeted_therapies.length > 0 && (
               <p className="text-[#2DD4BF]">
-                Therapies: {interpretMutation.data.interpretation.targeted_therapies.join(", ")}
+                Reference drugs: {interpretMutation.data.interpretation.targeted_therapies.join(", ")}
               </p>
             )}
           </div>
         )}
-        {interpretMutation.data?.error && (
-          <p className="text-xs text-[#F0607A]">{interpretMutation.data.error}</p>
+        {!syntheticBeta && (interpretMutation.data?.error || interpretMutation.isError) && (
+          <p className="text-xs text-[#F0607A]">
+            {interpretMutation.data?.error ?? "Unable to interpret variant right now."}
+          </p>
         )}
       </div>
 

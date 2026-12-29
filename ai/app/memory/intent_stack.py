@@ -14,7 +14,7 @@ class IntentEntry:
 
 
 class IntentStack:
-    """Bounded stack of active conversation topics with expiry."""
+    """Bounded stack of active topics, least recently used first, with expiry."""
 
     def __init__(self, max_depth: int = 3, expiry_turns: int = 10) -> None:
         self.max_depth = max_depth
@@ -22,10 +22,8 @@ class IntentStack:
         self.entries: list[IntentEntry] = []
 
     def push(self, topic: str, turn: int) -> None:
-        for entry in self.entries:
-            if entry.topic == topic:
-                entry.last_active_turn = turn
-                return
+        if self.refresh(topic, turn):
+            return
         if len(self.entries) >= self.max_depth:
             self.entries.pop(0)
         self.entries.append(
@@ -33,9 +31,12 @@ class IntentStack:
         )
 
     def refresh(self, topic: str, turn: int) -> bool:
+        """Make a known topic the current one. Return False if it is not known."""
         for entry in self.entries:
             if entry.topic == topic:
                 entry.last_active_turn = turn
+                others = [e for e in self.entries if e is not entry]
+                self.entries = [*others, entry]
                 return True
         return False
 

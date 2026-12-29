@@ -10,6 +10,8 @@ import {
   Loader2, Columns2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { toast } from "@/components/ui/Toast";
+import { imagingApi } from "../api/imagingApi";
 import type { ImagingStudy, TimelineStudy } from "../types";
 
 type AnyStudy = TimelineStudy | ImagingStudy;
@@ -80,14 +82,27 @@ function StudyCard({ study, onCompare, compareSelected }: {
           >
             <ScanLine size={12} /> Details
           </Link>
-          <a
-            href={`/ohif/viewer?StudyInstanceUIDs=${encodeURIComponent(study.study_instance_uid)}`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={async (e) => {
+              e.stopPropagation();
+              const status = await imagingApi.createViewerSession();
+              if (status === "connected") {
+                window.open(
+                  `/ohif/viewer?StudyInstanceUIDs=${encodeURIComponent(study.study_instance_uid)}`,
+                  "_blank",
+                  "noopener,noreferrer",
+                );
+              } else if (status === "not_connected") {
+                toast.warning("Imaging viewer is not connected");
+              } else {
+                toast.error("Unable to authorize imaging viewer session");
+              }
+            }}
             className="inline-flex items-center gap-1.5 rounded-md bg-[#60A5FA] px-3 py-1.5 text-xs font-semibold text-[#0A0A18] hover:bg-[#3B82F6]"
           >
             <Monitor size={12} /> OHIF
-          </a>
+          </button>
           {onCompare && (
             <button
               type="button"
@@ -110,8 +125,8 @@ function StudyCard({ study, onCompare, compareSelected }: {
           {study.study_description ?? getBodyPart(study) ?? "DICOM Study"}
         </p>
         <div className="flex items-center justify-between">
-          <p className="text-[10px] text-[#4A5068]">{formatDate(getStudyDate(study))}</p>
-          <p className="text-[10px] text-[#4A5068]">{study.num_series}s · {study.num_images}i</p>
+          <p className="text-[10px] text-[var(--text-muted)]">{formatDate(getStudyDate(study))}</p>
+          <p className="text-[10px] text-[var(--text-muted)]">{study.num_series}s · {study.num_images}i</p>
         </div>
       </div>
     </div>
@@ -184,7 +199,7 @@ export default function StudyBrowser({ studies, isLoading, onCompareSelect, titl
         <div className="flex items-center gap-2">
           {modalities.length > 1 && (
             <div className="relative">
-              <Filter size={10} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#4A5068]" />
+              <Filter size={10} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <select
                 value={modalityFilter}
                 onChange={(e) => setModalityFilter(e.target.value)}
@@ -197,7 +212,7 @@ export default function StudyBrowser({ studies, isLoading, onCompareSelect, titl
                   </option>
                 ))}
               </select>
-              <ChevronDown size={10} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#4A5068] pointer-events-none" />
+              <ChevronDown size={10} className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
             </div>
           )}
 
@@ -209,7 +224,7 @@ export default function StudyBrowser({ studies, isLoading, onCompareSelect, titl
                 onClick={() => setSortBy(s)}
                 className={cn(
                   "px-2.5 py-1 text-[10px] rounded transition-colors",
-                  sortBy === s ? "bg-[#60A5FA]/10 text-[#60A5FA] font-medium" : "text-[#4A5068] hover:text-[#7A8298]",
+                  sortBy === s ? "bg-[#60A5FA]/10 text-[#60A5FA] font-medium" : "text-[var(--text-muted)] hover:text-[#7A8298]",
                 )}
               >
                 {s === "date" ? "Date" : "Modality"}
@@ -224,7 +239,7 @@ export default function StudyBrowser({ studies, isLoading, onCompareSelect, titl
               <button
                 type="button"
                 onClick={() => setCompareSelection([])}
-                className="text-[#4A5068] hover:text-[#7A8298] ml-1"
+                className="text-[var(--text-muted)] hover:text-[#7A8298] ml-1"
               >
                 clear
               </button>
@@ -235,7 +250,7 @@ export default function StudyBrowser({ studies, isLoading, onCompareSelect, titl
 
       {filtered.length === 0 ? (
         <div className="flex items-center justify-center py-16 rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A]">
-          <p className="text-sm text-[#4A5068]">No imaging studies found</p>
+          <p className="text-sm text-[var(--text-muted)]">No imaging studies found</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">

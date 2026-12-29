@@ -16,7 +16,7 @@ async function uploadAttachment(
   formData.append("file", file);
   formData.append("message_id", String(messageId));
   const { data } = await apiClient.post<{ data: Attachment }>(
-    `/api/commons/channels/${slug}/attachments`,
+    `/commons/channels/${slug}/attachments`,
     formData,
     { headers: { "Content-Type": "multipart/form-data" } },
   );

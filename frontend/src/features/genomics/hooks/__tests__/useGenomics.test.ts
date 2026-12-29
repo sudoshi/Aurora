@@ -6,6 +6,7 @@ import { renderHookWithProviders, resetStores } from "@/test/utils";
 import {
   useGeneDrugInteractions,
   useGenomicVariants,
+  usePatientVariantSummary,
   useRadiogenomicsPanel,
   useGenomicBriefing,
 } from "../useGenomics";
@@ -136,13 +137,49 @@ describe("useRadiogenomicsPanel", () => {
 });
 
 // ---------------------------------------------------------------------------
+// usePatientVariantSummary
+// ---------------------------------------------------------------------------
+
+describe("usePatientVariantSummary", () => {
+  it("fetches patient variant summary from /api/genomics/patients/{id}/variant-summary", async () => {
+    server.use(
+      http.get("/api/genomics/patients/100/variant-summary", () =>
+        HttpResponse.json({
+          success: true,
+          data: {
+            total_variant_count: 150,
+            pathogenic_count: 2,
+            uncertain_count: 5,
+            unclassified_count: 100,
+            other_count: 43,
+            pathogenic: [{ id: 1, gene_symbol: "BRCA1", variant: "p.Q1756fs", clinvar_significance: "Pathogenic" }],
+            uncertain: [],
+            pathogenic_truncated: false,
+            uncertain_truncated: false,
+          },
+        }),
+      ),
+    );
+
+    const { result } = renderHookWithProviders(() =>
+      usePatientVariantSummary(100),
+    );
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data?.total_variant_count).toBe(150);
+    expect(result.current.data?.pathogenic_count).toBe(2);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // useGenomicBriefing
 // ---------------------------------------------------------------------------
 
 describe("useGenomicBriefing", () => {
-  it("mutation sends briefing request and returns response", async () => {
+  it("mutation sends briefing request via authenticated apiClient route and returns response", async () => {
     server.use(
-      http.post("http://localhost:8100/api/decision-support/genomic-briefing", () =>
+      http.post("/api/ai/decision-support/genomic-briefing", () =>
         HttpResponse.json({
           briefing: "Test genomic briefing for patient",
           generated_at: "2026-03-25T12:00:00Z",

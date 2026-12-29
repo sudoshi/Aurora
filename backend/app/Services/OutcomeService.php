@@ -3,7 +3,8 @@
 namespace App\Services;
 
 use App\Models\Clinical\OutcomeTrajectory;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Client\ConnectionException;
+use UnexpectedValueException;
 
 class OutcomeService
 {
@@ -19,33 +20,37 @@ class OutcomeService
      */
     public function computeTrajectory(int $patientId): OutcomeTrajectory
     {
-        $trajectory = OutcomeTrajectory::firstOrCreate(
-            ['patient_id' => $patientId],
-            ['computed_at' => now()]
-        );
-
         try {
-            $response = Http::timeout(30)->post("{$this->aiBaseUrl}/api/ai/fingerprint/outcome/compute", [
+            $response = AiServiceClient::request()->timeout(30)->post("{$this->aiBaseUrl}/api/ai/fingerprint/outcome/compute", [
                 'patient_id' => $patientId,
             ]);
-
-            if ($response->successful()) {
-                $data = $response->json();
-                $trajectory->update([
-                    'tumor_response_score' => $data['tumor_response'] ?? null,
-                    'treatment_tolerance_score' => $data['treatment_tolerance'] ?? null,
-                    'lab_trajectory_score' => $data['lab_trajectory'] ?? null,
-                    'disease_stability_score' => $data['disease_stability'] ?? null,
-                    'care_intensity_score' => $data['care_intensity'] ?? null,
-                    'composite_score' => $data['composite'] ?? null,
-                    'computed_at' => now(),
-                ]);
-            }
-        } catch (\Exception $e) {
-            \Log::warning("Outcome computation failed for patient {$patientId}: {$e->getMessage()}");
+        } catch (ConnectionException) {
+            throw new UnexpectedValueException('Outcome computation unavailable.');
         }
 
-        return $trajectory->fresh();
+        $data = $response->json();
+        if (! $response->successful() || ! is_array($data) || ($data['patient_id'] ?? null) !== $patientId
+            || ($data['calculation_version'] ?? null) !== OutcomeTrajectory::CALCULATION_VERSION) {
+            throw new UnexpectedValueException('Cannot verify outcome calculation.');
+        }
+        $scores = [];
+        foreach (['tumor_response', 'treatment_tolerance', 'lab_trajectory', 'disease_stability', 'care_intensity', 'composite'] as $field) {
+            $score = $data[$field] ?? null;
+            if (! array_key_exists($field, $data) || ($score !== null
+                && ((! is_int($score) && ! is_float($score)) || ! is_finite($score) || $score < 0 || $score > 1))) {
+                throw new UnexpectedValueException('Invalid outcome calculation.');
+            }
+            $scores[$field.'_score'] = $score;
+        }
+        $hasComponents = array_filter(array_slice($scores, 0, 5), fn ($score) => $score !== null) !== [];
+        if (! $hasComponents || $scores['composite_score'] === null) {
+            throw new UnexpectedValueException('Insufficient outcome data.');
+        }
+
+        return OutcomeTrajectory::updateOrCreate(['patient_id' => $patientId], $scores + [
+            'calculation_version' => OutcomeTrajectory::CALCULATION_VERSION,
+            'computed_at' => now(),
+        ]);
     }
 
     /**
@@ -53,12 +58,7 @@ class OutcomeService
      */
     public function saveAssessment(int $patientId, int $assessedBy, array $data): OutcomeTrajectory
     {
-        $trajectory = OutcomeTrajectory::firstOrCreate(
-            ['patient_id' => $patientId],
-            ['computed_at' => now()]
-        );
-
-        $trajectory->update([
+        return OutcomeTrajectory::updateOrCreate(['patient_id' => $patientId], [
             'clinician_rating' => $data['clinician_rating'],
             'clinician_factors' => $data['clinician_factors'] ?? null,
             'decision_tags' => $data['decision_tags'] ?? null,
@@ -67,7 +67,6 @@ class OutcomeService
             'assessed_at' => now(),
         ]);
 
-        return $trajectory->fresh();
     }
 
     /**
@@ -84,9 +83,10 @@ class OutcomeService
         return [
             'patient_id' => $patientId,
             'computed' => [
-                'composite_score' => $trajectory->composite_score,
+                'composite_score' => $trajectory->currentComposite(),
+                'calculation_version' => $trajectory->currentCalculation() ? $trajectory->calculation_version : null,
                 'sub_scores' => $trajectory->sub_scores,
-                'computed_at' => $trajectory->computed_at,
+                'computed_at' => $trajectory->currentCalculation() ? $trajectory->computed_at : null,
             ],
             'assessment' => $trajectory->clinician_rating ? [
                 'rating' => $trajectory->clinician_rating,

@@ -106,8 +106,8 @@ export function PatientBriefing({ patientId, profile, onNavigate }: PatientBrief
       {/* Top-left: Active Problems */}
       <QuadrantCard>
         <ActiveProblemsList
-          conditions={profile.conditions}
-          medications={profile.medications}
+          conditions={profile.conditions ?? []}
+          medications={profile.medications ?? []}
           onNavigate={onNavigate}
         />
       </QuadrantCard>

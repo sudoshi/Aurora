@@ -45,9 +45,9 @@
         "study_uid": "1.2.840.GC-PDAC-01.1",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-02-10", "description": "Baseline CT abdomen pelvis with contrast"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-10"},
-          {"measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-10"},
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-10"}
+          {"source_id": "1.2.840.GC-PDAC-01.1.M1", "measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-02-10"},
+          {"source_id": "1.2.840.GC-PDAC-01.1.M2", "measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-02-10"},
+          {"source_id": "1.2.840.GC-PDAC-01.1.M3", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-02-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-01.S1", "algorithm": "manual", "label": "pancreatic_mass", "volume_mm3": 32000.0},
@@ -59,9 +59,9 @@
         "study_uid": "1.2.840.GC-PDAC-01.2",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-06-05", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-05"},
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-05"},
-          {"measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-05"}
+          {"source_id": "1.2.840.GC-PDAC-01.2.M1", "measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-06-05"},
+          {"source_id": "1.2.840.GC-PDAC-01.2.M2", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-06-05"},
+          {"source_id": "1.2.840.GC-PDAC-01.2.M3", "measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-06-05"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-01.S4", "algorithm": "AI_v2", "label": "pancreatic_mass", "volume_mm3": 15200.0},
@@ -73,8 +73,8 @@
         "study_uid": "1.2.840.GC-PDAC-01.3",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-10-15", "description": "Second restaging CT on olaparib maintenance"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 22.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-10-15"},
-          {"measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-10-15"}
+          {"source_id": "1.2.840.GC-PDAC-01.3.M1", "measurement_type": "RECIST", "value_numeric": 22.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-10-15"},
+          {"source_id": "1.2.840.GC-PDAC-01.3.M2", "measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-10-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-01.S7", "algorithm": "AI_v2", "label": "pancreatic_mass", "volume_mm3": 9500.0},
@@ -156,8 +156,8 @@
         "study_uid": "1.2.840.GC-PDAC-02.1",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-03-15", "description": "Baseline CT abdomen pelvis"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 38.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-15"},
-          {"measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-03-15"}
+          {"source_id": "1.2.840.GC-PDAC-02.1.M1", "measurement_type": "RECIST", "value_numeric": 38.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-03-15"},
+          {"source_id": "1.2.840.GC-PDAC-02.1.M2", "measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-03-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-02.S1", "algorithm": "manual", "label": "pancreatic_head_mass", "volume_mm3": 28000.0},
@@ -168,7 +168,7 @@
         "study_uid": "1.2.840.GC-PDAC-02.2",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-07-20", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-20"}
+          {"source_id": "1.2.840.GC-PDAC-02.2.M1", "measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-02.S3", "algorithm": "AI_v2", "label": "pancreatic_head_mass", "volume_mm3": 24500.0},
@@ -179,7 +179,7 @@
         "study_uid": "1.2.840.GC-PDAC-02.3",
         "study": {"modality": "MRI", "body_part": "abdomen", "study_date": "2025-07-25", "description": "MRI abdomen for surgical planning assessment"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 34.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-25"}
+          {"source_id": "1.2.840.GC-PDAC-02.3.M1", "measurement_type": "RECIST", "value_numeric": 34.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-07-25"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-02.S5", "algorithm": "AI_v2", "label": "pancreatic_head_mass", "volume_mm3": 23200.0}
@@ -261,8 +261,8 @@
         "study_uid": "1.2.840.GC-PDAC-03.1",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-04-05", "description": "Baseline CT abdomen pelvis"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 50.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-04-05"},
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-04-05"}
+          {"source_id": "1.2.840.GC-PDAC-03.1.M1", "measurement_type": "RECIST", "value_numeric": 50.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-04-05"},
+          {"source_id": "1.2.840.GC-PDAC-03.1.M2", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-04-05"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-03.S1", "algorithm": "manual", "label": "pancreatic_tail_mass", "volume_mm3": 45000.0},
@@ -273,8 +273,8 @@
         "study_uid": "1.2.840.GC-PDAC-03.2",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-08-10", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-10"},
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-08-10"}
+          {"source_id": "1.2.840.GC-PDAC-03.2.M1", "measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-08-10"},
+          {"source_id": "1.2.840.GC-PDAC-03.2.M2", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-08-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-03.S3", "algorithm": "AI_v2", "label": "pancreatic_tail_mass", "volume_mm3": 42000.0},
@@ -285,7 +285,7 @@
         "study_uid": "1.2.840.GC-PDAC-03.3",
         "study": {"modality": "CT", "body_part": "chest", "study_date": "2025-08-12", "description": "Chest CT for pulmonary staging"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-08-12"}
+          {"source_id": "1.2.840.GC-PDAC-03.3.M1", "measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-08-12"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-03.S5", "algorithm": "AI_v2", "label": "lung_surveillance", "volume_mm3": 0.0}
@@ -366,8 +366,8 @@
         "study_uid": "1.2.840.GC-PDAC-04.1",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-02-20", "description": "Baseline CT abdomen pelvis"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 45.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-20"},
-          {"measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-20"}
+          {"source_id": "1.2.840.GC-PDAC-04.1.M1", "measurement_type": "RECIST", "value_numeric": 45.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-02-20"},
+          {"source_id": "1.2.840.GC-PDAC-04.1.M2", "measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-02-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-04.S1", "algorithm": "manual", "label": "pancreatic_mass", "volume_mm3": 38000.0},
@@ -378,8 +378,8 @@
         "study_uid": "1.2.840.GC-PDAC-04.2",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-06-15", "description": "First restaging CT on pembrolizumab"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 30.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-15"},
-          {"measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-15"}
+          {"source_id": "1.2.840.GC-PDAC-04.2.M1", "measurement_type": "RECIST", "value_numeric": 30.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-06-15"},
+          {"source_id": "1.2.840.GC-PDAC-04.2.M2", "measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-06-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-04.S3", "algorithm": "AI_v2", "label": "pancreatic_mass", "volume_mm3": 18500.0},
@@ -390,8 +390,8 @@
         "study_uid": "1.2.840.GC-PDAC-04.3",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-10-20", "description": "Second restaging CT confirming durable PR"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-10-20"},
-          {"measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-10-20"}
+          {"source_id": "1.2.840.GC-PDAC-04.3.M1", "measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-10-20"},
+          {"source_id": "1.2.840.GC-PDAC-04.3.M2", "measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-10-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-04.S5", "algorithm": "AI_v2", "label": "pancreatic_mass", "volume_mm3": 12000.0},
@@ -473,9 +473,9 @@
         "study_uid": "1.2.840.GC-PDAC-05.1",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-02-05", "description": "Baseline CT abdomen pelvis"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 55.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-05"},
-          {"measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-05"},
-          {"measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-05"}
+          {"source_id": "1.2.840.GC-PDAC-05.1.M1", "measurement_type": "RECIST", "value_numeric": 55.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-02-05"},
+          {"source_id": "1.2.840.GC-PDAC-05.1.M2", "measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-02-05"},
+          {"source_id": "1.2.840.GC-PDAC-05.1.M3", "measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-02-05"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-05.S1", "algorithm": "manual", "label": "pancreatic_head_mass", "volume_mm3": 52000.0},
@@ -487,9 +487,9 @@
         "study_uid": "1.2.840.GC-PDAC-05.2",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-05-20", "description": "First restaging CT showing PD"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 65.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-05-20"},
-          {"measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-05-20"},
-          {"measurement_type": "RECIST", "value_numeric": 30.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-05-20"}
+          {"source_id": "1.2.840.GC-PDAC-05.2.M1", "measurement_type": "RECIST", "value_numeric": 65.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-05-20"},
+          {"source_id": "1.2.840.GC-PDAC-05.2.M2", "measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-05-20"},
+          {"source_id": "1.2.840.GC-PDAC-05.2.M3", "measurement_type": "RECIST", "value_numeric": 30.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-05-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-05.S4", "algorithm": "AI_v2", "label": "pancreatic_head_mass", "volume_mm3": 78000.0},
@@ -501,9 +501,9 @@
         "study_uid": "1.2.840.GC-PDAC-05.3",
         "study": {"modality": "CT", "body_part": "abdomen_pelvis", "study_date": "2025-08-15", "description": "Second restaging CT showing continued PD"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 80.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-15"},
-          {"measurement_type": "RECIST", "value_numeric": 60.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-15"},
-          {"measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-15"}
+          {"source_id": "1.2.840.GC-PDAC-05.3.M1", "measurement_type": "RECIST", "value_numeric": 80.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-08-15"},
+          {"source_id": "1.2.840.GC-PDAC-05.3.M2", "measurement_type": "RECIST", "value_numeric": 60.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-08-15"},
+          {"source_id": "1.2.840.GC-PDAC-05.3.M3", "measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-08-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-PDAC-05.S7", "algorithm": "AI_v2", "label": "pancreatic_head_mass", "volume_mm3": 115000.0},

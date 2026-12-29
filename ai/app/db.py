@@ -41,6 +41,11 @@ def get_engine() -> Engine:
             pool_size=5,
             max_overflow=10,
             pool_pre_ping=True,
+            # Fresh Aurora migrations install pgvector in app. Existing
+            # installations may have the extension in public instead.
+            connect_args={"options": "-csearch_path=app,public"}
+            if settings.database_url.startswith("postgresql")
+            else {},
         )
     return _engine
 
@@ -90,13 +95,13 @@ def search_nearest(
                 SELECT
                     ce.concept_id,
                     ce.concept_name,
-                    1 - (ce.embedding <=> :embedding::vector) as similarity,
+                    1 - (ce.embedding <=> CAST(:embedding AS vector)) as similarity,
                     c.domain_id,
                     c.vocabulary_id,
                     c.standard_concept
                 FROM vocab.concept_embeddings ce
                 JOIN vocab.concepts c ON c.concept_id = ce.concept_id
-                ORDER BY ce.embedding <=> :embedding::vector
+                ORDER BY ce.embedding <=> CAST(:embedding AS vector)
                 LIMIT :top_k
             """),
             {"embedding": embedding_str, "top_k": top_k},

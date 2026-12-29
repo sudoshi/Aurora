@@ -1,0 +1,14 @@
+# Opt-in imaging viewer. Not part of any default stack; add it explicitly:
+#   docker compose -f docker-compose.yml -f docker-compose.imaging.yml up -d
+# Read docs/deployment/imaging-viewer.md first.
+services:
+  nginx:
+    environment:
+      ORTHANC_PROXY_AUTH: "${ORTHANC_PROXY_AUTH:?set a read-only Orthanc credential}"
+      ORTHANC_PROXY_UPSTREAM: "${ORTHANC_PROXY_UPSTREAM:?set the Orthanc origin, no trailing slash}"
+      NGINX_ENVSUBST_FILTER: "^ORTHANC_PROXY_(AUTH|UPSTREAM)$$"
+    volumes:
+      - ./docker/nginx/imaging:/etc/nginx/templates/imaging:ro
+  php:
+    environment:
+      IMAGING_VIEWER_ENABLED: "true"

@@ -15,7 +15,7 @@ import logging
 import os
 import re
 from pathlib import Path
-from typing import Any, AsyncGenerator
+from typing import Any, AsyncGenerator, Literal
 
 import httpx
 from fastapi import APIRouter, HTTPException
@@ -23,31 +23,14 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, model_validator
 
 from app.config import settings
+from app.models.decision_support import (
+    AI_STATUS_OK,
+    LLM_ADVISORY_DISCLAIMER,
+    LLM_ADVISORY_GRADE,
+)
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
-
-
-# ── Session-scoped working memory (in-memory, cleared on service restart) ────
-
-_session_state: dict[int, dict] = {}
-_SESSION_MAX_SIZE = 1000
-
-
-def _get_session(conversation_id: int | None) -> dict:
-    """Get or create session state for a conversation."""
-    if conversation_id is None:
-        return {"topics": [], "turn": 0}
-    if conversation_id not in _session_state:
-        # Evict oldest entry if at capacity
-        if len(_session_state) >= _SESSION_MAX_SIZE:
-            oldest_key = next(iter(_session_state))
-            del _session_state[oldest_key]
-        _session_state[conversation_id] = {
-            "topics": [],
-            "turn": 0,
-        }
-    return _session_state[conversation_id]
 
 
 # ── Pydantic models ──────────────────────────────────────────────────────────
@@ -101,8 +84,8 @@ class AnalyzeResponse(BaseModel):
 
 
 class ChatMessage(BaseModel):
-    role: str  # 'user' | 'assistant'
-    content: str
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=32000)
 
 
 class ResearchProfile(BaseModel):
@@ -155,7 +138,9 @@ class UserProfile(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=4000)
     page_context: str = Field(
-        default="general", description="UI page context for Abby to tailor responses"
+        default="general",
+        max_length=64,
+        description="UI page context for Abby to tailor responses",
     )
     page_data: dict[str, Any] = Field(
         default_factory=dict,
@@ -172,12 +157,15 @@ class ChatRequest(BaseModel):
         default=None, description="Current user ID for personalized conversation memory"
     )
     conversation_id: int | None = Field(
-        default=None, description="Conversation ID for session memory tracking"
+        default=None, description="Conversation ID in the Laravel history store"
     )
 
 
 class ChatResponse(BaseModel):
     reply: str
+    ai_status: str = AI_STATUS_OK
+    evidence_grade: str = LLM_ADVISORY_GRADE
+    disclaimer: str = LLM_ADVISORY_DISCLAIMER
     suggestions: list[str] = []  # quick-action prompts the UI can surface as chips
     routing: dict = {}
     confidence: str = ""
@@ -323,27 +311,37 @@ CONTEXT_HELP_KEYS: dict[str, list[str]] = {
     "quality_metrics": ["quality-metrics"],
     "administration": ["admin", "admin.users", "admin.roles"],
     "dashboard": ["dashboard"],
+    "cases": ["case-list"],
+    "case_detail": ["case-review"],
+    "patient_profiles": ["patient-profile"],
+    "sessions": ["mdr"],
+    "decisions": ["decisions"],
+    "genomics": ["genomics"],
+    "rare_disease": ["rare-disease"],
+    "reanalysis": ["reanalysis"],
+    "copilot": ["copilot"],
+    "commons": ["commons"],
+    "commons_ask_abby": ["commons"],
+    "settings": ["settings"],
+    "general": ["general"],
 }
 
 HELP_CONTENT: dict[str, dict[str, Any]] = {}
 
 
 def _load_help_files() -> None:
-    """Load help JSON files from the backend resources directory."""
-    help_dir = Path(os.environ.get("HELP_DIR", "/var/www/html/resources/help"))
-    if not help_dir.exists():
-        # Try relative path for local development
-        alt_dir = (
-            Path(__file__).parent.parent.parent.parent
-            / "backend"
-            / "resources"
-            / "help"
+    """Bundled navigation help, with optional site-provided overrides."""
+    HELP_CONTENT.update(
+        json.loads(
+            (Path(__file__).parent.parent / "help.json").read_text(encoding="utf-8")
         )
-        if alt_dir.exists():
-            help_dir = alt_dir
-        else:
-            logger.warning("Help directory not found: %s", help_dir)
+    )
+    help_dir = Path(os.environ.get("HELP_DIR", "/var/www/html/resources/help"))
+    if not help_dir.is_dir():
+        local = Path(__file__).resolve().parents[3] / "backend" / "resources" / "help"
+        if not local.is_dir():
             return
+        help_dir = local
 
     for f in help_dir.glob("*.json"):
         try:
@@ -422,7 +420,10 @@ async def call_ollama(
                 )
                 resp.raise_for_status()
                 data = resp.json()
-                return data["message"]["content"]  # type: ignore[no-any-return]
+                content = data["message"]["content"]
+                if not isinstance(content, str) or not content.strip():
+                    raise ValueError("Missing model response")
+                return content
         except httpx.TimeoutException:
             if attempt < max_retries:
                 logger.warning(
@@ -440,10 +441,10 @@ async def call_ollama(
                     "Ollama returned 500 on attempt %d, retrying...", attempt + 1
                 )
                 continue
-            raise HTTPException(status_code=503, detail=f"LLM service error: {e}")
+            raise HTTPException(status_code=503, detail="LLM service error.")
         except Exception as e:
             logger.error("Ollama call failed: %s", e)
-            raise HTTPException(status_code=503, detail=f"LLM service unavailable: {e}")
+            raise HTTPException(status_code=503, detail="LLM service unavailable.")
 
     raise HTTPException(
         status_code=503, detail="LLM service unavailable: all retries exhausted"
@@ -649,8 +650,11 @@ def _extract_suggestions(raw: str) -> tuple[str, list[str]]:
         reply = parts[0].strip()
         try:
             suggestions = json.loads(parts[1].strip())
-            if not isinstance(suggestions, list):
-                suggestions = []
+            suggestions = (
+                [item for item in suggestions if isinstance(item, str) and item.strip()]
+                if isinstance(suggestions, list)
+                else []
+            )
         except (json.JSONDecodeError, IndexError):
             suggestions = []
         return reply, suggestions[:3]
@@ -687,75 +691,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
     """
     system_prompt = _build_chat_system_prompt(request)
 
-    # Working memory: track topic and update turn counter
-    session = _get_session(request.conversation_id)
-    session["turn"] += 1
-
-    # Track topic from the message
-    msg_lower = request.message.lower()
-    topic = request.message[:80]
-
-    # Simple domain keyword detection for topic tracking
-    domain_keywords = {
-        "oncology": ["cancer", "tumor", "neoplasm", "metastasis", "staging", "chemo"],
-        "cardiology": ["heart", "cardiac", "ecg", "arrhythmia", "hypertension", "mi"],
-        "pulmonology": [
-            "lung",
-            "respiratory",
-            "copd",
-            "asthma",
-            "pneumonia",
-            "ventilat",
-        ],
-        "nephrology": [
-            "kidney",
-            "renal",
-            "dialysis",
-            "creatinine",
-            "gfr",
-            "proteinuria",
-        ],
-        "neurology": ["brain", "neuro", "stroke", "seizure", "neuropathy", "dementia"],
-        "endocrinology": [
-            "diabetes",
-            "thyroid",
-            "insulin",
-            "hba1c",
-            "adrenal",
-            "pituitary",
-        ],
-        "gastroenterology": ["liver", "gi", "gastro", "hepat", "pancrea", "bowel"],
-        "hematology": [
-            "blood",
-            "anemia",
-            "coagulation",
-            "platelet",
-            "leukemia",
-            "lymphoma",
-        ],
-        "infectious_disease": [
-            "infection",
-            "sepsis",
-            "antibiotic",
-            "viral",
-            "bacterial",
-            "fungal",
-        ],
-    }
-
-    detected_topics = [
-        domain
-        for domain, keywords in domain_keywords.items()
-        if any(kw in msg_lower for kw in keywords)
-    ]
-    if detected_topics:
-        topic = detected_topics[0]
-
-    # Keep last 10 topics in session
-    session["topics"].append(topic)
-    if len(session["topics"]) > 10:
-        session["topics"] = session["topics"][-10:]
-
+    # History comes from the authenticated Laravel conversation store.
     # Local path: MedGemma via Ollama
     raw = await call_ollama(
         system_prompt=system_prompt,
@@ -765,17 +701,17 @@ async def chat(request: ChatRequest) -> ChatResponse:
     )
     reply, suggestions = _extract_suggestions(raw)
 
-    confidence = "medium"
+    if not reply.strip():
+        raise HTTPException(status_code=503, detail="Abby returned no content.")
 
     return ChatResponse(
         reply=reply,
         suggestions=suggestions,
         routing={
-            "model": "local",
+            "model": settings.ollama_model,
             "reason": "default",
             "stage": 0,
         },
-        confidence=confidence,
         sources=[],
     )
 

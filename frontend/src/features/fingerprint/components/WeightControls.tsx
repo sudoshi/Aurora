@@ -134,6 +134,7 @@ export function WeightControls({ weights, onChange, className }: WeightControlsP
             <span className="text-xs text-[#7A8298] w-20 shrink-0">{label}</span>
             <input
               type="range"
+              aria-label={`${label} similarity weight`}
               min={0}
               max={100}
               value={Math.round(weights[key] * 100)}

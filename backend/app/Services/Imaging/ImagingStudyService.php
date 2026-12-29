@@ -4,8 +4,11 @@ namespace App\Services\Imaging;
 
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\ImagingFeature;
+use App\Models\Clinical\ImagingMeasurement;
 use App\Models\Clinical\ImagingSeries;
 use App\Models\Clinical\ImagingStudy;
+use App\Services\AiServiceClient;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -27,7 +30,7 @@ class ImagingStudyService
     {
         $totalStudies = ImagingStudy::count();
         $totalPatients = ImagingStudy::distinct()->count('patient_id');
-        $totalMeasurements = \App\Models\Clinical\ImagingMeasurement::count();
+        $totalMeasurements = ImagingMeasurement::count();
         $totalFeatures = ImagingFeature::count();
 
         $modalityCounts = ImagingStudy::select('modality', DB::raw('count(*) as count'))
@@ -252,59 +255,87 @@ class ImagingStudyService
         $aiBaseUrl = rtrim((string) config('services.ai.base_url', 'http://localhost:8100'), '/');
 
         try {
-            $response = Http::timeout(120)
+            $response = AiServiceClient::request()->timeout(120)
                 ->acceptJson()
                 ->post($aiBaseUrl.'/api/ai/imaging/extract-features', [
                     'study_id' => $study->id,
                 ]);
 
-            if ($response->failed()) {
-                return ['ok' => false, 'status' => 502, 'message' => 'AI feature extraction failed', 'extra' => ['status' => $response->status()]];
+            if ($response->status() === 422) {
+                return ['ok' => false, 'status' => 422, 'message' => 'No features could be extracted from the recorded measurements.'];
+            }
+            if (! $response->successful()) {
+                return ['ok' => false, 'status' => 503, 'message' => 'Feature extraction is unavailable.'];
             }
 
             $features = $response->json('features');
-
-            if (! is_array($features)) {
-                return ['ok' => false, 'status' => 502, 'message' => 'AI feature extraction returned an invalid payload'];
+            if (! is_array($features) || ! array_is_list($features)
+                || $response->json('study_id') !== $study->id
+                || $response->json('data_source') !== 'ai_generated'
+                || $response->json('verified') !== false
+                || $response->json('feature_count') !== count($features)) {
+                return ['ok' => false, 'status' => 502, 'message' => 'Feature extraction returned invalid provenance.'];
+            }
+            if ($features === []) {
+                return ['ok' => false, 'status' => 422, 'message' => 'No imaging features were extracted.'];
+            }
+            $validator = validator(['features' => $features], [
+                'features' => ['array', 'max:100'],
+                'features.*.feature_name' => ['required', 'string', 'max:255', 'not_in:No measurements available'],
+                'features.*.category' => ['required', 'string', 'max:50'],
+                'features.*.value' => ['required', 'string', 'max:10000'],
+                'features.*.confidence' => ['required', 'numeric', 'between:0,1'],
+            ]);
+            if ($validator->fails()) {
+                return ['ok' => false, 'status' => 502, 'message' => 'Feature extraction returned invalid data.'];
             }
 
-            ImagingFeature::where('imaging_study_id', $study->id)
-                ->where('source_type', 'ai_feature_extraction')
-                ->delete();
+            // A failed or empty extraction must preserve the previous results.
+            $created = DB::transaction(function () use ($study, $features) {
+                ImagingStudy::whereKey($study->id)->lockForUpdate()->firstOrFail();
+                ImagingFeature::where('imaging_study_id', $study->id)
+                    ->where('source_type', 'ai_feature_extraction')
+                    ->where('requires_review', true)
+                    ->delete();
 
-            $created = collect($features)
-                ->filter(fn (mixed $feature) => is_array($feature))
-                ->reject(fn (array $feature) => ($feature['confidence'] ?? null) === 0.0
-                    && ($feature['feature_name'] ?? '') === 'No measurements available')
-                ->map(function (array $feature) use ($study) {
+                return collect($features)->map(function (array $feature) use ($study) {
                     return ImagingFeature::create([
                         'imaging_study_id' => $study->id,
                         'patient_id' => $study->patient_id,
-                        'feature_type' => (string) ($feature['category'] ?? 'other'),
+                        'feature_type' => $feature['category'],
                         'algorithm_name' => 'aurora-ai-nlp',
-                        'feature_name' => (string) ($feature['feature_name'] ?? 'Imaging feature'),
-                        'feature_source_value' => isset($feature['value']) ? (string) $feature['value'] : null,
-                        'value_text' => isset($feature['value']) ? (string) $feature['value'] : null,
+                        'feature_name' => $feature['feature_name'],
+                        'feature_source_value' => $feature['value'],
+                        'value_text' => $feature['value'],
                         'body_site' => $study->body_part,
-                        'confidence' => is_numeric($feature['confidence'] ?? null) ? (float) $feature['confidence'] : null,
+                        'confidence' => (float) $feature['confidence'],
                         'requires_review' => true,
                         'source_type' => 'ai_feature_extraction',
                         'source_id' => 'ai-feature:'.$study->id.':'.md5(json_encode($feature)),
                         'metadata' => [
                             'study_uid' => $study->study_uid,
+                            'data_source' => 'ai_generated',
+                            'verified' => false,
                         ],
                     ]);
-                })
-                ->values();
+                })->values();
+            });
 
             return ['ok' => true, 'data' => [
                 'extracted' => $created->count(),
                 'mapped' => $created->count(),
                 'errors' => 0,
+                'requires_review' => true,
+                'data_source' => 'ai_generated',
+                'verified' => false,
                 'features' => $created->map(fn (ImagingFeature $feature) => $this->formatter->formatFeature($feature))->values(),
-            ], 'message' => $created->isEmpty() ? 'No imaging features extracted' : 'Imaging features extracted'];
+            ], 'message' => 'Imaging features extracted'];
+        } catch (ConnectionException) {
+            return ['ok' => false, 'status' => 503, 'message' => 'Feature extraction is unavailable.'];
         } catch (\Throwable $e) {
-            return ['ok' => false, 'status' => 502, 'message' => 'Unable to extract imaging features', 'detail' => $e->getMessage()];
+            report($e);
+
+            return ['ok' => false, 'status' => 502, 'message' => 'Unable to save extracted features.'];
         }
     }
 

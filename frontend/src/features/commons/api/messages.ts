@@ -8,12 +8,12 @@ import { MESSAGES_KEY } from "./keys";
 // API functions
 // ---------------------------------------------------------------------------
 
-async function fetchMessages(slug: string, before?: number): Promise<Message[]> {
+export async function fetchMessages(slug: string, before?: number): Promise<Message[]> {
   const params = new URLSearchParams();
   if (before !== undefined) params.set("before", String(before));
   params.set("limit", "50");
   const { data } = await apiClient.get<{ data: Message[] }>(
-    `/api/commons/channels/${slug}/messages?${params.toString()}`,
+    `/commons/channels/${slug}/messages?${params.toString()}`,
   );
   return data.data;
 }
@@ -25,7 +25,7 @@ async function sendMessage(
   references?: { type: string; id: number; name: string }[],
 ): Promise<Message> {
   const { data } = await apiClient.post<{ data: Message }>(
-    `/api/commons/channels/${slug}/messages`,
+    `/commons/channels/${slug}/messages`,
     { body, parent_id: parentId ?? null, references: references ?? [] },
   );
   return data.data;
@@ -33,21 +33,53 @@ async function sendMessage(
 
 async function updateMessage(id: number, body: string): Promise<Message> {
   const { data } = await apiClient.patch<{ data: Message }>(
-    `/api/commons/messages/${id}`,
+    `/commons/messages/${id}`,
     { body },
   );
   return data.data;
 }
 
 async function deleteMessage(id: number): Promise<void> {
-  await apiClient.delete(`/api/commons/messages/${id}`);
+  await apiClient.delete(`/commons/messages/${id}`);
 }
 
-async function fetchReplies(slug: string, messageId: number): Promise<Message[]> {
-  const { data } = await apiClient.get<{ data: Message[] }>(
-    `/api/commons/channels/${slug}/messages/${messageId}/replies`,
-  );
-  return data.data;
+export interface RepliesPage {
+  data: Message[];
+  meta: {
+    has_more: boolean;
+    next_before_id: number | null;
+  };
+}
+
+export async function fetchReplies(
+  slug: string,
+  messageId: number,
+  beforeId?: number,
+): Promise<RepliesPage> {
+  const params = new URLSearchParams();
+  if (beforeId != null) {
+    params.set("before_id", String(beforeId));
+  }
+  const qs = params.toString();
+  const url = `/commons/channels/${slug}/messages/${messageId}/replies${qs ? `?${qs}` : ""}`;
+  const { data } = await apiClient.get<{
+    data?: Message[];
+    meta?: {
+      has_more?: boolean;
+      next_before_id?: number | null;
+    };
+  }>(url);
+
+  return {
+    data: Array.isArray(data?.data) ? data.data : [],
+    meta: {
+      has_more: Boolean(data?.meta?.has_more),
+      next_before_id:
+        typeof data?.meta?.next_before_id === "number"
+          ? data.meta.next_before_id
+          : null,
+    },
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -70,10 +102,15 @@ export function useMessages(slug: string) {
 }
 
 export function useReplies(slug: string, messageId: number | null) {
+  const status = useRealtimeStatus();
+  const live = status === "connected";
+
   return useQuery({
     queryKey: [MESSAGES_KEY, slug, "replies", messageId],
     queryFn: () => fetchReplies(slug, messageId!),
     enabled: !!slug && messageId !== null,
+    refetchInterval: live ? false : 8000,
+    refetchIntervalInBackground: false,
   });
 }
 
@@ -93,6 +130,11 @@ export function useSendMessage() {
     }) => sendMessage(slug, body, parentId, references),
     onSuccess: (_data, variables) => {
       void qc.invalidateQueries({ queryKey: [MESSAGES_KEY, variables.slug] });
+      if (variables.parentId != null) {
+        void qc.invalidateQueries({
+          queryKey: [MESSAGES_KEY, variables.slug, "replies", variables.parentId],
+        });
+      }
     },
   });
 }
@@ -111,7 +153,11 @@ export function useUpdateMessage() {
 }
 
 export function useDeleteMessage() {
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => deleteMessage(id),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: [MESSAGES_KEY] });
+    },
   });
 }

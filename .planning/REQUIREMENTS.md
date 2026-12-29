@@ -1,4 +1,8 @@
-# Requirements: Aurora Stabilization & Verification
+# Aurora acceptance requirements
+
+For the active candidate use the [synthetic beta gates](../docs/BETA-READINESS.md), [application checklist](comprehensive-app-completion-todo.md) and [GA register](GA-READINESS-PLAN.md). The following March criteria and route examples describe the original stabilization milestone. Current authentication paths, runner commands and contracts are in [the API guide](../docs/api/openapi.md) and [contributor guide](../CONTRIBUTING.md). Public registration is disabled in the synthetic edition.
+
+## Historical stabilization requirements
 
 **Defined:** 2026-03-25
 **Core Value:** Every existing feature works end-to-end with automated tests proving it

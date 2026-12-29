@@ -1,7 +1,7 @@
 import apiClient from "@/lib/api-client";
 import type { NotificationPreferences } from "../types/notifications";
 
-const BASE = "/api/user/notification-preferences";
+const BASE = "/user/notification-preferences";
 
 export async function getNotificationPreferences(): Promise<NotificationPreferences> {
   const { data } = await apiClient.get<NotificationPreferences>(BASE);

@@ -1,10 +1,11 @@
 import { defineConfig } from "@playwright/test";
 import path from "path";
 
-const authFile = path.join(__dirname, ".auth", "admin.json");
+const authFile = process.env.E2E_AUTH_FILE || path.join(__dirname, ".auth", "admin.json");
 
 export default defineConfig({
   testDir: "./tests",
+  outputDir: process.env.E2E_OUTPUT_DIR || "test-results",
   fullyParallel: false,
   retries: 1,
   workers: 1,
@@ -13,7 +14,7 @@ export default defineConfig({
     timeout: 10_000,
   },
   use: {
-    baseURL: process.env.BASE_URL || "https://aurora.acumenus.net",
+    baseURL: process.env.BASE_URL || "http://127.0.0.1:8185",
     screenshot: "only-on-failure",
     trace: "on-first-retry",
     actionTimeout: 10_000,

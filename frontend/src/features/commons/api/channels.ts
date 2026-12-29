@@ -8,13 +8,13 @@ import { CHANNELS_KEY } from "./keys";
 // ---------------------------------------------------------------------------
 
 async function fetchChannels(): Promise<Channel[]> {
-  const { data } = await apiClient.get<{ data: Channel[] }>("/api/commons/channels");
+  const { data } = await apiClient.get<{ data: Channel[] }>("/commons/channels");
   return data.data;
 }
 
 async function createChannel(payload: CreateChannelPayload): Promise<Channel> {
   const { data } = await apiClient.post<{ data: Channel }>(
-    "/api/commons/channels",
+    "/commons/channels",
     payload,
   );
   return data.data;
@@ -22,13 +22,13 @@ async function createChannel(payload: CreateChannelPayload): Promise<Channel> {
 
 async function fetchChannel(slug: string): Promise<Channel> {
   const { data } = await apiClient.get<{ data: Channel }>(
-    `/api/commons/channels/${slug}`,
+    `/commons/channels/${slug}`,
   );
   return data.data;
 }
 
 async function markChannelRead(slug: string): Promise<void> {
-  await apiClient.post(`/api/commons/channels/${slug}/read`);
+  await apiClient.post(`/commons/channels/${slug}/read`);
 }
 
 async function updateChannel(
@@ -36,7 +36,7 @@ async function updateChannel(
   payload: { name?: string; description?: string },
 ): Promise<Channel> {
   const { data } = await apiClient.patch<{ data: Channel }>(
-    `/api/commons/channels/${slug}`,
+    `/commons/channels/${slug}`,
     payload,
   );
   return data.data;

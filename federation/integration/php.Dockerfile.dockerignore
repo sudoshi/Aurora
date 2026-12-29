@@ -1,0 +1,10 @@
+# Allow-list: a developer's .env, vendor or storage must never enter the image.
+*
+!backend
+!federation/integration/seed.php
+backend/.env*
+backend/vendor
+backend/node_modules
+backend/storage
+backend/bootstrap/cache
+backend/public

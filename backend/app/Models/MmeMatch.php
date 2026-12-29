@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\MmeMatchFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +15,7 @@ class MmeMatch extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\MmeMatchFactory::new();
+        return MmeMatchFactory::new();
     }
 
     protected $fillable = [

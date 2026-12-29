@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
+      '@': resolve(import.meta.dirname, 'src'),
     },
   },
   server: {
@@ -21,7 +21,62 @@ export default defineConfig({
     outDir: 'dist',
     manifest: true,
     rollupOptions: {
-      input: resolve(__dirname, 'index.html'),
+      input: resolve(import.meta.dirname, 'index.html'),
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (
+            id.includes('/react/') ||
+            id.includes('/react-dom/') ||
+            id.includes('/react-router') ||
+            id.includes('/scheduler/')
+          ) {
+            return 'vendor-react';
+          }
+          if (id.includes('/@tanstack/')) {
+            return 'vendor-query';
+          }
+          if (
+            id.includes('/recharts/') ||
+            id.includes('/d3-') ||
+            id.includes('/victory-vendor/') ||
+            id.includes('/es-toolkit/')
+          ) {
+            return 'vendor-charts';
+          }
+          if (
+            id.includes('/react-markdown/') ||
+            id.includes('/remark-') ||
+            id.includes('/rehype-') ||
+            id.includes('/micromark') ||
+            id.includes('/mdast-') ||
+            id.includes('/hast-') ||
+            id.includes('/unist-') ||
+            id.includes('/unified/') ||
+            id.includes('/vfile')
+          ) {
+            return 'vendor-markdown';
+          }
+          if (
+            id.includes('/framer-motion/') ||
+            id.includes('/motion-dom/') ||
+            id.includes('/motion-utils/')
+          ) {
+            return 'vendor-motion';
+          }
+          if (id.includes('/laravel-echo/') || id.includes('/pusher-js/')) {
+            return 'vendor-realtime';
+          }
+          if (
+            id.includes('/axios/') ||
+            id.includes('/zustand/') ||
+            id.includes('/zod/')
+          ) {
+            return 'vendor-core';
+          }
+          return undefined;
+        },
+      },
     },
   },
   test: {

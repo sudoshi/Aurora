@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { isSyntheticBeta } from "@/lib/syntheticBeta";
 import { useCreateUser, useUpdateUser } from "../hooks/useAdminUsers";
 import type { User, Role } from "../api/adminApi";
 
@@ -9,14 +10,33 @@ interface Props {
   onClose: () => void;
 }
 
+function extractAdminError(err: unknown): string {
+  const maybe = err as {
+    response?: {
+      data?: {
+        message?: string;
+        errors?: Record<string, string[]>;
+      };
+    };
+    message?: string;
+  };
+  const fieldErrors = maybe.response?.data?.errors;
+  if (fieldErrors) {
+    const first = Object.values(fieldErrors).flat()[0];
+    if (first) return first;
+  }
+  return maybe.response?.data?.message ?? maybe.message ?? "An error occurred.";
+}
+
 export function UserModal({ user, roles, onClose }: Props) {
   const isEdit = user !== null;
+  const syntheticBeta = isSyntheticBeta();
   const createUser = useCreateUser();
   const updateUser = useUpdateUser();
 
   // Normalize roles to string[] defensively (handles both string[] and object[])
   const initialRoles = (user?.roles ?? []).map((r) =>
-    typeof r === "string" ? r : (r as { name: string }).name,
+    typeof r === "string" ? r : r.name,
   );
 
   const [form, setForm] = useState({
@@ -31,42 +51,64 @@ export function UserModal({ user, roles, onClose }: Props) {
     setForm((f) => ({ ...f, [field]: value }));
 
   const toggleRole = (roleName: string) =>
-    set("roles", form.roles.includes(roleName)
-      ? form.roles.filter((r) => r !== roleName)
-      : [...form.roles, roleName]);
+    set(
+      "roles",
+      form.roles.includes(roleName)
+        ? form.roles.filter((r) => r !== roleName)
+        : [...form.roles, roleName],
+    );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    const payload = {
-      name: form.name,
-      email: form.email,
-      roles: form.roles,
-      ...(form.password ? { password: form.password } : {}),
-    };
-
     const opts = {
       onSuccess: onClose,
       onError: (err: unknown) => {
-        const msg = (err as { response?: { data?: { message?: string } } })
-          ?.response?.data?.message ?? "An error occurred.";
-        setError(msg);
+        setError(extractAdminError(err));
       },
     };
 
     if (isEdit) {
-      updateUser.mutate({ id: user.id, data: payload }, opts);
+      updateUser.mutate(
+        {
+          id: user.id,
+          data: {
+            name: form.name,
+            email: form.email,
+            roles: form.roles,
+            ...(form.password ? { password: form.password } : {}),
+          },
+        },
+        opts,
+      );
     } else {
-      if (!form.password) { setError("Password is required."); return; }
-      createUser.mutate(payload as Parameters<typeof createUser.mutate>[0], opts);
+      if (!form.password) {
+        setError("Password is required.");
+        return;
+      }
+      createUser.mutate(
+        {
+          name: form.name,
+          email: form.email,
+          password: form.password,
+          send_temp_password: false,
+          roles: form.roles,
+        },
+        opts,
+      );
     }
   };
 
   const isPending = createUser.isPending || updateUser.isPending;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-user-modal-title"
+    >
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -77,43 +119,58 @@ export function UserModal({ user, roles, onClose }: Props) {
       <div className="relative z-10 w-full max-w-lg rounded-xl border border-[#1C1C48] bg-[#16163A] shadow-xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#1C1C48] px-6 py-4">
-          <h2 className="text-base font-semibold text-[#E8ECF4]">
+          <h2 id="admin-user-modal-title" className="text-base font-semibold text-[#E8ECF4]">
             {isEdit ? "Edit User" : "New User"}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-[#4A5068] transition-colors hover:bg-[#222256] hover:text-[#7A8298]"
+            aria-label="Close user modal"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[#222256] hover:text-[#7A8298]"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
         {/* Body */}
-        <form onSubmit={handleSubmit} className="space-y-5 px-6 py-5">
+        <form id="admin-user-form" onSubmit={handleSubmit} className="space-y-5 px-6 py-5">
           {error && (
-            <div className="rounded-lg border border-[#00D68F]/30 bg-[#00D68F]/10 px-3 py-2 text-sm text-[#F0607A]">
+            <div
+              role="alert"
+              className="rounded-lg border border-[var(--critical-border)] bg-[var(--critical-bg)] px-3 py-2 text-sm text-[var(--critical-light)]"
+            >
               {error}
+            </div>
+          )}
+
+          {syntheticBeta && (
+            <div
+              role="note"
+              className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+            >
+              {isEdit
+                ? "Synthetic beta cannot send email. Any password update is assigned directly by the operator and shared out of band."
+                : "Synthetic beta cannot send email. The operator assigns the initial password directly and shares it out of band; the new user must change this password on first login."}
             </div>
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
             {/* Name */}
             <label className="block">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5068]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Full Name
               </span>
               <input
                 required
                 value={form.name}
                 onChange={(e) => set("name", e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
+                className="mt-1.5 w-full rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
               />
             </label>
 
             {/* Email */}
             <label className="block">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5068]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Email
               </span>
               <input
@@ -121,17 +178,17 @@ export function UserModal({ user, roles, onClose }: Props) {
                 required
                 value={form.email}
                 onChange={(e) => set("email", e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] font-['IBM_Plex_Mono',monospace] placeholder:text-[#4A5068] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
+                className="mt-1.5 w-full rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] font-['IBM_Plex_Mono',monospace] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
               />
             </label>
           </div>
 
           {/* Password */}
           <label className="block">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5068]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Password{" "}
               {isEdit && (
-                <span className="normal-case font-normal text-[#2A2A60]">
+                <span className="normal-case font-normal text-[#7A8298]">
                   (leave blank to keep current)
                 </span>
               )}
@@ -142,13 +199,13 @@ export function UserModal({ user, roles, onClose }: Props) {
               placeholder={isEdit ? "--------" : "Min 8 chars, mixed case + number"}
               value={form.password}
               onChange={(e) => set("password", e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[#4A5068] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
+              className="mt-1.5 w-full rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
             />
           </label>
 
           {/* Roles */}
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5068]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Roles
             </span>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -193,12 +250,9 @@ export function UserModal({ user, roles, onClose }: Props) {
             Cancel
           </button>
           <button
-            type="button"
+            type="submit"
+            form="admin-user-form"
             disabled={isPending}
-            onClick={() => {
-              const fakeEvent = { preventDefault: () => {} } as React.FormEvent;
-              handleSubmit(fakeEvent);
-            }}
             className="rounded-lg bg-[#2DD4BF] px-4 py-2 text-sm font-semibold text-[#0A0A18] transition-colors hover:bg-[#25B8A5] disabled:opacity-50"
           >
             {isPending ? "Saving..." : isEdit ? "Save Changes" : "Create User"}

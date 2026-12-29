@@ -4,6 +4,7 @@ use App\Jobs\Imaging\ImportLocalDicomJob;
 use App\Jobs\Imaging\IndexDicomwebStudiesJob;
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\ImagingCriteria;
+use App\Models\Clinical\ImagingFeature;
 use App\Models\Clinical\ImagingIngestionRun;
 use App\Models\Clinical\ImagingMeasurement;
 use App\Models\Clinical\ImagingResponseAssessment;
@@ -304,6 +305,9 @@ describe('Imaging measurements and timeline contracts', function () {
                 'measurement_type' => 'tumor_volume',
                 'volume_cm3' => 14.2,
                 'longest_diameter_mm' => 33.1,
+                'measurement_count' => 2,
+                'data_source' => 'computed_from_measurements',
+                'verified' => false,
             ]),
         ]);
 
@@ -892,6 +896,8 @@ describe('Imaging ingestion and feature extraction', function () {
                     ],
                 ],
                 'feature_count' => 1,
+                'data_source' => 'ai_generated',
+                'verified' => false,
             ]),
         ]);
 
@@ -938,9 +944,15 @@ describe('Imaging ingestion and feature extraction', function () {
                 'study_id' => $study->id,
                 'measurement_type' => 'tumor_volume',
                 'volume_cm3' => 12.4,
+                'data_source' => 'computed_from_measurements',
+                'verified' => false,
                 'longest_diameter_mm' => 31.2,
                 'perpendicular_diameter_mm' => null,
                 'measurement_count' => 2,
+                'source_date' => '2026-01-15',
+                'source_target' => 3,
+                'source_site' => 'liver',
+                'source_side' => 'left',
                 'interpretation' => 'Derived from available measurements',
             ]),
         ]);
@@ -952,6 +964,10 @@ describe('Imaging ingestion and feature extraction', function () {
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.extracted', 2)
             ->assertJsonPath('data.measurements.0.measurement_type', 'tumor_volume')
+            ->assertJsonPath('data.measurements.0.target_lesion', false)
+            ->assertJsonPath('data.measurements.0.target_lesion_number', 3)
+            ->assertJsonPath('data.measurements.0.laterality', 'left')
+            ->assertJsonPath('data.measurements.0.measured_at', '2026-01-15T00:00:00.000000Z')
             ->assertJsonPath('data.requires_review', true);
 
         $this->assertDatabaseHas('clinical.imaging_measurements', [
@@ -962,6 +978,65 @@ describe('Imaging ingestion and feature extraction', function () {
             'source_type' => 'ai_extraction',
         ]);
     });
+
+    it('never persists unsupported or mismatched measurements', function (array $overrides, int $status) {
+        config(['services.ai.base_url' => 'http://ai.test']);
+        $study = orthancTestStudy(imagingTestPatient());
+        Http::fake(['http://ai.test/*' => Http::response(array_replace([
+            'study_id' => $study->id,
+            'measurement_type' => 'tumor_volume',
+            'volume_cm3' => 1.2,
+            'longest_diameter_mm' => 3,
+            'measurement_count' => 2,
+            'data_source' => 'computed_from_measurements',
+            'verified' => false,
+        ], $overrides))]);
+
+        $this->actingAs($this->user, 'sanctum')
+            ->postJson("/api/imaging/studies/{$study->id}/ai-extract")
+            ->assertStatus($status)->assertJsonPath('success', false);
+        expect(ImagingMeasurement::where('imaging_study_id', $study->id)->count())->toBe(0);
+    })->with([
+        'no inputs' => [['measurement_count' => 0, 'volume_cm3' => null, 'longest_diameter_mm' => null], 422],
+        'mock' => [['data_source' => 'mock_model'], 502],
+        'wrong study' => [['study_id' => -1], 502],
+        'wrong type' => [['measurement_type' => 'organ_volume'], 502],
+        'count mismatch' => [['measurement_count' => 1], 502],
+        'one invalid value' => [['longest_diameter_mm' => -1], 502],
+        'invalid date' => [['source_date' => 'yesterday'], 502],
+        'invalid target' => [['source_target' => -1], 502],
+        'incorrectly verified' => [['verified' => true], 502],
+    ]);
+
+    it('preserves prior features when extraction is empty, malformed or offline', function (array $features, int $upstream, int $expected) {
+        config(['services.ai.base_url' => 'http://ai.test']);
+        $study = orthancTestStudy(imagingTestPatient());
+        $previous = ImagingFeature::create([
+            'imaging_study_id' => $study->id,
+            'patient_id' => $study->patient_id,
+            'feature_type' => 'other',
+            'feature_name' => 'Recorded value',
+            'requires_review' => true,
+            'source_type' => 'ai_feature_extraction',
+        ]);
+        Http::fake(['http://ai.test/*' => Http::response([
+            'study_id' => $study->id,
+            'features' => $features,
+            'feature_count' => count($features),
+            'data_source' => 'ai_generated',
+            'verified' => false,
+        ], $upstream)]);
+
+        $this->actingAs($this->user, 'sanctum')
+            ->postJson("/api/imaging/studies/{$study->id}/extract-nlp")
+            ->assertStatus($expected)->assertJsonPath('success', false);
+        expect(ImagingFeature::where('imaging_study_id', $study->id)->pluck('id')->all())->toEqual([$previous->id]);
+    })->with([
+        'empty' => [[], 200, 422],
+        'no measurements' => [[], 422, 422],
+        'malformed' => [[['feature_name' => 'Missing data']], 200, 502],
+        'model offline' => [[], 503, 503],
+    ]);
 
     it('fails auto-link explicitly instead of returning stub success', function () {
         $response = $this->actingAs($this->user, 'sanctum')

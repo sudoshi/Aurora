@@ -1,7 +1,32 @@
 <?php
 
+use App\Http\Controllers\ImagingViewerController;
 use App\Models\User;
 use App\Models\UserAuditLog;
+
+it('assigns one clinical audit feature to every protected clinical workflow route', function () {
+    $clinical = ['ai', 'abby', 'dashboard', 'patients', 'flags', 'tasks', 'odysseys', 'phenotypes', 'imaging',
+        'genomics', 'genomic-variants', 'classifications', 'classification-criteria', 'kb-alerts', 'radiogenomics',
+        'fingerprint', 'cases', 'documents', 'decisions', 'sessions', 'follow-ups', 'commons'];
+    $checked = [];
+    foreach (app('router')->getRoutes() as $route) {
+        $segments = explode('/', $route->uri());
+        if ($segments[0] !== 'api' || ! in_array($segments[1] ?? '', $clinical, true)) {
+            continue;
+        }
+        $checked[] = $segments[1];
+        // Each image request has cookie-based identity. The controller
+        // records access once per study (see ImagingViewerAccessTest).
+        if ($route->uri() === 'api/imaging/viewer-authorization/{studyUid}') {
+            expect(ltrim($route->getActionName(), '\\'))->toBe(ImagingViewerController::class.'@authorizeStudy');
+
+            continue;
+        }
+        $audit = array_filter($route->gatherMiddleware(), fn ($name) => str_starts_with($name, 'audit.phi:'));
+        $this->assertCount(1, $audit, $route->uri());
+    }
+    expect(array_diff($clinical, $checked))->toBeEmpty();
+});
 
 it('records a phi.access audit row when a clinician reads patient data', function () {
     $user = User::factory()->create();
@@ -71,7 +96,7 @@ it('does not break the response when the audit write throws', function () {
 
     // Force the audit insert to fail for the duration of this test only.
     UserAuditLog::saving(function () {
-        throw new \RuntimeException('db down');
+        throw new RuntimeException('db down');
     });
 
     try {

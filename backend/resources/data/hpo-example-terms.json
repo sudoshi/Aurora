@@ -1,0 +1,1439 @@
+{
+  "source": "Human Phenotype Ontology (HPO), http://www.human-phenotype-ontology.org",
+  "note": "Selected terms with their label, definition and exact synonyms, copied unaltered. Do not edit terms by hand.",
+  "citation": "Köhler et al. Nucl. Acids Res. 2014;42(D1):D966-D974. doi:10.1093/nar/gkt1026",
+  "version": "hp/releases/2026-12-09",
+  "url": "http://purl.obolibrary.org/obo/hp/releases/2026-12-09/hp.obo",
+  "license": "https://human-phenotype-ontology.github.io/license.html",
+  "terms": [
+    {
+      "id": "HP:0002027",
+      "label": "Abdominal pain",
+      "definition": "An unpleasant sensation characterized by physical discomfort (such as pricking, throbbing, or aching) and perceived to originate in the abdomen.",
+      "synonyms": [
+        "Abdominal pain",
+        "Pain in stomach",
+        "Stomach pain"
+      ]
+    },
+    {
+      "id": "HP:0012332",
+      "label": "Abnormal autonomic nervous system physiology",
+      "definition": "A functional abnormality of the autonomic nervous system.",
+      "synonyms": [
+        "Autonomic dysfunction",
+        "Autonomic dysregulation",
+        "Dysautonomia"
+      ]
+    },
+    {
+      "id": "HP:0006530",
+      "label": "Abnormal pulmonary interstitial morphology",
+      "definition": "Abnormality of the lung parenchyma extending to the pulmonary interstitium and leading to diffuse pulmonary fibrosis.",
+      "synonyms": [
+        "Abnormal lung parenchyma morphology",
+        "Abnormality in area between air sacs in lung",
+        "Interstitial lung disease",
+        "Interstitial pulmonary disease"
+      ]
+    },
+    {
+      "id": "HP:0009720",
+      "label": "Adenoma sebaceum",
+      "definition": "The presence of a sebaceous adenoma with origin in the sebum secreting cells of the skin.",
+      "synonyms": [
+        "Facial angiofibromas",
+        "Sebaceous adenoma"
+      ]
+    },
+    {
+      "id": "HP:0000846",
+      "label": "Adrenal insufficiency",
+      "definition": "Insufficient production of steroid hormones (primarily cortisol) by the adrenal glands.",
+      "synonyms": [
+        "Hypoadrenalism"
+      ]
+    },
+    {
+      "id": "HP:0001903",
+      "label": "Anemia",
+      "definition": "A reduction in erythrocytes volume or hemoglobin concentration.",
+      "synonyms": [
+        "Anaemia",
+        "Low number of red blood cells or haemoglobin",
+        "Low number of red blood cells or hemoglobin"
+      ]
+    },
+    {
+      "id": "HP:0012122",
+      "label": "Anterior uveitis",
+      "definition": "Inflammation of the uveal tract in which the primary site of inflammation is the anterior chamber.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0003613",
+      "label": "Antiphospholipid antibody positivity",
+      "definition": "The presence of circulating autoantibodies to phospholipids.",
+      "synonyms": [
+        "Antiphospholipid antibodies",
+        "Antiphospholipid antibody",
+        "Phospholipid antibody positivity"
+      ]
+    },
+    {
+      "id": "HP:0004420",
+      "label": "Arterial thrombosis",
+      "definition": "The formation of a blood clot inside an artery.",
+      "synonyms": [
+        "Blood clot in artery"
+      ]
+    },
+    {
+      "id": "HP:0002829",
+      "label": "Arthralgia",
+      "definition": "Joint pain.",
+      "synonyms": [
+        "Arthralgias",
+        "Joint pain"
+      ]
+    },
+    {
+      "id": "HP:0001369",
+      "label": "Arthritis",
+      "definition": "Inflammation of a joint.",
+      "synonyms": [
+        "Arthritis",
+        "Joint inflammation"
+      ]
+    },
+    {
+      "id": "HP:0001251",
+      "label": "Ataxia",
+      "definition": "Ataxia refers to impaired coordination of voluntary muscle movement. Cerebellar ataxia refers to ataxia due to dysfunction of the cerebellum. This causes a variety of elementary neurological deficits including asynergy (lack of coordination between muscles, limbs and joints), dysmetria (lack of ability to judge distances that can lead to under- or overshoot in grasping movements), and dysdiadochokinesia (inability to perform rapid movements requiring antagonizing muscle groups to be switched on and off repeatedly).",
+      "synonyms": [
+        "Cerebellar ataxia"
+      ]
+    },
+    {
+      "id": "HP:0005110",
+      "label": "Atrial fibrillation",
+      "definition": "An atrial arrhythmia characterized by disorganized atrial activity without discrete P waves on the surface EKG, but instead by an undulating baseline or more sharply circumscribed atrial deflections of varying amplitude an frequency ranging from 350 to 600 per minute.",
+      "synonyms": [
+        "Quivering upper heart chambers resulting in irregular heartbeat"
+      ]
+    },
+    {
+      "id": "HP:0000729",
+      "label": "Autistic behavior",
+      "definition": "Persistent deficits in social interaction and communication and interaction as well as a markedly restricted repertoire of activity and interest as well as repetitive patterns of behavior.",
+      "synonyms": [
+        "ASD",
+        "Autistic behaviour",
+        "Pervasive developmental disorder"
+      ]
+    },
+    {
+      "id": "HP:5210421",
+      "label": "Autoimmune hepatitis",
+      "definition": "A chronic inflammatory liver disease characterised by immune-mediated hepatocellular injury resulting from an autoimmune process.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0002960",
+      "label": "Autoimmunity",
+      "definition": "The occurrence of an immune reaction against the organism's own cells or tissues.",
+      "synonyms": [
+        "Autoimmune condition",
+        "Autoimmune disease",
+        "Autoimmune disorder",
+        "Autoimmunity"
+      ]
+    },
+    {
+      "id": "HP:0002653",
+      "label": "Bone pain",
+      "definition": "An unpleasant sensation characterized by physical discomfort (such as pricking, throbbing, or aching) localized to bone.",
+      "synonyms": [
+        "Bone pain"
+      ]
+    },
+    {
+      "id": "HP:0004326",
+      "label": "Cachexia",
+      "definition": "Severe weight loss, wasting of muscle, loss of appetite, and general debility related to a chronic disease.",
+      "synonyms": [
+        "Wasting syndrome"
+      ]
+    },
+    {
+      "id": "HP:0000957",
+      "label": "Cafe-au-lait spot",
+      "definition": "Cafe-au-lait spots are hyperpigmented lesions that can vary in color from light brown to dark brown with smooth borders and having a size of 1.5 cm or more in adults and 0.5 cm or more in children.",
+      "synonyms": [
+        "Cafe au lait spots",
+        "Cafe-au-lait macule",
+        "Cafe-au-lait macules"
+      ]
+    },
+    {
+      "id": "HP:0009729",
+      "label": "Cardiac rhabdomyoma",
+      "definition": "A benign tumor of cardiac striated muscle.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0000518",
+      "label": "Cataract",
+      "definition": "A cataract is an opacity or clouding that develops in the crystalline lens of the eye or in its capsule.",
+      "synonyms": [
+        "Cataracts",
+        "Clouding of the lens of the eye",
+        "Cloudy lens",
+        "Lens opacities",
+        "Lens opacity"
+      ]
+    },
+    {
+      "id": "HP:0000863",
+      "label": "Central diabetes insipidus",
+      "definition": "A form of diabetes insipidus related to a failure of vasopressin (AVP) release from the hypothalamus.",
+      "synonyms": [
+        "Neurohypophyseal diabetes insipidus"
+      ]
+    },
+    {
+      "id": "HP:0006880",
+      "label": "Cerebellar hemangioblastoma",
+      "definition": "A hemangioblastoma of the cerebellum.",
+      "synonyms": [
+        "Hemangioblastoma, sporadic cerebellar"
+      ]
+    },
+    {
+      "id": "HP:0100662",
+      "label": "Chondritis",
+      "definition": "Inflammation of cartilage.",
+      "synonyms": [
+        "Cartilage inflammation"
+      ]
+    },
+    {
+      "id": "HP:0012622",
+      "label": "Chronic kidney disease",
+      "definition": "Functional anomaly of the kidney persisting for at least three months.",
+      "synonyms": [
+        "Chronic kidney disease",
+        "CKD"
+      ]
+    },
+    {
+      "id": "HP:0001635",
+      "label": "Congestive heart failure",
+      "definition": "The presence of an abnormality of cardiac function that is responsible for the failure of the heart to pump blood at a rate that is commensurate with the needs of the tissues or a state in which abnormally elevated filling pressures are required for the heart to do so. Heart failure is frequently related to a defect in myocardial contraction.",
+      "synonyms": [
+        "Cardiac failure",
+        "Cardiac failures",
+        "Cardiac insufficiency",
+        "CHF",
+        "Chronic heart failure",
+        "Heart failure"
+      ]
+    },
+    {
+      "id": "HP:0002019",
+      "label": "Constipation",
+      "definition": "Infrequent or difficult evacuation of feces.",
+      "synonyms": [
+        "Constipation",
+        "Costiveness",
+        "Dyschezia"
+      ]
+    },
+    {
+      "id": "HP:0009717",
+      "label": "Cortical tubers",
+      "definition": "Cortical tubers in the brain are hamartomatous lesions typically located at the gray-white matter interface, commonly in the frontal and parietal lobes. Cortical tubers are composed of abnormal glial and neural cells, and the size, number, and location vary among patients.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0001875",
+      "label": "Decreased total neutrophil count",
+      "definition": "Abnormal decrease of absolute number of neutrophils in the blood, per microlitre, compared to a reference range for a given sex and age-group.",
+      "synonyms": [
+        "Low blood neutrophil count",
+        "Low neutrophil count",
+        "Neutropenia",
+        "Neutropoenia",
+        "Peripheral neutropenia"
+      ]
+    },
+    {
+      "id": "HP:0002625",
+      "label": "Deep venous thrombosis",
+      "definition": "Formation of a blot clot in a deep vein. The clot often blocks blood flow, causing swelling and pain. The deep veins of the leg are most often affected.",
+      "synonyms": [
+        "Blood clot in a deep vein",
+        "Deep vein thrombosis",
+        "Multiple deep venous thrombosis"
+      ]
+    },
+    {
+      "id": "HP:0000873",
+      "label": "Diabetes insipidus",
+      "definition": "A state of excessive water intake and hypotonic (dilute) polyuria. Diabetes insipidus may be due to failure of vasopressin (AVP) release (central or neurogenic diabetes insipidus) or to a failure of the kidney to respond to AVP (nephrogenic diabetes insipidus).",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0002014",
+      "label": "Diarrhea",
+      "definition": "Abnormally increased frequency (usually defined as three or more) loose or watery bowel movements a day.",
+      "synonyms": [
+        "Diarrhea",
+        "Diarrhoea",
+        "Watery stool"
+      ]
+    },
+    {
+      "id": "HP:0001644",
+      "label": "Dilated cardiomyopathy",
+      "definition": "Dilated cardiomyopathy (DCM) is defined by the presence of left ventricular dilatation and left ventricular systolic dysfunction in the absence of abnormal loading conditions (hypertension, valve disease) or coronary artery disease sufficient to cause global systolic impairment. Right ventricular dilation and dysfunction may be present but are not necessary for the diagnosis.",
+      "synonyms": [
+        "Cardiomyopathy, dilated",
+        "Congestive cardiomyopathy",
+        "DCM",
+        "Stretched and thinned heart muscle"
+      ]
+    },
+    {
+      "id": "HP:0001260",
+      "label": "Dysarthria",
+      "definition": "Dysarthric speech is a general description referring to a neurological speech disorder characterized by poor articulation. Depending on the involved neurological structures, dysarthria may be further classified as spastic, flaccid, ataxic, hyperkinetic and hypokinetic, or mixed.",
+      "synonyms": [
+        "Difficulty articulating speech",
+        "Dysarthric speech"
+      ]
+    },
+    {
+      "id": "HP:0002015",
+      "label": "Dysphagia",
+      "definition": "Difficulty in swallowing.",
+      "synonyms": [
+        "Difficulty swallowing",
+        "Poor swallowing",
+        "Swallowing difficulties",
+        "Swallowing difficulty"
+      ]
+    },
+    {
+      "id": "HP:0002094",
+      "label": "Dyspnea",
+      "definition": "Difficult or labored breathing. Dyspnea is a subjective feeling only the patient can rate, e.g., on a Borg scale.",
+      "synonyms": [
+        "Abnormal breathing",
+        "Breathing difficulty",
+        "Difficult to breathe",
+        "Difficulty breathing",
+        "Dyspnoea",
+        "Shortness of breath",
+        "Trouble breathing"
+      ]
+    },
+    {
+      "id": "HP:0001332",
+      "label": "Dystonia",
+      "definition": "An abnormally increased muscular tone that causes fixed abnormal postures. There is a slow, intermittent twisting motion that leads to exaggerated turning and posture of the extremities and trunk.",
+      "synonyms": [
+        "Dystonic movements"
+      ]
+    },
+    {
+      "id": "HP:0011227",
+      "label": "Elevated circulating C-reactive protein concentration",
+      "definition": "The concentration of C-reactive protein in the blood circulation is above the upper limit of normal.",
+      "synonyms": [
+        "Elevated C-reactive protein concentration",
+        "Elevated C-reactive protein level",
+        "Elevated C-reactive protein level in blood",
+        "Increased C-reactive protein concentration",
+        "Increased C-reactive protein level",
+        "Increased C-reactive protein level in blood"
+      ]
+    },
+    {
+      "id": "HP:0002910",
+      "label": "Elevated circulating hepatic transaminase concentration",
+      "definition": "Elevations of the levels of SGOT and SGPT in the serum. SGOT (serum glutamic oxaloacetic transaminase) and SGPT (serum glutamic pyruvic transaminase) are transaminases primarily found in the liver and heart and are released into the bloodstream as the result of liver or heart damage. SGOT and SGPT are used clinically mainly as markers of liver damage.",
+      "synonyms": [
+        "Abnormal liver enzymes",
+        "Abnormal liver function",
+        "Abnormal liver function tests",
+        "Elevated circulating hepatic transaminase activity",
+        "Elevated liver enzymes",
+        "Elevated serum transaminases",
+        "Elevated transaminases",
+        "High liver enzymes",
+        "Increased liver enzymes",
+        "Increased liver function tests",
+        "Increased transaminases",
+        "Raised liver enzymes",
+        "Subclinical abnormal liver function tests"
+      ]
+    },
+    {
+      "id": "HP:0006297",
+      "label": "Enamel hypoplasia",
+      "definition": "Developmental hypoplasia of the dental enamel.",
+      "synonyms": [
+        "Dental enamel hypoplasia",
+        "Enamel hypotrophy",
+        "Enamel, underdeveloped",
+        "Hypoplasia of dental enamel",
+        "Hypoplasia of tooth enamel",
+        "Underdeveloped teeth enamel"
+      ]
+    },
+    {
+      "id": "HP:0100534",
+      "label": "Episcleritis",
+      "definition": "Inflammation of the episclera, a thin layer of tissue covering the white part (sclera) of the eye.",
+      "synonyms": [
+        "Inflammation of the thin layer on top of the white part of eye"
+      ]
+    },
+    {
+      "id": "HP:0000421",
+      "label": "Epistaxis",
+      "definition": "Epistaxis, or nosebleed, refers to a hemorrhage localized in the nose.",
+      "synonyms": [
+        "Bloody nose",
+        "Frequent nosebleeds",
+        "Nasal haemorrhage",
+        "Nasal hemorrhage",
+        "Nose bleed",
+        "Nose bleeding",
+        "Nosebleed"
+      ]
+    },
+    {
+      "id": "HP:0002875",
+      "label": "Exertional dyspnea",
+      "definition": "Perceived difficulty to breathe that occurs with exercise or exertion and improves with rest.",
+      "synonyms": [
+        "Exertional breathlessness",
+        "Exertional dyspnoea",
+        "Shortness of breathing upon physical activity"
+      ]
+    },
+    {
+      "id": "HP:0001508",
+      "label": "Failure to thrive",
+      "definition": "Failure to thrive (FTT) refers to a child whose physical growth is substantially below the norm.",
+      "synonyms": [
+        "Faltering weight",
+        "FTT",
+        "Postnatal failure to thrive",
+        "Weight faltering"
+      ]
+    },
+    {
+      "id": "HP:0012378",
+      "label": "Fatigue",
+      "definition": "A subjective feeling of tiredness characterized by a lack of energy and motivation.",
+      "synonyms": [
+        "Fatigue",
+        "Tired",
+        "Tiredness"
+      ]
+    },
+    {
+      "id": "HP:0001945",
+      "label": "Fever",
+      "definition": "Body temperature elevated above the normal range.",
+      "synonyms": [
+        "Fever",
+        "Hyperthermia",
+        "Pyrexia"
+      ]
+    },
+    {
+      "id": "HP:0007359",
+      "label": "Focal-onset seizure",
+      "definition": "A focal-onset seizure is a type of seizure originating within networks limited to one hemisphere. They may be discretely localized or more widely distributed, and may originate in subcortical structures.",
+      "synonyms": [
+        "Focal onset seizure",
+        "Focal seizure",
+        "Focal seizures",
+        "Focal-onset seizures",
+        "Partial seizure",
+        "Partial seizures",
+        "Seizure affecting one half of brain"
+      ]
+    },
+    {
+      "id": "HP:0001288",
+      "label": "Gait disturbance",
+      "definition": "The term gait disturbance can refer to any disruption of the ability to walk.",
+      "synonyms": [
+        "Abnormal gait",
+        "Abnormal walk",
+        "Difficulty in walking",
+        "Gait abnormalities",
+        "Gait difficulties",
+        "Gait disturbances",
+        "Impaired gait",
+        "Walking disability"
+      ]
+    },
+    {
+      "id": "HP:0100758",
+      "label": "Gangrene",
+      "definition": "A serious and potentially life-threatening condition that arises when a considerable mass of body tissue dies (necrosis).",
+      "synonyms": [
+        "Death of body tissue due to lack of blood flow or infection"
+      ]
+    },
+    {
+      "id": "HP:0001263",
+      "label": "Global developmental delay",
+      "definition": "A delay in the achievement of motor or mental milestones in the domains of development of a child, including motor skills, speech and language, cognitive skills, and social and emotional skills. This term should only be used to describe children younger than five years of age.",
+      "synonyms": [
+        "Delayed cognitive development",
+        "Delayed development",
+        "Delayed developmental milestones",
+        "Delayed intellectual development",
+        "Delayed milestones",
+        "Delayed psychomotor development",
+        "Developmental delay",
+        "Developmental delay in early childhood",
+        "Developmental delay, global",
+        "Developmental retardation",
+        "GDD",
+        "Lack of psychomotor development",
+        "Motor and developmental delay",
+        "Motormental retardation",
+        "Psychomotor delay",
+        "Psychomotor development deficiency",
+        "Psychomotor development failure",
+        "Psychomotor developmental delay",
+        "Retarded development",
+        "Retarded mental development",
+        "Retarded psychomotor development"
+      ]
+    },
+    {
+      "id": "HP:0002315",
+      "label": "Headache",
+      "definition": "Cephalgia, or pain sensed in various parts of the head, not confined to the area of distribution of any nerve.",
+      "synonyms": [
+        "Headache",
+        "Headaches"
+      ]
+    },
+    {
+      "id": "HP:0000365",
+      "label": "Hearing impairment",
+      "definition": "A decreased magnitude of the sensory perception of sound.",
+      "synonyms": [
+        "Deafness",
+        "Hearing defect",
+        "Hearing impairment",
+        "Hypacusis"
+      ]
+    },
+    {
+      "id": "HP:0000790",
+      "label": "Hematuria",
+      "definition": "The presence of blood in the urine. Hematuria may be gross hematuria (visible to the naked eye) or microscopic hematuria (detected by dipstick or microscopic examination of the urine).",
+      "synonyms": [
+        "Blood in urine"
+      ]
+    },
+    {
+      "id": "HP:0002105",
+      "label": "Hemoptysis",
+      "definition": "Coughing up (expectoration) of blood or blood-streaked sputum from the larynx, trachea, bronchi, or lungs.",
+      "synonyms": [
+        "Coughing up blood",
+        "Haemoptysis"
+      ]
+    },
+    {
+      "id": "HP:0002240",
+      "label": "Hepatomegaly",
+      "definition": "Abnormally increased size of the liver.",
+      "synonyms": [
+        "Enlarged liver"
+      ]
+    },
+    {
+      "id": "HP:0000238",
+      "label": "Hydrocephalus",
+      "definition": "Hydrocephalus is an active distension of the ventricular system of the brain resulting from inadequate passage of CSF from its point of production within the cerebral ventricles to its point of absorption into the systemic circulation.",
+      "synonyms": [
+        "Hydrocephaly",
+        "Nonsyndromal hydrocephalus",
+        "Too much cerebrospinal fluid in the brain"
+      ]
+    },
+    {
+      "id": "HP:0000126",
+      "label": "Hydronephrosis",
+      "definition": "Severe distention of the kidney with dilation of the renal pelvis and calices.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0000975",
+      "label": "Hyperhidrosis",
+      "definition": "Abnormal excessive perspiration (sweating) despite the lack of appropriate stimuli like hot and humid weather.",
+      "synonyms": [
+        "Diaphoresis",
+        "Excessive sweating",
+        "Increased sweating",
+        "Profuse sweating",
+        "Sweating",
+        "Sweating profusely",
+        "Sweating, increased"
+      ]
+    },
+    {
+      "id": "HP:0000822",
+      "label": "Hypertension",
+      "definition": "The presence of chronic increased pressure in the systemic arterial system.",
+      "synonyms": [
+        "Arterial hypertension",
+        "Systemic hypertension"
+      ]
+    },
+    {
+      "id": "HP:0001639",
+      "label": "Hypertrophic cardiomyopathy",
+      "definition": "Hypertrophic cardiomyopathy (HCM) is defined by the presence of increased ventricular wall thickness or mass in the absence of loading conditions (hypertension, valve disease) sufficient to cause the observed abnormality.",
+      "synonyms": [
+        "Cardiomyopathy, hypertrophic",
+        "Enlarged and thickened heart muscle",
+        "HCM"
+      ]
+    },
+    {
+      "id": "HP:0002901",
+      "label": "Hypocalcemia",
+      "definition": "The concentration of calcium in the blood circulation is below the lower limit of normal.",
+      "synonyms": [
+        "Decreased calcium(2+) concentration",
+        "Decreased calcium(2+) level",
+        "Decreased calcium(2+) level in blood",
+        "Hypocalcaemia",
+        "Low blood calcium levels",
+        "Reduced calcium(2+) concentration",
+        "Reduced calcium(2+) level",
+        "Reduced calcium(2+) level in blood"
+      ]
+    },
+    {
+      "id": "HP:0000135",
+      "label": "Hypogonadism",
+      "definition": "A decreased functionality of the gonad.",
+      "synonyms": [
+        "Decreased activity of gonads"
+      ]
+    },
+    {
+      "id": "HP:0009719",
+      "label": "Hypomelanotic macule",
+      "definition": "Hypomelanotic macules (\"ash leaf spots\") are white or lighter patches of skin that may appear anywhere on the body and are caused by a lack of melanin. White ash leaf-shaped macules are considered to be characteristic of tuberous sclerosis.",
+      "synonyms": [
+        "Hypomelanotic macules"
+      ]
+    },
+    {
+      "id": "HP:0002902",
+      "label": "Hyponatremia",
+      "definition": "The concentration of sodium in the blood circulation is below the lower limit of normal.",
+      "synonyms": [
+        "Decreased sodium(1+) concentration",
+        "Decreased sodium(1+) level",
+        "Decreased sodium(1+) level in blood",
+        "Low blood sodium levels",
+        "Reduced sodium(1+) concentration",
+        "Reduced sodium(1+) level",
+        "Reduced sodium(1+) level in blood"
+      ]
+    },
+    {
+      "id": "HP:0000829",
+      "label": "Hypoparathyroidism",
+      "definition": "A condition caused by a deficiency of parathyroid hormone characterized by hypocalcemia and hyperphosphatemia.",
+      "synonyms": [
+        "Decreased parathyroid hormone secretion",
+        "Low parathyroid hormone"
+      ]
+    },
+    {
+      "id": "HP:0001252",
+      "label": "Hypotonia",
+      "definition": "Hypotonia is an abnormally low muscle tone (the amount of tension or resistance to movement in a muscle). Even when relaxed, muscles have a continuous and passive partial contraction which provides some resistance to passive stretching. Hypotonia thus manifests as diminished resistance to passive stretching. Hypotonia is not the same as muscle weakness, although the two conditions can co-exist.",
+      "synonyms": [
+        "Low muscle tone",
+        "Low or weak muscle tone",
+        "Muscle hypotonia",
+        "Muscular hypotonia"
+      ]
+    },
+    {
+      "id": "HP:0012418",
+      "label": "Hypoxemia",
+      "definition": "An abnormally low level of blood oxygen.",
+      "synonyms": [
+        "Low blood oxygen level"
+      ]
+    },
+    {
+      "id": "HP:0011001",
+      "label": "Increased bone mineral density",
+      "definition": "An abnormal increase of bone mineral density, that is, of the amount of matter per cubic centimeter of bones which is often referred to as osteosclerosis. Osteosclerosis can be detected on radiological examination as an increased whiteness (density) of affected bones.",
+      "synonyms": [
+        "Increased bone density",
+        "Increased bone mineral density",
+        "Osteosclerosis",
+        "Osteosclerosis of bones"
+      ]
+    },
+    {
+      "id": "HP:0000870",
+      "label": "Increased circulating prolactin concentration",
+      "definition": "The presence of abnormally increased levels of prolactin in the blood. Prolactin is a peptide hormone produced by the anterior pituitary gland that plays a role in breast development and lactation during pregnancy.",
+      "synonyms": [
+        "Hyperprolactinaemia",
+        "Hyperprolactinemia",
+        "Prolactin excess"
+      ]
+    },
+    {
+      "id": "HP:0012469",
+      "label": "Infantile spasms",
+      "definition": "Infantile spasms represent a subset of \"epileptic spasms\". Infantile Spasms are epileptic spasms starting in the first year of life (infancy).",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0001249",
+      "label": "Intellectual disability",
+      "definition": "The term intellectual disability or intellectual developmental disorder is used to describe significantly sub-average intellectual and adaptive functioning based on clinical assessment and as measured by individually administered, appropriately normed, standardized and validated tests of intellectual functioning and adaptive behavior, with onset during the developmental period from infancy through adolescence.",
+      "synonyms": [
+        "Intellectual disability",
+        "Mental deficiency",
+        "Mental retardation",
+        "Mental retardation, nonspecific",
+        "Mental-retardation",
+        "Nonprogressive intellectual disability",
+        "Nonprogressive mental retardation"
+      ]
+    },
+    {
+      "id": "HP:0001382",
+      "label": "Joint hypermobility",
+      "definition": "The capability that a joint (or a group of joints) has to move, passively and/or actively, beyond normal limits along physiological axes.",
+      "synonyms": [
+        "Double-Jointed",
+        "Extensible joints",
+        "Flexible joints",
+        "Hyperextensible joints",
+        "Increased joint mobility",
+        "Increased mobility of joints",
+        "Joint hyperextensibility",
+        "Joint hyperflexibility",
+        "Joint hyperlaxity",
+        "Joint laxity",
+        "Joints move beyond expected range of motion",
+        "Lax joints",
+        "Loose-jointedness"
+      ]
+    },
+    {
+      "id": "HP:0001097",
+      "label": "Keratoconjunctivitis sicca",
+      "definition": "Dryness of the eye related to deficiency of the tear film components (aqueous, mucin, or lipid), lid surface abnormalities, or epithelial abnormalities. Keratoconjunctivitis sicca often results in a scratchy or sandy sensation (foreign body sensation) in the eyes, and may also be associated with itching, inability to produce tears, photosensitivity, redness, pain, and difficulty in moving the eyelids.",
+      "synonyms": [
+        "Dry eyes",
+        "Keratitis sicca",
+        "Xerophthalmia"
+      ]
+    },
+    {
+      "id": "HP:0025168",
+      "label": "Left ventricular diastolic dysfunction",
+      "definition": "Abnormal function of the left ventricule during left ventricular relaxation and filling.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0033505",
+      "label": "Livedo reticularis",
+      "definition": "Livedo reticularis is characterized by the presence of a bluish purple, mottled or netlike pattern in unbroken circles on the skin. Exposure to cold environments usually intensifies the vascular pattern. Presumably, the condition results from slow or stagnant blood flow, vessel-wall pathology, and decreased oxygen tension.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0002716",
+      "label": "Lymphadenopathy",
+      "definition": "Enlargement (swelling) of a lymph node.",
+      "synonyms": [
+        "Lymph node hyperplasia",
+        "Swollen lymph nodes"
+      ]
+    },
+    {
+      "id": "HP:0000256",
+      "label": "Macrocephaly",
+      "definition": "Occipitofrontal (head) circumference greater than 97th centile compared to appropriate, age matched, sex-matched normal standards. Alternatively, a apparently increased size of the cranium.",
+      "synonyms": [
+        "Increased size of cranium",
+        "Increased size of skull",
+        "Large head",
+        "Large head circumference",
+        "Macrocephalus",
+        "Macrocrania",
+        "Megacephaly"
+      ]
+    },
+    {
+      "id": "HP:0001972",
+      "label": "Macrocytic anemia",
+      "definition": "A type of anemia characterized by increased size of erythrocytes with increased mean corpuscular volume (MCV) and increased mean corpuscular hemoglobin (MCH).",
+      "synonyms": [
+        "Macrocytic anaemia"
+      ]
+    },
+    {
+      "id": "HP:0002024",
+      "label": "Malabsorption",
+      "definition": "Impaired ability to absorb one or more nutrients from the intestine.",
+      "synonyms": [
+        "Intestinal malabsorption",
+        "Malabsorption"
+      ]
+    },
+    {
+      "id": "HP:0000252",
+      "label": "Microcephaly",
+      "definition": "Head circumference below 2 standard deviations below the mean for age and gender.",
+      "synonyms": [
+        "Abnormally small cranium",
+        "Abnormally small skull",
+        "Decreased circumference of cranium",
+        "Decreased size of cranium",
+        "Decreased size of skull",
+        "Reduced head circumference",
+        "small cranium",
+        "Small head circumference"
+      ]
+    },
+    {
+      "id": "HP:0001324",
+      "label": "Muscle weakness",
+      "definition": "Reduced strength of muscles.",
+      "synonyms": [
+        "Muscle weakness",
+        "Muscular weakness"
+      ]
+    },
+    {
+      "id": "HP:0003326",
+      "label": "Myalgia",
+      "definition": "Pain in muscle.",
+      "synonyms": [
+        "Muscle ache",
+        "Muscle pain"
+      ]
+    },
+    {
+      "id": "HP:0002863",
+      "label": "Myelodysplasia",
+      "definition": "Clonal hematopoietic stem cell disorders characterized by dysplasia (ineffective production) in one or more hematopoietic cell lineages, leading to anemia and cytopenia.",
+      "synonyms": [
+        "Myelodysplastic syndrome"
+      ]
+    },
+    {
+      "id": "HP:0008404",
+      "label": "Nail dystrophy",
+      "definition": "Onychodystrophy (nail dystrophy) refers to nail changes apart from changes of the color (nail dyschromia) and involves partial or complete disruption of the various keratinous layers of the nail plate.",
+      "synonyms": [
+        "Dystrophic nails",
+        "Onychodystrophy",
+        "Poor nail formation"
+      ]
+    },
+    {
+      "id": "HP:0002018",
+      "label": "Nausea",
+      "definition": "A sensation of unease in the stomach together with an urge to vomit.",
+      "synonyms": [
+        "Nausea"
+      ]
+    },
+    {
+      "id": "HP:0030166",
+      "label": "Night sweats",
+      "definition": "Occurrence of excessive sweating during sleep.",
+      "synonyms": [
+        "Night sweats",
+        "Nocturnal hyperhidrosis"
+      ]
+    },
+    {
+      "id": "HP:0000639",
+      "label": "Nystagmus",
+      "definition": "Rhythmic, involuntary oscillations of one or both eyes related to abnormality in fixation, conjugate gaze, or vestibular mechanisms.",
+      "synonyms": [
+        "Involuntary, rapid, rhythmic eye movements"
+      ]
+    },
+    {
+      "id": "HP:0001513",
+      "label": "Obesity",
+      "definition": "Accumulation of substantial excess body fat.",
+      "synonyms": [
+        "Having too much body fat",
+        "Obesity"
+      ]
+    },
+    {
+      "id": "HP:0001278",
+      "label": "Orthostatic hypotension",
+      "definition": "A form of hypotension characterized by a sudden fall in blood pressure that occurs when a person assumes a standing position.",
+      "synonyms": [
+        "Decrease in blood pressure upon standing up",
+        "Postural hypotension"
+      ]
+    },
+    {
+      "id": "HP:0001962",
+      "label": "Palpitations",
+      "definition": "A sensation that the heart is pounding or racing, which is a non-specific sign but may be a manifestation of arrhythmia.",
+      "synonyms": [
+        "Heart palpitations",
+        "Missed heart beat",
+        "Palpitations",
+        "Skipped heart beat"
+      ]
+    },
+    {
+      "id": "HP:0001876",
+      "label": "Pancytopenia",
+      "definition": "An abnormal reduction in numbers of all blood cell types (red blood cells, white blood cells, and platelets).",
+      "synonyms": [
+        "Low blood cell count",
+        "Pancytopaenia"
+      ]
+    },
+    {
+      "id": "HP:0003401",
+      "label": "Paresthesia",
+      "definition": "Abnormal sensations such as tingling, pricking, or numbness of the skin with no apparent physical cause.",
+      "synonyms": [
+        "Paresthesias",
+        "Pins and needles feeling",
+        "Tingling"
+      ]
+    },
+    {
+      "id": "HP:0002232",
+      "label": "Patchy alopecia",
+      "definition": "Transient, non-scarring hair loss and preservation of the hair follicle located in in well-defined patches.",
+      "synonyms": [
+        "Alopecia areata",
+        "Patchy baldness"
+      ]
+    },
+    {
+      "id": "HP:0001698",
+      "label": "Pericardial effusion",
+      "definition": "Accumulation of fluid within the pericardium.",
+      "synonyms": [
+        "Fluid around heart",
+        "Pericardial effusions"
+      ]
+    },
+    {
+      "id": "HP:0009830",
+      "label": "Peripheral neuropathy",
+      "definition": "Peripheral neuropathy is a general term for any disorder of the peripheral nervous system. The main clinical features used to classify peripheral neuropathy are distribution, type (mainly demyelinating versus mainly axonal), duration, and course.",
+      "synonyms": [
+        "Peripheral nerve damage",
+        "Peripheral neuritis"
+      ]
+    },
+    {
+      "id": "HP:0002666",
+      "label": "Pheochromocytoma",
+      "definition": "Pheochromocytomas (also known as chromaffin tumors) produce, store, and secrete catecholamines. Pheochromocytomas usually originate from the adrenal medulla but may also develop from chromaffin cells in or about sympathetic ganglia. A common symptom of pheochromocytoma is hypertension owing to release of catecholamines.",
+      "synonyms": [
+        "Chromaffin tumors",
+        "Chromaffin tumours"
+      ]
+    },
+    {
+      "id": "HP:0001901",
+      "label": "Polycythemia",
+      "definition": "Polycythemia is diagnosed if the red blood cell count, the hemoglobin level, and the red blood cell volume all exceed the upper limits of normal.",
+      "synonyms": [
+        "Abnormally shaped erythrocytes",
+        "Erythrocytosis",
+        "Increased red blood cells",
+        "Polyglobulia"
+      ]
+    },
+    {
+      "id": "HP:0001959",
+      "label": "Polydipsia",
+      "definition": "Excessive thirst manifested by excessive fluid intake.",
+      "synonyms": [
+        "Extreme thirst"
+      ]
+    },
+    {
+      "id": "HP:0000103",
+      "label": "Polyuria",
+      "definition": "An increased rate of urine production.",
+      "synonyms": [
+        "Increased urine output"
+      ]
+    },
+    {
+      "id": "HP:0008207",
+      "label": "Primary adrenal insufficiency",
+      "definition": "Insufficient production of steroid hormones (primarily cortisol) by the adrenal glands as a result of a primary defect in the glands themselves.",
+      "synonyms": [
+        "Adrenocortical insufficiency",
+        "Primary adrenocortical failure"
+      ]
+    },
+    {
+      "id": "HP:0000520",
+      "label": "Proptosis",
+      "definition": "An eye that is protruding anterior to the plane of the face to a greater extent than is typical.",
+      "synonyms": [
+        "Anterior bulging of the globe",
+        "Anterior bulging of the globe of eye",
+        "Bulging eye",
+        "Exophthalmos",
+        "Eyeballs bulging out",
+        "Ocular proptosis",
+        "Prominent eyes",
+        "Prominent globes",
+        "Protruding eyes",
+        "Protrusio bulbi"
+      ]
+    },
+    {
+      "id": "HP:0000093",
+      "label": "Proteinuria",
+      "definition": "Increased levels of protein in the urine.",
+      "synonyms": [
+        "High urine protein levels",
+        "Protein in urine"
+      ]
+    },
+    {
+      "id": "HP:0000989",
+      "label": "Pruritus",
+      "definition": "Pruritus is an itch or a sensation that makes a person want to scratch. This term refers to an abnormally increased disposition to experience pruritus.",
+      "synonyms": [
+        "Itching",
+        "Itchy skin",
+        "Skin itching"
+      ]
+    },
+    {
+      "id": "HP:0002092",
+      "label": "Pulmonary arterial hypertension",
+      "definition": "Pulmonary hypertension is defined mean pulmonary artery pressure of 25mmHg or more and pulmonary capillary wedge pressure of 15mmHg or less when measured by right heart catheterisation at rest and in a supine position.",
+      "synonyms": [
+        "Increased blood pressure in blood vessels of lungs",
+        "Pulmonary artery hypertension"
+      ]
+    },
+    {
+      "id": "HP:0006548",
+      "label": "Pulmonary arteriovenous malformation",
+      "definition": "Pulmonary arteriovenous malformation, a condition most commonly associated with hereditary hemorrhagic telangiectasia, is an abnormal communication between the pulmonary artery and pulmonary vein without an intervening capillary communication. HRCT images usually show a coarse spidery appearance of the peripheral vascular markings in the lungs. More specific findings are obtained in the pulmonary angiogram where the normally invisible capillary phase is replaced by irregular vascular channels bridging the peripheral branches of pulmonary arteries and veins.",
+      "synonyms": [
+        "Pulmonary AV malformation",
+        "Pulmonary AVM"
+      ]
+    },
+    {
+      "id": "HP:0002204",
+      "label": "Pulmonary embolism",
+      "definition": "An embolus (that is, an abnormal particle circulating in the blood) located in the pulmonary artery and thereby blocking blood circulation to the lung. Usually the embolus is a blood clot that has developed in an extremity (for instance, a deep venous thrombosis), detached, and traveled through the circulation before becoming trapped in the pulmonary artery.",
+      "synonyms": [
+        "Blood clot in artery of lung"
+      ]
+    },
+    {
+      "id": "HP:0002206",
+      "label": "Pulmonary fibrosis",
+      "definition": "Replacement of normal lung tissues by fibroblasts and collagen.",
+      "synonyms": [
+        "Pulmonary scarring"
+      ]
+    },
+    {
+      "id": "HP:0001954",
+      "label": "Recurrent fever",
+      "definition": "Periodic (episodic or recurrent) bouts of fever.",
+      "synonyms": [
+        "Episodic fever",
+        "Hyperthermia, episodic",
+        "Increased body temperature, episodic",
+        "Intermittent fever"
+      ]
+    },
+    {
+      "id": "HP:0002719",
+      "label": "Recurrent infections",
+      "definition": "Increased susceptibility to infections as manifested by repeated bouts of infection.",
+      "synonyms": [
+        "Frequent infections",
+        "Frequent, severe infections",
+        "Increased frequency of infection",
+        "infections, recurrent",
+        "Predisposition to infections",
+        "Recurrent infections",
+        "Susceptibility to infection"
+      ]
+    },
+    {
+      "id": "HP:0002728",
+      "label": "Recurrent mucocutaneous candidiasis",
+      "definition": "Recurrent or persistent superficial Candida infections of the skin, mucous membranes, and nails.",
+      "synonyms": [
+        "Chronic candidiasis of mucosa, skin and nails",
+        "Chronic mucocutaneous candidiasis",
+        "Mucocutaneous candidiasis",
+        "Persistent mucocutaneous candidiasis"
+      ]
+    },
+    {
+      "id": "HP:0200067",
+      "label": "Recurrent spontaneous abortion",
+      "definition": "Repeated episodes of abortion (Expulsion of the product of fertilization before completing the term of gestation) without deliberate interference.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0006772",
+      "label": "Renal angiomyolipoma",
+      "definition": "A benign renal neoplasm composed of fat, vascular, and smooth muscle elements.",
+      "synonyms": [
+        "Angiomyolipoma",
+        "Kidney angiomyolipoma"
+      ]
+    },
+    {
+      "id": "HP:0005584",
+      "label": "Renal cell carcinoma",
+      "definition": "A type of carcinoma of the kidney with origin in the epithelium of the proximal convoluted renal tubule.",
+      "synonyms": [
+        "Cancer starting in small tubes in kidneys",
+        "Hypernephroma",
+        "Renal carcinoma"
+      ]
+    },
+    {
+      "id": "HP:0000107",
+      "label": "Renal cyst",
+      "definition": "A fluid filled sac in the kidney.",
+      "synonyms": [
+        "Kidney cyst"
+      ]
+    },
+    {
+      "id": "HP:0001723",
+      "label": "Restrictive cardiomyopathy",
+      "definition": "Restrictive left ventricular physiology is characterized by a pattern of ventricular filling in which increased stiffness of the myocardium causes ventricular pressure to rise precipitously with only small increases in volume, defined as restrictive ventricular physiology in the presence of normal or reduced diastolic volumes (of one or both ventricles), normal or reduced systolic volumes, and normal ventricular wall thickness.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0009711",
+      "label": "Retinal capillary hemangioma",
+      "definition": "A benign vascular tumor of the retina without any neoplastic characteristics.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0009594",
+      "label": "Retinal hamartoma",
+      "definition": "A hamartoma (a benign, focal malformation consisting of a disorganized mixture of cells and tissues) of the retina.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0005200",
+      "label": "Retroperitoneal fibrosis",
+      "definition": null,
+      "synonyms": []
+    },
+    {
+      "id": "HP:0002650",
+      "label": "Scoliosis",
+      "definition": "The presence of an abnormal lateral curvature of the spine.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0001250",
+      "label": "Seizure",
+      "definition": "A seizure is an intermittent abnormality of nervous system physiology characterized by a transient occurrence of signs and/or symptoms due to abnormal excessive or synchronous neuronal activity in the brain.",
+      "synonyms": [
+        "Epileptic seizure",
+        "Seizures"
+      ]
+    },
+    {
+      "id": "HP:0007141",
+      "label": "Sensorimotor neuropathy",
+      "definition": null,
+      "synonyms": [
+        "Mixed polyneuropathy",
+        "Nerve damage causing decreased feeling and movement",
+        "Sensorimotor peripheral neuropathy"
+      ]
+    },
+    {
+      "id": "HP:0000407",
+      "label": "Sensorineural hearing impairment",
+      "definition": "A type of hearing impairment in one or both ears related to an abnormal functionality of the cochlear nerve.",
+      "synonyms": [
+        "Hearing loss, sensorineural",
+        "Sensorineural deafness",
+        "Sensorineural hearing loss"
+      ]
+    },
+    {
+      "id": "HP:0009721",
+      "label": "Shagreen patch",
+      "definition": "A plaque representing a connective-tissue nevus. Connective tissue naevi are uncommon skin lesions that occur when the deeper layers of the skin do not develop correctly or the components of these layers occur in the wrong proportion. Shagreen patches are oval-shaped and nevoid, skin-colored or occasionally pigmented, smooth or crinkled. The word shagreen refers to a type of roughened untanned leather.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0004322",
+      "label": "Short stature",
+      "definition": "A height below that which is expected according to age and gender norms. Although there is no universally accepted definition of short stature, many refer to \"short stature\" as height more than 2 standard deviations below the mean for age and gender (or below the 3rd percentile for age and gender dependent norms).",
+      "synonyms": [
+        "Decreased body height",
+        "Height less than 3rd percentile",
+        "Short stature",
+        "Small stature",
+        "Stature below 3rd percentile"
+      ]
+    },
+    {
+      "id": "HP:0000988",
+      "label": "Skin rash",
+      "definition": "A red eruption of the skin.",
+      "synonyms": [
+        "Skin rash"
+      ]
+    },
+    {
+      "id": "HP:0200042",
+      "label": "Skin ulcer",
+      "definition": "A discontinuity of the skin exhibiting complete loss of the epidermis and often portions of the dermis and even subcutaneous fat.",
+      "synonyms": [
+        "Open skin sore"
+      ]
+    },
+    {
+      "id": "HP:0001257",
+      "label": "Spasticity",
+      "definition": "A motor disorder characterized by a velocity-dependent increase in tonic stretch reflexes with increased muscle tone, exaggerated (hyperexcitable) tendon reflexes.",
+      "synonyms": [
+        "Involuntary muscle stiffness, contraction, or spasm",
+        "Muscle spasticity",
+        "Muscular spasticity"
+      ]
+    },
+    {
+      "id": "HP:0001744",
+      "label": "Splenomegaly",
+      "definition": "Abnormal increased size of the spleen.",
+      "synonyms": [
+        "Increased spleen size",
+        "Large spleen"
+      ]
+    },
+    {
+      "id": "HP:0002133",
+      "label": "Status epilepticus",
+      "definition": "Status epilepticus is a type of prolonged seizure resulting either from the failure of the mechanisms responsible for seizure termination or from the initiation of mechanisms which lead to abnormally prolonged seizures (after time point t1). It is a condition that can have long-term consequences (after time point t2), including neuronal death, neuronal injury, and alteration of neuronal networks, depending on the type and duration of seizures.",
+      "synonyms": [
+        "Prolonged seizure",
+        "Repeated seizure without recovery",
+        "Repeated seizures without recovery between them"
+      ]
+    },
+    {
+      "id": "HP:0001297",
+      "label": "Stroke",
+      "definition": "Sudden impairment of blood flow to a part of the brain due to occlusion or rupture of an artery to the brain.",
+      "synonyms": [
+        "Cerebral vascular events",
+        "Cerebrovascular accident",
+        "Stroke"
+      ]
+    },
+    {
+      "id": "HP:0009718",
+      "label": "Subependymal giant-cell astrocytoma",
+      "definition": "A demarcated, largely intraventricular tumor in the region of the foramen of Monro composed of spindle to large plump or ganglion-like cells with eosinophilic to amphophilic cytoplasm and somewhat pleomorphic nuclei with occasional prominent nucleoli. These tumors are almost always associated with tuberous sclerosis.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0001279",
+      "label": "Syncope",
+      "definition": "A transient loss of consciousness (i.e., characterized by a rapid onset, a short duration, and a spontaneous and complete recovery) due to cerebral hypoperfusion.",
+      "synonyms": [
+        "Fainting spell"
+      ]
+    },
+    {
+      "id": "HP:0001009",
+      "label": "Telangiectasia",
+      "definition": "Telangiectasias refer to small dilated blood vessels located near the surface of the skin or mucous membranes, measuring between 0.5 and 1 millimeter in diameter. Telangiectasia are located especially on the tongue, lips, palate, fingers, face, conjunctiva, trunk, nail beds, and fingertips.",
+      "synonyms": [
+        "Telangiectases"
+      ]
+    },
+    {
+      "id": "HP:0001873",
+      "label": "Thrombocytopenia",
+      "definition": "A reduction in the number of circulating thrombocytes.",
+      "synonyms": [
+        "Low platelet count"
+      ]
+    },
+    {
+      "id": "HP:0000360",
+      "label": "Tinnitus",
+      "definition": "Tinnitus is an auditory perception that can be described as the experience of sound, in the ear or in the head, in the absence of external acoustic stimulation.",
+      "synonyms": [
+        "Ringing in ears",
+        "Ringing in the ears"
+      ]
+    },
+    {
+      "id": "HP:0002326",
+      "label": "Transient ischemic attack",
+      "definition": null,
+      "synonyms": [
+        "Mini stroke",
+        "TIA",
+        "Transient ischaemic attack",
+        "Transient ischaemic attacks",
+        "Transient ischemic attacks"
+      ]
+    },
+    {
+      "id": "HP:0001337",
+      "label": "Tremor",
+      "definition": "An unintentional, oscillating to-and-fro muscle movement about a joint axis.",
+      "synonyms": [
+        "Tremor",
+        "Tremors"
+      ]
+    },
+    {
+      "id": "HP:0100804",
+      "label": "Ungual fibroma",
+      "definition": "Flesh-colored papule in or around the nail bed. Ungual fibromas may be periungual (arising under the proximal nail fold) or subungual (originating under the nail plate).",
+      "synonyms": [
+        "Koenen tumor",
+        "Koenen tumour",
+        "Koenen's tumor",
+        "Koenen's tumour",
+        "Parungual fibromas",
+        "Periungual fibroma"
+      ]
+    },
+    {
+      "id": "HP:0000554",
+      "label": "Uveitis",
+      "definition": "Inflammation of one or all portions of the uveal tract.",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0004936",
+      "label": "Venous thrombosis",
+      "definition": "Formation of a blood clot (thrombus) inside a vein, causing the obstruction of blood flow.",
+      "synonyms": [
+        "Blood clot in vein"
+      ]
+    },
+    {
+      "id": "HP:0004756",
+      "label": "Ventricular tachycardia",
+      "definition": "A tachycardia originating in the ventricles characterized by rapid heart rate (over 100 beats per minute) and broad QRS complexes (over 120 ms).",
+      "synonyms": []
+    },
+    {
+      "id": "HP:0002321",
+      "label": "Vertigo",
+      "definition": "An abnormal sensation of spinning while the body is actually stationary.",
+      "synonyms": [
+        "Dizzy spell"
+      ]
+    },
+    {
+      "id": "HP:0000505",
+      "label": "Visual impairment",
+      "definition": "Visual impairment (or vision impairment) is vision loss (of a person) to such a degree as to qualify as an additional support need through a significant limitation of visual capability resulting from either disease, trauma, or congenital or degenerative conditions that cannot be corrected by conventional means, such as refractive correction, medication, or surgery.",
+      "synonyms": [
+        "Impaired vision",
+        "Loss of eyesight",
+        "Poor vision",
+        "Visual impairment"
+      ]
+    },
+    {
+      "id": "HP:0100832",
+      "label": "Vitreous floaters",
+      "definition": "Deposits of various size, shape, consistency, refractive index, and motility within the eye's vitreous humor, which is normally transparent.",
+      "synonyms": [
+        "Eye floaters",
+        "Flitting flies",
+        "Mouches volantes",
+        "Myodeopsia",
+        "Myodesopsia",
+        "Spots in front of eyes",
+        "Vitreous condensations",
+        "Vitreous debris",
+        "Vitreous opacities",
+        "Vitreous veils"
+      ]
+    },
+    {
+      "id": "HP:0002013",
+      "label": "Vomiting",
+      "definition": "Forceful ejection of the contents of the stomach through the mouth by means of a series of involuntary spasmic contractions.",
+      "synonyms": [
+        "Emesis",
+        "Throwing up",
+        "Vomiting"
+      ]
+    },
+    {
+      "id": "HP:0001824",
+      "label": "Weight loss",
+      "definition": "Reduction of total body weight.",
+      "synonyms": [
+        "Loss of weight"
+      ]
+    },
+    {
+      "id": "HP:0001114",
+      "label": "Xanthelasma",
+      "definition": "The presence of xanthomata in the skin of the eyelid.",
+      "synonyms": [
+        "Fatty deposits in skin around the eyes",
+        "Fatty deposits on eyelids",
+        "Xanthelasma palpebrarum",
+        "Xanthoma"
+      ]
+    }
+  ]
+}

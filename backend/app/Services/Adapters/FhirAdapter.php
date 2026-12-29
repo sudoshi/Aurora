@@ -2,7 +2,7 @@
 
 namespace App\Services\Adapters;
 
-use DateTimeInterface;
+use App\Services\Fhir\FhirValue;
 
 class FhirAdapter extends LocalStandardsAdapter
 {
@@ -19,6 +19,13 @@ class FhirAdapter extends LocalStandardsAdapter
         'genomics' => 'Observation',
     ];
 
+    /** Three local tables project to Observation; prefixes keep their ids distinct. */
+    private const ID_PREFIX_BY_DOMAIN = [
+        'measurements' => 'aurora-measurement-',
+        'observations' => 'aurora-observation-',
+        'genomics' => 'aurora-genomic-variant-',
+    ];
+
     protected function decorateRecord(string $domain, array $record): array
     {
         $resourceType = self::RESOURCE_BY_DOMAIN[$domain] ?? 'Basic';
@@ -27,7 +34,7 @@ class FhirAdapter extends LocalStandardsAdapter
             'adapter' => 'fhir',
             'standard' => 'FHIR R4',
             'fhir_resource_type' => $resourceType,
-            'fhir_id' => $this->resourceId($resourceType, $record),
+            'fhir_id' => $this->resourceId($domain, $resourceType, $record),
             'subject_reference' => $domain === 'patient' ? null : $this->patientReference($record),
             'fhir' => $this->buildResource($domain, $resourceType, $record),
         ]);
@@ -40,8 +47,8 @@ class FhirAdapter extends LocalStandardsAdapter
             'conditions' => $this->conditionResource($record),
             'medications' => $this->medicationStatementResource($record),
             'procedures' => $this->procedureResource($record),
-            'measurements' => $this->observationResource($record, 'measurement'),
-            'observations' => $this->observationResource($record, 'observation'),
+            'measurements' => $this->observationResource($record, 'measurements'),
+            'observations' => $this->observationResource($record, 'observations'),
             'visits' => $this->encounterResource($record),
             'notes' => $this->documentReferenceResource($record),
             'imaging' => $this->imagingStudyResource($record),
@@ -52,7 +59,7 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function patientResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Patient',
             'id' => $this->stringValue($record, 'id'),
             'identifier' => $this->patientIdentifiers($record),
@@ -63,24 +70,27 @@ class FhirAdapter extends LocalStandardsAdapter
                 ])),
             ]],
             'gender' => $this->fhirGender($this->stringValue($record, 'sex')),
-            'birthDate' => $this->formatDate($this->firstValue($record, ['date_of_birth'])),
-            'deceasedDateTime' => $this->formatDateTime($this->firstValue($record, ['deceased_at'])),
+            'birthDate' => FhirValue::date($this->firstValue($record, ['date_of_birth'])),
+            'deceasedDateTime' => FhirValue::dateTime($this->firstValue($record, ['deceased_at'])),
         ]);
     }
 
     private function conditionResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Condition',
             'id' => $this->stringValue($record, 'id'),
-            'clinicalStatus' => $this->codeableConcept($this->stringValue($record, 'status', 'type_name')),
+            'clinicalStatus' => $this->conditionClinicalStatus(
+                $this->stringValue($record, 'status', 'type_name'),
+                $this->firstValue($record, ['resolution_date', 'end_date']) !== null,
+            ),
             'code' => $this->codeableConcept(
                 $this->stringValue($record, 'concept_name'),
                 $this->coding($record, 'concept_code', 'concept_name', 'vocabulary')
             ),
             'subject' => ['reference' => $this->patientReference($record)],
-            'onsetDateTime' => $this->formatDateTime($this->firstValue($record, ['onset_date', 'start_date'])),
-            'abatementDateTime' => $this->formatDateTime($this->firstValue($record, ['resolution_date', 'end_date'])),
+            'onsetDateTime' => FhirValue::date($this->firstValue($record, ['onset_date', 'start_date'])),
+            'abatementDateTime' => FhirValue::date($this->firstValue($record, ['resolution_date', 'end_date'])),
             'bodySite' => $this->stringValue($record, 'body_site')
                 ? [$this->codeableConcept($this->stringValue($record, 'body_site'))]
                 : null,
@@ -89,7 +99,7 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function medicationStatementResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'MedicationStatement',
             'id' => $this->stringValue($record, 'id'),
             'status' => $this->medicationStatus($this->stringValue($record, 'status', 'type_name')),
@@ -98,17 +108,17 @@ class FhirAdapter extends LocalStandardsAdapter
                 $this->coding($record, 'concept_code', 'drug_name', 'vocabulary')
             ),
             'subject' => ['reference' => $this->patientReference($record)],
-            'effectivePeriod' => $this->period(
-                $this->firstValue($record, ['start_date']),
-                $this->firstValue($record, ['end_date'])
-            ),
+            'effectivePeriod' => [
+                'start' => FhirValue::date($this->firstValue($record, ['start_date'])),
+                'end' => FhirValue::date($this->firstValue($record, ['end_date'])),
+            ],
             'dosage' => $this->dosage($record),
         ]);
     }
 
     private function procedureResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Procedure',
             'id' => $this->stringValue($record, 'id'),
             'status' => $this->procedureStatus($this->stringValue($record, 'status', 'type_name')),
@@ -117,32 +127,32 @@ class FhirAdapter extends LocalStandardsAdapter
                 $this->coding($record, 'concept_code', 'procedure_name', 'vocabulary')
             ),
             'subject' => ['reference' => $this->patientReference($record)],
-            'performedDateTime' => $this->formatDateTime($this->firstValue($record, ['performed_date', 'start_date'])),
+            'performedDateTime' => FhirValue::date($this->firstValue($record, ['performed_date', 'start_date'])),
             'bodySite' => $this->stringValue($record, 'body_site')
                 ? [$this->codeableConcept($this->stringValue($record, 'body_site'))]
                 : null,
         ]);
     }
 
-    private function observationResource(array $record, string $sourceDomain): array
+    private function observationResource(array $record, string $domain): array
     {
         $valueNumeric = $this->firstValue($record, ['value_numeric']);
         $valueText = $this->stringValue($record, 'value_text', 'value_as_string');
 
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Observation',
-            'id' => $this->stringValue($record, 'id'),
+            'id' => $this->localId($domain, $record),
             'status' => 'final',
             'category' => [[
-                'text' => $sourceDomain,
+                'text' => rtrim($domain, 's'),
             ]],
             'code' => $this->codeableConcept(
                 $this->stringValue($record, 'measurement_name', 'observation_name', 'concept_name'),
                 $this->coding($record, 'concept_code', 'measurement_name', 'vocabulary')
             ),
             'subject' => ['reference' => $this->patientReference($record)],
-            'effectiveDateTime' => $this->formatDateTime($this->firstValue($record, ['measured_at', 'observed_at', 'start_date'])),
-            'valueQuantity' => $valueNumeric !== null ? $this->withoutEmpty([
+            'effectiveDateTime' => FhirValue::dateTime($this->firstValue($record, ['measured_at', 'observed_at', 'start_date'])),
+            'valueQuantity' => $valueNumeric !== null ? FhirValue::withoutEmpty([
                 'value' => (float) $valueNumeric,
                 'unit' => $this->stringValue($record, 'unit'),
             ]) : null,
@@ -156,14 +166,11 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function encounterResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Encounter',
             'id' => $this->stringValue($record, 'id', 'visit_id'),
             'status' => $this->encounterStatus($this->firstValue($record, ['discharge_date', 'end_date'])),
-            'class' => [
-                'code' => $this->stringValue($record, 'visit_type', 'type_name', 'concept_name'),
-                'display' => $this->stringValue($record, 'visit_type', 'type_name', 'concept_name'),
-            ],
+            'class' => $this->encounterClass($this->stringValue($record, 'visit_type', 'type_name', 'concept_name')),
             'subject' => ['reference' => $this->patientReference($record)],
             'period' => $this->period(
                 $this->firstValue($record, ['admission_date', 'start_date']),
@@ -177,13 +184,13 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function documentReferenceResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'DocumentReference',
             'id' => $this->stringValue($record, 'id'),
             'status' => 'current',
             'type' => $this->codeableConcept($this->stringValue($record, 'note_type')),
             'subject' => ['reference' => $this->patientReference($record)],
-            'date' => $this->formatDateTime($this->firstValue($record, ['authored_at'])),
+            'date' => FhirValue::dateTime($this->firstValue($record, ['authored_at'])),
             'description' => $this->stringValue($record, 'title', 'note_type'),
             'content' => [[
                 'attachment' => [
@@ -196,23 +203,20 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function imagingStudyResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'ImagingStudy',
             'id' => $this->stringValue($record, 'id'),
             'identifier' => $this->stringValue($record, 'study_uid')
                 ? [[
                     'system' => 'urn:dicom:uid',
-                    'value' => $this->stringValue($record, 'study_uid'),
+                    'value' => 'urn:oid:'.$this->stringValue($record, 'study_uid'),
                 ]]
                 : null,
             'status' => 'available',
             'subject' => ['reference' => $this->patientReference($record)],
-            'started' => $this->formatDateTime($this->firstValue($record, ['study_date'])),
+            'started' => FhirValue::date($this->firstValue($record, ['study_date'])),
             'modality' => $this->stringValue($record, 'modality')
-                ? [[
-                    'code' => $this->stringValue($record, 'modality'),
-                    'display' => $this->stringValue($record, 'modality'),
-                ]]
+                ? [$this->modality($this->stringValue($record, 'modality'))]
                 : null,
             'description' => $this->stringValue($record, 'description'),
             'numberOfSeries' => isset($record['series']) && is_array($record['series']) ? count($record['series']) : null,
@@ -221,9 +225,9 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function genomicObservationResource(array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Observation',
-            'id' => $this->stringValue($record, 'id'),
+            'id' => $this->localId('genomics', $record),
             'status' => 'final',
             'category' => [[
                 'text' => 'genomics',
@@ -236,7 +240,7 @@ class FhirAdapter extends LocalStandardsAdapter
                 )) ?: 'Genomic variant'
             ),
             'subject' => ['reference' => $this->patientReference($record)],
-            'effectiveDateTime' => $this->formatDateTime($this->firstValue($record, ['created_at'])),
+            'effectiveDateTime' => FhirValue::dateTime($this->firstValue($record, ['created_at'])),
             'component' => array_values(array_filter([
                 $this->component('Gene', $this->stringValue($record, 'gene', 'gene_symbol')),
                 $this->component('Variant', $this->stringValue($record, 'variant')),
@@ -248,7 +252,7 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function basicResource(string $resourceType, array $record): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => $resourceType,
             'id' => $this->stringValue($record, 'id'),
         ]);
@@ -270,8 +274,8 @@ class FhirAdapter extends LocalStandardsAdapter
                 continue;
             }
 
-            $identifiers[] = $this->withoutEmpty([
-                'system' => $identifier['source_system'] ?? $identifier['identifier_type'] ?? null,
+            $identifiers[] = FhirValue::withoutEmpty([
+                'system' => FhirValue::systemUri($identifier['source_system'] ?? $identifier['identifier_type'] ?? null),
                 'type' => isset($identifier['identifier_type'])
                     ? ['text' => $identifier['identifier_type']]
                     : null,
@@ -323,7 +327,7 @@ class FhirAdapter extends LocalStandardsAdapter
             return null;
         }
 
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'code' => ['text' => $label],
             'valueString' => $numeric ? null : (string) $value,
             'valueQuantity' => $numeric ? ['value' => (float) $value] : null,
@@ -332,7 +336,7 @@ class FhirAdapter extends LocalStandardsAdapter
 
     private function codeableConcept(?string $text, ?array $coding = null): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'coding' => $coding ? [$coding] : null,
             'text' => $text,
         ]);
@@ -347,7 +351,7 @@ class FhirAdapter extends LocalStandardsAdapter
             return null;
         }
 
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'system' => $this->codingSystem($this->stringValue($record, $vocabularyKey)),
             'code' => $code,
             'display' => $display,
@@ -359,6 +363,10 @@ class FhirAdapter extends LocalStandardsAdapter
         return match (strtolower((string) $vocabulary)) {
             'icd10', 'icd-10', 'icd10cm', 'icd-10-cm' => 'http://hl7.org/fhir/sid/icd-10-cm',
             'snomed', 'snomedct', 'snomed-ct' => 'http://snomed.info/sct',
+            'icd10pcs', 'icd-10-pcs' => 'http://www.cms.gov/Medicare/Coding/ICD10',
+            'cpt', 'cpt4' => 'http://www.ama-assn.org/go/cpt',
+            'hcpcs' => 'http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets',
+            'atc' => 'http://www.whocc.no/atc',
             'loinc' => 'http://loinc.org',
             'rxnorm' => 'http://www.nlm.nih.gov/research/umls/rxnorm',
             default => null,
@@ -371,17 +379,24 @@ class FhirAdapter extends LocalStandardsAdapter
             return null;
         }
 
-        return $this->withoutEmpty([
-            'start' => $this->formatDateTime($start),
-            'end' => $this->formatDateTime($end),
+        return FhirValue::withoutEmpty([
+            'start' => FhirValue::dateTime($start),
+            'end' => FhirValue::dateTime($end),
         ]);
     }
 
-    private function resourceId(string $resourceType, array $record): ?string
+    private function resourceId(string $domain, string $resourceType, array $record): ?string
+    {
+        $id = $this->localId($domain, $record);
+
+        return $id ? "{$resourceType}/{$id}" : null;
+    }
+
+    private function localId(string $domain, array $record): ?string
     {
         $id = $this->stringValue($record, 'id');
 
-        return $id ? "{$resourceType}/{$id}" : null;
+        return $id ? (self::ID_PREFIX_BY_DOMAIN[$domain] ?? '').$id : null;
     }
 
     private function patientReference(array $record): ?string
@@ -402,12 +417,66 @@ class FhirAdapter extends LocalStandardsAdapter
         };
     }
 
+    /**
+     * clinicalStatus has a required binding, so local wording that has no
+     * equivalent code is omitted rather than sent as text. R4 rule con-4 forbids
+     * an abated condition from being active.
+     */
+    private function conditionClinicalStatus(?string $status, bool $abated): ?array
+    {
+        $code = match (strtolower((string) $status)) {
+            'active', 'recurrence', 'relapse' => $abated ? 'inactive' : strtolower((string) $status),
+            'inactive', 'remission', 'resolved' => strtolower((string) $status),
+            default => $abated ? 'inactive' : null,
+        };
+
+        return $code === null ? null : $this->codeableConcept($status, [
+            'system' => 'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'code' => $code,
+        ]);
+    }
+
+    /** @return array<string, string> Encounter.class is mandatory, so an absent type is coded as unknown. */
+    private function encounterClass(?string $visitType): array
+    {
+        $known = match (strtolower((string) $visitType)) {
+            'outpatient', 'outpatient_procedure', 'ambulatory' => ['AMB', 'ambulatory'],
+            'inpatient' => ['IMP', 'inpatient encounter'],
+            'emergency' => ['EMER', 'emergency'],
+            'virtual', 'telehealth' => ['VR', 'virtual'],
+            default => null,
+        };
+
+        if ($known !== null) {
+            return ['system' => 'http://terminology.hl7.org/CodeSystem/v3-ActCode', 'code' => $known[0], 'display' => $known[1]];
+        }
+
+        return $visitType !== null
+            ? ['display' => $visitType]
+            : ['system' => 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor', 'code' => 'UNK', 'display' => 'unknown'];
+    }
+
+    /** @return array<string, string> */
+    private function modality(string $modality): array
+    {
+        $code = match (strtoupper($modality)) {
+            'CT', 'MR', 'PT', 'US', 'NM', 'MG', 'DX', 'CR', 'XA', 'RF' => strtoupper($modality),
+            'MRI' => 'MR',
+            'PET' => 'PT',
+            default => null,
+        };
+
+        return $code === null
+            ? ['display' => $modality]
+            : ['system' => 'http://dicom.nema.org/resources/ontology/DCM', 'code' => $code];
+    }
+
     private function medicationStatus(?string $status): string
     {
         return match (strtolower((string) $status)) {
             'active', 'current' => 'active',
             'completed', 'resolved', 'finished' => 'completed',
-            'stopped', 'cancelled', 'canceled', 'inactive' => 'stopped',
+            'stopped', 'discontinued', 'cancelled', 'canceled', 'inactive' => 'stopped',
             default => 'unknown',
         };
     }
@@ -446,54 +515,5 @@ class FhirAdapter extends LocalStandardsAdapter
         $value = $this->firstValue($record, $keys);
 
         return $value === null ? null : (string) $value;
-    }
-
-    private function formatDate(mixed $value): ?string
-    {
-        if (! $value) {
-            return null;
-        }
-
-        if ($value instanceof DateTimeInterface) {
-            return $value->format('Y-m-d');
-        }
-
-        return substr((string) $value, 0, 10);
-    }
-
-    private function formatDateTime(mixed $value): ?string
-    {
-        if (! $value) {
-            return null;
-        }
-
-        if ($value instanceof DateTimeInterface) {
-            return $value->format(DateTimeInterface::ATOM);
-        }
-
-        return str_replace(' ', 'T', (string) $value);
-    }
-
-    /**
-     * @param  array<string, mixed>  $value
-     * @return array<string, mixed>
-     */
-    private function withoutEmpty(array $value): array
-    {
-        foreach ($value as $key => $item) {
-            if (is_array($item)) {
-                $item = $this->withoutEmpty($item);
-            }
-
-            if ($item === null || $item === '' || $item === []) {
-                unset($value[$key]);
-
-                continue;
-            }
-
-            $value[$key] = $item;
-        }
-
-        return $value;
     }
 }

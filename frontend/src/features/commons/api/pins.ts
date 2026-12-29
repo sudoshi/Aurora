@@ -9,21 +9,21 @@ import { PINS_KEY } from "./keys";
 
 async function fetchPins(slug: string): Promise<PinnedMessage[]> {
   const { data } = await apiClient.get<{ data: PinnedMessage[] }>(
-    `/api/commons/channels/${slug}/pins`,
+    `/commons/channels/${slug}/pins`,
   );
   return data.data;
 }
 
 async function pinMessage(slug: string, messageId: number): Promise<PinnedMessage> {
   const { data } = await apiClient.post<{ data: PinnedMessage }>(
-    `/api/commons/channels/${slug}/pins`,
+    `/commons/channels/${slug}/pins`,
     { message_id: messageId },
   );
   return data.data;
 }
 
 async function unpinMessage(slug: string, pinId: number): Promise<void> {
-  await apiClient.delete(`/api/commons/channels/${slug}/pins/${pinId}`);
+  await apiClient.delete(`/commons/channels/${slug}/pins/${pinId}`);
 }
 
 // ---------------------------------------------------------------------------

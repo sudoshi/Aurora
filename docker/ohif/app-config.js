@@ -1,6 +1,7 @@
 /** OHIF Viewer configuration for Aurora.
  *  Served as a static file — OHIF reads window.config on boot.
- *  Orthanc DICOMweb is proxied through Aurora's Apache at /orthanc/.
+ *  Orthanc DICOMweb is proxied read-only by nginx at /orthanc/, one
+ *  authorized study at a time, so archive browsing and upload are off.
  */
 window.config = {
   routerBasename: '/ohif/',
@@ -13,7 +14,7 @@ window.config = {
 
   extensions: [],
   modes: [],
-  showStudyList: true,
+  showStudyList: false,
   showLoadingIndicator: true,
 
   maxNumberOfWebWorkers: navigator.hardwareConcurrency || 6,
@@ -30,7 +31,7 @@ window.config = {
     option: 'never',
   },
 
-  studyListFunctionsEnabled: true,
+  studyListFunctionsEnabled: false,
 
   cornerstoneExtensionConfig: {
     tools: {
@@ -57,7 +58,7 @@ window.config = {
         enableStudyLazyLoad: true,
         supportsFuzzyMatching: false,
         supportsWildcard: true,
-        dicomUploadEnabled: true,
+        dicomUploadEnabled: false,
         bulkDataURI: {
           enabled: true,
         },

@@ -12,7 +12,8 @@ class AuthenticateMmePeer
     public function handle(Request $request, Closure $next): Response
     {
         $token = (string) $request->header('X-Auth-Token', '');
-        $peer = $token === '' ? null : MmePeer::query()->active()->get()
+        $peer = $token === '' ? null : MmePeer::query()->active()
+            ->whereIn('direction', ['inbound', 'both'])->get()
             ->first(fn ($p) => hash_equals((string) $p->auth_token, $token));
 
         if (! $peer) {

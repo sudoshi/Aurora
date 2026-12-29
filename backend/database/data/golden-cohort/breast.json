@@ -41,8 +41,8 @@
         "study_uid": "1.2.840.GC-BRCA-01.1",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-02-10", "description": "Baseline CT chest abdomen pelvis"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-10"},
-          {"measurement_type": "RECIST", "value_numeric": 22.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-10"}
+          {"source_id": "1.2.840.GC-BRCA-01.1.M1", "measurement_type": "RECIST", "value_numeric": 35.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-02-10"},
+          {"source_id": "1.2.840.GC-BRCA-01.1.M2", "measurement_type": "RECIST", "value_numeric": 22.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-02-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-01.S1", "algorithm": "manual", "label": "breast_primary", "volume_mm3": 18500.0},
@@ -53,8 +53,8 @@
         "study_uid": "1.2.840.GC-BRCA-01.2",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-06-15", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-15"},
-          {"measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-15"}
+          {"source_id": "1.2.840.GC-BRCA-01.2.M1", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-06-15"},
+          {"source_id": "1.2.840.GC-BRCA-01.2.M2", "measurement_type": "RECIST", "value_numeric": 8.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-06-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-01.S3", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 4200.0},
@@ -65,8 +65,8 @@
         "study_uid": "1.2.840.GC-BRCA-01.3",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-10-20", "description": "Second restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-10-20"},
-          {"measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-10-20"}
+          {"source_id": "1.2.840.GC-BRCA-01.3.M1", "measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-10-20"},
+          {"source_id": "1.2.840.GC-BRCA-01.3.M2", "measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-10-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-01.S5", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 0.0},
@@ -77,7 +77,7 @@
         "study_uid": "1.2.840.GC-BRCA-01.4",
         "study": {"modality": "MRI", "body_part": "breast", "study_date": "2026-01-10", "description": "Breast MRI confirming CR"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "measured_at": "2026-01-10"}
+          {"source_id": "1.2.840.GC-BRCA-01.4.M1", "measurement_type": "RECIST", "value_numeric": 0.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2026-01-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-01.S7", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 0.0}
@@ -157,7 +157,7 @@
         "study_uid": "1.2.840.GC-BRCA-02.1",
         "study": {"modality": "MRI", "body_part": "breast", "study_date": "2025-02-20", "description": "Baseline breast MRI"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-20"}
+          {"source_id": "1.2.840.GC-BRCA-02.1.M1", "measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-02-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-02.S1", "algorithm": "manual", "label": "breast_primary", "volume_mm3": 25000.0},
@@ -168,8 +168,8 @@
         "study_uid": "1.2.840.GC-BRCA-02.2",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-03-05", "description": "Staging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-05"},
-          {"measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-05"}
+          {"source_id": "1.2.840.GC-BRCA-02.2.M1", "measurement_type": "RECIST", "value_numeric": 42.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-03-05"},
+          {"source_id": "1.2.840.GC-BRCA-02.2.M2", "measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-03-05"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-02.S3", "algorithm": "manual", "label": "breast_primary", "volume_mm3": 25000.0},
@@ -180,8 +180,8 @@
         "study_uid": "1.2.840.GC-BRCA-02.3",
         "study": {"modality": "MRI", "body_part": "breast", "study_date": "2025-07-15", "description": "Restaging breast MRI"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-15"},
-          {"measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-07-15"}
+          {"source_id": "1.2.840.GC-BRCA-02.3.M1", "measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-07-15"},
+          {"source_id": "1.2.840.GC-BRCA-02.3.M2", "measurement_type": "RECIST", "value_numeric": 10.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-07-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-02.S5", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 10200.0},
@@ -262,8 +262,8 @@
         "study_uid": "1.2.840.GC-BRCA-03.1",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2024-11-10", "description": "Baseline staging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 32.0, "unit": "mm", "target_lesion": true, "measured_at": "2024-11-10"},
-          {"measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2024-11-10"}
+          {"source_id": "1.2.840.GC-BRCA-03.1.M1", "measurement_type": "RECIST", "value_numeric": 32.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2024-11-10"},
+          {"source_id": "1.2.840.GC-BRCA-03.1.M2", "measurement_type": "RECIST", "value_numeric": 15.0, "unit": "mm", "target_lesion": false, "measured_at": "2024-11-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-03.S1", "algorithm": "manual", "label": "breast_primary", "volume_mm3": 15200.0}
@@ -273,7 +273,7 @@
         "study_uid": "1.2.840.GC-BRCA-03.2",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-05-10", "description": "First restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-05-10"}
+          {"source_id": "1.2.840.GC-BRCA-03.2.M1", "measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-05-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-03.S2", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 11500.0}
@@ -283,7 +283,7 @@
         "study_uid": "1.2.840.GC-BRCA-03.3",
         "study": {"modality": "MRI", "body_part": "spine", "study_date": "2025-05-15", "description": "Spine MRI for bone metastasis monitoring"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-05-15"}
+          {"source_id": "1.2.840.GC-BRCA-03.3.M1", "measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": false, "measured_at": "2025-05-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-03.S3", "algorithm": "manual", "label": "T8_vertebral_metastasis", "volume_mm3": 3500.0}
@@ -293,7 +293,7 @@
         "study_uid": "1.2.840.GC-BRCA-03.4",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-09-15", "description": "Second restaging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 26.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-09-15"}
+          {"source_id": "1.2.840.GC-BRCA-03.4.M1", "measurement_type": "RECIST", "value_numeric": 26.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-09-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-03.S4", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 9800.0}
@@ -375,8 +375,8 @@
         "study_uid": "1.2.840.GC-BRCA-04.1",
         "study": {"modality": "MRI", "body_part": "breast", "study_date": "2025-03-10", "description": "Baseline breast MRI"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-10"},
-          {"measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-10"}
+          {"source_id": "1.2.840.GC-BRCA-04.1.M1", "measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-03-10"},
+          {"source_id": "1.2.840.GC-BRCA-04.1.M2", "measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-03-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-04.S1", "algorithm": "manual", "label": "breast_primary", "volume_mm3": 38000.0},
@@ -387,8 +387,8 @@
         "study_uid": "1.2.840.GC-BRCA-04.2",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-03-15", "description": "Staging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-15"},
-          {"measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-15"}
+          {"source_id": "1.2.840.GC-BRCA-04.2.M1", "measurement_type": "RECIST", "value_numeric": 48.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-03-15"},
+          {"source_id": "1.2.840.GC-BRCA-04.2.M2", "measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-03-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-04.S3", "algorithm": "manual", "label": "breast_primary", "volume_mm3": 38000.0},
@@ -399,8 +399,8 @@
         "study_uid": "1.2.840.GC-BRCA-04.3",
         "study": {"modality": "MRI", "body_part": "breast", "study_date": "2025-08-01", "description": "Mid-treatment breast MRI"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-01"},
-          {"measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-08-01"}
+          {"source_id": "1.2.840.GC-BRCA-04.3.M1", "measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-08-01"},
+          {"source_id": "1.2.840.GC-BRCA-04.3.M2", "measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-08-01"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-04.S5", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 14500.0},
@@ -482,8 +482,8 @@
         "study_uid": "1.2.840.GC-BRCA-05.1",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-01-10", "description": "Baseline staging CT"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 40.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-01-10"},
-          {"measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-01-10"}
+          {"source_id": "1.2.840.GC-BRCA-05.1.M1", "measurement_type": "RECIST", "value_numeric": 40.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-01-10"},
+          {"source_id": "1.2.840.GC-BRCA-05.1.M2", "measurement_type": "RECIST", "value_numeric": 20.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-01-10"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-05.S1", "algorithm": "manual", "label": "breast_primary", "volume_mm3": 28000.0},
@@ -494,8 +494,8 @@
         "study_uid": "1.2.840.GC-BRCA-05.2",
         "study": {"modality": "MRI", "body_part": "brain", "study_date": "2025-03-15", "description": "Brain MRI showing metastases"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-15"},
-          {"measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-03-15"}
+          {"source_id": "1.2.840.GC-BRCA-05.2.M1", "measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-03-15"},
+          {"source_id": "1.2.840.GC-BRCA-05.2.M2", "measurement_type": "RECIST", "value_numeric": 12.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 4, "measured_at": "2025-03-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-05.S3", "algorithm": "manual", "label": "brain_metastasis_frontal", "volume_mm3": 3200.0},
@@ -506,8 +506,8 @@
         "study_uid": "1.2.840.GC-BRCA-05.3",
         "study": {"modality": "CT", "body_part": "chest_abdomen", "study_date": "2025-06-15", "description": "Restaging CT showing PD"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 50.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-15"},
-          {"measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-15"}
+          {"source_id": "1.2.840.GC-BRCA-05.3.M1", "measurement_type": "RECIST", "value_numeric": 50.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 1, "measured_at": "2025-06-15"},
+          {"source_id": "1.2.840.GC-BRCA-05.3.M2", "measurement_type": "RECIST", "value_numeric": 28.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 2, "measured_at": "2025-06-15"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-05.S5", "algorithm": "AI_v2", "label": "breast_primary", "volume_mm3": 42000.0},
@@ -518,8 +518,8 @@
         "study_uid": "1.2.840.GC-BRCA-05.4",
         "study": {"modality": "MRI", "body_part": "brain", "study_date": "2025-06-20", "description": "Brain MRI showing progression"},
         "measurements": [
-          {"measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-20"},
-          {"measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "measured_at": "2025-06-20"}
+          {"source_id": "1.2.840.GC-BRCA-05.4.M1", "measurement_type": "RECIST", "value_numeric": 25.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 3, "measured_at": "2025-06-20"},
+          {"source_id": "1.2.840.GC-BRCA-05.4.M2", "measurement_type": "RECIST", "value_numeric": 18.0, "unit": "mm", "target_lesion": true, "target_lesion_number": 4, "measured_at": "2025-06-20"}
         ],
         "segmentations": [
           {"segmentation_uid": "1.2.840.GC-BRCA-05.S7", "algorithm": "AI_v2", "label": "brain_metastasis_frontal", "volume_mm3": 6800.0},

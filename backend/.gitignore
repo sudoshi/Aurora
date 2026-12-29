@@ -3,9 +3,12 @@
 .env.*.bak
 .env.save
 
-# Scribe API documentation (regenerated via `php artisan scribe:generate`).
+# Scribe API documentation (regenerated via `php tests/openapi/generate.php`).
 # We track the OpenAPI spec (public/docs/openapi.yaml) but not the bulky
 # generated HTML/assets/Postman collection or the intermediate source dir.
 /public/docs/*
 !/public/docs/openapi.yaml
 /.scribe
+
+# Preserved local generated assets from pre-beta Scribe builds.
+/public/.scribe-legacy/

@@ -8,12 +8,13 @@ use App\Models\Commons\Channel;
 use App\Models\Commons\ChannelMember;
 use App\Models\Commons\Message;
 use App\Models\User;
+use Database\Seeders\SuperuserSeeder;
 use Illuminate\Support\Facades\Event;
 
 beforeEach(function () {
     // Seeds the sanctum-guard roles; authorize('view', $channel) clears for
     // role-holding users the same way it does in the rest of the suite.
-    app(\Database\Seeders\SuperuserSeeder::class)->run();
+    app(SuperuserSeeder::class)->run();
 });
 
 function commonsActor(): User
@@ -40,10 +41,17 @@ it('broadcasts MessageSent on the channel when a message is posted', function ()
 
     $this->actingAs($user, 'sanctum')
         ->postJson("/api/commons/channels/{$channel->slug}/messages", ['body' => 'hello team'])
-        ->assertStatus(201);
+        ->assertStatus(201)
+        ->assertJsonStructure(['data' => ['deleted_at', 'is_edited', 'reply_count', 'latest_reply_at']])
+        ->assertJsonPath('data.deleted_at', null)
+        ->assertJsonPath('data.is_edited', false);
 
     Event::assertDispatched(MessageSent::class, function (MessageSent $e) use ($channel) {
-        return $e->message->channel_id === $channel->id
+        $message = $e->broadcastWith()['message'];
+
+        return array_key_exists('deleted_at', $message) && $message['deleted_at'] === null
+            && $message['reply_count'] === 0 && $message['body'] === 'hello team'
+            && $e->message->channel_id === $channel->id
             && $e->broadcastOn()[0]->name === "private-commons.channel.{$channel->id}"
             && array_key_exists('message', $e->broadcastWith());
     });
@@ -80,7 +88,11 @@ it('broadcasts ReactionUpdated when a reaction is toggled', function () {
 
     $this->actingAs($user, 'sanctum')
         ->postJson("/api/commons/messages/{$message->id}/reactions", ['emoji' => 'thumbsup'])
-        ->assertStatus(200);
+        ->assertOk()->assertJsonPath('data.thumbsup.reacted', true);
+    $this->getJson("/api/commons/channels/{$channel->slug}/messages")
+        ->assertOk()->assertJsonPath('data.0.reactions.thumbsup.count', 1)
+        ->assertJsonPath('data.0.reactions.thumbsup.reacted', true)
+        ->assertJsonPath('data.0.reactions.thumbsup.users.0.id', $user->id);
 
     Event::assertDispatched(ReactionUpdated::class, function (ReactionUpdated $e) use ($channel) {
         return $e->emoji === 'thumbsup'
@@ -117,11 +129,18 @@ it('creates and broadcasts a thread-reply notification to the parent author', fu
         'channel_id' => $channel->id,
     ]);
 
+    $this->getJson("/api/commons/channels/{$channel->slug}/messages")
+        ->assertOk()->assertJsonPath('data.0.reply_count', 1);
+
     Event::assertDispatched(NotificationSent::class, function (NotificationSent $e) use ($author) {
         return $e->notification->user_id === $author->id
             && $e->broadcastOn()[0]->name === "private-App.Models.User.{$author->id}"
             && $e->broadcastAs() === 'NotificationSent';
     });
+
+    $this->actingAs($author, 'sanctum')->postJson('/api/commons/notifications/mark-read', ['ids' => null])
+        ->assertOk();
+    $this->getJson('/api/commons/notifications/unread-count')->assertJsonPath('data.count', 0);
 });
 
 it('forbids reacting on a private channel the user has not joined', function () {

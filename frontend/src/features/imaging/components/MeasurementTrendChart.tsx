@@ -294,7 +294,7 @@ export function MultiTrendChart({ measurements, height = 200 }: MultiTrendChartP
 
   if (measurementTypes.length === 0) {
     return (
-      <div className="rounded-xl border border-[#1C1C48] bg-[#10102A] p-6 text-center text-sm text-[#4A5068]">
+      <div className="rounded-xl border border-[#1C1C48] bg-[#10102A] p-6 text-center text-sm text-[var(--text-muted)]">
         No measurements recorded. Use AI Auto-Extract or enter measurements manually on individual studies.
       </div>
     );
@@ -304,7 +304,7 @@ export function MultiTrendChart({ measurements, height = 200 }: MultiTrendChartP
     <div className="space-y-4">
       <div className="flex items-center gap-2">
         <h3 className="text-sm font-semibold text-[#E8ECF4]">Measurement Trends</h3>
-        <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">
+        <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
           {measurementTypes.length} type{measurementTypes.length !== 1 ? "s" : ""} · {measurements.length} data points
         </span>
       </div>

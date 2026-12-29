@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Contracts\ClinicalDataAdapter;
 use App\Http\Helpers\ApiResponse;
 use App\Models\Clinical\ClinicalPatient;
 use App\Services\PatientService;
@@ -54,16 +55,31 @@ class PatientController extends Controller
 
     /**
      * GET /api/patients/{patient}/profile
+     *
+     * Returns the complete history unless `sections` names the parts to load.
      */
-    public function profile(int $patient): JsonResponse
+    public function profile(Request $request, int $patient): JsonResponse
     {
+        $sections = implode('|', ClinicalDataAdapter::PROFILE_SECTIONS);
+        $request->validate([
+            // Sections to return besides the patient, separated by commas. Others are absent. An empty list is an error. Example: conditions,visits
+            'sections' => ['sometimes', 'required', 'string', "regex:/\\A({$sections})(,({$sections}))*\\z/"],
+            // Leave out the FHIR or OMOP projection of each record. Example: true
+            'records_only' => 'sometimes|boolean',
+            // Return at most this many events per event section, newest first. `event_pages` then tells how to load the rest. Requires records_only. Example: 300
+            'event_limit' => 'sometimes|integer|min:1|max:500|prohibited_unless:records_only,1,true',
+        ]);
+
         $model = ClinicalPatient::find($patient);
 
         if (! $model) {
             return ApiResponse::error('Patient not found', 404);
         }
 
-        $profile = $this->patientService->getProfile((string) $model->id);
+        $sections = $request->has('sections') ? explode(',', $request->string('sections')->toString()) : null;
+        $profile = $request->has('event_limit')
+            ? $this->patientService->getProfileWithEventPages((string) $model->id, $sections, $request->integer('event_limit'))
+            : $this->patientService->getProfile((string) $model->id, $sections, $request->boolean('records_only'));
 
         return ApiResponse::success($profile, 'Patient profile retrieved');
     }

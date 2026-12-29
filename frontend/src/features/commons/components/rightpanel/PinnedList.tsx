@@ -21,7 +21,7 @@ export function PinnedList({ slug }: PinnedListProps) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
         <p className="text-[13px] font-medium text-muted-foreground">No pinned messages</p>
-        <p className="text-xs text-muted-foreground/60">
+        <p className="text-xs text-muted-foreground">
           Pin important messages from the action menu
         </p>
       </div>

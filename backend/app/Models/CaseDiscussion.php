@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Clinical\ClinicalPatient;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,6 +26,18 @@ class CaseDiscussion extends Model
         'patient_id',
     ];
 
+    /**
+     * Limit to rows whose case the user may open. Archived cases stay visible to
+     * their team so decision history is not lost; rows without a case are
+     * patient-level and follow the open-workspace model (decision D1).
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $query->where(fn (Builder $q) => $q
+            ->whereNull('case_id')
+            ->orWhereIn('case_id', ClinicalCase::withTrashed()->accessibleTo($user)->select('id')));
+    }
+
     public function case(): BelongsTo
     {
         return $this->belongsTo(ClinicalCase::class, 'case_id');
@@ -31,7 +45,7 @@ class CaseDiscussion extends Model
 
     public function patient(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Clinical\ClinicalPatient::class, 'patient_id');
+        return $this->belongsTo(ClinicalPatient::class, 'patient_id');
     }
 
     public function user(): BelongsTo

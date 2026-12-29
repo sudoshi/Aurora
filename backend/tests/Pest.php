@@ -1,5 +1,9 @@
 <?php
 
+use Illuminate\Foundation\Testing\DatabaseTruncation;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -11,11 +15,11 @@
 |
 */
 
-pest()->extend(Tests\TestCase::class)
-    ->use(Illuminate\Foundation\Testing\DatabaseTruncation::class)
+pest()->extend(TestCase::class)
+    ->use(DatabaseTruncation::class)
     ->in('Feature');
 
-pest()->extend(Tests\TestCase::class)
+pest()->extend(TestCase::class)
     ->in('Unit');
 
 /*
@@ -43,7 +47,7 @@ function fakeIsolatedLocalDisk(string $name): string
 {
     $root = storage_path('framework/testing/disks/'.$name.'-'.str_replace('.', '', uniqid('', true)));
 
-    Illuminate\Support\Facades\Storage::set('local', Illuminate\Support\Facades\Storage::build([
+    Storage::set('local', Storage::build([
         'driver' => 'local',
         'root' => $root,
         'throw' => true,

@@ -1,116 +1,39 @@
-# Realtime (Laravel Reverb) — deployment runbook
+# Reverb operation and verification
 
-Aurora's Commons collaboration (live messages, reactions, presence, typing,
-notifications) is delivered over WebSockets by **Laravel Reverb**.
+Aurora uses Laravel Reverb. Laravel stores messages and broadcasts updates. Echo uses the Pusher protocol. Browser clients authenticate channel subscriptions through Laravel. The transport carries live changes and presence. Persisted messages remain available when a socket is down.
 
-- **Backend**: `ShouldBroadcastNow` events in `app/Events/Commons/*` dispatched
-  from the Commons controllers; channel auth in `routes/channels.php`
-  (registered under `auth:sanctum` via `bootstrap/app.php`).
-- **Frontend**: `src/lib/echo.ts` (laravel-echo + pusher-js) connects to
-  `wss://<host>/app/<key>`; `useMessages` falls back to 8s polling whenever the
-  socket is not `connected`, with a "Reconnecting…" indicator.
+## Private beta
 
-Realtime is **optional** — with no Reverb running the app degrades to polling.
+The standalone [beta stack](beta.md) owns the Reverb service. Its web proxy forwards websocket upgrades to the internal server. The browser connects to the same origin it used to open Aurora. The queue, Redis and Reverb remain internal.
 
----
+1. Run `scripts/beta.sh status` and `scripts/beta.sh metrics`. Check that Reverb, worker and scheduler are healthy.
+2. Use two different assigned accounts in separate browser profiles. Join General, confirm both accounts appear present and send a message. The second user should see it without navigating. Reply in a thread and confirm the first account receives the notification.
+3. Verify older replies can load, and that reopening the thread does not duplicate them. With a disconnected socket, confirm polling recovers new messages. Presence and typing require a live socket.
+4. Run `scripts/beta.sh test` for the two-account test. Run `scripts/beta.sh baseline` separately for the five-client sample. Store no authorization headers, session cookies, names or message text in reports.
 
-## Local / dev (Docker stack, no sudo)
+## Hosted verification
 
-1. Add the Reverb vars to `backend/.env` (values must match what the browser
-   build uses; see `.env.example`):
+On 2026-12-29 two separate Chromium contexts signed in through the [hosted HTTPS origin](hosted-beta.md), joined General and received private and presence acknowledgements and a typing signal via WSS. Both clients signed out. Durable message, thread and notification tests ran separately in the local rehearsal. The hosted test posts no fixture messages.
 
-   ```env
-   BROADCAST_CONNECTION=reverb
-   REVERB_APP_ID=aurora
-   REVERB_APP_KEY=aurora-local-key
-   REVERB_APP_SECRET=aurora-local-secret
-   REVERB_HOST=localhost
-   REVERB_PORT=8085          # the nginx port — /app is proxied to reverb:8080
-   REVERB_SCHEME=http
-   VITE_REVERB_APP_KEY=aurora-local-key
-   VITE_REVERB_HOST=localhost
-   VITE_REVERB_PORT=8085
-   VITE_REVERB_SCHEME=http
-   ```
+## Connected configuration
 
-2. Start the Reverb container (opt-in profile) and rebuild the frontend so the
-   `VITE_REVERB_*` values are baked in:
+| Component | Settings and checks |
+|---|---|
+| Laravel publisher | Set `BROADCAST_CONNECTION=reverb`, a site-specific application ID, public app key and server-only secret. The publishing address and port must be reachable from PHP. |
+| Reverb | Use the same application identity and limit allowed origins to the intended browser hosts. Configure the bind address separately from the publishing address. |
+| Browser | Build with the public `VITE_REVERB_APP_KEY`, `VITE_REVERB_HOST`, `VITE_REVERB_PORT` and `VITE_REVERB_SCHEME` for that site. Use the HTTPS origin for a hosted pilot. A server secret never belongs in a browser build. |
+| Ingress | Check the actual reverse proxy forwards websocket upgrades on the app route and the browser can reach channel authorization. Do not publish the internal management endpoint. |
 
-   ```bash
-   docker compose --profile realtime up -d reverb
-   ./deploy.sh --frontend   # or: npm --prefix frontend run build
-   ```
+Rebuild the static bundle after a public setting changes. Restart long-running services after approved server setting changes. Verify real delivery from the target origin before marking W1-T07 complete. Do not run competing Docker and systemd instances on the same port.
 
-3. nginx already proxies `/app` → `reverb:8080` (see
-   `docker/nginx/*.conf.template`). Open the app in two browsers and confirm a
-   message posted in one appears in the other without refresh.
+## Failure guide
 
----
+| Symptom | Check |
+|---|---|
+| No socket connection attempted | Browser build settings and live transport indicator |
+| Connection fails before channel subscription | Browser origin, scheme, proxy route and upgrade response |
+| Connection succeeds but updates never arrive | Application identity, membership, subscription acknowledgement, backend broadcaster and the other user's channel |
+| A reconnect loses a message | Confirm latest-message and active-thread refresh, cursor merge and database persistence |
+| Notifications are missing but replies arrive | Check the recipient's subscription and preferences. Email and SMS are disabled in the beta. |
 
-## Production (Apache + host php-fpm) — requires sudo
-
-Prod runs Reverb as a systemd service behind the Apache vhost.
-
-1. **Install the systemd unit:**
-
-   ```bash
-   sudo cp deploy/aurora-reverb.service /etc/systemd/system/aurora-reverb.service
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now aurora-reverb
-   systemctl status aurora-reverb        # expect: active (running)
-   ```
-
-2. **Set prod env** in `backend/.env` (browser-facing values use the public host
-   over TLS on 443; Apache proxies `/app` to the local server):
-
-   ```env
-   BROADCAST_CONNECTION=reverb
-   REVERB_APP_ID=<random>
-   REVERB_APP_KEY=<random>
-   REVERB_APP_SECRET=<random>
-   REVERB_HOST=aurora.acumenus.net
-   REVERB_PORT=443
-   REVERB_SCHEME=https
-   VITE_REVERB_APP_KEY=<same as REVERB_APP_KEY>
-   VITE_REVERB_HOST=aurora.acumenus.net
-   VITE_REVERB_PORT=443
-   VITE_REVERB_SCHEME=https
-   ```
-
-   Generate credentials with `php artisan reverb:install` (or any random
-   strings). After editing `.env`, rebuild the frontend so `VITE_REVERB_*` are
-   compiled in: `./deploy.sh --frontend` (or a full `./deploy.sh`).
-
-3. **Enable the Apache WebSocket proxy:**
-
-   ```bash
-   sudo a2enmod proxy proxy_http proxy_wstunnel rewrite
-   # paste deploy/apache-aurora-reverb.conf into the <VirtualHost *:443> for
-   # aurora.acumenus.net-le-ssl.conf, then:
-   sudo apachectl configtest && sudo systemctl reload apache2
-   ```
-
-4. **Verify:**
-
-   ```bash
-   # Reverb listening locally
-   ss -ltnp | grep 8080
-   # WebSocket handshake through Apache (101 Switching Protocols expected)
-   curl -sSI -o /dev/null -w '%{http_code}\n' \
-     -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
-     https://aurora.acumenus.net/app/<REVERB_APP_KEY>
-   ```
-
-   Then run the multi-user E2E: `npx playwright test realtime --project=chromium`
-   against `https://aurora.acumenus.net`.
-
-5. **Ongoing:** `./deploy.sh` calls `restart_reverb`, which restarts the
-   `aurora-reverb` unit on each deploy. Logs: `journalctl -u aurora-reverb -f`.
-
----
-
-## Rollback / disable
-
-Set `BROADCAST_CONNECTION=log` in `backend/.env`, rebuild the frontend without
-`VITE_REVERB_APP_KEY` (the client then reports `disabled` and uses polling), and
-`sudo systemctl stop aurora-reverb`. No data is affected.
+Connection health alone cannot establish delivery. See [monitoring](beta-monitoring.md) for the distinction between service state and a user journey.

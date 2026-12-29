@@ -3,6 +3,7 @@
 namespace App\Models\Commons;
 
 use App\Models\User;
+use Database\Factories\Commons\MessageFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Message extends Model
 {
-    /** @use HasFactory<\Database\Factories\Commons\MessageFactory> */
+    /** @use HasFactory<MessageFactory> */
     use HasFactory;
 
     protected $table = 'commons_messages';
@@ -66,6 +67,22 @@ class Message extends Model
     public function reactions(): HasMany
     {
         return $this->hasMany(Reaction::class, 'message_id');
+    }
+
+    /** Return the same grouped reactions on initial load, reload and push. */
+    public function reactionSummary(?int $viewerId = null): array
+    {
+        $this->loadMissing('reactions.user:id,name');
+
+        return $this->reactions->groupBy('emoji')
+            ->map(fn ($group) => [
+                'count' => $group->count(),
+                'users' => $group->map(fn (Reaction $reaction) => [
+                    'id' => $reaction->user_id,
+                    'name' => $reaction->user?->name,
+                ])->values()->all(),
+                ...($viewerId === null ? [] : ['reacted' => $group->contains('user_id', $viewerId)]),
+            ])->all();
     }
 
     /** @return HasMany<ObjectReference, $this> */

@@ -22,6 +22,7 @@ class AnnouncementController extends Controller
         if ($request->filled('channel')) {
             $channel = Channel::where('slug', $request->input('channel'))->first();
             if ($channel) {
+                $this->authorize('view', $channel);
                 $query->where(function ($q) use ($channel) {
                     $q->where('channel_id', $channel->id)->orWhereNull('channel_id');
                 });
@@ -126,7 +127,10 @@ class AnnouncementController extends Controller
 
     public function bookmark(Request $request, int $id): JsonResponse
     {
-        $announcement = Announcement::findOrFail($id);
+        $announcement = Announcement::with('channel')->findOrFail($id);
+        if ($announcement->channel) {
+            $this->authorize('view', $announcement->channel);
+        }
         $userId = $request->user()->id;
 
         $exists = \DB::table('commons_announcement_bookmarks')

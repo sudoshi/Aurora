@@ -10,6 +10,7 @@ use App\Services\AuthService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
@@ -37,7 +38,7 @@ class AuthController extends Controller
             $result = $this->authService->register($validatedData);
 
             return ApiResponse::success(null, $result['message']);
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             return ApiResponse::error('Validation failed', 422, $e->errors());
         } catch (\Exception $e) {
             Log::error('Registration error', ['message' => $e->getMessage()]);
@@ -99,7 +100,7 @@ class AuthController extends Controller
             ];
 
             return response()->json($result);
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             return ApiResponse::error('Validation failed', 422, $e->errors());
         } catch (\RuntimeException $e) {
             $code = $e->getCode();
@@ -143,7 +144,7 @@ class AuthController extends Controller
             );
 
             return response()->json($result);
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             return ApiResponse::error('Validation failed', 422, $e->errors());
         } catch (\RuntimeException $e) {
             $code = $e->getCode();

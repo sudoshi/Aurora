@@ -1,91 +1,26 @@
-# Backup & restore runbook (W3-T08)
+# Backup and recovery for a connected site
 
-Aurora's data lives in a **host PostgreSQL** database (`aurora`, user `smudoshi`,
-port 5432). There is no database container — the app containers reach it via
-`host.docker.internal`. Backups therefore run on the host with `pg_dump`.
+For a **private synthetic beta** use [the tested isolation and restore drill](restore-drill.md). This document addresses a separately approved site using PostgreSQL and persistent storage. Confirm the current topology, schema ownership and retention requirements before applying a host procedure. Automated beta checks never connect to a host patient database.
 
-Schemas of record: `app` (application), `clinical` (patient/genomic/imaging),
-plus Laravel/Spatie tables. The read-only `omop` vocabulary is large and
-restorable from source — exclude it from routine app backups if size is a concern.
+## Capture a consistent recovery set
 
-> Credentials come from `~/.pgpass` (already configured for `smudoshi`). Never
-> put the password in scripts or cron.
+1. Record the deployment revision, image digests, PostgreSQL major version, extension versions, role grants and migration inventory. Identify external dependencies such as the read-only OMOP vocabulary and any PACS archive. Maintain their own recovery instructions.
+2. Use the site backup identity and approved credential store. Take a consistent custom-format database dump and a coordinated copy of private uploads and public avatar storage. Keep a record of queue state, outstanding jobs, configuration and the separately protected application key.
+3. For the historical host layout the OMOP vocabulary was restored independently. Exclude `omop` from the application dump only when that separate snapshot and the database grants have been verified. The application must never write to the vocabulary schema.
+4. Check archive readability with `pg_restore --list` and file integrity against a manifest. Record time and sizes, then store an encrypted off-host copy with restricted access. A readable archive is only the first check.
+5. Agree recovery time, acceptable data loss and retention with the site owner. Daily backup, 14 daily copies and a monthly restore rehearsal are starting proposals, subject to local requirements and holds. Inspect effective scheduling and alert on missed runs.
 
----
+## Restore a copy
 
-## Daily logical backup
-
-```bash
-# /usr/local/bin/aurora-backup.sh
-set -euo pipefail
-BACKUP_DIR=/var/backups/aurora
-STAMP=$(date +%F-%H%M)
-mkdir -p "$BACKUP_DIR"
-
-# Custom-format dump (compressed, supports selective restore). Exclude the
-# read-only omop vocabulary to keep app backups small/fast.
-pg_dump -h localhost -U smudoshi -d aurora -Fc \
-  --exclude-schema=omop \
-  -f "$BACKUP_DIR/aurora-$STAMP.dump"
-
-# Retain 14 daily dumps.
-ls -1t "$BACKUP_DIR"/aurora-*.dump | tail -n +15 | xargs -r rm -f
-```
-
-Schedule (host crontab — edit via `crontab -e`, never pipe into `crontab -`):
-
-```cron
-15 2 * * *  /usr/local/bin/aurora-backup.sh >> /var/log/aurora-backup.log 2>&1
-```
-
-Verify a fresh dump exists and is non-trivial in size each morning; alert if the
-newest dump is older than 26h (ties into W3-T06 alerting).
-
----
-
-## Restore (validated procedure)
-
-**Always restore into a scratch database first and validate before touching prod.**
+Use an approved isolated recovery environment with outbound integrations, delivery, scheduler and workers disabled. Provision the same extensions and grants. Use a **new empty database** identified by a recovery-specific service configuration. Run a restore with errors treated as fatal. A template for the recovery operator is below.
 
 ```bash
-# 1. Restore the latest dump into a scratch DB
-createdb -h localhost -U smudoshi aurora_restore_check
-pg_restore -h localhost -U smudoshi -d aurora_restore_check --no-owner \
-  /var/backups/aurora/aurora-<STAMP>.dump
-
-# 2. Sanity-check row counts in the critical schemas
-psql -h localhost -U smudoshi -d aurora_restore_check -c \
-  "select 'patients', count(*) from clinical.patients
-   union all select 'cases', count(*) from app.cases
-   union all select 'users', count(*) from app.users;"
-
-# 3. Drop the scratch DB when satisfied
-dropdb -h localhost -U smudoshi aurora_restore_check
+pg_restore --list "$APPROVED_RECOVERY_ARCHIVE" > "$PRIVATE_DIRECTORY/inventory"
+pg_restore --exit-on-error --no-owner --dbname="service=aurora_rehearsal" "$APPROVED_RECOVERY_ARCHIVE"
 ```
 
-**Real recovery (prod data loss)** — confirm with the owner first; this is
-destructive:
+The service entry must point exclusively at the newly provisioned recovery database. Do not place a password in the command. Restore private and public storage to separate recovery paths. Compare table and file counts, checksums, migration history, consent and disclosure events, case assignments, encrypted-field readability and representative attachments. Keep results and recovery materials restricted.
 
-```bash
-# Stop the app so nothing writes mid-restore
-cd /home/smudoshi/Github/Aurora && docker compose stop php nginx
-# Restore over prod (or restore into a new DB and repoint backend/.env)
-pg_restore -h localhost -U smudoshi -d aurora --clean --if-exists --no-owner \
-  /var/backups/aurora/aurora-<STAMP>.dump
-docker compose up -d php nginx
-curl -fsS http://127.0.0.1:8085/api/health/ready   # confirm readiness
-```
+## Decide whether to cut over
 
----
-
-## Off-host copy
-
-Daily dumps must be replicated off the host (the database and backups on the same
-machine is not a backup). Sync `/var/backups/aurora` to the Fort Knox / offsite
-target on the same cadence. **Validate a restore from the offsite copy quarterly.**
-
-## Test cadence
-
-- **Monthly:** restore the latest dump into a scratch DB and run the row-count
-  sanity check above. Record the date in `docs/devlog.md`.
-- A backup that has never been restored is not a backup.
+Measure actual recovery time and reconcile changes after the backup. Review active sessions, cache contents and queued work to avoid replaying side effects. Approve a recovery switch only with a verified application and data pair, named approver and explicit rollback route. Follow [rollback](rollback.md) for validation and reopening. Dispose of recovery copies only under the approved retention procedure.

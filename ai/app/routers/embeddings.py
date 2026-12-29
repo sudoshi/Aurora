@@ -1,7 +1,9 @@
 """Embeddings router - SapBERT encoding and pgvector similarity search."""
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from app.config import settings
 
 from app.db import search_nearest
 from app.services.sapbert import get_sapbert_service
@@ -13,7 +15,7 @@ router = APIRouter()
 
 
 class EmbeddingRequest(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=4096)
 
 
 class EmbeddingResponse(BaseModel):
@@ -22,7 +24,7 @@ class EmbeddingResponse(BaseModel):
 
 
 class BatchEmbeddingRequest(BaseModel):
-    texts: list[str]
+    texts: list[str] = Field(min_length=1)
 
 
 class BatchEmbeddingResponse(BaseModel):
@@ -32,8 +34,8 @@ class BatchEmbeddingResponse(BaseModel):
 
 
 class ConceptSearchRequest(BaseModel):
-    query: str
-    top_k: int = 10
+    query: str = Field(min_length=1, max_length=4096)
+    top_k: int = Field(default=10, ge=1, le=100)
 
 
 class ConceptCandidate(BaseModel):
@@ -62,10 +64,12 @@ async def encode_text(request: EmbeddingRequest) -> EmbeddingResponse:
 
         return EmbeddingResponse(
             embedding=embedding,
-            model="cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+            model=settings.sapbert_model,
         )
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Encoding failed: {e}") from e
+        raise HTTPException(
+            status_code=503, detail="Concept encoder or reference data unavailable"
+        ) from e
 
 
 @router.post("/encode-batch", response_model=BatchEmbeddingResponse)
@@ -80,12 +84,12 @@ async def encode_batch(request: BatchEmbeddingRequest) -> BatchEmbeddingResponse
 
         return BatchEmbeddingResponse(
             embeddings=embeddings,
-            model="cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+            model=settings.sapbert_model,
             count=len(embeddings),
         )
     except Exception as e:
         raise HTTPException(
-            status_code=500, detail=f"Batch encoding failed: {e}"
+            status_code=503, detail="Concept encoder or reference data unavailable"
         ) from e
 
 
@@ -119,5 +123,5 @@ async def similarity_search(request: ConceptSearchRequest) -> ConceptSearchRespo
         )
     except Exception as e:
         raise HTTPException(
-            status_code=500, detail=f"Similarity search failed: {e}"
+            status_code=503, detail="Concept encoder or reference data unavailable"
         ) from e

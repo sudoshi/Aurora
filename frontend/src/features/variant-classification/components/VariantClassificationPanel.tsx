@@ -21,7 +21,7 @@ export function VariantClassificationPanel({ genomicVariantId }: { genomicVarian
       <div className="rounded-lg border border-[var(--surface-elevated)] bg-[var(--surface-raised)] p-4">
         <p className="mb-2 text-sm text-[var(--text-secondary)]">No ACMG classification yet.</p>
         <button type="button" onClick={classify} disabled={create.isPending}
-          className="rounded-md bg-[var(--primary)] px-3 py-1.5 text-sm text-white disabled:opacity-50">Classify variant</button>
+          className="rounded-md bg-[var(--primary)] px-3 py-1.5 text-sm font-semibold text-[#050510] hover:bg-[var(--primary-light)] transition-colors disabled:opacity-50">Classify variant</button>
       </div>
     );
   }

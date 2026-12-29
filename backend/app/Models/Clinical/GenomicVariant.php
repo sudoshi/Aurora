@@ -2,6 +2,7 @@
 
 namespace App\Models\Clinical;
 
+use Database\Factories\Clinical\GenomicVariantFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,11 +13,14 @@ class GenomicVariant extends Model
 {
     use HasFactory;
 
+    /** Stored when an uploaded variant names no gene; never a real symbol to match or share. */
+    public const UNKNOWN_GENE = 'UNKNOWN';
+
     protected $table = 'genomic_variants';
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\GenomicVariantFactory::new();
+        return GenomicVariantFactory::new();
     }
 
     protected $guarded = [];

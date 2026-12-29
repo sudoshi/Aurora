@@ -13,6 +13,7 @@ The embedding is stored in clinical.patient_embeddings via pgvector.
 """
 
 import logging
+import math
 from datetime import datetime
 from typing import Any
 
@@ -38,8 +39,8 @@ def _fetch_patient_data(patient_id: int) -> dict[str, Any]:
         # Demographics
         demo_row = session.execute(
             text("""
-                SELECT p.id, p.first_name, p.last_name, p.date_of_birth,
-                       p.gender, p.race, p.ethnicity
+                SELECT p.id, p.date_of_birth,
+                       p.sex AS gender, p.race, p.ethnicity
                 FROM clinical.patients p
                 WHERE p.id = :pid
             """),
@@ -72,7 +73,7 @@ def _fetch_patient_data(patient_id: int) -> dict[str, Any]:
             {"name": r.condition_name, "onset_date": r.onset_date, "status": r.status}
             for r in session.execute(
                 text("""
-                    SELECT condition_name, onset_date, status
+                    SELECT concept_name AS condition_name, onset_date, status
                     FROM clinical.conditions
                     WHERE patient_id = :pid
                     ORDER BY onset_date DESC NULLS LAST
@@ -86,7 +87,8 @@ def _fetch_patient_data(patient_id: int) -> dict[str, Any]:
             {"name": r.medication_name, "dosage": r.dosage, "status": r.status}
             for r in session.execute(
                 text("""
-                    SELECT medication_name, dosage, status
+                    SELECT drug_name AS medication_name,
+                           NULLIF(CONCAT_WS(' ', dose_value, dose_unit), '') AS dosage, status
                     FROM clinical.medications
                     WHERE patient_id = :pid
                     ORDER BY start_date DESC NULLS LAST
@@ -100,7 +102,7 @@ def _fetch_patient_data(patient_id: int) -> dict[str, Any]:
             {"name": r.procedure_name, "date": r.procedure_date}
             for r in session.execute(
                 text("""
-                    SELECT procedure_name, procedure_date
+                    SELECT procedure_name, performed_date AS procedure_date
                     FROM clinical.procedures
                     WHERE patient_id = :pid
                     ORDER BY procedure_date DESC NULLS LAST
@@ -119,7 +121,7 @@ def _fetch_patient_data(patient_id: int) -> dict[str, Any]:
             }
             for r in session.execute(
                 text("""
-                    SELECT measurement_name, value_numeric, unit, measurement_date
+                    SELECT measurement_name, value_numeric, unit, measured_at AS measurement_date
                     FROM clinical.measurements
                     WHERE patient_id = :pid
                     ORDER BY measurement_date DESC NULLS LAST
@@ -137,10 +139,10 @@ def _fetch_patient_data(patient_id: int) -> dict[str, Any]:
             }
             for r in session.execute(
                 text("""
-                    SELECT observation_name, value_as_string, category
+                    SELECT observation_name, COALESCE(value_text, value_numeric::text) AS value_as_string, category
                     FROM clinical.observations
                     WHERE patient_id = :pid
-                    ORDER BY observation_date DESC NULLS LAST
+                    ORDER BY observed_at DESC NULLS LAST
                 """),
                 {"pid": patient_id},
             ).fetchall()
@@ -174,7 +176,7 @@ def build_patient_text(patient_data: dict[str, Any]) -> str:
 
     # Demographics
     demo = patient_data.get("demographics", {})
-    age_str = f"{demo['age']}yo" if demo.get("age") else "Unknown age"
+    age_str = f"{demo['age']}yo" if demo.get("age") is not None else "Unknown age"
     gender_str = demo.get("gender") or "Unknown"
     sections.append(f"Demographics: {age_str} {gender_str}")
 
@@ -192,11 +194,10 @@ def build_patient_text(patient_data: dict[str, Any]) -> str:
         sections.append(f"Conditions: {', '.join(parts)}")
 
     # Medications
-    medications = patient_data.get("medications", [])
-    if medications:
-        active_meds = [m for m in medications if m.get("status") != "stopped"]
-        if not active_meds:
-            active_meds = medications
+    active_meds = [
+        m for m in patient_data.get("medications", []) if m.get("status") == "active"
+    ]
+    if active_meds:
         parts = []
         for m in active_meds:
             name = m["name"]
@@ -270,51 +271,65 @@ def build_patient_text(patient_data: dict[str, Any]) -> str:
     return "\n".join(sections)
 
 
-async def compute_embedding(text: str) -> list[float]:
-    """Generate an embedding vector from clinical text.
+def _checked_embedding(values: Any) -> list[float]:
+    """pgvector cosine search requires a finite, nonzero vector of the right width."""
+    if (
+        not isinstance(values, (list, tuple))
+        or len(values) != EMBEDDING_DIM
+        or not all(
+            type(value) in (int, float)
+            and math.isfinite(value)
+            and abs(value) <= 3.4e38
+            for value in values
+        )
+        or not any(values)
+    ):
+        raise ValueError("Invalid embedding dimensions or values")
+    return [float(value) for value in values]
 
-    Attempts SapBERT first (768-dim, local, medical-domain).
-    Falls back to Ollama embedding endpoint if SapBERT is unavailable.
-    """
-    # Try SapBERT first
-    sapbert_error_msg = "not attempted"
+
+async def _embedding_with_model(
+    text: str, *, encoder: str | None = None
+) -> tuple[list[float], str]:
+    """Return the encoder that actually generated the vector, including fallback."""
+    if encoder != "ollama":
+        try:
+            from app.services.sapbert import get_sapbert_service
+
+            vector = get_sapbert_service().encode_single(text)
+            return _checked_embedding(vector), settings.sapbert_model
+        except Exception as exc:
+            logger.info("Local encoder unavailable (%s)", type(exc).__name__)
+
+    if encoder == "sapbert":
+        raise RuntimeError("Configured local encoder is unavailable")
+    if not settings.ollama_model or not settings.ollama_base_url:
+        raise RuntimeError("No embedding backend available")
     try:
-        from app.services.sapbert import get_sapbert_service
-
-        service = get_sapbert_service()
-        embedding = service.encode_single(text)
-        logger.info("Generated embedding via SapBERT (%d dims)", len(embedding))
-        return embedding
-    except Exception as sapbert_err:
-        sapbert_error_msg = str(sapbert_err)
-        logger.info("SapBERT unavailable (%s), falling back to Ollama", sapbert_err)
-
-    # Fallback: Ollama embeddings endpoint
-    try:
-        async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
-            resp = await client.post(
+        async with httpx.AsyncClient(
+            timeout=settings.ollama_timeout, trust_env=False
+        ) as client:
+            response = await client.post(
                 f"{settings.ollama_base_url}/api/embed",
-                json={
-                    "model": settings.ollama_model,
-                    "input": text,
-                },
+                json={"model": settings.ollama_model, "input": text},
             )
-            resp.raise_for_status()
-            data = resp.json()
+            response.raise_for_status()
+            data = response.json()
+            if data.get("model", settings.ollama_model) != settings.ollama_model:
+                raise ValueError("Unexpected embedding model")
+            values = data.get("embeddings")
+            if not isinstance(values, list) or len(values) != 1:
+                raise ValueError("Expected one embedding")
+            return _checked_embedding(values[0]), f"ollama/{settings.ollama_model}"
+    except Exception as exc:
+        logger.warning("Embedding unavailable (%s)", type(exc).__name__)
+        raise RuntimeError("No embedding backend available") from None
 
-            # Ollama returns {"embeddings": [[...]]} for /api/embed
-            embeddings = data.get("embeddings", [])
-            if embeddings and len(embeddings) > 0:
-                embedding = embeddings[0]
-                logger.info("Generated embedding via Ollama (%d dims)", len(embedding))
-                return embedding
 
-            raise ValueError("Ollama returned empty embeddings")
-    except Exception as ollama_err:
-        logger.error("Ollama embedding failed: %s", ollama_err)
-        raise RuntimeError(
-            f"No embedding backend available. SapBERT: {sapbert_error_msg}, Ollama: {ollama_err}"
-        ) from ollama_err
+async def compute_embedding(text: str) -> list[float]:
+    """Return only the vector for callers that do not persist a model version."""
+    vector, _ = await _embedding_with_model(text)
+    return vector
 
 
 def _store_embedding(
@@ -323,23 +338,18 @@ def _store_embedding(
     model_name: str,
 ) -> None:
     """Store or update a patient embedding in clinical.patient_embeddings."""
-    embedding_str = "[" + ",".join(str(x) for x in embedding) + "]"
+    embedding_str = "[" + ",".join(str(x) for x in _checked_embedding(embedding)) + "]"
 
     with get_session() as session:
-        # Upsert: delete existing then insert
-        session.execute(
-            text("""
-                DELETE FROM clinical.patient_embeddings
-                WHERE patient_id = :pid
-            """),
-            {"pid": patient_id},
-        )
         session.execute(
             text("""
                 INSERT INTO clinical.patient_embeddings
-                    (patient_id, embedding, model_name, created_at)
+                    (patient_id, embedding, model_version, computed_at, created_at, updated_at)
                 VALUES
-                    (:pid, :embedding::vector, :model, NOW())
+                    (:pid, CAST(:embedding AS vector), :model, NOW(), NOW(), NOW())
+                ON CONFLICT (patient_id) DO UPDATE SET
+                    embedding = excluded.embedding, model_version = excluded.model_version,
+                    computed_at = excluded.computed_at, updated_at = excluded.updated_at
             """),
             {
                 "pid": patient_id,
@@ -347,17 +357,6 @@ def _store_embedding(
                 "model": model_name,
             },
         )
-
-
-def _detect_model_name() -> str:
-    """Detect which embedding model is available."""
-    try:
-        from app.services.sapbert import get_sapbert_service
-
-        get_sapbert_service()
-        return settings.sapbert_model
-    except Exception:
-        return f"ollama/{settings.ollama_model}"
 
 
 async def embed_patient(patient_id: int) -> list[float]:
@@ -369,21 +368,17 @@ async def embed_patient(patient_id: int) -> list[float]:
     4. Store in patient_embeddings table
     5. Return the embedding
     """
-    logger.info("Embedding patient %d", patient_id)
-
     patient_data = _fetch_patient_data(patient_id)
     patient_text = build_patient_text(patient_data)
 
     if not patient_text.strip():
         raise ValueError(f"Patient {patient_id} has no clinical data to embed")
 
-    embedding = await compute_embedding(patient_text)
-    model_name = _detect_model_name()
+    embedding, model_name = await _embedding_with_model(patient_text)
     _store_embedding(patient_id, embedding, model_name)
 
     logger.info(
-        "Stored embedding for patient %d (%d dims, model=%s)",
-        patient_id,
+        "Stored embedding (%d dims, model=%s)",
         len(embedding),
         model_name,
     )
@@ -401,7 +396,7 @@ async def embed_all_patients() -> dict[str, int]:
                 SELECT p.id
                 FROM clinical.patients p
                 LEFT JOIN clinical.patient_embeddings pe ON pe.patient_id = p.id
-                WHERE pe.id IS NULL
+                WHERE pe.embedding IS NULL
                 ORDER BY p.id
             """)
         ).fetchall()
@@ -418,7 +413,7 @@ async def embed_all_patients() -> dict[str, int]:
             await embed_patient(pid)
             embedded += 1
         except Exception as e:
-            logger.warning("Failed to embed patient %d: %s", pid, e)
+            logger.warning("Patient embedding failed (%s)", type(e).__name__)
             failed += 1
 
     logger.info(
@@ -451,10 +446,10 @@ async def embed_patients_by_ids(patient_ids: list[int]) -> dict[str, int]:
             embedded += 1
         except ValueError as e:
             # Patient not found or no data
-            logger.warning("Skipped patient %d: %s", pid, e)
+            logger.warning("Patient embedding skipped (%s)", type(e).__name__)
             skipped += 1
         except Exception as e:
-            logger.warning("Failed to embed patient %d: %s", pid, e)
+            logger.warning("Patient embedding failed (%s)", type(e).__name__)
             failed += 1
 
     return {

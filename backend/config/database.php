@@ -1,13 +1,14 @@
 <?php
 
 use Illuminate\Support\Str;
+use Pdo\Mysql;
 
 $mysqlOptions = [];
 $mysqlSslCa = env('MYSQL_ATTR_SSL_CA');
 
 if (extension_loaded('pdo_mysql') && $mysqlSslCa) {
-    $mysqlSslCaAttribute = class_exists(\Pdo\Mysql::class)
-        ? \Pdo\Mysql::ATTR_SSL_CA
+    $mysqlSslCaAttribute = class_exists(Mysql::class)
+        ? Mysql::ATTR_SSL_CA
         : constant('PDO::MYSQL_ATTR_SSL_CA');
 
     $mysqlOptions[$mysqlSslCaAttribute] = $mysqlSslCa;
@@ -183,7 +184,7 @@ return [
 
     'redis' => [
 
-        'client' => env('REDIS_CLIENT', 'phpredis'),
+        'client' => env('REDIS_CLIENT', extension_loaded('redis') ? 'phpredis' : 'predis'),
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),

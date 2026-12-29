@@ -61,11 +61,10 @@ async def call_ollama_json(
     """
     raw = await call_ollama(prompt, system, json_mode=True)
     try:
-        return json.loads(raw)
-    except (json.JSONDecodeError, ValueError) as exc:
-        logger.warning(
-            "Failed to parse Ollama JSON response: %s — raw: %s",
-            exc,
-            raw[:300],
-        )
-        return {}
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict):
+            return parsed
+    except (json.JSONDecodeError, ValueError, TypeError):
+        pass
+    logger.warning("Model returned invalid structured output")
+    return {}

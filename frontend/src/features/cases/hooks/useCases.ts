@@ -1,10 +1,14 @@
+import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getCases,
   getCase,
   createCase,
   updateCase,
+  updateCaseWithMeta,
+  transitionCase,
   deleteCase,
+  searchTeamCandidates,
   addTeamMember,
   removeTeamMember,
   getDiscussions,
@@ -60,6 +64,30 @@ export const useUpdateCase = () => {
   });
 };
 
+export const useUpdateCaseWithMeta = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: number; data: UpdateCaseData }) =>
+      updateCaseWithMeta(id, data),
+    onSuccess: (_data, variables) => {
+      qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["cases", variables.id] });
+    },
+  });
+};
+
+export const useTransitionCase = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, from, to }: { id: number; from: string; to: string }) =>
+      transitionCase(id, { from, to }),
+    onSuccess: (_data, variables) => {
+      qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["cases", variables.id] });
+    },
+  });
+};
+
 export const useDeleteCase = () => {
   const qc = useQueryClient();
   return useMutation({
@@ -68,7 +96,26 @@ export const useDeleteCase = () => {
   });
 };
 
-// ── Team member mutations ────────────────────────────────────────────────────
+// ── Team member queries & mutations ──────────────────────────────────────────
+
+export const useTeamCandidates = (caseId: number, query: string) => {
+  const trimmed = query.trim();
+  const [debounced, setDebounced] = useState(trimmed);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(trimmed), 250);
+    return () => clearTimeout(timer);
+  }, [trimmed]);
+
+  const valid = debounced.length >= 2 && debounced.length <= 80;
+
+  return useQuery({
+    queryKey: ["cases", caseId, "team-candidates", debounced],
+    queryFn: () => searchTeamCandidates(caseId, debounced),
+    enabled: caseId > 0 && valid,
+    staleTime: 30_000,
+  });
+};
 
 export const useAddTeamMember = () => {
   const qc = useQueryClient();
@@ -82,8 +129,10 @@ export const useAddTeamMember = () => {
       userId: number;
       role: TeamMemberRole;
     }) => addTeamMember(caseId, userId, role),
-    onSuccess: (_data, variables) =>
-      qc.invalidateQueries({ queryKey: ["cases", variables.caseId] }),
+    onSuccess: (_data, variables) => {
+      qc.invalidateQueries({ queryKey: ["cases", variables.caseId] });
+      qc.invalidateQueries({ queryKey: ["cases", variables.caseId, "team-candidates"] });
+    },
   });
 };
 
@@ -92,8 +141,10 @@ export const useRemoveTeamMember = () => {
   return useMutation({
     mutationFn: ({ caseId, userId }: { caseId: number; userId: number }) =>
       removeTeamMember(caseId, userId),
-    onSuccess: (_data, variables) =>
-      qc.invalidateQueries({ queryKey: ["cases", variables.caseId] }),
+    onSuccess: (_data, variables) => {
+      qc.invalidateQueries({ queryKey: ["cases", variables.caseId] });
+      qc.invalidateQueries({ queryKey: ["cases", variables.caseId, "team-candidates"] });
+    },
   });
 };
 

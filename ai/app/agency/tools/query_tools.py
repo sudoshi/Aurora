@@ -82,11 +82,7 @@ async def execute_export_results(
     params: dict[str, Any],
     auth_token: str,
 ) -> dict[str, Any]:
-    """Export case or analysis results.
-
-    Fetches the entity from ``/<entity_type>/<entity_id>`` and returns the
-    payload.  The Aurora backend handles format-specific serialisation via
-    an ``Accept`` or ``format`` query parameter if provided.
+    """Return one case record as JSON, the only export Aurora offers.
 
     Parameters
     ----------
@@ -95,11 +91,9 @@ async def execute_export_results(
     params:
         Expected keys:
 
-        * ``entity_type`` (str, required) — Pluralised resource type, e.g.
-          ``"cases"`` or ``"analyses"``.
+        * ``entity_type`` (str, required) — ``"cases"``.
         * ``entity_id`` (int, required) — ID of the entity to export.
-        * ``format`` (str, optional) — ``"csv"``, ``"json"``, or ``"pdf"``
-          (default ``"json"``).
+        * ``format`` (str, optional) — ``"json"``.
     auth_token:
         Sanctum Bearer token.
 
@@ -112,14 +106,12 @@ async def execute_export_results(
     entity_type: str = params["entity_type"]
     entity_id: int = params["entity_id"]
     export_format: str = params.get("format", "json")
-
-    path = f"/{entity_type}/{entity_id}"
-    if export_format != "json":
-        path += f"?format={export_format}"
+    if entity_type != "cases" or export_format != "json":
+        return {"success": False, "error": "Only cases can be exported, as JSON"}
 
     result = await api_client.call(
         "GET",
-        path,
+        f"/cases/{entity_id}",
         auth_token,
     )
     if not result.get("success"):

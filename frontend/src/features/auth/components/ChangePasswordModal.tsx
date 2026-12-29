@@ -1,16 +1,53 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { authApi } from "@/features/auth/api/authApi";
 import { useAuthStore } from "@/stores/authStore";
 import { AxiosError } from "axios";
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export default function ChangePasswordModal() {
   const setAuth = useAuthStore((s) => s.setAuth);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const currentPasswordRef = useRef<HTMLInputElement>(null);
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Forced password-change dialog: focus first input, lock scroll, and trap Tab focus
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    currentPasswordRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || document.activeElement === dialogRef.current) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -34,7 +71,7 @@ export default function ChangePasswordModal() {
         newPassword,
         confirmPassword,
       );
-      setAuth(data.access_token, data.user);
+      setAuth(data.token ?? data.access_token, data.user);
     } catch (err) {
       if (err instanceof AxiosError) {
         setError(
@@ -81,9 +118,12 @@ export default function ChangePasswordModal() {
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="change-password-title"
+        aria-describedby="change-password-description"
+        tabIndex={-1}
         style={{
           width: "100%",
           maxWidth: 420,
@@ -107,6 +147,7 @@ export default function ChangePasswordModal() {
           Change Your Password
         </h2>
         <p
+          id="change-password-description"
           style={{
             color: "var(--text-muted)",
             textAlign: "center",
@@ -120,6 +161,7 @@ export default function ChangePasswordModal() {
         <form onSubmit={handleSubmit}>
           {error && (
             <div
+              role="alert"
               style={{
                 background: "var(--critical-bg)",
                 border: "1px solid var(--critical-border)",
@@ -139,6 +181,7 @@ export default function ChangePasswordModal() {
               Current Password
             </label>
             <input
+              ref={currentPasswordRef}
               id="current-password"
               type="password"
               required

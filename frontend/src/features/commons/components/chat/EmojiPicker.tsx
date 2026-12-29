@@ -9,6 +9,7 @@ const EMOJI_MAP: Record<string, { emoji: string; label: string }> = {
   eyes: { emoji: "\ud83d\udc40", label: "Looking" },
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const EMOJI_KEYS = Object.keys(EMOJI_MAP);
 export const EMOJI_DISPLAY = EMOJI_MAP;
 

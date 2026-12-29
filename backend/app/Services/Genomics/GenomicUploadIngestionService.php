@@ -8,13 +8,22 @@ use App\Models\Clinical\GenomicUploadVariant;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\PatientIdentifier;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Throwable;
 
+/**
+ * @phpstan-type ParseResult array{parsed: int, skipped: int, duplicates: int, errors: list<string>}
+ * @phpstan-type ParseSummary array{skipped: int, duplicates: int, errors: list<string>}
+ */
 class GenomicUploadIngestionService
 {
     private const BATCH_SIZE = 500;
+
+    private const MAX_ALLELE_LENGTH = 500;
+
+    private const MAX_REPORTED_ERRORS = 25;
 
     private const IDENTIFIER_TYPES = [
         'genomic_sample',
@@ -26,18 +35,23 @@ class GenomicUploadIngestionService
         'source_id',
     ];
 
+    public function __construct(private readonly FhirGenomicsParser $fhirParser) {}
+
     /**
      * Parse and match an uploaded file. Queue jobs call this method; it catches
      * deterministic parser failures so the upload record reflects a failed state.
      *
-     * @return array<string, mixed>
+     * @return array{parse: ParseResult, match: array<string, int>|null}
      */
     public function processUpload(GenomicUpload $upload): array
     {
-        try {
-            $parse = $this->parseUpload($upload);
+        $parse = null;
 
-            if (($parse['parsed'] ?? 0) === 0) {
+        try {
+            // Atomic: a failed parse must not leave half a file staged for matching.
+            $parse = DB::transaction(fn (): array => $this->parseUpload($upload));
+
+            if ($parse['parsed'] === 0) {
                 return ['parse' => $parse, 'match' => null];
             }
 
@@ -45,30 +59,27 @@ class GenomicUploadIngestionService
 
             return ['parse' => $parse, 'match' => $match];
         } catch (Throwable $e) {
+            $message = $this->publicMessage($e, $upload->id);
             $upload->refresh()->update([
                 'status' => 'failed',
-                'error_message' => $e->getMessage(),
+                'error_message' => $message,
                 'last_result' => [
-                    'operation' => 'parse_upload',
+                    'operation' => $parse === null ? 'parse_upload' : 'match_persons',
                     'status' => 'failed',
-                    'errors' => [$e->getMessage()],
+                    'errors' => [$message],
+                    'parse' => $parse === null ? null : $this->summarizeParse($parse),
                 ],
             ]);
 
             return [
-                'parse' => [
-                    'parsed' => 0,
-                    'skipped' => 0,
-                    'duplicates' => 0,
-                    'errors' => [$e->getMessage()],
-                ],
+                'parse' => $parse ?? [...$this->emptyParseResult(), 'errors' => [$message]],
                 'match' => null,
             ];
         }
     }
 
     /**
-     * @return array{parsed: int, skipped: int, duplicates: int, errors: array<int, string>}
+     * @return ParseResult
      */
     public function parseUpload(GenomicUpload $upload): array
     {
@@ -94,26 +105,19 @@ class GenomicUploadIngestionService
 
         $format = $this->normalizeFormat($upload->file_format);
 
-        if ($format === 'fhir_genomics') {
-            throw new RuntimeException('FHIR Genomics upload parsing is not implemented yet.');
-        }
-
         $path = Storage::disk('local')->path($upload->stored_path);
 
         GenomicUploadVariant::where('genomic_upload_id', $upload->id)->delete();
 
-        $result = [
-            'parsed' => 0,
-            'skipped' => 0,
-            'duplicates' => 0,
-            'errors' => [],
-        ];
+        $result = $this->emptyParseResult();
         $seen = [];
         $batch = [];
 
-        $rows = $format === 'vcf'
-            ? $this->parseVcfRows($upload, $path, $result)
-            : $this->parseDelimitedRows($upload, $path, $result);
+        $rows = match ($format) {
+            'vcf' => $this->parseVcfRows($upload, $path, $result),
+            'fhir_genomics' => $this->parseFhirRows($upload, $path, $result),
+            default => $this->parseDelimitedRows($upload, $path, $result),
+        };
 
         foreach ($rows as $row) {
             $key = $row['variant_key'];
@@ -136,11 +140,14 @@ class GenomicUploadIngestionService
             $this->flushBatch($batch);
         }
 
+        $builds = GenomicUploadVariant::where('genomic_upload_id', $upload->id)->distinct()->pluck('genome_build');
+
         $status = $result['parsed'] > 0 ? 'review' : 'failed';
         $errorMessage = $result['parsed'] > 0 ? null : 'No importable variants were parsed from the upload.';
 
         $upload->refresh()->update([
             'status' => $status,
+            'genome_build' => $builds->count() === 1 ? $builds->first() : $upload->genome_build,
             'total_variants' => $result['parsed'],
             'mapped_variants' => 0,
             'unmapped_variants' => $result['parsed'],
@@ -150,6 +157,7 @@ class GenomicUploadIngestionService
                 'operation' => 'parse_upload',
                 'status' => $status === 'failed' ? 'failed' : 'succeeded',
                 'result' => $result,
+                'parse' => $this->summarizeParse($result),
             ],
         ]);
 
@@ -208,6 +216,7 @@ class GenomicUploadIngestionService
                     'unmatched' => $unmatched,
                     'review_required' => $review,
                 ],
+                'parse' => $this->storedParseSummary($upload),
             ],
         ]);
 
@@ -247,30 +256,32 @@ class GenomicUploadIngestionService
                 ];
 
                 $values = [
-                    'gene' => $variant->gene_symbol ?: 'UNKNOWN',
+                    'gene' => $variant->gene_symbol ?: GenomicVariant::UNKNOWN_GENE,
                     'variant' => $variant->variant ?: $variant->reference_allele.'>'.$variant->alternate_allele,
                     'variant_type' => $variant->variant_type,
                     'zygosity' => $variant->zygosity,
                     'allele_frequency' => $variant->allele_frequency,
-                    'clinical_significance' => $variant->clinical_significance,
+                    'genome_build' => $variant->genome_build,
                     'updated_at' => now(),
                 ];
 
-                $existing = GenomicVariant::where($attributes)->first();
-                if ($existing) {
-                    $existing->update($values);
-                    $updated++;
-                } else {
-                    GenomicVariant::create(array_merge($attributes, $values));
-                    $created++;
+                // A file without a classification must not erase a ClinVar annotation on re-import.
+                if ($variant->clinical_significance !== null) {
+                    $values['clinical_significance'] = $variant->clinical_significance;
                 }
 
-                $variant->update([
-                    'mapping_status' => 'imported',
-                    'mapping_message' => 'Imported into clinical.genomic_variants.',
-                ]);
+                $wasCreated = DB::transaction(function () use ($attributes, $values, $variant): bool {
+                    $stored = GenomicVariant::updateOrCreate($attributes, $values);
+                    $variant->update([
+                        'mapping_status' => 'imported',
+                        'mapping_message' => 'Imported into clinical.genomic_variants.',
+                    ]);
+
+                    return $stored->wasRecentlyCreated;
+                });
+                $wasCreated ? $created++ : $updated++;
             } catch (Throwable $e) {
-                $errors[] = "Variant {$variant->id}: {$e->getMessage()}";
+                $errors[] = "Variant {$variant->id}: {$this->publicMessage($e, $upload->id)}";
             }
         }
 
@@ -288,18 +299,22 @@ class GenomicUploadIngestionService
             'errors' => $errors,
         ];
 
+        $imported = GenomicUploadVariant::where('genomic_upload_id', $upload->id)
+            ->where('mapping_status', 'imported')
+            ->count();
+        $remaining = GenomicUploadVariant::where('genomic_upload_id', $upload->id)->count() - $imported;
+
         $upload->refresh()->update([
-            'status' => 'imported',
-            'mapped_variants' => GenomicUploadVariant::where('genomic_upload_id', $upload->id)
-                ->where('mapping_status', 'imported')
-                ->count(),
-            'unmapped_variants' => 0,
-            'imported_at' => now(),
+            'status' => $remaining === 0 ? 'imported' : 'review',
+            'mapped_variants' => $imported,
+            'unmapped_variants' => $remaining,
+            'imported_at' => $imported > 0 ? now() : null,
             'error_message' => $errors === [] ? null : implode("\n", array_slice($errors, 0, 10)),
             'last_result' => [
                 'operation' => 'import_to_omop',
                 'status' => $errors === [] ? 'succeeded' : 'completed_with_errors',
                 'result' => $result,
+                'parse' => $this->storedParseSummary($upload),
             ],
         ]);
 
@@ -307,7 +322,7 @@ class GenomicUploadIngestionService
     }
 
     /**
-     * @return array{eligible: int, annotated: int, already_annotated: int, missing_reference: int}
+     * @return array{eligible: int, annotated: int, already_annotated: int, missing_reference: int, build_unconfirmed: int}
      */
     public function annotateClinVar(GenomicUpload $upload): array
     {
@@ -339,14 +354,23 @@ class GenomicUploadIngestionService
               AND gv.position = cv.position
               AND gv.ref_allele = cv.reference_allele
               AND gv.alt_allele = cv.alternate_allele
+              AND cv.genome_build = gv.genome_build
+              AND cv.is_current
               AND gv.clinical_significance IS NULL
         ', ['upload', $uploadId]);
+
+        $unconfirmed = GenomicVariant::where('source_type', 'upload')
+            ->where('source_id', $uploadId)
+            ->whereNull('clinical_significance')
+            ->whereNull('genome_build')
+            ->count();
 
         $result = [
             'eligible' => $eligible,
             'annotated' => $annotated,
             'already_annotated' => $alreadyAnnotated,
-            'missing_reference' => max(0, $needsAnnotation - $annotated),
+            'missing_reference' => max(0, $needsAnnotation - $annotated - $unconfirmed),
+            'build_unconfirmed' => $unconfirmed,
         ];
 
         $upload->refresh()->update([
@@ -355,6 +379,7 @@ class GenomicUploadIngestionService
                 'operation' => 'annotate_clinvar',
                 'status' => 'succeeded',
                 'result' => $result,
+                'parse' => $this->storedParseSummary($upload),
             ],
         ]);
 
@@ -469,12 +494,18 @@ class GenomicUploadIngestionService
     }
 
     /**
+     * @param  ParseResult  $result
+     *
+     * @param-out ParseResult $result
+     *
      * @return \Generator<int, array<string, mixed>>
      */
     private function parseVcfRows(GenomicUpload $upload, string $path, array &$result): \Generator
     {
         $sampleNames = [];
         $sawHeader = false;
+        $build = GenomeBuild::normalize($upload->genome_build);
+        $stated = [];
 
         foreach ($this->readLines($path, $upload->original_filename) as $lineNumber => $line) {
             $line = rtrim($line, "\r\n");
@@ -484,11 +515,19 @@ class GenomicUploadIngestionService
             }
 
             if (str_starts_with($line, '##')) {
+                if ($header = $this->buildFromVcfHeader($line)) {
+                    $stated[$header] = true;
+                }
+
                 continue;
             }
 
             if (str_starts_with($line, '#CHROM')) {
                 $sawHeader = true;
+                if (count($stated) > 1) {
+                    throw new RuntimeException('The VCF header names more than one genome build.');
+                }
+                $build = $this->confirmedBuild($upload, array_key_first($stated));
                 $columns = explode("\t", $line);
                 $sampleNames = array_slice($columns, 9);
 
@@ -496,16 +535,14 @@ class GenomicUploadIngestionService
             }
 
             if (! $sawHeader) {
-                $this->addError($result, "Line {$lineNumber}: VCF header row is missing.");
-                $result['skipped']++;
+                $this->skip($result, "Line {$lineNumber}: VCF header row is missing.");
 
                 continue;
             }
 
             $fields = explode("\t", $line);
             if (count($fields) < 8) {
-                $this->addError($result, "Line {$lineNumber}: VCF row has fewer than 8 columns.");
-                $result['skipped']++;
+                $this->skip($result, "Line {$lineNumber}: VCF row has fewer than 8 columns.");
 
                 continue;
             }
@@ -513,8 +550,7 @@ class GenomicUploadIngestionService
             [$chrom, $pos, $id, $ref, $altList, $qual, $filter, $infoString] = array_slice($fields, 0, 8);
             $position = filter_var($pos, FILTER_VALIDATE_INT);
             if ($position === false || (int) $position <= 0) {
-                $this->addError($result, "Line {$lineNumber}: invalid VCF position.");
-                $result['skipped']++;
+                $this->skip($result, "Line {$lineNumber}: invalid VCF position.");
 
                 continue;
             }
@@ -522,7 +558,7 @@ class GenomicUploadIngestionService
             $info = $this->parseInfo($infoString);
             $alts = array_values(array_filter(array_map('trim', explode(',', $altList)), fn ($alt) => $alt !== '' && $alt !== '.'));
             if ($alts === []) {
-                $result['skipped']++;
+                $this->skip($result, 'Rows without an alternate allele were skipped.');
 
                 continue;
             }
@@ -531,6 +567,15 @@ class GenomicUploadIngestionService
             $sampleValues = array_slice($fields, 9);
 
             foreach ($alts as $altIndex => $alt) {
+                // "*" marks a deletion reported on another row, not a variant of its own.
+                if ($alt === '*' || $this->alleleTooLong($ref, $alt)) {
+                    $this->skip($result, $alt === '*'
+                        ? 'Alternate alleles marked "*" belong to a deletion on another row and were skipped.'
+                        : "Line {$lineNumber}: allele exceeds the supported length.");
+
+                    continue;
+                }
+
                 if ($sampleValues !== []) {
                     foreach ($sampleValues as $sampleIndex => $sampleValue) {
                         $sampleData = $this->parseFormatSample($formatKeys, $sampleValue);
@@ -540,6 +585,7 @@ class GenomicUploadIngestionService
 
                         yield $this->stageRow($upload, [
                             'sample_id' => $sampleNames[$sampleIndex] ?? $upload->sample_id,
+                            'genome_build' => $build,
                             'chromosome' => $chrom,
                             'position' => (int) $position,
                             'reference_allele' => $ref,
@@ -564,6 +610,7 @@ class GenomicUploadIngestionService
                 } else {
                     yield $this->stageRow($upload, [
                         'sample_id' => $upload->sample_id,
+                        'genome_build' => $build,
                         'chromosome' => $chrom,
                         'position' => (int) $position,
                         'reference_allele' => $ref,
@@ -589,12 +636,16 @@ class GenomicUploadIngestionService
     }
 
     /**
+     * @param  ParseResult  $result
+     *
+     * @param-out ParseResult $result
+     *
      * @return \Generator<int, array<string, mixed>>
      */
     private function parseDelimitedRows(GenomicUpload $upload, string $path, array &$result): \Generator
     {
         $headers = null;
-        $delimiter = null;
+        $delimiter = ',';
 
         foreach ($this->readLines($path, $upload->original_filename) as $lineNumber => $line) {
             $line = rtrim($line, "\r\n");
@@ -609,7 +660,7 @@ class GenomicUploadIngestionService
                 continue;
             }
 
-            $values = str_getcsv($line, $delimiter ?? ',');
+            $values = str_getcsv($line, $delimiter);
             $record = [];
             foreach ($headers as $index => $header) {
                 $record[$header] = $values[$index] ?? null;
@@ -621,22 +672,29 @@ class GenomicUploadIngestionService
             $alternate = $this->field($record, ['tumor_seq_allele2', 'alternate_allele', 'alt', 'alt_allele']);
 
             if ($chromosome === null || $position === null || $reference === null || $alternate === null) {
-                $this->addError($result, "Line {$lineNumber}: missing chromosome, position, reference, or alternate allele.");
-                $result['skipped']++;
+                $this->skip($result, "Line {$lineNumber}: missing chromosome, position, reference, or alternate allele.");
 
                 continue;
             }
 
             $positionInt = filter_var($position, FILTER_VALIDATE_INT);
             if ($positionInt === false || (int) $positionInt <= 0) {
-                $this->addError($result, "Line {$lineNumber}: invalid variant position.");
-                $result['skipped']++;
+                $this->skip($result, "Line {$lineNumber}: invalid variant position.");
+
+                continue;
+            }
+
+            if ($this->alleleTooLong($reference, $alternate)) {
+                $this->skip($result, "Line {$lineNumber}: allele exceeds the supported length.");
 
                 continue;
             }
 
             yield $this->stageRow($upload, [
                 'sample_id' => $this->field($record, ['tumor_sample_barcode', 'sample_id', 'sample', 'patient_id']) ?? $upload->sample_id,
+                'genome_build' => $this->confirmedBuild($upload, $this->statedBuild(
+                    $this->field($record, ['ncbi_build', 'genome_build', 'assembly'])
+                )),
                 'chromosome' => $chromosome,
                 'position' => (int) $positionInt,
                 'reference_allele' => $reference,
@@ -659,13 +717,94 @@ class GenomicUploadIngestionService
     }
 
     /**
+     * @param  ParseResult  $result
+     *
+     * @param-out ParseResult $result
+     *
+     * @return \Generator<int, array<string, mixed>>
+     */
+    private function parseFhirRows(GenomicUpload $upload, string $path, array &$result): \Generator
+    {
+        $parsed = $this->fhirParser->parse($path, $this->isGzip($path, $upload->original_filename));
+
+        foreach ($parsed['errors'] as $error) {
+            $this->skip($result, $error);
+        }
+
+        foreach ($parsed['variants'] as $variant) {
+            if ($this->alleleTooLong($variant['reference_allele'], $variant['alternate_allele'])) {
+                $this->skip($result, 'A variant Observation has an allele that exceeds the supported length.');
+
+                continue;
+            }
+
+            yield $this->stageRow($upload, [
+                ...$variant,
+                'sample_id' => $variant['sample_id'] ?? ($variant['use_upload_sample'] ? $upload->sample_id : null),
+                'genome_build' => $this->confirmedBuild($upload, $variant['genome_build']),
+            ]);
+        }
+    }
+
+    /**
+     * Reconciles the build chosen at upload with the one the file states. They
+     * must agree: storing coordinates under the wrong assembly names another variant.
+     */
+    private function confirmedBuild(GenomicUpload $upload, ?string $stated): ?string
+    {
+        $selected = GenomeBuild::normalize($upload->genome_build);
+
+        if ($stated !== null && $selected !== null && $stated !== $selected) {
+            throw new RuntimeException("The file states {$stated}, but {$selected} was selected for this upload.");
+        }
+
+        return $stated ?? $selected;
+    }
+
+    private function statedBuild(?string $label): ?string
+    {
+        if ($label === null) {
+            return null;
+        }
+
+        return GenomeBuild::normalize($label)
+            ?? throw new RuntimeException('The file states another genome build; only GRCh37 and GRCh38 are supported.');
+    }
+
+    private function buildFromVcfHeader(string $line): ?string
+    {
+        if (preg_match('/^##(?:reference|assembly)=(.+)$/i', $line, $match)) {
+            return match (true) {
+                (bool) preg_match('/grch38|hg38|hs38/i', $match[1]) => 'GRCh38',
+                (bool) preg_match('/grch37|hg19|hs37|b37/i', $match[1]) => 'GRCh37',
+                default => null,
+            };
+        }
+
+        if (! preg_match('/^##contig=<(.+)>$/i', $line, $match)) {
+            return null;
+        }
+        if (preg_match('/(?:^|,)assembly="?([^",]+)/i', $match[1], $assembly)) {
+            // Patch releases such as GRCh38.p14 keep the primary coordinates.
+            return $this->statedBuild(preg_replace('/\.p\d+$/', '', trim($assembly[1])));
+        }
+
+        return preg_match('/(?:^|,)ID=([^,]+)/i', $match[1], $id) && preg_match('/(?:^|,)length=(\d+)/i', $match[1], $length)
+            ? GenomeBuild::fromContigLength($this->normalizeChromosome($id[1]), (int) $length[1])
+            : null;
+    }
+
+    private function isGzip(string $path, string $originalFilename): bool
+    {
+        return str_ends_with(strtolower($path), '.gz') || str_ends_with(strtolower($originalFilename), '.gz');
+    }
+
+    /**
      * @return \Generator<int, string>
      */
     private function readLines(string $path, string $originalFilename): \Generator
     {
-        $isGzip = str_ends_with(strtolower($path), '.gz') || str_ends_with(strtolower($originalFilename), '.gz');
-
-        if ($isGzip) {
+        if ($this->isGzip($path, $originalFilename)) {
             $handle = @gzopen($path, 'rb');
             if ($handle === false) {
                 throw new RuntimeException('Unable to open gzip genomic upload.');
@@ -731,9 +870,9 @@ class GenomicUploadIngestionService
             'mapping_message' => null,
             'chromosome' => $chromosome,
             'position' => (int) $data['position'],
-            'reference_allele' => substr($reference, 0, 500),
-            'alternate_allele' => substr($alternate, 0, 500),
-            'genome_build' => $upload->genome_build ?: 'GRCh38',
+            'reference_allele' => $reference,
+            'alternate_allele' => $alternate,
+            'genome_build' => $data['genome_build'],
             'gene_symbol' => $this->blankToNull(isset($data['gene_symbol']) ? strtoupper((string) $data['gene_symbol']) : null),
             'variant' => $this->blankToNull($data['variant'] ?? null),
             'variant_type' => $this->blankToNull($data['variant_type'] ?? null),
@@ -747,6 +886,31 @@ class GenomicUploadIngestionService
             'created_at' => $now,
             'updated_at' => $now,
         ];
+    }
+
+    /** A truncated allele is a different variant, so over-long alleles are rejected instead. */
+    private function alleleTooLong(string $reference, string $alternate): bool
+    {
+        return max(strlen($reference), strlen($alternate)) > self::MAX_ALLELE_LENGTH;
+    }
+
+    /**
+     * Upload status is shown to every user, and database errors quote the row
+     * being written. Only messages raised by this service are passed through.
+     */
+    private function publicMessage(Throwable $e, int $uploadId): string
+    {
+        if ($e::class === RuntimeException::class) {
+            return $e->getMessage();
+        }
+
+        Log::error('Genomic upload processing failed', [
+            'upload_id' => $uploadId,
+            'exception' => $e::class,
+            'code' => $e->getCode(),
+        ]);
+
+        return 'The genomic data could not be stored. Check the file contents and try again.';
     }
 
     private function normalizeFormat(?string $format): string
@@ -820,8 +984,8 @@ class GenomicUploadIngestionService
             return null;
         }
 
-        $alleles = array_values(array_filter(preg_split('/[\/|]/', explode(':', $genotype, 2)[0]) ?: [], fn ($allele) => $allele !== '.'));
-        if ($alleles === []) {
+        $alleles = preg_split('/[\/|]/', explode(':', $genotype, 2)[0]) ?: [];
+        if ($alleles === [] || in_array('.', $alleles, true)) {
             return null;
         }
 
@@ -1027,13 +1191,44 @@ class GenomicUploadIngestionService
         return $value === '' || $value === '.' ? null : $value;
     }
 
-    /**
-     * @param  array{errors: array<int, string>}  $result
-     */
-    private function addError(array &$result, string $message): void
+    /** @return ParseResult */
+    private function emptyParseResult(): array
     {
-        if (count($result['errors']) < 25) {
-            $result['errors'][] = $message;
+        return ['parsed' => 0, 'skipped' => 0, 'duplicates' => 0, 'errors' => []];
+    }
+
+    /**
+     * What parsing left out. Every later step carries this forward, so an upload
+     * that was only partly read never looks complete.
+     *
+     * @param  ParseResult  $result
+     * @return ParseSummary
+     */
+    private function summarizeParse(array $result): array
+    {
+        return ['skipped' => $result['skipped'], 'duplicates' => $result['duplicates'], 'errors' => $result['errors']];
+    }
+
+    /** @return ParseSummary|null null for uploads parsed before this was recorded */
+    private function storedParseSummary(GenomicUpload $upload): ?array
+    {
+        return $upload->last_result['parse'] ?? null;
+    }
+
+    /**
+     * Counts a skipped row. Reasons are public, so they must not quote the file;
+     * a repeated reason is listed once to leave room for the others.
+     *
+     * @param  ParseResult  $result
+     *
+     * @param-out ParseResult $result
+     */
+    private function skip(array &$result, string $reason): void
+    {
+        $result['skipped']++;
+
+        if (count($result['errors']) < self::MAX_REPORTED_ERRORS && ! in_array($reason, $result['errors'], true)) {
+            $result['errors'][] = $reason;
         }
     }
 }

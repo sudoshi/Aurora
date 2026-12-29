@@ -32,7 +32,7 @@ export function SearchPanel({ slug }: SearchPanelProps) {
           <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 pt-12 text-center">
             <Search className="h-8 w-8 text-muted-foreground/50" />
             <p className="text-[13px] font-medium text-muted-foreground">Search Messages</p>
-            <p className="text-xs text-muted-foreground/60">
+            <p className="text-xs text-muted-foreground">
               Type at least 2 characters to search
             </p>
           </div>

@@ -72,7 +72,7 @@ function SummaryCards({ data }: { data: TimelineData }) {
       <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
         <div className="flex items-center gap-2 mb-2">
           <User size={14} className="text-[#A78BFA]" />
-          <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">Patient</span>
+          <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Patient</span>
         </div>
         <p className="text-sm text-[#E8ECF4] font-semibold font-mono">
           Person {person.person_id}
@@ -86,7 +86,7 @@ function SummaryCards({ data }: { data: TimelineData }) {
       <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
         <div className="flex items-center gap-2 mb-2">
           <ScanLine size={14} className="text-[#60A5FA]" />
-          <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">Studies</span>
+          <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Studies</span>
         </div>
         <p className="text-lg text-[#60A5FA] font-semibold font-mono">
           {summary.total_studies}
@@ -100,7 +100,7 @@ function SummaryCards({ data }: { data: TimelineData }) {
       <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
         <div className="flex items-center gap-2 mb-2">
           <Ruler size={14} className="text-[#2DD4BF]" />
-          <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">Measurements</span>
+          <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Measurements</span>
         </div>
         <p className="text-lg text-[#2DD4BF] font-semibold font-mono">
           {summary.total_measurements}
@@ -116,7 +116,7 @@ function SummaryCards({ data }: { data: TimelineData }) {
       <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
         <div className="flex items-center gap-2 mb-2">
           <Pill size={14} className="text-[#F59E0B]" />
-          <span className="text-[10px] text-[#4A5068] uppercase tracking-wider">Treatments</span>
+          <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Treatments</span>
         </div>
         <p className="text-lg text-[#F59E0B] font-semibold font-mono">
           {summary.total_drugs}
@@ -169,7 +169,7 @@ function VisualTimeline({ data }: { data: TimelineData }) {
 
   if (studies.length === 0) {
     return (
-      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-8 text-center text-sm text-[#4A5068]">
+      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-8 text-center text-sm text-[var(--text-muted)]">
         No imaging studies found for this patient.
       </div>
     );
@@ -185,7 +185,7 @@ function VisualTimeline({ data }: { data: TimelineData }) {
       {/* Drug exposure bars */}
       {drug_exposures.length > 0 && (
         <div className="space-y-1.5">
-          <p className="text-[10px] text-[#4A5068] uppercase tracking-wider mb-2">Treatment Context</p>
+          <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider mb-2">Treatment Context</p>
           <div className="relative" style={{ height: drug_exposures.length * 28 + 4 }}>
             {drug_exposures.map((drug, i) => {
               const left = xPos(drug.start_date);
@@ -219,7 +219,7 @@ function VisualTimeline({ data }: { data: TimelineData }) {
 
       {/* Study nodes on timeline axis */}
       <div className="space-y-2">
-        <p className="text-[10px] text-[#4A5068] uppercase tracking-wider">Imaging Studies</p>
+        <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Imaging Studies</p>
         <div className="relative h-16">
           {/* Axis line */}
           <div className="absolute top-1/2 left-0 right-0 h-px bg-[#222256]" />
@@ -245,7 +245,7 @@ function VisualTimeline({ data }: { data: TimelineData }) {
                   <ScanLine size={14} style={{ color }} />
                 </div>
                 {/* Date label */}
-                <span className="text-[9px] text-[#4A5068] whitespace-nowrap">
+                <span className="text-[9px] text-[var(--text-muted)] whitespace-nowrap">
                   {study.study_date ? new Date(study.study_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "2-digit" }) : "?"}
                 </span>
                 {/* Measurement indicator */}
@@ -284,7 +284,7 @@ function StudyListTable({ studies }: { studies: TimelineStudy[] }) {
           <thead>
             <tr className="border-b border-[#1C1C48]">
               {["Date", "Modality", "Body Part", "Description", "Series", "Images", "Measurements", ""].map(h => (
-                <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider">
+                <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
                   {h}
                 </th>
               ))}
@@ -315,7 +315,7 @@ function StudyListTable({ studies }: { studies: TimelineStudy[] }) {
                       {study.measurement_count}
                     </span>
                   ) : (
-                    <span className="text-[#4A5068] text-xs">--</span>
+                    <span className="text-[var(--text-muted)] text-xs">--</span>
                   )}
                 </td>
                 <td className="px-4 py-3">
@@ -340,7 +340,7 @@ function StudyListTable({ studies }: { studies: TimelineStudy[] }) {
 function DrugExposureTable({ drugs }: { drugs: DrugExposure[] }) {
   if (drugs.length === 0) {
     return (
-      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-6 text-center text-sm text-[#4A5068]">
+      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-6 text-center text-sm text-[var(--text-muted)]">
         No drug exposures found in the imaging window.
       </div>
     );
@@ -359,7 +359,7 @@ function DrugExposureTable({ drugs }: { drugs: DrugExposure[] }) {
           <thead>
             <tr className="border-b border-[#1C1C48]">
               {["Drug Name", "Class", "Start", "End", "Days Supply"].map(h => (
-                <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider">
+                <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
                   {h}
                 </th>
               ))}

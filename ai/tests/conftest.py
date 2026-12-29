@@ -1,17 +1,23 @@
 """Shared test fixtures for Aurora AI service."""
 
+import secrets
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
 
+from pydantic import SecretStr
+
+from app.config import settings
 from app.main import app
 
 
 @pytest.fixture
-def client():
-    """FastAPI TestClient using the main app instance."""
-    return TestClient(app)
+def client(monkeypatch):
+    """Use an ephemeral service identity in each test."""
+    token = secrets.token_hex(32)
+    monkeypatch.setattr(settings, "ai_service_token", SecretStr(token))
+    return TestClient(app, headers={"Authorization": f"Bearer {token}"})
 
 
 @pytest.fixture

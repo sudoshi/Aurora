@@ -7,6 +7,7 @@ use App\Models\ClinicalCase;
 use App\Models\DiscussionAttachment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 
 class CaseDiscussionService
 {
@@ -46,7 +47,7 @@ class CaseDiscussionService
     /**
      * Upload attachments for a clinical case discussion.
      *
-     * @param  array<\Illuminate\Http\UploadedFile>  $files
+     * @param  array<UploadedFile>  $files
      * @return array<DiscussionAttachment>
      */
     public function uploadAttachments(int $caseId, array $files, User $user): array

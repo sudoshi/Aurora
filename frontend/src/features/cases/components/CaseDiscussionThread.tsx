@@ -72,7 +72,7 @@ function DiscussionMessage({
           <span className="text-xs font-medium text-[#B4BAC8]">
             {message.user?.name ?? "Unknown"}
           </span>
-          <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[#4A5068]">
+          <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[var(--text-muted)]">
             {formattedDate}
           </span>
         </div>
@@ -85,7 +85,7 @@ function DiscussionMessage({
           <button
             type="button"
             onClick={() => setReplying(!replying)}
-            className="mt-2 inline-flex items-center gap-1 text-[10px] text-[#4A5068] transition-colors hover:text-[#2DD4BF]"
+            className="mt-2 inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)] transition-colors hover:text-[#2DD4BF]"
           >
             <Reply size={10} />
             Reply
@@ -100,7 +100,7 @@ function DiscussionMessage({
               value={replyContent}
               onChange={(e) => setReplyContent(e.target.value)}
               placeholder="Write a reply..."
-              className="flex-1 rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[#4A5068] focus:border-[#2DD4BF] focus:outline-none"
+              className="flex-1 rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none"
               autoFocus
             />
             <button
@@ -158,7 +158,7 @@ export function CaseDiscussionThread({ caseId }: CaseDiscussionThreadProps) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <span className="text-sm text-[#4A5068]">Loading discussion...</span>
+        <span className="text-sm text-[var(--text-muted)]">Loading discussion...</span>
       </div>
     );
   }
@@ -174,9 +174,9 @@ export function CaseDiscussionThread({ caseId }: CaseDiscussionThreadProps) {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-12">
-          <MessageSquare size={24} className="mb-2 text-[#4A5068]" />
+          <MessageSquare size={24} className="mb-2 text-[var(--text-muted)]" />
           <p className="text-sm text-[#7A8298]">No discussion yet</p>
-          <p className="mt-1 text-xs text-[#4A5068]">
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
             Start the conversation below.
           </p>
         </div>

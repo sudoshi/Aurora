@@ -2,6 +2,7 @@
 
 namespace App\Models\Clinical;
 
+use Database\Factories\Clinical\GeneDrugInteractionFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,7 +14,7 @@ class GeneDrugInteraction extends Model
 
     protected static function newFactory()
     {
-        return \Database\Factories\Clinical\GeneDrugInteractionFactory::new();
+        return GeneDrugInteractionFactory::new();
     }
 
     protected $table = 'clinical.gene_drug_interactions';

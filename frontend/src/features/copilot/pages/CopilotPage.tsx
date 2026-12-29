@@ -5,8 +5,8 @@ import {
   Pill,
   Dna,
   TrendingUp,
-  Search,
   Sparkles,
+  AlertTriangle,
 } from "lucide-react";
 // cn imported if needed by sub-components
 import { TabBar, TabPanel } from "@/components/ui/Tabs";
@@ -14,11 +14,13 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { PatientAutocomplete } from "@/components/ui/PatientAutocomplete";
 import { usePatientProfile } from "@/features/patient-profile/hooks/useProfiles";
+import { COPILOT_PROFILE_SECTIONS } from "@/features/patient-profile/api/profileApi";
 import { TrialMatchResults } from "../components/TrialMatchResults";
 import { GuidelineConcordance } from "../components/GuidelineConcordance";
 import { DrugInteractionPanel } from "../components/DrugInteractionPanel";
-import { useTrialMatch, useVariantInterpretation, usePrognosticScores } from "../hooks/useDecisionSupport";
+import { useVariantInterpretation, usePrognosticScores } from "../hooks/useDecisionSupport";
 import type { PatientContext, VariantInterpretation, PrognosticScore } from "../types/decision-support";
 
 // ---------------------------------------------------------------------------
@@ -108,7 +110,29 @@ function GenomicsPanel({ patientId: _patientId }: { patientId: number | null }) 
         </div>
       )}
 
-      {mutation.data && <VariantResult data={mutation.data} />}
+      {mutation.data?.ai_status === "degraded" && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-3 text-xs text-[var(--warning-light)]"
+        >
+          <AlertTriangle size={15} className="mt-0.5 shrink-0" />
+          <div>
+            <p className="font-semibold">Variant Interpretation Degraded</p>
+            <p className="mt-0.5 text-[var(--text-secondary)]">
+              {mutation.data.error || "The language model is unavailable; variant interpretation could not be generated."}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {mutation.data?.interpretation && (
+        <div className="space-y-2">
+          <VariantResult data={mutation.data.interpretation} />
+          {mutation.data.disclaimer && (
+            <p className="text-xs text-[var(--text-muted)]">{mutation.data.disclaimer}</p>
+          )}
+        </div>
+      )}
 
       {!mutation.data && !mutation.isPending && !mutation.isError && (
         <EmptyState
@@ -188,49 +212,88 @@ const RISK_STYLES: Record<string, { color: string; bg: string }> = {
 };
 
 function PrognosisPanel({ patientContext }: { patientContext: PatientContext | null }) {
-  const { data, isLoading, isError } = usePrognosticScores(patientContext);
-
-  if (isLoading) {
-    return (
-      <div className="space-y-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-raised)] p-4 space-y-2">
-            <Skeleton variant="text" width="50%" />
-            <Skeleton variant="text" width="30%" height="24px" />
-            <Skeleton variant="text" width="80%" />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className="rounded-lg border border-[#F0607A]/20 bg-[#F0607A]/5 p-4 text-center">
-        <p className="text-sm text-[#F0607A]">Failed to compute prognostic scores</p>
-      </div>
-    );
-  }
-
-  if (!data || data.scores.length === 0) {
-    return (
-      <EmptyState
-        icon={<TrendingUp size={32} className="text-[var(--text-ghost)]" />}
-        title="No Prognostic Scores"
-        message={
-          patientContext
-            ? "No prognostic scores could be computed for this patient."
-            : "Select a patient to compute prognostic scores."
-        }
-      />
-    );
-  }
+  const mutation = usePrognosticScores();
+  const data = mutation.data;
+  const degraded = data?.ai_status === "degraded";
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      {data.scores.map((score) => (
-        <PrognosticCard key={score.score_name} score={score} />
-      ))}
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <p className="text-xs text-[var(--text-muted)]">
+          Compute rule-based and advisory prognostic scores for the loaded patient profile.
+        </p>
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={() => patientContext && mutation.mutate(patientContext)}
+          disabled={!patientContext || mutation.isPending}
+        >
+          <TrendingUp size={12} className="mr-1.5" />
+          {mutation.isPending ? "Computing..." : "Compute Prognostic Scores"}
+        </Button>
+      </div>
+
+      {mutation.isPending && (
+        <div className="space-y-3">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-raised)] p-4 space-y-2">
+              <Skeleton variant="text" width="50%" />
+              <Skeleton variant="text" width="30%" height="24px" />
+              <Skeleton variant="text" width="80%" />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {mutation.isError && (
+        <div role="alert" className="rounded-lg border border-[var(--critical-border)] bg-[var(--critical-bg)] p-4 text-center">
+          <p className="text-sm text-[var(--critical-light)]">Failed to compute prognostic scores</p>
+        </div>
+      )}
+
+      {data && degraded && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-3 text-xs text-[var(--warning-light)]"
+        >
+          <AlertTriangle size={15} className="mt-0.5 shrink-0" />
+          <div>
+            <p className="font-semibold">Prognostic Scoring Degraded</p>
+            <p className="mt-0.5 text-[var(--text-secondary)]">
+              {data.error || "The language model is unavailable; advisory risk stratification could not be completed."}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {data && data.scores.length > 0 && (
+        <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {data.scores.map((score) => (
+              <PrognosticCard key={score.score_name} score={score} />
+            ))}
+          </div>
+          {data.disclaimer && (
+            <p className="text-xs text-[var(--text-muted)]">{data.disclaimer}</p>
+          )}
+        </div>
+      )}
+
+      {data && !degraded && data.scores.length === 0 && (
+        <EmptyState
+          icon={<TrendingUp size={32} className="text-[var(--text-ghost)]" />}
+          title="No Prognostic Scores"
+          message="No prognostic scores could be computed for this patient."
+        />
+      )}
+
+      {!data && !mutation.isPending && !mutation.isError && (
+        <EmptyState
+          icon={<TrendingUp size={32} className="text-[var(--text-ghost)]" />}
+          title="Prognostic Risk Scores"
+          message="Click 'Compute Prognostic Scores' above to run scoring for this patient."
+        />
+      )}
     </div>
   );
 }
@@ -269,21 +332,12 @@ function PrognosticCard({ score }: { score: PrognosticScore }) {
 
 export default function CopilotPage() {
   const [activeTab, setActiveTab] = useState("trials");
-  const [patientIdInput, setPatientIdInput] = useState("");
   const [selectedPatientId, setSelectedPatientId] = useState<number | null>(null);
 
-  const { data: profile } = usePatientProfile(selectedPatientId);
-
-  const handleSearch = () => {
-    const parsed = Number(patientIdInput.trim());
-    if (!Number.isNaN(parsed) && parsed > 0) {
-      setSelectedPatientId(parsed);
-    }
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") handleSearch();
-  };
+  const { data: profile, isError: profileError } = usePatientProfile(
+    selectedPatientId,
+    COPILOT_PROFILE_SECTIONS,
+  );
 
   // Derive patient context from profile
   const patientContext: PatientContext | null = useMemo(() => {
@@ -301,9 +355,6 @@ export default function CopilotPage() {
     return [...new Set((profile.medications ?? []).map((m) => m.concept_name).filter(Boolean))];
   }, [profile]);
 
-  // Trial match query
-  const trialQuery = useTrialMatch(selectedPatientId);
-
   return (
     <div className="space-y-6">
       {/* Page header */}
@@ -319,48 +370,58 @@ export default function CopilotPage() {
         </p>
       </div>
 
+      {/* Advisory RUO Notice */}
+      <div
+        role="note"
+        className="flex items-start gap-2.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] px-4 py-2.5 text-xs text-[var(--warning-light)]"
+      >
+        <AlertTriangle size={15} className="mt-0.5 shrink-0" />
+        <span>
+          Advisory AI decision support (Research Use Only). Verify all trial matches, guideline suggestions, drug interactions, and prognostic scores against primary clinical sources.
+        </span>
+      </div>
+
       {/* Patient selector */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 flex-1 max-w-md">
-          <div className="relative flex-1">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-ghost)]" />
-            <input
-              type="text"
-              value={patientIdInput}
-              onChange={(e) => setPatientIdInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="Enter patient ID..."
-              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-base)] pl-9 pr-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF]/50"
-            />
-          </div>
-          <Button variant="primary" size="sm" onClick={handleSearch}>
-            Load Patient
-          </Button>
-        </div>
+      <div className="flex items-center gap-3 flex-wrap">
+        <PatientAutocomplete
+          id="copilot-patient-search"
+          placeholder="Search patient by name, MRN, or ID..."
+          submitLabel="Load Patient"
+          onSelect={(patientId) => setSelectedPatientId(patientId)}
+        />
 
         {selectedPatientId && profile && (
           <div className="flex items-center gap-2">
             <Badge variant="primary" className="text-xs">
               Patient #{selectedPatientId}
             </Badge>
-            <span className="text-xs text-[var(--text-muted)]">
+            <span className="text-xs text-[var(--text-secondary)]">
               {profile.patient.first_name} {profile.patient.last_name}
             </span>
           </div>
         )}
       </div>
 
+      {selectedPatientId && profileError && (
+        <div
+          role="alert"
+          className="rounded-lg border border-[var(--critical-border)] bg-[var(--critical-bg)] px-4 py-3 text-sm text-[var(--critical-light)]"
+        >
+          Could not load Patient #{selectedPatientId}. Verify the patient ID or search by name/MRN above.
+        </div>
+      )}
+
       {/* No patient selected */}
       {!selectedPatientId && (
         <EmptyState
           icon={<Sparkles size={40} className="text-[var(--text-ghost)]" />}
           title="Select a Patient"
-          message="Enter a patient ID above to access clinical decision support tools."
+          message="Search for a patient by name, MRN, or patient ID above to access clinical decision support tools."
         />
       )}
 
       {/* Tabs + content */}
-      {selectedPatientId && (
+      {selectedPatientId && !profileError && (
         <>
           <TabBar
             tabs={COPILOT_TABS}
@@ -369,11 +430,7 @@ export default function CopilotPage() {
           />
 
           <TabPanel id="trials" active={activeTab === "trials"}>
-            <TrialMatchResults
-              trials={trialQuery.data?.trials}
-              isLoading={trialQuery.isLoading}
-              isError={trialQuery.isError}
-            />
+            <TrialMatchResults patientContext={patientContext} />
           </TabPanel>
 
           <TabPanel id="guidelines" active={activeTab === "guidelines"}>

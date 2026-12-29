@@ -28,6 +28,8 @@ Respond in this exact JSON format:
 
 async def check_ollama_health() -> str:
     """Check if Ollama is reachable and the model is available."""
+    if not settings.ollama_base_url:
+        return "unavailable"
     parsed = urlparse(settings.ollama_base_url)
     if parsed.hostname == "host.docker.internal" and not os.path.exists("/.dockerenv"):
         return "unavailable"
@@ -39,7 +41,7 @@ async def check_ollama_health() -> str:
             if response.status_code == 200:
                 tags = response.json()
                 models = [m.get("name", "") for m in tags.get("models", [])]
-                if any(settings.ollama_model in m for m in models):
+                if settings.ollama_model and settings.ollama_model in models:
                     return "ok"
                 return f"model_not_found (available: {', '.join(models[:5])})"
             return "error"

@@ -90,7 +90,7 @@ def _fetch_patient_summary_data(patient_id: int) -> dict[str, Any]:
     with get_session() as session:
         patient = session.execute(
             text("""
-                SELECT id, first_name, last_name, date_of_birth, gender,
+                SELECT id, first_name, last_name, date_of_birth, sex AS gender,
                        race, ethnicity
                 FROM clinical.patients
                 WHERE id = :pid
@@ -109,7 +109,7 @@ def _fetch_patient_summary_data(patient_id: int) -> dict[str, Any]:
             }
             for r in session.execute(
                 text("""
-                    SELECT condition_name, onset_date, status
+                    SELECT concept_name AS condition_name, onset_date, status
                     FROM clinical.conditions
                     WHERE patient_id = :pid
                     ORDER BY onset_date DESC NULLS LAST
@@ -122,7 +122,8 @@ def _fetch_patient_summary_data(patient_id: int) -> dict[str, Any]:
             {"name": r.medication_name, "dosage": r.dosage, "status": r.status}
             for r in session.execute(
                 text("""
-                    SELECT medication_name, dosage, status
+                    SELECT drug_name AS medication_name,
+                           NULLIF(CONCAT_WS(' ', dose_value, dose_unit), '') AS dosage, status
                     FROM clinical.medications
                     WHERE patient_id = :pid
                     ORDER BY start_date DESC NULLS LAST
@@ -138,7 +139,7 @@ def _fetch_patient_summary_data(patient_id: int) -> dict[str, Any]:
             }
             for r in session.execute(
                 text("""
-                    SELECT procedure_name, procedure_date
+                    SELECT procedure_name, performed_date AS procedure_date
                     FROM clinical.procedures
                     WHERE patient_id = :pid
                     ORDER BY procedure_date DESC NULLS LAST
@@ -156,7 +157,7 @@ def _fetch_patient_summary_data(patient_id: int) -> dict[str, Any]:
             }
             for r in session.execute(
                 text("""
-                    SELECT measurement_name, value_numeric, unit, measurement_date
+                    SELECT measurement_name, value_numeric, unit, measured_at AS measurement_date
                     FROM clinical.measurements
                     WHERE patient_id = :pid
                     ORDER BY measurement_date DESC NULLS LAST
@@ -174,10 +175,10 @@ def _fetch_patient_summary_data(patient_id: int) -> dict[str, Any]:
             }
             for r in session.execute(
                 text("""
-                    SELECT observation_name, value_as_string, category
+                    SELECT observation_name, COALESCE(value_text, value_numeric::text) AS value_as_string, category
                     FROM clinical.observations
                     WHERE patient_id = :pid
-                    ORDER BY observation_date DESC NULLS LAST
+                    ORDER BY observed_at DESC NULLS LAST
                 """),
                 {"pid": patient_id},
             ).fetchall()
@@ -186,15 +187,15 @@ def _fetch_patient_summary_data(patient_id: int) -> dict[str, Any]:
         recent_notes = [
             {
                 "type": r.note_type,
-                "text": r.note_text[:500],
+                "text": (r.note_text or "")[:500],
                 "date": str(r.note_date) if r.note_date else None,
             }
             for r in session.execute(
                 text("""
-                    SELECT note_type, note_text, note_date
-                    FROM clinical.notes
+                    SELECT note_type, content AS note_text, authored_at AS note_date
+                    FROM clinical.clinical_notes
                     WHERE patient_id = :pid
-                    ORDER BY note_date DESC NULLS LAST
+                    ORDER BY authored_at DESC NULLS LAST
                     LIMIT 5
                 """),
                 {"pid": patient_id},
@@ -230,7 +231,7 @@ def _fetch_session_data(session_id: int) -> dict[str, Any]:
     with get_session() as db_session:
         visit = db_session.execute(
             text("""
-                SELECT v.id, v.patient_id, v.visit_date, v.visit_type, v.provider_name,
+                SELECT v.id, v.patient_id, v.admission_date AS visit_date, v.visit_type, v.attending_provider AS provider_name,
                        p.first_name, p.last_name
                 FROM clinical.visits v
                 JOIN clinical.patients p ON p.id = v.patient_id
@@ -250,13 +251,13 @@ def _fetch_session_data(session_id: int) -> dict[str, Any]:
             }
             for r in db_session.execute(
                 text("""
-                    SELECT note_type, note_text, note_date
-                    FROM clinical.notes
+                    SELECT note_type, content AS note_text, authored_at AS note_date
+                    FROM clinical.clinical_notes
                     WHERE patient_id = :pid
-                        AND note_date = :vdate
-                    ORDER BY note_date DESC NULLS LAST
+                        AND visit_id = :visit_id
+                    ORDER BY authored_at DESC NULLS LAST
                 """),
-                {"pid": visit.patient_id, "vdate": visit.visit_date},
+                {"pid": visit.patient_id, "visit_id": visit.id},
             ).fetchall()
         ]
 
@@ -276,14 +277,17 @@ def _fetch_session_data(session_id: int) -> dict[str, Any]:
 
 
 def _fetch_case_data(case_id: int) -> dict[str, Any]:
-    """Fetch case data for brief generation.
-
-    Uses the patient profile as the case basis, enriched with
-    all clinical notes and observations.
-    """
-    # In Aurora, a "case" maps to a patient's complete clinical record
-    patient_data = _fetch_patient_summary_data(case_id)
-    return patient_data
+    """Resolve the authorized case's linked patient. The two IDs are independent."""
+    with get_session() as session:
+        patient_id = session.execute(
+            text(
+                "SELECT patient_id FROM app.cases WHERE id = :id AND deleted_at IS NULL"
+            ),
+            {"id": case_id},
+        ).scalar()
+    if patient_id is None:
+        raise ValueError("No linked patient found for this case")
+    return _fetch_patient_summary_data(patient_id)
 
 
 # ── Request/Response models ──────────────────────────────────────────────────
@@ -292,7 +296,7 @@ def _fetch_case_data(case_id: int) -> dict[str, Any]:
 class SummarizeRequest(BaseModel):
     patient_id: int | None = Field(default=None, description="Patient to summarize")
     case_id: int | None = Field(
-        default=None, description="Case/patient ID to summarize"
+        default=None, description="Case whose linked patient should be summarized"
     )
     context: str = Field(
         default="",
@@ -325,7 +329,7 @@ class SessionNoteResponse(BaseModel):
 
 
 class CaseBriefRequest(BaseModel):
-    case_id: int = Field(..., description="Case/patient ID")
+    case_id: int = Field(..., description="Aurora case ID")
     presentation_type: str = Field(
         default="tumor_board",
         description="Type: tumor_board, mdr, grand_rounds, or handoff",
@@ -456,19 +460,23 @@ Do NOT fabricate any clinical data — use only what is provided.
 async def summarize(request: SummarizeRequest) -> SummarizeResponse:
     """Summarize a patient's clinical profile.
 
-    Takes a patient_id or case_id (which maps to patient_id in Aurora)
+    Takes a patient_id or case_id
     and generates a structured clinical summary using the patient's
     complete clinical data.
     """
-    pid = request.patient_id or request.case_id
-    if pid is None:
+    if (request.patient_id is None) == (request.case_id is None):
         raise HTTPException(
             status_code=400,
-            detail="Either patient_id or case_id is required",
+            detail="Supply exactly one patient_id or case_id",
         )
 
     try:
-        patient_data = _fetch_patient_summary_data(pid)
+        if request.case_id is not None:
+            patient_data = _fetch_case_data(request.case_id)
+        else:
+            assert request.patient_id is not None
+            patient_data = _fetch_patient_summary_data(request.patient_id)
+        pid = patient_data["patient_id"]
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e)) from e
 
@@ -489,7 +497,7 @@ async def summarize(request: SummarizeRequest) -> SummarizeResponse:
     current_medications = [
         f"{m['name']} {m.get('dosage', '')}".strip()
         for m in patient_data.get("medications", [])
-        if m.get("status") != "stopped"
+        if m.get("status") == "active"
     ]
 
     # Extract key findings from observations
@@ -547,7 +555,7 @@ async def session_note(request: SessionNoteRequest) -> SessionNoteResponse:
 async def case_brief(request: CaseBriefRequest) -> CaseBriefResponse:
     """Generate a presentation-ready case brief.
 
-    Takes a case/patient ID and presentation type (tumor_board, mdr,
+    Takes a case ID and presentation type (tumor_board, mdr,
     grand_rounds, handoff) and generates a structured case brief
     suitable for that type of clinical presentation.
     """

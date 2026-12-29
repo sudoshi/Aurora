@@ -47,6 +47,7 @@ export interface AbbyQueryRequest {
 }
 
 export interface AbbyQueryResponse {
+  message_id?: string;
   content: string;
   suggestions: string[];
   sources: AbbySource[];
@@ -56,6 +57,9 @@ export interface AbbyQueryResponse {
   retrieval_time_ms: number;
   generation_time_ms: number;
   conversation_id?: number;
+  ai_status?: "ok" | "degraded";
+  evidence_grade?: string | null;
+  disclaimer?: string | null;
 }
 
 export interface AbbySource {
@@ -155,7 +159,7 @@ export interface AbbyResponseCardProps {
   message: AbbyMessage;
   sources: AbbySource[];
   objectReferences: ObjectReference[];
-  onFeedback?: (feedback: AbbyFeedbackRequest) => void;
+  onFeedback?: (feedback: AbbyFeedbackRequest) => Promise<void> | void;
   onObjectReferenceClick?: (ref: ObjectReference) => void;
   compact?: boolean;
 }
@@ -173,7 +177,7 @@ export interface AbbyTypingIndicatorProps {
 export interface AbbyFeedbackProps {
   messageId: string;
   existingFeedback?: AbbyFeedback;
-  onSubmit: (feedback: AbbyFeedbackRequest) => void;
+  onSubmit: (feedback: AbbyFeedbackRequest) => Promise<void> | void;
 }
 
 export interface AbbyMentionHandlerProps {

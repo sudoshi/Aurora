@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { getEcho } from "@/lib/echo";
+import { useRealtimeStatus } from "@/lib/useRealtime";
 
 /**
  * Manages typing indicator whispers on the private channel.
@@ -9,11 +10,12 @@ import { getEcho } from "@/lib/echo";
  */
 export function useTypingIndicator(channelId: number | undefined) {
   const [isTyping, setIsTyping] = useState(false);
+  const realtimeStatus = useRealtimeStatus();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastWhisperRef = useRef(0);
 
   useEffect(() => {
-    if (!channelId) return;
+    if (!channelId || realtimeStatus === "disabled") return;
     const echo = getEcho();
     if (!echo) return;
 
@@ -33,7 +35,7 @@ export function useTypingIndicator(channelId: number | undefined) {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       setIsTyping(false);
     };
-  }, [channelId]);
+  }, [channelId, realtimeStatus]);
 
   const sendTypingWhisper = useCallback(() => {
     if (!channelId) return;

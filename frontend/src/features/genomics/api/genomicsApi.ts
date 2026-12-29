@@ -2,6 +2,7 @@ import apiClient from "@/lib/api-client";
 import type {
   GenomicUpload,
   GenomicVariant,
+  PatientVariantSummary,
   GenomicCohortCriterion,
   GenomicsStats,
   PaginatedResponse,
@@ -36,8 +37,23 @@ export async function listUploads(params?: {
   per_page?: number;
   page?: number;
 }): Promise<PaginatedResponse<GenomicUpload>> {
-  const { data } = await apiClient.get(`${BASE}/uploads`, { params });
-  return data;
+  const { data } = await apiClient.get<{
+    data?: GenomicUpload[];
+    meta?: { total?: number; page?: number; current_page?: number; per_page?: number; last_page?: number };
+    total?: number;
+    current_page?: number;
+    per_page?: number;
+    last_page?: number;
+  }>(`${BASE}/uploads`, { params });
+
+  const items = Array.isArray(data?.data) ? data.data : [];
+  return {
+    data: items,
+    total: data?.meta?.total ?? data?.total ?? items.length,
+    current_page: data?.meta?.page ?? data?.meta?.current_page ?? data?.current_page ?? 1,
+    per_page: data?.meta?.per_page ?? data?.per_page ?? params?.per_page ?? 25,
+    last_page: data?.meta?.last_page ?? data?.last_page ?? 1,
+  };
 }
 
 export async function uploadVariantFile(payload: {
@@ -92,12 +108,37 @@ export async function listVariants(params?: {
   per_page?: number;
   page?: number;
 }): Promise<PaginatedResponse<GenomicVariant>> {
-  const { data } = await apiClient.get(`${BASE}/variants`, { params });
-  return data;
+  const { data } = await apiClient.get<{
+    data?: GenomicVariant[];
+    meta?: { total?: number; page?: number; current_page?: number; per_page?: number; last_page?: number };
+    total?: number;
+    current_page?: number;
+    per_page?: number;
+    last_page?: number;
+  }>(`${BASE}/variants`, { params });
+
+  const items = Array.isArray(data?.data) ? data.data : [];
+  return {
+    data: items,
+    total: data?.meta?.total ?? data?.total ?? items.length,
+    current_page: data?.meta?.page ?? data?.meta?.current_page ?? data?.current_page ?? 1,
+    per_page: data?.meta?.per_page ?? data?.per_page ?? params?.per_page ?? 25,
+    last_page: data?.meta?.last_page ?? data?.last_page ?? 1,
+  };
 }
 
 export async function getVariant(id: number): Promise<GenomicVariant> {
   const { data } = await apiClient.get(`${BASE}/variants/${id}`);
+  return data.data;
+}
+
+export async function getPatientVariantSummary(
+  patientId: number,
+): Promise<PatientVariantSummary> {
+  const { data } = await apiClient.get<{
+    success?: boolean;
+    data: PatientVariantSummary;
+  }>(`${BASE}/patients/${patientId}/variant-summary`);
   return data.data;
 }
 
@@ -154,18 +195,36 @@ export async function searchClinVar(params?: {
   per_page?: number;
   page?: number;
 }): Promise<PaginatedResponse<ClinVarVariant>> {
-  const { data } = await apiClient.get(`${BASE}/clinvar/search`, { params });
-  return data;
+  const { data } = await apiClient.get<{
+    data?: ClinVarVariant[];
+    meta?: { total?: number; page?: number; current_page?: number; per_page?: number; last_page?: number };
+    total?: number;
+    current_page?: number;
+    per_page?: number;
+    last_page?: number;
+  }>(`${BASE}/clinvar/search`, { params });
+
+  const items = Array.isArray(data?.data) ? data.data : [];
+  return {
+    data: items,
+    total: data?.meta?.total ?? data?.total ?? items.length,
+    current_page: data?.meta?.page ?? data?.meta?.current_page ?? data?.current_page ?? 1,
+    per_page: data?.meta?.per_page ?? data?.per_page ?? params?.per_page ?? 50,
+    last_page: data?.meta?.last_page ?? data?.last_page ?? 1,
+  };
 }
 
-export async function syncClinVar(papuOnly = false): Promise<{
-  inserted: number;
-  updated: number;
-  errors: number;
-  log_id: number;
+export async function syncClinVar(): Promise<{
+  inserted?: number;
+  updated?: number;
+  errors?: number;
+  log_id?: number;
+  sync_status?: "queued" | "running" | "completed" | "failed";
+  status?: string;
+  message?: string;
 }> {
-  const { data } = await apiClient.post(`${BASE}/clinvar/sync`, { papu_only: papuOnly });
-  return data.data;
+  const { data } = await apiClient.post(`${BASE}/clinvar/sync`, {});
+  return data?.data ?? data ?? {};
 }
 
 export async function annotateClinVar(uploadId: number): Promise<{
@@ -197,20 +256,14 @@ export async function getRadiogenomicsPanel(
 
 // --- AI Genomic Briefing ---
 
-const AI_BASE = (import.meta as unknown as { env: Record<string, string | undefined> }).env.VITE_AI_URL ?? "http://localhost:8100/api";
-
 export async function generateGenomicBriefing(
   payload: GenomicBriefingRequest,
 ): Promise<GenomicBriefingResponse> {
-  const resp = await fetch(`${AI_BASE}/decision-support/genomic-briefing`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!resp.ok) {
-    return { briefing: "", generated_at: "", variant_count: 0, actionable_count: 0, error: `HTTP ${resp.status}` };
-  }
-  return resp.json();
+  const { data } = await apiClient.post<GenomicBriefingResponse>(
+    "/ai/decision-support/genomic-briefing",
+    payload,
+  );
+  return data;
 }
 
 // --- AI Variant Interpretation ---
@@ -219,14 +272,26 @@ export async function interpretVariant(
   gene: string,
   variant: string,
   cancerType?: string,
-): Promise<{ interpretation?: { gene: string; variant: string; classification: string; clinical_significance: string; actionable: boolean; targeted_therapies: string[]; clinical_trials: string[]; references: string[] }; error?: string }> {
-  const resp = await fetch(`${AI_BASE}/decision-support/variant-interpret`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ gene, variant, cancer_type: cancerType }),
-  });
-  if (!resp.ok) {
-    return { error: `HTTP ${resp.status}` };
-  }
-  return resp.json();
+): Promise<{
+  interpretation?: {
+    gene: string;
+    variant: string;
+    classification: string;
+    clinical_significance: string;
+    actionable: boolean;
+    targeted_therapies: string[];
+    clinical_trials: string[];
+    references: string[];
+  } | null;
+  error?: string | null;
+}> {
+  const { data } = await apiClient.post(
+    "/ai/decision-support/variant-interpret",
+    {
+      gene,
+      variant,
+      cancer_type: cancerType ?? null,
+    },
+  );
+  return data;
 }

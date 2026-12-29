@@ -13,6 +13,13 @@ import { cn } from "@/lib/utils";
 import { useGenomicVariants } from "../hooks/useGenomics";
 import { VariantExpandedRow } from "./VariantExpandedRow";
 import type { GeneDrugInteraction } from "../types";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import {
+  formatVariantAlteration,
+  getSignificanceBadge,
+  getVariantSignificance,
+  type SignificanceTone,
+} from "../utils/variantClassification";
 
 interface GenomicVariantTableProps {
   patientId: number;
@@ -22,27 +29,28 @@ interface GenomicVariantTableProps {
 const SIGNIFICANCE_OPTIONS = [
   { value: "", label: "All" },
   { value: "pathogenic", label: "Pathogenic" },
-  { value: "likely pathogenic", label: "Likely Pathogenic" },
-  { value: "uncertain significance", label: "VUS" },
+  { value: "likely_pathogenic", label: "Likely Pathogenic" },
+  { value: "pathogenic/likely_pathogenic", label: "Pathogenic / Likely Pathogenic" },
+  { value: "VUS", label: "VUS / Uncertain Significance" },
   { value: "benign", label: "Benign" },
-  { value: "likely benign", label: "Likely Benign" },
+  { value: "likely_benign", label: "Likely Benign" },
 ];
 
-const SIG_BADGE: Record<string, { cls: string; icon: typeof ShieldAlert }> = {
+const TONE_BADGE_STYLE: Record<SignificanceTone, { cls: string; icon: typeof ShieldAlert }> = {
   pathogenic: { cls: "bg-[#F0607A]/15 text-[#F0607A]", icon: ShieldAlert },
-  "likely pathogenic": { cls: "bg-orange-400/15 text-orange-400", icon: ShieldAlert },
-  "uncertain significance": { cls: "bg-[#F59E0B]/15 text-[#F59E0B]", icon: ShieldQuestion },
-  "likely benign": { cls: "bg-blue-400/15 text-blue-400", icon: ShieldCheck },
+  likely_pathogenic: { cls: "bg-orange-400/15 text-orange-400", icon: ShieldAlert },
+  pathogenic_likely_pathogenic: { cls: "bg-rose-400/15 text-rose-300", icon: ShieldAlert },
+  uncertain: { cls: "bg-[#F59E0B]/15 text-[#F59E0B]", icon: ShieldQuestion },
+  likely_benign: { cls: "bg-blue-400/15 text-blue-400", icon: ShieldCheck },
   benign: { cls: "bg-[#2DD4BF]/15 text-[#2DD4BF]", icon: ShieldCheck },
+  other: { cls: "bg-[#7A8298]/15 text-[#B4BAC8]", icon: ShieldQuestion },
 };
 
-function getSigBadge(sig: string | null) {
-  if (!sig) return null;
-  const key = sig.toLowerCase();
-  for (const [k, v] of Object.entries(SIG_BADGE)) {
-    if (key.includes(k)) return { ...v, label: k };
-  }
-  return null;
+function getTableSigBadge(sig: string | null) {
+  const badge = getSignificanceBadge(sig);
+  if (!badge) return null;
+  const style = TONE_BADGE_STYLE[badge.tone];
+  return { ...style, label: badge.label };
 }
 
 export function GenomicVariantTable({ patientId, interactions }: GenomicVariantTableProps) {
@@ -51,7 +59,13 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
   const [geneSearch, setGeneSearch] = useState("");
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
-  const { data: variantsPage, isLoading } = useGenomicVariants({
+  const {
+    data: variantsPage,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useGenomicVariants({
     person_id: patientId,
     per_page: 25,
     page,
@@ -61,7 +75,7 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
 
   const variants = variantsPage?.data ?? [];
   const totalPages = variantsPage?.last_page ?? 1;
-  const totalVariants = variantsPage?.total ?? 0;
+  const totalVariants = variantsPage?.total ?? variants.length;
 
   return (
     <div className="space-y-3">
@@ -70,8 +84,8 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
         <div className="flex items-center gap-2">
           <Dna size={16} className="text-[#A78BFA]" />
           <h3 className="text-sm font-semibold text-[#E8ECF4]">
-            All Variants
-            <span className="ml-2 text-xs text-[#4A5068] font-normal">
+            All Variants{" "}
+            <span className="ml-1 text-xs text-[var(--text-muted)] font-normal">
               ({totalVariants})
             </span>
           </h3>
@@ -79,6 +93,7 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
         <div className="flex items-center gap-2">
           {/* Significance filter */}
           <select
+            aria-label="Filter variants by clinical significance"
             value={sigFilter}
             onChange={(e) => { setSigFilter(e.target.value); setPage(1); }}
             className="rounded-md border border-[#1C1C48] bg-[#10102A] px-2 py-1.5 text-xs text-[#B4BAC8] focus:border-[#2A2A60] focus:outline-none"
@@ -89,13 +104,14 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
           </select>
           {/* Gene search */}
           <div className="relative">
-            <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#4A5068]" />
+            <Search size={12} aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="text"
+              aria-label="Filter variants by gene"
               value={geneSearch}
               onChange={(e) => { setGeneSearch(e.target.value); setPage(1); }}
               placeholder="Gene..."
-              className="w-24 rounded-md border border-[#1C1C48] bg-[#10102A] pl-6 pr-2 py-1.5 text-xs text-[#B4BAC8] placeholder:text-[#4A5068] focus:border-[#2A2A60] focus:outline-none"
+              className="w-24 rounded-md border border-[#1C1C48] bg-[#10102A] pl-6 pr-2 py-1.5 text-xs text-[#B4BAC8] placeholder:text-[var(--text-ghost)] focus:border-[#2A2A60] focus:outline-none"
             />
           </div>
         </div>
@@ -107,6 +123,15 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
           <div className="flex items-center justify-center py-12">
             <span className="text-sm text-[#7A8298]">Loading variants...</span>
           </div>
+        ) : isError ? (
+          <div className="p-4">
+            <QueryErrorState
+              compact
+              message="Unable to load patient variants."
+              onRetry={() => void refetch()}
+              isRetrying={isFetching}
+            />
+          </div>
         ) : variants.length === 0 ? (
           <div className="flex items-center justify-center py-12">
             <span className="text-sm text-[#7A8298]">No variants match filters</span>
@@ -116,7 +141,7 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
             <thead>
               <tr className="border-b border-[#1C1C48]">
                 {["Gene", "Alteration", "Type", "AF", "ClinVar", ""].map((h) => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[#4A5068] uppercase tracking-wider">
+                  <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
                     {h}
                   </th>
                 ))}
@@ -124,7 +149,7 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
             </thead>
             <tbody className="divide-y divide-[#16163A]">
               {variants.map((v) => {
-                const badge = getSigBadge(v.clinvar_significance);
+                const badge = getTableSigBadge(getVariantSignificance(v));
                 const BadgeIcon = badge?.icon ?? ShieldQuestion;
                 const isExpanded = expandedId === v.id;
 
@@ -135,10 +160,10 @@ export function GenomicVariantTable({ patientId, interactions }: GenomicVariantT
                       onClick={() => setExpandedId(isExpanded ? null : v.id)}
                     >
                       <td className="px-4 py-2.5">
-                        <span className="font-semibold text-[#A78BFA]">{v.gene_symbol ?? "—"}</span>
+                        <span className="font-semibold text-[#A78BFA]">{v.gene_symbol ?? v.gene ?? "—"}</span>
                       </td>
                       <td className="px-4 py-2.5 font-mono text-[#B4BAC8]">
-                        {v.hgvs_p ?? v.hgvs_c ?? `${v.chromosome}:${v.position}`}
+                        {formatVariantAlteration(v)}
                       </td>
                       <td className="px-4 py-2.5 text-[#7A8298]">{v.variant_type ?? "—"}</td>
                       <td className="px-4 py-2.5 text-[#7A8298]">

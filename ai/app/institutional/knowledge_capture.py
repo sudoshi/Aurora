@@ -3,6 +3,10 @@
 Records clinical case patterns, analysis configurations, user corrections, and data
 quality findings into the institutional knowledge base. Artifacts are stored
 with vector embeddings to enable semantic similarity search.
+
+Every capture method refuses unless called with ``approved_for_sharing=True``, because
+other users can read what it stores. Aurora's migrations do not create these tables yet;
+without them, calls raise ``StoreUnavailable``.
 """
 
 from __future__ import annotations
@@ -14,7 +18,12 @@ from typing import Any, Optional
 
 from sqlalchemy import text
 
+from app.institutional.sharing import require_sharing_approval
+from app.memory.store_errors import StoreUnavailable, visible_failure
+
 logger = logging.getLogger(__name__)
+
+_STORE = "Knowledge base"
 
 
 @dataclass
@@ -79,6 +88,7 @@ class KnowledgeCapture:
         case_summary: Optional[str] = None,
         tags: Optional[list[str]] = None,
         source_conversation_id: Optional[int] = None,
+        approved_for_sharing: bool = False,
     ) -> KnowledgeArtifact:
         """Capture a clinical case definition as a ``case_pattern`` artifact.
 
@@ -106,6 +116,7 @@ class KnowledgeCapture:
         KnowledgeArtifact
             The created artifact with ``artifact_type == "case_pattern"``.
         """
+        require_sharing_approval(approved_for_sharing, "Case pattern")
         # Build case_data from explicit fields if not provided directly
         resolved_data: dict[str, Any] = case_data or {}
         if condition_codes is not None:
@@ -144,6 +155,7 @@ class KnowledgeCapture:
         analysis_data: dict[str, Any],
         tags: Optional[list[str]] = None,
         source_conversation_id: Optional[int] = None,
+        approved_for_sharing: bool = False,
     ) -> KnowledgeArtifact:
         """Capture a completed analysis configuration as an ``analysis_config`` artifact.
 
@@ -169,6 +181,7 @@ class KnowledgeCapture:
         KnowledgeArtifact
             The created artifact with ``artifact_type == "analysis_config"``.
         """
+        require_sharing_approval(approved_for_sharing, "Analysis configuration")
         artifact = KnowledgeArtifact(
             artifact_type="analysis_config",
             title=analysis_name,
@@ -193,6 +206,7 @@ class KnowledgeCapture:
         correction: str,
         context: Optional[dict[str, Any]] = None,
         applied_globally: bool = False,
+        approved_for_sharing: bool = False,
     ) -> int:
         """Record a user correction to an Abby response.
 
@@ -214,6 +228,7 @@ class KnowledgeCapture:
         int
             The ``id`` of the newly inserted correction row.
         """
+        require_sharing_approval(approved_for_sharing, "Correction")
         params: dict[str, Any] = {
             "user_id": user_id,
             "original_response": original_response,
@@ -221,7 +236,7 @@ class KnowledgeCapture:
             "context": json.dumps(context) if context is not None else None,
             "applied_globally": applied_globally,
         }
-        with self._engine.connect() as conn:
+        with visible_failure(_STORE), self._engine.connect() as conn:
             row = conn.execute(
                 text(
                     """
@@ -229,7 +244,7 @@ class KnowledgeCapture:
                         (user_id, original_response, correction, context, applied_globally)
                     VALUES
                         (:user_id, :original_response, :correction,
-                         :context::jsonb, :applied_globally)
+                         CAST(:context AS jsonb), :applied_globally)
                     RETURNING id
                     """
                 ),
@@ -248,6 +263,7 @@ class KnowledgeCapture:
         severity: str = "info",
         workaround: Optional[str] = None,
         verified: bool = False,
+        approved_for_sharing: bool = False,
     ) -> int:
         """Record a data quality finding discovered during analysis.
 
@@ -273,6 +289,7 @@ class KnowledgeCapture:
         int
             The ``id`` of the newly inserted finding row.
         """
+        require_sharing_approval(approved_for_sharing, "Data finding")
         params: dict[str, Any] = {
             "discovered_by": discovered_by,
             "affected_domain": affected_domain,
@@ -282,7 +299,7 @@ class KnowledgeCapture:
             "workaround": workaround,
             "verified": verified,
         }
-        with self._engine.connect() as conn:
+        with visible_failure(_STORE), self._engine.connect() as conn:
             row = conn.execute(
                 text(
                     """
@@ -332,7 +349,7 @@ class KnowledgeCapture:
 
         embedding = self._embed(query)
         if embedding is None:
-            return []
+            raise StoreUnavailable("Knowledge search is unavailable (embedding failed)")
         embedding_str = "[" + ",".join(str(v) for v in embedding) + "]"
 
         type_filter = "AND type = :artifact_type" if artifact_type else ""
@@ -343,27 +360,25 @@ class KnowledgeCapture:
         if artifact_type:
             params["artifact_type"] = artifact_type
 
-        try:
-            with self._engine.connect() as conn:
-                rows = conn.execute(
-                    text(
-                        f"""
-                        SELECT id, type, title, summary, tags, disease_area,
-                               study_design, artifact_data, usage_count,
-                               accuracy_score, status, created_at
-                        FROM app.abby_knowledge_artifacts
-                        WHERE status = 'active'
-                        {type_filter}
-                        ORDER BY embedding <=> :embedding::vector
-                        LIMIT :limit
-                        """
-                    ),
-                    params,
-                ).fetchall()
-            return [dict(row._mapping) for row in rows]
-        except Exception:
-            logger.exception("Failed to execute similarity search for query=%r", query)
-            return []
+        with visible_failure(_STORE), self._engine.connect() as conn:
+            rows = conn.execute(
+                text(
+                    f"""
+                    SELECT id, type, title, summary, tags, disease_area,
+                           study_design, artifact_data, usage_count,
+                           accuracy_score, status, created_at,
+                           embedding <=> CAST(:embedding AS vector) AS distance
+                    FROM app.abby_knowledge_artifacts
+                    WHERE status = 'active'
+                      AND embedding IS NOT NULL
+                    {type_filter}
+                    ORDER BY distance
+                    LIMIT :limit
+                    """
+                ),
+                params,
+            ).fetchall()
+        return [dict(row._mapping) for row in rows]
 
     def increment_usage(self, artifact_id: int) -> None:
         """Increment the usage counter for a knowledge artifact.
@@ -373,7 +388,7 @@ class KnowledgeCapture:
         artifact_id:
             Primary key of the artifact to update.
         """
-        with self._engine.connect() as conn:
+        with visible_failure(_STORE), self._engine.connect() as conn:
             conn.execute(
                 text(
                     """
@@ -438,7 +453,7 @@ class KnowledgeCapture:
             "embedding": embedding_str,
         }
 
-        with self._engine.connect() as conn:
+        with visible_failure(_STORE), self._engine.connect() as conn:
             row = conn.execute(
                 text(
                     """
@@ -448,9 +463,9 @@ class KnowledgeCapture:
                     VALUES
                         (:type, :title, :summary, :tags, :disease_area, :study_design,
                          :created_by, :source_conversation_id,
-                         :artifact_data::jsonb,
+                         CAST(:artifact_data AS jsonb),
                          CASE WHEN :embedding IS NULL THEN NULL
-                              ELSE :embedding::vector END)
+                              ELSE CAST(:embedding AS vector) END)
                     RETURNING id
                     """
                 ),
@@ -480,5 +495,5 @@ class KnowledgeCapture:
             # Convert numpy arrays or other iterables to plain list
             return list(result)
         except Exception:
-            logger.exception("Embedding failed for input=%r", text_input[:100])
+            logger.exception("Embedding failed")
             return None

@@ -15,11 +15,11 @@ return new class extends Migration
         Schema::table('app.cases', function (Blueprint $table) {
             try {
                 $table->index(['status', 'specialty'], 'idx_cases_status_specialty');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->index(['status', 'created_by'], 'idx_cases_status_created_by');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -29,7 +29,7 @@ return new class extends Migration
         Schema::table('app.follow_ups', function (Blueprint $table) {
             try {
                 $table->index(['assigned_to', 'status'], 'idx_follow_ups_assigned_status');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -39,7 +39,7 @@ return new class extends Migration
         Schema::table('app.decisions', function (Blueprint $table) {
             try {
                 $table->index(['case_id', 'status'], 'idx_decisions_case_status');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -48,15 +48,15 @@ return new class extends Migration
         Schema::table('app.session_cases', function (Blueprint $table) {
             try {
                 $table->index('session_id', 'idx_session_cases_session_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->index('case_id', 'idx_session_cases_case_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->index('status', 'idx_session_cases_status');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -64,11 +64,11 @@ return new class extends Migration
         Schema::table('app.session_participants', function (Blueprint $table) {
             try {
                 $table->index('session_id', 'idx_session_participants_session_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->index('user_id', 'idx_session_participants_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -76,32 +76,32 @@ return new class extends Migration
         Schema::table('app.case_team_members', function (Blueprint $table) {
             try {
                 $table->index('case_id', 'idx_case_team_members_case_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->index('user_id', 'idx_case_team_members_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.case_annotations', function (Blueprint $table) {
             try {
                 $table->index('user_id', 'idx_case_annotations_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.case_documents', function (Blueprint $table) {
             try {
                 $table->index('uploaded_by', 'idx_case_documents_uploaded_by');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.case_discussions', function (Blueprint $table) {
             try {
                 $table->index('user_id', 'idx_case_discussions_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -109,18 +109,18 @@ return new class extends Migration
         Schema::table('app.decision_votes', function (Blueprint $table) {
             try {
                 $table->index('decision_id', 'idx_decision_votes_decision_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->index('user_id', 'idx_decision_votes_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.follow_ups', function (Blueprint $table) {
             try {
                 $table->index('assigned_to', 'idx_follow_ups_assigned_to');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
     }
@@ -131,11 +131,11 @@ return new class extends Migration
         Schema::table('app.cases', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_cases_status_specialty');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->dropIndex('idx_cases_status_created_by');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -143,11 +143,11 @@ return new class extends Migration
         Schema::table('app.follow_ups', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_follow_ups_assigned_status');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->dropIndex('idx_follow_ups_assigned_to');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -155,7 +155,7 @@ return new class extends Migration
         Schema::table('app.decisions', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_decisions_case_status');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -163,26 +163,26 @@ return new class extends Migration
         Schema::table('app.session_cases', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_session_cases_session_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->dropIndex('idx_session_cases_case_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->dropIndex('idx_session_cases_status');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.session_participants', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_session_participants_session_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->dropIndex('idx_session_participants_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -190,32 +190,32 @@ return new class extends Migration
         Schema::table('app.case_team_members', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_case_team_members_case_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->dropIndex('idx_case_team_members_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.case_annotations', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_case_annotations_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.case_documents', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_case_documents_uploaded_by');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
         Schema::table('app.case_discussions', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_case_discussions_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
 
@@ -223,11 +223,11 @@ return new class extends Migration
         Schema::table('app.decision_votes', function (Blueprint $table) {
             try {
                 $table->dropIndex('idx_decision_votes_decision_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
             try {
                 $table->dropIndex('idx_decision_votes_user_id');
-            } catch (\Throwable) {
+            } catch (Throwable) {
             }
         });
     }

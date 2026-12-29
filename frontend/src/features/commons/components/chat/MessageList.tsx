@@ -38,7 +38,7 @@ function DateSeparator({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-3 px-5 py-2">
       <div className="flex-1 h-px bg-white/[0.06]" />
-      <span className="text-[11px] font-medium text-muted-foreground/60 select-none">{label}</span>
+      <span className="text-[11px] font-medium text-muted-foreground select-none">{label}</span>
       <div className="flex-1 h-px bg-white/[0.06]" />
     </div>
   );
@@ -134,15 +134,21 @@ export function MessageList({
   }
 
   return (
-    <div ref={containerRef} className="flex-1 overflow-y-auto">
+    <div
+      ref={containerRef}
+      tabIndex={0}
+      role="region"
+      aria-label={`Messages in #${slug}`}
+      className="flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)]"
+    >
       {sorted.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center gap-3">
           <div className="rounded-full bg-white/[0.03] p-5">
             <Hash className="h-8 w-8 text-muted-foreground/20" />
           </div>
           <div className="text-center">
-            <p className="text-[13px] text-muted-foreground/70">No messages yet</p>
-            <p className="text-[11px] text-muted-foreground/40 mt-1">Be the first to say something</p>
+            <p className="text-[13px] text-muted-foreground">No messages yet</p>
+            <p className="text-[11px] text-muted-foreground mt-1">Be the first to say something</p>
           </div>
         </div>
       ) : (

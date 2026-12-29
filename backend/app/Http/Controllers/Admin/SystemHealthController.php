@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\SystemHealth\QueueHealth;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Redis;
@@ -28,6 +30,22 @@ class SystemHealthController extends Controller
             'clingen_sync' => fn () => $this->checkClinGenSync(),
             'dicom_sync' => fn () => $this->checkDicomSync(),
         ];
+    }
+
+    /** @return array<string, string> */
+    public function syncStatus(): array
+    {
+        $states = [];
+        foreach (['oncokb_sync', 'clinvar_sync', 'clingen_sync', 'dicom_sync'] as $key) {
+            $states[$key] = ($this->checkers[$key])()['status'];
+        }
+
+        return $states;
+    }
+
+    public function realtimeReachable(): bool
+    {
+        return $this->checkReverb()['status'] === 'healthy';
     }
 
     public function index(): JsonResponse
@@ -106,24 +124,27 @@ class SystemHealthController extends Controller
                 'name' => 'Redis',
                 'key' => 'redis',
                 'status' => 'down',
-                'message' => $e->getMessage(),
+                'message' => 'Service check failed. Consult the application log.',
             ];
         }
     }
 
     private function checkAiService(): array
     {
-        $url = rtrim(config('services.ai.url', env('AI_SERVICE_URL', 'http://localhost:8000')), '/');
+        $url = rtrim((string) config('services.ai.base_url'), '/');
 
         try {
-            $response = Http::timeout(3)->get("{$url}/health");
+            $response = Http::timeout(3)->get("{$url}/api/ai/health");
 
             if ($response->successful()) {
+                $modelReady = $response->json('llm.status') === 'ok';
+                $ready = $response->json('status') === 'ok' && $modelReady;
+
                 return [
                     'name' => 'AI Service (Abby)',
                     'key' => 'ai',
-                    'status' => 'healthy',
-                    'message' => 'AI service is reachable.',
+                    'status' => $ready ? 'healthy' : 'degraded',
+                    'message' => $ready ? 'AI service and model are reachable.' : 'AI service is reachable. Model output is unavailable.',
                 ];
             }
 
@@ -138,7 +159,7 @@ class SystemHealthController extends Controller
                 'name' => 'AI Service (Abby)',
                 'key' => 'ai',
                 'status' => 'down',
-                'message' => $e->getMessage(),
+                'message' => 'Service check failed. Consult the application log.',
             ];
         }
     }
@@ -146,7 +167,7 @@ class SystemHealthController extends Controller
     private function checkQueue(): array
     {
         try {
-            $pending = DB::table('jobs')->count();
+            $pending = QueueHealth::pending();
             $failed = DB::table('failed_jobs')->count();
 
             $status = $failed > 0 ? 'degraded' : 'healthy';
@@ -163,7 +184,7 @@ class SystemHealthController extends Controller
                 'name' => 'Job Queue',
                 'key' => 'queue',
                 'status' => 'down',
-                'message' => $e->getMessage(),
+                'message' => 'Service check failed. Consult the application log.',
             ];
         }
     }
@@ -213,10 +234,10 @@ class SystemHealthController extends Controller
      */
     private function getAiMetrics(): array
     {
-        $url = rtrim(config('services.ai.url', env('AI_SERVICE_URL', 'http://localhost:8000')), '/');
+        $url = rtrim((string) config('services.ai.base_url'), '/');
 
         try {
-            $response = Http::timeout(3)->get("{$url}/health");
+            $response = Http::timeout(3)->get("{$url}/api/ai/health");
 
             return $response->successful() ? ($response->json() ?? []) : [];
         } catch (\Throwable) {
@@ -230,7 +251,7 @@ class SystemHealthController extends Controller
     private function getQueueMetrics(): array
     {
         try {
-            $pending = DB::table('jobs')->count();
+            $pending = QueueHealth::pending();
             $failed = DB::table('failed_jobs')->count();
 
             return [
@@ -289,7 +310,7 @@ class SystemHealthController extends Controller
                 'name' => $name,
                 'key' => $key,
                 'status' => 'down',
-                'message' => $e->getMessage(),
+                'message' => 'Service check failed. Consult the application log.',
             ];
         }
     }
@@ -302,7 +323,10 @@ class SystemHealthController extends Controller
         $name = 'Federation Relay';
         $key = 'federation';
 
-        $url = rtrim((string) config('services.federation.url', env('FEDERATION_URL', 'http://host.docker.internal:8200')), '/');
+        $url = rtrim((string) config('services.federation.url'), '/');
+        if ($url === '') {
+            return ['name' => $name, 'key' => $key, 'status' => 'degraded', 'message' => 'Federated queries are disabled.'];
+        }
 
         try {
             $response = Http::timeout(3)->get("{$url}/health");
@@ -327,7 +351,7 @@ class SystemHealthController extends Controller
                 'name' => $name,
                 'key' => $key,
                 'status' => 'down',
-                'message' => $e->getMessage(),
+                'message' => 'Service check failed. Consult the application log.',
             ];
         }
     }
@@ -349,9 +373,8 @@ class SystemHealthController extends Controller
             ];
         }
 
-        $host = config('broadcasting.connections.reverb.options.host')
-            ?: env('REVERB_SERVER_HOST', env('REVERB_HOST', 'localhost'));
-        $port = (int) (env('REVERB_SERVER_PORT', env('REVERB_PORT', 8080)));
+        $host = config('broadcasting.connections.reverb.options.host') ?: 'localhost';
+        $port = (int) config('broadcasting.connections.reverb.options.port', 8080);
 
         try {
             $errno = 0;
@@ -380,7 +403,7 @@ class SystemHealthController extends Controller
                 'name' => $name,
                 'key' => $key,
                 'status' => 'down',
-                'message' => $e->getMessage(),
+                'message' => 'Service check failed. Consult the application log.',
             ];
         }
     }
@@ -462,7 +485,7 @@ class SystemHealthController extends Controller
             key: 'clingen_sync',
             table: 'clinical.clingen_gene_validity',
             columns: ['last_checked_at', 'updated_at'],
-            windowDays: (int) config('services.sync_freshness.clingen_days', 30),
+            windowDays: (int) config('services.sync_freshness.clingen_days', 35),
             label: 'gene-disease validity curations',
         );
     }
@@ -481,11 +504,13 @@ class SystemHealthController extends Controller
 
         try {
             $latest = DB::table('clinical.clinvar_sync_log')
+                ->where('genome_build', 'GRCh38')->where('papu_only', false)
                 ->where('status', 'completed')
                 ->whereNotNull('finished_at')
                 ->max('finished_at');
 
-            $variants = (int) DB::table('clinical.clinvar_variants')->count();
+            $variants = (int) DB::table('clinical.clinvar_variants')
+                ->where('genome_build', 'GRCh38')->where('is_current', true)->count();
 
             return $this->freshnessStatus($name, $key, $latest, $variants, $windowDays, 'variants');
         } catch (\Throwable $e) {
@@ -581,8 +606,8 @@ class SystemHealthController extends Controller
         }
 
         $latestAt = $latest instanceof \DateTimeInterface
-            ? \Illuminate\Support\Carbon::instance($latest)
-            : \Illuminate\Support\Carbon::parse((string) $latest);
+            ? Carbon::instance($latest)
+            : Carbon::parse((string) $latest);
 
         $ageDays = $latestAt->diffInDays(now());
         $stale = $latestAt->lt(now()->subDays($windowDays));
@@ -613,7 +638,7 @@ class SystemHealthController extends Controller
             'name' => $name,
             'key' => $key,
             'status' => 'down',
-            'message' => $e->getMessage(),
+            'message' => 'Service check failed. Consult the application log.',
         ];
     }
 
@@ -639,7 +664,7 @@ class SystemHealthController extends Controller
             return [
                 'count' => $count,
                 'last_sync' => $latest !== null
-                    ? \Illuminate\Support\Carbon::parse((string) $latest)->toIso8601String()
+                    ? Carbon::parse((string) $latest)->toIso8601String()
                     : null,
             ];
         } catch (\Throwable) {
@@ -654,14 +679,16 @@ class SystemHealthController extends Controller
     {
         try {
             $latest = DB::table('clinical.clinvar_sync_log')
+                ->where('genome_build', 'GRCh38')->where('papu_only', false)
                 ->where('status', 'completed')
                 ->whereNotNull('finished_at')
                 ->max('finished_at');
 
             return [
-                'count' => (int) DB::table('clinical.clinvar_variants')->count(),
+                'count' => (int) DB::table('clinical.clinvar_variants')
+                    ->where('genome_build', 'GRCh38')->where('is_current', true)->count(),
                 'last_sync' => $latest !== null
-                    ? \Illuminate\Support\Carbon::parse((string) $latest)->toIso8601String()
+                    ? Carbon::parse((string) $latest)->toIso8601String()
                     : null,
             ];
         } catch (\Throwable) {
@@ -683,7 +710,7 @@ class SystemHealthController extends Controller
             return [
                 'count' => (int) DB::table('clinical.imaging_studies')->count(),
                 'last_sync' => $latest !== null
-                    ? \Illuminate\Support\Carbon::parse((string) $latest)->toIso8601String()
+                    ? Carbon::parse((string) $latest)->toIso8601String()
                     : null,
             ];
         } catch (\Throwable) {

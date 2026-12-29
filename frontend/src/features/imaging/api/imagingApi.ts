@@ -264,4 +264,17 @@ export const imagingApi = {
         `/imaging/studies/${studyId}/suggest-template`,
       )
       .then((r) => r.data.data),
+
+  createViewerSession: async (): Promise<"connected" | "not_connected" | "error"> => {
+    try {
+      const res = await apiClient.post("/imaging/viewer-session");
+      return res.status === 204 || (res.status >= 200 && res.status < 300)
+        ? "connected"
+        : "error";
+    } catch (err: unknown) {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 404) return "not_connected";
+      return "error";
+    }
+  },
 };

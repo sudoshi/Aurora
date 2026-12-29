@@ -7,6 +7,7 @@ use App\Jobs\Imaging\ImportLocalDicomJob;
 use App\Jobs\Imaging\IndexDicomwebStudiesJob;
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\ImagingCriteria;
+use App\Models\Clinical\ImagingIngestionRun;
 use App\Models\Clinical\ImagingMeasurement;
 use App\Models\Clinical\ImagingStudy;
 use App\Services\Imaging\ImagingAnalyticsService;
@@ -16,6 +17,7 @@ use App\Services\Imaging\ImagingResponseAssessmentService;
 use App\Services\Imaging\ImagingStudyService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class ImagingController extends Controller
 {
@@ -74,6 +76,10 @@ class ImagingController extends Controller
 
     public function indexFromDicomweb(Request $request): JsonResponse
     {
+        if (config('beta.synthetic')) {
+            return ApiResponse::error('External imaging ingestion is disabled for the synthetic beta.', 403);
+        }
+
         $validated = $request->validate([
             'limit' => 'sometimes|integer|min:1|max:500',
             'modality' => 'nullable|string|max:20',
@@ -107,6 +113,10 @@ class ImagingController extends Controller
 
     public function indexSeries(int $id): JsonResponse
     {
+        if (config('beta.synthetic')) {
+            return ApiResponse::error('External imaging ingestion is disabled for the synthetic beta.', 403);
+        }
+
         $study = ImagingStudy::find($id);
 
         if (! $study) {
@@ -239,6 +249,10 @@ class ImagingController extends Controller
 
     public function importLocalTrigger(Request $request): JsonResponse
     {
+        if (config('beta.synthetic')) {
+            return ApiResponse::error('External imaging ingestion is disabled for the synthetic beta.', 403);
+        }
+
         $validated = $request->validate([
             'path' => 'nullable|required_without:dir|string|max:4096',
             'dir' => 'nullable|required_without:path|string|max:4096',
@@ -714,7 +728,7 @@ class ImagingController extends Controller
     public function ingestionRuns(Request $request): JsonResponse
     {
         $perPage = min((int) ($request->input('per_page', 25)), 100);
-        $query = \App\Models\Clinical\ImagingIngestionRun::query()->orderByDesc('created_at')->orderByDesc('id');
+        $query = ImagingIngestionRun::query()->orderByDesc('created_at')->orderByDesc('id');
 
         if ($request->filled('status')) {
             $query->where('status', (string) $request->input('status'));
@@ -725,7 +739,7 @@ class ImagingController extends Controller
         }
 
         $paginator = $query->paginate($perPage);
-        $mapped = new \Illuminate\Pagination\LengthAwarePaginator(
+        $mapped = new LengthAwarePaginator(
             collect($paginator->items())->map(fn ($run) => $this->ingestionService->runPayload($run)),
             $paginator->total(),
             $paginator->perPage(),
@@ -737,7 +751,7 @@ class ImagingController extends Controller
 
     public function ingestionRunShow(int $id): JsonResponse
     {
-        $run = \App\Models\Clinical\ImagingIngestionRun::find($id);
+        $run = ImagingIngestionRun::find($id);
 
         if (! $run) {
             return ApiResponse::error('Imaging ingestion run not found', 404);

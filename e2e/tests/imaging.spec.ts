@@ -1,43 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { loginAsAdmin } from "./helpers";
-
-type IndexedStudy = {
-  id: number;
-  study_instance_uid: string;
-  status: string;
-  wadors_uri?: string | null;
-};
-
-async function fetchFirstIndexedStudy(page: Page): Promise<IndexedStudy | null> {
-  return page.evaluate(async () => {
-    const persisted = window.localStorage.getItem("aurora-auth");
-    let token: string | null = null;
-
-    if (persisted) {
-      try {
-        token = JSON.parse(persisted)?.state?.token ?? null;
-      } catch {
-        token = null;
-      }
-    }
-
-    const response = await fetch("/api/imaging/studies?per_page=25", {
-      headers: {
-        Accept: "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-
-    if (!response.ok) return null;
-
-    const payload = await response.json();
-    const studies = Array.isArray(payload.data) ? payload.data : [];
-
-    return studies.find(
-      (study: IndexedStudy) => study.status === "indexed" && Boolean(study.study_instance_uid),
-    ) ?? null;
-  });
-}
 
 test.describe("Imaging", () => {
   test.beforeEach(async ({ page }) => {
@@ -51,7 +13,7 @@ test.describe("Imaging", () => {
   });
 
   test("verify study browser loads", async ({ page }) => {
-    await expect(page.getByRole("button", { name: /studies/i })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Studies", exact: true })).toBeVisible();
     const table = page.getByRole("table").first();
     await expect(table).toBeVisible({ timeout: 10_000 });
     // At least one study row with an index status renders. Don't require
@@ -68,21 +30,39 @@ test.describe("Imaging", () => {
     await expect(page.getByText("Persons with Imaging", { exact: true })).toBeVisible();
   });
 
-  test("opens an indexed study detail page with StudyInstanceUID in the OHIF URL", async ({ page }) => {
-    const study = await fetchFirstIndexedStudy(page);
-    test.skip(!study, "No indexed imaging study is available in this environment");
-    if (!study) return;
-
-    await page.goto(`/imaging/studies/${study.id}`);
-
-    await expect(page.getByRole("heading", { name: /dicom study/i })).toBeVisible();
-    await expect(page.getByText(study.study_instance_uid).first()).toBeVisible();
-
-    const iframe = page.locator('iframe[title="OHIF DICOM Viewer"]');
-    await expect(iframe).toBeVisible({ timeout: 15_000 });
-
-    const src = await iframe.getAttribute("src");
-    expect(src).toContain("/ohif/viewer");
-    expect(decodeURIComponent(src ?? "")).toContain(`StudyInstanceUIDs=${study.study_instance_uid}`);
+  test("navigates to later pages and back", async ({page}) => {
+    const first = page.getByRole("link", { name: "Details" }).first();
+    await expect(first).toBeVisible();
+    const href = await first.getAttribute("href");
+    await page.getByRole("button", {name: "Next page"}).click();
+    await expect(page.getByText(/page 2 of/)).toBeVisible();
+    await expect(first).not.toHaveAttribute("href", href!);
+    await page.getByRole("button", {name: "Previous page"}).click();
+    await expect(first).toHaveAttribute("href", href!);
   });
+
+  test("keeps synthetic study metadata and measurements available without a PACS", async ({page}) => {
+    await page.getByRole("link", {name:"Details"}).first().click();
+    await expect(page).toHaveURL(/\/imaging\/studies\/\d+$/);
+    await expect(page.getByText(/only studies indexed from orthanc|imaging viewer is not connected/i)).toBeVisible();
+    await expect(page.locator('iframe[title="OHIF DICOM Viewer"]')).toHaveCount(0);
+    await page.getByRole("button", {name:"Measurements", exact:true}).click();
+    await expect(page.getByRole("button", {name:"Add Measurement"})).toBeVisible();
+    await expect(page.getByText("Study Metadata", {exact:true})).toBeHidden();
+    await page.getByRole("button", {name:"Metadata", exact:true}).click();
+    await expect(page.getByRole("button", {name:"Add Measurement"})).toBeHidden();
+  });
+
+  // This separate check is selected only on an explicitly provisioned synthetic PACS.
+  if (process.env.E2E_OHIF_STUDY_ID && process.env.E2E_OHIF_STUDY_UID) {
+    test("opens the configured study in OHIF by StudyInstanceUID", async ({page}) => {
+      await page.goto("/imaging/studies/" + process.env.E2E_OHIF_STUDY_ID);
+      await page.getByRole("button", {name:"View Scan"}).click();
+      const iframe = page.locator('iframe[title="OHIF DICOM Viewer"]');
+      await expect(iframe).toBeVisible();
+      const src = new URL((await iframe.getAttribute("src"))!, page.url());
+      expect(src.pathname).toBe("/ohif/viewer");
+      expect(src.searchParams.get("StudyInstanceUIDs")).toBe(process.env.E2E_OHIF_STUDY_UID);
+    });
+  }
 });

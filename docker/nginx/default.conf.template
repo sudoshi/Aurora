@@ -62,31 +62,24 @@ server {
     location ^~ /ohif/ {
         root /var/www/html/public;
         index index.html;
-        try_files $uri $uri/ @ohif_fallback;
-    }
-    location @ohif_fallback {
-        root /var/www/html/public;
-        rewrite ^ /ohif/index.html break;
+        # Only this same-origin viewer needs WebAssembly and inline initialization.
+        # Keep the fallback in this location so direct study links get the same policy.
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy no-referrer always;
+        add_header X-Content-Type-Options nosniff always;
+        try_files $uri $uri/ /ohif/index.html =404;
     }
     location = /ohif {
         return 301 /ohif/;
     }
 
-    # ── Orthanc DICOM proxy ───────────────────────────────────────────
-    location /orthanc/ {
-        proxy_pass http://host.docker.internal:8042/;
-        # Credential injected at container start via envsubst from the
-        # ORTHANC_PROXY_AUTH env var (scoped by NGINX_ENVSUBST_FILTER so nginx's
-        # own $-variables are left untouched). Set it in the root .env; never
-        # hardcode the credential here.
-        proxy_set_header Authorization "${ORTHANC_PROXY_AUTH}";
-        proxy_set_header Host $proxy_host;
-        add_header Cross-Origin-Resource-Policy "cross-origin" always;
-        add_header Access-Control-Allow-Origin "*" always;
-        add_header Access-Control-Allow-Headers "Content-Type, Authorization, Accept" always;
-        add_header Access-Control-Allow-Methods "GET, POST, OPTIONS" always;
-        proxy_read_timeout 300s;
-        proxy_send_timeout 300s;
+    # ── Orthanc DICOM proxy (disconnected by default) ─────────────────
+    # The include matches nothing unless docker-compose.imaging.yml mounts the
+    # authorized, read-only rules. See docs/deployment/imaging-viewer.md.
+    location ^~ /orthanc/ {
+        include /etc/nginx/conf.d/imaging/*.conf;
+        return 404;
     }
 
     # ── Reverb WebSocket (realtime) ───────────────────────────────────

@@ -1,8 +1,9 @@
 """Genomic briefing endpoint tests for Aurora AI service."""
 
-from unittest.mock import MagicMock
+import json
 
 import httpx
+import pytest
 
 
 BRIEFING_URL = "/api/ai/decision-support/genomic-briefing"
@@ -34,7 +35,7 @@ def test_briefing_no_actionable_variants(client, vus_only_payload):
 
     assert response.status_code == 200
     data = response.json()
-    assert "No actionable" in data["briefing"]
+    assert "No pathogenic or likely pathogenic labels were supplied" in data["briefing"]
     assert data["actionable_count"] == 0
 
 
@@ -49,7 +50,7 @@ def test_briefing_empty_variants(client):
 
     assert response.status_code == 200
     data = response.json()
-    assert "No actionable" in data["briefing"]
+    assert "No pathogenic or likely pathogenic labels were supplied" in data["briefing"]
 
 
 def test_briefing_invalid_payload(client):
@@ -67,7 +68,19 @@ def test_briefing_llm_failure(client, mock_ollama, actionable_briefing_payload):
     assert response.status_code == 200
     data = response.json()
     # The service catches the exception and returns error text in briefing
-    assert (
-        "failed" in data["briefing"].lower()
-        or data.get("error") is not None
-    )
+    assert "failed" in data["briefing"].lower() or data.get("error") is not None
+
+
+@pytest.mark.parametrize(
+    "bad", [{}, {"briefing": None}, {"briefing": " "}, {"briefing": ["invalid"]}]
+)
+def test_missing_narrative_cannot_be_marked_successful(
+    client, mock_ollama, actionable_briefing_payload, bad
+):
+    mock_ollama.return_value.json.return_value = {"response": json.dumps(bad)}
+    payload = actionable_briefing_payload
+    payload["variants"][0]["classification"] = "pathogenic/likely_pathogenic"
+    response = client.post(BRIEFING_URL, json=payload)
+    assert response.status_code == 200
+    assert response.json()["ai_status"] == "degraded"
+    assert response.json()["actionable_count"] == 1

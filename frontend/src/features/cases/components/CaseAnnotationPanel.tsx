@@ -49,7 +49,7 @@ function AnnotationGroup({
           <Tag size={10} />
           {domain}
         </span>
-        <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[#4A5068]">
+        <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[var(--text-muted)]">
           {annotations.length}
         </span>
       </div>
@@ -61,7 +61,7 @@ function AnnotationGroup({
             className="rounded-lg border border-[#1C1C48] bg-[#16163A] p-3"
           >
             <p className="text-sm text-[#B4BAC8]">{annotation.content}</p>
-            <div className="mt-2 flex items-center gap-2 text-[10px] text-[#4A5068]">
+            <div className="mt-2 flex items-center gap-2 text-[10px] text-[var(--text-muted)]">
               {annotation.user && (
                 <span className="font-medium text-[#7A8298]">
                   {annotation.user.name}
@@ -127,7 +127,7 @@ export function CaseAnnotationPanel({ caseId }: CaseAnnotationPanelProps) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <span className="text-sm text-[#4A5068]">Loading annotations...</span>
+        <span className="text-sm text-[var(--text-muted)]">Loading annotations...</span>
       </div>
     );
   }
@@ -143,9 +143,9 @@ export function CaseAnnotationPanel({ caseId }: CaseAnnotationPanelProps) {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-12">
-          <Tag size={24} className="mb-2 text-[#4A5068]" />
+          <Tag size={24} className="mb-2 text-[var(--text-muted)]" />
           <p className="text-sm text-[#7A8298]">No annotations yet</p>
-          <p className="mt-1 text-xs text-[#4A5068]">
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
             Add the first clinical annotation below.
           </p>
         </div>

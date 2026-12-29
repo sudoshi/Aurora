@@ -138,7 +138,7 @@ export function PermissionMatrix({ roles, permissionsByDomain }: Props) {
         <table className="w-full text-xs">
           <thead>
             <tr className="border-b border-[#1C1C48] bg-[#16163A]">
-              <th className="sticky left-0 z-10 w-48 bg-[#16163A] px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-[#4A5068]">
+              <th className="sticky left-0 z-10 w-48 bg-[#16163A] px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Permission
               </th>
               {editableRoles.map((r) => (
@@ -149,7 +149,7 @@ export function PermissionMatrix({ roles, permissionsByDomain }: Props) {
                   title={`Toggle all permissions for ${r.name}`}
                 >
                   <div className="font-semibold text-[#E8ECF4]">{r.name}</div>
-                  <div className="mt-0.5 font-normal text-[#4A5068]">
+                  <div className="mt-0.5 font-normal text-[var(--text-muted)]">
                     {matrix[r.name]?.size ?? 0} perms
                   </div>
                   {dirty.has(r.name) && (

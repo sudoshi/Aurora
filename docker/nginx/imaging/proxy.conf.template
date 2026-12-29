@@ -1,0 +1,49 @@
+# Optional read-only DICOMweb access for OHIF. Included INSIDE the /orthanc/
+# location of the prod and dev templates, and only mounted by
+# docker-compose.imaging.yml. Without that overlay /orthanc/ returns 404.
+#
+# Every request is authorized by Laravel for its study. The upstream URL is
+# rebuilt from the validated parts, so client query strings never reach the
+# PACS: it is shared, and a crafted filter could otherwise select other studies.
+
+location = /orthanc/_authorize {
+    internal;
+    include fastcgi_params;
+    fastcgi_pass php:9000;
+    fastcgi_param SCRIPT_FILENAME /var/www/html/public/index.php;
+    fastcgi_param SCRIPT_NAME /index.php;
+    fastcgi_param REQUEST_METHOD GET;
+    fastcgi_param REQUEST_URI /api/imaging/viewer-authorization/$imaging_study;
+    fastcgi_param QUERY_STRING "";
+    fastcgi_param CONTENT_LENGTH "";
+    fastcgi_pass_request_body off;
+}
+
+# Study lookup by UID. Any other search is refused, so the viewer cannot browse
+# the archive. Not an empty list: OHIF would then show an empty studies panel.
+location = /orthanc/dicom-web/studies {
+    if ($request_method !~ "^(GET|HEAD)$") { return 405; }
+    default_type application/dicom+json;
+    if ($arg_StudyInstanceUID !~ "^[0-9]+(\.[0-9]+)*$") { return 403; }
+
+    set $imaging_study $arg_StudyInstanceUID;
+    set $args "StudyInstanceUID=$imaging_study&includefield=00081030,00080060,00080061,00201206,00201208";
+    rewrite ^ /dicom-web/studies break;
+
+    auth_request /orthanc/_authorize;
+    proxy_pass ${ORTHANC_PROXY_UPSTREAM};
+    include /etc/nginx/conf.d/imaging/upstream.inc;
+}
+
+# Series lists, metadata, frames, thumbnails and bulk data within one study.
+location ~ "^/orthanc/dicom-web/studies/(?<dcm_study>[0-9]+(?:\.[0-9]+)*)(?<dcm_rest>/metadata|/series(?:/[0-9.]+(?:/metadata|/thumbnail|/rendered|/instances(?:/[0-9.]+(?:/metadata|/thumbnail|/rendered|/frames/[0-9,]+(?:/rendered|/thumbnail)?|/bulk/[0-9A-Fa-f/]+)?)?)?)?)$" {
+    if ($request_method !~ "^(GET|HEAD)$") { return 405; }
+
+    set $imaging_study $dcm_study;
+    set $args "";
+    rewrite ^ /dicom-web/studies/$dcm_study$dcm_rest break;
+
+    auth_request /orthanc/_authorize;
+    proxy_pass ${ORTHANC_PROXY_UPSTREAM};
+    include /etc/nginx/conf.d/imaging/upstream.inc;
+}

@@ -95,8 +95,8 @@ class ActionLogger:
                          plan, parameters, result, checkpoint_data)
                     VALUES
                         (:user_id, :action_type, :tool_name, :risk_level,
-                         :plan::jsonb, :parameters::jsonb, :result::jsonb,
-                         :checkpoint_data::jsonb)
+                         CAST(:plan AS jsonb), CAST(:parameters AS jsonb), CAST(:result AS jsonb),
+                         CAST(:checkpoint_data AS jsonb))
                     RETURNING id
                     """
                 ),

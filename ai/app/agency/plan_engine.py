@@ -4,7 +4,9 @@ The engine manages the lifecycle of an :class:`ActionPlan`:
 
 1. ``create_plan()`` — validates tool names and builds a PENDING plan.
 2. ``approve_plan()`` — user confirmation transitions to APPROVED.
-3. ``execute_plan()`` — executes steps sequentially, logging each result.
+3. ``execute_plan()`` — runs an approved plan once, step by step. Each step is
+   logged before it runs and again with its result. Without a log entry,
+   nothing runs.
 
 A plan expires after a configurable TTL (default 30 minutes) to prevent
 stale approvals.
@@ -12,10 +14,12 @@ stale approvals.
 
 from __future__ import annotations
 
+import asyncio
+import copy
 import logging
 import uuid
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from enum import Enum
 from typing import Any, Optional
@@ -23,6 +27,10 @@ from typing import Any, Optional
 logger = logging.getLogger(__name__)
 
 _PLAN_TTL_MINUTES = 30
+
+
+class PlanStateError(ValueError):
+    """The plan's state, or a missing dependency, does not allow this."""
 
 
 # ---------------------------------------------------------------------------
@@ -104,6 +112,9 @@ class ActionPlan:
         UTC timestamp after which the plan must not be executed.
     auth_token:
         Sanctum Bearer token used when making API calls on behalf of the user.
+    approved_steps:
+        Copy of the calls the user approved. A plan that no longer matches it
+        does not run.
     """
 
     plan_id: str
@@ -113,11 +124,18 @@ class ActionPlan:
     status: PlanStatus
     created_at: datetime
     expires_at: datetime
-    auth_token: str
+    auth_token: str = field(repr=False)
+    approved_steps: Optional[list[tuple[str, dict[str, Any]]]] = field(
+        default=None, repr=False
+    )
 
     # ------------------------------------------------------------------
     # Properties
     # ------------------------------------------------------------------
+
+    def calls(self) -> list[tuple[str, dict[str, Any]]]:
+        """Return a copy of each step's tool name and parameters."""
+        return [(s.tool_name, copy.deepcopy(s.parameters)) for s in self.steps]
 
     @property
     def is_expired(self) -> bool:
@@ -156,10 +174,10 @@ class PlanEngine:
         :meth:`~.ToolRegistry.default` when ``None``.
     action_logger:
         :class:`~.ActionLogger` instance for persisting execution records.
-        May be ``None`` (logging is skipped).
+        Plans do not run without one.
     api_client:
         :class:`~.AgencyApiClient` instance for Aurora API calls.
-        May be ``None`` (tool execution will fail gracefully).
+        Plans do not run without one.
     db_engine:
         SQLAlchemy engine used by action_logger.  May be ``None``.
     """
@@ -219,22 +237,32 @@ class PlanEngine:
         Raises
         ------
         ValueError
-            If any step references an unregistered tool name.
+            If a step uses an unknown or unavailable tool, has missing or
+            invalid parameters, repeats a ``step_id``, or depends on a step
+            that does not come before it.
         """
         # Validate all tool names before creating anything
+        earlier: set[Optional[str]] = set()
         for step_dict in steps:
-            tool_name = step_dict.get("tool_name", "")
-            if self._registry.get(tool_name) is None:
-                raise ValueError(
-                    f"Unknown tool '{tool_name}'. "
-                    f"Registered tools: {[t.name for t in self._registry.list_tools()]}"
-                )
+            self._registry.validate_call(
+                step_dict.get("tool_name", ""), step_dict.get("parameters", {})
+            )
+            step_id = step_dict.get("step_id")
+            if step_id is not None and step_id in earlier:
+                raise ValueError(f"Step id '{step_id}' is used twice")
+            for dependency in step_dict.get("depends_on", []):
+                if dependency not in earlier:
+                    raise ValueError(
+                        f"Step '{step_id}' depends on '{dependency}', "
+                        "which does not come before it"
+                    )
+            earlier.add(step_id)
 
         now = datetime.now(tz=timezone.utc)
         plan_steps = [
             PlanStep(
                 tool_name=s["tool_name"],
-                parameters=s.get("parameters", {}),
+                parameters=copy.deepcopy(s.get("parameters", {})),
             )
             for s in steps
         ]
@@ -258,14 +286,30 @@ class PlanEngine:
         return plan
 
     def approve_plan(self, plan: ActionPlan) -> None:
-        """Transition *plan* from PENDING to APPROVED."""
+        """Transition *plan* from PENDING to APPROVED.
+
+        Raises
+        ------
+        PlanStateError
+            If the plan is not pending or has expired.
+        """
+        self._require_state(plan, PlanStatus.PENDING)
+        if plan.is_expired:
+            raise PlanStateError("This plan has expired")
+        plan.approved_steps = plan.calls()
         plan.status = PlanStatus.APPROVED
         logger.info("Plan %s approved by user %d", plan.plan_id, plan.user_id)
 
     def cancel_plan(self, plan: ActionPlan) -> None:
-        """Transition *plan* to CANCELLED (terminal state)."""
+        """Transition a plan that has not started to CANCELLED (terminal state)."""
+        self._require_state(plan, PlanStatus.PENDING, PlanStatus.APPROVED)
         plan.status = PlanStatus.CANCELLED
         logger.info("Plan %s cancelled", plan.plan_id)
+
+    @staticmethod
+    def _require_state(plan: ActionPlan, *allowed: PlanStatus) -> None:
+        if plan.status not in allowed:
+            raise PlanStateError(f"This plan is {plan.status.value}")
 
     def get_plan(self, plan_id: str) -> Optional[ActionPlan]:
         """Return the :class:`ActionPlan` for *plan_id*, or ``None``."""
@@ -276,7 +320,7 @@ class PlanEngine:
     # ------------------------------------------------------------------
 
     async def execute_plan(self, plan: ActionPlan) -> ActionPlan:
-        """Execute all APPROVED steps sequentially.
+        """Execute an APPROVED plan once, step by step.
 
         Steps are executed in order.  If any step fails, remaining steps are
         marked as ``"skipped"`` and the plan status is set to FAILED.
@@ -290,7 +334,19 @@ class PlanEngine:
         -------
         ActionPlan
             The same plan object with updated step statuses.
+
+        Raises
+        ------
+        PlanStateError
+            If the plan is not approved, was changed after approval, or the
+            action log or API client is missing. Nothing has run.
         """
+        self._require_state(plan, PlanStatus.APPROVED)
+        if plan.calls() != plan.approved_steps:
+            raise PlanStateError("This plan was changed after it was approved")
+        if self._logger is None or self._api_client is None:
+            raise PlanStateError("The action log or API client is not configured")
+
         if plan.is_expired:
             plan.status = PlanStatus.FAILED
             logger.warning("Plan %s expired before execution", plan.plan_id)
@@ -304,21 +360,37 @@ class PlanEngine:
                 step.status = "skipped"
                 continue
 
+            if not self._log_action(step, plan, "attempt"):
+                step.status = "failed"
+                step.error = "Not run: the action log is unavailable"
+                failed = True
+                continue
+
             try:
                 result = await self._execute_step(step, plan)
-                step.result = result
-                if result.get("success"):
-                    step.status = "success"
-                    self._log_action(step, plan, result)
-                else:
-                    step.status = "failed"
-                    step.error = result.get("error", "Unknown error")
-                    self._log_action(step, plan, result)
-                    failed = True
-            except Exception as exc:
+            except asyncio.CancelledError:
                 step.status = "failed"
-                step.error = str(exc)
+                step.error = "Interrupted: the outcome is unknown"
+                for later in plan.steps:
+                    if later.status == "pending":
+                        later.status = "skipped"
+                plan.status = PlanStatus.FAILED
+                raise
+            except Exception as exc:
                 logger.exception("Step %s failed with exception", step.tool_name)
+                result = {"success": False, "error": str(exc) or type(exc).__name__}
+
+            step.result = result
+            if result.get("success") is True:
+                step.status = "success"
+            else:
+                step.status = "failed"
+                step.error = result.get("error", "Unknown error")
+                failed = True
+
+            if not self._log_action(step, plan, "execute", result):
+                # The step has run, so its status stands, but nothing more may run.
+                step.error = step.error or "Done, but the result could not be logged"
                 failed = True
 
         plan.status = PlanStatus.FAILED if failed else PlanStatus.COMPLETED
@@ -333,11 +405,6 @@ class PlanEngine:
             execute_compare_cases,
             execute_export_results,
         )
-        from app.agency.tools.analysis_tools import (
-            execute_run_patient_analysis,
-            execute_run_risk_assessment,
-        )
-        from app.agency.tools.sql_tools import execute_sql
 
         tool_map: dict[str, Callable[..., Awaitable[Any]]] = {
             # Read-only tools
@@ -347,14 +414,7 @@ class PlanEngine:
             "export_results": execute_export_results,
             # Write tools
             "session_create": self._execute_api_tool,
-            "decision_propose": self._execute_api_tool,
             "team_add_member": self._execute_api_tool,
-            "note_create": self._execute_api_tool,
-            # Analysis tools
-            "run_patient_analysis": execute_run_patient_analysis,
-            "run_risk_assessment": execute_run_risk_assessment,
-            # SQL tools
-            "execute_sql": execute_sql,
         }
 
         executor = tool_map.get(step.tool_name)
@@ -387,29 +447,25 @@ class PlanEngine:
         tool_name: str = "",
     ) -> dict[str, Any]:
         """Generic executor for tools that map directly to Aurora API endpoints."""
-        if api_client is None:
-            return {"success": False, "error": "API client not configured"}
-
-        # Map tool names to API endpoints
-        endpoint_map = {
-            "case_lookup": ("GET", "/cases/{case_id}"),
-            "patient_search": ("GET", "/patients"),
-            "session_create": ("POST", "/sessions"),
-            "decision_propose": ("POST", "/decisions"),
-            "team_add_member": ("POST", "/teams/{team_id}/members"),
-            "note_create": ("POST", "/notes"),
-        }
-
-        mapping = endpoint_map.get(tool_name)
-        if mapping is None:
-            return {"success": False, "error": f"No API mapping for tool '{tool_name}'"}
-
-        method, path_template = mapping
-        # Substitute path parameters from params
-        path = path_template.format(**params) if "{" in path_template else path_template
-
-        data = params if method != "GET" else None
-        return await api_client.call(method, path, auth_token, data=data)
+        if tool_name == "case_lookup":
+            return await api_client.call(
+                "GET", f"/cases/{params['case_id']}", auth_token
+            )
+        if tool_name == "patient_search":
+            query = {"q": params["query"]}
+            if "limit" in params:
+                query["limit"] = params["limit"]
+            return await api_client.call(
+                "GET", "/patients/search", auth_token, params=query
+            )
+        if tool_name == "session_create":
+            return await api_client.call("POST", "/sessions", auth_token, data=params)
+        if tool_name == "team_add_member":
+            member = {k: v for k, v in params.items() if k != "case_id"}
+            return await api_client.call(
+                "POST", f"/cases/{params['case_id']}/team", auth_token, data=member
+            )
+        return {"success": False, "error": f"No API mapping for tool '{tool_name}'"}
 
     # ------------------------------------------------------------------
     # Internal helpers
@@ -419,22 +475,22 @@ class PlanEngine:
         self,
         step: PlanStep,
         plan: ActionPlan,
-        result: dict[str, Any],
-    ) -> None:
-        """Persist an action log entry if an :class:`ActionLogger` is available."""
-        if self._logger is None:
-            return
+        action_type: str,
+        result: Optional[dict[str, Any]] = None,
+    ) -> bool:
+        """Persist an action log entry and return whether that worked."""
         try:
             tool_def = self._registry.get(step.tool_name)
-            risk_level = tool_def.risk_level.value if tool_def else "unknown"
             self._logger.log_action(
                 user_id=plan.user_id,
-                action_type="execute",
+                action_type=action_type,
                 tool_name=step.tool_name,
-                risk_level=risk_level,
+                risk_level=tool_def.risk_level.value if tool_def else "unknown",
                 parameters=step.parameters,
                 result=result,
                 plan=plan.to_dict(),
             )
         except Exception:
-            logger.exception("Failed to log action for step %s", step.tool_name)
+            logger.exception("Failed to log %s of %s", action_type, step.tool_name)
+            return False
+        return True

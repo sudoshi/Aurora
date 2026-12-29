@@ -72,7 +72,7 @@ function StageRow({
           ? "text-emerald-400"
           : status === "active"
             ? "text-foreground font-medium"
-            : "text-muted-foreground/50"
+            : "text-muted-foreground"
       }`}
     >
       <span className="w-3.5 flex items-center justify-center">

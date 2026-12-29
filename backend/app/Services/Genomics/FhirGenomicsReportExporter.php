@@ -4,7 +4,8 @@ namespace App\Services\Genomics;
 
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\GenomicVariant;
-use DateTimeInterface;
+use App\Services\Fhir\FhirValue;
+use Illuminate\Support\Str;
 
 class FhirGenomicsReportExporter
 {
@@ -12,10 +13,23 @@ class FhirGenomicsReportExporter
 
     public const VARIANT_PROFILE = 'http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/variant';
 
+    /**
+     * A code system keeps one identity wherever Aurora runs, so this never follows
+     * APP_URL. Defined in tests/fhir/definitions; update both together.
+     */
+    public const COMPONENT_CODE_SYSTEM = 'https://aurora.acumenus.net/fhir/CodeSystem/aurora-genomics-components';
+
     private const GENETICS_CATEGORY = [
         'system' => 'http://terminology.hl7.org/CodeSystem/v2-0074',
         'code' => 'GE',
         'display' => 'Genetics',
+    ];
+
+    /** The genomics-reporting variant profile requires this category beside GE. */
+    private const LABORATORY_CATEGORY = [
+        'system' => 'http://terminology.hl7.org/CodeSystem/observation-category',
+        'code' => 'laboratory',
+        'display' => 'Laboratory',
     ];
 
     private const GENOMIC_REPORT_LOINC = [
@@ -101,14 +115,14 @@ class FhirGenomicsReportExporter
         }
 
         foreach ($patient->identifiers as $identifier) {
-            $identifiers[] = $this->withoutEmpty([
-                'system' => $identifier->source_system ?: $identifier->identifier_type,
+            $identifiers[] = FhirValue::withoutEmpty([
+                'system' => FhirValue::systemUri($identifier->source_system ?: $identifier->identifier_type),
                 'type' => ['text' => $identifier->identifier_type],
                 'value' => $identifier->identifier_value,
             ]);
         }
 
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Patient',
             'id' => (string) $patient->id,
             'identifier' => $identifiers,
@@ -117,7 +131,7 @@ class FhirGenomicsReportExporter
                 'given' => array_values(array_filter([$patient->first_name])),
             ]],
             'gender' => $this->fhirGender($patient->sex),
-            'birthDate' => $this->formatDate($patient->date_of_birth),
+            'birthDate' => FhirValue::date($patient->date_of_birth),
         ]);
     }
 
@@ -132,7 +146,7 @@ class FhirGenomicsReportExporter
         int $variantCount,
         string $timestamp,
     ): array {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'DiagnosticReport',
             'id' => $reportId,
             'meta' => [
@@ -164,7 +178,7 @@ class FhirGenomicsReportExporter
      */
     private function variantObservationResource(ClinicalPatient $patient, GenomicVariant $variant): array
     {
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'resourceType' => 'Observation',
             'id' => "aurora-genomic-variant-{$variant->id}",
             'meta' => [
@@ -172,16 +186,16 @@ class FhirGenomicsReportExporter
             ],
             'identifier' => $this->variantIdentifiers($variant),
             'status' => 'final',
-            'category' => [[
-                'coding' => [self::GENETICS_CATEGORY],
-                'text' => 'Genetics',
-            ]],
+            'category' => [
+                ['coding' => [self::LABORATORY_CATEGORY]],
+                ['coding' => [self::GENETICS_CATEGORY], 'text' => 'Genetics'],
+            ],
             'code' => [
                 'coding' => [self::VARIANT_ASSESSMENT_LOINC],
                 'text' => 'Genomic variant',
             ],
             'subject' => $this->patientReference($patient),
-            'effectiveDateTime' => $this->formatDateTime($variant->created_at),
+            'effectiveDateTime' => FhirValue::dateTime($variant->created_at),
             'valueString' => $this->variantDisplay($variant),
             'component' => array_values(array_filter([
                 $this->component('gene', 'Gene', $variant->gene),
@@ -195,6 +209,7 @@ class FhirGenomicsReportExporter
                 $this->component('allele_frequency', 'Allele frequency', $variant->allele_frequency, numeric: true),
                 $this->component('clinical_significance', 'Clinical significance', $variant->clinical_significance),
                 $this->component('actionability', 'Actionability', $variant->actionability),
+                ...$this->profileComponents($variant),
             ])),
         ]);
     }
@@ -210,13 +225,70 @@ class FhirGenomicsReportExporter
         ]];
 
         if ($variant->source_id) {
-            $identifiers[] = $this->withoutEmpty([
-                'system' => $variant->source_type ? "urn:aurora:source:{$variant->source_type}" : 'urn:aurora:source',
+            $identifiers[] = FhirValue::withoutEmpty([
+                'system' => 'urn:aurora:source'.($variant->source_type ? ':'.Str::slug($variant->source_type) : ''),
                 'value' => $variant->source_id,
             ]);
         }
 
         return $identifiers;
+    }
+
+    /**
+     * Standard genomics-reporting components, emitted beside Aurora's own so a
+     * receiver can read coordinates together with the assembly they refer to.
+     *
+     * @return array<int, array<string, mixed>|null>
+     */
+    private function profileComponents(GenomicVariant $variant): array
+    {
+        $build = GenomeBuild::normalize($variant->genome_build);
+        $assembly = match ($build) {
+            'GRCh37' => 'LA14029-5',
+            'GRCh38' => 'LA26806-2',
+            default => null,
+        };
+        $allelicState = match (strtolower((string) $variant->zygosity)) {
+            'heterozygous' => 'LA6706-1',
+            'homozygous' => 'LA6705-3',
+            default => null,
+        };
+        $hasPosition = $variant->position !== null;
+
+        return [
+            $this->loincComponent('48018-6', 'Gene studied', ['valueCodeableConcept' => ['text' => $variant->gene]]),
+            $this->loincComponent('62374-4', 'Reference sequence assembly', $assembly ? $this->loincAnswer($assembly, (string) $build) : []),
+            $this->loincComponent('48013-7', 'Genomic reference sequence', ($refSeq = GenomeBuild::refSeq($build, $variant->chromosome)) ? [
+                'valueCodeableConcept' => ['coding' => [['system' => 'http://www.ncbi.nlm.nih.gov/refseq', 'code' => $refSeq]]],
+            ] : []),
+            $this->loincComponent('81254-5', 'Genomic allele start-end', $hasPosition ? ['valueRange' => ['low' => ['value' => (int) $variant->position]]] : []),
+            $this->loincComponent('92822-6', 'Genomic coordinate system', $hasPosition ? $this->loincAnswer('LA30102-0', '1-based character counting') : []),
+            $this->loincComponent('69547-8', 'Genomic ref allele', ['valueString' => $variant->ref_allele]),
+            $this->loincComponent('69551-0', 'Genomic alt allele', ['valueString' => $variant->alt_allele]),
+            $this->loincComponent('53034-5', 'Allelic state', $allelicState ? $this->loincAnswer($allelicState, strtolower((string) $variant->zygosity)) : []),
+            $this->loincComponent('81258-6', 'Sample variant allelic frequency', $variant->allele_frequency === null ? [] : [
+                'valueQuantity' => ['value' => (float) $variant->allele_frequency, 'system' => 'http://unitsofmeasure.org', 'code' => '1'],
+            ]),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function loincAnswer(string $code, string $display): array
+    {
+        return ['valueCodeableConcept' => ['coding' => [['system' => 'http://loinc.org', 'code' => $code, 'display' => $display]]]];
+    }
+
+    /**
+     * @param  array<string, mixed>  $value
+     * @return array<string, mixed>|null null when there is nothing to report
+     */
+    private function loincComponent(string $code, string $text, array $value): ?array
+    {
+        $value = FhirValue::withoutEmpty($value);
+
+        return $value === [] ? null : [
+            'code' => ['coding' => [['system' => 'http://loinc.org', 'code' => $code]], 'text' => $text],
+        ] + $value;
     }
 
     /**
@@ -228,10 +300,10 @@ class FhirGenomicsReportExporter
             return null;
         }
 
-        return $this->withoutEmpty([
+        return FhirValue::withoutEmpty([
             'code' => [
                 'coding' => [[
-                    'system' => $this->codeSystemUrl(),
+                    'system' => self::COMPONENT_CODE_SYSTEM,
                     'code' => $code,
                     'display' => $display,
                 ]],
@@ -278,11 +350,6 @@ class FhirGenomicsReportExporter
         return sprintf('%s/fhir/%s/%s', $this->baseUrl(), $resourceType, $id);
     }
 
-    private function codeSystemUrl(): string
-    {
-        return $this->baseUrl().'/fhir/CodeSystem/aurora-genomics-components';
-    }
-
     private function baseUrl(): string
     {
         return rtrim((string) config('app.url', 'http://localhost'), '/');
@@ -297,54 +364,5 @@ class FhirGenomicsReportExporter
             'unknown', 'unk', 'u' => 'unknown',
             default => null,
         };
-    }
-
-    private function formatDate(mixed $value): ?string
-    {
-        if (! $value) {
-            return null;
-        }
-
-        if ($value instanceof DateTimeInterface) {
-            return $value->format('Y-m-d');
-        }
-
-        return substr((string) $value, 0, 10);
-    }
-
-    private function formatDateTime(mixed $value): ?string
-    {
-        if (! $value) {
-            return null;
-        }
-
-        if ($value instanceof DateTimeInterface) {
-            return $value->format(DateTimeInterface::ATOM);
-        }
-
-        return str_replace(' ', 'T', (string) $value);
-    }
-
-    /**
-     * @param  array<string, mixed>  $value
-     * @return array<string, mixed>
-     */
-    private function withoutEmpty(array $value): array
-    {
-        foreach ($value as $key => $item) {
-            if (is_array($item)) {
-                $item = $this->withoutEmpty($item);
-            }
-
-            if ($item === null || $item === '' || $item === []) {
-                unset($value[$key]);
-
-                continue;
-            }
-
-            $value[$key] = $item;
-        }
-
-        return $value;
     }
 }

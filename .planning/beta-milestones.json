@@ -1,0 +1,435 @@
+{
+  "application_checklist": {
+    "total": 185,
+    "complete": 164,
+    "partial": 10,
+    "open": 0,
+    "deferred": 11
+  },
+  "ga_tasks": {
+    "total": 101,
+    "complete": 88,
+    "partial": 7,
+    "open": 2,
+    "deferred": 4
+  },
+  "ga_exit_criteria": {
+    "total": 9,
+    "complete": 2,
+    "partial": 3,
+    "open": 4,
+    "deferred": 0
+  },
+  "incomplete_p0_p1": [
+    "W2-T02",
+    "W2-T03",
+    "W2-T10",
+    "W13-T06"
+  ],
+  "tasks": {
+    "W0-T01": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T02": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T03": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T03b": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T04": {
+      "status": "complete",
+      "priority": "P0"
+    },
+    "W0-T05": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T06": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T07": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T08": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W0-T09": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W0-T10": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W1-T01": {
+      "status": "complete",
+      "priority": "P0"
+    },
+    "W1-T02": {
+      "status": "complete",
+      "priority": "P0"
+    },
+    "W1-T03": {
+      "status": "complete",
+      "priority": "P0"
+    },
+    "W1-T04": {
+      "status": "complete",
+      "priority": "P0"
+    },
+    "W1-T05": {
+      "status": "complete",
+      "priority": "P0"
+    },
+    "W1-T06": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W1-T07": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W1-T08": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W2-T01": {
+      "status": "complete",
+      "priority": "P0"
+    },
+    "W2-T02": {
+      "status": "open",
+      "priority": "P0"
+    },
+    "W2-T03": {
+      "status": "open",
+      "priority": "P1"
+    },
+    "W2-T04": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W2-T05": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W2-T06": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W2-T07": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W2-T08": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W2-T09": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W2-T10": {
+      "status": "partial",
+      "priority": "P0"
+    },
+    "W2-T11": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W3-T01": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W3-T02": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W3-T03": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W3-T04": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W3-T05": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W3-T06": {
+      "status": "partial",
+      "priority": "P2"
+    },
+    "W3-T07": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W3-T08": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W3-T09": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W3-T10": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W4-T01": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W4-T02": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W4-T03": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W4-T04": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W4-T05": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W4-T06": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W5-T01": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W5-T02": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W5-T03": {
+      "status": "deferred",
+      "priority": "OUT-OF-GA"
+    },
+    "W5-T04": {
+      "status": "deferred",
+      "priority": "OUT-OF-GA"
+    },
+    "W5-T05": {
+      "status": "deferred",
+      "priority": "OUT-OF-GA"
+    },
+    "W6-T01": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W6-T02": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W6-T03": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W6-T04": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W7-T01": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W7-T02": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W7-T03": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W7-T04": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W7-T05": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W7-T06": {
+      "status": "deferred",
+      "priority": "OUT-OF-GA"
+    },
+    "W8-T01": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W8-T02": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W8-T03": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W8-T04": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W8-T05": {
+      "status": "partial",
+      "priority": "P2"
+    },
+    "W9-T01": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W9-T02": {
+      "status": "partial",
+      "priority": "P2"
+    },
+    "W9-T03": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W9-T04": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W9-T05": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W10-T01": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W10-T02": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W10-T03": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W10-T04": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W10-T05": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W11-T01": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W11-T02": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W11-T02b": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W11-T03": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W11-T04": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W11-T05": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W11-T06": {
+      "status": "partial",
+      "priority": "P2"
+    },
+    "W12-T01": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W12-T02": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W12-T03": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W12-T04": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W13-T01": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W13-T02": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W13-T03": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W13-T04": {
+      "status": "complete",
+      "priority": "P1"
+    },
+    "W13-T05": {
+      "status": "partial",
+      "priority": "P2"
+    },
+    "W13-T06": {
+      "status": "partial",
+      "priority": "P1"
+    },
+    "W13-T07": {
+      "status": "complete",
+      "priority": "P2"
+    },
+    "W14-T01": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W14-T02": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W14-T03": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W14-T04": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W14-T05": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W14-T06": {
+      "status": "complete",
+      "priority": "P3"
+    },
+    "W14-T07": {
+      "status": "complete",
+      "priority": "P3"
+    }
+  }
+}

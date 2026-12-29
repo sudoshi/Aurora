@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Beacon;
 
 use App\Http\Controllers\Controller;
 use App\Services\Beacon\BeaconService;
+use App\Services\Beacon\UnsupportedBeaconFilterException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -52,6 +53,10 @@ class BeaconController extends Controller
         // PRIVACY: never expose record/aggregated — clamp to boolean|count only.
         $granularity = in_array($requested, ['boolean', 'count'], true) ? $requested : 'boolean';
 
-        return response()->json($this->beacon->queryGVariants($request->query(), $granularity));
+        try {
+            return response()->json($this->beacon->queryGVariants($request->query(), $granularity));
+        } catch (UnsupportedBeaconFilterException $e) {
+            return response()->json($this->beacon->error(400, $e->getMessage()), 400);
+        }
     }
 }
