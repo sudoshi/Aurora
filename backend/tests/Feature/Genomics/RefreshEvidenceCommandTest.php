@@ -19,7 +19,7 @@ beforeEach(function () {
 
 function fakeClinVar(string $body = SYNTHETIC_CLINVAR, int $status = 200): void
 {
-    Http::fake(['ftp.ncbi.nlm.nih.gov/*' => Http::response($status === 200 ? gzencode($body) : $body, $status)]);
+    Http::fake(['*/variant_summary.txt.gz' => fn () => Http::response(gzencode("#Name\tAssembly\tVariationID\n")), 'ftp.ncbi.nlm.nih.gov/*' => Http::response($status === 200 ? gzencode($body) : $body, $status)]);
 }
 
 function clinVarSyncedAt(DateTimeInterface $finishedAt, array $attributes = []): void
@@ -51,7 +51,7 @@ it('syncs again once the last usable sync is due', function (string $finished, a
 
     $this->artisan('genomics:refresh-evidence')->assertSuccessful();
 
-    Http::assertSentCount(1);
+    Http::assertSentCount(2);
 })->with([
     'forty days old' => ['-40 days', []],
     'finished ten minutes into last week\'s run' => ['-1 week +10 minutes', []],
@@ -68,7 +68,7 @@ it('does not download again after a recent sync unless forced', function () {
     Http::assertNothingSent();
 
     $this->artisan('genomics:refresh-evidence --force')->assertSuccessful();
-    Http::assertSentCount(1);
+    Http::assertSentCount(2);
 });
 
 it('exits with a failure and stays due when ClinVar cannot be loaded', function (string $body, int $status) {
@@ -77,7 +77,8 @@ it('exits with a failure and stays due when ClinVar cannot be loaded', function 
     $this->artisan('genomics:refresh-evidence')->expectsOutputToContain('ClinVar sync failed')->assertFailed();
     $this->artisan('genomics:refresh-evidence')->assertFailed();
 
-    Http::assertSentCount(2);
+    // Two runs. An unreadable first file is found only after both are here.
+    Http::assertSentCount($status === 200 ? 4 : 2);
     expect(ClinVarSyncLog::pluck('status')->unique()->all())->toBe(['failed']);
 })->with([
     'server error' => ['down', 503],

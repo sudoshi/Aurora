@@ -18,7 +18,7 @@ Reanalysis alerts notify clinicians when external knowledge bases change a previ
 2. Filter the worklist by status (`New`, `Acknowledged`, `Dismissed`, `All`) and priority (`Any priority`, `High`, `Medium`).
 3. Review each alert's patient link, gene, classification change, source (`ClinVar` or `ClinGen`), priority, status, and raised date.
 4. Click `Acknowledge` or `Dismiss` and add an optional note (`Note (optional)`) to record the decision with your account and timestamp.
-5. To track a variant for monthly ClinVar and ClinGen comparisons, expand the variant row in `Genomics` and click `Resolve identifiers` under `Reanalysis tracking`.
+5. To track a variant for scheduled ClinVar and ClinGen comparisons, expand the variant row in `Genomics` and click `Resolve identifiers` under `Reanalysis tracking`.
 
 ## Data
 
@@ -95,7 +95,7 @@ Reanalysis alerts are triage notifications, not automated variant reclassificati
 ## Limits
 
 - **Resolving identifiers stores an empty row when nothing matches.** `VariantCanonicalizer::canonicalize` always persists a `clinical.variant_canonical_ids` row via `updateOrCreate` with `baselined_at` and `canonicalized_at` even when `caid`, `clinvar_variation_id`, `dbsnp_rs`, `vrs_id`, and `baseline_significance` are all `null`, so unresolved variants cannot trigger ClinVar alerts until re-resolved with a matching genome build and coordinates or a full HGVS expression.
-- External ClinVar refresh, ClinGen Allele Registry resolution, AnyVar VRS computation (`ANYVAR_URL`), and live ClinGen GDV downloads are unavailable or unconfigured in isolated synthetic beta deployments; the worklist operates on any pre-seeded or locally triggered alerts.
+- On the hosted beta, ClinVar refreshes every Tuesday and tracked variants are compared at 09:00 UTC. ClinGen Allele Registry resolution, AnyVar VRS computation (`ANYVAR_URL`), and live ClinGen GDV downloads are unavailable or unconfigured in isolated synthetic beta deployments; the worklist operates on any pre-seeded or locally triggered alerts.
 - `ReanalysisService::evaluate` and `GeneValidityReanalysisService::evaluateCuration` attribute auto-generated review tasks to `User::query()->value('id')` (the first user row in `app.users`) rather than a dedicated system user or the patient's care team.
 - `GeneValidityReanalysisService::evaluateCuration` collapses multiple modes of inheritance for the same `(gene_symbol, disease_label)` into the single strongest classification, so a downgrade on one inheritance mode can be masked if another mode remains higher ranked.
 - `VariantReanalysisController::acknowledge` accepts `acknowledged` or `dismissed` and does not prevent re-acknowledging an already resolved alert.

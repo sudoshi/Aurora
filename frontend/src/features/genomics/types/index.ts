@@ -158,6 +158,8 @@ export interface ClinVarVariant {
   id: number;
   variation_id: string | null;
   rs_id: string | null;
+  /** ClinVar title with the transcript and protein change. */
+  name?: string | null;
   chromosome: string | null;
   position: number | null;
   reference_allele: string | null;
@@ -195,6 +197,8 @@ export interface ClinVarStatus {
   last_sync_build: string | null;
   last_sync_papu: boolean | null;
   sync_status?: ClinVarSyncStatus;
+  /** False where the operator has not connected this site to NCBI. */
+  sync_available?: boolean;
   sync_error?: string | null;
   syncs: ClinVarSyncLogEntry[];
 }

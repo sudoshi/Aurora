@@ -21,10 +21,8 @@ use App\Services\Genomics\GenomicUploadIngestionService;
 use App\Services\Genomics\RecordedSignificance;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class GenomicsController extends Controller
 {
@@ -527,6 +525,7 @@ class GenomicsController extends Controller
         return response()->json([
             'data' => [
                 'sync_status' => $state,
+                'sync_available' => ClinVarSyncService::available(),
                 'total_variants' => (int) $totals->total,
                 'pathogenic_count' => (int) $totals->pathogenic,
                 'last_sync' => $latestSync?->finished_at,
@@ -556,18 +555,13 @@ class GenomicsController extends Controller
         $query = ClinVarVariant::current()->where('genome_build', ClinVarSyncService::BUILD);
 
         if ($request->filled('q')) {
-            $term = '%'.addcslashes($request->string('q')->toString(), '%_\\').'%';
-            $query->where(function ($q) use ($term) {
-                $q->where('gene_symbol', 'ilike', $term)
-                    ->orWhere('hgvs', 'ilike', $term)
-                    ->orWhere('disease_name', 'ilike', $term)
-                    ->orWhere('variation_id', 'ilike', $term)
-                    ->orWhere('rs_id', 'ilike', $term);
-            });
+            $query->matching($request->string('q')->toString());
         }
 
         if ($request->filled('gene')) {
-            $query->where('gene_symbol', 'ilike', addcslashes($request->string('gene')->toString(), '%_\\').'%');
+            $query->genePrefix($request->string('gene')->toString())
+                // Sorted this way, PostgreSQL starts from the gene and not from the first row of the table.
+                ->orderByRaw('upper(gene_symbol)');
         }
 
         if ($request->filled('significance')) {
@@ -580,6 +574,7 @@ class GenomicsController extends Controller
 
         $results = $query->orderBy('gene_symbol')
             ->orderByDesc('is_pathogenic')
+            ->orderBy('id')
             ->paginate($request->integer('per_page', 50));
 
         return response()->json($results);
@@ -594,7 +589,7 @@ class GenomicsController extends Controller
             'papu_only' => 'nullable|boolean',
         ]);
 
-        if (config('beta.synthetic')) {
+        if (! ClinVarSyncService::available()) {
             return ApiResponse::error('External reference downloads are disabled for the synthetic beta.', 403);
         }
         if (! $request->user()->hasAnyRole(['admin', 'super-admin'])) {
@@ -609,20 +604,11 @@ class GenomicsController extends Controller
             return ApiResponse::error('Configure the genomics worker and a retry interval above 3600 seconds.', 503);
         }
 
-        $job = new SyncClinVar((string) Str::uuid());
         try {
-            if (! Cache::add(SyncClinVar::STATE.'.pending', $job->id, SyncClinVar::TIMEOUT + 60)) {
+            if (! SyncClinVar::start()) {
                 return ApiResponse::error('A reference refresh is already queued or running.', 409);
             }
-            Cache::put(SyncClinVar::STATE, 'queued', SyncClinVar::TIMEOUT + 60);
-            Bus::dispatch($job);
-        } catch (\Throwable $e) {
-            try {
-                $job->failed($e);
-            } catch (\Throwable) {
-                // A cache outage will also prevent releasing this expiring lease.
-            }
-
+        } catch (\Throwable) {
             return ApiResponse::error('Cannot schedule a reference refresh. Check queue availability.', 503);
         }
 

@@ -8,8 +8,11 @@
 - All 43 synthetic patients now have full histories, a case, discussion and a decision.
 - Abby has her portrait and answers through Google Gemini on the hosted site. Chat, summaries, decision drafts, genomic briefings and variant explanations work there. Questions and synthetic records go to Google, which may use them to improve its products. Never enter real patient or personal information.
 
+- The ClinVar reference is connected. All 4.6 million current entries can be searched by gene, protein change, disease, VCV or rs number, and PS1 and PM5 evidence now uses them.
+
 ### For maintainers
 
+- Set `BETA_CLINVAR_ENABLED=true` to download ClinVar each week on a separate worker. The import now also loads ClinVar's titles, because the VCF has no protein changes, and writes only the entries that changed. See [ClinVar](docs/deployment/hosted-beta.md#clinvar).
 - Set `BETA_GEMINI_API_KEY` in the private `runtime.env` to connect the model, and rebuild. Without it, model features stay off. See [the hosted beta](docs/deployment/hosted-beta.md#the-ai-model).
 - Migration `2026_12_29_233000_create_ai_usage` adds a table of token counts for the daily limits. It holds no questions or answers.
 

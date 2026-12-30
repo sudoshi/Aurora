@@ -63,6 +63,15 @@ Abby uses Google Gemini (`gemini-4-hydrogen`). The key is `BETA_GEMINI_API_KEY` 
 - **Limits:** 500 requests and 2,000,000 tokens a day for the whole site. **Administration → AI providers** shows today's use.
 - **Terms:** a free-tier key lets Google use the content to improve its products. Link billing to the Google project before wider use, and never send real patient data on this key.
 
+## ClinVar
+
+`BETA_CLINVAR_ENABLED=true` in the private `runtime.env` starts the `clinvar` worker. It is the only job runner that can reach the internet, and it serves only the ClinVar queue. It downloads two public files from NCBI (about 660 MB). Nothing about Aurora or its patients is sent.
+
+- **Refresh:** every Tuesday at 06:00 UTC, or **Genomics → ClinVar reference → Full sync** as an administrator. Tracked variants are compared with the new release at 09:00 UTC.
+- **Time:** the first import of 4.6 million entries took 11 minutes in rehearsal. A repeat takes about 3, because only changed entries are written. Until an import commits, searches use the previous release.
+- **Space:** about 3 GB in the database and 135 MB in each backup.
+- **Turn it off:** set the value to `false`, run `scripts/hosted-beta.sh stop`, then `up`. Entries already stored stay searchable.
+
 ## Backup and recovery
 
 Run the following from the same directory during a quiet period. Check disk capacity and access to the matching private state and release first.
@@ -78,5 +87,5 @@ The second command creates a new PostgreSQL instance with no network, checks the
 
 - Port 8085 immediately serves internet traffic through Apache. Do not use it for a rehearsal, development server or the historical Compose stack.
 - Use an independent project, port and state directory for [fixture tests](beta.md). Do not aim Playwright fixtures, seed resets or benchmarks at this site.
-- Keep real accounts, clinical data, storage, PACS, exchange peers, OIDC and outbound messaging disconnected. Google Gemini is the one outside service in use, for synthetic records only. Do not copy a legacy environment file.
+- Keep real accounts, clinical data, storage, PACS, exchange peers, OIDC and outbound messaging disconnected. Google Gemini receives synthetic records only. NCBI is used only to download ClinVar. Do not copy a legacy environment file.
 - The launch authorization covered this site and release. Use the [release process](release-process.md) for a later change, and the [operator checklist](ga-operator-checklist.md) for separate connected-site decisions.

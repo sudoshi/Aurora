@@ -11319,6 +11319,7 @@ paths:
                     type: object
                     required:
                       - sync_status
+                      - sync_available
                       - total_variants
                       - pathogenic_count
                       - last_sync
@@ -11327,6 +11328,7 @@ paths:
                       - syncs
                     properties:
                       sync_status: {  }
+                      sync_available: {  }
                       total_variants:
                         type: integer
                       pathogenic_count:

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
-import { isSyntheticBeta } from "@/lib/syntheticBeta";
 import { useAuthStore } from "@/stores/authStore";
 import { useClinVarSearch, useClinVarStatus } from "../hooks/useGenomics";
 import type { ClinVarVariant, PaginatedResponse } from "../types";
@@ -34,7 +33,7 @@ function Results({ page, onPage }: { page: PaginatedResponse<ClinVarVariant>; on
             {page.data.map((v) => (
               <tr key={v.id}>
                 <td><span className="gene">{v.gene_symbol ?? "Unknown"}</span></td>
-                <td className="mono variant-cell">{v.hgvs ?? formatLocus(v)}</td>
+                <td className="mono variant-cell variant-title">{v.name ?? v.hgvs ?? formatLocus(v)}</td>
                 <td><Call value={v.clinical_significance} /></td>
                 <td>{v.disease_name ?? "Not recorded"}</td>
                 <td>{v.review_status ?? "Not recorded"}</td>
@@ -74,7 +73,7 @@ export function ClinVarPanel({ initialGene = "" }: { initialGene?: string }) {
         <div className="empty-state">
           <p className="empty-title">The ClinVar copy is empty</p>
           <p className="empty-message">
-            {isAdmin && !isSyntheticBeta() ? "Run a full sync to download it from NCBI." : "An administrator has to fill it before it can be searched."} Until then, reanalysis and PS1 or PM5 evidence have nothing to compare with.
+            {isAdmin && status.sync_available !== false ? "Run a full sync to download it from NCBI." : "An administrator has to fill it before it can be searched."} Until then, reanalysis and PS1 or PM5 evidence have nothing to compare with.
           </p>
         </div>
       ) : (
@@ -82,7 +81,7 @@ export function ClinVarPanel({ initialGene = "" }: { initialGene?: string }) {
           <div className="toolbar">
             <div className="search-bar">
               <Search size={15} aria-hidden="true" />
-              <input type="text" aria-label="Search ClinVar by HGVS, disease or rs number" placeholder="HGVS, disease or rs number" value={filters.text} onChange={(e) => change({ text: e.target.value })} />
+              <input type="text" aria-label="Search ClinVar by variant, disease or rs number" placeholder="Variant, disease or rs number" value={filters.text} onChange={(e) => change({ text: e.target.value })} />
             </div>
             <input type="text" className="form-input" style={{ width: 120 }} aria-label="Filter by gene symbol" placeholder="Gene" value={filters.gene} onChange={(e) => change({ gene: e.target.value })} />
             <select className="form-input form-select" aria-label="Filter by classification" value={filters.significance} onChange={(e) => change({ significance: e.target.value })}>

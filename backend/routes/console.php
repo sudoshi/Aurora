@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\SyncClinVar;
 use App\Services\SystemHealth\QueueHealth;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -20,6 +21,12 @@ if (config('beta.synthetic')) {
         cache()->put('beta:scheduler', now()->getTimestamp(), 180);
         Artisan::queue('beta:heartbeat');
     })->name('beta-heartbeats')->everyMinute();
+
+    if (config('beta.clinvar_connected')) {
+        // NCBI publishes each weekly release on Monday. Patients are compared with it once it has loaded.
+        Schedule::call(fn () => SyncClinVar::start())->name('clinvar-refresh')->weeklyOn(2, '06:00');
+        Schedule::command('genomics:reanalyze-variants')->weeklyOn(2, '09:00')->withoutOverlapping();
+    }
 
     foreach (['scheduler', 'worker'] as $role) {
         Artisan::command("beta:check-{$role}", function () use ($role) {

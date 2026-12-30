@@ -6,7 +6,7 @@ use Generator;
 use RuntimeException;
 
 /**
- * Reads the data rows of a gzipped ClinVar VCF in small pieces, and throws unless the
+ * Reads gzipped ClinVar files in small pieces, and throws unless the
  * whole file is present and intact. PHP's gzgets() ends quietly on a damaged file,
  * which would make a partial download look complete.
  */
@@ -45,6 +45,35 @@ class ClinVarVcfReader
             }
 
             yield $fields;
+        }
+    }
+
+    /**
+     * ClinVar's title for each variant of one build, from variant_summary.txt.gz.
+     *
+     * @return Generator<int, array{string, string}> variation id and title
+     */
+    public function names(string $path, string $build): Generator
+    {
+        $at = null;
+
+        foreach ($this->lines($path) as $line) {
+            $fields = explode("\t", $line);
+            if ($at === null) {
+                $fields[0] = ltrim($fields[0], '#');
+                $at = array_flip($fields);
+                if (! isset($at['Name'], $at['Assembly'], $at['VariationID'])) {
+                    throw new RuntimeException('The ClinVar summary file has no variant names.');
+                }
+
+                continue;
+            }
+            if (count($fields) !== count($at)) {
+                throw new RuntimeException('The ClinVar summary file has a damaged row.');
+            }
+            if ($fields[$at['Assembly']] === $build) {
+                yield [$fields[$at['VariationID']], $fields[$at['Name']]];
+            }
         }
     }
 

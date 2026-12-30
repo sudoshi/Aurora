@@ -11,6 +11,7 @@
 .variant-detail { display: grid; gap: 22px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); padding: 16px 18px 20px; background: var(--surface-base); }
 .variant-detail > * { min-width: 0; } .variant-detail .row { padding-inline: 0; }
 .data-table .variant-cell { max-width: 230px; overflow-wrap: anywhere; }
+.data-table .variant-title { min-width: 230px; }
 .data-table .expand-cell { width: 34px; padding-right: 0; }
 .data-table tr.detail-row > td { padding: 0; }
 .subhead { margin: 0 0 7px; font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; color: var(--text-primary); }

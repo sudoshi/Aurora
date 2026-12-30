@@ -97,11 +97,11 @@ class AcmgAutoEvidence
         $candidates = ClinVarVariant::current()
             ->where('gene_symbol', $gene)
             ->where('is_pathogenic', true)
-            ->whereNotNull('hgvs')
-            ->where('hgvs', 'like', '%'.$target['position'].'%')
+            // The title carries the protein change. Older rows have it only in hgvs.
+            ->whereRaw('coalesce(name, hgvs) like ?', ['%'.$target['position'].'%'])
             ->orderBy('variation_id')
             ->orderBy('id')
-            ->select(['id', 'hgvs', 'variation_id', 'position', 'reference_allele', 'alternate_allele', 'genome_build'])
+            ->selectRaw('coalesce(name, hgvs) as hgvs')->addSelect(['id', 'variation_id', 'position', 'reference_allele', 'alternate_allele', 'genome_build'])
             ->cursor();
 
         $sameResidueDifferentAa = false;

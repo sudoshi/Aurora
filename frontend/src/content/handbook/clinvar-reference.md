@@ -4,8 +4,8 @@ title: ClinVar reference
 section: Genomic medicine
 order: 330
 route: /genomics
-status: limited
-summary: Searches a local GRCh38 ClinVar mirror, annotates imported patient variants by exact coordinates and assembly, and supports atomic NCBI refresh outside beta.
+status: available
+summary: Searches a local GRCh38 ClinVar mirror, annotates imported patient variants by exact coordinates and assembly, and refreshes each week from NCBI.
 ---
 
 ## Purpose
@@ -15,16 +15,16 @@ The ClinVar reference cache gives Aurora an offline, locally indexed copy of Nat
 ## Using it
 
 1. Open `Genomics` from the `Evidence` group in the left sidebar and select the `ClinVar reference` tab.
-2. Inspect `ClinVar Reference Database` figures (`Entries`, `Pathogenic or likely pathogenic`, `Last sync` with `companion file only` if populated from a legacy file, and latest sync counts `inserted`, `updated`, `skipped`, and `retired` outside synthetic beta).
-3. Search by `HGVS, disease or rs number`, filter by `Gene`, pick a classification (`Pathogenic`, `Likely pathogenic`, `Uncertain significance`, `Benign`, `Likely benign`, `Conflicting`), or toggle `Pathogenic or likely pathogenic`.
+2. Inspect `ClinVar Reference Database` figures (`Entries`, `Pathogenic or likely pathogenic`, `Last sync` with `companion file only` if populated from a legacy file, and latest sync counts `added`, `changed`, `skipped`, and `retired`).
+3. Search by `Variant, disease or rs number` (a transcript or protein change such as `p.Met694Val` also works), filter by `Gene`, pick a classification (`Pathogenic`, `Likely pathogenic`, `Uncertain significance`, `Benign`, `Likely benign`, `Conflicting`), or toggle `Pathogenic or likely pathogenic`.
 4. Annotate an imported genomic upload against the local cache from its upload detail page (`Annotate from ClinVar`) or from the `Uploads` tab (`Annotate`).
-5. In non-beta connected environments, administrators can click `Full sync` to queue a background GRCh38 refresh; status updates automatically while queued or running.
+5. Administrators can click `Full sync` to queue a background GRCh38 refresh; status updates automatically while queued or running.
 
 ## Data
 
 ### Local ClinVar tables
 
-- `clinical.clinvar_variants`: keyed uniquely on `(chromosome, position, reference_allele, alternate_allele, genome_build)`. Stores `variation_id`, `rs_id`, `gene_symbol`, `hgvs` (from `CLNHGVS`), `clinical_significance` (normalized from `CLNSIG`), `disease_name` (from `CLNDN`), `review_status` (from `CLNREVSTAT`), `is_pathogenic`, `is_current`, `last_sync_id`, and `last_synced_at`.
+- `clinical.clinvar_variants`: keyed uniquely on `(chromosome, position, reference_allele, alternate_allele, genome_build)`. Stores `variation_id`, `rs_id`, `gene_symbol`, `name` (ClinVar's title, with transcript and protein change, from `variant_summary.txt.gz`), `hgvs` (genomic, from `CLNHGVS`), `clinical_significance` (normalized from `CLNSIG`), `disease_name` (from `CLNDN`), `review_status` (from `CLNREVSTAT`), `is_pathogenic`, `is_current`, `last_sync_id`, and `last_synced_at` (the last two mark the release that last changed the row).
 - `clinical.clinvar_sync_log`: audit log of every sync attempt (`genome_build`, `papu_only`, `source_url`, `status`, `variants_inserted`, `variants_updated`, `variants_skipped`, `variants_retired`, `error_message`, `started_at`, `finished_at`).
 
 ### Search endpoint (`GET /api/genomics/clinvar/search`)
@@ -35,7 +35,7 @@ Queries `ClinVarVariant::current()` restricted to `genome_build = 'GRCh38'`, ord
 
 ### Atomic GRCh38 sync (`ClinVarSyncService::sync`)
 
-In connected deployments (`beta.synthetic = false`), `POST /api/genomics/clinvar/sync` dispatches `SyncClinVar` (requires `admin` or `super-admin` role, a `redis` or `database` queue driver with `retry_after > 3600` seconds, and a cache lock preventing concurrent runs). The service downloads `https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz` (600-second timeout) and imports inside a single PostgreSQL transaction protected by `pg_try_advisory_xact_lock(hashtext('clinvar-sync'))`:
+A synthetic site can refresh only where its operator has connected ClinVar (`beta.clinvar_connected`), as on the hosted beta. `POST /api/genomics/clinvar/sync` dispatches `SyncClinVar` (requires `admin` or `super-admin` role, a `redis` or `database` queue driver with `retry_after > 3600` seconds, and a cache lock preventing concurrent runs). The service downloads `https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz` and `tab_delimited/variant_summary.txt.gz` (600-second timeout each), loads them into a temporary table with `COPY`, and applies the differences inside a single PostgreSQL transaction protected by `pg_try_advisory_xact_lock(hashtext('clinvar-sync'))`:
 
 ```text
 Parsing and filtering per VCF row:
@@ -46,14 +46,15 @@ Parsing and filtering per VCF row:
        is_pathogenic = true  if lower(sig) contains "pathogenic"
                                 and does NOT contain "conflicting"
                        false otherwise
-  5. Batch-deduplicate every 1,000 rows by (chrom, pos, ref, alt), preferring rows
-     with is_pathogenic = true on collision, and upsert into clinical.clinvar_variants.
+  5. Keep one row for each (chrom, pos, ref, alt), preferring is_pathogenic = true,
+     and join the GRCh38 title by VariationID.
+  6. Insert new rows and update only rows whose values differ.
 
 Safety checks before retiring missing variants:
   - Abort transaction if stored = 0.
   - Abort transaction if stored < (previous_current_count / 2) to guard against
     truncated downloads retiring half the cache.
-  - Mark any GRCh38 row with last_sync_id IS DISTINCT FROM this release as
+  - Mark any GRCh38 row that is absent from this release as
     is_current = false (retained for audit, excluded from ClinVarVariant::current()).
 ```
 
@@ -78,20 +79,20 @@ Retired ClinVar variants (`is_current = false`) remain in `clinical.clinvar_vari
 
 ## Limits
 
-- **External ClinVar downloads are disabled in synthetic beta.** `POST /api/genomics/clinvar/sync` returns Hypertext Transfer Protocol (HTTP) status 403 when `beta.synthetic = true`; the local cache reflects whatever rows were preloaded.
+- **A synthetic site needs the operator to connect it.** Without `BETA_CLINVAR_ENABLED=true`, `POST /api/genomics/clinvar/sync` returns Hypertext Transfer Protocol (HTTP) status 403. The hosted beta is connected and refreshes on Tuesdays at 06:00 UTC.
 - **GRCh38 only for sync and search.** `ClinVarSyncService::sync` rejects non-GRCh38 builds and `papu_only = true`, and `GET /api/genomics/clinvar/search` queries `GRCh38` exclusively (although upload annotation can use any preloaded `GRCh37` current rows).
 - Multi-allelic VCF rows and alleles exceeding 500 bases are skipped during sync, and `CLNSIG` takes only the first `|`-separated classification string.
 - `clinvarSearch` escapes SQL `ILIKE` wildcards (`%`, `_`, `\`) via `addcslashes` in `q` (and matches `gene` as a prefix and `significance` as a substring), searching only current `GRCh38` rows.
 
 ## Access and audit
 
-All ClinVar routes require `auth:sanctum`, `RequireAssignedAccount`, `throttle:api` (300 requests per minute per authenticated user), and `audit.phi:genomics` (`LogPhiAccess`). `POST /api/genomics/clinvar/sync` additionally requires `admin` or `super-admin` and `beta.synthetic = false`.
+All ClinVar routes require `auth:sanctum`, `RequireAssignedAccount`, `throttle:api` (300 requests per minute per authenticated user), and `audit.phi:genomics` (`LogPhiAccess`). `POST /api/genomics/clinvar/sync` additionally requires `admin` or `super-admin`.
 
 | Method | Endpoint | Authorization | Audit action |
 |---|---|---|---|
 | `GET` | `/api/genomics/clinvar/status` | Any authenticated active user | `phi.access` |
 | `GET` | `/api/genomics/clinvar/search` | Any authenticated active user | `phi.access` |
-| `POST` | `/api/genomics/clinvar/sync` | `admin` or `super-admin` (blocked in synthetic beta) | `phi.write` |
+| `POST` | `/api/genomics/clinvar/sync` | `admin` or `super-admin` (blocked in a synthetic site that is not connected) | `phi.write` |
 
 Related capabilities: [Genomic uploads](/handbook/genomic-uploads), [Variant classification](/handbook/variant-classification), [Reanalysis alerts](/handbook/reanalysis-alerts).
 
@@ -101,7 +102,7 @@ Related capabilities: [Genomic uploads](/handbook/genomic-uploads), [Variant cla
 
 ## Implementation sources
 
-- `backend/app/Services/Genomics/ClinVarSyncService.php` (`BUILD`, `sync`, `import`, `parseVcfRow`, `flushBatch`, `normalizeSig`, `isPathogenic`)
+- `backend/app/Services/Genomics/ClinVarSyncService.php` (`BUILD`, `sync`, `available`, `stage`, `apply`, `parseVcfRow`, `normalizeSig`, `isPathogenic`)
 - `backend/app/Services/Genomics/ClinVarAnnotationService.php` (`annotateByPatient`, `annotateAll`)
 - `backend/app/Http/Controllers/GenomicsController.php` (`clinvarStatus`, `clinvarSearch`, `clinvarSync`)
 - `backend/app/Models/Clinical/ClinVarVariant.php` (`scopeCurrent`)
