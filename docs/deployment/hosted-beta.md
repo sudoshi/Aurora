@@ -1,12 +1,12 @@
 # Hosted synthetic beta
 
-The owner authorized an isolated demo at [aurora.acumenus.net](https://aurora.acumenus.net/login) for internal testers using synthetic cases. HTTPS reached the assigned-account workspace on 2026-12-29 at 17:19 UTC. The redesign, the 43 complete records, the Gemini connection and ClinVar went live on 2026-12-30 UTC. Individual participation is controlled by sign-in. The public can reach the sign-in screen. No VPN or IP allowlist is assumed.
+The owner authorized an isolated demo at [aurora.acumenus.net](https://aurora.acumenus.net/login) for internal testers using synthetic cases. HTTPS reached the assigned-account workspace on 2026-12-29 at 17:19 UTC. The redesign, the 43 complete records, the Gemini connection, ClinVar and the example scans went live on 2026-12-30 UTC. Individual participation is controlled by sign-in. The public can reach the sign-in screen. No VPN or IP allowlist is assumed.
 
 ## What is running
 
 | Item | Hosted record |
 |---|---|
-| Current source fingerprint | `c28b274a3705439cb0ce94f08f1dfba42c5cc419d239b52055991c70e7732ff2` (merge `8a08700`) |
+| Current source fingerprint | `37712ea7db794411dc6b678de9ec18f135d8887fc1fe4c6ce3431a98f2832c96` (merge `ff4e8db`) |
 | Initial source fingerprint | `898c0df9c6172a88374290e6ac91d82b8f277f6705e6d23f56d4c55d008e04ec` |
 | Source | `~/.local/share/aurora-beta-hosted/current` points to the matching `releases/<fingerprint>` directory. The source was frozen from the integrated workspace based on `c0558e0`. No public tag was created. |
 | Project | `aurora-beta-hosted`, `docker-compose.beta.yml` and `scripts/hosted-beta.sh` |
@@ -16,6 +16,10 @@ The owner authorized an isolated demo at [aurora.acumenus.net](https://aurora.ac
 | Current workspace | Two assigned accounts, eight fictional authors without a usable password, 43 generated patients including the [cardiac case](../interop/cardiac-demo.md), 80 migrations |
 
 ## Promotion evidence
+
+### 2026-12-30 UTC, example scans
+
+Release `37712ea7` added the `pacs` gateway and no migration. It was rehearsed on the copy of live data used for ClinVar, with imaging off and then on, after a backup that passed a restore test. On the public address, all 12 listed scans drew in a browser, and all 1,624 other studies on the archive were refused to a signed-in account. Patient, case, study and variant counts did not change. The previous images are kept under `before-37712ea7`.
 
 ### 2026-12-30 UTC, ClinVar
 
