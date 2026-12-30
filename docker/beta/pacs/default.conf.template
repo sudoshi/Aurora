@@ -1,0 +1,37 @@
+# Read-only DICOMweb for the listed example scans. No port is published: only the
+# web container reaches this, after Laravel has authorized the signed-in user.
+# The list is repeated here so that a fault in Aurora cannot open other studies.
+server_tokens off;
+server {
+    listen 8080 default_server;
+    server_name _;
+    access_log off;
+    root /usr/share/nginx/html;
+    gzip on;
+    gzip_types application/javascript text/css application/wasm application/dicom+json;
+
+    location = /healthz { return 204; }
+
+    location /ohif/ { try_files $uri /ohif/index.html; }
+
+    location = /dicom-web/studies {
+        limit_except GET { deny all; }
+        set $study $arg_StudyInstanceUID;
+        if ($listed = 0) { return 403; }
+        # Rebuilt from the listed value, so no other filter can reach the archive.
+        set $args "StudyInstanceUID=$study&includefield=00081030,00080060,00080061,00201206,00201208";
+        proxy_pass ${AURORA_ORTHANC_UPSTREAM};
+        include /etc/nginx/conf.d/upstream.inc;
+    }
+
+    location ~ "^/dicom-web/studies/(?<uid>[0-9]+(?:\.[0-9]+)*)(?:/metadata|/series(?:/[0-9.]+(?:/metadata|/thumbnail|/rendered|/instances(?:/[0-9.]+(?:/metadata|/thumbnail|/rendered|/frames/[0-9,]+(?:/rendered|/thumbnail)?|/bulk/[0-9A-Fa-f/]+)?)?)?)?)$" {
+        limit_except GET { deny all; }
+        set $study $uid;
+        if ($listed = 0) { return 403; }
+        set $args "";
+        proxy_pass ${AURORA_ORTHANC_UPSTREAM};
+        include /etc/nginx/conf.d/upstream.inc;
+    }
+
+    location / { return 404; }
+}

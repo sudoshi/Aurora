@@ -1,5 +1,17 @@
 # Aurora changes
 
+## 2026-12-30 · Example scans
+
+### For testers
+
+- Twelve synthetic studies now open a real scan in the viewer: CT, MRI and PET-CT. Each is a public scan of a **different person**, labelled with what it shows, its source and its licence. It does not show the patient's findings. Measurements drawn on it are not saved.
+- Other studies still say that no images are stored.
+
+### For maintainers
+
+- Set `BETA_IMAGING_ENABLED=true` to start the read-only gateway. It serves only the listed scans from a shared Orthanc. See [example scans](docs/deployment/hosted-beta.md#example-scans).
+- A ClinVar import now refreshes the table's statistics itself, which keeps broad searches fast.
+
 ## 2026-12-29 · Redesign, 43 records and a connected assistant
 
 ### For testers

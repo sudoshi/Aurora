@@ -1,21 +1,25 @@
 # Hosted synthetic beta
 
-The owner authorized an isolated demo at [aurora.acumenus.net](https://aurora.acumenus.net/login) for internal testers using synthetic cases. HTTPS reached the assigned-account workspace on 2026-12-29 at 17:19 UTC. The redesign, the 43 complete records and the Gemini connection went live on 2026-12-30 UTC. Individual participation is controlled by sign-in. The public can reach the sign-in screen. No VPN or IP allowlist is assumed.
+The owner authorized an isolated demo at [aurora.acumenus.net](https://aurora.acumenus.net/login) for internal testers using synthetic cases. HTTPS reached the assigned-account workspace on 2026-12-29 at 17:19 UTC. The redesign, the 43 complete records, the Gemini connection and ClinVar went live on 2026-12-30 UTC. Individual participation is controlled by sign-in. The public can reach the sign-in screen. No VPN or IP allowlist is assumed.
 
 ## What is running
 
 | Item | Hosted record |
 |---|---|
-| Current source fingerprint | `b4e8832ff5566d905860ffc959440686994358088c88c3ad313e318231a67257` (commit `ed6f121`) |
+| Current source fingerprint | `c28b274a3705439cb0ce94f08f1dfba42c5cc419d239b52055991c70e7732ff2` (merge `8a08700`) |
 | Initial source fingerprint | `898c0df9c6172a88374290e6ac91d82b8f277f6705e6d23f56d4c55d008e04ec` |
 | Source | `~/.local/share/aurora-beta-hosted/current` points to the matching `releases/<fingerprint>` directory. The source was frozen from the integrated workspace based on `c0558e0`. No public tag was created. |
 | Project | `aurora-beta-hosted`, `docker-compose.beta.yml` and `scripts/hosted-beta.sh` |
 | Ingress | Existing DNS and certificate. Apache redirects HTTP to HTTPS, forwards the app and WebSocket upgrades to `127.0.0.1:8085` and supplies the client address. The ingress access logs omit paths and query strings. |
 | State | Owner-only `~/.local/state/aurora-beta-hosted/` with `runtime.env`, pre-change vhost copies and protected backup directories |
 | Storage | Dedicated PostgreSQL and Redis volumes and private and public application file volumes. No host database or host application storage. |
-| Current workspace | Two assigned accounts, eight fictional authors without a usable password, 43 generated patients including the [cardiac case](../interop/cardiac-demo.md), 78 migrations |
+| Current workspace | Two assigned accounts, eight fictional authors without a usable password, 43 generated patients including the [cardiac case](../interop/cardiac-demo.md), 80 migrations |
 
 ## Promotion evidence
+
+### 2026-12-30 UTC, ClinVar
+
+Release `c28b274a` followed the same steps: a backup, a restore test and a rehearsal on a restored copy. It added two migrations and the `clinvar` worker. The first live import loaded 4,627,036 entries in 10 minutes 36 seconds. Reanalysis raised no new alerts, and the patient, case, study and variant counts did not change. The previous images are kept under `before-8dd4b4bf`.
 
 ### 2026-12-30 UTC, redesign and Gemini
 
@@ -71,6 +75,24 @@ Abby uses Google Gemini (`gemini-4-hydrogen`). The key is `BETA_GEMINI_API_KEY` 
 - **Time:** the first import of 4.6 million entries took 11 minutes in rehearsal. A repeat takes about 3, because only changed entries are written. Until an import commits, searches use the previous release.
 - **Space:** about 3 GB in the database and 135 MB in each backup.
 - **Turn it off:** set the value to `false`, run `scripts/hosted-beta.sh stop`, then `up`. Entries already stored stay searchable.
+- **Housekeeping:** each import ends by refreshing the table's statistics. Without that, broad searches took 5 to 12 seconds instead of about one.
+
+## Example scans
+
+`BETA_IMAGING_ENABLED=true` starts the `pacs` gateway, which serves the OHIF viewer and 12 public scans. Each belongs to a different person than the synthetic patient, and the study page says so. The list is `backend/resources/imaging/example-scans.json`, with the source and licence of each scan.
+
+The scans are stored on an Orthanc server shared with other projects, which also holds studies that must never be shown here. Three separate checks prevent that:
+
+1. The web server asks Laravel before every image request. Only a signed-in, active account and a listed scan pass.
+2. The gateway has its own copy of the list, built into its image, and refuses everything else, even if Aurora is at fault.
+3. The gateway accepts only reads of one study at a time. Searching by name, browsing, uploads and Orthanc's own interface are not reachable.
+
+Only the gateway holds the Orthanc login. It publishes no port.
+
+- **Settings** in the private `runtime.env`: `BETA_IMAGING_ENABLED`, `BETA_ORTHANC_UPSTREAM` (origin only, such as `http://host.docker.internal:8042`) and `BETA_ORTHANC_AUTH` (base64 of `user:password`). Then run `build` and `up`. The first build compiles the viewer, which takes several minutes.
+- **Change the scans:** edit the list, run `scripts/fetch-example-scans.py`, look at every image, then add them with `scripts/load-example-scans.py`. Both keep existing studies. Check the licence and that the download is complete: some copies already on the server had missing slices and were not used.
+- **Check the gateway:** `docker/beta/test-pacs.sh` uses a stand-in archive.
+- **Turn it off:** set the value to `false`, run `stop`, then `up`. Study pages return to saying that no images are stored.
 
 ## Backup and recovery
 
@@ -87,5 +109,5 @@ The second command creates a new PostgreSQL instance with no network, checks the
 
 - Port 8085 immediately serves internet traffic through Apache. Do not use it for a rehearsal, development server or the historical Compose stack.
 - Use an independent project, port and state directory for [fixture tests](beta.md). Do not aim Playwright fixtures, seed resets or benchmarks at this site.
-- Keep real accounts, clinical data, storage, PACS, exchange peers, OIDC and outbound messaging disconnected. Google Gemini receives synthetic records only. NCBI is used only to download ClinVar. Do not copy a legacy environment file.
+- Keep real accounts, clinical data, storage, exchange peers, OIDC and outbound messaging disconnected. The shared PACS may be reached only through the [example scan gateway](#example-scans). Google Gemini receives synthetic records only. NCBI is used only to download ClinVar. Do not copy a legacy environment file.
 - The launch authorization covered this site and release. Use the [release process](release-process.md) for a later change, and the [operator checklist](ga-operator-checklist.md) for separate connected-site decisions.

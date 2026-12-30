@@ -13,9 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 # Only inputs needed to build or test the isolated project. No deployment .env,
 # patient storage, DICOM data, worktrees, local dependency trees or build output.
 INPUTS = (
-    ".dockerignore", "docker-compose.beta.yml", "docker/beta",
+    ".dockerignore", "docker-compose.beta.yml", "docker/beta", "docker/ohif", "docker/nginx/imaging",
     "scripts/beta.sh", "scripts/hosted-beta.sh", "scripts/test-backend.sh",
-    "scripts/check-monitoring.sh", "scripts/package-beta.py",
+    "scripts/check-monitoring.sh", "scripts/fetch-example-scans.py", "scripts/load-example-scans.py",
+    "scripts/package-beta.py",
     "backend/composer.json", "backend/composer.lock", "backend/artisan",
     "backend/app", "backend/bootstrap", "backend/config", "backend/database",
     "backend/resources", "backend/routes", "backend/tests", "backend/phpunit.xml",

@@ -69,8 +69,11 @@ Related capabilities: [Decision drafting](/handbook/decision-drafting), [Copilot
 
 - `backend/app/Http/Controllers/AbbyController.php` (`conversations`, `showConversation`, `createConversation`, `deleteConversation`, `profile`, `updateProfile`, `resetProfile`, `feedback`, `chat`, `askAbby`, `generateTitle`)
 - `ai/app/routers/abby.py` (`AnalyzeRequest`, `ChatRequest`, `ChatResponse`, `PAGE_SYSTEM_PROMPTS`)
+- `ai/app/services/gemini.py` (`generate`, `stream`, `usage_today`)
+- `ai/app/config.py` (`Settings`, `active_model`)
 - `backend/routes/api.php` (Abby AI and Commons feedback routes)
 - `frontend/src/components/layout/AbbyPanel.tsx` (`AbbyPanel`)
 - `frontend/src/components/layout/abby/AbbyReply.tsx` (`AbbyReply`)
+- `frontend/src/components/ui/OutsideModelNotice.tsx` (`OutsideModelNotice`)
 - `frontend/src/features/commons/components/abby/AskAbbyChannel.tsx` (`AskAbbyChannel`)
 - `frontend/src/features/abby-ai/components/AbbyProfilePanel.tsx` (`AbbyProfilePanel`)

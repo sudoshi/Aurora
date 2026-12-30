@@ -56,6 +56,12 @@ Safety checks before retiring missing variants:
     truncated downloads retiring half the cache.
   - Mark any GRCh38 row that is absent from this release as
     is_current = false (retained for audit, excluded from ClinVarVariant::current()).
+
+Post-commit statistics refresh (ClinVarSyncService::refreshStatistics):
+  - After the transaction commits, run VACUUM (ANALYZE) clinical.clinvar_variants
+    (or ANALYZE clinical.clinvar_variants if inside a transaction) so planner
+    statistics reflect the updated release; failures are logged without rolling
+    back the committed sync.
 ```
 
 ### Patient variant annotation (`ClinVarAnnotationService`)
@@ -79,7 +85,7 @@ Retired ClinVar variants (`is_current = false`) remain in `clinical.clinvar_vari
 
 ## Limits
 
-- **A synthetic site needs the operator to connect it.** Without `BETA_CLINVAR_ENABLED=true`, `POST /api/genomics/clinvar/sync` returns Hypertext Transfer Protocol (HTTP) status 403. The hosted beta is connected and refreshes on Tuesdays at 06:00 UTC.
+- **A synthetic site needs the operator to connect it.** Without `AURORA_CLINVAR_CONNECTED=true` (set via `BETA_CLINVAR_ENABLED=true` in the beta compose deployment), `POST /api/genomics/clinvar/sync` returns Hypertext Transfer Protocol (HTTP) status 403. The hosted beta is connected and refreshes on Tuesdays at 06:00 UTC (followed by `genomics:reanalyze-variants` at 09:00 UTC).
 - **GRCh38 only for sync and search.** `ClinVarSyncService::sync` rejects non-GRCh38 builds and `papu_only = true`, and `GET /api/genomics/clinvar/search` queries `GRCh38` exclusively (although upload annotation can use any preloaded `GRCh37` current rows).
 - Multi-allelic VCF rows and alleles exceeding 500 bases are skipped during sync, and `CLNSIG` takes only the first `|`-separated classification string.
 - `clinvarSearch` escapes SQL `ILIKE` wildcards (`%`, `_`, `\`) via `addcslashes` in `q` (and matches `gene` as a prefix and `significance` as a substring), searching only current `GRCh38` rows.
@@ -102,11 +108,12 @@ Related capabilities: [Genomic uploads](/handbook/genomic-uploads), [Variant cla
 
 ## Implementation sources
 
-- `backend/app/Services/Genomics/ClinVarSyncService.php` (`BUILD`, `sync`, `available`, `stage`, `apply`, `parseVcfRow`, `normalizeSig`, `isPathogenic`)
+- `backend/app/Services/Genomics/ClinVarSyncService.php` (`BUILD`, `sync`, `available`, `refreshStatistics`, `stage`, `apply`, `parseVcfRow`, `normalizeSig`, `isPathogenic`)
 - `backend/app/Services/Genomics/ClinVarAnnotationService.php` (`annotateByPatient`, `annotateAll`)
 - `backend/app/Http/Controllers/GenomicsController.php` (`clinvarStatus`, `clinvarSearch`, `clinvarSync`)
 - `backend/app/Models/Clinical/ClinVarVariant.php` (`scopeCurrent`)
 - `backend/app/Models/Clinical/ClinVarSyncLog.php`
+- `backend/routes/console.php` (weekly `clinvar-refresh` and `genomics:reanalyze-variants` schedules)
 - `backend/routes/api.php` (Genomics ClinVar route group)
 - `frontend/src/features/genomics/components/ClinVarPanel.tsx` (`ClinVarPanel`)
 - `frontend/src/features/genomics/components/ClinVarSyncCard.tsx` (`ClinVarSyncCard`)

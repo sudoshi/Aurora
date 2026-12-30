@@ -82,6 +82,8 @@ test.describe("Assigned-account synthetic beta", () => {
     await create.getByRole("button", {name:"Create User"}).click();
     expect((await submitted).status()).toBe(201);
     await expect(create).toBeHidden();
+    // Earlier runs leave accounts behind, so the new one may not be on the first page.
+    await page.getByRole("searchbox", {name:"Search users by name or email"}).fill(email);
     await expect(page.getByText(email, {exact: true})).toBeVisible();
 
     const reviewer = await browser.newPage({baseURL, storageState: {cookies:[], origins:[]}});

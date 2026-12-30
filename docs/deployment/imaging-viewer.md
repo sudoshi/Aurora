@@ -4,6 +4,9 @@ The viewer is **disconnected by default**: `/orthanc/` returns 404 and
 `POST /api/imaging/viewer-session` returns 404. Enabling it is a separate,
 deliberate deployment step.
 
+The synthetic beta has its own version, limited to a fixed list of public scans.
+See [example scans](hosted-beta.md#example-scans).
+
 ## How access works
 
 1. The signed-in app calls `POST /api/imaging/viewer-session` with its bearer

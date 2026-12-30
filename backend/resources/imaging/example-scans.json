@@ -1,0 +1,344 @@
+[
+  {
+    "illustrates": "2.25.31819242153623396301664834435609218424",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.113911324761950536530802334308164961567",
+    "shows": "Brain MRI of a person with breast cancer",
+    "collection": "CMB-BRCA",
+    "source": "https://doi.org/10.7937/dx22-8j71",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.231348878790890193557263251872326846284",
+        "description": "Cor T2 FSE",
+        "modality": "MR",
+        "images": 33
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.93796319512998741262662885610411350810",
+        "description": "Axial DWI-ADC_b1000",
+        "modality": "MR",
+        "images": 27
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.258175950661950195893260404612181353472",
+        "description": "Cor T1 FSE Post",
+        "modality": "MR",
+        "images": 33
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.324303477727140611752698996285220681703",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.197265531351113452715613793322767449040",
+    "shows": "Chest, abdomen and pelvis CT of a person with breast cancer",
+    "collection": "CMB-BRCA",
+    "source": "https://doi.org/10.7937/dx22-8j71",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.75838557065870256039062128776133647046",
+        "description": "ABD SAGITAL",
+        "modality": "CT",
+        "images": 65
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.255617364920173096590393457558852120028",
+        "description": "E-C/A/P",
+        "modality": "CT",
+        "images": 121
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.85508288284184068199054993071034729155",
+        "description": "CHEST CORONAL",
+        "modality": "CT",
+        "images": 89
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.91122938269554048551433222049987186192",
+        "description": "ABD CORONAL",
+        "modality": "CT",
+        "images": 53
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.79564854384434147260218246057714622077",
+        "description": "CHEST SAGITAL",
+        "modality": "CT",
+        "images": 108
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.38315192256815131656363539284566801508",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.14892224161950848781041912217611059655",
+    "shows": "A later CT of the same person with breast cancer",
+    "collection": "CMB-BRCA",
+    "source": "https://doi.org/10.7937/dx22-8j71",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.72782383644486658800668485589681997420",
+        "description": "CHEST SAGITAL",
+        "modality": "CT",
+        "images": 121
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.80154698654975892671125503648508392574",
+        "description": "E-C/A/P",
+        "modality": "CT",
+        "images": 121
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.225688950535234935060433465904672200340",
+        "description": "ABD CORONAL",
+        "modality": "CT",
+        "images": 54
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.77506475643235919522203129794822226050",
+        "description": "ABD SAGITAL",
+        "modality": "CT",
+        "images": 73
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.94836026221833391103798154512028078551",
+        "description": "CHEST CORONAL",
+        "modality": "CT",
+        "images": 89
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.194239579587423224330383265157331336251",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.183632743527711568750744201139341794901",
+    "shows": "Thoracic spine MRI of a person with breast cancer",
+    "collection": "CMB-BRCA",
+    "source": "https://doi.org/10.7937/dx22-8j71",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.237770080984278381839216354936020462538",
+        "description": "T2 AX TSE STACKED TSP",
+        "modality": "MR",
+        "images": 60
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.75172854225696921596440733872981281708",
+        "description": "STIR_longTE SAG TSP",
+        "modality": "MR",
+        "images": 14
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.113302274427796363051158324967954672636",
+        "description": "T2W_TSE cor TSP",
+        "modality": "MR",
+        "images": 21
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.243503893151737595673551420338351701757",
+        "description": "T1W_TSE SAG TSP",
+        "modality": "MR",
+        "images": 14
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.23034277179735502988847933300632762259",
+        "description": "T2W_TSE SAG TSP",
+        "modality": "MR",
+        "images": 14
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.36961082245434500510855031032378627016",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.265411991830984874834901334518081836357",
+    "shows": "Lumbar spine MRI of a person with lung cancer",
+    "collection": "CMB-LCA",
+    "source": "https://doi.org/10.7937/3cx3-s132",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.164770683429136908265977491866149975674",
+        "description": "Cor T2",
+        "modality": "MR",
+        "images": 15
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.259717164821812793472137563620221961686",
+        "description": "Sag T1",
+        "modality": "MR",
+        "images": 16
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.200952845845636928547756952829816563235",
+        "description": "Ax T2 200mm upper",
+        "modality": "MR",
+        "images": 22
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.183711324490758859529639315586911050735",
+        "description": "Sag T2",
+        "modality": "MR",
+        "images": 16
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.278018946737506578954951902760029110538",
+        "description": "Ax T1",
+        "modality": "MR",
+        "images": 24
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.225571992230571391294009233472843343379",
+        "description": "sT2 WATER SAG",
+        "modality": "MR",
+        "images": 16
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.322065707392995594510597217560305893629",
+        "description": "Ax T1 upper",
+        "modality": "MR",
+        "images": 22
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.310828393747710179771886456796071674588",
+        "description": "Ax T2 200mm",
+        "modality": "MR",
+        "images": 24
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.174485998825617728765048174665670060654",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.96437827899352721492254542565744253854",
+    "shows": "Chest, abdomen and pelvis CT of a person with lung cancer",
+    "collection": "CMB-LCA",
+    "source": "https://doi.org/10.7937/3cx3-s132",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.334221920575752448544568817843059893215",
+        "description": "CAP WITH",
+        "modality": "CT",
+        "images": 124
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.113531269730907811611845687789583841028",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.144781677581712502921908545691544669247",
+    "shows": "A later CT of the same person with lung cancer",
+    "collection": "CMB-LCA",
+    "source": "https://doi.org/10.7937/3cx3-s132",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.180623467610645064154884876655616494912",
+        "description": "CAP WITH",
+        "modality": "CT",
+        "images": 137
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.93675070532173499604076487435794390890",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.337681714851465201501698312259110949551",
+    "shows": "Chest, abdomen and pelvis CT of a person with colorectal cancer",
+    "collection": "CMB-CRC",
+    "source": "https://doi.org/10.7937/DJG7-GZ87",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.34450352048161457666221273344968480021",
+        "description": "CAP WITH",
+        "modality": "CT",
+        "images": 125
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.179043545199281493080472917911487970144",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.6450.4002.125236460921030134526317571577",
+    "shows": "Breast MRI of a person with breast cancer",
+    "collection": "TCGA-BRCA",
+    "source": "https://doi.org/10.7937/K9/TCIA.2016.AB2NAZRP",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.6450.4002.690973435049184154622953300074",
+        "description": "Ax Vibrant +C",
+        "modality": "MR",
+        "images": 168
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.6450.4002.248926946096252693807011798594",
+        "description": "Ax Vibrant +C",
+        "modality": "MR",
+        "images": 56
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.286712678122968773315455369097320674011",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.8421.4004.306457767490819050054519378543",
+    "shows": "Abdomen and pelvis CT of a person with clear cell kidney cancer",
+    "collection": "TCGA-KIRC",
+    "source": "https://doi.org/10.7937/K9/TCIA.2016.V6PBVTDR",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.8421.4004.332787056919774674836280392442",
+        "description": "Abd/Pelvis  5.0  B31f",
+        "modality": "CT",
+        "images": 86
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.220309987472626837312373241603078229447",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.207793905514107331063429022353188341000",
+    "shows": "Brain MRI of a person with a vestibular schwannoma",
+    "collection": "Vestibular-Schwannoma-SEG",
+    "source": "https://doi.org/10.7937/TCIA.9YTJ-5Q73",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.330818912792603220546302130242744841707",
+        "description": "t1_fl3d_tra_gk_v1",
+        "modality": "MR",
+        "images": 120
+      }
+    ]
+  },
+  {
+    "illustrates": "2.25.276216103511259735286656746069839669183",
+    "scan": "1.3.6.1.4.1.14519.5.2.1.1427.5885.218024775864336733683644417303",
+    "shows": "Whole-body PET-CT of a person with lung adenocarcinoma",
+    "collection": "CPTAC-LUAD",
+    "source": "https://doi.org/10.7937/K9/TCIA.2018.PAT12TBS",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "series": [
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.1427.5885.222751041402610322644964911342",
+        "description": "CTAC",
+        "modality": "CT",
+        "images": 207
+      },
+      {
+        "uid": "1.3.6.1.4.1.14519.5.2.1.1427.5885.385657760812390177433914952028",
+        "description": "PET AC 2D",
+        "modality": "PT",
+        "images": 207
+      }
+    ]
+  }
+]

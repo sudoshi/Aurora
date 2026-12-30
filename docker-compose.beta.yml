@@ -40,7 +40,7 @@ x-app: &app
   MME_ENABLED: "false"
   BEACON_ENABLED: "false"
   FEDERATION_EXPORT_ENABLED: "false"
-  IMAGING_VIEWER_ENABLED: "false"
+  IMAGING_VIEWER_ENABLED: "${BETA_IMAGING_ENABLED:-false}"
   ORTHANC_URL: ""
   FEDERATION_URL: ""
   BROADCAST_CONNECTION: reverb
@@ -193,6 +193,7 @@ services:
         VITE_AI_CONNECTED: "${BETA_GEMINI_API_KEY:+true}"
     environment:
       AURORA_INGRESS_SCHEME: "${BETA_SCHEME:?}"
+      AURORA_IMAGING: "${BETA_IMAGING_ENABLED:-false}"
     networks: [private, gateway]
     restart: unless-stopped
     ports: ["127.0.0.1:${BETA_PORT:?}:8080"]
@@ -203,6 +204,24 @@ services:
     healthcheck:
       <<: *health
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health/ready"]
+
+  # Optional. Serves the viewer and the listed example scans from the Orthanc
+  # that the operator names. No port is published; web is the only caller.
+  pacs:
+    profiles: [imaging]
+    image: "${COMPOSE_PROJECT_NAME}-pacs:local"
+    build:
+      context: .
+      dockerfile: docker/beta/pacs.Dockerfile
+    environment:
+      AURORA_ORTHANC_UPSTREAM: "${BETA_ORTHANC_UPSTREAM:-}"
+      AURORA_ORTHANC_AUTH: "${BETA_ORTHANC_AUTH:-}"
+    networks: [private, gateway]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
 
 volumes:
   database:

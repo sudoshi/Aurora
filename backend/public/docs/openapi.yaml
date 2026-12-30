@@ -2991,7 +2991,7 @@ paths:
     get:
       summary: 'GET /api/imaging/viewer-authorization/{studyUid} — nginx auth_request target.'
       operationId: getImagingViewerAuthorizationStudyUid
-      description: "Imaging is open to all clinicians (decision D1), but the PACS is shared\nwith other applications, so only studies registered in Aurora are allowed."
+      description: "Imaging is open to all clinicians (decision D1), but the PACS is shared\nwith other applications, so only studies registered in Aurora are allowed.\nA synthetic site holds no real studies: only its listed example scans open."
       parameters: []
       responses:
         204:

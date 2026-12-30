@@ -55,7 +55,7 @@ export function ImagingIngestion({ modality }: { modality?: string }) {
     <div className="halves">
       <section className="panel" aria-labelledby="ingest-title">
         <div className="section-head"><h2 className="section-title" id="ingest-title">Bring in studies</h2></div>
-        {beta && <p className="notice notice-info" role="note" style={{ marginBottom: 14 }}>Orthanc DICOMweb indexing and server folder imports are turned off in this synthetic beta, because no image archive is connected.</p>}
+        {beta && <p className="notice notice-info" role="note" style={{ marginBottom: 14 }}>Orthanc DICOMweb indexing and server folder imports are turned off in this synthetic beta. Studies cannot be added from an image archive.</p>}
         <div className="form-group">
           <label className="form-label" htmlFor="ingest-limit">Most studies to index</label>
           <div className="toolbar">

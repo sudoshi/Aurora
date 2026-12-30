@@ -10,11 +10,12 @@ import { FeatureTable } from "../components/FeatureTable";
 import { LinkStudiesDialog } from "../components/LinkStudiesDialog";
 import MeasurementPanel from "../components/MeasurementPanel";
 import { NoImages } from "../components/NoImages";
-import OhifViewer from "../components/OhifViewer";
+import { StudyImages } from "../components/StudyImages";
 import { StudyMetadata, StudySegmentations, StudySeries } from "../components/StudyDetails";
 import { useExtractNlp, useImagingFeatures, useImagingStudy, useIndexSeries } from "../hooks/useImaging";
 import { usePatientNames } from "../hooks/usePatientNames";
 import type { ImagingStudy } from "../types";
+import { hasImages } from "../lib/images";
 import { bodyPartName, modalityName, plural, studyTitle } from "../lib/labels";
 
 function StudyActions({ study, onLink }: { study: ImagingStudy; onLink: () => void }) {
@@ -28,7 +29,7 @@ function StudyActions({ study, onLink }: { study: ImagingStudy; onLink: () => vo
         <button type="button" className="btn btn-secondary" disabled={beta || index.isPending} aria-describedby={beta ? "index-reason" : undefined} onClick={() => index.mutate(study.id)}>{index.isPending ? "Indexing" : "Index series"}</button>
         <button type="button" className="btn btn-secondary" disabled={extract.isPending} onClick={() => extract.mutate(study.id)}>{extract.isPending ? "Extracting" : "Extract features"}</button>
       </div>
-      {beta && <p className="section-note" id="index-reason" style={{ flexBasis: "100%", textAlign: "right" }}>Indexing series is off in this synthetic beta: no image archive is connected.</p>}
+      {beta && <p className="section-note" id="index-reason" style={{ flexBasis: "100%", textAlign: "right" }}>Indexing series is off in this synthetic beta. Studies cannot be added from an image archive.</p>}
       <div role="status" style={{ flexBasis: "100%" }}>
         {index.isSuccess && <p className="notice">{index.data.indexed} series added, {index.data.updated} updated.</p>}
         {index.isError && <p className="notice notice-critical">{apiErrorMessage(index.error, "Unable to index the series. Please try again.")}</p>}
@@ -69,9 +70,9 @@ export default function ImagingStudyPage() {
     );
   }
 
-  const stored = study.status === "indexed";
+  const viewable = hasImages(study);
   const tabs = [
-    ...(stored ? [{ id: "viewer", label: "Images" }] : []),
+    ...(viewable ? [{ id: "viewer", label: "Images" }] : []),
     { id: "measurements", label: "Measurements" },
     { id: "segmentations", label: `Segmentations (${study.segmentations?.length ?? 0})` },
     { id: "features", label: "Features" },
@@ -93,9 +94,9 @@ export default function ImagingStudyPage() {
         </div>
         <StudyActions study={study} onLink={() => setLinking(true)} />
       </header>
-      {!stored && <NoImages />}
+      {!viewable && <NoImages />}
       <TabBar tabs={tabs} activeTab={tab} onTabChange={(next) => setParams(next === tabs[0].id ? {} : { tab: next }, { replace: true, state: location.state })} />
-      <TabPanel id="viewer" active={tab === "viewer"}><OhifViewer studyInstanceUid={study.study_instance_uid} studyId={studyId} personId={patientId} /></TabPanel>
+      <TabPanel id="viewer" active={tab === "viewer"}><StudyImages study={study} personId={patientId} /></TabPanel>
       <TabPanel id="measurements" active={tab === "measurements"}><MeasurementPanel studyId={studyId} /></TabPanel>
       <TabPanel id="segmentations" active={tab === "segmentations"}><StudySegmentations segmentations={study.segmentations ?? []} /></TabPanel>
       <TabPanel id="features" active={tab === "features"}><StudyFeatures studyId={studyId} /></TabPanel>

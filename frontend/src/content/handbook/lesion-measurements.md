@@ -52,6 +52,7 @@ Numbering target lesions consistently (`target_lesion_number = 1, 2, ...`) with 
 
 ## Limits
 
+- **Measurements drawn on example scans are not saved.** On a synthetic site with the optional imaging viewer enabled, 12 synthetic studies open a public TCIA scan from a different person (`StudyImages` mounts `OhifViewer` without `studyId`), so drawings made on those example scans cannot be saved to the patient record; stored measurements and reports remain synthetic records entered or seeded separately.
 - `measurementTrends` orders rows by `measured_at ASC` while returning `study.study_date` as `date`; if a measurement on an earlier study is entered at a later `measured_at` timestamp, trend ordering can differ from study chronological order.
 - `DELETE /api/imaging/measurements/{id}` and `PUT /api/imaging/measurements/{id}` do not restrict edits or deletions to the original author; any authenticated clinical user may edit or remove measurements.
 - Measurement entry does not enforce RECIST 1.1 [1] target-lesion measurability floors (10 mm for non-nodal CT lesions, 15 mm short axis for lymph nodes) or target-lesion caps (5 total, 2 per organ) at save time.
@@ -84,3 +85,4 @@ Related capabilities: [Imaging studies](/handbook/imaging-studies), [Response as
 - `backend/routes/api.php` (Imaging route groups)
 - `frontend/src/features/imaging/components/MeasurementPanel.tsx` (`MeasurementPanel`, `SourceBadge`, `Templates`)
 - `frontend/src/features/imaging/components/MeasurementTrends.tsx` (`MeasurementTrends`)
+- `frontend/src/features/imaging/components/StudyImages.tsx` (`StudyImages`, `ExampleScanNotice`)

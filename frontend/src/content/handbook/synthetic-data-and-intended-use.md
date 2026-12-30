@@ -43,6 +43,8 @@ Counted directly from `ClinicalDemoSeeder`, `GoldenCohortSeeder`, `CardiacDemoSe
 
 Bulk imaging records imported from The Cancer Imaging Archive (TCIA) with `source_type = 'tcia'` are excluded from the curated roster by `ClinicalPatient::scopeRosterVisible` but remain accessible by identifier in imaging views.
 
+When the operator connects the optional imaging viewer on a synthetic site (`IMAGING_VIEWER_ENABLED = true`, set via `BETA_IMAGING_ENABLED=true` in the beta deployment), `ExampleScans` (`backend/resources/imaging/example-scans.json`) pairs 12 of the 258 synthetic studies with 12 public, de-identified TCIA scans (`CMB-BRCA`, `CMB-LCA`, `CMB-CRC`, `TCGA-BRCA`, `TCGA-KIRC`, `Vestibular-Schwannoma-SEG`, and `CPTAC-LUAD`; licensed under CC BY 3.0 or CC BY 4.0). Each example scan belongs to a different person than the synthetic patient and carries an `Example scan from a different person.` notice stating what it depicts, its TCIA source, and its license; reports and recorded measurements remain synthetic, measurements drawn on an example scan are not saved, pancreas records have no example scan, and all other studies continue to show no stored images.
+
 ## Method
 
 When `beta.synthetic = true`, middleware and controller guards enforce an isolated operating mode across authentication, external discovery, and generative drafting:
@@ -54,6 +56,8 @@ When `beta.synthetic = true`, middleware and controller guards enforce an isolat
 | External sign-in and artificial intelligence (AI) provider changes | Safe read methods (`GET`, `HEAD`) remain available (`read-only` mode); mutations (`PUT`, `POST`, `DELETE`) return HTTP 403. | `RequireConnectedMode` (`read-only`) |
 | External discovery (Beacon v2 and Matchmaker Exchange) | All Beacon and Matchmaker Exchange (MME) endpoints return HTTP 404 (`"Discovery is not enabled."`). | `RequireDiscoveryEnabled` |
 | Model-generated genomic briefings and decision drafts | `POST /api/ai/decision-support/genomic-briefing` and `POST /api/ai/abby/draft-decision` return HTTP 403 unless the operator has connected a model. The hosted beta uses Google Gemini, so questions and synthetic records are sent to Google. | `AiServiceClient::modelConnected` |
+| ClinVar reference refresh | `POST /api/genomics/clinvar/sync` returns HTTP 403 unless `beta.clinvar_connected = true` (`AURORA_CLINVAR_CONNECTED` / `BETA_CLINVAR_ENABLED`). The hosted beta is connected and refreshes GRCh38 from NCBI weekly on Tuesdays at 06:00 UTC. | `ClinVarSyncService::available` |
+| Imaging archive import and viewer | Orthanc DICOMweb indexing, series indexing, and server folder imports are turned off. The viewer is off unless the operator connects it (`IMAGING_VIEWER_ENABLED=true`, set via `BETA_IMAGING_ENABLED=true` in the beta deployment); when connected on a synthetic site, only the 12 listed public TCIA example scans can open read-only without saving drawn measurements. | `ExampleScans`, `ImagingViewerController::authorizeStudy` |
 | Human Phenotype Ontology (HPO) search | Uses a bundled offline subset rather than external ontology APIs. | `HpoService`, `HpoExampleTerms` |
 
 ## Interpretation
@@ -85,6 +89,11 @@ Related capabilities: [Overview](/handbook/overview), [Accounts and sign-in](/ha
 - `backend/app/Http/Middleware/RequireConnectedMode.php` (`handle`)
 - `backend/app/Http/Middleware/RequireDiscoveryEnabled.php` (`handle`)
 - `backend/app/Http/Controllers/AiProxyController.php` (`proxy`)
+- `backend/app/Services/AiServiceClient.php` (`modelConnected`)
+- `backend/app/Services/Genomics/ClinVarSyncService.php` (`available`)
+- `backend/app/Services/Imaging/ExampleScans.php` (`enabled`, `forStudy`, `contains`)
+- `backend/resources/imaging/example-scans.json`
+- `backend/app/Http/Controllers/ImagingViewerController.php` (`authorizeStudy`)
 - `backend/database/seeders/ClinicalDemoSeeder.php` (`PATIENT_SEEDERS`, `run`)
 - `backend/database/seeders/GoldenCohortSeeder.php` (`run`, `seedPatient`)
 - `backend/database/seeders/CardiacDemoSeeder.php` (`MRN`, `run`)

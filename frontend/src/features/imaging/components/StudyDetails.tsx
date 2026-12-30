@@ -14,7 +14,7 @@ export function StudyMetadata({ study, patient }: { study: ImagingStudy; patient
     ["Accession number", study.accession_number],
     ["Study UID", study.study_instance_uid],
     ["Source", study.source_type ? humanize(study.source_type) : null],
-    ["Images stored", study.status === "indexed" ? "Yes, in Orthanc" : "No"],
+    ["Images stored", study.status === "indexed" ? "Yes, in Orthanc" : study.example_scan ? "No. An example scan from a different person is shown instead" : "No"],
   ];
   return (
     <section className="panel" aria-labelledby="metadata-title">
