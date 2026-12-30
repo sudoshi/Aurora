@@ -193,6 +193,11 @@ a.row:hover, button.row:hover { background: var(--surface-overlay); }
 .ai-panel-footer { padding: 12px; border-top: 1px solid var(--border-default); }
 .ai-bubble-user { align-self: flex-end; max-width: 86%; padding: 8px 13px; background: var(--surface-elevated); border-radius: var(--radius-xl) var(--radius-xl) 2px; font-size: var(--text-base); }
 .ai-bubble-model { align-self: stretch; padding-left: 13px; border-left: 2px solid var(--accent); font-size: var(--text-base); line-height: 1.6; }
+.abby-avatar { border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--surface-elevated, var(--border-default)); }
+.abby-avatar.is-thinking { animation: abby-think 1.6s ease-in-out infinite; }
+@keyframes abby-think { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .abby-avatar.is-thinking { animation: none; } }
+.abby-turn { display: flex; align-items: flex-start; gap: 10px; align-self: stretch; } .abby-turn > .ai-bubble-model { flex: 1; min-width: 0; padding-left: 0; border-left: 0; }
 .ai-bubble-model > * + * { margin-top: 0.6em; }
 .ai-bubble-model ul { list-style: disc; padding-left: 1.2em; } .ai-bubble-model ol { list-style: decimal; padding-left: 1.4em; }
 .ai-bubble-model a { text-decoration: underline; }

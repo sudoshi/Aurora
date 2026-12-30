@@ -5,12 +5,12 @@ section: Administration and security
 order: 1030
 route: /admin/ai-providers
 status: limited
-summary: Super-admin configuration and connection testing for local Ollama and external LLM providers, locked read-only in synthetic beta.
+summary: Shows which language model Abby uses and its daily use. Super-admins of connected sites can change providers and test connections.
 ---
 
 ## Purpose
 
-Aurora's assistant and copilot workflows support a local Ollama model server as well as configured external large language model (LLM) providers. The `AI providers` screen lets a `super-admin` inspect configured providers, select an active provider, edit models and credentials, and run live connectivity checks. In the synthetic beta deployment (`beta.synthetic = true`), provider configuration is read-only (`RequireConnectedMode:read-only`) and outbound cloud model calls remain disabled.
+Aurora's assistant and copilot workflows support a local Ollama model server as well as configured external large language model (LLM) providers. The `AI providers` screen lets a `super-admin` inspect configured providers, select an active provider, edit models and credentials, and run live connectivity checks. In the synthetic beta deployment (`beta.synthetic = true`), provider configuration is read-only (`RequireConnectedMode:read-only`). A synthetic beta can use Google Gemini instead, with a key set by the operator in the private server settings.
 
 ## Using it
 
@@ -35,6 +35,12 @@ Aurora's assistant and copilot workflows support a local Ollama model server as 
 | `qwen` | `GET https://dashscope.aliyuncs.com/compatible-mode/v1/models` | 10 s |
 | `moonshot` | `GET https://api.moonshot.cn/v1/models` | 10 s |
 | `mistral` | `GET https://api.mistral.ai/v1/models` | 10 s |
+
+## The Gemini connection in the synthetic beta
+
+The operator sets `BETA_GEMINI_API_KEY` in the private `runtime.env` and rebuilds. The AI service refuses to start with a key unless `SYNTHETIC_DATA_ONLY=true`. With no key, every model feature stays off.
+
+`Connected model` on this page shows the model and today's requests and tokens against the daily limits (`GET /api/ai/usage`). Each call adds a row to `app.ai_usage` with the account, feature, model, result, token counts and time taken. Questions and answers are not stored there. If the count cannot be read, no call is made. An answer that Google cuts short is reported as unavailable and never shown as if complete.
 
 ## Method
 
@@ -62,6 +68,7 @@ Related pages: [Abby assistant](/handbook/abby-assistant), [Decision drafting](/
 
 ## Implementation sources
 
+- `ai/app/services/gemini.py` (`generate`, `stream`, `usage_today`)
 - `backend/app/Http/Controllers/Admin/AiProviderController.php` (`AiProviderController`)
 - `backend/app/Models/AiProviderSetting.php` (`AiProviderSetting`)
 - `backend/app/Http/Middleware/RequireConnectedMode.php` (`RequireConnectedMode`)

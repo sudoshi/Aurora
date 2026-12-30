@@ -4,7 +4,7 @@ title: Decision drafting
 section: Assistance
 order: 710
 route: /cases
-status: disconnected
+status: limited
 summary: Stages de-identified, BioMCP-grounded AI decision drafts for clinician review with 30-minute encrypted TTL, source selection, and edit-distance metrics.
 ---
 
@@ -12,7 +12,7 @@ summary: Stages de-identified, BioMCP-grounded AI decision drafts for clinician 
 
 Decision drafting generates a structured advisory decision draft for a clinical case by combining a de-identified clinical snapshot with real PubMed, ClinicalTrials.gov, and ClinVar citations from [Evidence retrieval](/handbook/evidence-retrieval), staging the draft under an encrypted 30-minute review lock, and recording objective review metrics (review time, edit distance, source retention, and confidence delta) when a clinician formally proposes the decision, implementing clinician-in-the-loop transparency and alert-fatigue safeguards highlighted in clinical decision support reviews [1].
 
-In the synthetic beta environment, decision drafting is `disconnected`: `AiDecisionController::draft`, `AiProxyController::proxy`, and `DecisionController::store` block all AI drafting and AI-draft provenance fields with Hypertext Transfer Protocol (HTTP) status 403 when `beta.synthetic = true`.
+In a synthetic beta without a connected model, decision drafting is off: `AiDecisionController::draft`, `AiProxyController::proxy`, and `DecisionController::store` block all AI drafting and AI-draft provenance fields with Hypertext Transfer Protocol (HTTP) status 403 when `beta.synthetic = true` and `beta.ai_connected` is false. The hosted beta has Google Gemini connected, so drafting is available there.
 
 ## Using it
 
@@ -25,7 +25,7 @@ In the synthetic beta environment, decision drafting is `disconnected`: `AiDecis
 ## Data
 
 - **Staged draft (`POST /api/cases/{case}/decisions/draft`):** calls FastAPI `POST /api/ai/abby/draft-decision` (`ai/app/routers/decisions.py`), then calls `DecisionReviewService::stage` to store an encrypted JSON snapshot (`at`, `patient_id`, `draft`) in Laravel cache under key `decision-draft:{user_id}:{case_id}:{draft_uuid}` for `30` minutes (`MINUTES = 30`).
-- **De-identified snapshot sent to Claude (`_deidentified_context`):** transmits only computed integer age, `sex`, distinct gene symbols, up to 15 conditions, up to 15 active medications, up to 15 recent measurements, up to 15 observations, the clinical question, and retrieved BioMCP evidence IDs/titles. Patient name, MRN, date of birth, and identifiers are never included.
+- **De-identified snapshot sent to the model (`_deidentified_context`):** transmits only computed integer age, `sex`, distinct gene symbols, up to 15 conditions, up to 15 active medications, up to 15 recent measurements, up to 15 observations, the clinical question, and retrieved BioMCP evidence IDs/titles. Patient name, MRN, date of birth, and identifiers are never included.
 - **Recorded decision (`POST /api/cases/{case}/decisions`):** requires `ai_generated = true`, `draft_id` (UUID), and `ai_review` (`evidence_reviewed = true`, `accepted_source_indices` distinct integer indices up to 60, optional `reviewer_confidence` in `[0, 1]`). Persists `ai_generated`, `ai_model`, `ai_confidence`, `ai_drafted_at`, `ai_sources` (accepted items only), and `ai_review_metrics` on `app.decisions`.
 
 ## Method
@@ -55,8 +55,9 @@ confidence_delta          = round(reviewer_confidence - draft.confidence, 3) or 
 
 ## Limits
 
-- **Disconnected in synthetic beta.** All three entry points (`POST /api/cases/{case}/decisions/draft`, `POST /api/ai/abby/draft-decision`, and AI fields on `POST /api/cases/{case}/decisions`) return HTTP 403 when `beta.synthetic = true`.
-- Requires `CLAUDE_API_KEY` in the AI service; if unconfigured, `draft_decision` returns HTTP 502.
+- **Off in a synthetic beta with no connected model.** All three entry points (`POST /api/cases/{case}/decisions/draft`, `POST /api/ai/abby/draft-decision`, and AI fields on `POST /api/cases/{case}/decisions`) return HTTP 403 when `beta.synthetic = true` and `beta.ai_connected` is false.
+- **No outside evidence in the hosted beta.** BioMCP lookups are off there, so a draft lists no sources and any guideline the model names from memory is dropped. The form says so.
+- Requires `GEMINI_API_KEY` or `CLAUDE_API_KEY` in the AI service; if neither is configured, `draft_decision` returns HTTP 502.
 - If `BioMcpService` is disabled (`biomcp_enabled = false`), drafts still run with an empty `sources` list (`no external evidence retrieved`).
 - Drafts expire permanently after 30 minutes (`1,800` seconds) and are bound to the requesting user and case; unlike clinically validated decision support interventions [1], Aurora's drafting prompt has no prospective clinical validation study in the repository.
 

@@ -1,3 +1,4 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { Modal } from "@/components/ui/Modal";
 
 interface AboutAbbyModalProps {
@@ -9,6 +10,7 @@ export function AboutAbbyModal({ open, onClose }: AboutAbbyModalProps) {
   return (
     <Modal open={open} onClose={onClose} size="lg" title="About Abby">
       <div className="prose">
+        <AbbyAvatar size={112} className="float-right ml-4 mb-2" />
         <h3>In Memory of Abigail Geisinger</h3>
         <p>Abby is named in honor of <strong>Abigail A. Geisinger</strong> (1827-1921), the pioneering philanthropist who founded what would become one of America's most innovative healthcare systems.</p>
         <p>At the age of 85, widowed and childless, Abigail looked at her rural community of Danville, Pennsylvania, and saw a problem that no one else was solving: there was no hospital. People who fell ill had to be transported by carriage, and later by her own personal Hupmobile, to the nearest facility in Sunbury. She decided she was going to fix that.</p>

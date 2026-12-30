@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
 from app.config import settings
+from app.services.gemini import caller
 
 
 def install(app: FastAPI) -> None:
@@ -29,4 +30,11 @@ def install(app: FastAPI) -> None:
                 content={"detail": "Service authentication required"},
                 headers={"WWW-Authenticate": "Bearer"},
             )
+        user = request.headers.get("X-User-Id", "")
+        caller.set(
+            (
+                request.url.path.removeprefix("/api/ai/"),
+                int(user) if user.isascii() and user.isdigit() else None,
+            )
+        )
         return await call_next(request)

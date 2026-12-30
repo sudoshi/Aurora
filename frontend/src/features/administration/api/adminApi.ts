@@ -249,6 +249,18 @@ export const testAuthProvider = (type: string) =>
 export const fetchAiProviders = () =>
   apiClient.get<AiProviderSetting[]>("/admin/ai-providers").then((r) => r.data);
 
+export interface AiUsage {
+  provider: string | null;
+  model?: string;
+  requests?: number;
+  tokens?: number;
+  request_limit?: number;
+  token_limit?: number;
+}
+
+/** Today's model use, counted by the AI service. */
+export const fetchAiUsage = () => apiClient.get<AiUsage>("/ai/usage").then((r) => r.data);
+
 export const updateAiProvider = (
   type: string,
   data: Partial<Pick<AiProviderSetting, "display_name" | "model"> & { settings: Record<string, string> }>,

@@ -29,7 +29,7 @@ class AiProxyController extends Controller
             abort(404);
         }
         if ($path === 'decision-support/genomic-briefing') {
-            if (config('beta.synthetic')) {
+            if (! AiServiceClient::modelConnected()) {
                 return response()->json(['message' => 'Model-generated briefings are disabled in the synthetic beta.'], 403);
             }
             $validated = $request->validate([
@@ -44,7 +44,7 @@ class AiProxyController extends Controller
                 return response()->json(['message' => 'The variant selection is incomplete or has changed. Review the full table.'], 422);
             }
         }
-        if (config('beta.synthetic') && $path === 'abby/draft-decision') {
+        if (! AiServiceClient::modelConnected() && $path === 'abby/draft-decision') {
             return response()->json(['message' => 'AI drafting is disabled for the synthetic beta.'], 403);
         }
         if (in_array($path, ['copilot/case-brief', 'copilot/summarize', 'abby/draft-decision'], true)

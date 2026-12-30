@@ -21,7 +21,7 @@ import type {
 import { ReanalysisAlertsPanel } from "@/features/reanalysis/components/ReanalysisAlertsPanel";
 import { formatDate } from "@/lib/dates";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
-import { isSyntheticBeta } from "@/lib/syntheticBeta";
+import { isAiConnected } from "@/lib/syntheticBeta";
 import {
   getVariantIdentifierForAi,
   getVariantSignificance,
@@ -126,8 +126,7 @@ export default function PatientGenomicsTab({ patientId }: PatientGenomicsTabProp
     summary?.total_variant_count,
   ]);
 
-  const syntheticBeta = isSyntheticBeta();
-  const briefingDisabledReason = syntheticBeta
+  const briefingDisabledReason = !isAiConnected()
     ? "AI genomic briefing is disabled in the synthetic preview environment."
     : summary?.pathogenic_truncated
       ? `Briefing is disabled while the pathogenic or oncogenic list is truncated (${pathogenicVariants.length} of ${summary.pathogenic_count} loaded). Review all variants in the table below.`

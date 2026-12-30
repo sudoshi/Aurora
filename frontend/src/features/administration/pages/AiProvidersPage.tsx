@@ -3,11 +3,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { apiErrorMessage } from "@/lib/api-error";
-import { isSyntheticBeta } from "@/lib/syntheticBeta";
+import { isAiConnected, isSyntheticBeta } from "@/lib/syntheticBeta";
 import type { AiProviderSetting } from "../api/adminApi";
 import { ProviderCard, TestOutcome } from "../components/ProviderCard";
 import { SecretField } from "../components/SecretField";
-import { useActivateAiProvider, useAiProviders, useTestAiProvider, useToggleAiProvider, useUpdateAiProvider } from "../hooks/useAiProviders";
+import { useActivateAiProvider, useAiProviders, useAiUsage, useTestAiProvider, useToggleAiProvider, useUpdateAiProvider } from "../hooks/useAiProviders";
 
 /** Where each provider processes what Abby sends it. */
 const REGIONS: Record<string, string> = {
@@ -35,10 +35,11 @@ export default function AiProvidersPage() {
           <p className="page-subtitle">The model behind Abby. One provider is active at a time, and keys are stored encrypted.</p>
         </div>
       </header>
-      {readOnly && <p role="note" className="notice notice-warning" style={{ marginBottom: 16 }}>Offline synthetic beta: these settings are read-only, and nothing is sent to an outside model.</p>}
+      {readOnly && isAiConnected() && <BetaConnection />}
+      {readOnly && !isAiConnected() && <p role="note" className="notice notice-warning" style={{ marginBottom: 16 }}>Offline synthetic beta: these settings are read-only, and nothing is sent to an outside model.</p>}
       {isError && <QueryErrorState message="The AI providers did not load." onRetry={() => void refetch()} isRetrying={isFetching} />}
       {isLoading && <div className="skeleton skeleton-card" />}
-      {providers?.length === 0 && (
+      {providers?.length === 0 && !(readOnly && isAiConnected()) && (
         <div className="empty-state">
           <p className="empty-title">No AI provider is set up</p>
           <p className="empty-message">Providers are added when Aurora is installed. Once there is one, its model, key and connection test appear here.</p>
@@ -48,6 +49,24 @@ export default function AiProvidersPage() {
         {providers?.map((provider) => <AiProvider key={provider.provider_type} provider={provider} readOnly={readOnly} />)}
       </ul>
     </div>
+  );
+}
+
+/** The synthetic beta takes its key from the server settings, not from the cards below. */
+function BetaConnection() {
+  const { data: usage, isError } = useAiUsage(true);
+  return (
+    <section className="panel" aria-label="Connected model" style={{ marginBottom: 16 }}>
+      <h2 className="section-title">{usage?.model ? `Connected to Google Gemini, ${usage.model}` : "Connected to Google Gemini"}</h2>
+      <p className="section-note">The key is kept in the server settings. The saved providers below are read-only here and have no effect.</p>
+      {isError && <p role="alert" className="form-error">Today's use could not be loaded.</p>}
+      {usage?.request_limit !== undefined && (
+        <p>
+          <span className="num">{usage.requests?.toLocaleString()}</span> of <span className="num">{usage.request_limit.toLocaleString()}</span> requests and{" "}
+          <span className="num">{usage.tokens?.toLocaleString()}</span> of <span className="num">{usage.token_limit?.toLocaleString()}</span> tokens used today. Abby stops for the day at either limit.
+        </p>
+      )}
+    </section>
   );
 }
 

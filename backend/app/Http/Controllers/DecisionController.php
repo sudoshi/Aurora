@@ -9,6 +9,7 @@ use App\Models\Decision;
 use App\Models\DecisionVote;
 use App\Models\FollowUp;
 use App\Models\Session;
+use App\Services\AiServiceClient;
 use App\Services\DecisionReviewService;
 use App\Services\Packs\CardiacHeartTeamPack;
 use Closure;
@@ -115,7 +116,7 @@ class DecisionController extends Controller
             return ApiResponse::error('Observers cannot propose a decision', 403);
         }
 
-        if (config('beta.synthetic') && ($request->boolean('ai_generated') || $request->filled('draft_id')
+        if (! AiServiceClient::modelConnected() && ($request->boolean('ai_generated') || $request->filled('draft_id')
             || $request->hasAny(['ai_model', 'ai_confidence', 'ai_rationale', 'ai_sources', 'ai_review']))) {
             return ApiResponse::error('AI drafting is disabled for the synthetic beta.', 403);
         }

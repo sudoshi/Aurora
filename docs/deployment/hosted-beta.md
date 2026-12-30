@@ -47,6 +47,14 @@ curl -fsS https://aurora.acumenus.net/api/health/ready
 
 The initializer should exit with code 0. Database, cache, PHP, worker, scheduler, Reverb, AI and web should remain healthy. Allow one scheduler minute on a new startup. A green probe does not test a user's session. Use two separately assigned browsers for a live presence check. The [launch check](../../e2e/hosted-smoke.cjs) uses the original two operator accounts and signs them out. Use it only during an approved initial handoff before those accounts have active work.
 
+## The AI model
+
+Abby uses Google Gemini (`gemini-4-hydrogen`). The key is `BETA_GEMINI_API_KEY` in the private `runtime.env`. Only the AI service receives it, and only that service and the web server can reach the internet.
+
+- **Turn it off:** empty the value, then run `scripts/hosted-beta.sh build` and `up`. Every model feature goes back to its disabled notice.
+- **Limits:** 500 requests and 2,000,000 tokens a day for the whole site. **Administration → AI providers** shows today's use.
+- **Terms:** a free-tier key lets Google use the content to improve its products. Link billing to the Google project before wider use, and never send real patient data on this key.
+
 ## Backup and recovery
 
 Run the following from the same directory during a quiet period. Check disk capacity and access to the matching private state and release first.
@@ -62,5 +70,5 @@ The second command creates a new PostgreSQL instance with no network, checks the
 
 - Port 8085 immediately serves internet traffic through Apache. Do not use it for a rehearsal, development server or the historical Compose stack.
 - Use an independent project, port and state directory for [fixture tests](beta.md). Do not aim Playwright fixtures, seed resets or benchmarks at this site.
-- Keep real accounts, clinical data, storage, PACS, external inference, exchange peers, OIDC and outbound messaging disconnected. Do not copy a legacy environment file.
+- Keep real accounts, clinical data, storage, PACS, exchange peers, OIDC and outbound messaging disconnected. Google Gemini is the one outside service in use, for synthetic records only. Do not copy a legacy environment file.
 - The launch authorization covered this site and release. Use the [release process](release-process.md) for a later change, and the [operator checklist](ga-operator-checklist.md) for separate connected-site decisions.

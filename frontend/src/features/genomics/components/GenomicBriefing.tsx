@@ -1,6 +1,6 @@
-import { Sparkles } from "lucide-react";
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { formatDateTime } from "@/lib/dates";
-import { isSyntheticBeta } from "@/lib/syntheticBeta";
+import { isAiConnected } from "@/lib/syntheticBeta";
 import { useGenomicBriefing } from "../hooks/useGenomics";
 import type { GenomicBriefingRequest } from "../types";
 
@@ -12,7 +12,7 @@ interface GenomicBriefingProps {
 /** Abby's summary of the recorded variants. It is written only when asked for. */
 export function GenomicBriefing({ briefingData, disabledReason }: GenomicBriefingProps) {
   const request = useGenomicBriefing();
-  const reason = isSyntheticBeta() ? "AI genomic briefing is disabled in the synthetic preview environment." : disabledReason ?? null;
+  const reason = !isAiConnected() ? "AI genomic briefing is disabled in the synthetic preview environment." : disabledReason ?? null;
   const hasVariants = briefingData.variants.length > 0;
   const disabled = request.isPending || reason !== null || !hasVariants;
   const briefing = request.data && !request.data.error ? request.data : null;
@@ -24,7 +24,7 @@ export function GenomicBriefing({ briefingData, disabledReason }: GenomicBriefin
       <div className="section-head">
         <h3 className="section-title">Abby's genomic briefing</h3>
         <button type="button" className="btn btn-secondary btn-sm" disabled={disabled} onClick={generate}>
-          <Sparkles size={14} className="text-[var(--accent)]" aria-hidden="true" />
+          <AbbyAvatar size={18} />
           {request.isPending ? "Generating" : briefing ? "Regenerate" : "Generate briefing"}
         </button>
       </div>

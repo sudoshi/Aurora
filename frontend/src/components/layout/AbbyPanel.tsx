@@ -1,5 +1,7 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, History, SquarePen, X } from "lucide-react";
+import { OutsideModelNotice } from "@/components/ui/OutsideModelNotice";
 import { useAbbyContext } from "@/hooks/useAbbyContext";
 import { useAbbyStore } from "@/stores/abbyStore";
 import { AbbyComposer } from "./abby/AbbyComposer";
@@ -50,6 +52,7 @@ export function AbbyPanel() {
   return (
     <div className="abby-dock relative" role="dialog" aria-label="Abby AI">
       <div className="ai-panel-header">
+        <AbbyAvatar size={32} />
         <h2 className="panel-title">Abby</h2>
         <span className="section-note" style={{ flex: 1 }}>{about}</span>
         <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Conversation history" title="Conversation history" aria-expanded={historyOpen} onClick={() => setHistoryOpen(!historyOpen)}><History size={16} aria-hidden="true" /></button>
@@ -68,6 +71,7 @@ export function AbbyPanel() {
         </div>
       )}
       <AbbyMessageList messages={chat.messages} isStreaming={chat.isStreaming} starters={CONTEXT_SUGGESTIONS[pageContext] ?? CONTEXT_SUGGESTIONS.general} onSend={(text) => void chat.send(text)} />
+      <OutsideModelNotice className="px-3 pb-2" />
       <AbbyComposer inputRef={input} placeholder={`Ask Abby about ${about.charAt(0).toLowerCase()}${about.slice(1)}`} disabled={chat.isStreaming} onSend={(text) => void chat.send(text)} />
     </div>
   );

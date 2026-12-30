@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 
 from app.config import settings
 from app.db import get_session
+from app.services import gemini
 from sqlalchemy import text
 
 logger = logging.getLogger(__name__)
@@ -31,7 +32,15 @@ router = APIRouter(tags=["copilot"])
 async def _generate(
     system_prompt: str, user_message: str, temperature: float = 0.2
 ) -> str:
-    """Call Ollama for text generation with retry logic."""
+    """Ask the connected model for text, with retry logic."""
+    if gemini.enabled():
+        try:
+            return await gemini.generate(
+                [{"role": "user", "content": user_message}], system=system_prompt
+            )
+        except gemini.GeminiError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+
     messages = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_message},

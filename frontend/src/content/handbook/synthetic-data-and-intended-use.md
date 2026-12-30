@@ -53,7 +53,7 @@ When `beta.synthetic = true`, middleware and controller guards enforce an isolat
 | Self-registration and OpenID Connect (OIDC) sign-in | Blocked with HTTP 403; only operator-assigned local accounts are permitted. | `RequireConnectedMode` |
 | External sign-in and artificial intelligence (AI) provider changes | Safe read methods (`GET`, `HEAD`) remain available (`read-only` mode); mutations (`PUT`, `POST`, `DELETE`) return HTTP 403. | `RequireConnectedMode` (`read-only`) |
 | External discovery (Beacon v2 and Matchmaker Exchange) | All Beacon and Matchmaker Exchange (MME) endpoints return HTTP 404 (`"Discovery is not enabled."`). | `RequireDiscoveryEnabled` |
-| Model-generated genomic briefings and decision drafts | `POST /api/ai/decision-support/genomic-briefing` and `POST /api/ai/abby/draft-decision` return HTTP 403. | `AiProxyController::proxy` |
+| Model-generated genomic briefings and decision drafts | `POST /api/ai/decision-support/genomic-briefing` and `POST /api/ai/abby/draft-decision` return HTTP 403 unless the operator has connected a model. The hosted beta uses Google Gemini, so questions and synthetic records are sent to Google. | `AiServiceClient::modelConnected` |
 | Human Phenotype Ontology (HPO) search | Uses a bundled offline subset rather than external ontology APIs. | `HpoService`, `HpoExampleTerms` |
 
 ## Interpretation

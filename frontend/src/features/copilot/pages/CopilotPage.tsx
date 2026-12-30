@@ -1,3 +1,5 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
+import { OutsideModelNotice } from "@/components/ui/OutsideModelNotice";
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PatientAutocomplete } from "@/components/ui/PatientAutocomplete";
@@ -56,12 +58,14 @@ export default function CopilotPage() {
   return (
     <div className="page copilot">
       <header className="page-header">
-        <div>
+        <AbbyAvatar size={52} />
+        <div style={{ flex: 1 }}>
           <h1 className="page-title">Abby Copilot</h1>
           <p className="page-subtitle">Six tools that read a patient's record and suggest what to look at next. Each runs only when you start it.</p>
         </div>
       </header>
       <p role="note" aria-label="Research use only" className="notice notice-warning">Research use only. Check every trial, guideline, interaction, score and diagnosis against its primary source.</p>
+      <OutsideModelNotice />
       <div className="toolbar">
         <PatientAutocomplete id="copilot-patient-search" ariaLabel="Search patient by name, MRN, or ID" placeholder="Search patient by name, MRN, or ID" submitLabel="Load Patient" onSelect={(id) => update({ patient: String(id) })} />
       </div>

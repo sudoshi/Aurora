@@ -15,7 +15,8 @@ The acceptance environment admits only synthetic data. The app cannot verify tha
 
 ## External connections
 
-- **Disabled in the synthetic profile.** Public enrollment, external email and SMS, shared PACS, cloud drafting, external evidence refresh, peer discovery and federation export. Synthetic files still travel from the browser to the local application.
+- **Google Gemini, only when the operator sets a key.** The hosted synthetic beta sends questions, page context and synthetic records to Google. The free tier lets Google use that content to improve its products. The signed-in person's name is replaced before sending. The AI service refuses a key unless the profile is marked synthetic. Do not connect real data on these terms.
+- **Disabled in the synthetic profile.** Public enrollment, external email and SMS, shared PACS, external evidence refresh, peer discovery and federation export. Synthetic files still travel from the browser to the local application.
 - **Connected configurations.** An identity provider or mail service may receive account information. A PACS can receive study identifiers. Literature and reference services can receive query terms or variant information. A model service can see the submitted question and selected context. Redaction and filtering require separate testing for every provider and data class.
 - **Exports.** FHIR resources and Phenopackets can contain identifiers. A download transfers control to the recipient. A Beacon answer applies a group threshold. MME transfers a case profile. A federation query can contain an encoded fingerprint and coded filters. An aggregate response does not erase the disclosure inherent in the query.
 - **Consent.** The [discovery event log](../interop/discovery-consent.md) applies only to Beacon and MME. It does not authorize model calls, ordinary exports or federation snapshots. Withdrawal affects future participation and cannot recall a copy already received elsewhere.

@@ -8,6 +8,7 @@ use App\Models\ClinicalCase;
 use App\Models\Decision;
 use App\Models\Session;
 use App\Models\User;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -161,7 +162,7 @@ class WorkspaceOverviewService
     }
 
     /** @param list<int> $ids */
-    private function countByPatient(\Illuminate\Database\Query\Builder $query, array $ids): Collection
+    private function countByPatient(Builder $query, array $ids): Collection
     {
         return $query->whereIn('patient_id', $ids)->groupBy('patient_id')
             ->selectRaw('patient_id, count(*) as total')->pluck('total', 'patient_id');

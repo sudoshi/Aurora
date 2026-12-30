@@ -8,6 +8,7 @@ x-app: &app
   APP_URL: "${BETA_URL:?}"
   APP_NAME: Aurora
   AURORA_SYNTHETIC_BETA: "true"
+  AURORA_AI_CONNECTED: "${BETA_GEMINI_API_KEY:+true}"
   AURORA_API_RATE_LIMIT: "${BETA_API_RATE_LIMIT:-300}"
   LOG_CHANNEL: json
   LOG_LEVEL: warning
@@ -142,10 +143,16 @@ services:
     build: {context: ai}
     image: "${COMPOSE_PROJECT_NAME}-ai:local"
     restart: unless-stopped
-    networks: [private]
+    # The gateway network lets the service reach Gemini. No port is published.
+    networks: [private, gateway]
+    # Parallel A and AAAA lookups through Docker can stall for five seconds.
+    dns_opt: [single-request]
     environment:
       DATABASE_URL: "postgresql://aurora:${BETA_DATABASE_PASSWORD:?}@db:5432/aurora_beta"
       OLLAMA_BASE_URL: http://127.0.0.1:1
+      # Optional. Without a key every model feature stays off.
+      GEMINI_API_KEY: "${BETA_GEMINI_API_KEY:-}"
+      SYNTHETIC_DATA_ONLY: "true"
       AI_SERVICE_TOKEN: "${BETA_AI_TOKEN:?}"
       BIOMCP_ENABLED: "false"
       METRICS_TOKEN: "${BETA_METRICS_TOKEN:-}"
@@ -168,6 +175,7 @@ services:
         VITE_REVERB_HOST: "${BETA_HOST:?}"
         VITE_REVERB_PORT: "${BETA_BROWSER_PORT:?}"
         VITE_REVERB_SCHEME: "${BETA_SCHEME:?}"
+        VITE_AI_CONNECTED: "${BETA_GEMINI_API_KEY:+true}"
     environment:
       AURORA_INGRESS_SCHEME: "${BETA_SCHEME:?}"
     networks: [private, gateway]

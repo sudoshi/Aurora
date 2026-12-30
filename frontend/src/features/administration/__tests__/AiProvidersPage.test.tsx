@@ -63,6 +63,17 @@ describe("AI and sign-in provider pages", () => {
     for (const name of ["Save settings", "Test connection", "Currently active"]) expect(ollama.getByRole("button", { name })).toBeDisabled();
   });
 
+  it("shows the connected model and today's use in the synthetic beta", async () => {
+    vi.stubEnv("VITE_SYNTHETIC_BETA", "true");
+    vi.stubEnv("VITE_AI_CONNECTED", "true");
+    route("get", "/api/admin/ai-providers", () => HttpResponse.json([]));
+    route("get", "/api/ai/usage", () => HttpResponse.json({ provider: "gemini", model: "gemini-test", requests: 12, tokens: 3400, request_limit: 500, token_limit: 2000000 }));
+    renderWithProviders(<AiProvidersPage />);
+    const panel = await screen.findByRole("region", { name: "Connected model" });
+    await waitFor(() => expect(panel).toHaveTextContent("12 of 500 requests and 3,400 of 2,000,000 tokens used today"));
+    expect(panel).toHaveTextContent("gemini-test");
+  });
+
   it("orders sign-in providers by priority and tests only those the server can test", async () => {
     const user = userEvent.setup();
     route("get", "/api/admin/auth-providers", () => HttpResponse.json([

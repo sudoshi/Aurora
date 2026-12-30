@@ -4,6 +4,7 @@ import {
   disableAiProvider,
   enableAiProvider,
   fetchAiProviders,
+  fetchAiUsage,
   fetchServiceDetail,
   fetchSystemHealth,
   testAiProvider,
@@ -16,6 +17,10 @@ const HEALTH_KEY = "system-health";
 /** Super-admins only; pass false for anyone else. */
 export function useAiProviders(enabled = true) {
   return useQuery({ queryKey: [QUERY_KEY], queryFn: fetchAiProviders, enabled });
+}
+
+export function useAiUsage(enabled: boolean) {
+  return useQuery({ queryKey: [QUERY_KEY, "usage"], queryFn: fetchAiUsage, enabled, refetchInterval: 60_000 });
 }
 
 export function useUpdateAiProvider() {

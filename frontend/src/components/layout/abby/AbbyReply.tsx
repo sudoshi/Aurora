@@ -1,3 +1,4 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSanitize from "rehype-sanitize";
@@ -20,6 +21,8 @@ interface AbbyReplyProps {
 export function AbbyReply({ messageId, content, aiStatus, evidenceGrade, disclaimer, onRetry, retryDisabled }: AbbyReplyProps) {
   const troubled = aiStatus === "degraded" || aiStatus === "unavailable";
   return (
+    <div className="abby-turn">
+    <AbbyAvatar size={30} />
     <div className="ai-bubble-model">
       {troubled && (
         <div role={aiStatus === "unavailable" ? "alert" : "status"}>
@@ -30,12 +33,13 @@ export function AbbyReply({ messageId, content, aiStatus, evidenceGrade, disclai
         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSanitize]}>{content}</ReactMarkdown>
       </div>
       {(evidenceGrade || disclaimer) && (
-        <p className="section-note">{evidenceGrade && <strong>Evidence Grade: {evidenceGrade}. </strong>}{disclaimer}</p>
+        <p className="section-note">{evidenceGrade && <strong>{evidenceGrade === "llm_advisory" ? "Written by a language model. " : `Evidence Grade: ${evidenceGrade}. `}</strong>}{disclaimer}</p>
       )}
       {onRetry && (
         <button type="button" className="btn btn-secondary btn-sm" disabled={retryDisabled} onClick={onRetry}><RotateCcw size={14} aria-hidden="true" />Retry</button>
       )}
       {!troubled && messageId && /^\d+$/.test(messageId) && <AbbyFeedback messageId={messageId} onSubmit={submitFeedback} />}
+    </div>
     </div>
   );
 }

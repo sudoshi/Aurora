@@ -21,7 +21,7 @@ Record the revision, browser, viewport, account role and pass/fail result for ea
 | 7. Review imaging | Page through the studies, open one study and switch to Measurements and back. | Study details and measurements stay separate. The viewer reports that it is disconnected. No external images load. |
 | 8. Review genomics | Try the [provided synthetic file](fixtures/review-example.vcf) using the instructions below. Inspect the result and the skipped row. | Unknown builds remain unknown. Unmatched records require review. Skipped rows remain visible after a successful import. |
 | 9. Inspect summaries | Open genomic analysis, change tabs and select a generated patient in Tumor Board. | The page distinguishes a missing record from a recorded variant and explains unavailable estimates. |
-| 10. Check offline states | Open the assistant and try an on-demand inquiry. Check remote search, reference sync and AI drafting. | Unavailable functions explain why. No external messages are sent and manual decisions remain usable. |
+| 10. Check offline states | Open the assistant and try an on-demand inquiry. Check remote search and reference sync. Where Gemini is connected, the assistant answers and marks its reply as AI-written. | Unavailable functions explain why. No external messages are sent and manual decisions remain usable. |
 | 11. Preferences | Change a display field and a notification preference, save and reload. | Preferences persist. Delivery is disabled for the exercise. |
 | 12. End safely | Sign out, use Back, then have the next tester sign in with their own account. | Protected views require sign-in. The previous user's chat and recent profiles are cleared. |
 

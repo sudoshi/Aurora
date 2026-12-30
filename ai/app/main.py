@@ -16,13 +16,13 @@ from .routers.health import router as health_router
 from .routers.fingerprint import router as fingerprint_router
 from .routers.imaging import router as imaging_router
 from .routers.similarity import router as similarity_router
+from .services import gemini
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
     yield
-    # Shutdown
+    await gemini.close()
 
 
 app = FastAPI(

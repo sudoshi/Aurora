@@ -1,5 +1,18 @@
 # Aurora changes
 
+## 2026-12-29 · Redesign, 43 records and a connected assistant
+
+### For testers
+
+- Every screen has been rebuilt, and every capability can be reached from the sidebar or search. The [handbook](docs/handbook/aurora-handbook.pdf) explains each one.
+- All 43 synthetic patients now have full histories, a case, discussion and a decision.
+- Abby has her portrait and answers through Google Gemini on the hosted site. Chat, summaries, decision drafts, genomic briefings and variant explanations work there. Questions and synthetic records go to Google, which may use them to improve its products. Never enter real patient or personal information.
+
+### For maintainers
+
+- Set `BETA_GEMINI_API_KEY` in the private `runtime.env` to connect the model, and rebuild. Without it, model features stay off. See [the hosted beta](docs/deployment/hosted-beta.md#the-ai-model).
+- Migration `2026_12_29_233000_create_ai_usage` adds a table of token counts for the daily limits. It holds no questions or answers.
+
 ## 2026-12-29 · Internal synthetic beta
 
 The [hosted site](docs/deployment/hosted-beta.md) is open to assigned internal testers. This release uses generated records and isolated storage. The June tag `v2.0.0-ga` predates the beta work. This entry does not create a new public version.

@@ -9,6 +9,12 @@ use Illuminate\Support\Facades\Http;
 /** Internal service requests never reuse a browser session or a relay credential. */
 final class AiServiceClient
 {
+    /** The synthetic beta runs without a model unless one was connected. */
+    public static function modelConnected(): bool
+    {
+        return ! config('beta.synthetic') || config('beta.ai_connected');
+    }
+
     public static function request(): PendingRequest
     {
         $token = config('services.ai.token');

@@ -1,3 +1,4 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { useEffect, useRef } from "react";
 import type { Message } from "@/stores/abbyStore";
 import { AbbyReply } from "./AbbyReply";
@@ -37,7 +38,7 @@ export function AbbyMessageList({ messages, isStreaming, starters, onSend }: Abb
             />
           ),
       )}
-      {isStreaming && <p role="status" className="ai-bubble-model section-note">Abby is thinking</p>}
+      {isStreaming && <div className="abby-turn"><AbbyAvatar size={30} className="is-thinking" /><p role="status" className="ai-bubble-model section-note">Abby is thinking</p></div>}
       {!isStreaming && suggestions.length > 0 && (
         <div className="ai-suggestions" aria-label="Suggested questions" role="group">
           {suggestions.map((suggestion) => <button key={suggestion} type="button" className="filter-chip" onClick={() => onSend(suggestion)}>{suggestion}</button>)}

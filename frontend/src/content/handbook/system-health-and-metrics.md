@@ -31,7 +31,7 @@ Operators need three distinct observability layers: lightweight unauthenticated 
 
 - `GET /api/health` (`live`) returns process status, service name (`aurora-api`), version, and timestamp without touching external dependencies.
 - `GET /api/health/ready` (`ready`) probes PostgreSQL (`getPdo()`), Redis (`ping`), and cache write/read (`health:ready`, TTL 5 seconds); returns `ready` (HTTP 200) if all three are `up`, or `degraded` (HTTP 503) if any dependency is `down`.
-- The AI service separately exposes unauthenticated `GET /api/ai/health`, checking Ollama reachability and returning `status: "ok"` plus `llm: {provider: "ollama", model, status}`.
+- The AI service separately exposes unauthenticated `GET /api/ai/health`, returning `status: "ok"` plus `llm: {provider, model, status}`. For `ollama` the status is a live reachability check. For `gemini` it confirms only that a key is set, because a probe would use the daily allowance.
 
 ### Admin service and sync-freshness checks (`SystemHealthController`)
 

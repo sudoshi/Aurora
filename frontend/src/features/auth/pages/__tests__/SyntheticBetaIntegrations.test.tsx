@@ -71,6 +71,14 @@ describe("VITE_SYNTHETIC_BETA disconnected external controls", () => {
     expect(screen.getByRole("note")).toHaveTextContent(/matchmaker exchange/i);
   });
 
+  it("enables drafting and says where questions go once a model is connected", () => {
+    vi.stubEnv("VITE_SYNTHETIC_BETA", "true");
+    vi.stubEnv("VITE_AI_CONNECTED", "true");
+    renderWithProviders(<AbbyDecisionDraft caseId={3} />);
+    expect(screen.getByRole("button", { name: /draft with abby/i })).toBeEnabled();
+    expect(screen.getByRole("note", { name: "Where your questions go" })).toHaveTextContent(/sent to Google/);
+  });
+
   it("keeps external integration triggers enabled in standard builds", () => {
     vi.stubEnv("VITE_SYNTHETIC_BETA", "");
     useAuthStore.getState().setAuth("tok", {

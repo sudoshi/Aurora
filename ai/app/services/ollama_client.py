@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 import httpx
 
 from app.config import settings
+from app.services.llm_utils import call_ollama
 
 CONCEPT_MAPPING_PROMPT = """You are a medical terminology expert specializing in clinical case analysis. Given a clinical term, suggest the most appropriate SNOMED/ICD-10/LOINC standard concept mapping for use in tumor board discussions and multidisciplinary review.
 
@@ -57,38 +58,26 @@ async def generate_concept_mapping(
     prompt = CONCEPT_MAPPING_PROMPT.format(term=term, context_line=context_line)
 
     try:
-        async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
-            response = await client.post(
-                f"{settings.ollama_base_url}/api/generate",
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": prompt,
-                    "stream": False,
-                    "format": "json",
-                },
-            )
-            response.raise_for_status()
-            result = response.json()
-
-            try:
-                parsed = json.loads(result.get("response", "{}"))
-                return {
-                    "term": term,
-                    "suggested_concept": parsed.get("suggested_concept"),
-                    "confidence": float(parsed.get("confidence", 0.0)),
-                    "reasoning": parsed.get("reasoning", ""),
-                }
-            except (json.JSONDecodeError, ValueError):
-                return {
-                    "term": term,
-                    "suggested_concept": None,
-                    "confidence": 0.0,
-                    "reasoning": f"Failed to parse LLM response: {result.get('response', '')[:200]}",
-                }
+        raw = await call_ollama(prompt)
+        try:
+            parsed = json.loads(raw)
+            return {
+                "term": term,
+                "suggested_concept": parsed.get("suggested_concept"),
+                "confidence": float(parsed.get("confidence", 0.0)),
+                "reasoning": parsed.get("reasoning", ""),
+            }
+        except (json.JSONDecodeError, ValueError):
+            return {
+                "term": term,
+                "suggested_concept": None,
+                "confidence": 0.0,
+                "reasoning": f"Failed to parse LLM response: {raw[:200]}",
+            }
     except Exception as e:
         return {
             "term": term,
             "suggested_concept": None,
             "confidence": 0.0,
-            "reasoning": f"Ollama error: {str(e)}",
+            "reasoning": f"Model error: {str(e)}",
         }

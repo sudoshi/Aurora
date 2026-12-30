@@ -1,5 +1,5 @@
-import { Sparkles } from "lucide-react";
-import { isSyntheticBeta } from "@/lib/syntheticBeta";
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
+import { isAiConnected } from "@/lib/syntheticBeta";
 import { useVariantInterpretation } from "../hooks/useGenomics";
 import type { GenomicVariant } from "../types";
 import { getVariantIdentifierForAi } from "../utils/variantClassification";
@@ -7,7 +7,7 @@ import { getVariantIdentifierForAi } from "../utils/variantClassification";
 /** Abby's reading of one variant, asked for explicitly. */
 export function VariantInterpretation({ variant }: { variant: GenomicVariant }) {
   const interpret = useVariantInterpretation();
-  if (isSyntheticBeta()) {
+  if (!isAiConnected()) {
     return <p className="row-meta">AI variant interpretation is disabled in the synthetic preview environment.</p>;
   }
   const result = interpret.data?.interpretation;
@@ -25,7 +25,7 @@ export function VariantInterpretation({ variant }: { variant: GenomicVariant }) 
       {error && <p className="form-error mb-2" role="alert">{error}</p>}
       <button type="button" className="btn btn-secondary btn-sm" disabled={interpret.isPending}
         onClick={() => interpret.mutate({ gene: variant.gene_symbol ?? variant.gene ?? "Unknown", variant: getVariantIdentifierForAi(variant) })}>
-        <Sparkles size={14} className="text-[var(--accent)]" aria-hidden="true" />
+        <AbbyAvatar size={18} />
         {interpret.isPending ? "Interpreting" : result ? "Ask Abby again" : "Ask Abby to interpret"}
       </button>
     </div>

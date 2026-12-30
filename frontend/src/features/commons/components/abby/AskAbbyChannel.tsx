@@ -6,6 +6,7 @@ import { AbbyComposer } from "@/components/layout/abby/AbbyComposer";
 import { AbbyHistoryList } from "@/components/layout/abby/AbbyHistoryList";
 import { AbbyMessageList } from "@/components/layout/abby/AbbyMessageList";
 import { useAbbyChat } from "@/components/layout/abby/useAbbyChat";
+import { OutsideModelNotice } from "@/components/ui/OutsideModelNotice";
 import { Button } from "@/components/ui/Button";
 
 const STARTERS = [
@@ -28,6 +29,7 @@ export default function AskAbbyChannel() {
     <div className="abby-page">
       <div className="abby-page-talk">
         <AbbyMessageList messages={chat.messages} isStreaming={chat.isStreaming} starters={STARTERS} onSend={(text) => void chat.send(text)} />
+        <OutsideModelNotice className="px-3 pb-2" />
         <AbbyComposer inputRef={input} placeholder="Ask Abby a clinical question" disabled={chat.isStreaming} onSend={(text) => void chat.send(text)} />
       </div>
       <aside className="abby-page-history" aria-label="Past conversations">

@@ -66,7 +66,7 @@ Bucket labels reflect only the string currently stored in `clinical.genomic_vari
 
 - `GenomicsController::formatVariant` always returns `null` for `hgvs_c`, `hgvs_p`, `sample_id`, `variant_class`, `consequence`, `quality`, `filter_status`, `read_depth`, `clinvar_id`, `cosmic_id`, and `measurement_concept_id` because those columns are not stored on `clinical.genomic_variants`.
 - `variantSummary` caps both `pathogenic` and `uncertain` lists at `100` rows (`RecordedSignificance::LIMIT = 100`); patients with more than 100 variants in a bucket set the corresponding `*_truncated` flag and require paginated queries via `/api/genomics/variants?person_id=<id>`.
-- AI variant interpretation and model-generated genomic briefings are disabled in the synthetic beta environment.
+- AI variant interpretation and model-generated genomic briefings are off in a synthetic beta unless a model is connected. The hosted beta uses Google Gemini.
 - Actionability tier labels displayed in the table reflect stored source metadata rather than automated re-derivation of AMP/ASCO/CAP Tier I-IV somatic evidence rules [1].
 
 ## Access and audit

@@ -1,6 +1,7 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Activity, BookOpen, Megaphone, Menu, MessageCircleQuestion, PanelRight, Search, type LucideIcon } from "lucide-react";
+import { Activity, BookOpen, Megaphone, Menu, PanelRight, Search, type LucideIcon } from "lucide-react";
 import { useAuthStore } from "@/stores/authStore";
 import { useChannel, useChannels, useDirectMessages, useMembers } from "../api";
 import { useChannelSubscription } from "../hooks/useEcho";
@@ -65,7 +66,7 @@ export function CommonsLayout() {
           <NotificationBell />
         </div>
         <nav className="commons-side-scroll" aria-label="Commons" onClick={(event) => (event.target as HTMLElement).closest(".commons-item") && setSideOpen(false)}>
-          <SideLink icon={MessageCircleQuestion} label="Ask Abby" active={isAskAbby} onClick={() => navigate(`/commons/${ASK_ABBY}`)} />
+          <SideLink icon={AbbyIcon} label="Ask Abby" active={isAskAbby} onClick={() => navigate(`/commons/${ASK_ABBY}`)} />
           {VIEW_KEYS.map((key) => (
             <SideLink key={key} icon={VIEWS[key].icon} label={VIEWS[key].label} active={view === key} onClick={() => navigate(`/commons/${DEFAULT_CHANNEL}?view=${key}`)} />
           ))}
@@ -99,7 +100,9 @@ export function CommonsLayout() {
   );
 }
 
-function SideLink({ icon: Icon, label, active, onClick }: { icon: LucideIcon; label: string; active: boolean; onClick: () => void }) {
+const AbbyIcon = () => <AbbyAvatar size={20} />;
+
+function SideLink({ icon: Icon, label, active, onClick }: { icon: LucideIcon | typeof AbbyIcon; label: string; active: boolean; onClick: () => void }) {
   return (
     <button type="button" className="commons-item" aria-current={active ? "page" : undefined} onClick={onClick}>
       <Icon size={16} aria-hidden="true" /><span className="label">{label}</span>

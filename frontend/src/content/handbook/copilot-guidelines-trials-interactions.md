@@ -12,7 +12,7 @@ summary: Provides LLM-based guideline concordance, trial suggestions, drug-drug 
 
 Clinical Copilot aggregates six interactive tools (trial matching, guideline concordance checking, drug-drug interaction checking, genomic variant interpretation, prognostic scoring, and rare-disease diagnosis suggestions) alongside clinical document summarization into a single workspace to support multidisciplinary case preparation.
 
-Only Eastern Cooperative Oncology Group (ECOG) performance status and the Charlson Comorbidity Index (CCI) [1] are computed algorithmically; guideline concordance, trial suggestions, drug interactions, risk stratification, and summaries rely on local Ollama language-model inference.
+Only Eastern Cooperative Oncology Group (ECOG) performance status and the Charlson Comorbidity Index (CCI) [1] are computed algorithmically; guideline concordance, trial suggestions, drug interactions, risk stratification, and summaries rely on a language model: Google Gemini in the hosted beta, or local Ollama on other installations. Where this page says Ollama, the same code path uses Gemini when it is connected.
 
 ## Using it
 

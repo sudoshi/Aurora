@@ -1,10 +1,12 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { formatDateTime } from "@/lib/dates";
 import { useDraftDecision, useRecordDecision } from "../hooks/useDecisionDraft";
 import type { DecisionDraft, RecordDecisionPayload } from "../types/decisionDraft";
-import { isSyntheticBeta } from "@/lib/syntheticBeta";
+import { OutsideModelNotice } from "@/components/ui/OutsideModelNotice";
+import { isAiConnected } from "@/lib/syntheticBeta";
 
 const DECISION_TYPES: { value: string; label: string }[] = [
   { value: "treatment_recommendation", label: "Treatment recommendation" },
@@ -63,7 +65,7 @@ interface Props {
 }
 
 export function AbbyDecisionDraft({ caseId }: Props) {
-  const syntheticBeta = isSyntheticBeta();
+  const aiOff = !isAiConnected();
   const draftMutation = useDraftDecision(caseId);
   const recordMutation = useRecordDecision(caseId);
 
@@ -92,7 +94,7 @@ export function AbbyDecisionDraft({ caseId }: Props) {
   }, [draft?.expires_at]);
 
   const handleDraft = () => {
-    if (syntheticBeta) return;
+    if (aiOff) return;
     setEvidenceReviewed(false);
     setReviewerConfidenceInput("");
     setReviewerConfidenceError(null);
@@ -182,13 +184,14 @@ export function AbbyDecisionDraft({ caseId }: Props) {
       <div className="section-head">
         <h3 className="section-title">Decision draft</h3>
         {!draft && (
-          <Button size="sm" onClick={handleDraft} disabled={syntheticBeta || draftMutation.isPending} title={syntheticBeta ? "AI decision drafting is disabled in the synthetic beta" : undefined}>
-            {draftMutation.isPending ? "Drafting" : "Draft with Abby"}
+          <Button size="sm" onClick={handleDraft} disabled={aiOff || draftMutation.isPending} title={aiOff ? "AI decision drafting is disabled in the synthetic beta" : undefined}>
+            <AbbyAvatar size={18} />{draftMutation.isPending ? "Drafting" : "Draft with Abby"}
           </Button>
         )}
       </div>
-      {!draft && !syntheticBeta && <p className="section-note">Abby reads the case and proposes a recommendation with its sources. Nothing is recorded until you review and confirm it.</p>}
-      {syntheticBeta && !draft && (
+      {!draft && !aiOff && <p className="section-note">Abby reads the case and proposes a recommendation with its sources. Nothing is recorded until you review and confirm it.</p>}
+      {!draft && <OutsideModelNotice />}
+      {aiOff && !draft && (
         <p role="note" className="section-note">AI decision drafting is off in this synthetic beta because no language model is connected. You can still record a decision yourself.</p>
       )}
       {draftMutation.isError && <p role="alert" className="form-error">Failed to generate draft. Please try again.</p>}
@@ -224,6 +227,7 @@ export function AbbyDecisionDraft({ caseId }: Props) {
           </div>
           {draft.guideline_references.length > 0 && <p className="form-group"><span className="form-label">Guidelines</span>{draft.guideline_references.join(", ")}</p>}
 
+          {draft.sources.length === 0 && <p role="note" className="notice notice-warning">No outside evidence was looked up for this draft. It rests on the chart and the model's own training, so check it against a primary source.</p>}
           {draft.sources.length > 0 && (
             <fieldset className="form-group">
               <legend className="form-label">Evidence sources</legend>

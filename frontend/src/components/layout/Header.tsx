@@ -1,6 +1,7 @@
+import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, Sparkles } from "lucide-react";
+import { Menu } from "lucide-react";
 import { findNavItem } from "@/config/navigation";
 import { SyntheticBetaNotice } from "@/components/ui/SyntheticBetaNotice";
 import { NotificationBell } from "@/features/commons/components/sidebar/NotificationBell";
@@ -36,7 +37,7 @@ export function Header() {
         <SyntheticBetaNotice variant="shell" />
         <button type="button" className="btn btn-ghost btn-sm desktop-only" onClick={() => setAboutAbbyOpen(true)}>About Abby</button>
         <button type="button" className="btn btn-ghost btn-sm" onClick={togglePanel} aria-label="Ask Abby" title="Ask Abby (Ctrl+Shift+A)">
-          <Sparkles size={16} style={{ color: "var(--accent)" }} /><span className="desktop-only">Ask Abby</span>
+          <AbbyAvatar size={22} /><span className="desktop-only">Ask Abby</span>
         </button>
         <NotificationBell align="right" />
         <UserMenu />

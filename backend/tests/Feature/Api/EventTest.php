@@ -2,6 +2,7 @@
 
 use App\Models\Event;
 use App\Models\User;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     $this->user = User::factory()->create([
@@ -199,7 +200,7 @@ describe('calendar ownership', function () {
         $this->deleteJson("/api/events/{$event->id}")->assertForbidden();
         $this->getJson("/api/events/{$event->id}")->assertOk()->assertJsonPath('data.title', 'Mine');
 
-        Spatie\Permission\Models\Role::findOrCreate('admin', 'web');
+        Role::findOrCreate('admin', 'web');
         $other->assignRole('admin');
         $this->actingAs($other->fresh(), 'sanctum')->putJson("/api/events/{$event->id}", ['title' => 'Corrected'])->assertOk();
         $this->deleteJson("/api/events/{$event->id}")->assertOk();
