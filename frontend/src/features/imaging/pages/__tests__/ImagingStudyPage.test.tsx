@@ -81,7 +81,7 @@ describe("ImagingStudyPage", () => {
     open();
     const button = await screen.findByRole("button", { name: "Index series" });
     expect(button).toBeDisabled();
-    expect(button).toHaveAccessibleDescription(/no image archive is connected/);
+    expect(button).toHaveAccessibleDescription(/cannot be added from an image archive/);
   });
 
   it("asks for the features of this study only and marks those that need review", async () => {

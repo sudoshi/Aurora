@@ -92,11 +92,24 @@ fi
 # the repository's deployment .env out of the beta build.
 unset BETA_SECURE_COOKIE BETA_PORT BETA_URL BETA_HOST BETA_SCHEME BETA_BROWSER_PORT BETA_APP_KEY \
     BETA_DATABASE_PASSWORD BETA_AI_TOKEN BETA_REALTIME_KEY BETA_REALTIME_SECRET \
-    BETA_ADMIN_PASSWORD BETA_REVIEWER_PASSWORD BETA_METRICS_TOKEN BETA_API_RATE_LIMIT BETA_WORKER_TRIES BETA_WORKER_TIMEOUT BETA_GEMINI_API_KEY BETA_CLINVAR_ENABLED COMPOSE_PROFILES
+    BETA_ADMIN_PASSWORD BETA_REVIEWER_PASSWORD BETA_METRICS_TOKEN BETA_API_RATE_LIMIT BETA_WORKER_TRIES BETA_WORKER_TIMEOUT BETA_GEMINI_API_KEY BETA_CLINVAR_ENABLED \
+    BETA_IMAGING_ENABLED BETA_ORTHANC_UPSTREAM BETA_ORTHANC_AUTH COMPOSE_PROFILES
 clinvar=$(setting BETA_CLINVAR_ENABLED)
 [[ ${clinvar:-false} == true || ${clinvar:-false} == false ]] || { echo "BETA_CLINVAR_ENABLED is true or false." >&2; exit 2; }
-# Stop and status must see the worker even after the setting is turned off.
-[[ ${clinvar:-false} == false && $action != stop && $action != status ]] || export COMPOSE_PROFILES=clinvar
+imaging=$(setting BETA_IMAGING_ENABLED)
+[[ ${imaging:-false} == true || ${imaging:-false} == false ]] || { echo "BETA_IMAGING_ENABLED is true or false." >&2; exit 2; }
+if [[ ${imaging:-false} == true ]]; then
+    [[ $(setting BETA_ORTHANC_UPSTREAM) =~ ^https?://[A-Za-z0-9.-]+(:[0-9]+)?$ && $(setting BETA_ORTHANC_AUTH) =~ ^[A-Za-z0-9+/]+=*$ ]] || {
+        echo "Imaging needs BETA_ORTHANC_UPSTREAM (origin, no trailing slash) and BETA_ORTHANC_AUTH (base64 of user:password)." >&2
+        exit 2
+    }
+fi
+# Stop and status must see optional services even after a setting is turned off.
+profiles=()
+[[ ${clinvar:-false} == false && $action != stop && $action != status ]] || profiles+=(clinvar)
+[[ ${imaging:-false} == false && $action != stop && $action != status ]] || profiles+=(imaging)
+COMPOSE_PROFILES=$(IFS=,; echo "${profiles[*]}")
+export COMPOSE_PROFILES
 tries=$(setting BETA_WORKER_TRIES)
 timeout=$(setting BETA_WORKER_TIMEOUT)
 [[ ${tries:-3} =~ ^([1-9]|10)$ && ${timeout:-300} =~ ^[1-9][0-9]{0,3}$ ]] && (( ${timeout:-300} <= 3600 )) || {
@@ -122,7 +135,15 @@ elif [[ $(setting BETA_PORT) == 8085 || $(setting BETA_SCHEME) != http || $(sett
 fi
 case "$action" in
     validate) beta_compose config --quiet ;;
-    build) beta_compose build initialize ai web ;;
+    build)
+        images=(initialize ai web)
+        if [[ ${imaging:-false} == true ]]; then
+            # Compiling the viewer takes several minutes, so an existing image is reused.
+            docker image inspect aurora-ohif-dist:local >/dev/null 2>&1 ||
+                docker build -t aurora-ohif-dist:local "$root/docker/ohif"
+            images+=(pacs)
+        fi
+        beta_compose build "${images[@]}" ;;
     stage)
         beta_compose up -d --no-build --pull missing --wait --wait-timeout 240 php ai worker scheduler reverb ;;
     preview)

@@ -287,8 +287,10 @@ async function disconnected(browser) {
   check("disconnected: the study page says so", await notice.isVisible(), log.errors);
   check("disconnected: no viewer is loaded", await page.locator("iframe").count() === 0);
   check("disconnected: no image is requested", images(log.requests).length === 0, images(log.requests));
-  await page.getByRole("button", { name: "Metadata", exact: true }).click();
-  check("disconnected: study metadata still works", await page.getByText(KNOWN, { exact: true }).isVisible());
+  await page.getByRole("tab", { name: "Metadata", exact: true }).click();
+  const uid = page.getByText(KNOWN, { exact: true });
+  await uid.waitFor({ timeout: 10_000 }).catch(() => {});
+  check("disconnected: study metadata still works", await uid.isVisible());
   await page.screenshot({ path: "/shots/disconnected.png" });
   await context.close();
 }

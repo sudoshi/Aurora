@@ -150,6 +150,17 @@ it('finds PS1 evidence through the protein change in the ClinVar title', functio
         ->{0}->toMatchArray(['code' => 'PS1', 'evidence_value' => 'ClinVar pathogenic NM_1.1(TESTGENEX):c.6G>T (p.Met2Ile) (VID 2)']);
 });
 
+it('refreshes the table statistics after an import, so searches stay fast', function () {
+    $statements = [];
+    DB::listen(function ($query) use (&$statements) {
+        $statements[] = $query->sql;
+    });
+    serveClinVar(clinVarFile(clinVarText(3)));
+    app(ClinVarSyncService::class)->sync();
+
+    expect(array_filter($statements, fn (string $sql) => str_contains($sql, 'ANALYZE clinical.clinvar_variants')))->toHaveCount(1);
+});
+
 it('stays offline in a synthetic site until the operator connects it', function () {
     serveClinVar(clinVarFile(clinVarText(2)));
     config(['beta.synthetic' => true]);

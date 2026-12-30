@@ -23,3 +23,9 @@ case "${AURORA_INGRESS_SCHEME:-http}" in
         ;;
     *) exit 1 ;;
 esac
+# The viewer and image proxy exist only when the operator connects them.
+case "${AURORA_IMAGING:-false}" in
+    true) cp /etc/nginx/aurora-imaging/locations.inc /etc/nginx/aurora-imaging.inc ;;
+    false) : > /etc/nginx/aurora-imaging.inc ;;
+    *) echo 'AURORA_IMAGING is true or false' >&2; exit 1 ;;
+esac

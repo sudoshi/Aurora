@@ -36,13 +36,17 @@ Aurora's assistant and copilot workflows support a local Ollama model server as 
 | `moonshot` | `GET https://api.moonshot.cn/v1/models` | 10 s |
 | `mistral` | `GET https://api.mistral.ai/v1/models` | 10 s |
 
-## The Gemini connection in the synthetic beta
-
-The operator sets `BETA_GEMINI_API_KEY` in the private `runtime.env` and rebuilds. The AI service refuses to start with a key unless `SYNTHETIC_DATA_ONLY=true`. With no key, every model feature stays off.
-
-`Connected model` on this page shows the model and today's requests and tokens against the daily limits (`GET /api/ai/usage`). Each call adds a row to `app.ai_usage` with the account, feature, model, result, token counts and time taken. Questions and answers are not stored there. If the count cannot be read, no call is made. An answer that Google cuts short is reported as unavailable and never shown as if complete.
+- **`app.ai_usage` (`2026_12_29_233000_create_ai_usage.php`):** stores counts and timings only (`user_id`, `feature`, `provider`, `model`, `status`, `tokens_in`, `tokens_out`, `latency_ms`, `created_at`) for Gemini usage accounting; prompts and answers are never written to this table.
 
 ## Method
+
+### The Gemini connection in the synthetic beta
+
+The operator sets `BETA_GEMINI_API_KEY` in the private `runtime.env` and rebuilds. The AI service refuses to start with a key unless `SYNTHETIC_DATA_ONLY=true` (`ai/app/config.py::Settings::validate_model_config`). With no key, every model feature stays off.
+
+`Connected model` on `AI providers` shows the active model and today's requests and tokens against the daily limits (`GET /api/ai/usage`, computed since midnight UTC by `gemini.py::usage_today`). Each call adds a row to `app.ai_usage` (counting thinking tokens in `tokens_out`). If the usage table cannot be read, `_check_limit` fails closed and makes no call. An answer that Google cuts short (`finishReason != "STOP"`) is reported as unavailable and never shown as complete.
+
+### Provider configuration (`AiProviderController`)
 
 - **Updating settings (`PUT /api/admin/ai-providers/{type}`):** filters out any key sent back as `__stored__` so masked secrets are preserved, merges incoming `settings` keys onto the existing stored `settings` array, and saves the result through the `encrypted:array` Eloquent cast.
 - **Secret masking (`present`):** every API response (`index`, `show`, `update`, `activate`, `enable`, `disable`) replaces any non-empty `settings` key matching `/(key|secret|token|password)/i` with the sentinel `__stored__` so decrypted credentials never reach the browser.
@@ -68,7 +72,10 @@ Related pages: [Abby assistant](/handbook/abby-assistant), [Decision drafting](/
 
 ## Implementation sources
 
-- `ai/app/services/gemini.py` (`generate`, `stream`, `usage_today`)
+- `ai/app/services/gemini.py` (`generate`, `stream`, `usage_today`, `_record`, `_check_limit`)
+- `ai/app/config.py` (`Settings`, `active_model`)
+- `ai/app/routers/health.py` (`usage`)
+- `backend/database/migrations/2026_12_29_233000_create_ai_usage.php` (`app.ai_usage`)
 - `backend/app/Http/Controllers/Admin/AiProviderController.php` (`AiProviderController`)
 - `backend/app/Models/AiProviderSetting.php` (`AiProviderSetting`)
 - `backend/app/Http/Middleware/RequireConnectedMode.php` (`RequireConnectedMode`)

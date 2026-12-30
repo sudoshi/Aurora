@@ -16,7 +16,7 @@ In a synthetic beta without a connected model, decision drafting is off: `AiDeci
 
 ## Using it
 
-1. In a connected deployment (outside synthetic beta), open an accessible case and request an AI decision draft.
+1. When a language model is connected (in a connected deployment or on the hosted synthetic beta), open an accessible case and request an AI decision draft.
 2. Wait for the server to gather de-identified patient facts and external evidence and stage a 30-minute review draft.
 3. Inspect the drafted decision type, recommendation, rationale, model confidence, and numbered evidence sources.
 4. Edit the recommendation or rationale as needed, select which retrieved sources you accept, confirm that you reviewed the evidence, and optionally enter your own confidence score.
@@ -56,14 +56,13 @@ confidence_delta          = round(reviewer_confidence - draft.confidence, 3) or 
 ## Limits
 
 - **Off in a synthetic beta with no connected model.** All three entry points (`POST /api/cases/{case}/decisions/draft`, `POST /api/ai/abby/draft-decision`, and AI fields on `POST /api/cases/{case}/decisions`) return HTTP 403 when `beta.synthetic = true` and `beta.ai_connected` is false.
-- **No outside evidence in the hosted beta.** BioMCP lookups are off there, so a draft lists no sources and any guideline the model names from memory is dropped. The form says so.
+- **No outside evidence when BioMCP is off (including the hosted beta).** When `biomcp_enabled = false`, drafts still run with an empty `sources` list and any guideline the model names from memory is dropped; the form notes that no external evidence was retrieved.
 - Requires `GEMINI_API_KEY` or `CLAUDE_API_KEY` in the AI service; if neither is configured, `draft_decision` returns HTTP 502.
-- If `BioMcpService` is disabled (`biomcp_enabled = false`), drafts still run with an empty `sources` list (`no external evidence retrieved`).
 - Drafts expire permanently after 30 minutes (`1,800` seconds) and are bound to the requesting user and case; unlike clinically validated decision support interventions [1], Aurora's drafting prompt has no prospective clinical validation study in the repository.
 
 ## Access and audit
 
-- `POST /api/cases/{case}/decisions/draft` requires `auth:sanctum`, `RequireAssignedAccount`, `throttle:api`, `CasePolicy::view`, `audit.phi:decisions` (`phi.write`), and `beta.synthetic = false`.
+- `POST /api/cases/{case}/decisions/draft` requires `auth:sanctum`, `RequireAssignedAccount`, `throttle:api`, `CasePolicy::view`, `audit.phi:decisions` (`phi.write`), and `AiServiceClient::modelConnected()` (either `beta.synthetic = false` or `beta.ai_connected = true`).
 - `POST /api/cases/{case}/decisions` requires `CasePolicy::view` and `audit.phi:decisions` (`phi.write`).
 
 Related capabilities: [Decisions and voting](/handbook/decisions-and-voting), [Evidence retrieval](/handbook/evidence-retrieval), [Abby assistant](/handbook/abby-assistant).
@@ -75,6 +74,7 @@ Related capabilities: [Decisions and voting](/handbook/decisions-and-voting), [E
 ## Implementation sources
 
 - `backend/app/Http/Controllers/AiDecisionController.php` (`draft`)
+- `backend/app/Services/AiServiceClient.php` (`modelConnected`)
 - `backend/app/Services/DecisionReviewService.php` (`MINUTES`, `stage`, `record`, `distance`)
 - `backend/app/Http/Controllers/DecisionController.php` (`store`)
 - `backend/app/Http/Controllers/AiProxyController.php` (`proxy`)

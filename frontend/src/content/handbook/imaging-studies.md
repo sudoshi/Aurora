@@ -15,10 +15,10 @@ Imaging studies manage the study- and series-level inventory of Digital Imaging 
 ## Using it
 
 1. Open `Imaging` (`Medical imaging`) from the `Evidence` group in the left sidebar and switch between `Studies`, `Patient history`, `AI features`, `Imaging criteria`, and `Population`.
-2. On `Studies`, filter or select one or more studies and click `Link to patient` to attach or re-link studies manually.
-3. Under `Bring in studies`, review `Queue DICOMweb index` and `Folder on the server` (`Queue import`) alongside `Import runs` (both import controls are disabled in the synthetic beta because no image archive is connected).
-4. On `Patient history` (or `Imaging` in a patient record's navigation list), inspect `Studies and treatment`, `Measurements over time`, `Treatment response`, and `All studies` (tick two studies and click `Compare studies` for a side-by-side comparison).
-5. Select any study to open its detail page with tabs `Images` (shown only once the study is indexed), `Measurements`, `Segmentations`, `Features`, and `Metadata`, plus actions `Link to patient`, `Index series`, and `Extract features`.
+2. On `Studies`, filter or select one or more studies and click `Link to patient` to attach or re-link studies manually; each row reports its stored image count, `Example scan` (on a synthetic site with the viewer enabled for the 12 mapped studies), or `Not stored`.
+3. Under `Bring in studies`, review `Queue DICOMweb index` and `Folder on the server` (`Queue import`) alongside `Import runs` (both import controls are turned off in synthetic beta; studies cannot be added from an image archive).
+4. On `Patient history` (or `Imaging` in a patient record's navigation list), inspect `Studies and treatment`, `Measurements over time`, `Treatment response`, and `All studies` (tick two studies and click `Compare studies` for a side-by-side comparison of images or labeled example scans alongside recorded measurements).
+5. Select any study to open its detail page with tabs `Images` (shown when the study is indexed or carries an example scan), `Measurements`, `Segmentations`, `Features`, and `Metadata` (which states `No. An example scan from a different person is shown instead` under `Images stored` for mapped example scans), plus actions `Link to patient`, `Index series`, and `Extract features`.
 
 ## Data
 
@@ -26,7 +26,7 @@ Imaging studies manage the study- and series-level inventory of Digital Imaging 
 
 | Table | Key columns | Notes |
 |---|---|---|
-| `clinical.imaging_studies` | `id`, `patient_id`, `study_uid` (DICOM `StudyInstanceUID`), `modality`, `study_date`, `description`, `body_part`, `laterality`, `accession_number`, `num_series`, `num_instances`, `dicom_endpoint`, `source_type`, `source_id` | Status formats as `indexed` when `dicom_endpoint = 'orthanc'`, `source_type = 'orthanc'`, or `dicom_endpoint` contains `dicom-web`; otherwise `pending`. Display labels group modality codes (`MR`/`MRI` as `MRI`, `PT`/`PET` as `PET`, `XR`/`CR`/`DX` as `X-ray`, and `OP` as `Eye photography`). |
+| `clinical.imaging_studies` | `id`, `patient_id`, `study_uid` (DICOM `StudyInstanceUID`), `modality`, `study_date`, `description`, `body_part`, `laterality`, `accession_number`, `num_series`, `num_instances`, `dicom_endpoint`, `source_type`, `source_id` | Status formats as `indexed` when `dicom_endpoint = 'orthanc'`, `source_type = 'orthanc'`, or `dicom_endpoint` contains `dicom-web`; otherwise `pending`. `ImagingFormatter::formatStudy` also attaches `example_scan` (`ExampleScans::forStudy`) when both `beta.synthetic` and `imaging_viewer.enabled` are true and `study_uid` matches one of the 12 mapped entries in `example-scans.json`. Display labels group modality codes (`MR`/`MRI` as `MRI`, `PT`/`PET` as `PET`, `XR`/`CR`/`DX` as `X-ray`, and `OP` as `Eye photography`). |
 | `clinical.imaging_series` | `imaging_study_id`, `series_uid`, `series_number`, `modality`, `description`, `num_instances`, `source_type`, `source_id` | Upserted on `series_uid`. |
 | `clinical.imaging_ingestion_runs` | `run_type` (`dicomweb_index`, `local_import`, `auto_link`), `status` (`queued`, `running`, `succeeded`, `failed`), `fingerprint` (SHA-256), `parameters`, `result`, counts, timestamps | Deduplicates active `queued`/`running` runs with identical `(run_type, fingerprint)`. |
 | `clinical.imaging_features` | `imaging_study_id`, `patient_id`, `feature_type`, `algorithm_name`, `feature_name`, `value_text`, `body_site`, `confidence`, `requires_review`, `source_type`, `metadata` | AI-extracted features always set `requires_review = true`, `source_type = 'ai_feature_extraction'`, and `metadata.verified = false`. |
@@ -77,7 +77,8 @@ There is no automatic-linking action in the interface. `POST /api/imaging/studie
 
 - `POST /api/imaging/studies/auto-link` always returns HTTP 422 by design because Aurora does not maintain a staged unlinked-study table; studies without a matching DICOM patient identifier during import must be linked manually via `Link to patient`.
 - `extract-nlp` summarizes only stored numeric measurements (never DICOM pixel data or radiology reports) and fails with Hypertext Transfer Protocol (HTTP) status 503 when Ollama is unavailable.
-- `index-from-dicomweb`, `index-series`, and `import-local/trigger` require a configured Orthanc server or allowlisted `IMAGING_LOCAL_IMPORT_COMMAND` / `IMAGING_LOCAL_IMPORT_ROOTS`, which are inactive in isolated synthetic beta deployments.
+- `index-from-dicomweb`, `index-series`, and `import-local/trigger` require a configured Orthanc server or allowlisted `IMAGING_LOCAL_IMPORT_COMMAND` / `IMAGING_LOCAL_IMPORT_ROOTS` and stay turned off in synthetic beta deployments; studies cannot be added from an image archive there.
+- The imaging viewer is off unless the operator connects it (`IMAGING_VIEWER_ENABLED=true`, set via `BETA_IMAGING_ENABLED=true` in the beta deployment). When connected on a synthetic site, 12 of the synthetic studies open a public TCIA scan belonging to a different person (labeled `Example scan from a different person.` with what it shows, its TCIA source, and its license); reports and measurements stay synthetic, measurements drawn on an example scan are not saved, pancreas records have no example scan, and all other studies still show no stored images. See [Archive viewer](/handbook/archive-viewer).
 
 ## Access and audit
 
@@ -92,10 +93,17 @@ Related capabilities: [Lesion measurements](/handbook/lesion-measurements), [Res
 - `backend/app/Services/Imaging/ImagingStudyService.php` (`stats`, `paginateStudies`, `findStudyDetail`, `indexSeries`, `extractNlp`, `paginateFeatures`, `patientTimeline`, `patientStudies`, `patientsWithImaging`, `linkStudyToPerson`, `bulkLinkStudies`, `suggestTemplate`)
 - `backend/app/Services/Imaging/ImagingIngestionService.php` (`createOrReuseRun`, `processDicomwebIndex`, `processLocalImport`, `processAutoLink`, `pathIsAllowlisted`, `resolvePatient`, `inferBodyPart`)
 - `backend/app/Services/Imaging/ImagingFormatter.php` (`formatStudy`, `formatFeature`)
+- `backend/app/Services/Imaging/ExampleScans.php` (`enabled`, `forStudy`, `contains`)
+- `backend/resources/imaging/example-scans.json`
 - `backend/app/Http/Controllers/ImagingController.php`
 - `backend/routes/api.php` (Imaging route groups)
 - `frontend/src/features/imaging/pages/ImagingPage.tsx` (`ImagingPage`)
 - `frontend/src/features/imaging/pages/ImagingStudyPage.tsx` (`ImagingStudyPage`, `StudyActions`)
+- `frontend/src/features/imaging/components/StudyImages.tsx` (`StudyImages`, `ExampleScanNotice`)
+- `frontend/src/features/imaging/lib/images.ts` (`hasImages`)
+- `frontend/src/features/imaging/components/ImagingStudiesTab.tsx` (`ImagingStudiesTab`)
+- `frontend/src/features/imaging/components/StudyDetails.tsx` (`StudyMetadata`)
+- `frontend/src/features/imaging/components/StudyComparisonViewer.tsx` (`StudyComparisonViewer`)
 - `frontend/src/features/imaging/components/ImagingIngestion.tsx` (`ImagingIngestion`, `Runs`)
 - `frontend/src/features/imaging/components/PatientImagingHistory.tsx` (`PatientImagingHistory`)
 - `frontend/src/features/imaging/components/StudyBrowser.tsx` (`StudyBrowser`)

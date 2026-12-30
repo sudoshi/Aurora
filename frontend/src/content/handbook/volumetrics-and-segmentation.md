@@ -56,7 +56,7 @@ Laravel (`ImagingMeasurementService::aiExtractMeasurements`) verifies `study_id`
 
 ### Mock segmentation (`ai/app/services/segmentation_service.py`)
 
-`run_segmentation` looks up `lower(trim(body_site))` in a hardcoded 4-site dictionary (`chest`: 6 structures; `abdomen`: 6 structures; `head`: 5 structures; `pelvis`: 4 structures; any other site falls back to 2 default structures: `Soft Tissue` 500.0 `cm3`, `Bone` 250.0 `cm3`) and optionally asks Ollama for a short JSON summary (`ai_status = 'ok'`, falling back to canned text with `ai_status = 'degraded'` if Ollama is unavailable).
+`run_segmentation` looks up `lower(trim(body_site))` in a hardcoded 4-site dictionary (`chest`: 6 structures; `abdomen`: 6 structures; `head`: 5 structures; `pelvis`: 4 structures; any other site falls back to 2 default structures: `Soft Tissue` 500.0 `cm3`, `Bone` 250.0 `cm3`) and optionally asks the configured language model via `call_ollama` for a short JSON summary (`ai_status = 'ok'`, falling back to canned text with `ai_status = 'degraded'` if unavailable).
 
 ### Worked example
 

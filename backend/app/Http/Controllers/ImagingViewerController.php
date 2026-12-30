@@ -6,6 +6,7 @@ use App\Http\Helpers\ApiResponse;
 use App\Models\Clinical\ImagingStudy;
 use App\Models\User;
 use App\Models\UserAuditLog;
+use App\Services\Imaging\ExampleScans;
 use App\Services\Imaging\ImagingViewerSession;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,7 +23,10 @@ class ImagingViewerController extends Controller
 {
     private const COOKIE = 'aurora_imaging';
 
-    public function __construct(private readonly ImagingViewerSession $sessions) {}
+    public function __construct(
+        private readonly ImagingViewerSession $sessions,
+        private readonly ExampleScans $exampleScans,
+    ) {}
 
     /** POST /api/imaging/viewer-session — exchange the bearer token for a viewer cookie. */
     public function store(Request $request): JsonResponse|Response
@@ -52,6 +56,7 @@ class ImagingViewerController extends Controller
      *
      * Imaging is open to all clinicians (decision D1), but the PACS is shared
      * with other applications, so only studies registered in Aurora are allowed.
+     * A synthetic site holds no real studies: only its listed example scans open.
      */
     public function authorizeStudy(Request $request, string $studyUid): Response
     {
@@ -64,7 +69,10 @@ class ImagingViewerController extends Controller
             return response('', 401);
         }
 
-        if (! ImagingStudy::where('study_uid', $studyUid)->exists()) {
+        $allowed = config('beta.synthetic')
+            ? $this->exampleScans->contains($studyUid)
+            : ImagingStudy::where('study_uid', $studyUid)->exists();
+        if (! $allowed) {
             return response('', 403);
         }
 

@@ -3,8 +3,7 @@ import { formatDate, parseClinicalDate } from "@/lib/dates";
 import type { ImagingStudy } from "../types";
 import { bodyPartName, modalityName, plural, studyTitle } from "../lib/labels";
 import { StudyValues } from "./StudyValues";
-import { NoImages } from "./NoImages";
-import OhifViewer from "./OhifViewer";
+import { StudyImages } from "./StudyImages";
 
 interface StudyComparisonViewerProps { earlier: ImagingStudy; later: ImagingStudy; onClose: () => void }
 
@@ -38,7 +37,7 @@ export function StudyComparisonViewer({ earlier, later, onClose }: StudyComparis
               <strong className="row-title">{study.id === earlier.id ? "Earlier" : "Later"}: {studyTitle(study)}</strong>
               <span className="row-meta">{[formatDate(study.study_date), modalityName(study.modality), bodyPartName(study.body_part)].filter(Boolean).join(", ")}</span>
             </div>
-            {study.status === "indexed" ? <OhifViewer studyInstanceUid={study.study_instance_uid} studyId={study.id} /> : <NoImages />}
+            <StudyImages study={study} />
             <StudyValues studyId={study.id} />
           </div>
         ))}

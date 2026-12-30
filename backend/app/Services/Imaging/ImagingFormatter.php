@@ -14,6 +14,8 @@ use App\Models\Clinical\ImagingStudy;
  */
 class ImagingFormatter
 {
+    public function __construct(private readonly ExampleScans $exampleScans) {}
+
     public function formatStudy(ImagingStudy $study): array
     {
         $isIndexed = $study->dicom_endpoint === 'orthanc'
@@ -49,6 +51,7 @@ class ImagingFormatter
             'orthanc_study_id' => $isIndexed ? $study->study_uid : null,
             'wadors_uri' => $isIndexed ? '/orthanc/dicom-web' : null,
             'status' => $isIndexed ? 'indexed' : 'pending',
+            'example_scan' => $this->exampleScans->forStudy((string) $study->study_uid),
             'source_id' => $study->source_id,
             'source_type' => $study->source_type,
             'measurement_count' => $measurementCount,

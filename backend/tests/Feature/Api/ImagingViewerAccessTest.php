@@ -66,6 +66,25 @@ it('allows a study Aurora holds and refuses one it does not', function () {
     authorizeStudy($this, $cookie, '1.2.826.0.1.3680043.10.999')->assertForbidden();
 });
 
+it('opens only the listed example scans on a synthetic site', function () {
+    config(['beta.synthetic' => true]);
+    $scans = json_decode(file_get_contents(resource_path('imaging/example-scans.json')), true);
+    $cookie = viewerCookie($this);
+
+    authorizeStudy($this, $cookie, $scans[0]['scan'])->assertNoContent();
+    // Neither a study registered in Aurora nor the synthetic study's own UID is on the list.
+    authorizeStudy($this, $cookie)->assertForbidden();
+    authorizeStudy($this, $cookie, $scans[0]['illustrates'])->assertForbidden();
+    authorizeStudy($this, $cookie, $scans[0]['scan'].'.1')->assertForbidden();
+    authorizeStudy($this, $cookie, substr($scans[0]['scan'], 0, -1))->assertForbidden();
+});
+
+it('does not treat example scans as Aurora studies outside a synthetic site', function () {
+    $scans = json_decode(file_get_contents(resource_path('imaging/example-scans.json')), true);
+
+    authorizeStudy($this, viewerCookie($this), $scans[0]['scan'])->assertForbidden();
+});
+
 it('refuses missing, tampered and expired cookies', function () {
     $cookie = viewerCookie($this);
 

@@ -16,6 +16,16 @@ export type ResponseCriteria = 'recist' | 'ct_severity' | 'deauville' | 'rano';
 // Provenance of an imaging measurement: clinician-entered vs AI/algorithm-computed.
 export type MeasurementSource = 'clinician' | 'computed';
 
+/** A public scan of a different person, shown in place of a synthetic study's images. */
+export interface ExampleScan {
+  study_instance_uid: string;
+  shows: string;
+  collection: string;
+  source_url: string;
+  license: string;
+  license_url: string;
+}
+
 export interface ImagingStudy {
   id: number;
   source_id: string | number | null;
@@ -38,6 +48,7 @@ export interface ImagingStudy {
   orthanc_study_id: string | null;
   wadors_uri: string | null;
   status: StudyStatus;
+  example_scan?: ExampleScan | null;
   image_occurrence_id?: number | null;
   measurement_count?: number;
   measurements_count?: number;

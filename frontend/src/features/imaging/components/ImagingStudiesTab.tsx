@@ -23,7 +23,7 @@ function StudyRow({ study, name, chosen, onToggle }: { study: ImagingStudy; name
       <td>{modalityName(study.modality)}</td>
       <td className="num right">{study.measurement_count ?? 0}</td>
       <td className="num right">{study.segmentation_count ?? 0}</td>
-      <td style={{ whiteSpace: "nowrap" }}>{study.status === "indexed" ? plural(study.num_images ?? 0, "image") : "Not stored"}</td>
+      <td style={{ whiteSpace: "nowrap" }}>{study.status === "indexed" ? plural(study.num_images ?? 0, "image") : study.example_scan ? "Example scan" : "Not stored"}</td>
     </tr>
   );
 }

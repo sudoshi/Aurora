@@ -35,7 +35,7 @@ Operators need three distinct observability layers: lightweight unauthenticated 
 
 ### Admin service and sync-freshness checks (`SystemHealthController`)
 
-- **Infrastructure:** `queue` counts pending jobs across `[default, genomics, imaging]` (`QueueHealth::pending`) plus rows in `failed_jobs` (`degraded` if `failed > 0`); `ai` calls `{ai_base_url}/api/ai/health` (3 s timeout, `healthy` only when both `status == "ok"` and `llm.status == "ok"`); `orthanc` calls `/system` with Basic Auth; `federation` calls `{federation_url}/federation/health`; `reverb` opens a 2-second TCP socket to the configured Reverb host and port.
+- **Infrastructure:** `queue` counts pending jobs across the default queue, `genomics`, `imaging`, and the configured ClinVar queue (`config('services.clinvar.queue')`) via `QueueHealth::pending` plus rows in `failed_jobs` (`degraded` if `failed > 0`); `ai` calls `{ai_base_url}/api/ai/health` (3 s timeout, `healthy` only when both `status == "ok"` and `llm.status == "ok"`); `orthanc` calls `/system` with Basic Auth; `federation` calls `{federation_url}/federation/health`; `reverb` opens a 2-second TCP socket to the configured Reverb host and port.
 - **Sync freshness:** each knowledge-base or DICOM sync compares its latest timestamp against a configurable freshness window:
 
 | Sync key | Source table and timestamp | Default freshness window | Status when empty / stale |

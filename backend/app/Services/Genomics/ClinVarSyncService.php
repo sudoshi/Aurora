@@ -82,7 +82,7 @@ class ClinVarSyncService
                 $this->download(self::SOURCE_URL, $path);
                 $this->download(self::NAMES_URL, $names);
 
-                return DB::transaction(function () use ($path, $names, $build, $syncLog): array {
+                $result = DB::transaction(function () use ($path, $names, $build, $syncLog): array {
                     $counts = $this->import($path, $names, $build, $syncLog->id);
                     $syncLog->update([
                         'status' => 'completed',
@@ -99,6 +99,10 @@ class ClinVarSyncService
                 @unlink($path);
                 @unlink($names);
             }
+
+            $this->refreshStatistics();
+
+            return $result;
         } catch (\Throwable $e) {
             $syncLog->update([
                 'status' => 'failed',
@@ -106,6 +110,23 @@ class ClinVarSyncService
                 'finished_at' => now(),
             ]);
             throw $e;
+        }
+    }
+
+    /**
+     * Refresh planner statistics after millions of writes: without them, broad searches took
+     * 5 to 12 seconds instead of about one. The import has already been committed, so a fault
+     * here is reported and does not undo or fail it.
+     */
+    private function refreshStatistics(): void
+    {
+        try {
+            // VACUUM cannot run inside a transaction.
+            DB::statement(DB::transactionLevel() === 0
+                ? 'VACUUM (ANALYZE) clinical.clinvar_variants'
+                : 'ANALYZE clinical.clinvar_variants');
+        } catch (\Throwable $e) {
+            Log::warning('ClinVarSyncService: unable to refresh table statistics', ['error' => $e->getMessage()]);
         }
     }
 
