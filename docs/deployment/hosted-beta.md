@@ -1,21 +1,29 @@
 # Hosted synthetic beta
 
-The owner authorized an isolated demo at [aurora.acumenus.net](https://aurora.acumenus.net/login) for internal testers using synthetic cases. HTTPS reached the assigned-account workspace on 2026-12-29 at 17:19 UTC. The case handoff and attachment update went live at 17:53 UTC on the same day. Individual participation is controlled by sign-in. The public can reach the sign-in screen. No VPN or IP allowlist is assumed.
+The owner authorized an isolated demo at [aurora.acumenus.net](https://aurora.acumenus.net/login) for internal testers using synthetic cases. HTTPS reached the assigned-account workspace on 2026-12-29 at 17:19 UTC. The redesign, the 43 complete records and the Gemini connection went live on 2026-12-30 UTC. Individual participation is controlled by sign-in. The public can reach the sign-in screen. No VPN or IP allowlist is assumed.
 
 ## What is running
 
 | Item | Hosted record |
 |---|---|
-| Current source fingerprint | `3ca7ccaae781f961d38e197c9aa7c57c51e19c2e5b8d31ee51eb2fee1f45507f` |
+| Current source fingerprint | `b4e8832ff5566d905860ffc959440686994358088c88c3ad313e318231a67257` (commit `ed6f121`) |
 | Initial source fingerprint | `898c0df9c6172a88374290e6ac91d82b8f277f6705e6d23f56d4c55d008e04ec` |
 | Source | `~/.local/share/aurora-beta-hosted/current` points to the matching `releases/<fingerprint>` directory. The source was frozen from the integrated workspace based on `c0558e0`. No public tag was created. |
 | Project | `aurora-beta-hosted`, `docker-compose.beta.yml` and `scripts/hosted-beta.sh` |
 | Ingress | Existing DNS and certificate. Apache redirects HTTP to HTTPS, forwards the app and WebSocket upgrades to `127.0.0.1:8085` and supplies the client address. The ingress access logs omit paths and query strings. |
 | State | Owner-only `~/.local/state/aurora-beta-hosted/` with `runtime.env`, pre-change vhost copies and protected backup directories |
 | Storage | Dedicated PostgreSQL and Redis volumes and private and public application file volumes. No host database or host application storage. |
-| Initial workspace | Two assigned accounts, 33 generated patients including the [cardiac case](../interop/cardiac-demo.md), 76 migrations |
+| Current workspace | Two assigned accounts, eight fictional authors without a usable password, 43 generated patients including the [cardiac case](../interop/cardiac-demo.md), 78 migrations |
 
 ## Promotion evidence
+
+### 2026-12-30 UTC, redesign and Gemini
+
+The redesign (`f0676b69`) and the Gemini release (`b4e8832f`) were each rehearsed on a restored copy of the live data, and each followed a backup that passed a separate restore. The first grew the workspace from 33 to 43 patients with `db:seed --class=SyntheticCohortSeeder`, which the initializer does not do for an existing database. Both assigned accounts and all 156 audit rows were unchanged. The second added one table, `app.ai_usage`. After promotion, chat, a chart summary, a decision draft and a variant explanation answered on the public address.
+
+The images of the release before each change are kept under the tags `before-f0676b69` and `before-b4e8832f`.
+
+### 2026-12-29, first handoff release
 
 All 56 checks passed on a fresh rehearsal database. A separate pair of newly assigned non-administrator accounts then completed the [participant workflow](../testing/team-invite.md) in the rehearsal. The [verified pre-change backup](restore-drill.md) and the previous web and PHP images were retained. The change required no migration. Database, Redis and AI images were unchanged. The two data volumes and the private and public file volumes stayed attached.
 
