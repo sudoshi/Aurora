@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
+import { submitSignIn } from "./helpers";
 
 test.describe("Assigned-account synthetic beta", () => {
   test.skip(process.env.AURORA_SYNTHETIC_BETA !== "true", "Requires the disposable beta fixtures");
@@ -88,7 +89,7 @@ test.describe("Assigned-account synthetic beta", () => {
       await reviewer.goto("/login");
       await reviewer.getByLabel(/email/i).fill(email);
       await reviewer.getByLabel(/password/i).fill(initial);
-      await reviewer.getByRole("button", {name:/sign in/i}).click();
+      await submitSignIn(reviewer);
       const change = reviewer.getByRole("dialog");
       await expect(change).toBeVisible();
       await expect(reviewer.getByRole("navigation", {name:"Main navigation"})).toHaveCount(0);

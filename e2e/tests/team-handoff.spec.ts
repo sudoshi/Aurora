@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { fixturePassword } from "./helpers";
+import { fixturePassword, submitSignIn } from "./helpers";
 
 test("assign a case by name and let the second tester vote and close a follow-up", async ({
   page, browser, baseURL,
@@ -69,7 +69,7 @@ test("assign a case by name and let the second tester vote and close a follow-up
     await reviewer.goto("/login");
     await reviewer.getByLabel(/email/i).fill("reviewer@aurora.example");
     await reviewer.getByLabel(/password/i).fill(fixturePassword("reviewer"));
-    await reviewer.getByRole("button", { name: /^sign in$/i }).click();
+    await submitSignIn(reviewer);
     await expect(reviewer.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await reviewer.goto("/cases");
     await reviewer.getByLabel("Search cases").fill(title);

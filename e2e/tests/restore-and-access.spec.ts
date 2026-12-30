@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { loginAsAdmin } from "./helpers";
+import { loginAsAdmin, submitSignIn } from "./helpers";
 
 /** What was closed, archived or switched off can be brought back from the interface. */
 test.describe("Restoring and access", () => {
@@ -74,11 +74,11 @@ test.describe("Restoring and access", () => {
     await other.goto("/login");
     await other.getByLabel(/email/i).fill(email);
     await other.getByLabel(/password/i).fill(password);
-    await other.getByRole("button", { name: /^sign in$/i }).click();
+    await submitSignIn(other);
     await expect(other.getByRole("alert")).toBeVisible();
     await page.getByRole("button", { name: "Activate account" }).click();
     await expect(page.getByRole("button", { name: "Deactivate account" })).toBeVisible();
-    await other.getByRole("button", { name: /^sign in$/i }).click();
+    await submitSignIn(other);
     await expect(other).not.toHaveURL(/\/login/);
     await other.close();
   });

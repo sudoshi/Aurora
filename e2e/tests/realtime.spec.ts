@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { fixturePassword } from "./helpers";
+import { fixturePassword, submitSignIn } from "./helpers";
 
 function watchDelivery(page: Page) {
   const frames: Array<{ event: string; body: string }> = [];
@@ -32,7 +32,7 @@ test("two users see presence, a new message, a reply and its notification over R
     await reader.goto("/login");
     await reader.getByLabel(/email/i).fill("reviewer@aurora.example");
     await reader.getByLabel(/password/i).fill(fixturePassword("reviewer"));
-    await reader.getByRole("button", { name: /^sign in$/i }).click();
+    await submitSignIn(reader);
     await expect(reader.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await reader.goto("/commons/general");
 
