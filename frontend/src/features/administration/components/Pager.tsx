@@ -11,7 +11,7 @@ interface PagerProps {
 export function Pager({ page, lastPage, total, noun, onChange }: PagerProps) {
   if (lastPage <= 1) return null;
   return (
-    <nav className="pagination" aria-label={`Pages of ${noun}`}>
+    <nav className="pagination admin-pager" aria-label={`Pages of ${noun}`}>
       <span>{total.toLocaleString("en-US")} {noun}, page {page} of {lastPage}</span>
       <span className="toolbar">
         <Button size="sm" disabled={page <= 1} onClick={() => onChange(page - 1)}>Previous</Button>

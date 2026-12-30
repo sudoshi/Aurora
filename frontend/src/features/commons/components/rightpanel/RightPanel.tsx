@@ -1,3 +1,5 @@
+import { Drawer } from "@/components/ui/Drawer";
+import { TabBar } from "@/components/ui/Tabs";
 import { X } from "lucide-react";
 import type { Channel, ChannelMember, PresenceUser } from "../../types";
 import { ActivityFeed } from "./ActivityFeed";
@@ -20,6 +22,7 @@ export type DetailsTab = (typeof TABS)[number]["key"];
 
 interface RightPanelProps {
   channel: Channel;
+  overlay?: boolean;
   activeTab: DetailsTab;
   onTabChange: (tab: DetailsTab) => void;
   onClose: () => void;
@@ -28,22 +31,15 @@ interface RightPanelProps {
   onlineUsers: PresenceUser[];
 }
 
-export function RightPanel({ channel, activeTab, onTabChange, onClose, members, currentMember, onlineUsers }: RightPanelProps) {
+export function RightPanel({ channel, overlay, activeTab, onTabChange, onClose, members, currentMember, onlineUsers }: RightPanelProps) {
   const { slug } = channel;
-  return (
-    <aside className="commons-details" aria-label="Channel details">
-      <div className="commons-head">
-        <h2>Details</h2>
-        <div className="commons-head-actions">
-          <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Close details" onClick={onClose}><X size={17} aria-hidden="true" /></button>
-        </div>
-      </div>
-      <div className="tab-bar" role="tablist" aria-label="Channel details" style={{ flexWrap: "wrap", flexShrink: 0 }}>
-        {TABS.map((tab) => (
-          <button key={tab.key} type="button" role="tab" id={`details-tab-${tab.key}`} aria-controls="details-panel" className="tab-item" aria-selected={activeTab === tab.key} onClick={() => onTabChange(tab.key)}>{tab.label}</button>
-        ))}
-      </div>
-      <div className="commons-details-body" role="tabpanel" id="details-panel" aria-labelledby={`details-tab-${activeTab}`} tabIndex={0}>
+  const body = (
+    <>
+      <TabBar
+        label="Channel details" panelId="details-panel" activeTab={activeTab} onTabChange={onTabChange}
+        tabs={TABS.map(({ key, label }) => ({ id: key, label }))}
+      />
+      <div className="commons-details-body" role="tabpanel" id="details-panel" aria-labelledby={`details-panel-tab-${activeTab}`} tabIndex={0}>
         {activeTab === "members" && <MemberList channel={channel} members={members} currentMember={currentMember} onlineUsers={onlineUsers} />}
         {activeTab === "pinned" && <PinnedList slug={slug} />}
         {activeTab === "reviews" && <ReviewList slug={slug} />}
@@ -51,6 +47,20 @@ export function RightPanel({ channel, activeTab, onTabChange, onClose, members, 
         {activeTab === "activity" && <ActivityFeed slug={slug} />}
         {activeTab === "settings" && <ChannelSettings channel={channel} currentMember={currentMember} />}
       </div>
+    </>
+  );
+  if (overlay) {
+    return <Drawer open title="Channel details" className="commons-drawer" onClose={onClose}>{body}</Drawer>;
+  }
+  return (
+    <aside className="commons-details neo-surface" aria-label="Channel details">
+      <div className="commons-head">
+        <h2>Details</h2>
+        <div className="commons-head-actions">
+          <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Close details" onClick={onClose}><X size={17} aria-hidden="true" /></button>
+        </div>
+      </div>
+      {body}
     </aside>
   );
 }

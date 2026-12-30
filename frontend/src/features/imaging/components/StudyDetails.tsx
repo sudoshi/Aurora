@@ -19,7 +19,7 @@ export function StudyMetadata({ study, patient }: { study: ImagingStudy; patient
   return (
     <section className="panel" aria-labelledby="metadata-title">
       <div className="section-head"><h2 className="section-title" id="metadata-title">Study metadata</h2></div>
-      <dl className="definition">{fields.map(([label, value]) => [<dt key={`${label}t`}>{label}</dt>, <dd key={label}>{value === null || value === "" ? "Not recorded" : value}</dd>])}</dl>
+      <dl className="definition imaging-meta-dl">{fields.map(([label, value]) => [<dt key={`${label}t`}>{label}</dt>, <dd key={label} className={label === "Study UID" || label === "Accession number" ? "mono" : undefined}>{value === null || value === "" ? "Not recorded" : value}</dd>])}</dl>
     </section>
   );
 }

@@ -191,6 +191,67 @@ describe("OhifViewer session handshake & measurement hardening", () => {
     ]);
   });
 
+  it("rejects another study's measurement and clears pending data when the patient or study changes", async () => {
+    server.use(http.post("/api/imaging/viewer-session", () => new HttpResponse(null, { status: 204 })));
+    const view = (personId: number, studyId = 5) => (
+      <OhifViewer studyInstanceUid={`2.25.${studyId}`} studyId={studyId} personId={personId}
+        patientLabel={`River Bell · MRN SYN-${personId}`} studyLabel="Synthetic CT" />
+    );
+    const { rerender } = renderWithProviders(view(7));
+    const send = (frame: HTMLIFrameElement, uid: string) => act(() => postFromIframe(frame, {
+      type: "ohif:measurement:added", payload: { uid: "m-1", length: 10, unit: "mm", StudyInstanceUID: uid },
+    }));
+    const first = (await screen.findByTitle("OHIF DICOM Viewer")) as HTMLIFrameElement;
+    send(first, "2.25.99");
+    expect(screen.getByRole("status")).toHaveTextContent(/study does not match/);
+    expect(screen.queryByRole("button", { name: /save/i })).not.toBeInTheDocument();
+    send(first, "2.25.5");
+    expect(screen.getByRole("button", { name: /Save 1 measurement/i }))
+      .toHaveAccessibleDescription(/MRN SYN-7.*Synthetic CT.*2.25.5/);
+
+    rerender(view(8));
+    const linked = (await screen.findByTitle("OHIF DICOM Viewer")) as HTMLIFrameElement;
+    expect(first).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /save/i })).not.toBeInTheDocument();
+    send(linked, "2.25.5");
+    expect(screen.getByRole("button", { name: /Save 1 measurement/i })).toHaveAccessibleDescription(/MRN SYN-8/);
+    rerender(view(8, 6));
+    expect(await screen.findByTitle("OHIF DICOM Viewer")).toHaveAttribute("src", "/ohif/viewer?StudyInstanceUIDs=2.25.6");
+    expect(linked).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /save/i })).not.toBeInTheDocument();
+  });
+
+  it("retains an edit made during a save, without queuing an identical repeat event", async () => {
+    const sent: number[] = [];
+    let finish!: () => void;
+    const saving = new Promise<void>((resolve) => { finish = resolve; });
+    server.use(
+      http.post("/api/imaging/viewer-session", () => new HttpResponse(null, { status: 204 })),
+      http.post("/api/imaging/studies/5/measurements", async ({ request }) => {
+        const body = (await request.json()) as { value_as_number: number };
+        sent.push(body.value_as_number);
+        await saving;
+        return HttpResponse.json({ data: { id: sent.length, ...body } }, { status: 201 });
+      }),
+    );
+    renderWithProviders(<OhifViewer studyInstanceUid="2.25.5" studyId={5} />);
+    const frame = (await screen.findByTitle("OHIF DICOM Viewer")) as HTMLIFrameElement;
+    const update = (length: number) => act(() => postFromIframe(frame, {
+      type: "ohif:measurement:updated", payload: { uid: "m-1", length, unit: "mm" },
+    }));
+    update(18);
+    fireEvent.click(screen.getByRole("button", { name: /Save 1 measurement/i }));
+    await waitFor(() => expect(sent).toEqual([18]));
+    expect(screen.getByRole("button", { name: /Saving/i })).toBeDisabled();
+    update(21);
+    finish();
+    fireEvent.click(await screen.findByRole("button", { name: /Save 1 measurement/i }));
+    update(21);
+    expect(await screen.findByText("2 saved")).toBeInTheDocument();
+    expect(sent).toEqual([18, 21]);
+    expect(screen.queryByRole("button", { name: /Save 1 measurement/i })).not.toBeInTheDocument();
+  });
+
   it("surfaces unreachable timeout overlay with Retry Viewer button when iframe never loads", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     server.use(

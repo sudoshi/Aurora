@@ -184,17 +184,65 @@ describe("Running a session", () => {
     expect(puts[0].body).toEqual({ notes: null });
   });
 
+  it("withholds the proposal form for a missing case or an observer", async () => {
+    const user = userEvent.setup();
+    route("get", "/api/cases/2", () => fail(403));
+    route("get", "/api/cases/1", () => ok({
+      id: 1, patient_id: null, title: "First case", team_members: [{ user_id: 42, role: "observer" }],
+    }));
+    show();
+    await user.click(await screen.findByRole("button", { name: "Propose decision" }));
+    const picker = screen.getByLabelText("Case");
+    expect(picker).toHaveFocus();
+    expect(picker).toHaveDisplayValue("Choose a case");
+    expect(screen.queryByLabelText("Recommendation")).toBeNull();
+    await user.selectOptions(picker, "Second case");
+    expect(await screen.findByText("The linked case could not be verified.")).toBeVisible();
+    expect(screen.queryByLabelText("Recommendation")).toBeNull();
+    await user.selectOptions(screen.getByLabelText("Case"), "First case");
+    expect(await screen.findByText(/observers cannot propose/i)).toBeVisible();
+    expect(screen.queryByLabelText("Recommendation")).toBeNull();
+  });
+
+  it("keeps an in-progress draft on its case and restores the proposal control on cancel", async () => {
+    const user = userEvent.setup();
+    route("get", "/api/cases/:id", ({ path }) => ok({ id: Number(path.split("/").pop()), title: "Case", patient_id: null, team_members: [] }));
+    show();
+    await user.click(await screen.findByRole("button", { name: "Propose decision" }));
+    const picker = screen.getByLabelText("Case");
+    await user.selectOptions(picker, "First case");
+    await user.type(await screen.findByLabelText("Recommendation"), "Draft for the first case");
+    expect(picker).toBeDisabled();
+    expect(picker).toHaveAccessibleDescription(/Cancel the draft/);
+    await user.selectOptions(picker, "Second case");
+    expect(picker).toHaveDisplayValue("First case");
+    expect(screen.getByLabelText("Recommendation")).toHaveValue("Draft for the first case");
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByRole("button", { name: "Propose decision" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    await user.selectOptions(screen.getByLabelText("Case"), "Second case");
+    expect(await screen.findByLabelText("Recommendation")).toHaveValue("");
+  });
+
+  it("withholds an agenda that refers to a different case", async () => {
+    show({ session_cases: [agendaCase(1, "First case", 1, { case_id: 2 })] });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Unable to load this session");
+    expect(screen.queryByRole("button", { name: "Propose decision" })).not.toBeInTheDocument();
+  });
+
   it("proposes a decision for the case being presented and records it against the session", async () => {
     const user = userEvent.setup();
-    route("get", "/api/cases/:id", ({ path }) => ok({ id: Number(path.split("/").pop()), title: "Case", template: null, team_members: [] }));
+    route("get", "/api/cases/:id", ({ path }) => ok({ id: Number(path.split("/").pop()), title: "Case", patient_id: 6, patient: { id: 6, mrn: "SESSION-6", first_name: "Sam", last_name: "Example" }, template: null, team_members: [] }));
     const posts = route("post", "/api/cases/2/decisions", () => ok({ id: 1 }, 201));
     show({ status: "live", session_cases: [agendaCase(1, "First case", 1), agendaCase(2, "Second case", 2, { status: "presenting" })] });
     await user.click(await screen.findByRole("button", { name: "Propose decision" }));
     expect(screen.getByLabelText("Case")).toHaveDisplayValue("Second case");
+    expect(await screen.findByText("MRN SESSION-6")).toBeVisible();
     await user.type(screen.getByLabelText("Recommendation"), " Resect ");
     await user.selectOptions(screen.getByLabelText("Urgency"), "Urgent");
     await user.click(screen.getByRole("button", { name: "Propose" }));
     await waitFor(() => expect(screen.queryByLabelText("Recommendation")).not.toBeInTheDocument());
+    expect(screen.getByRole("button", { name: "Propose decision" })).toHaveFocus();
     expect(posts[0].body).toMatchObject({ session_id: 10, recommendation: "Resect", decision_type: "treatment_recommendation", urgency: "urgent" });
   });
 });

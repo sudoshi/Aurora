@@ -1,8 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/familjen-grotesk';
-import '@fontsource-variable/atkinson-hyperlegible-next';
-import '@fontsource-variable/atkinson-hyperlegible-mono';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fira-code';
 import App from './App';
 import './styles/app.css';
 import { applyStoredTheme } from './lib/theme';

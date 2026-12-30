@@ -39,13 +39,12 @@ function CaseSessions({ clinicalCase }: { clinicalCase: ClinicalCase }) {
 
 export function CaseContextPanel({ clinicalCase }: { clinicalCase: ClinicalCase }) {
   return (
-    <aside className="stack" aria-label="About this case">
+    <aside className="case-context" aria-label="About this case">
       <section className="panel" aria-labelledby="case-details">
         <h2 className="section-title" id="case-details" style={{ marginBottom: 10 }}>Details</h2>
         <dl className="definition">
           <dt>Case type</dt><dd>{labelOf(CASE_TYPES, clinicalCase.case_type)}</dd>
           <dt>Urgency</dt><dd>{labelOf(URGENCIES, clinicalCase.urgency)}</dd>
-          {clinicalCase.patient && <><dt>MRN</dt><dd className="mono">{clinicalCase.patient.mrn}</dd></>}
           {clinicalCase.scheduled_at && <><dt>Review date</dt><dd>{formatDateTime(clinicalCase.scheduled_at)}</dd></>}
           <dt>Opened</dt><dd>{formatDate(clinicalCase.created_at)}{clinicalCase.creator ? ` by ${clinicalCase.creator.name}` : ""}</dd>
           {clinicalCase.closed_at && <><dt>Closed</dt><dd>{formatDate(clinicalCase.closed_at)}</dd></>}

@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import { screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
@@ -8,6 +8,12 @@ import { DecisionCapture } from "../DecisionCapture";
 import { getDecisionDashboard, getDecisions } from "../../api/decisionsApi";
 import { useDecisions } from "../../hooks/useDecisions";
 import type { Decision } from "../../types/decision";
+
+beforeEach(() => {
+  server.use(http.get("/api/cases/5", () => HttpResponse.json({
+    success: true, data: { id: 5, title: "Molecular review", patient_id: null },
+  })));
+});
 
 afterEach(() => {
   resetStores();
@@ -196,6 +202,8 @@ describe("DecisionCapture & decisionsApi PHP contract alignment", () => {
 
     // Finalize -> approves and refetches status
     await user.click(screen.getByRole("button", { name: /^approve$/i }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Confirm approval" })).toBeEnabled());
+    await user.click(screen.getByRole("button", { name: "Confirm approval" }));
     await waitFor(() => {
       expect(screen.getByText("Approved")).toBeInTheDocument();
     });
@@ -224,6 +232,7 @@ describe("DecisionCapture & decisionsApi PHP contract alignment", () => {
 
     // Propose decision failure keeps form open and shows alert
     await user.click(screen.getByRole("button", { name: /propose decision/i }));
+    expect(screen.getByLabelText("Recommendation")).toHaveFocus();
     await user.type(screen.getByLabelText("Recommendation"), "Start combination therapy");
     await user.click(screen.getByRole("button", { name: /^propose$/i }));
 
@@ -243,6 +252,7 @@ describe("DecisionCapture & decisionsApi PHP contract alignment", () => {
       expect(screen.getByRole("status")).toHaveTextContent(/decision proposed/i);
     });
     expect(screen.queryByLabelText("Recommendation")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /propose decision/i })).toHaveFocus();
 
     // Vote failure displays alert on card
     fireEvent.click(screen.getByRole("button", { name: /^agree/i }));
@@ -252,6 +262,8 @@ describe("DecisionCapture & decisionsApi PHP contract alignment", () => {
 
     // Finalize failure displays alert on card
     fireEvent.click(screen.getByRole("button", { name: /^approve$/i }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Confirm approval" })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: "Confirm approval" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
       /only chair may finalize/i,
     );

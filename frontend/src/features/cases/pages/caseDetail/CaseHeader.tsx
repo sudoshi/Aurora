@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Modal } from "@/components/ui/Modal";
+import { PatientIdentity } from "@/components/ui/PatientIdentity";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { apiErrorMessage } from "@/lib/api-error";
 import { useAuthStore } from "@/stores/authStore";
@@ -25,6 +26,8 @@ function ConfirmClose({ clinicalCase, action, onClose }: { clinicalCase: Clinica
         <button type="button" className={action === "archive" ? "btn btn-danger" : "btn btn-primary"} disabled={pending} onClick={run}>{action === "archive" ? "Archive case" : "Close case"}</button>
       </>
     )}>
+      <p className="case-confirm-title">{clinicalCase.title}</p>
+      {clinicalCase.patient && <PatientIdentity patient={clinicalCase.patient} variant="confirmation" />}
       <p>{action === "archive"
         ? "An archived case leaves every list and cannot be opened until you restore it. To restore it, choose Archived in the status filter on Cases. The patient record is not affected."
         : "Closing locks the board inputs and stage. Decisions and discussion stay readable, and you can reopen the case."}</p>
@@ -53,7 +56,7 @@ export function CaseHeader({ clinicalCase, onEdit }: { clinicalCase: ClinicalCas
       <div>
         <h1 className="page-title">{clinicalCase.title}</h1>
         <div className="meta-line" style={{ marginTop: 7 }}>
-          {patient && <Link className="link" to={`/profiles/${patient.id}`}>{[patient.first_name, patient.last_name].filter(Boolean).join(" ") || patient.mrn}</Link>}
+          {!patient && <span>{clinicalCase.patient_id ? "Patient details unavailable" : "No linked patient"}</span>}
           <span>{labelOf(SPECIALTIES, clinicalCase.specialty)}</span>
           {!editable && <StateBadge value={clinicalCase.status} />}
           {clinicalCase.urgency !== "routine" && <StateBadge value={clinicalCase.urgency} />}
@@ -68,7 +71,7 @@ export function CaseHeader({ clinicalCase, onEdit }: { clinicalCase: ClinicalCas
         )}
         {editable && <button type="button" className="btn btn-secondary" onClick={onEdit}>Edit case</button>}
         {clinicalCase.status === "closed" && owns && <button type="button" className="btn btn-secondary" disabled={update.isPending} onClick={() => setStatus("active")}>Reopen case</button>}
-        {owns && <button type="button" className="btn btn-ghost" onClick={() => setConfirm("archive")}>Archive</button>}
+        {owns && <button type="button" className="btn btn-ghost case-archive" disabled={update.isPending} onClick={() => setConfirm("archive")}>Archive</button>}
       </div>
       {confirm && <ConfirmClose clinicalCase={clinicalCase} action={confirm} onClose={closeConfirm} />}
     </header>

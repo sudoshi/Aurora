@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
+import { ScrollableBody } from "@/components/ui/ScrollableBody";
 import { toast } from "@/components/ui/Toast";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { apiErrorMessage } from "@/lib/api-error";
 import { useAssessOutcome, useFingerprintPermissions } from "../hooks/useFingerprint";
 import { RATINGS } from "../lib/similarity";
@@ -20,10 +22,11 @@ const DEFAULT_TAGS = ["drug-switch", "dose-reduction", "surgical-candidate", "im
 export function OutcomeAssessmentModal(props: OutcomeAssessmentModalProps) {
   const { canAssess } = useFingerprintPermissions();
   // Mounting on open starts each assessment from what is saved now.
-  return canAssess && props.open ? <AssessmentForm {...props} /> : null;
+  return canAssess && props.open ? <AssessmentForm key={props.patientId} {...props} /> : null;
 }
 
 function AssessmentForm({ onClose, patientId, current }: OutcomeAssessmentModalProps) {
+  const nameOf = usePatientLabels();
   const assess = useAssessOutcome();
   const [rating, setRating] = useState<ClinicianRating | null>(current?.rating ?? null);
   const [tags, setTags] = useState<string[]>(current?.decision_tags ?? []);
@@ -40,8 +43,12 @@ function AssessmentForm({ onClose, patientId, current }: OutcomeAssessmentModalP
 
   return (
     <Modal open onClose={onClose} title="Assess the outcome" size="lg" footer={<>
+      <ScrollableBody id="assessment-patient" className="dialog-patient">
+        <strong>{nameOf(patientId)}</strong>
+        {current && <span className="row-meta">Saving replaces the recorded assessment.</span>}
+      </ScrollableBody>
       <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-      <button type="button" className="btn btn-primary" disabled={!rating || assess.isPending} onClick={save}>{assess.isPending ? "Saving" : "Save assessment"}</button>
+      <button type="button" className="btn btn-primary" aria-describedby="assessment-patient" disabled={!rating || assess.isPending} onClick={save}>{assess.isPending ? "Saving" : "Save assessment"}</button>
     </>}>
       <div className="form-group">
         <span className="form-label" id="outcome-rating">Overall outcome</span>

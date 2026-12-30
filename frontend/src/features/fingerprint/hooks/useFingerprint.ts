@@ -51,6 +51,14 @@ export function useSimilarPatients(
   return useQuery({
     queryKey: ["fingerprint", "search", params],
     queryFn: () => searchSimilar(params),
+    select: (response) => {
+      const source = response.meta?.query_patient_id;
+      if ((source !== undefined && source !== params.patient_id) ||
+        response.results.some(match => match.patient && match.patient.id !== match.patient_id)) {
+        throw new Error("The matches could not be verified against the requested record.");
+      }
+      return response;
+    },
     enabled: canView && canSearch && params.patient_id > 0 && (options?.enabled ?? true),
     refetchOnWindowFocus: false, // POST endpoint logs searches — avoid duplicate audit entries
     staleTime: 5 * 60 * 1000, // 5 minutes — similarity results don't change frequently
@@ -68,6 +76,10 @@ export function usePatientFingerprint(
   return useQuery({
     queryKey: ["fingerprint", "patient", patientId],
     queryFn: () => getFingerprint(patientId),
+    select: (data) => {
+      if (data.patient_id !== patientId) throw new Error("The fingerprint belongs to another patient.");
+      return data;
+    },
     enabled: canView && patientId > 0 && (options?.enabled ?? true),
   });
 }
@@ -109,6 +121,10 @@ export function usePatientOutcome(
   return useQuery({
     queryKey: ["fingerprint", "outcome", patientId],
     queryFn: () => getOutcome(patientId),
+    select: (data) => {
+      if (data.patient_id !== patientId) throw new Error("The outcome belongs to another patient.");
+      return data;
+    },
     enabled: canView && patientId > 0 && (options?.enabled ?? true),
   });
 }

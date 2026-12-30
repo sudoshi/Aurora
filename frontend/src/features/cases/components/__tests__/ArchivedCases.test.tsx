@@ -28,7 +28,8 @@ describe("Archived cases", () => {
     await user.selectOptions(screen.getByLabelText("Status"), "Archived");
     const restore = await screen.findByRole("button", { name: "Restore Old mass" });
     expect(lists.at(-1)?.query.status).toBe("archived");
-    expect(screen.getAllByText("Wren Ashdown, archived May 2, 2026")).toHaveLength(2);
+    expect(screen.getAllByText("Wren Ashdown · MRN SYN-3, archived May 2, 2026")).toHaveLength(2);
+    expect(restore).toHaveAccessibleDescription("Wren Ashdown · MRN SYN-3, archived May 2, 2026");
     // An archived case cannot be opened, so its title is not a link.
     expect(screen.queryByRole("link", { name: "Old mass" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Restore Not mine" })).not.toBeInTheDocument();

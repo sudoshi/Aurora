@@ -1,8 +1,9 @@
+import { TabBar } from "@/components/ui/Tabs";
 import { useCallback, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { useSetPageTitle } from "@/components/layout/pageTitle";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { PatientIdentity } from "@/components/ui/PatientIdentity";
 import { AbbyDecisionDraft } from "@/features/abby-ai/components/AbbyDecisionDraft";
 import { DecisionCapture } from "@/features/collaboration/components/DecisionCapture";
 import { useDecisions } from "@/features/collaboration/hooks/useDecisions";
@@ -25,12 +26,15 @@ const LABELS: Record<Tab, string> = { overview: "Overview", discussion: "Discuss
 function CaseDecisions({ clinicalCase }: { clinicalCase: ClinicalCase }) {
   const decisions = useDecisions({ case_id: clinicalCase.id, per_page: 100 });
   const isObserver = useIsObserver(clinicalCase);
+  const mismatched = decisions.data?.data.some((d) => d.case_id !== clinicalCase.id ||
+    (d.patient_id !== undefined && d.patient_id !== clinicalCase.patient_id));
   return (
     <div className="stack">
       {decisions.isLoading && <div className="skeleton" style={{ height: 160 }} />}
       {decisions.isError && <QueryErrorState message="Unable to load decisions. Please try again." onRetry={() => decisions.refetch()} isRetrying={decisions.isFetching} />}
-      {decisions.data && <DecisionCapture caseId={clinicalCase.id} decisions={decisions.data.data} agendaSessions={clinicalCase.agenda_sessions} templateSlug={clinicalCase.template?.slug} observing={isObserver} />}
-      <AbbyDecisionDraft caseId={clinicalCase.id} />
+      {mismatched && <QueryErrorState message="The decision list does not match this case and patient. Reload before reviewing." onRetry={() => decisions.refetch()} isRetrying={decisions.isFetching} />}
+      {decisions.data && !decisions.isError && !mismatched && <DecisionCapture caseId={clinicalCase.id} decisions={decisions.data.data} agendaSessions={clinicalCase.agenda_sessions} templateSlug={clinicalCase.template?.slug} observing={isObserver} />}
+      {!mismatched && <AbbyDecisionDraft caseId={clinicalCase.id} />}
     </div>
   );
 }
@@ -53,11 +57,9 @@ export default function CaseDetailPage() {
   const [editing, setEditing] = useState(false);
   const query = useCase(caseId);
   const update = useUpdateCaseWithMeta();
-  const record = query.data;
-  useSetPageTitle(record?.title);
+  const record = query.isError ? undefined : query.data;
   const edit = useCallback(() => setEditing(true), []);
   const { reset } = update;
-  // Stable, because the dialog takes focus again whenever its onClose changes.
   const closeEdit = useCallback(() => { setEditing(false); reset(); }, [reset]);
 
   const requested = params.get("tab") as Tab;
@@ -83,23 +85,18 @@ export default function CaseDetailPage() {
   return (
     <div className="stack">
       <CaseHeader clinicalCase={record} onEdit={edit} />
-      <div className="tab-bar" role="tablist" aria-label="Case">
-        {TABS.map((t) => {
-          const count = tabCount(t, record);
-          return (
-            <button key={t} type="button" role="tab" id={`case-tab-${t}`} aria-selected={tab === t} aria-controls="case-panel" className="tab-item" onClick={() => select(t)}>
-              {LABELS[t]}{count ? <span className="tab-count">{count}</span> : null}
-            </button>
-          );
-        })}
-      </div>
-      <div role="tabpanel" id="case-panel" aria-labelledby={`case-tab-${tab}`}>
+      {record.patient && <PatientIdentity variant="case" patient={record.patient} />}
+      <TabBar
+        label="Case" panelId="case-panel" activeTab={tab} onTabChange={select}
+        tabs={TABS.map((id) => ({ id, label: LABELS[id], count: tabCount(id, record) || undefined }))}
+      />
+      <div role="tabpanel" id="case-panel" aria-labelledby={`case-panel-tab-${tab}`} tabIndex={0}>
         {tab === "overview" && <CaseOverviewTab clinicalCase={record} onEdit={edit} />}
         {tab === "discussion" && <CaseDiscussionThread caseId={caseId} />}
-        {tab === "decisions" && <CaseDecisions clinicalCase={record} />}
-        {tab === "documents" && <DocumentsTab caseId={caseId} createdBy={record.created_by} />}
+        {tab === "decisions" && <CaseDecisions key={`${record.id}-${record.patient_id}`} clinicalCase={record} />}
+        {tab === "documents" && <DocumentsTab key={`${record.id}-${record.patient_id}`} record={record} />}
         {tab === "annotations" && <CaseAnnotationPanel caseId={caseId} />}
-        {tab === "team" && <CaseTeamPanel caseId={caseId} createdBy={record.created_by} teamMembers={record.team_members ?? []} />}
+        {tab === "team" && <CaseTeamPanel key={`${record.id}-${record.patient_id}`} record={record} teamMembers={record.team_members ?? []} />}
       </div>
       {editing && (
         <CaseForm clinicalCase={record} isPending={update.isPending} onClose={closeEdit}

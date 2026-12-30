@@ -39,6 +39,10 @@ export function useImagingStudy(id: number) {
   return useQuery({
     queryKey: IMAGING_KEYS.study(id),
     queryFn: () => imagingApi.getStudy(id),
+    select: (study) => {
+      if (study.id !== id) throw new Error("The returned study does not match the selected study.");
+      return study;
+    },
     enabled: id > 0,
   });
 }
@@ -145,6 +149,10 @@ export function usePatientTimeline(personId: number) {
   return useQuery({
     queryKey: IMAGING_KEYS.patientTimeline(personId),
     queryFn: () => imagingApi.getPatientTimeline(personId),
+    select: (timeline) => {
+      if (timeline.person?.person_id !== personId) throw new Error("The imaging history belongs to a different record.");
+      return timeline;
+    },
     enabled: personId > 0,
   });
 }
@@ -153,6 +161,12 @@ export function usePatientStudies(personId: number) {
   return useQuery({
     queryKey: IMAGING_KEYS.patientStudies(personId),
     queryFn: () => imagingApi.getPatientStudies(personId),
+    select: (studies) => {
+      if (studies.some(study => study.person_id !== personId || study.patient_id !== personId)) {
+        throw new Error("A study does not match the selected record.");
+      }
+      return studies;
+    },
     enabled: personId > 0,
   });
 }
@@ -182,6 +196,12 @@ export function useStudyMeasurements(studyId: number) {
   return useQuery({
     queryKey: IMAGING_KEYS.studyMeasurements(studyId),
     queryFn: () => imagingApi.getStudyMeasurements(studyId),
+    select: (measurements) => {
+      if (measurements.some(item => item.study_id !== studyId)) {
+        throw new Error("A measurement does not match the selected study.");
+      }
+      return measurements;
+    },
     enabled: studyId > 0,
   });
 }

@@ -1,9 +1,18 @@
 import { useId, useState, type FormEvent } from "react";
 import { Modal } from "@/components/ui/Modal";
+import { PatientIdentity } from "@/components/ui/PatientIdentity";
 import { apiErrorMessage } from "@/lib/api-error";
 import { useAuthStore } from "@/stores/authStore";
 import { useCreateFlag, useCreateTask } from "../../hooks/useCollaboration";
 import type { ClinicalDomain, FlagSeverity, TaskPriority } from "../../types/collaboration";
+import { useRecordPanel } from "./RecordPanelContext";
+
+function RecordSubject({ patientId }: { patientId: number }) {
+  const patient = useRecordPanel()?.patient;
+  return patient?.id === patientId
+    ? <PatientIdentity patient={patient} variant="confirmation" />
+    : <p className="section-note">Patient ID {patientId}</p>;
+}
 
 interface FlagDialogProps {
   patientId: number;
@@ -44,6 +53,7 @@ export function FlagDialog({ patientId, domain, refs, subject, onClose }: FlagDi
       </>
     }>
       <form id={id} className="stack" onSubmit={(e) => void submit(e)}>
+        <RecordSubject patientId={patientId} />
         {subject && <p className="row-meta">{subject}</p>}
         <div className="form-group">
           <label className="form-label" htmlFor={`${id}-title`}>What needs review</label>
@@ -100,6 +110,7 @@ export function TaskDialog({ patientId, domain, recordRef, subject, onClose }: T
       </>
     }>
       <form id={id} className="stack" onSubmit={submit}>
+        <RecordSubject patientId={patientId} />
         {subject && <p className="row-meta">{subject}</p>}
         <div className="form-group">
           <label className="form-label" htmlFor={`${id}-title`}>Task</label>

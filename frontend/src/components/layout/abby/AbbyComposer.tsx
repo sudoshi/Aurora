@@ -27,7 +27,7 @@ export function AbbyComposer({ inputRef, placeholder, disabled, onSend }: AbbyCo
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && !event.repeat) {
       event.preventDefault();
       submit();
     }

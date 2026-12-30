@@ -3,8 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { Modal } from "@/components/ui/Modal";
 import { PatientAutocomplete } from "@/components/ui/PatientAutocomplete";
 import { apiErrorMessage } from "@/lib/api-error";
+import { patientLabel } from "@/lib/patientLabel";
 import { useCreateOdyssey } from "../hooks/useRareDisease";
-import { odysseyPatientName, type OdysseyPatient } from "../types";
+import type { OdysseyPatient } from "../types";
 
 interface CreateOdysseyDialogProps {
   open: boolean;
@@ -41,7 +42,7 @@ function CreateOdysseyForm({ onClose, patient: preset }: Omit<CreateOdysseyDialo
     <Modal open onClose={onClose} title="New diagnostic odyssey" footer={
       <>
         <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-        <button type="submit" form={id} className="btn btn-primary" disabled={!ready || create.isPending}>{create.isPending ? "Creating" : "Create odyssey"}</button>
+        <button type="submit" form={id} className="btn btn-primary" aria-describedby={patient ? `${id}-chosen` : undefined} disabled={!ready || create.isPending}>{create.isPending ? "Creating" : "Create odyssey"}</button>
       </>
     }>
       <form id={id} onSubmit={submit}>
@@ -49,7 +50,7 @@ function CreateOdysseyForm({ onClose, patient: preset }: Omit<CreateOdysseyDialo
           <span className="form-label">Patient</span>
           {patient ? (
             <p>
-              <strong>{odysseyPatientName(patient)}</strong>{patient.mrn ? `, ${patient.mrn}` : ""}
+              <strong id={`${id}-chosen`}>{patientLabel(patient)}</strong>
               {!preset && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setChosen(null)}>Change</button>}
             </p>
           ) : (

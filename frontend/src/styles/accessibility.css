@@ -1,0 +1,65 @@
+/* Preserve state and hierarchy when the operating system replaces colors
+   and the paired shadows disappear. Keep image pixels outside these rules. */
+@media (forced-colors: active) {
+  :root, :root[data-theme] {
+    color-scheme: light dark;
+    --text-primary: CanvasText;
+    --text-secondary: CanvasText;
+    --text-muted: CanvasText;
+    --text-ghost: CanvasText;
+    --text-disabled: GrayText;
+    --primary: ButtonFace;
+    --primary-hover: ButtonFace;
+    --on-primary: ButtonText;
+    --info: CanvasText;
+    --success: CanvasText;
+    --warning: CanvasText;
+    --serious: CanvasText;
+    --critical: CanvasText;
+    --accent: CanvasText;
+    --focus: Highlight;
+  }
+  * { scrollbar-color: auto; }
+  :is(.neo-surface, .neo-well, .neo-surface-sm, .neo-well-deep, .panel, .notice, .page-header, .badge, .patient-banner) {
+    border: 1px solid CanvasText;
+  }
+  :is(.btn, .nav-item, .tab-item, .toggle, .segmented button, .filter-chip, .form-input, .search-bar) {
+    border: 1px solid ButtonText;
+  }
+  :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true'], .theme-choice:has(:checked)) {
+    outline: 2px solid Highlight; outline-offset: -3px;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .toggle::after { background: ButtonText; forced-color-adjust: none; }
+  .toggle[aria-checked='true']::after { background: Highlight; }
+  .notice:is(.notice-critical, .notice-warning), .patient-banner { border-inline-start: 5px double CanvasText; }
+  .tl-mark, .course-dot::before, .course-duration, .lane-key::before, .progress-fill { background: CanvasText; }
+  :disabled { color: GrayText; border-color: GrayText; opacity: 1; }
+  :focus-visible { outline: 3px solid Highlight !important; }
+}
+
+/* Respect the operating system preference from the first paint, including
+   during route changes. Do not wait for an animation to expose a record. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .app-shell, .app-main, .content-main, .content-main:has(.layout-full-bleed) {
+    display: block; height: auto; overflow: visible; padding: 0; container-type: normal;
+  }
+  .skip-link, .nav, .topbar > :not(.beta-tag, .nav-brand), .abby-dock, .toast-container, .handbook-nav,
+  .workspace-status .connection, .workspace-status time { display: none !important; }
+  .handbook { display: block; }
+  .app-shell, .app-shell * { box-shadow: none !important; text-shadow: none !important; }
+  .app-shell :is(.patient-banner, .page-header, .beta-tag, .workspace-status) { break-inside: avoid; }
+  .patient-banner[data-pinned] { position: static; }
+  .app-shell :is(.patient-banner, .beta-tag, .workspace-status, .notice) { border: 1px solid currentColor; }
+}

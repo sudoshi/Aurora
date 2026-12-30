@@ -3,6 +3,7 @@ import { Modal } from "@/components/ui/Modal";
 import { plural } from "@/features/imaging/lib/labels";
 import { useRoster } from "@/features/workspace/api";
 import { apiErrorMessage } from "@/lib/api-error";
+import { patientIdentifier, patientLabel, patientName } from "@/lib/patientLabel";
 import { useEncodeBatch } from "../hooks/useFingerprint";
 
 /** Encodes many patients, so that each can be compared with the others. */
@@ -13,7 +14,7 @@ export function EncodeBatchDialog({ onClose }: { onClose: () => void }) {
   const [chosen, setChosen] = useState<number[] | null>(null);
   // Everyone is chosen until a box changes: a comparison is only as good as the group.
   const ids = chosen ?? patients.map((p) => p.id);
-  const nameOf = (id: number) => { const p = patients.find((x) => x.id === id); return p ? `${p.first_name} ${p.last_name}` : `Patient ${id}`; };
+  const nameOf = (id: number) => { const p = patients.find((x) => x.id === id); return p ? patientLabel(p) : patientIdentifier({ id }); };
 
   return (
     <Modal open onClose={onClose} title="Encode patients" size="lg" footer={encode.isSuccess
@@ -31,8 +32,8 @@ export function EncodeBatchDialog({ onClose }: { onClose: () => void }) {
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setChosen(null)}>Choose all</button>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setChosen([])}>Choose none</button>
           </div>
-          <div className="choice-list" style={{ maxHeight: 340, overflowY: "auto" }}>
-            {patients.map((p) => <label key={p.id} className="form-check"><input type="checkbox" checked={ids.includes(p.id)} onChange={() => setChosen(ids.includes(p.id) ? ids.filter((id) => id !== p.id) : [...ids, p.id])} />{p.last_name}, {p.first_name}</label>)}
+          <div className="choice-list neo-well encode-list" tabIndex={0} role="group" aria-label="Patients to encode" style={{ maxHeight: 340, overflowY: "auto" }}>
+            {patients.map((p) => <label key={p.id} className="form-check"><input type="checkbox" checked={ids.includes(p.id)} onChange={() => setChosen(ids.includes(p.id) ? ids.filter((id) => id !== p.id) : [...ids, p.id])} /><span>{patientName(p, "family")}<span className="row-meta mono">{patientIdentifier(p)}</span></span></label>)}
           </div>
           {encode.isError && <p role="alert" className="form-error">{apiErrorMessage(encode.error, "The encoder stopped before it finished. Patients encoded so far are kept.")}</p>}
         </>

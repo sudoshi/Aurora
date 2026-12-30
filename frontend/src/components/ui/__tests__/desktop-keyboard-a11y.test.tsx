@@ -15,13 +15,22 @@ import { TabBar, TabPanel } from "../Tabs";
 import { DataTable, type Column } from "../DataTable";
 import { Modal } from "../Modal";
 import { Drawer } from "../Drawer";
+import { PatientIdentity } from "../PatientIdentity";
 
 afterEach(() => {
   resetStores();
   vi.restoreAllMocks();
 });
 
-describe("W12 keyboard, mobile, and accessibility verification", () => {
+describe("Desktop keyboard and accessibility verification", () => {
+  it("names the alternate identifier when a confirmation has no MRN", () => {
+    renderWithProviders(<PatientIdentity variant="confirmation"
+      patient={{ id: 7, first_name: "Wren", last_name: "Ashdown", mrn: null, date_of_birth: null }} />);
+    expect(screen.getByText("Wren Ashdown")).toBeVisible();
+    expect(screen.getByText("MRN unavailable · Aurora ID 7")).toBeVisible();
+    expect(screen.getByText("DOB unavailable")).toBeVisible();
+  });
+
   it("ChangePasswordModal traps Tab focus, auto-focuses current password, announces validation errors, and passes axe", async () => {
     const { container } = renderWithProviders(
       <div>
@@ -180,9 +189,12 @@ describe("W12 keyboard, mobile, and accessibility verification", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("Header toggles mobile navigation drawer and opens CommandPalette with axe passing", async () => {
+  it("keeps the desktop rail operable when collapsed and returns focus when search closes", async () => {
     let unreadLoaded = false;
     server.use(
+      http.get("/api/workspace/overview", () => HttpResponse.json({
+        data: { counts: { upcoming_sessions: 4, needs_my_vote: 3, new_alerts: 0, open_odysseys: 0 } },
+      })),
       http.get("/api/commons/notifications/unread-count", () => {
         unreadLoaded = true;
         return HttpResponse.json({ success: true, data: { count: 0 } });
@@ -202,21 +214,31 @@ describe("W12 keyboard, mobile, and accessibility verification", () => {
     await waitFor(() => expect(unreadLoaded).toBe(true));
 
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    const mobileToggle = screen.getByRole("button", { name: /open navigation menu/i });
-    mobileToggle.focus();
-    fireEvent.click(mobileToggle);
-    expect(nav).toHaveAttribute("data-open", "true");
-    expect(nav).toContainElement(document.activeElement as HTMLElement);
+    const toggle = screen.getByRole("button", { name: "Collapse navigation" });
+    toggle.focus();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAccessibleName("Expand navigation");
+    expect(toggle).toHaveFocus();
+    const sessions = screen.getByRole("link", { name: /^Sessions/ });
+    expect(nav).toContainElement(sessions);
+    await waitFor(() => expect(sessions).toHaveAccessibleName("Sessions 4 upcoming"));
+    expect(screen.getByRole("link", { name: /^Decisions/ })).toHaveAccessibleName("Decisions 3 waiting for your vote");
+    expect(localStorage.getItem("aurora-nav-collapsed")).toBe("true");
     expect(await axe(baseElement)).toHaveNoViolations();
 
-    fireEvent.keyDown(document, { key: "Escape" });
-    await waitFor(() => expect(nav).toHaveAttribute("data-open", "false"));
-    expect(mobileToggle).toHaveFocus();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAccessibleName("Collapse navigation");
+    expect(localStorage.getItem("aurora-nav-collapsed")).toBe("false");
 
-    // Open CommandPalette via search trigger and verify accessible dialog
-    fireEvent.click(screen.getByRole("button", { name: /^search/i }));
+    const search = screen.getByRole("button", { name: /^search/i });
+    search.focus();
+    fireEvent.click(search);
     expect(screen.getByRole("dialog", { name: /command palette/i })).toBeInTheDocument();
     expect(screen.getByRole("listbox")).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: /search patients/i })).toHaveFocus();
     expect(await axe(baseElement)).toHaveNoViolations();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(search).toHaveFocus();
   });
 });

@@ -12,7 +12,8 @@ import { ChannelChat } from "./ChannelChat";
 import { ActivityFeed } from "./rightpanel/ActivityFeed";
 import { RightPanel, type DetailsTab } from "./rightpanel/RightPanel";
 import { ChannelList } from "./sidebar/ChannelList";
-import { NotificationBell } from "./sidebar/NotificationBell";
+import { Drawer } from "@/components/ui/Drawer";
+import { useElementWidth } from "@/hooks/useElementWidth";
 import { OnlineUsers } from "./sidebar/OnlineUsers";
 import { WikiPage } from "./wiki/WikiPage";
 
@@ -26,9 +27,6 @@ type View = keyof typeof VIEWS;
 const VIEW_KEYS = Object.keys(VIEWS) as View[];
 const DEFAULT_CHANNEL = "general";
 const ASK_ABBY = "ask-abby";
-/** Wide enough for the channel details beside the conversation. */
-const DETAILS_QUERY = "(min-width: 1181px)";
-
 export function CommonsLayout() {
   const { slug = DEFAULT_CHANNEL } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
@@ -44,7 +42,11 @@ export function CommonsLayout() {
   const onlineUsers = usePresence();
   const [tab, setTab] = useState<DetailsTab>("members");
   const [sideOpen, setSideOpen] = useState(false);
-  const [detailsOpen, setDetailsOpen] = useState(() => window.matchMedia?.(DETAILS_QUERY).matches ?? false);
+  const { ref, width } = useElementWidth(900);
+  const narrow = width < 650;
+  const dockDetails = width >= 970;
+  const [showDetails, setDetailsOpen] = useState<boolean | null>(null);
+  const detailsOpen = showDetails ?? dockDetails;
   useChannelSubscription(channel?.id, channelSlug);
 
   const currentMember = members.find((member) => member.user_id === user?.id);
@@ -58,28 +60,32 @@ export function CommonsLayout() {
     setDetailsOpen(true);
   }
 
+  const navigation = (
+    <nav className="commons-side-scroll" aria-label="Commons" onClick={(event) => (event.target as HTMLElement).closest(".commons-item") && setSideOpen(false)}>
+      <SideLink icon={AbbyIcon} label="Ask Abby" active={isAskAbby} onClick={() => navigate(`/commons/${ASK_ABBY}`)} />
+      {VIEW_KEYS.map((key) => (
+        <SideLink key={key} icon={VIEWS[key].icon} label={VIEWS[key].label} active={view === key} onClick={() => navigate(`/commons/${DEFAULT_CHANNEL}?view=${key}`)} />
+      ))}
+      {isLoading ? <div className="skeleton skeleton-card" /> : <ChannelList channels={channels} activeSlug={inChannel ? slug : null} />}
+      <OnlineUsers users={onlineUsers} />
+    </nav>
+  );
+
   return (
-    <div className="layout-full-bleed commons">
-      <div className="commons-side" data-open={sideOpen}>
-        <div className="commons-side-head">
-          <h1>Commons</h1>
-          <NotificationBell />
+    <div ref={ref} className="layout-full-bleed commons" data-compact={narrow}>
+      {narrow ? (
+        <Drawer open={sideOpen} title="Commons" onClose={() => setSideOpen(false)}>{navigation}</Drawer>
+      ) : (
+        <div className="commons-side neo-surface">
+          <div className="commons-side-head"><h1>Commons</h1></div>
+          {navigation}
         </div>
-        <nav className="commons-side-scroll" aria-label="Commons" onClick={(event) => (event.target as HTMLElement).closest(".commons-item") && setSideOpen(false)}>
-          <SideLink icon={AbbyIcon} label="Ask Abby" active={isAskAbby} onClick={() => navigate(`/commons/${ASK_ABBY}`)} />
-          {VIEW_KEYS.map((key) => (
-            <SideLink key={key} icon={VIEWS[key].icon} label={VIEWS[key].label} active={view === key} onClick={() => navigate(`/commons/${DEFAULT_CHANNEL}?view=${key}`)} />
-          ))}
-          {isLoading ? <div className="skeleton skeleton-card" /> : <ChannelList channels={channels} activeSlug={inChannel ? slug : null} />}
-          <OnlineUsers users={onlineUsers} />
-        </nav>
-      </div>
-      <div className="commons-scrim" aria-hidden="true" onClick={() => setSideOpen(false)} />
-      <section className="commons-main" aria-label={title}>
+      )}
+      <section className="commons-main neo-surface" aria-label={title}>
         <div className="commons-head">
-          <button type="button" className="btn btn-ghost btn-icon btn-sm commons-menu-btn" aria-label="Show channels" onClick={() => setSideOpen(true)}><Menu size={18} aria-hidden="true" /></button>
-          <h2>{title}</h2>
-          {note && <p>{note}</p>}
+          {narrow && <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Show channels" onClick={() => setSideOpen(true)}><Menu size={18} aria-hidden="true" /></button>}
+          <h2 title={title}>{title}</h2>
+          {note && <p title={note}>{note}</p>}
           {inChannel && (
             <div className="commons-head-actions">
               <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Search this channel" title="Search this channel" onClick={() => openDetails("search")}><Search size={16} aria-hidden="true" /></button>
@@ -94,7 +100,7 @@ export function CommonsLayout() {
         {inChannel && <ChannelChat key={slug} slug={slug} channel={channel} members={members} currentMember={currentMember} currentUserId={user?.id ?? 0} />}
       </section>
       {inChannel && detailsOpen && channel && (
-        <RightPanel channel={channel} activeTab={tab} onTabChange={setTab} onClose={() => setDetailsOpen(false)} members={members} currentMember={currentMember} onlineUsers={onlineUsers} />
+        <RightPanel key={channel.id} overlay={!dockDetails} channel={channel} activeTab={tab} onTabChange={setTab} onClose={() => setDetailsOpen(false)} members={members} currentMember={currentMember} onlineUsers={onlineUsers} />
       )}
     </div>
   );

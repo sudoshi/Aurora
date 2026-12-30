@@ -13,11 +13,11 @@ Navigation and search let clinicians move directly between patient records, case
 
 ## Using it
 
-1. Use the permanent left sidebar to open any destination grouped under `Work`, `Case review`, `Evidence`, `Reference`, or `Administration`.
-2. Check numeric badges beside `Sessions`, `Decisions`, `Reanalysis alerts`, and `Rare disease` to see open workload counts.
-3. Open `Settings` from the sidebar footer to manage `Profile`, `Account & Security`, `Appearance` (`Night` or `Day`), `Abby` (`Clinical interests`, `Expertise`, `Length of answers`, `Reset profile`), and `Notifications`.
-4. Press `Ctrl+K` (or click the header search bar) to open the command palette (`Find a patient, case, session, page or method`), type at least 2 characters to search live `Records`, navigation destinations, `Handbook` pages, and `Actions` (`Switch between Night and Day`, `Ask Abby` / `Ctrl+Shift+A`).
-5. Use arrow keys and `Enter` (or click) to jump straight to the selected patient record, case, session, page, or handbook method.
+1. Use the top bar to return to `Today`, `Patients` or `Cases`. Use the left navigation for the full list of destinations available to your account. `Collapse navigation` makes more room for the record. Use `Expand navigation` to restore the labels. The browser remembers this choice.
+2. Check the counts beside `Sessions`, `Decisions`, `Reanalysis alerts` and `Rare disease`. At the bottom of the workspace, check the update status. If live updates pause, reopen the record and check for recent changes before acting.
+3. Use `Settings` at the bottom of the left navigation to manage your profile, account security, appearance, Abby and notifications. The top bar also has a theme switch, the notifications bell and `Ask Abby` (`Ctrl+Shift+A`).
+4. Select `Search` or press `Ctrl+K` (`Command+K` on Mac). Enter at least two characters for live patient, case and session results. You can also find destinations, handbook pages and actions such as `Ask Abby`.
+5. Use the arrow keys to move between matches. Check the result type, name and Aurora ID before pressing `Enter`. The palette accepts a medical record number (MRN) as a search term but keeps it out of the results. Verify the MRN in the record header before acting. Press `Escape` to cancel a search. If the records search fails, use `Retry`.
 
 ## Data
 

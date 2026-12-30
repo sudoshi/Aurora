@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { patientLabel } from "@/lib/patientLabel";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { useStagedVariants } from "../hooks/useGenomics";
@@ -28,17 +29,17 @@ export function StagedVariantTable({ uploadId }: { uploadId: number }) {
       <div className="panel panel-flush">
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Variants waiting for import">
           <table className="data-table">
-            <thead><tr><th>Variant</th><th>Position</th><th>Sample</th><th>Match</th></tr></thead>
+            <thead><tr><th scope="col">Variant</th><th scope="col">Position</th><th scope="col">Sample</th><th scope="col">Match</th></tr></thead>
             <tbody>
               {isLoading && <tr><td colSpan={4}><div className="skeleton skeleton-text" /></td></tr>}
               {data?.data.length === 0 && <tr><td colSpan={4} className="table-empty">No variant is in this state.</td></tr>}
               {data?.data.map((row) => (
                 <tr key={row.id}>
                   <td className="strong">{[row.gene_symbol, row.variant].filter(Boolean).join(" ") || "Gene not named"}</td>
-                  <td className="mono nowrap">{row.chromosome}:{row.position} {row.reference_allele}&gt;{row.alternate_allele}</td>
+                  <td className="mono variant-cell">{row.chromosome}:{row.position} {row.reference_allele}&gt;{row.alternate_allele}</td>
                   <td>{row.sample_id ?? "None"}</td>
                   <td>
-                    <span className="meta-line"><StateBadge value={row.mapping_status} />{row.patient && [row.patient.first_name, row.patient.last_name].filter(Boolean).join(" ")}</span>
+                    <span className="meta-line"><StateBadge value={row.mapping_status} />{row.patient && patientLabel(row.patient)}</span>
                     {row.mapping_message && <span className="row-meta">{row.mapping_message}</span>}
                   </td>
                 </tr>

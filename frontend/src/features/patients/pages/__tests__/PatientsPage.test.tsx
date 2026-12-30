@@ -87,9 +87,15 @@ describe("PatientsPage", () => {
   });
 
   it("lists recent patients until a filter is set, and forgets them on request", async () => {
-    useProfileStore.setState({ recentProfiles: [{ patientId: 9, name: "Quill, Ines", viewedAt: 1 } as never] });
+    useProfileStore.setState({ recentProfiles: [
+      { patientId: 9, name: "Quill, Ines", mrn: "OLD-9", viewedAt: 2 },
+      { patientId: 2, name: "Outdated name", mrn: "OLD-2", viewedAt: 1 },
+    ] });
     open();
-    expect(await screen.findByRole("link", { name: "Quill, Ines" })).toHaveAttribute("href", "/profiles/9");
+    expect(await screen.findByRole("link", { name: "Wren Ashdown · MRN SYN-2" })).toHaveAttribute("href", "/profiles/2");
+    expect(screen.getByRole("link", { name: "Aurora ID 9" })).toHaveAttribute("href", "/profiles/9");
+    expect(screen.queryByText(/Quill, Ines|Outdated name|OLD-/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ashdown, Wren" })).toHaveAccessibleDescription("MRN SYN-2");
     await userEvent.type(screen.getByLabelText("Search patients"), "a");
     expect(screen.queryByRole("navigation", { name: "Recently viewed" })).not.toBeInTheDocument();
     await userEvent.clear(screen.getByLabelText("Search patients"));

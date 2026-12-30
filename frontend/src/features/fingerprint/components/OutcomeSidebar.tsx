@@ -26,7 +26,7 @@ export function OutcomeSidebar({ results }: { results: SimilarPatientResult[] })
       {rated.length === 0 ? <p className="section-note">No clinician-assessed outcomes are recorded among these similar records yet.</p> : (
         <>
           <p className="section-note" style={{ marginBottom: 10 }}>{rated.length} of {plural(results.length, "record")} assessed by a clinician.</p>
-          <div className="outcome-bar" aria-hidden="true">{tiers.map((t) => <span key={t.value} className={`outcome-${t.value}`} style={{ flexGrow: t.count }} title={`${t.label}: ${t.count}`} />)}</div>
+          <div className="outcome-bar outcome-track" aria-hidden="true">{tiers.map((t) => <span key={t.value} className={`outcome-${t.value}`} style={{ flexGrow: t.count }} title={`${t.label}: ${t.count}`} />)}</div>
           <table className="ranked" style={{ marginTop: 10 }}>
             <thead><tr><th scope="col">Outcome</th><th scope="col" className="num">Records</th></tr></thead>
             <tbody>{tiers.map((t) => <tr key={t.value}><th scope="row"><span className={`outcome-key outcome-${t.value}`}>{t.label}</span></th><td className="num">{t.count}</td></tr>)}</tbody>

@@ -75,15 +75,15 @@ export const navGroups: NavGroup[] = [
       { path: "/admin/roles", label: "Roles and permissions", icon: ShieldCheck, superAdminOnly: true, hint: "Permission matrix" },
       { path: "/admin/user-audit", label: "Audit log", icon: ScrollText, hint: "Who did what, and when" },
       { path: "/admin/auth-providers", label: "Sign-in providers", icon: KeyRound, superAdminOnly: true, hint: "Single sign-on configuration", keywords: "authentication oidc sso" },
-      { path: "/admin/ai-providers", label: "AI providers", icon: Sparkles, hint: "Model endpoints and limits" },
+      { path: "/admin/ai-providers", label: "AI providers", icon: Sparkles, superAdminOnly: true, hint: "Model endpoints and limits" },
       { path: "/admin/system-health", label: "System health", icon: Activity, hint: "Service status" },
     ],
   },
 ];
 
 export const settingsItem: NavItem = {
-  path: "/settings", label: "Settings", icon: Settings, hint: "Profile, password, notifications and similarity weights",
-  keywords: "preferences account security fusion weights",
+  path: "/settings", label: "Settings", icon: Settings, hint: "Profile, password, appearance and notifications",
+  keywords: "preferences account security theme",
 };
 
 function under(pathname: string, prefix: string): boolean {

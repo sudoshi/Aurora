@@ -31,7 +31,8 @@ export function InlineActionMenu({ recordRef, domain, patientId, label }: Inline
       setPosition(null);
     };
     const keys = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" || event.key === "Tab") {
+        if (event.key === "Escape") event.preventDefault();
         setPosition(null);
         button.current?.focus();
       }
@@ -57,6 +58,8 @@ export function InlineActionMenu({ recordRef, domain, patientId, label }: Inline
     setPosition({ top: Math.min(box.bottom + 4, window.innerHeight - 130), left: Math.max(8, box.right - MENU_WIDTH) });
   };
   const choose = (action: () => void) => {
+    // A menu item disappears on selection. Return a dialog to its row instead.
+    button.current?.focus({ preventScroll: true });
     setPosition(null);
     action();
   };

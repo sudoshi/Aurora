@@ -6,9 +6,10 @@ import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { useRoster } from "@/features/workspace/api";
 import apiClient from "@/lib/api-client";
 import { humanize } from "@/lib/dates";
+import { patientIdentifier, patientName } from "@/lib/patientLabel";
 import { BarList } from "../components/BarList";
 import { Call } from "../components/Call";
-import { usePatientNames } from "../hooks/usePatientNames";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { formatFraction, formatLocus } from "../utils/variantClassification";
 
 interface BoardVariant {
@@ -43,6 +44,10 @@ function useBoard(patientId: number | null) {
   return useQuery({
     queryKey: ["genomics", "tumor-board", patientId],
     queryFn: async () => (await apiClient.get<{ data: Board }>(`/genomics/tumor-board/${patientId}`)).data.data,
+    select: (board) => {
+      if (board.person_id !== patientId) throw new Error("The panel does not match the selected patient.");
+      return board;
+    },
     enabled: patientId !== null,
   });
 }
@@ -59,7 +64,7 @@ function PatientPicks({ onPick }: { onPick: (id: number) => void }) {
           {patients.map((p) => (
             <li key={p.id}>
               <button type="button" className="row" onClick={() => onPick(p.id)}>
-                <span className="row-main"><span className="row-title">{p.first_name} {p.last_name}</span><span className="row-meta">{p.primary_condition ?? p.mrn}</span></span>
+                <span className="row-main"><span className="row-title">{patientName(p)}</span><span className="row-meta">{patientIdentifier(p)}{p.primary_condition && ` · ${p.primary_condition}`}</span></span>
                 <span className="num">{p.counts.genomic} {p.counts.genomic === 1 ? "variant" : "variants"}</span>
               </button>
             </li>
@@ -71,7 +76,7 @@ function PatientPicks({ onPick }: { onPick: (id: number) => void }) {
 }
 
 function Evidence({ board }: { board: Board }) {
-  const nameOf = usePatientNames();
+  const nameOf = usePatientLabels();
   return (
     <>
       <section className="panel">
@@ -99,7 +104,7 @@ function Evidence({ board }: { board: Board }) {
                   <td className="mono variant-cell">{v.variant ?? v.hgvs_p ?? v.hgvs_c ?? formatLocus({ ...v, reference_allele: null, alternate_allele: null })}</td>
                   <td>{v.variant_type ?? "Not recorded"}</td>
                   <td>{v.variant_class?.includes("_") ? humanize(v.variant_class) : v.variant_class ?? "Not recorded"}</td>
-                  <td className="right">{formatFraction(v.allele_frequency)}</td>
+                  <td className="right num">{formatFraction(v.allele_frequency)}</td>
                   <td><Call value={v.clinical_significance ?? v.clinvar_significance} /></td>
                 </tr>
               ))}

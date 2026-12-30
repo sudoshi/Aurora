@@ -43,7 +43,7 @@ export function SimilarityPage() {
         {canView && <div className="page-actions"><button type="button" className="btn btn-secondary" disabled={!canEncodeMany} title={canEncodeMany ? undefined : "Your account cannot encode several patients at once."} onClick={() => setEncoding(true)}>Encode patients</button></div>}
       </header>
       {canView && <Coverage />}
-      <div className="toolbar">
+      <div className="toolbar filter-bar neo-surface">
         <PatientSelect label="Patient" empty="Choose a patient" value={patient} onChange={(id) => go(id, method)} />
         {patient && (
           <div className="segmented" role="group" aria-label="Method">

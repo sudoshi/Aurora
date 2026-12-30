@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
+import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { renderWithProviders, resetStores } from "@/test/utils";
 import type { ExampleScan, ImagingStudy } from "../../types";
@@ -18,12 +19,18 @@ afterEach(() => resetStores());
 describe("StudyImages", () => {
   it("opens an example scan by its own identifier, says whose it is not, and credits the source", async () => {
     connect();
-    renderWithProviders(<StudyImages study={study({ example_scan: scan })} />);
+    const { container } = renderWithProviders(<StudyImages study={study({ example_scan: scan })} />);
 
     expect(screen.getByRole("note")).toHaveTextContent(/Example scan from a different person\. Brain MRI of a person with breast cancer\. It does not show this patient's findings/);
     expect(screen.getByRole("link", { name: /CMB-BRCA/ })).toHaveAttribute("href", scan.source_url);
     expect(screen.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", scan.license_url);
-    expect(await screen.findByTitle("OHIF DICOM Viewer")).toHaveAttribute("src", "/ohif/viewer?StudyInstanceUIDs=1.3.6.1.4.1.9");
+    const frame = await screen.findByTitle("OHIF DICOM Viewer");
+    expect(frame).toHaveAttribute("src", "/ohif/viewer?StudyInstanceUIDs=1.3.6.1.4.1.9");
+    // Viewer chrome stays outside the neutral diagnostic pixel stage
+    expect(screen.getByText("Example scan · Different person")).toBeInTheDocument();
+    expect(frame.closest(".viewer-stage")).not.toBeNull();
+    expect(frame.closest(".viewer-stage")?.querySelector(".viewer-tools")).toBeNull();
+    expect((await axe(container, { iframes: false })).violations).toEqual([]);
   });
 
   it("never offers to save a measurement drawn on an example scan", async () => {

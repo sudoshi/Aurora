@@ -1,7 +1,8 @@
 import { AbbyAvatar } from "@/components/ui/AbbyAvatar";
 import { OutsideModelNotice } from "@/components/ui/OutsideModelNotice";
 import { useMemo } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { PatientIdentity } from "@/components/ui/PatientIdentity";
+import { useSearchParams } from "react-router-dom";
 import { PatientAutocomplete } from "@/components/ui/PatientAutocomplete";
 import { TabBar, TabPanel } from "@/components/ui/Tabs";
 import { ageAt } from "@/lib/dates";
@@ -35,7 +36,8 @@ const TOOLS = [
 
 export default function CopilotPage() {
   const [params, setParams] = useSearchParams();
-  const patientId = Number(params.get("patient")) || null;
+  const id = params.get("patient");
+  const patientId = id && /^\d+$/.test(id) && Number.isSafeInteger(Number(id)) && Number(id) > 0 ? Number(id) : null;
   const tab = TABS.find(({ id }) => id === params.get("tab"))?.id ?? "trials";
   const { data: profile, isError } = usePatientProfile(patientId, COPILOT_PROFILE_SECTIONS);
 
@@ -66,30 +68,30 @@ export default function CopilotPage() {
       </header>
       <p role="note" aria-label="Research use only" className="notice notice-warning">Research use only. Check every trial, guideline, interaction, score and diagnosis against its primary source.</p>
       <OutsideModelNotice />
-      <div className="toolbar">
-        <PatientAutocomplete id="copilot-patient-search" ariaLabel="Search patient by name, MRN, or ID" placeholder="Search patient by name, MRN, or ID" submitLabel="Load Patient" onSelect={(id) => update({ patient: String(id) })} />
+      <div className="toolbar panel copilot-picker">
+        <label htmlFor="copilot-patient-search" className="form-label">Patient</label>
+        <PatientAutocomplete clearOnSelect id="copilot-patient-search" ariaLabel="Search patient by name, MRN, or ID" placeholder="Search patient by name, MRN, or ID" submitLabel="Load Patient" onSelect={(id) => update({ patient: String(id) })} />
       </div>
+      {id !== null && !patientId && <p role="alert" className="notice notice-critical">Invalid patient ID. Select a patient to continue.</p>}
+      {patientId && !isError && !profile && <p role="status" className="panel-empty">Loading patient record…</p>}
       {patientId && isError && <p role="alert" className="notice notice-critical">Patient {patientId} could not be loaded. Check the ID, or search by name or MRN.</p>}
       {!patientId && (
-        <section>
+        <section className="panel">
           <div className="section-head"><h2 className="section-title">Select a patient to begin</h2></div>
-          <dl className="definition">{TOOLS.map(({ name, text }) => <div key={name} style={{ display: "contents" }}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+          <dl className="copilot-tools">{TOOLS.map(({ name, text }) => <div className="neo-well" key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
         </section>
       )}
-      {patientId && !isError && (
+      {patientId && !isError && profile && context && (
         <>
-          {profile && context && (
-            <div className="section-head" style={{ marginBottom: 0 }}>
-              <h2 className="section-title"><Link className="link" to={`/profiles/${patientId}`}>{profile.patient.first_name} {profile.patient.last_name}</Link></h2>
+          <PatientIdentity variant="case" patient={profile.patient}>
               <span className="section-note">
                 {[context.age !== undefined && `${context.age} years`, context.sex, `${context.conditions.length} conditions`, `${context.medications.length} medications`].filter(Boolean).join(", ")}
               </span>
-            </div>
-          )}
-          <TabBar tabs={TABS} activeTab={tab} onTabChange={(id) => update({ tab: id }, true)} />
+          </PatientIdentity>
+          <TabBar label="Copilot tools" tabs={TABS} activeTab={tab} onTabChange={(id) => update({ tab: id }, true)} />
           <TabPanel key={`trials-${patientId}`} id="trials" active={tab === "trials"}><TrialMatchResults patientContext={context} /></TabPanel>
           <TabPanel key={`guidelines-${patientId}`} id="guidelines" active={tab === "guidelines"}><GuidelineConcordance patientContext={context} /></TabPanel>
-          <TabPanel key={`drugs-${patientId}`} id="drugs" active={tab === "drugs"}><DrugInteractionPanel currentMedications={context?.medications ?? []} /></TabPanel>
+          <TabPanel key={`drugs-${patientId}`} id="drugs" active={tab === "drugs"}><DrugInteractionPanel currentMedications={context.medications} /></TabPanel>
           <TabPanel key={`genomics-${patientId}`} id="genomics" active={tab === "genomics"}><VariantPanel /></TabPanel>
           <TabPanel key={`prognosis-${patientId}`} id="prognosis" active={tab === "prognosis"}><PrognosisPanel patientContext={context} /></TabPanel>
           <TabPanel key={`rare-disease-${patientId}`} id="rare-disease" active={tab === "rare-disease"}><RareDiseasePanel patientContext={context} /></TabPanel>

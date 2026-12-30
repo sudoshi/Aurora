@@ -29,7 +29,13 @@ export function usePatientProfile(
   return useQuery({
     queryKey: ["patient-profile", patientId, sectionsKey, eventLimitKey, recordsOnlyKey],
     queryFn: () => fetchPatientProfile(patientId!, sections, options),
-    enabled: patientId != null && patientId > 0,
+    // An inconsistent response must never supply a header, recent-patient
+    // entry, chart, export or assistant context for the requested record.
+    select: (profile) => {
+      if (profile.patient?.id !== patientId) throw new Error("The patient record does not match the requested ID.");
+      return profile;
+    },
+    enabled: patientId != null && Number.isSafeInteger(patientId) && patientId > 0,
   });
 }
 

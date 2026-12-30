@@ -20,6 +20,20 @@ afterEach(() => {
 });
 
 describe("OdysseyDetailPage error handling for add, transition, and export", () => {
+  it("withholds the import and clinical workspace when the linked record is inconsistent", async () => {
+    server.use(http.get("/api/odysseys/12", () => HttpResponse.json({
+      success: true,
+      data: { odyssey: { id: 12, patient_id: 5, patient: { id: 6 }, title: "Another record" }, allowed_transitions: [] },
+    })));
+    renderWithProviders(
+      <Routes><Route path="/odysseys/:id" element={<OdysseyDetailPage />} /></Routes>,
+      { initialRoute: "/odysseys/12" },
+    );
+    expect(await screen.findByText("Could not load this odyssey.")).toBeVisible();
+    expect(screen.queryByText("Another record")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Import Phenopacket" })).not.toBeInTheDocument();
+  });
+
   it("surfaces accessible alerts when phenotype add, status transition, and phenopacket export fail", async () => {
     server.use(
       http.get("/api/odysseys/12", () =>

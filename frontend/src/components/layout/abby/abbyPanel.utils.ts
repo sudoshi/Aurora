@@ -2,9 +2,9 @@ import type { ConversationSummary } from "@/stores/abbyStore";
 
 export const CONTEXT_SUGGESTIONS: Record<string, string[]> = {
   patient_profile: [
-    "Summarize this patient's clinical history",
-    "What are the key risk factors for this patient?",
-    "Help me identify potential drug interactions",
+    "How do I review the patient timeline?",
+    "How can I compare laboratory results over time?",
+    "How do I flag an entry for the case team?",
   ],
   patient_profiles: [
     "How do I search for patients by diagnosis?",
@@ -16,7 +16,7 @@ export const CONTEXT_SUGGESTIONS: Record<string, string[]> = {
     "Which fields are required for a new clinical case?",
   ],
   case_detail: [
-    "Summarize the key clinical question for this case",
+    "What makes a clinical question clear for board review?",
     "What evidence should we review before recording a decision?",
   ],
   sessions: [

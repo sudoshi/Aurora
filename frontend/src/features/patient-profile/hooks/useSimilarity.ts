@@ -5,6 +5,10 @@ export function useSimilarPatients(patientId: number | null, topK = 10) {
   return useQuery({
     queryKey: ["similar-patients", patientId, topK],
     queryFn: () => searchSimilarPatients(patientId!, topK),
+    select: (response) => {
+      if (response.query_patient_id !== patientId) throw new Error("The matches belong to another record.");
+      return response;
+    },
     enabled: patientId != null,
     staleTime: 5 * 60_000,
   });

@@ -166,7 +166,8 @@ describe("VITE_SYNTHETIC_BETA opt-in behavior", () => {
     const { unmount } = renderWithProviders(
       <UserModal user={null} roles={roles} onClose={vi.fn()} />,
     );
-    const note = screen.getByRole("note");
+    expect(screen.getByRole("note", { name: "Synthetic beta environment notice" })).toBeVisible();
+    const note = screen.getByRole("note", { name: "" });
     expect(note).toHaveTextContent(/synthetic beta cannot send email/i);
     expect(note).toHaveTextContent(/operator assigns the initial password/i);
     expect(note).toHaveTextContent(/must change this password on first login/i);
@@ -177,6 +178,7 @@ describe("VITE_SYNTHETIC_BETA opt-in behavior", () => {
       <UserModal user={null} roles={roles} onClose={vi.fn()} />,
     );
     expect(screen.queryByText(/synthetic beta cannot send email/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("note", { name: "Synthetic beta environment notice" })).not.toBeInTheDocument();
   });
 
   it("renders read-only AuthProvidersPage and AiProvidersPage with offline notices and disabled controls in synthetic beta", async () => {

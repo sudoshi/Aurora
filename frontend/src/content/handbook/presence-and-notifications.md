@@ -16,7 +16,7 @@ Real-time presence and notifications let clinicians see which teammates are curr
 
 1. Open `Commons` from the left sidebar under `Work`.
 2. View currently connected teammates in the `Online` list at the bottom of the Commons sidebar.
-3. Click the notifications bell at the top of the Commons sidebar to inspect unread counts and notifications (thread replies, mentions, direct messages, channel messages, and review requests or resolutions), or mark notifications as read.
+3. Select the bell in the workspace top bar from any page. Review unread thread replies, mentions, direct messages, channel updates and review requests or resolutions. Mark notifications as read after reviewing them.
 4. Open a channel's `Settings` tab in channel details to save a per-channel preference (`Every message`, `Only when I am mentioned`, or `Nothing`).
 5. Open `Settings` from the left sidebar and switch to `Notifications` to toggle `Email notifications`, `SMS notifications`, event categories under `Tell me about`, and daily digest timing, then click `Save preferences` (saved only; external email and SMS delivery are off in beta).
 

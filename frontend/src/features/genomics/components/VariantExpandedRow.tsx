@@ -17,6 +17,7 @@ export function VariantExpandedRow({ variant, interactions }: VariantExpandedRow
   const alteration = formatVariantAlteration(variant);
   const associated = interactions.filter((i) => i.gene.toUpperCase() === gene.toUpperCase());
   const facts: [string, string | null | undefined][] = [
+    ["Sample", variant.sample_id ?? "Not recorded"],
     ["Position", formatLocus(variant)],
     ["Genome build", variant.genome_build ?? "Not recorded"],
     ["Zygosity", humanize(variant.zygosity)],
@@ -31,12 +32,12 @@ export function VariantExpandedRow({ variant, interactions }: VariantExpandedRow
 
   return (
     <div className="variant-detail">
-      <section aria-label={`ACMG classification of ${gene} ${alteration}`}>
+      <section className="panel" aria-label={`ACMG classification of ${gene} ${alteration}`}>
         <h4 className="subhead">ACMG classification</h4>
         <VariantClassificationPanel genomicVariantId={variant.id} proteinChange={proteinChangeOf(variant)} />
       </section>
       <div className="stack">
-        <section>
+        <section className="panel">
           <div className="flex items-start justify-between gap-3">
             <h4 className="subhead">Variant record</h4>
             {variant.person_id != null && <InlineActionMenu recordRef={`genomic:${variant.id}`} domain="genomic" patientId={variant.person_id} label={`${gene} ${alteration}`} />}
@@ -46,13 +47,13 @@ export function VariantExpandedRow({ variant, interactions }: VariantExpandedRow
           </dl>
         </section>
         {associated.length > 0 && (
-          <section>
+          <section className="panel">
             <h4 className="subhead">Drugs associated with {gene}</h4>
             <DrugAssociationList interactions={associated} />
           </section>
         )}
         <CanonicalIdentifiers variantId={variant.id} />
-        <section>
+        <section className="panel">
           <h4 className="subhead">Interpretation</h4>
           <VariantInterpretation variant={variant} />
         </section>

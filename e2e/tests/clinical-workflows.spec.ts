@@ -8,7 +8,7 @@ test.describe("Synthetic case search and genomic analysis", () => {
     await expect(page.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await page.keyboard.press("Control+k");
     const picker = page.getByRole("dialog", { name: "Command palette" });
-    const input = picker.getByRole("textbox");
+    const input = picker.getByRole("combobox", { name: /search patients/i });
     await expect(input).toBeFocused();
     const results = page.waitForResponse(res => new URL(res.url()).pathname === "/api/search");
     await input.fill("DEMO-");
@@ -17,10 +17,13 @@ test.describe("Synthetic case search and genomic analysis", () => {
     const { data } = await response.json();
     expect(data.results[0].type).toBe("patient");
     await expect(picker.getByRole("option").first()).toContainText(data.results[0].title);
+    await expect(picker.getByRole("option").first()).toContainText(`ID ${data.results[0].id}`);
+    await expect(picker.getByRole("option").first()).not.toContainText("DEMO-");
     await input.press("Enter");
     await expect(picker).toBeHidden();
     await expect(page).toHaveURL(new URL(data.results[0].url, page.url()).href);
     await expect(page.locator("main")).toContainText(/timeline/i);
+    await expect(page.locator("main .patient-mrn")).toContainText("DEMO-");
   });
 
   test("keyboard navigation loads all three aggregate views from the API", async ({ page }) => {

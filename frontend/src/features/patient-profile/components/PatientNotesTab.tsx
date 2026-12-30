@@ -38,7 +38,7 @@ export function PatientNotesTab({ patientId }: { patientId: number }) {
         <div className="section-head"><h2 className="section-title">{note.title || humanize(note.note_type)}</h2>
           <span className="section-action"><InlineActionMenu recordRef={`general:${note.id}`} domain="general" patientId={patientId} label={note.title ?? "this note"} /></span></div>
         <p className="row-meta">{[humanize(note.note_type), formatDate(note.authored_at), note.author].filter(Boolean).join(", ")}</p>
-        <div className="note-text">{note.content}</div>
+        <div className="note-text neo-well">{note.content}</div>
       </article>
     </div>
   );

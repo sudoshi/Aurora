@@ -62,8 +62,15 @@ describe("App", () => {
     errors.mockRestore();
   }, 20_000);
 
-  it("keeps sign-in methods from an ordinary administrator", async () => {
-    open("/admin/auth-providers", ["admin"]);
+  it.each(["/admin/auth-providers", "/admin/ai-providers", "/admin/roles"])("keeps %s out of an ordinary administrator's navigation and direct links", async (path) => {
+    open(path, ["admin"]);
+    await waitFor(() => expect(window.location.pathname).toBe("/"));
+    expect(document.querySelector(`.nav-item[href="${path}"]`)).toBeNull();
+    expect(document.querySelector('.nav-item[href="/admin/users"]')).toBeTruthy();
+  });
+
+  it("redirects an administrative deep link for a clinician", async () => {
+    open("/admin/users", ["clinician"]);
     await waitFor(() => expect(window.location.pathname).toBe("/"));
   });
 

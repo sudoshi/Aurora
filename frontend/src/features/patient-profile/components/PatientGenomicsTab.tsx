@@ -192,7 +192,7 @@ export default function PatientGenomicsTab({ patientId }: PatientGenomicsTabProp
       {studies.length > 0 && (
         <section>
           <div className="section-head"><h3 className="section-title">Imaging to read beside the variants</h3></div>
-          <ul className="rows">
+          <ul className="rows panel panel-flush">
             {(allStudies ? studies : studies.slice(0, FIRST_STUDIES)).map((s) => (
               <li key={s.id}>
                 <Link className="row" to={`/imaging/studies/${s.id}`}>

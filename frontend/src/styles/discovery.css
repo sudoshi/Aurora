@@ -1,0 +1,41 @@
+/* Rare disease, Matchmaker Exchange and patient similarity. */
+
+/* Odyssey */
+.referral { padding: 11px 14px; }
+.referral .prose { margin: 2px 0 0; color: var(--text-primary); }
+/* Wraps beside a docked panel or at high zoom, so no stage is out of sight. */
+.odyssey-stages.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); row-gap: 12px; overflow: visible; }
+.odyssey-stages.stages li::after { background: var(--bg-well); box-shadow: var(--neo-inset); }
+.odyssey-stages.stages li.is-visited::after { background: var(--border-hover); box-shadow: none; }
+.odyssey-stages.stages li[aria-current]::after { background: var(--primary); box-shadow: 0 0 0 3px var(--sig-info-soft); }
+
+/* Looked for and not present: quieter than a present finding, but not struck
+   through, which would read as a retracted entry. */
+.phenotype.is-excluded .row-title { color: var(--text-secondary); }
+.phenotype.is-excluded .badge { border-style: dashed; }
+
+.hpo-suggestions.suggestions { background: var(--bg-surface-elevated); border-radius: var(--neo-radius-sm); }
+.hpo-suggestions .suggestion { min-height: 40px; overflow-wrap: anywhere; }
+.hpo-suggestions .suggestion[aria-selected='true'] { box-shadow: inset 3px 0 0 var(--primary); }
+
+/* Scores keep their label, so a number is never read as a probability. */
+.mme-score { flex-shrink: 0; text-align: right; }
+.mme-score .num { color: var(--text-primary); font-weight: 600; }
+
+/* Similarity */
+.similar-match .match-well { min-width: 104px; padding: 8px 12px; }
+.similar-match .match-dimensions .row-meta { margin-top: 5px; }
+.match-dimensions .dimension-track { height: 10px; background: var(--bg-well); box-shadow: var(--neo-inset); }
+.match-dimensions .is-missing .dimension-track { box-shadow: none; }
+.outcome-track.outcome-bar { padding: 3px; height: 20px; background: var(--bg-well); border-radius: var(--neo-radius-xs); box-shadow: var(--neo-inset); }
+.encode-list { padding: 10px 13px; }
+
+@media (pointer: coarse) {
+  .weight-control.dimension { min-height: 44px; }
+  .weight-control.dimension input[type='range'] { min-height: 44px; }
+  .hpo-suggestions .suggestion, .encode-list .form-check { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .match-dimensions .dimension-track span, .outcome-track span, .outcome-key::before { forced-color-adjust: none; }
+  .odyssey-stages.stages li[aria-current]::after { background: Highlight; }
+}

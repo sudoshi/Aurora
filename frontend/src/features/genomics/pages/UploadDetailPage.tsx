@@ -2,7 +2,6 @@ import { isAxiosError } from "axios";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AlertTriangle, CircleAlert } from "lucide-react";
-import { useSetPageTitle } from "@/components/layout/pageTitle";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { apiErrorMessage } from "@/lib/api-error";
@@ -45,7 +44,6 @@ export default function UploadDetailPage() {
   const match = useMatchPersons();
   const importOmop = useImportToOmop();
   const annotate = useAnnotateClinVar();
-  useSetPageTitle(upload?.filename);
 
   if (isLoading) return <div className="skeleton skeleton-card" role="status" aria-label="Loading upload details" />;
   if (isError || !upload) {
@@ -96,7 +94,7 @@ export default function UploadDetailPage() {
         <div>
           <h1 className="page-title break-all">{upload.filename}</h1>
           <p className="page-subtitle">
-            {upload.file_format.replace("_", " ").toUpperCase()}, {upload.genome_build ?? "unknown build"}{upload.sample_id ? `, sample ${upload.sample_id}` : ""}. Uploaded {formatDateTime(upload.created_at)}{upload.creator ? ` by ${upload.creator.name}` : ""}.
+            {upload.file_format.replace("_", " ").toUpperCase()}, {upload.genome_build ?? "unknown build"}{upload.sample_id ? `, sample ${upload.sample_id}` : ", sample not recorded"}. Uploaded {formatDateTime(upload.created_at)}{upload.creator ? ` by ${upload.creator.name}` : ""}.
           </p>
         </div>
         <div className="page-actions">
@@ -111,7 +109,7 @@ export default function UploadDetailPage() {
       <div className="figures">
         <div className="figure"><span className="figure-value">{(upload.total_variants ?? 0).toLocaleString()}</span><span className="figure-label">Variants read</span></div>
         <div className="figure"><span className="figure-value">{(upload.mapped_variants ?? 0).toLocaleString()}</span><span className="figure-label">Matched to a patient</span></div>
-        <div className="figure"><span className="figure-value">{awaiting.toLocaleString()}</span><span className="figure-label">Need review</span></div>
+        <div className={awaiting > 0 ? "figure is-attention" : "figure"}><span className="figure-value">{awaiting.toLocaleString()}</span><span className="figure-label">Need review</span></div>
       </div>
 
       <ActionNotice result={result} />

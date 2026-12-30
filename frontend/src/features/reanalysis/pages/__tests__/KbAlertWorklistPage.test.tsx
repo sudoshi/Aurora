@@ -33,7 +33,7 @@ describe("KbAlertWorklistPage", () => {
     renderWithProviders(<KbAlertWorklistPage />);
 
     await waitFor(() => expect(screen.getByText("TP53")).toBeInTheDocument());
-    expect(await screen.findByRole("link", { name: "Tessa Velorin" })).toHaveAttribute("href", "/profiles/7");
+    expect(await screen.findByRole("link", { name: "Tessa Velorin · MRN M7" })).toHaveAttribute("href", "/profiles/7");
     expect(screen.getByText("ClinVar")).toBeInTheDocument();
   });
 });

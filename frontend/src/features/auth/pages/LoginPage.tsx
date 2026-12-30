@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { KeyRound } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, KeyRound } from "lucide-react";
 import { authApi } from "@/features/auth/api/authApi";
 import type { AuthProviderDiscovery } from "@/features/auth/api/authApi";
 import { useAuthStore } from "@/stores/authStore";
@@ -16,6 +16,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [providers, setProviders] = useState<AuthProviderDiscovery | null>(null);
@@ -78,11 +79,19 @@ export default function LoginPage() {
 
   return (
     <AuthLayout>
-      <h1 className="page-title">Sign in</h1>
-      <p className="page-subtitle auth-intro">Use your Aurora account.</p>
+      <div className="auth-card-head">
+        <p className="auth-kicker">Workspace access</p>
+        <h1 className="page-title">Sign in</h1>
+        <p className="page-subtitle auth-intro">Use your Aurora account.</p>
+      </div>
 
       <form onSubmit={handleSubmit}>
-        {error && <p role="alert" className="notice notice-critical">{error}</p>}
+        {error && (
+          <p role="alert" className="notice notice-critical">
+            <AlertCircle size={16} aria-hidden="true" />
+            <span>{error}</span>
+          </p>
+        )}
 
         <div className="form-group">
           <label htmlFor="email" className="form-label">Email</label>
@@ -93,6 +102,7 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
+            disabled={loading}
             className="form-input"
             placeholder="you@example.com"
           />
@@ -100,15 +110,33 @@ export default function LoginPage() {
 
         <div className="form-group">
           <label htmlFor="password" className="form-label">Password</label>
-          <input
-            id="password"
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            className="form-input"
-          />
+          <div className="auth-password-wrap">
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              disabled={loading}
+              className="form-input"
+            />
+            <button
+              type="button"
+              className="auth-password-toggle"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide characters" : "Reveal characters"}
+              aria-controls="password"
+              aria-pressed={showPassword}
+              disabled={loading}
+            >
+              {showPassword ? (
+                <EyeOff size={16} aria-hidden="true" />
+              ) : (
+                <Eye size={16} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg auth-wide">

@@ -14,10 +14,10 @@ The patient timeline presents a single patient's longitudinal clinical events ac
 
 ## Using it
 
-1. Open `Patients` and select a patient to open their record on `Summary`.
+1. Open `Patients` and select a record. Check the name, MRN and date of birth where available before working in the record. On `Summary`, choose `Show as table` to read counts, or focus `Inspect record period` and use the arrow keys to move between periods. `Home` and `End` jump to the first and last periods. `Escape` closes the readout.
 2. Switch across views in the patient record navigation list: `Summary`, `Timeline`, `All records`, `Labs and vitals`, `Visits`, `Notes`, `Imaging`, `Genomics`, `Diagnostic odyssey`, and (when permitted) `Similar patients`.
 3. On `Timeline`, type in `Highlight records` to dim non-matching marks, choose a time window (`1 year`, `3 years`, `10 years`, or `All`), pan with `Earlier` and `Later`, and toggle individual domain filter chips.
-4. Select any bar or point mark on the timeline to inspect all clinical events recorded on that mark in the detail list below.
+4. Select a bar or point, or focus it with `Tab` and press `Enter`, to review its events in the list below. Marks close together in time may appear on separate lines. Read the date in the detail list.
 5. On `All records`, filter by record type, search by name, code, or result, and use the load-older notice whenever a domain is partially loaded (`event_limit = 300`).
 6. Open any record's action menu (`Flag for review`, `Create task`, or `Discuss`) or click `Team activity` (`Ctrl+Shift+C`) to collaborate on specific records.
 
@@ -72,6 +72,8 @@ Axis bounds and ticks:
   timelineBounds enforces at least a 30-day span: min = min(earliest_start, max - 30 days).
   timelineTicks picks the smallest month step in [1, 2, 3, 6, 12, 24, 60, 120] (fallback 240)
   with months / step <= 10, omitting ticks in the final 4% of the axis width.
+  At narrower desktop widths, the chart labels a subset of those ticks so neighboring
+  dates stay readable. The grid and event positions use the full time axis.
   Pan buttons shift the active window end by 50% of the visible span.
 ```
 

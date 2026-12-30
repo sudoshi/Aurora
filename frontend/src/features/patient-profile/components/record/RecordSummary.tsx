@@ -16,7 +16,7 @@ import { EraTimeline } from "../EraTimeline";
 import { DecisionList, FlagList, WorkList } from "./OpenItems";
 import { TaskDialog } from "./RecordDialogs";
 
-function EventSection({ title, events, patientId, empty, all }: { title: string; events: ClinicalEvent[]; patientId: number; empty: string; all: () => void }) {
+function EventSection({ title, lane, events, patientId, empty, all }: { title: string; lane: "condition" | "medication"; events: ClinicalEvent[]; patientId: number; empty: string; all: () => void }) {
   const current = events.filter((e) => isCurrent(e));
   const past = events.filter((e) => !isCurrent(e));
   const row = (e: ClinicalEvent) => (
@@ -27,7 +27,7 @@ function EventSection({ title, events, patientId, empty, all }: { title: string;
   );
   return (
     <section className="panel panel-flush">
-      <div className="section-head"><h2 className="section-title">{title}</h2><span className="section-note">{current.length} current</span><button type="button" className="link" onClick={all}>All {events.length}</button></div>
+      <div className="section-head"><h2 className={`section-title lane-title lane-${lane}`}>{title}</h2><span className="section-note">{current.length} current</span><button type="button" className="link" onClick={all}>All {events.length}</button></div>
       {current.length === 0 ? <p className="panel-empty">{empty}</p> : <ul className="rows">{current.map(row)}</ul>}
       {past.length > 0 && <details className="more-rows"><summary>Past ({past.length})</summary><ul className="rows">{past.map(row)}</ul></details>}
     </section>
@@ -76,8 +76,8 @@ export function RecordSummary({ patientId, profile, roster, onOpen }: RecordSumm
       {roster && <div className="panel"><RecordSpectrum title="The record at a glance" activity={roster.activity} counts={roster.counts} defaultRange="all" onLane={(lane) => onOpen(...viewForLane(lane))} /></div>}
       <div className="split">
         <div className="stack">
-          <EventSection title="Problems" events={profile.conditions ?? []} patientId={patientId} empty="No current problem is recorded." all={() => onOpen("list", "condition")} />
-          <EventSection title="Medications" events={profile.medications ?? []} patientId={patientId} empty="No current medication is recorded." all={() => onOpen("list", "medication")} />
+          <EventSection title="Problems" lane="condition" events={profile.conditions ?? []} patientId={patientId} empty="No current problem is recorded." all={() => onOpen("list", "condition")} />
+          <EventSection title="Medications" lane="medication" events={profile.medications ?? []} patientId={patientId} empty="No current medication is recorded." all={() => onOpen("list", "medication")} />
           {eras > 0 && <section className="panel"><EraTimeline conditionEras={profile.condition_eras ?? []} drugEras={profile.drug_eras ?? []} /></section>}
         </div>
         <div className="stack">

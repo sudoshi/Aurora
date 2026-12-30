@@ -43,25 +43,34 @@ export function AccountSecurityTab() {
 
   return (
     <div className="stack">
-      <dl className="definition">
-        <dt>Sign-in email</dt><dd>{user?.email}</dd>
-        <dt>Roles</dt><dd>{user?.roles?.join(", ") || "None"}</dd>
-      </dl>
-      <p className="section-note">An administrator can change your email address and roles.</p>
-      <form onSubmit={(event) => void submit(event)} style={{ maxWidth: 400 }}>
-        <h2 className="section-title" style={{ marginBottom: 14 }}>Change password</h2>
-        {FIELDS.map(({ key, id, label, autoComplete }) => (
-          <div key={key} className="form-group">
-            <label className="form-label" htmlFor={id}>{label}</label>
-            <input id={id} type="password" autoComplete={autoComplete} className="form-input" value={form[key]} onChange={(event) => { setState("idle"); setForm({ ...form, [key]: event.target.value }); }} />
-            {key === "new_password" && <p className="form-helper">At least {MIN_LENGTH} characters.</p>}
-            {key === "new_password_confirmation" && form[key] !== "" && !matches && <p role="alert" className="form-error">The two new passwords differ.</p>}
+      <section className="panel settings-card" aria-labelledby="account-identity-title">
+        <div className="settings-card-head">
+          <h2 className="section-title" id="account-identity-title">Account identity</h2>
+          <span className="section-note">An administrator can change your email address and roles.</span>
+        </div>
+        <div className="settings-well">
+          <dl className="definition">
+            <dt>Sign-in email</dt><dd>{user?.email}</dd>
+            <dt>Roles</dt><dd>{user?.roles?.join(", ") || "None"}</dd>
+          </dl>
+        </div>
+      </section>
+      <form className="panel settings-card" onSubmit={(event) => void submit(event)}>
+        <div style={{ maxWidth: 440 }}>
+          <h2 className="section-title" style={{ marginBottom: 14 }}>Change password</h2>
+          {FIELDS.map(({ key, id, label, autoComplete }) => (
+            <div key={key} className="form-group">
+              <label className="form-label" htmlFor={id}>{label}</label>
+              <input id={id} type="password" autoComplete={autoComplete} className="form-input" value={form[key]} onChange={(event) => { setState("idle"); setForm({ ...form, [key]: event.target.value }); }} />
+              {key === "new_password" && <p className="form-helper">At least {MIN_LENGTH} characters.</p>}
+              {key === "new_password_confirmation" && form[key] !== "" && !matches && <p role="alert" className="form-error">The two new passwords differ.</p>}
+            </div>
+          ))}
+          {error && <p role="alert" className="form-error">{error}</p>}
+          <div className="toolbar">
+            <Button type="submit" variant="primary" disabled={!ready}>{state === "saving" ? "Changing" : "Change password"}</Button>
+            {state === "saved" && <span role="status" className="settings-saved">Password changed. Other sessions were signed out.</span>}
           </div>
-        ))}
-        {error && <p role="alert" className="form-error">{error}</p>}
-        <div className="toolbar">
-          <Button type="submit" variant="primary" disabled={!ready}>{state === "saving" ? "Changing" : "Change password"}</Button>
-          {state === "saved" && <span role="status" className="section-note">Password changed. Other sessions were signed out.</span>}
         </div>
       </form>
     </div>

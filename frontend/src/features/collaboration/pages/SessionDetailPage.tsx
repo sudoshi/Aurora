@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import { isAxiosError } from "axios";
 import { Link, useParams } from "react-router-dom";
-import { useSetPageTitle } from "@/components/layout/pageTitle";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { apiErrorMessage } from "@/lib/api-error";
@@ -27,7 +26,6 @@ export default function SessionDetailPage() {
   const { reset } = update;
   const closeEdit = useCallback(() => { setEditing(false); reset(); }, [reset]);
   const session = query.data;
-  useSetPageTitle(session?.title);
 
   if (query.isLoading) return <div role="status" className="stack" aria-label="Loading session"><div className="skeleton skeleton-heading" /><div className="skeleton" style={{ height: 300 }} /></div>;
   if (!session) {
@@ -61,7 +59,7 @@ export default function SessionDetailPage() {
       <div className="split">
         <div className="stack">
           <SessionAgenda session={session} canManage={canManage} />
-          <SessionDecisionLog session={session} />
+          <SessionDecisionLog key={session.id} session={session} />
         </div>
         <div className="stack">
           <SessionParticipants session={session} canManage={canManage} />

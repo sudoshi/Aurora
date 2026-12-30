@@ -15,10 +15,12 @@ Imaging studies manage the study- and series-level inventory of Digital Imaging 
 ## Using it
 
 1. Open `Imaging` (`Medical imaging`) from the `Evidence` group in the left sidebar and switch between `Studies`, `Patient history`, `AI features`, `Imaging criteria`, and `Population`.
-2. On `Studies`, filter or select one or more studies and click `Link to patient` to attach or re-link studies manually; each row reports its stored image count, `Example scan` (on a synthetic site with the viewer enabled for the 12 mapped studies), or `Not stored`.
+2. On `Studies`, check each row's image count, `Example scan` or `Not stored` status. Select one or more studies and click `Link to patient`. Review the selected study identifiers, dates and current patient links. Select the destination, verify the name and MRN, and choose `Link` only if every selected study belongs there. This moves all measurements with the studies. Use `Cancel` to exit without submitting.
 3. Under `Bring in studies`, review `Queue DICOMweb index` and `Folder on the server` (`Queue import`) alongside `Import runs` (both import controls are turned off in synthetic beta; studies cannot be added from an image archive).
 4. On `Patient history` (or `Imaging` in a patient record's navigation list), inspect `Studies and treatment`, `Measurements over time`, `Treatment response`, and `All studies` (tick two studies and click `Compare studies` for a side-by-side comparison of images or labeled example scans alongside recorded measurements).
 5. Select any study to open its detail page with tabs `Images` (shown when the study is indexed or carries an example scan), `Measurements`, `Segmentations`, `Features`, and `Metadata` (which states `No. An example scan from a different person is shown instead` under `Images stored` for mapped example scans), plus actions `Link to patient`, `Index series`, and `Extract features`.
+
+In `Studies and treatment`, a filled bar spans the recorded treatment dates. A hollow diamond marks the start of a treatment with an unknown end date. The record does not establish whether it continued. Focus a marker to inspect the dates, or use `Show as table` for all entries, including undated studies and earlier treatments outside the chart.
 
 ## Data
 

@@ -70,7 +70,7 @@ export function PhenotypeCapturePanel({ odysseyId }: { odysseyId: number }) {
   const [selected, setSelected] = useState<HpoTerm | null>(null);
 
   return (
-    <section>
+    <section className="panel">
       <div className="section-head">
         <h2 className="section-title">Phenotype</h2>
         <span className="section-note">Findings in Human Phenotype Ontology (HPO) terms.</span>
@@ -85,7 +85,7 @@ export function PhenotypeCapturePanel({ odysseyId }: { odysseyId: number }) {
           : (
             <ul className="rows">
               {features.map((f) => (
-                <li key={f.id} className="row">
+                <li key={f.id} className={`row phenotype ${f.excluded ? "is-excluded" : ""}`}>
                   <span className="row-main">
                     <span className="row-title">{f.hpo_label}</span>
                     <span className="row-meta mono">{f.hpo_id}</span>

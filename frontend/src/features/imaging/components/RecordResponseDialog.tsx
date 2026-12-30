@@ -3,6 +3,7 @@ import { Modal } from "@/components/ui/Modal";
 import { toast } from "@/components/ui/Toast";
 import { apiErrorMessage } from "@/lib/api-error";
 import { formatDate } from "@/lib/dates";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { useCreateResponseAssessment } from "../hooks/useImaging";
 import type { TimelineStudy } from "../types";
 import { CRITERIA_NAMES, RESPONSE_NAMES, modalityName, studyTitle } from "../lib/labels";
@@ -12,6 +13,7 @@ const FORM_ID = "record-response-form";
 /** A clinician's own reading of response, under any of the supported criteria. */
 export function RecordResponseDialog({ personId, studies, onClose }: { personId: number; studies: TimelineStudy[]; onClose: () => void }) {
   const create = useCreateResponseAssessment();
+  const nameOf = usePatientLabels();
   const [form, setForm] = useState({
     criteria_type: "recist",
     response_category: "",
@@ -45,12 +47,13 @@ export function RecordResponseDialog({ personId, studies, onClose }: { personId:
     }, { onSuccess: () => { toast.success("Response assessment recorded."); onClose(); } });
   };
 
-  const studyOptions = studies.map((s) => <option key={s.id} value={s.id}>{formatDate(s.study_date)}, {modalityName(s.modality)}: {studyTitle(s).slice(0, 60)}</option>);
+  const studyOptions = studies.map((s) => <option key={s.id} value={s.id}>{formatDate(s.study_date)} · Study {s.id} · {modalityName(s.modality)} · {studyTitle(s)}</option>);
 
   return (
     <Modal open onClose={onClose} title="Record a response assessment" size="lg" footer={<>
+      <strong className="imaging-commit-context" id="response-context">{nameOf(personId)}</strong>
       <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-      <button type="submit" form={FORM_ID} className="btn btn-primary" disabled={create.isPending || same}>{create.isPending ? "Saving" : "Save assessment"}</button>
+      <button type="submit" form={FORM_ID} className="btn btn-primary" aria-describedby="response-context" disabled={create.isPending || same}>{create.isPending ? "Saving" : "Save assessment"}</button>
     </>}>
       <form id={FORM_ID} onSubmit={submit}>
         <div className="form-grid">

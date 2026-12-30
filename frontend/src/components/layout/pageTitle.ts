@@ -1,16 +1,38 @@
 import { useEffect } from "react";
-import { create } from "zustand";
+import { useLocation } from "react-router-dom";
+import { findNavItem } from "@/config/navigation";
 
-const useTitleStore = create<{ title: string | null }>()(() => ({ title: null }));
+// Names and identifiers belong in the identity strip. Keep the breadcrumb
+// stable while loading, and keep clinical data and filenames out of tab titles.
+const detailNames: Record<string, string> = {
+  "/profiles": "Record",
+  "/cases": "Review",
+  "/sessions": "Meeting",
+  "/imaging": "Study",
+  "/genomics": "Upload",
+  "/rare-disease": "Odyssey",
+  "/commons": "Channel",
+  "/handbook": "Article",
+};
 
-export function usePageTitle(): string | null {
-  return useTitleStore((s) => s.title);
+const publicNames: Record<string, string> = {
+  "/login": "Sign in",
+  "/auth/callback": "Complete sign-in",
+  "/register": "Registration",
+};
+
+export function pageContext(pathname: string) {
+  const path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  const item = findNavItem(path);
+  const detail = item && item.path !== path ? detailNames[item.path] : undefined;
+  const title = item?.label ?? publicNames[path] ?? "Page not found";
+  return { item, detail, title };
 }
 
-/** Names the current record in the breadcrumb and the browser tab. */
-export function useSetPageTitle(title: string | null | undefined): void {
+export function DocumentTitle() {
+  const { detail, title } = pageContext(useLocation().pathname);
   useEffect(() => {
-    useTitleStore.setState({ title: title ?? null });
-    return () => useTitleStore.setState({ title: null });
-  }, [title]);
+    document.title = [title, detail, "Aurora"].filter(Boolean).join(" · ");
+  }, [detail, title]);
+  return null;
 }

@@ -45,7 +45,7 @@ export function SimilarPatientsTab({ patientId, className }: SimilarPatientsTabP
 
   if (!canView) return <p role="status" className={cn("notice", className)}>Patient fingerprint and similar-record views require fingerprint view permission.</p>;
 
-  const results = search.data?.results ?? [];
+  const results = search.isSuccess ? search.data.results : [];
   const metaError = search.data?.meta?.error;
   const dimensions = countDimensions(search.data?.meta?.dimensions_available);
   const forbidden = axios.isAxiosError(search.error) && search.error.response?.status === 403;
@@ -63,7 +63,7 @@ export function SimilarPatientsTab({ patientId, className }: SimilarPatientsTabP
             </div>
           )}
           {ready && (
-            <div className="toolbar">
+            <div className="toolbar filter-bar neo-surface">
               <select className="form-input form-select" aria-label="Purpose of the search" value={context} onChange={(e) => setContext(e.target.value as SearchContext)}>{Object.entries(CONTEXT_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
               <select className="form-input form-select" aria-label="Number of matches" value={limit} onChange={(e) => setLimit(Number(e.target.value))}>{LIMITS.map((n) => <option key={n} value={n}>Closest {n}</option>)}</select>
               {dimensions !== null && results.length > 0 && <span className="toolbar-end">Compared across {dimensions}/3 dimensions</span>}

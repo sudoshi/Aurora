@@ -4,6 +4,8 @@
 
 The application source came from the integrated checkout based on `c0558e0`. The [packager](../../scripts/package-beta.py) copies reviewed build and test inputs and records a deterministic source fingerprint. Verification used disposable projects, generated data and separate credentials. The web build at the hosted origin uses that origin's public Reverb settings. Its source is the same as the loopback rehearsal. No new GitHub Actions result, public release or GA certification is implied.
 
+The evidence below describes that release. The subsequent [desktop interface review](desktop-interface.md) covers the local redesign separately.
+
 ## Automated evidence
 
 | Area | Result | Scope |

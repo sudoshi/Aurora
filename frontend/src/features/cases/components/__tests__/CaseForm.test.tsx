@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { axe } from "vitest-axe";
@@ -11,15 +12,16 @@ afterEach(() => {
   server.resetHandlers();
 });
 
-function renderForm(clinicalCase?: ClinicalCase | null, presetPatient?: { id: number; first_name: string; last_name: string; mrn: string }) {
+function renderForm(clinicalCase?: ClinicalCase | null, presetPatient?: { id: number; first_name: string; last_name: string; mrn: string } | { id: number }) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const onSubmit = vi.fn();
-  const rendered = render(
+  const form = (record?: ClinicalCase | null) => (
     <QueryClientProvider client={qc}>
-      <CaseForm clinicalCase={clinicalCase} presetPatient={presetPatient} onSubmit={onSubmit} onClose={() => {}} />
-    </QueryClientProvider>,
+      <CaseForm clinicalCase={record} presetPatient={presetPatient} onSubmit={onSubmit} onClose={() => {}} />
+    </QueryClientProvider>
   );
-  return { onSubmit, ...rendered };
+  const rendered = render(form(clinicalCase));
+  return { onSubmit, ...rendered, refresh: (record: ClinicalCase) => rendered.rerender(form(record)) };
 }
 
 describe("CaseForm template-driven fields", () => {
@@ -204,7 +206,7 @@ describe("CaseForm template-driven fields", () => {
     } as ClinicalCase;
 
     const third = renderForm(existingCase);
-    expect(screen.getByRole("status")).toHaveTextContent(/linked patient #42/i);
+    expect(screen.getByRole("status")).toHaveTextContent("Aurora ID 42");
     fireEvent.click(screen.getByRole("button", { name: /update case/i }));
     await waitFor(() =>
       expect(third.onSubmit).toHaveBeenCalledWith(
@@ -216,11 +218,92 @@ describe("CaseForm template-driven fields", () => {
     // 4. Edit sends patient_id: null on explicit clear
     const fourth = renderForm(existingCase);
     fireEvent.click(screen.getByRole("button", { name: /clear patient/i }));
-    fireEvent.click(screen.getByRole("button", { name: /update case/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Review patient change" }));
+    expect(fourth.onSubmit).not.toHaveBeenCalled();
+    const removal = screen.getByRole("dialog", { name: "Remove the patient link?" });
+    expect(removal).toHaveTextContent("No linked patient");
+    fireEvent.click(within(removal).getByRole("button", { name: "Save and remove link" }));
     await waitFor(() =>
       expect(fourth.onSubmit).toHaveBeenCalledWith(
         expect.objectContaining({ patient_id: null }),
       ),
     );
+  });
+});
+
+describe("Patient selection and changes", () => {
+  const original: ClinicalCase = {
+    id: 9, title: "Board discussion", specialty: "oncology", case_type: "tumor_board", urgency: "routine",
+    status: "active", patient_id: 42, patient: { id: 42, first_name: "Orla", last_name: "Tevrin", mrn: "SYN-42" },
+    clinical_question: null, summary: null, created_by: 1, scheduled_at: null, closed_at: null,
+    created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z",
+  };
+  const other = { id: 43, first_name: "Orla", last_name: "Tevrin", mrn: "SYN-43" };
+
+  it("keeps an unselected search from silently submitting an unlinked case", async () => {
+    const user = userEvent.setup();
+    const { onSubmit } = renderForm();
+    await user.type(screen.getByLabelText("Title"), "Case A");
+    const search = screen.getByRole("combobox", { name: /Patient/ });
+    await user.type(search, "O{Enter}");
+    expect(search).toHaveAccessibleDescription(/Choose a matching patient/);
+    const save = screen.getByRole("button", { name: "Create case" });
+    expect(save).toBeDisabled();
+    fireEvent.submit(search.closest("form")!);
+    expect(onSubmit).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Clear patient search" }));
+    expect(search).toHaveFocus();
+    await user.click(save);
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(onSubmit.mock.calls[0][0]).not.toHaveProperty("patient_id");
+  });
+
+  it("requires verification of an ID passed from the roster", async () => {
+    const { onSubmit } = renderForm(null, { id: 42 });
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Case A" } });
+    expect(screen.getByText("Aurora ID 42")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Create case" })).toBeDisabled();
+    fireEvent.submit(screen.getByLabelText("Title").closest("form")!);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("compares same-name records by MRN and keeps the draft on cancellation", async () => {
+    const user = userEvent.setup();
+    server.use(http.get("/api/patients/search", () => HttpResponse.json({ success: true, data: [other] })));
+    const { onSubmit } = renderForm(original);
+    await user.click(screen.getByRole("button", { name: "Clear patient" }));
+    const search = screen.getByRole("combobox", { name: /Patient/ });
+    expect(search).toHaveFocus();
+    await user.keyboard("Orla");
+    await screen.findByRole("option", { name: /SYN-43/ });
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("status")).toHaveFocus();
+    const review = screen.getByRole("button", { name: "Review patient change" });
+    await user.click(review);
+    const dialog = screen.getByRole("dialog", { name: "Change the linked patient?" });
+    const confirm = within(dialog).getByRole("button", { name: "Save and link patient" });
+    expect(confirm).toHaveAccessibleDescription(/Board discussion.*MRN SYN-42.*MRN SYN-43.*stay with the case/);
+    expect((await axe(dialog)).violations).toEqual([]);
+    await user.keyboard("{Escape}");
+    expect(review).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+    await user.click(review);
+    await user.click(screen.getByRole("button", { name: "Save and link patient" }));
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ patient_id: 43 }));
+  });
+
+  it("blocks an outdated draft when the current patient changes during review", async () => {
+    const user = userEvent.setup();
+    const { onSubmit, refresh } = renderForm(original);
+    await user.click(screen.getByRole("button", { name: "Clear patient" }));
+    await user.click(screen.getByRole("button", { name: "Review patient change" }));
+    refresh({ ...original, patient: other, patient_id: other.id });
+    expect(screen.getByRole("alert")).toHaveTextContent("The linked patient changed");
+    const confirm = screen.getByRole("button", { name: "Save and remove link" });
+    expect(confirm).toBeDisabled();
+    await user.click(confirm);
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Review patient change" })).toBeDisabled();
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });

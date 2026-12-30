@@ -17,7 +17,7 @@ export function ClassificationCriteriaList({ criteria, catalog, onRemove, removi
   return (
     <ul className="rows">
       {criteria.map((c) => (
-        <li key={c.id} className="criterion">
+        <li key={c.id} className={`criterion ${c.points > 0 ? "is-pathogenic" : c.points < 0 ? "is-benign" : ""}`}>
           <span className="criterion-code">{c.code}</span>
           <div>
             {catalog?.[c.code] && <span className="row-title">{catalog[c.code].description}</span>}

@@ -68,7 +68,7 @@ export default function SessionListPage() {
         </div>
         <div className="page-actions"><button type="button" className="btn btn-primary" onClick={() => change({ new: "1" })}>Schedule session</button></div>
       </header>
-      <div className="toolbar" role="group" aria-label="Session type">
+      <div className="toolbar neo-surface filter-bar" role="group" aria-label="Session type">
         <button type="button" className="filter-chip" aria-pressed={!type} onClick={() => change({ type: null, page: null })}>All types</button>
         {SESSION_TYPES.map((t) => <button key={t.value} type="button" className="filter-chip" aria-pressed={type === t.value} onClick={() => change({ type: t.value, page: null })}>{t.label}</button>)}
       </div>

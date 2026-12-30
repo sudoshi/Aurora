@@ -26,7 +26,9 @@ export function NotificationBell({ align = "left" }: { align?: "left" | "right" 
 
   const shown = count > 9 ? "9+" : String(count);
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" onBlur={(e) => {
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) close();
+    }}>
       <button type="button" className="btn btn-ghost btn-icon relative" aria-label={count > 0 ? `Notifications, ${shown} unread` : "Notifications"} title="Notifications" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
         <Bell size={17} aria-hidden="true" />
         {count > 0 && <span className="nav-count" style={{ position: "absolute", top: 1, right: 0, minWidth: 16, padding: "0 4px", lineHeight: "16px", fontSize: "0.6875rem" }}>{shown}</span>}

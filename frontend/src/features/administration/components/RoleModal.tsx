@@ -49,7 +49,7 @@ export function RoleModal({ role, nameLocked, permissionsByDomain, onClose }: Ro
           {nameLocked && <p className="form-helper">The name of a built-in role cannot change.</p>}
         </div>
         {Object.entries(permissionsByDomain).map(([domain, items]) => (
-          <fieldset key={domain} className="form-group">
+          <fieldset key={domain} className="form-group admin-fieldset-well">
             <legend className="form-label">{humanize(domain)} permissions</legend>
             <div className="check-grid">
               {items.map((item) => (

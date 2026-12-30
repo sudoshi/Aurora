@@ -1,23 +1,23 @@
 import { useId, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useSetPageTitle } from "@/components/layout/pageTitle";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { MmeMatchesPanel } from "@/features/matchmaker/components/MmeMatchesPanel";
 import { ReanalysisAlertsPanel } from "@/features/reanalysis/components/ReanalysisAlertsPanel";
-import { usePatientNames } from "@/features/genomics/hooks/usePatientNames";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { apiErrorMessage } from "@/lib/api-error";
 import { formatDate, formatDateTime } from "@/lib/dates";
+import { patientLabel } from "@/lib/patientLabel";
 import { OdysseyStatusStepper } from "../components/OdysseyStatusStepper";
 import { PhenopacketExportButton } from "../components/PhenopacketExportButton";
 import { PhenopacketImportDialog } from "../components/PhenopacketImportDialog";
 import { PhenotypeCapturePanel } from "../components/PhenotypeCapturePanel";
 import { useOdyssey, useTransitionOdyssey } from "../hooks/useRareDisease";
-import { ODYSSEY_LABELS, PROGRESS_LABELS, odysseyPatientName, type OdysseyDetail, type OdysseyTransition } from "../types";
+import { ODYSSEY_LABELS, PROGRESS_LABELS, type OdysseyDetail, type OdysseyTransition } from "../types";
 
 function History({ transitions }: { transitions: OdysseyTransition[] }) {
   return (
-    <section>
+    <section className="panel">
       <div className="section-head"><h2 className="section-title">History</h2></div>
       <ul className="rows">
         {transitions.map((t) => (
@@ -39,7 +39,7 @@ function StageControl({ detail: { odyssey, allowed_transitions } }: { detail: Od
   const transition = useTransitionOdyssey(odyssey.id);
   const [note, setNote] = useState("");
   return (
-    <section className="stack">
+    <section className="panel stack" aria-label="Stage">
       <OdysseyStatusStepper current={odyssey.status} allowed={allowed_transitions} visited={odyssey.transitions?.map((t) => t.to_status)} isPending={transition.isPending}
         onTransition={(to_status) => transition.mutate({ to_status, note: note.trim() || undefined }, { onSuccess: () => setNote("") })} />
       {allowed_transitions.length > 0 && (
@@ -57,21 +57,21 @@ export default function OdysseyDetailPage() {
   const odysseyId = Number(useParams<{ id: string }>().id);
   const { data, isLoading, isError, isFetching, refetch } = useOdyssey(odysseyId);
   const [importing, setImporting] = useState(false);
-  const nameOf = usePatientNames();
-  useSetPageTitle(data?.odyssey.title);
+  const nameOf = usePatientLabels();
 
   if (isLoading) return <div className="skeleton skeleton-card" role="status" aria-label="Loading odyssey" />;
   if (isError || !data) return <QueryErrorState message="Could not load this odyssey." onRetry={() => void refetch()} isRetrying={isFetching} />;
 
   const { odyssey } = data;
+  const destination = odyssey.patient ? patientLabel(odyssey.patient) : nameOf(odyssey.patient_id);
   return (
     <div className="stack">
       <header className="page-header">
         <div>
           <h1 className="page-title">{odyssey.title}</h1>
           <p className="page-subtitle">
-            <Link className="link" to={`/profiles/${odyssey.patient_id}`}>{odyssey.patient ? odysseyPatientName(odyssey.patient) : nameOf(odyssey.patient_id)}</Link>
-            {odyssey.patient?.mrn ? `, ${odyssey.patient.mrn}` : ""}{odyssey.created_at ? `. Opened ${formatDate(odyssey.created_at)}.` : ""}
+            <Link className="link" to={`/profiles/${odyssey.patient_id}`}>{destination}</Link>
+            {odyssey.created_at ? `. Opened ${formatDate(odyssey.created_at)}.` : ""}
           </p>
         </div>
         <div className="page-actions">
@@ -80,12 +80,12 @@ export default function OdysseyDetailPage() {
           <PhenopacketExportButton odysseyId={odysseyId} />
         </div>
       </header>
-      {odyssey.referral_reason && <p className="prose">{odyssey.referral_reason}</p>}
+      {odyssey.referral_reason && <div className="neo-well referral"><span className="row-meta">Referral reason</span><p className="prose">{odyssey.referral_reason}</p></div>}
       <StageControl detail={data} />
       <div className="split">
         <div className="stack">
           <PhenotypeCapturePanel odysseyId={odysseyId} />
-          <section>
+          <section className="panel">
             <div className="section-head">
               <h2 className="section-title">Similar cases elsewhere</h2>
               <span className="section-note">Matchmaker Exchange. Needs the patient's opt-in.</span>
@@ -101,7 +101,7 @@ export default function OdysseyDetailPage() {
           {Boolean(odyssey.transitions?.length) && <History transitions={odyssey.transitions!} />}
         </aside>
       </div>
-      <PhenopacketImportDialog odysseyId={odysseyId} open={importing} onClose={() => setImporting(false)} />
+      <PhenopacketImportDialog key={odyssey.patient_id} odysseyId={odysseyId} destination={destination} open={importing} onClose={() => setImporting(false)} />
     </div>
   );
 }

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { TabBar, TabPanel } from "@/components/ui/Tabs";
 import { AbbyProfilePanel } from "@/features/abby-ai/components/AbbyProfilePanel";
@@ -19,11 +18,6 @@ export default function SettingsPage() {
   const [params, setParams] = useSearchParams();
   const active = TABS.find(({ id }) => id === params.get("tab"))?.id ?? "profile";
 
-  // On a phone the tab bar scrolls, and a link can open a tab that is out of sight.
-  useEffect(() => {
-    document.getElementById(`tab-${active}`)?.scrollIntoView?.({ block: "nearest", inline: "center" });
-  }, [active]);
-
   return (
     <div className="page">
       <header className="page-header">
@@ -32,7 +26,7 @@ export default function SettingsPage() {
           <p className="page-subtitle">These apply to your account only.</p>
         </div>
       </header>
-      <TabBar tabs={TABS} activeTab={active} onTabChange={(tab) => setParams({ tab })} />
+      <TabBar label="Settings" tabs={TABS} activeTab={active} onTabChange={(tab) => setParams({ tab })} />
       <div className="settings-body">
         <TabPanel id="profile" active={active === "profile"}><ProfileTab /></TabPanel>
         <TabPanel id="account" active={active === "account"}><AccountSecurityTab /></TabPanel>

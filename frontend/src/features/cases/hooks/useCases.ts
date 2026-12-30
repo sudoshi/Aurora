@@ -43,7 +43,15 @@ export const useCase = (id: number) =>
   useQuery({
     queryKey: ["cases", id],
     queryFn: () => getCase(id),
-    enabled: id > 0,
+    select: (record) => {
+      // This endpoint includes the patient relation. An explicitly unlinked
+      // case is valid. A conflicting or missing linked record is unsafe.
+      if (record.id !== id || (record.patient?.id ?? null) !== record.patient_id) {
+        throw new Error("The case and patient could not be verified.");
+      }
+      return record;
+    },
+    enabled: Number.isSafeInteger(id) && id > 0,
   });
 
 // ── Case mutations ───────────────────────────────────────────────────────────
@@ -52,7 +60,10 @@ export const useCreateCase = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (data: CreateCaseData) => createCase(data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["cases"] }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["workspace"] });
+      return qc.invalidateQueries({ queryKey: ["cases"] });
+    },
   });
 };
 
@@ -73,9 +84,11 @@ export const useUpdateCaseWithMeta = () => {
   return useMutation({
     mutationFn: ({ id, data }: { id: number; data: UpdateCaseData }) =>
       updateCaseWithMeta(id, data),
-    onSuccess: (_data, variables) => {
-      qc.invalidateQueries({ queryKey: ["cases"] });
-      qc.invalidateQueries({ queryKey: ["cases", variables.id] });
+    onSuccess: () => {
+      // The roster and Today both display the current patient-to-case link.
+      void qc.invalidateQueries({ queryKey: ["workspace"] });
+      // Keep the edit pending until the case header has refreshed too.
+      return qc.invalidateQueries({ queryKey: ["cases"] });
     },
   });
 };

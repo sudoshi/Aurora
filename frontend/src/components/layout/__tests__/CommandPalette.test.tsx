@@ -41,7 +41,9 @@ describe("CommandPalette", () => {
       await user.type(field(), "administration");
       expect(screen.queryAllByRole("option").length > 0).toBe(admin);
       await user.clear(field());
-      expect(screen.queryAllByRole("option", { name: /sign-in|authentication|single sign/i }).length > 0).toBe(superAdmin);
+      for (const name of [/sign-in|authentication|single sign/i, /^AI providers/i, /^Roles and permissions/i]) {
+        expect(screen.queryAllByRole("option", { name }).length > 0).toBe(superAdmin);
+      }
       unmount();
     }
   });
@@ -56,6 +58,35 @@ describe("CommandPalette", () => {
     expect(screen.getAllByRole("option")[0]).toHaveTextContent("Wren Imaging");
     await user.click(screen.getByRole("option", { name: /Imaging plan/ }));
     expect(screen.getByLabelText("Address")).toHaveTextContent("/profiles/8");
+  });
+
+  it("removes the old record immediately, even if Enter lands during the next debounce", async () => {
+    const user = userEvent.setup();
+    route("get", "/api/search", () => ok({ results: [found("1", "Wren Ashdown")] }));
+    show(["clinician"]);
+    const input = screen.getByRole("combobox", { name: /search patients/i });
+    await user.type(input, "wren");
+    const oldRecord = await screen.findByRole("option", { name: /Wren Ashdown/ });
+    expect(input).toHaveAttribute("aria-activedescendant", oldRecord.id);
+    await user.keyboard("z{ArrowDown}{Enter}");
+    expect(oldRecord).not.toBeInTheDocument();
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+    expect(screen.getByRole("dialog")).toBeVisible();
+    expect(screen.getByLabelText("Address")).not.toHaveTextContent("/profiles/1");
+    await user.keyboard("{Escape}");
+  });
+
+  it("does not change the keyboard choice when the network inserts records above it", async () => {
+    const user = userEvent.setup();
+    route("get", "/api/search", () => ok({ results: [found("5", "Imaging study")] }));
+    show(["clinician"]);
+    await user.type(field(), "imaging");
+    await user.keyboard("{ArrowDown}");
+    const choice = selected()[0];
+    await screen.findByRole("option", { name: /Imaging study/ });
+    expect(selected()[0]).toEqual(choice);
+    await user.keyboard("{Enter}");
+    expect(screen.getByLabelText("Address")).not.toHaveTextContent("/profiles/5");
   });
 
   it("finds handbook pages by their text and says when nothing matches", async () => {

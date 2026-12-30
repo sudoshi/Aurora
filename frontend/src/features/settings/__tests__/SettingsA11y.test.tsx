@@ -81,6 +81,19 @@ describe("SettingsPage accessibility, switch labels, and error states", () => {
     ).toBeInTheDocument();
 
     expect((await axe(container)).violations).toEqual([]);
+
+    // Appearance tab offers distinct Obsidian (Night) and Ceramic (Day) previews and passes axe
+    await user.click(screen.getByRole("tab", { name: /^appearance$/i }));
+    expect(screen.getByRole("radio", { name: /night/i })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: /day/i })).toBeInTheDocument();
+    expect(screen.getByText("Obsidian")).toBeInTheDocument();
+    expect(screen.getByText("Ceramic")).toBeInTheDocument();
+    expect((await axe(container)).violations).toEqual([]);
+
+    // Account & Security tab passes axe
+    await user.click(screen.getByRole("tab", { name: /^account & security$/i }));
+    expect(screen.getByLabelText("Current password")).toBeInTheDocument();
+    expect((await axe(container)).violations).toEqual([]);
   });
 
   it("degrades visibly with role='alert' on notification load and save errors", async () => {

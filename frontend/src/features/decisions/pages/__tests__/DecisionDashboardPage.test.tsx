@@ -17,6 +17,10 @@ const decision = {
 function serve(status: string) {
   const { votes_summary: _s, votes_count: _c, ...detail } = decision;
   server.use(
+    http.get("/api/cases/20", () => HttpResponse.json({ success: true, data: {
+      ...decision.clinical_case, patient_id: 17,
+      patient: { id: 17, first_name: "Example", last_name: "Person", mrn: "TEST-17" },
+    } })),
     http.get("/api/workspace/overview", () => HttpResponse.json({ data: { counts: { needs_my_vote: 0, open_follow_ups: 0 }, votes_needed: [], sessions: [], tasks: [], follow_ups: [] } })),
     http.get("/api/decisions/dashboard", () => HttpResponse.json({ success: true, data: { data: [{ ...decision, status }], current_page: 1, last_page: 1, per_page: 20, total: 1 } })),
     http.get("/api/decisions/7", () => HttpResponse.json({ success: true, data: { ...detail, status, votes: [{ id: 1, decision_id: 7, user_id: 8, vote: "agree", comment: null, created_at: "" }] } })),
@@ -25,6 +29,28 @@ function serve(status: string) {
 }
 
 describe("DecisionDashboardPage", () => {
+  it("does not offer actions if the case and observer role could not be verified", async () => {
+    serve("proposed");
+    server.use(http.get("/api/cases/20", () => HttpResponse.json({}, { status: 403 })));
+    renderWithProviders(<DecisionDashboardPage />, { initialRoute: "/decisions?open=7" });
+    const dialog = within(await screen.findByRole("dialog", { name: "Decision" }));
+    expect(await dialog.findByText(/unable to verify the linked case/i)).toBeVisible();
+    expect(dialog.queryByRole("button", { name: /^agree/i })).toBeNull();
+  });
+
+  it("blocks voting when a decision refers to a previous patient on the case", async () => {
+    serve("proposed");
+    server.use(http.get("/api/decisions/7", () => HttpResponse.json({
+      success: true, data: { ...decision, patient_id: 22 },
+    })));
+    renderWithProviders(<DecisionDashboardPage />, { initialRoute: "/decisions?open=7" });
+    const dialog = within(await screen.findByRole("dialog", { name: "Decision" }));
+    expect(await dialog.findByText(/unable to verify the linked case/i)).toBeVisible();
+    expect(dialog.queryByText("Example Person")).toBeNull();
+    expect(dialog.queryByRole("button", { name: /^agree/i })).toBeNull();
+    expect(dialog.queryByRole("button", { name: "Approve" })).toBeNull();
+  });
+
   it("opens the decision named in the URL, sends a comment with the vote, and shows the server's 409", async () => {
     const user = userEvent.setup();
     let body: unknown;
@@ -37,6 +63,8 @@ describe("DecisionDashboardPage", () => {
 
     const dialog = await screen.findByRole("dialog", { name: "Decision" });
     expect(await within(dialog).findByText("Matched sequences, please")).toBeInTheDocument();
+    expect(within(dialog).getByText("Example Person")).toBeVisible();
+    expect(within(dialog).getByText("MRN TEST-17")).toBeVisible();
     await user.type(within(dialog).getByLabelText(/comment with your vote/i), "Agree with the interval");
     await user.click(within(dialog).getByRole("button", { name: /^agree 1/i }));
     await waitFor(() => expect(body).toEqual({ vote: "agree", comment: "Agree with the interval" }));

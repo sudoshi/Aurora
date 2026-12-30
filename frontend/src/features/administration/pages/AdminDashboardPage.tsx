@@ -24,6 +24,7 @@ export default function AdminDashboardPage() {
   const { data: aiProviders } = useAiProviders(superAdmin);
   const { data: health } = useSystemHealth();
   const activeAi = aiProviders?.find(({ is_active }) => is_active);
+  const attentionCount = health?.services.filter(needsAttention).length;
 
   return (
     <div className="page">
@@ -33,14 +34,14 @@ export default function AdminDashboardPage() {
           <p className="page-subtitle">Accounts, access and the services behind Aurora.</p>
         </div>
       </header>
-      <div className="figures">
+      <div className="figures admin-figures">
         <Link className="figure" to="/admin/users"><span className="figure-value">{users?.total ?? "–"}</span><span className="figure-label">Accounts</span></Link>
         {superAdmin && <Link className="figure" to="/admin/roles"><span className="figure-value">{roles?.length ?? "–"}</span><span className="figure-label">Roles</span></Link>}
-        <Link className="figure" to="/admin/system-health"><span className="figure-value">{health?.services.filter(needsAttention).length ?? "–"}</span><span className="figure-label">Services needing attention</span></Link>
+        <Link className={attentionCount ? "figure is-attention" : "figure"} to="/admin/system-health"><span className="figure-value">{attentionCount ?? "–"}</span><span className="figure-label">Services needing attention</span></Link>
         {superAdmin && <Link className="figure" to="/admin/ai-providers"><span className="figure-value">{aiProviders ? (activeAi?.display_name ?? "None") : "–"}</span><span className="figure-label">Active AI provider</span></Link>}
       </div>
       <div className="split" style={{ marginTop: 20 }}>
-        <ul className="panel panel-flush rows" style={{ alignSelf: "start" }}>
+        <ul className="panel panel-flush rows admin-nav-list" style={{ alignSelf: "start" }}>
           {AREAS.filter((area) => superAdmin || !area.superAdminOnly).map(({ href, title, text }) => (
             <li key={href}>
               <Link to={href} className="row">

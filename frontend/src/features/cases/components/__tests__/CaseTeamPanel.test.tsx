@@ -12,6 +12,7 @@ afterEach(() => {
   server.resetHandlers();
 });
 
+const record = { id: 7, title: "Review findings", patient_id: null, created_by: 1 };
 const EXISTING_MEMBERS: CaseTeamMember[] = [
   {
     id: 1,
@@ -86,7 +87,7 @@ describe("CaseTeamPanel name-based teammate search and invite/remove flows", () 
     );
 
     const { container } = renderWithProviders(
-      <CaseTeamPanel caseId={7} createdBy={1} teamMembers={EXISTING_MEMBERS} />,
+      <CaseTeamPanel record={record} teamMembers={EXISTING_MEMBERS} />,
     );
 
     // Email addresses must NOT be exposed in the team list
@@ -97,6 +98,7 @@ describe("CaseTeamPanel name-based teammate search and invite/remove flows", () 
     const dialog = screen.getByRole("dialog", { name: /add team member/i });
     const searchInput = within(dialog).getByRole("combobox", { name: /^teammate$/i });
     const submitBtn = within(dialog).getByRole("button", { name: /^add member$/i });
+    expect(submitBtn).toHaveAccessibleDescription(/No linked patient.*Case 7.*Review findings/);
     expect(submitBtn).toBeDisabled();
 
     // 1-char input shows helper text and does not fire search
@@ -162,7 +164,7 @@ describe("CaseTeamPanel name-based teammate search and invite/remove flows", () 
     );
 
     renderWithProviders(
-      <CaseTeamPanel caseId={7} createdBy={1} teamMembers={EXISTING_MEMBERS} />,
+      <CaseTeamPanel record={record} teamMembers={EXISTING_MEMBERS} />,
     );
 
     fireEvent.click(screen.getByRole("button", { name: /^add member$/i }));

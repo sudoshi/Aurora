@@ -28,11 +28,11 @@ export default function GenomicsPage() {
   const tab = TABS.some((t) => t.id === requested) ? requested! : "variants";
   const openTab = (id: string) => setParams({ tab: id }, { replace: true });
 
-  const figures: { label: string; value: number | undefined; tab?: string }[] = [
+  const figures: { label: string; value: number | undefined; tab?: string; attention?: boolean }[] = [
     { label: "Variants", value: stats?.total_variants, tab: "variants" },
     { label: "Pathogenic or oncogenic", value: stats?.pathogenic_count },
     { label: "Uncertain significance", value: stats?.vus_count },
-    { label: "Need patient matching", value: stats?.review_required },
+    { label: "Need patient matching", value: stats?.review_required, attention: (stats?.review_required ?? 0) > 0 },
     { label: "Files uploaded", value: stats?.total_uploads, tab: "uploads" },
   ];
   const topGenes = Object.entries(stats?.top_genes ?? {});
@@ -56,7 +56,7 @@ export default function GenomicsPage() {
           const content = <><span className="figure-value">{f.value!.toLocaleString()}</span><span className="figure-label">{f.label}</span></>;
           return f.tab
             ? <button key={f.label} type="button" className="figure" onClick={() => openTab(f.tab!)}>{content}</button>
-            : <div key={f.label} className="figure">{content}</div>;
+            : <div key={f.label} className={f.attention ? "figure is-attention" : "figure"}>{content}</div>;
         })}
       </div>
 

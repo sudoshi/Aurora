@@ -12,7 +12,7 @@ interface OdysseyStatusStepperProps {
 export function OdysseyStatusStepper({ current, allowed, visited = [], onTransition, isPending }: OdysseyStatusStepperProps) {
   return (
     <div className="stack">
-      <ol className="stages" aria-label="Stages of the odyssey" tabIndex={0}>
+      <ol className="stages odyssey-stages" aria-label="Stages of the odyssey" tabIndex={0}>
         {ODYSSEY_STATES.map((state) => (
           <li key={state} aria-current={state === current ? "step" : undefined} className={visited.includes(state) ? "is-visited" : undefined}>
             {ODYSSEY_LABELS[state]}

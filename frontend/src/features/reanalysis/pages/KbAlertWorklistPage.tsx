@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { Pager } from "@/features/genomics/components/Pager";
-import { usePatientNames } from "@/features/genomics/hooks/usePatientNames";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { formatDate, humanize } from "@/lib/dates";
 import { AlertBasis, AlertChange } from "../components/AlertChange";
 import { ResolveAlertDialog } from "../components/ResolveAlertDialog";
@@ -19,7 +19,7 @@ export default function KbAlertWorklistPage() {
   const [severity, setSeverity] = useState<KbAlertSeverity | "">("");
   const [page, setPage] = useState(1);
   const [resolving, setResolving] = useState<{ alert: KbChangeAlert; resolution: KbAlertResolution } | null>(null);
-  const nameOf = usePatientNames();
+  const nameOf = usePatientLabels();
   const { data, isLoading, isError, isFetching, refetch } = useKbAlertWorklist({
     ...(status === "all" ? {} : { status }), ...(severity ? { severity } : {}), page,
   });
@@ -34,7 +34,7 @@ export default function KbAlertWorklistPage() {
         </div>
       </header>
 
-      <div className="toolbar">
+      <div className="toolbar filter-bar neo-surface">
         <div className="segmented" role="group" aria-label="Alert status">
           {STATUSES.map((s) => <button key={s.value} type="button" aria-pressed={status === s.value} onClick={() => { setStatus(s.value); setPage(1); }}>{s.label}</button>)}
         </div>
@@ -59,7 +59,7 @@ export default function KbAlertWorklistPage() {
                 <thead><tr><th scope="col">Patient</th><th scope="col">Gene</th><th scope="col">Change</th><th scope="col">Source</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Raised</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
                 <tbody>
                   {alerts.map((a) => (
-                    <tr key={a.id}>
+                    <tr key={a.id} className={`alert-row is-${a.severity}`}>
                       <td><Link className="link" to={`/profiles/${a.patient_id}`}>{nameOf(a.patient_id)}</Link></td>
                       <td><span className="gene">{alertGene(a)}</span></td>
                       <td><AlertChange alert={a} /><AlertBasis alert={a} /></td>

@@ -13,14 +13,19 @@ export function AccountAccess({ user }: { user: User }) {
   const change = (active: boolean) => setActive.mutate({ id: user.id, active }, { onSettled: () => setConfirming(false) });
 
   return (
-    <section>
+    <section className="admin-drawer-section">
       <h3 className="section-title">Sign-in</h3>
-      <p className="section-note" style={{ margin: "6px 0 10px" }}>
-        {isSelf ? "This is your own account, so you cannot deactivate it."
-          : !user.is_active ? "This account cannot sign in. Its records are kept."
-            : confirming ? `${user.name} will be signed out everywhere and cannot sign in until the account is activated again.`
+      {confirming ? (
+        <p className="notice notice-warning" style={{ margin: "8px 0 12px" }}>
+          {user.name} will be signed out everywhere and cannot sign in until the account is activated again.
+        </p>
+      ) : (
+        <p className="section-note" style={{ margin: "6px 0 10px" }}>
+          {isSelf ? "This is your own account, so you cannot deactivate it."
+            : !user.is_active ? "This account cannot sign in. Its records are kept."
               : "Deactivate the account to stop sign-in without deleting anything."}
-      </p>
+        </p>
+      )}
       {!isSelf && (
         <div className="toolbar">
           {!user.is_active && <Button size="sm" variant="primary" disabled={setActive.isPending} onClick={() => change(true)}>Activate account</Button>}

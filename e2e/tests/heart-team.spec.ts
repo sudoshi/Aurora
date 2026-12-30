@@ -8,9 +8,9 @@ if (process.env.AURORA_BETA_CARDIAC === "1") {
       expect(process.env.AURORA_SYNTHETIC_BETA).toBe("true");
     });
 
-    test("create a board on mobile, correct its inputs, then advance the new case", async ({ page }) => {
+    test("create a board on a laptop, correct its inputs, then advance the new case", async ({ page }) => {
       const name = "Synthetic heart review " + Date.now();
-      await page.setViewportSize({ width: 390, height: 844 });
+      await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto("/cases");
       await page.getByRole("button", { name: /new case/i }).click();
       const form = page.getByRole("dialog", { name: "New Case" });

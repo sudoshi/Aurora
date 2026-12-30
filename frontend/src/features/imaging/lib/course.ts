@@ -5,7 +5,7 @@ import { modalityName, monthName } from "./labels";
 const DAY = 86_400_000;
 export const MAX_TREATMENTS = 10;
 
-export interface CourseBar { drug: DrugExposure; left: number; width: number; earlier: boolean; ongoing: boolean }
+export interface CourseBar { drug: DrugExposure; left: number; width: number; earlier: boolean }
 export interface CourseMark { study: TimelineStudy; at: number }
 export interface Course {
   modalities: { name: string; marks: CourseMark[] }[];
@@ -48,7 +48,8 @@ export function buildCourse(studies: TimelineStudy[], drugs: DrugExposure[]): Co
   const at = (value: number) => ((value - start) / (end - start)) * 100;
 
   const names = [...new Set(dated.map((s) => modalityName(s.modality)))];
-  const shown = drugs.filter((d) => d.start_date && (!d.end_date || time(d.end_date) >= start));
+  // A missing end is not evidence that treatment continued through the last scan.
+  const shown = drugs.filter((d) => d.start_date && time(d.end_date || d.start_date) >= start);
   const drugNames = [...new Set([...shown].sort((a, b) => time(a.start_date) - time(b.start_date)).map((d) => d.drug_name))];
   // Too many lanes hide the course, so the most recent treatments stay and the table lists all.
   const kept = drugNames.slice(-MAX_TREATMENTS);
@@ -62,11 +63,11 @@ export function buildCourse(studies: TimelineStudy[], drugs: DrugExposure[]): Co
       name,
       bars: shown.filter((d) => d.drug_name === name).map((drug) => {
         const from = Math.max(time(drug.start_date), start);
-        const to = drug.end_date ? time(drug.end_date) : end;
-        return { drug, left: at(from), width: Math.max(at(to) - at(from), 0), earlier: time(drug.start_date) < start, ongoing: !drug.end_date };
+        const to = drug.end_date ? time(drug.end_date) : from;
+        return { drug, left: at(from), width: Math.max(at(to) - at(from), 0), earlier: time(drug.start_date) < start };
       }),
     })),
-    hiddenTreatments: new Set(drugs.map((d) => d.drug_name)).size - kept.length,
+    hiddenTreatments: drugs.length - shown.filter((d) => kept.includes(d.drug_name)).length,
     ticks: axisTicks(start, end),
   };
 }

@@ -11,7 +11,7 @@
  * `event.source === iframeRef.current.contentWindow`) are accepted.
  */
 
-import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback, useId } from "react";
 import { AlertCircle, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { imagingApi } from "../api/imagingApi";
@@ -33,6 +33,9 @@ interface OhifViewerProps {
   studyInstanceUid: string;
   studyId?: number;
   personId?: number | null;
+  studyLabel?: string;
+  patientLabel?: string;
+  isExampleScan?: boolean;
   viewerUrl?: string;
   className?: string;
   loadTimeoutMs?: number;
@@ -41,14 +44,24 @@ interface OhifViewerProps {
 
 type SessionState = "checking" | "connected" | "not_connected" | "error";
 
-export default function OhifViewer({
+export default function OhifViewer(props: OhifViewerProps) {
+  // Never carry a pending measurement across a study change or patient relink.
+  const context = `${props.studyId}-${props.studyInstanceUid}-${props.personId}`;
+  return <ViewerSession key={context} {...props} />;
+}
+
+function ViewerSession({
   studyInstanceUid,
   studyId,
+  studyLabel,
+  patientLabel,
+  isExampleScan = false,
   viewerUrl = "/ohif/viewer",
   className = "",
   loadTimeoutMs = DEFAULT_IFRAME_LOAD_TIMEOUT_MS,
   onMeasurementSaved,
 }: OhifViewerProps) {
+  const contextId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(600);
@@ -124,8 +137,9 @@ export default function OhifViewer({
     return () => window.removeEventListener("resize", recalcHeight);
   }, [recalcHeight]);
 
-  // Listen for measurement events strictly from the active same-origin OHIF iframe
-  useEffect(() => {
+  // Subscribe in the frame's mount commit. A ready or measurement event can
+  // otherwise arrive before the passive effects run.
+  useLayoutEffect(() => {
     if (!studyId || sessionState !== "connected") return;
 
     function handleMessage(event: MessageEvent) {
@@ -149,6 +163,13 @@ export default function OhifViewer({
       if (data.type === "ohif:measurement:added" || data.type === "ohif:measurement:updated") {
         const p = data.payload;
         if (!p || typeof p.uid !== "string" || !p.uid.trim()) return;
+        // Some tools omit the study UID. An explicit conflicting UID must
+        // never be saved against the study shown in the viewer header.
+        if (p.StudyInstanceUID && p.StudyInstanceUID !== studyInstanceUid) {
+          setRejectedNotice("Measurement refused. Its study does not match this viewer.");
+          setPending((prev) => prev.filter((m) => m.uid !== p.uid));
+          return;
+        }
 
         const checked = validateOhifMeasurement(p);
         if (!checked.ok) {
@@ -178,7 +199,7 @@ export default function OhifViewer({
 
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, [studyId, sessionState, iframeKey]);
+  }, [studyId, studyInstanceUid, sessionState, iframeKey]);
 
   // Save pending measurements; retain failed saves for retry without duplicating successes
   const saveAllPending = useCallback(async () => {
@@ -187,7 +208,7 @@ export default function OhifViewer({
     setSaveError(null);
 
     const snapshot = [...pending];
-    const succeededUids = new Set<string>();
+    const saved = new Map<string, ValidatedOhifMeasurement>();
     let failedCount = 0;
 
     for (const item of snapshot) {
@@ -200,15 +221,22 @@ export default function OhifViewer({
           algorithm_name: "ohif-viewer",
           confidence: 1.0,
         });
-        succeededUids.add(item.uid);
+        saved.set(item.uid, item.validated);
       } catch {
         failedCount += 1;
       }
     }
 
-    if (succeededUids.size > 0) {
-      setPending((prev) => prev.filter((m) => !succeededUids.has(m.uid)));
-      setSavedCount((c) => c + succeededUids.size);
+    if (saved.size > 0) {
+      // A measurement can change in the viewer while its save is in flight.
+      // Clear the submitted value only, leaving a newer edit ready for review.
+      setPending((prev) => prev.filter(({ uid, validated }) => {
+        const sent = saved.get(uid);
+        return !sent || sent.measurement_type !== validated.measurement_type ||
+          sent.measurement_name !== validated.measurement_name ||
+          sent.value_as_number !== validated.value_as_number || sent.unit !== validated.unit;
+      }));
+      setSavedCount((c) => c + saved.size);
       onMeasurementSaved?.();
     }
 
@@ -255,7 +283,7 @@ export default function OhifViewer({
 
   if (sessionState === "not_connected") {
     return (
-      <div ref={containerRef} role="status" className={cn("empty-state", className)}>
+      <div ref={containerRef} role="status" className={cn("empty-state viewer-empty", className)}>
         <p className="empty-title">Imaging viewer is not connected</p>
         <p className="empty-message">The study details, measurements and patient history remain available.</p>
       </div>
@@ -264,7 +292,7 @@ export default function OhifViewer({
 
   if (sessionState === "error") {
     return (
-      <div ref={containerRef} role="alert" className={cn("empty-state", className)}>
+      <div ref={containerRef} role="alert" className={cn("empty-state viewer-empty", className)}>
         <p className="empty-title">Unable to open an imaging viewer session</p>
         <button
           type="button"
@@ -284,50 +312,29 @@ export default function OhifViewer({
 
   return (
     <div ref={containerRef} className={cn("viewer-frame", className)}>
-      {loading && !unreachable && <div className="viewer-cover"><p className="section-note">Loading OHIF viewer</p></div>}
-
-      {unreachable && (
-        <div role="alert" className="viewer-cover">
-          <div className="empty-state">
-            <p className="empty-title">{iframeTimedOut ? "The OHIF viewer is unreachable or timed out while loading." : "The OHIF viewer failed to load."}</p>
-            <div className="toolbar">
-              <button type="button" className="btn btn-secondary btn-sm" onClick={handleRetryViewer}>Retry viewer</button>
-              <button type="button" className="btn btn-ghost btn-sm" disabled={openingTab} onClick={() => void handleOpenNewWindow()}>Open in a new tab</button>
-            </div>
-          </div>
+      <div className="viewer-bar">
+        <div className="viewer-bar-id" id={contextId}>
+          {isExampleScan && <span className="badge badge-warning">Example scan · Different person</span>}
+          {!isExampleScan && patientLabel && <span className="viewer-bar-title">{patientLabel}</span>}
+          {studyLabel && <span>{studyLabel}</span>}
+          <span className="viewer-bar-uid" title={studyInstanceUid}>{studyInstanceUid}</span>
         </div>
-      )}
 
-      <iframe
-        key={iframeKey}
-        ref={iframeRef}
-        src={ohifUrl}
-        title="OHIF DICOM Viewer"
-        style={{ height }}
-        onLoad={() => {
-          setLoading(false);
-          setIframeTimedOut(false);
-          recalcHeight();
-          const iframe = iframeRef.current;
-          if (iframe?.contentWindow) {
-            const triggerResize = () => {
-              try {
-                iframe.contentWindow?.dispatchEvent(new Event("resize"));
-              } catch {
-                /* cross-origin */
-              }
-            };
-            setTimeout(triggerResize, 500);
-            setTimeout(triggerResize, 1500);
-            setTimeout(triggerResize, 3000);
-          }
-        }}
-        onError={() => {
-          setLoading(false);
-          setIframeError(true);
-        }}
-        allow="fullscreen"
-      />
+        <div className="viewer-tools">
+          {pending.length > 0 && studyId && (
+            <button type="button" className="btn btn-primary btn-sm" aria-describedby={contextId} onClick={() => void saveAllPending()} disabled={saving}>
+              {saving ? "Saving…" : `${saveError ? "Retry Save" : "Save"} ${pending.length} measurement${pending.length > 1 ? "s" : ""}`}
+            </button>
+          )}
+          {savedCount > 0 && pending.length === 0 && <span className="badge badge-success">{savedCount} saved</span>}
+          {bridgeReady && !loading && !unreachable && <span className="badge badge-primary" title="Measurements drawn in the viewer can be saved to this study.">Measurements linked</span>}
+          {!loading && !unreachable && (
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => void handleOpenNewWindow()} disabled={openingTab}>
+              <ExternalLink size={14} aria-hidden="true" />Open in a new tab
+            </button>
+          )}
+        </div>
+      </div>
 
       {(saveError || rejectedNotice) && (
         <div className="viewer-messages">
@@ -336,19 +343,51 @@ export default function OhifViewer({
         </div>
       )}
 
-      <div className="viewer-tools">
-        {pending.length > 0 && studyId && (
-          <button type="button" className="btn btn-primary btn-sm" onClick={() => void saveAllPending()} disabled={saving}>
-            {saveError ? "Retry Save" : "Save"} {pending.length} measurement{pending.length > 1 ? "s" : ""}
-          </button>
+      <div className="viewer-stage">
+        {loading && !unreachable && <div className="viewer-cover"><p className="section-note">Loading OHIF viewer</p></div>}
+
+        {unreachable && (
+          <div role="alert" className="viewer-cover">
+            <div className="empty-state viewer-empty">
+              <p className="empty-title">{iframeTimedOut ? "The OHIF viewer is unreachable or timed out while loading." : "The OHIF viewer failed to load."}</p>
+              <div className="toolbar">
+                <button type="button" className="btn btn-secondary btn-sm" onClick={handleRetryViewer}>Retry viewer</button>
+                <button type="button" className="btn btn-ghost btn-sm" disabled={openingTab} onClick={() => void handleOpenNewWindow()}>Open in a new tab</button>
+              </div>
+            </div>
+          </div>
         )}
-        {savedCount > 0 && pending.length === 0 && <span className="badge badge-success">{savedCount} saved</span>}
-        {bridgeReady && !loading && !unreachable && <span className="badge badge-primary" title="Measurements drawn in the viewer can be saved to this study.">Measurements linked</span>}
-        {!loading && !unreachable && (
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => void handleOpenNewWindow()} disabled={openingTab}>
-            <ExternalLink size={14} aria-hidden="true" />Open in a new tab
-          </button>
-        )}
+
+        <iframe
+          key={iframeKey}
+          ref={iframeRef}
+          src={ohifUrl}
+          title="OHIF DICOM Viewer"
+          style={{ height }}
+          onLoad={() => {
+            setLoading(false);
+            setIframeTimedOut(false);
+            recalcHeight();
+            const iframe = iframeRef.current;
+            if (iframe?.contentWindow) {
+              const triggerResize = () => {
+                try {
+                  iframe.contentWindow?.dispatchEvent(new Event("resize"));
+                } catch {
+                  /* cross-origin */
+                }
+              };
+              setTimeout(triggerResize, 500);
+              setTimeout(triggerResize, 1500);
+              setTimeout(triggerResize, 3000);
+            }
+          }}
+          onError={() => {
+            setLoading(false);
+            setIframeError(true);
+          }}
+          allow="fullscreen"
+        />
       </div>
     </div>
   );

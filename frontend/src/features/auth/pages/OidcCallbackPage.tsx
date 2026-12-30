@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Loader2 } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 import { AxiosError } from "axios";
 import { authApi } from "@/features/auth/api/authApi";
 import AuthLayout from "@/features/auth/components/AuthLayout";
@@ -53,18 +53,24 @@ export default function OidcCallbackPage() {
 
   return (
     <AuthLayout>
-      <h1 className="page-title">Single sign-on</h1>
-      <p className="page-subtitle auth-intro">Completing your Authentik login</p>
+      <div className="auth-card-head">
+        <p className="auth-kicker">OpenID Connect</p>
+        <h1 className="page-title">Single sign-on</h1>
+        <p className="page-subtitle auth-intro">Completing your Authentik login</p>
+      </div>
 
       {error ? (
         <>
-          <p role="alert" className="notice notice-critical">{error}</p>
+          <p role="alert" className="notice notice-critical">
+            <AlertCircle size={16} aria-hidden="true" />
+            <span>{error}</span>
+          </p>
           <p className="auth-footer">
             <Link to="/login">Return to sign in</Link>
           </p>
         </>
       ) : (
-        <div role="status" className="toolbar">
+        <div role="status" className="auth-status-well">
           <Loader2 className="auth-spinner" size={18} aria-hidden="true" />
           <span>Checking your session</span>
         </div>

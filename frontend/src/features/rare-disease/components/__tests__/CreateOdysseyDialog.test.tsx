@@ -28,7 +28,7 @@ describe("CreateOdysseyDialog", () => {
       { initialRoute: "/" },
     );
 
-    expect(screen.getByText("Tessa Velorin")).toBeInTheDocument();
+    expect(screen.getByText("Tessa Velorin · MRN CX-SUR-003")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Change" })).toBeNull();
     expect(screen.queryByPlaceholderText("Name or MRN")).toBeNull();
     expect(screen.getByRole("button", { name: "Create odyssey" })).toBeDisabled();

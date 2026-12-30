@@ -122,6 +122,14 @@ describe("GenomicAnalysisPage, TumorBoardPage, and ClinVarPanel accuracy", () =>
     expect(screen.getByText(/no tmb data computed/i)).toBeInTheDocument();
   });
 
+  it("withholds evidence returned for a different molecular board patient", async () => {
+    server.use(http.get("/api/genomics/tumor-board/7", () =>
+      HttpResponse.json({ data: { person_id: 8, evidence_summary: "Wrong record" } })));
+    renderWithProviders(<TumorBoardPage />, { initialRoute: "/genomics/tumor-board?patient=7" });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Unable to load the evidence for this patient.");
+    expect(screen.queryByText("Wrong record")).not.toBeInTheDocument();
+  });
+
   it("renders TumorBoard variant string first, Aurora clinical_significance, 'Recorded Tier I/II', and 'Not reached' when median is null", async () => {
     const user = userEvent.setup();
 

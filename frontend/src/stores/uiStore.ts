@@ -17,8 +17,6 @@ interface UiState {
   toggleCommandPalette: () => void;
   navCollapsed: boolean;
   toggleNavCollapsed: () => void;
-  mobileNavOpen: boolean;
-  setMobileNavOpen: (open: boolean) => void;
   theme: Theme;
   chooseTheme: (theme: Theme) => void;
   toggleTheme: () => void;
@@ -38,8 +36,6 @@ export const useUiStore = create<UiState>()((set, get) => ({
     }
     set({ navCollapsed });
   },
-  mobileNavOpen: false,
-  setMobileNavOpen: (mobileNavOpen) => set({ mobileNavOpen }),
   theme: storedTheme(),
   chooseTheme: (theme) => {
     setTheme(theme);

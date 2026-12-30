@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
@@ -47,21 +48,23 @@ export default function UserAuditPage() {
         </div>
       </header>
 
-      <div className="split">
+      <div className="split audit-workspace">
         <div className="stack">
-          <div className="toolbar">
-            <select aria-label="Person" className="form-input form-select filter-select" value={value("user")} onChange={(event) => set("user", event.target.value)}>
-              <option value="">Everyone</option>
-              {people?.data.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-            </select>
-            <select aria-label="Action" className="form-input form-select filter-select" value={value("action")} onChange={(event) => set("action", event.target.value)}>
-              <option value="">All actions</option>
-              {Object.entries(AUDIT_ACTIONS).map(([action, label]) => <option key={action} value={action}>{label}</option>)}
-            </select>
-            <label className="date-filter">From<input type="date" className="form-input" value={value("from")} onChange={(event) => set("from", event.target.value)} /></label>
-            <label className="date-filter">To<input type="date" className="form-input" value={value("to")} onChange={(event) => set("to", event.target.value)} /></label>
-            {filters.feature && <button type="button" className="filter-chip" aria-pressed="true" onClick={() => set("feature", "")}>{featureLabel(filters.feature)}</button>}
-            {filtered && <Button variant="ghost" size="sm" onClick={() => setParams({})}>Clear filters</Button>}
+          <div className="panel admin-filter-bar" style={{ marginBottom: 0 }}>
+            <div className="toolbar">
+              <select aria-label="Person" className="form-input form-select filter-select" value={value("user")} onChange={(event) => set("user", event.target.value)}>
+                <option value="">Everyone</option>
+                {people?.data.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              </select>
+              <select aria-label="Action" className="form-input form-select filter-select" value={value("action")} onChange={(event) => set("action", event.target.value)}>
+                <option value="">All actions</option>
+                {Object.entries(AUDIT_ACTIONS).map(([action, label]) => <option key={action} value={action}>{label}</option>)}
+              </select>
+              <label className="date-filter">From<input type="date" className="form-input" value={value("from")} onChange={(event) => set("from", event.target.value)} /></label>
+              <label className="date-filter">To<input type="date" className="form-input" value={value("to")} onChange={(event) => set("to", event.target.value)} /></label>
+              {filters.feature && <button type="button" className="filter-chip" aria-pressed="true" onClick={() => set("feature", "")}>{featureLabel(filters.feature)}</button>}
+              {filtered && <Button variant="ghost" size="sm" onClick={() => setParams({})}>Clear filters</Button>}
+            </div>
           </div>
 
           {isError ? <QueryErrorState message="The audit log did not load." onRetry={() => void refetch()} isRetrying={isFetching} /> : (
@@ -74,10 +77,16 @@ export default function UserAuditPage() {
                     {data && entries.length === 0 && <tr><td colSpan={5} className="table-empty">{filtered ? "No event matches these filters." : "Nothing has been recorded yet."}</td></tr>}
                     {entries.map((entry) => (
                       <tr key={entry.id}>
-                        <td className="nowrap">{formatDateTime(entry.occurred_at)}</td>
-                        <td className="nowrap">{entry.user_id ? <button type="button" className="link" onClick={() => set("user", String(entry.user_id))}>{entry.user_name ?? "Deleted account"}</button> : "Not signed in"}</td>
-                        <td>{actionLabel(entry.action)}{entry.metadata?.path && <span className="row-meta mono audit-path" title={entry.metadata.path}>{entry.metadata.method} {entry.metadata.path}</span>}</td>
-                        <td>{entry.feature && <button type="button" className="link" onClick={() => set("feature", entry.feature ?? "")}>{featureLabel(entry.feature)}</button>}</td>
+                        <td>{formatDateTime(entry.occurred_at)}</td>
+                        <td>{entry.user_id ? <button type="button" className="link audit-link" onClick={() => set("user", String(entry.user_id))}>{entry.user_name ?? "Deleted account"}</button> : "Not signed in"}</td>
+                        <td>{actionLabel(entry.action)}{entry.metadata?.path && (
+                          <span className="row-meta mono audit-path">
+                            {entry.metadata.method} {entry.metadata.path.split(/(?<=\/)/).map((part, index) => (
+                              <Fragment key={index}>{part}<wbr /></Fragment>
+                            ))}
+                          </span>
+                        )}</td>
+                        <td>{entry.feature && <button type="button" className="link audit-link" onClick={() => set("feature", entry.feature ?? "")}>{featureLabel(entry.feature)}</button>}</td>
                         <td className="mono">{entry.ip_address}</td>
                       </tr>
                     ))}
@@ -90,7 +99,7 @@ export default function UserAuditPage() {
         </div>
 
         <aside className="stack">
-          <div className="figures">
+          <div className="figures admin-figures">
             <div className="figure"><span className="figure-value">{summary?.logins_today ?? "–"}</span><span className="figure-label">Sign-ins today</span></div>
             <div className="figure"><span className="figure-value">{summary?.active_users_week ?? "–"}</span><span className="figure-label">People active this week</span></div>
           </div>
@@ -100,7 +109,7 @@ export default function UserAuditPage() {
             {summary?.top_features.length === 0 && <p className="section-note" style={{ marginTop: 10 }}>No use recorded yet.</p>}
             <ul className="rows">
               {summary?.top_features.map(({ feature, count }) => (
-                <li key={feature} className="row"><button type="button" className="link row-main" onClick={() => set("feature", feature)}>{featureLabel(feature)}</button><span className="num">{count}</span></li>
+                <li key={feature} className="row"><button type="button" className="link row-main audit-link" onClick={() => set("feature", feature)}>{featureLabel(feature)}</button><span className="num">{count}</span></li>
               ))}
             </ul>
           </section>

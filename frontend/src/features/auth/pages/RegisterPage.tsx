@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { AlertCircle, CheckCircle2, ShieldAlert } from "lucide-react";
 import { authApi } from "@/features/auth/api/authApi";
 import { AxiosError } from "axios";
 import AuthLayout from "@/features/auth/components/AuthLayout";
@@ -41,20 +42,27 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout>
-      <h1 className="page-title">{syntheticBeta ? "Assigned test accounts only" : "Create account"}</h1>
-      <p className="page-subtitle auth-intro">
-        {syntheticBeta ? "Self-registration is disabled in this synthetic beta" : "A temporary password is sent to your email address."}
-      </p>
+      <div className="auth-card-head">
+        <p className="auth-kicker">
+          {syntheticBeta ? "Beta access policy" : "Account registration"}
+        </p>
+        <h1 className="page-title">{syntheticBeta ? "Assigned test accounts only" : "Create account"}</h1>
+        <p className="page-subtitle auth-intro">
+          {syntheticBeta
+            ? "Self-registration is disabled in this synthetic beta"
+            : "A temporary password is sent to your email address."}
+        </p>
+      </div>
 
       {syntheticBeta ? (
         <div>
-          <div
-            role="note"
-            className="notice notice-warning"
-          >
-            New account requests are disabled in this isolated synthetic beta.
-            External email delivery is turned off&mdash;sign in with your assigned
-            test account credentials instead.
+          <div role="note" className="notice notice-warning">
+            <ShieldAlert size={16} aria-hidden="true" />
+            <span>
+              New account requests are disabled in this isolated synthetic beta.
+              External email delivery is turned off&mdash;sign in with your assigned
+              test account credentials instead.
+            </span>
           </div>
           <p className="auth-footer">
             <Link to="/login">Return to Sign In</Link>
@@ -63,7 +71,8 @@ export default function RegisterPage() {
       ) : success ? (
         <>
           <p role="status" className="notice notice-info">
-            Check your email for a temporary password
+            <CheckCircle2 size={16} aria-hidden="true" />
+            <span>Check your email for a temporary password</span>
           </p>
           <p className="auth-footer">
             <Link to="/login">Back to Login</Link>
@@ -71,7 +80,12 @@ export default function RegisterPage() {
         </>
       ) : (
         <form onSubmit={handleSubmit}>
-          {error && <p role="alert" className="notice notice-critical">{error}</p>}
+          {error && (
+            <p role="alert" className="notice notice-critical">
+              <AlertCircle size={16} aria-hidden="true" />
+              <span>{error}</span>
+            </p>
+          )}
 
           <div className="form-group">
             <label htmlFor="name" className="form-label">Full Name</label>
@@ -82,6 +96,7 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
+              disabled={loading}
               className="form-input"
               placeholder="Your full name"
             />
@@ -96,6 +111,7 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
+              disabled={loading}
               className="form-input"
               placeholder="you@example.com"
             />
@@ -111,6 +127,7 @@ export default function RegisterPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               autoComplete="tel"
+              disabled={loading}
               className="form-input"
             />
           </div>

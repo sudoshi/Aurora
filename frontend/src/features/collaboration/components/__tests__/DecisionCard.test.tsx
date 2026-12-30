@@ -20,7 +20,7 @@ const decision: Decision = {
 beforeEach(() => {
   useAuthStore.setState({ user: createMockUser({ id: 1 }) });
   route("get", "/api/decisions/3/votes", () => ok([vote(1, 1, "agree", null, "Wren Ashdown"), vote(2, 4, "disagree", "Margins are unclear")]));
-  route("get", "/api/cases/20", () => ok({ id: 20, title: "Liver lesion", team_members: [{ id: 1, user_id: 5, role: "reviewer", user: { id: 5, name: "Alma Quill" } }] }));
+  route("get", "/api/cases/20", () => ok({ id: 20, title: "Liver lesion", patient_id: null, team_members: [{ id: 1, user_id: 5, role: "reviewer", user: { id: 5, name: "Alma Quill" } }] }));
 });
 afterEach(() => resetStores());
 
@@ -52,11 +52,44 @@ describe("DecisionCard", () => {
     renderWithProviders(<DecisionCard decision={{ ...decision, status: "deferred" }} />);
     expect(screen.queryByRole("button", { name: "Defer" })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Reject" }));
+    const review = within(await screen.findByRole("dialog", { name: "Reject decision?" }));
+    expect(await review.findByText("Liver lesion")).toBeVisible();
+    expect(review.getByText("Resect segment IV")).toBeVisible();
+    expect(sent).toHaveLength(0);
+    await userEvent.click(review.getByRole("button", { name: "Cancel" }));
+    expect(sent).toHaveLength(0);
+    await userEvent.click(screen.getByRole("button", { name: "Reject" }));
+    const reject = screen.getByRole("button", { name: "Confirm rejection" });
+    await waitFor(() => expect(reject).toBeEnabled());
+    await userEvent.click(reject);
     expect(await screen.findByRole("alert")).toHaveTextContent("Only a moderator can finalize.");
     await userEvent.click(screen.getByRole("button", { name: "Approve" }));
+    const approve = screen.getByRole("button", { name: "Confirm approval" });
+    await waitFor(() => expect(approve).toBeEnabled());
+    await userEvent.click(approve);
     expect(await screen.findByRole("status")).toHaveTextContent("Decision marked approved");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(sent.map((s) => s.body)).toEqual([{ status: "rejected" }, { status: "approved" }]);
+  });
+
+  it.each([
+    ["recommendation", { recommendation: "Review again" }],
+    ["guideline reference", { guideline_reference: "Updated evidence" }],
+    ["board plan", { board_review: { candidacy: "candidate" as const, procedural_plan: "Revised plan" } }],
+  ] as const)("requires a fresh review if the %s changed while approval was open", async (_, change) => {
+    const sent = route("post", "/api/decisions/3/finalize", () => ok({ ...decision, status: "approved" }));
+    const before: Decision = { ...decision, board_review: { candidacy: "candidate", procedural_plan: "Initial plan" } };
+    const { rerender } = renderWithProviders(<DecisionCard decision={before} />);
+    await userEvent.click(screen.getByRole("button", { name: "Approve" }));
+    const confirm = screen.getByRole("button", { name: "Confirm approval" });
+    await waitFor(() => expect(confirm).toBeEnabled());
+    rerender(<DecisionCard decision={{ ...before, votes_count: 3 }} />);
+    expect(confirm).toBeEnabled();
+    rerender(<DecisionCard decision={{ ...before, ...change }} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("The decision changed");
+    expect(confirm).toBeDisabled();
+    await userEvent.click(confirm);
+    expect(sent).toHaveLength(0);
   });
 
   it("clears the comment once the vote is recorded", async () => {

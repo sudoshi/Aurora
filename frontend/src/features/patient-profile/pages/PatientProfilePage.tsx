@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { StateBadge } from "@/components/ui/StateBadge";
-import { useSetPageTitle } from "@/components/layout/pageTitle";
+import { PatientIdentity } from "@/components/ui/PatientIdentity";
 import { CATEGORY_LABELS, sexLabel } from "@/config/clinical";
 import { useRoster } from "@/features/workspace/api";
 import { ageAt, formatDate, parseClinicalDate } from "@/lib/dates";
@@ -12,14 +12,13 @@ import { usePatientProfile } from "../hooks/useProfiles";
 
 export default function PatientProfilePage() {
   const patientId = Number(useParams<{ personId: string }>().personId);
-  const { data: profile } = usePatientProfile(patientId, PROFILE_VIEW_SECTIONS, { eventLimit: PROFILE_EVENT_PAGE_LIMIT });
+  const { data: profile, isError } = usePatientProfile(patientId, PROFILE_VIEW_SECTIONS, { eventLimit: PROFILE_EVENT_PAGE_LIMIT });
   const { data: roster } = useRoster();
   const addRecentProfile = useProfileStore((s) => s.addRecentProfile);
 
-  const patient = profile?.patient;
+  const patient = isError ? undefined : profile?.patient;
   const listed = roster?.find((p) => p.id === patientId);
   const name = patient ? [patient.first_name, patient.last_name].filter(Boolean).join(" ") || patient.mrn : null;
-  useSetPageTitle(name);
 
   useEffect(() => {
     if (patient && name) addRecentProfile({ patientId, name, mrn: patient.mrn ?? "" });
@@ -27,17 +26,21 @@ export default function PatientProfilePage() {
 
   const age = patient ? ageAt(patient.date_of_birth, patient.deceased_at ? parseClinicalDate(patient.deceased_at) : undefined) : null;
   const facts = patient ? [
-    age === null ? null : `${age} years`, sexLabel(patient.sex), patient.category ? CATEGORY_LABELS[patient.category] : null,
-    patient.deceased_at ? `died ${formatDate(patient.deceased_at)}` : null,
+    age === null || age < 0 ? null : `${age} years`, sexLabel(patient.sex), patient.category ? CATEGORY_LABELS[patient.category] : null,
   ].filter(Boolean).join(", ") : "";
   const record = listed?.case;
 
   return (
     <div>
-      <header className="page-header">
-        <div>
-          <h1 className="page-title">{name ?? "Patient record"}</h1>
-          {patient && <p className="page-subtitle">{listed?.primary_condition && <strong className="patient-problem">{listed.primary_condition}</strong>}{facts}<span className="mono patient-mrn">{patient.mrn}</span></p>}
+      {patient ? (
+        <PatientIdentity patient={patient} variant="profile">
+          {patient.deceased_at && <strong className="patient-deceased">Died {formatDate(patient.deceased_at)}</strong>}
+        </PatientIdentity>
+      ) : <h1 className="page-title">Patient record</h1>}
+      {patient && <header className="page-header patient-identity">
+        <div className="patient-identity-main">
+          {listed?.primary_condition && <strong className="patient-problem">{listed.primary_condition}</strong>}
+          {facts && <p className="page-subtitle">{facts}</p>}
         </div>
         {patient && listed && (
           <div className="page-actions">
@@ -45,8 +48,8 @@ export default function PatientProfilePage() {
               : <Link className="btn btn-primary" to={`/cases?new=1&patient=${patientId}`}>Start a case</Link>}
           </div>
         )}
-      </header>
-      {record?.clinical_question && <p className="patient-question"><span className="row-meta">Clinical question</span>{record.clinical_question}</p>}
+        {record?.clinical_question && <p className="patient-question neo-well"><span className="row-meta">Clinical question</span>{record.clinical_question}</p>}
+      </header>}
       <PatientRecord key={patientId} patientId={patientId} />
     </div>
   );

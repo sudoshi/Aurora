@@ -5,19 +5,18 @@ import { CaseTemplatePanel } from "./CaseTemplatePanel";
 
 export function CaseOverviewTab({ clinicalCase, onEdit }: { clinicalCase: ClinicalCase; onEdit: () => void }) {
   return (
-    <div className="stack" style={{ gap: 32 }}>
-      <div className="split">
-        <div className="stack">
-          <section aria-label="Clinical question">
+    <div className="stack">
+      <div className="case-overview">
+          <section className="panel case-question" aria-labelledby="case-question">
+            <h2 id="case-question" className="section-title">Clinical question</h2>
             {clinicalCase.clinical_question
               ? <p className="question">{clinicalCase.clinical_question}</p>
               : <p className="section-note">No clinical question is written yet.{clinicalCase.can_update && <> <button type="button" className="link" onClick={onEdit}>Add one</button></>}</p>}
-            {clinicalCase.summary && <p className="prose" style={{ marginTop: 14, maxWidth: "82ch" }}>{clinicalCase.summary}</p>}
+            {clinicalCase.summary && <p className="prose neo-well">{clinicalCase.summary}</p>}
           </section>
-          <CaseTemplatePanel clinicalCase={clinicalCase} />
-        </div>
         <CaseContextPanel clinicalCase={clinicalCase} />
       </div>
+      <CaseTemplatePanel clinicalCase={clinicalCase} />
       {clinicalCase.patient_id ? (
         <section aria-label="Patient record"><PatientRecord patientId={clinicalCase.patient_id} caseId={clinicalCase.id} viewParam="record" /></section>
       ) : (

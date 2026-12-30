@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Search, User, Loader2, X } from "lucide-react";
 import { usePatientSearch } from "@/features/patient-profile/hooks/useProfiles";
 import type { ClinicalPatient } from "@/features/patient-profile/types/profile";
+import { patientIdentifier, patientLabel, patientName } from "@/lib/patientLabel";
 
 export interface PatientAutocompleteProps {
   onSelect: (patientId: number, patient?: ClinicalPatient) => void;
@@ -17,6 +18,9 @@ export interface PatientAutocompleteProps {
   clearOnSelect?: boolean;
   /** Optional aria-label when no external <label htmlFor={id}> is paired. */
   ariaLabel?: string;
+  ariaDescribedBy?: string;
+  /** A parent form may allow no patient, but typed text is not a selection. */
+  onUnresolvedChange?: (unresolved: boolean) => void;
 }
 
 /**
@@ -33,6 +37,8 @@ export function PatientAutocomplete({
   allowNumericId = true,
   clearOnSelect = false,
   ariaLabel,
+  ariaDescribedBy,
+  onUnresolvedChange,
 }: PatientAutocompleteProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -41,7 +47,8 @@ export function PatientAutocomplete({
 
   const trimmed = query.trim();
   const isNumericId = allowNumericId && /^\d+$/.test(trimmed);
-  const searchTerm = trimmed.length >= 2 && !isNumericId ? trimmed : "";
+  const validId = isNumericId && Number.isSafeInteger(Number(trimmed)) && Number(trimmed) > 0;
+  const searchTerm = open && trimmed.length >= 2 && !isNumericId ? trimmed : "";
   const {
     data,
     isStale,
@@ -51,7 +58,7 @@ export function PatientAutocomplete({
     refetch,
   } = usePatientSearch(searchTerm);
   // Never offer or choose a patient found by an earlier search.
-  const results = isStale || !data ? [] : data;
+  const results = isStale || isLoading || isFetching || isError || !data ? [] : data;
 
   const clampedHighlight =
     results.length > 0 ? Math.min(highlightIndex, results.length - 1) : -1;
@@ -67,14 +74,8 @@ export function PatientAutocomplete({
   }, []);
 
   const selectPatient = (patient: ClinicalPatient) => {
-    const fullName = `${patient.first_name ?? ""} ${patient.last_name ?? ""}`.trim();
-    setQuery(
-      clearOnSelect
-        ? ""
-        : fullName
-          ? `${fullName} (#${patient.id})`
-          : `#${patient.id}`,
-    );
+    setQuery(clearOnSelect ? "" : patientLabel(patient));
+    onUnresolvedChange?.(false);
     setOpen(false);
     setHighlightIndex(0);
     onSelect(patient.id, patient);
@@ -83,8 +84,10 @@ export function PatientAutocomplete({
   const handleSubmit = () => {
     if (isNumericId) {
       const parsed = Number(trimmed);
-      if (parsed > 0) {
+      if (validId) {
         setOpen(false);
+        onUnresolvedChange?.(false);
+        if (clearOnSelect) setQuery("");
         onSelect(parsed);
       }
       return;
@@ -101,7 +104,12 @@ export function PatientAutocomplete({
       ? `${id}-option-${clampedHighlight}`
       : undefined;
 
+  useEffect(() => {
+    if (activeOptionId) document.getElementById(activeOptionId)?.scrollIntoView?.({ block: "nearest" });
+  }, [activeOptionId]);
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return;
     if (e.key === "ArrowDown" && showDropdown && results.length > 0) {
       e.preventDefault();
       setHighlightIndex((i) => Math.min(i + 1, results.length - 1));
@@ -115,10 +123,9 @@ export function PatientAutocomplete({
       e.preventDefault();
       setHighlightIndex(results.length - 1);
     } else if (e.key === "Enter") {
-      if (showDropdown || isNumericId || !hideSubmitButton) {
-        e.preventDefault();
-        handleSubmit();
-      }
+      // A short or dismissed query must never submit the surrounding form.
+      e.preventDefault();
+      if (showDropdown || isNumericId || !hideSubmitButton) handleSubmit();
     } else if (e.key === "Escape") {
       if (open) {
         e.preventDefault();
@@ -139,7 +146,7 @@ export function PatientAutocomplete({
         }
       }}
     >
-      <div className="relative flex-1">
+      <div className="patient-picker relative flex-1">
         <Search
           size={14}
           aria-hidden="true"
@@ -150,13 +157,15 @@ export function PatientAutocomplete({
           type="text"
           role="combobox"
           aria-label={ariaLabel}
-          aria-expanded={showDropdown}
+          aria-describedby={ariaDescribedBy}
+          aria-expanded={showDropdown && !!results.length}
           aria-autocomplete="list"
-          aria-controls={listboxId}
+          aria-controls={showDropdown && results.length > 0 ? listboxId : undefined}
           aria-activedescendant={activeOptionId}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            onUnresolvedChange?.(Boolean(e.target.value.trim()));
             setHighlightIndex(0);
             setOpen(true);
           }}
@@ -172,11 +181,13 @@ export function PatientAutocomplete({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
               setQuery("");
+              onUnresolvedChange?.(false);
               setOpen(false);
               setHighlightIndex(0);
+              containerRef.current?.querySelector("input")?.focus();
             }}
             aria-label="Clear patient search"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="patient-clear"
           >
             <X size={14} aria-hidden="true" />
           </button>
@@ -185,8 +196,8 @@ export function PatientAutocomplete({
         {showDropdown && (
           <div
             id={listboxId}
-            role="listbox"
-            aria-label="Patient suggestions"
+            role={results.length ? "listbox" : undefined}
+            aria-label={results.length ? "Patient suggestions" : undefined}
             className="absolute left-0 right-0 top-full z-40 mt-1 max-h-60 overflow-y-auto rounded-lg border border-[var(--border-default)] bg-[var(--surface-raised)] py-1 shadow-xl"
           >
             {searching ? (
@@ -230,10 +241,10 @@ export function PatientAutocomplete({
                   id={`${id}-option-${idx}`}
                   type="button"
                   role="option"
+                  tabIndex={-1}
                   aria-selected={idx === clampedHighlight}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => selectPatient(p)}
-                  onMouseEnter={() => setHighlightIndex(idx)}
                   className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition-colors ${
                     idx === clampedHighlight
                       ? "bg-[var(--surface-overlay)] text-[var(--text-primary)]"
@@ -241,11 +252,11 @@ export function PatientAutocomplete({
                   }`}
                 >
                   <User size={14} aria-hidden="true" className="shrink-0 text-[var(--primary)]" />
-                  <span className="flex-1 truncate font-medium">
-                    {p.last_name}, {p.first_name}
+                  <span className="flex-1 wrap-anywhere font-medium">
+                    {patientName(p, "family")}
                   </span>
                   <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {p.mrn ? p.mrn : `#${p.id}`}
+                    {patientIdentifier(p)}
                   </span>
                 </button>
               ))
@@ -257,7 +268,7 @@ export function PatientAutocomplete({
         <button
           type="button"
           onClick={handleSubmit}
-          disabled={!trimmed}
+          disabled={!validId && !results.length}
           className="btn btn-primary btn-sm"
         >
           {submitLabel}

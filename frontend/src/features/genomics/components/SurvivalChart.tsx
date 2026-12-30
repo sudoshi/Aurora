@@ -75,7 +75,7 @@ export function SurvivalChart({ data }: { data: SurvivalData }) {
             {series.map((s) => <li key={s.id}><span className={`chart-key series-${s.id}`} aria-hidden="true" />{s.label}</li>)}
             <li className="row-meta">Ticks mark a last recorded visit</li>
           </ul>
-          <div ref={frame} className="chart-frame" onPointerMove={track} onPointerLeave={() => setDay(null)}>
+          <div ref={frame} className="chart-frame neo-well" onPointerMove={track} onPointerLeave={() => setDay(null)}>
             <svg className="chart-svg" viewBox={`0 0 ${width} ${HEIGHT}`} role="img" aria-label={`Kaplan-Meier plot for ${data.gene}: recorded variant and no matching record. ${deaths} recorded deaths among ${all.length} patients.`}>
               {[0, 0.25, 0.5, 0.75, 1].map((s) => (
                 <g key={s}>

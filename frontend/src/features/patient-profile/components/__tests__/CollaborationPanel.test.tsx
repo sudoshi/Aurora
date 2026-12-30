@@ -106,7 +106,9 @@ describe("CollaborationPanel", () => {
     const sent = route("post", "/api/patients/7/tasks", () => fail(422, "Invalid", { title: ["The title is too long."] }));
     renderWithProviders(<Panel tab="tasks" />);
     await userEvent.click(await screen.findByRole("button", { name: "Create task" }));
-    const dialog = within(screen.getByRole("dialog"));
+    const dialog = within(screen.getByRole("dialog", { name: "Create task" }));
+    expect(dialog.getByText("Patient ID 7")).toBeVisible();
+    expect(screen.queryByRole("dialog", { name: "Team activity" })).not.toBeInTheDocument();
     await userEvent.type(dialog.getByLabelText("Task"), "Ring ward");
     await userEvent.click(dialog.getByRole("button", { name: "Save task" }));
     expect(await dialog.findByRole("alert")).toHaveTextContent("The title is too long.");

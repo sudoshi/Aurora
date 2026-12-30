@@ -39,7 +39,7 @@ export default function CalendarPage() {
         </div>
         <div className="page-actions"><button type="button" className="btn btn-primary" onClick={() => change({ new: "1" })}>Add entry</button></div>
       </header>
-      <div className="toolbar" role="group" aria-label="Filter the calendar">
+      <div className="toolbar neo-surface filter-bar" role="group" aria-label="Filter the calendar">
         <button type="button" className="filter-chip" aria-pressed={!past} onClick={() => change({ when: null })}>Upcoming</button>
         <button type="button" className="filter-chip" aria-pressed={past} onClick={() => change({ when: "past" })}>Past</button>
         <input type="search" className="form-input" style={{ width: 240 }} aria-label="Search the calendar" placeholder="Title, details or location" value={text}

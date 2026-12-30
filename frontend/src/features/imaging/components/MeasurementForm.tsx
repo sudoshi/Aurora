@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { toast } from "@/components/ui/Toast";
 import { apiErrorMessage } from "@/lib/api-error";
@@ -13,13 +13,14 @@ const FORM_ID = "measurement-form";
 
 interface MeasurementFormProps {
   studyId: number;
+  context: ReactNode;
   /** A template field to start from, or a saved measurement to correct. */
   field?: TemplateField;
   measurement?: ImagingMeasurement;
   onClose: () => void;
 }
 
-export function MeasurementForm({ studyId, field, measurement, onClose }: MeasurementFormProps) {
+export function MeasurementForm({ studyId, context, field, measurement, onClose }: MeasurementFormProps) {
   const create = useCreateMeasurement();
   const update = useUpdateMeasurement();
   const save = measurement ? update : create;
@@ -58,9 +59,10 @@ export function MeasurementForm({ studyId, field, measurement, onClose }: Measur
   };
 
   return (
-    <Modal open onClose={onClose} title={measurement ? "Correct a measurement" : "Add a measurement"} footer={<>
+    <Modal open onClose={onClose} size="lg" title={measurement ? "Correct a measurement" : "Add a measurement"} footer={<>
+      {context}
       <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-      <button type="submit" form={FORM_ID} className="btn btn-primary" disabled={save.isPending}>{save.isPending ? "Saving" : "Save measurement"}</button>
+      <button type="submit" form={FORM_ID} className="btn btn-primary" aria-describedby="measurement-context" disabled={save.isPending}>{save.isPending ? "Saving" : "Save measurement"}</button>
     </>}>
       <form id={FORM_ID} onSubmit={submit}>
         <div className="form-group"><label className="form-label" htmlFor="mf-name">Name</label><input id="mf-name" required maxLength={255} className="form-input" placeholder="Target lesion 1" value={form.name} onChange={set("name")} /></div>

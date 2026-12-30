@@ -20,7 +20,7 @@ function Matrix({ rows }: { rows: MatrixRow[] }) {
   return (
     <div className="stack">
       {noDeaths && <p role="note">Every cell shows a 0% recorded event rate: no death is recorded after any of these drugs was started.</p>}
-      <div className="table-wrap" tabIndex={0} role="region" aria-label="Recorded deaths by drug and gene">
+      <div className="table-wrap neo-well chart-well" tabIndex={0} role="region" aria-label="Recorded deaths by drug and gene">
         <table className="heat">
           <thead><tr><th scope="col">Drug</th>{genes.map((g) => <th key={g} scope="col"><span className="gene">{g}</span></th>)}</tr></thead>
           <tbody>

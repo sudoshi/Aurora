@@ -104,6 +104,22 @@ describe("Copilot FastAPI decision_support.py contract alignment", () => {
     ]);
   });
 
+  it("does not enable advisory actions for a different patient returned by the server", async () => {
+    server.use(
+      http.get("/api/patients/1/profile", () => HttpResponse.json({
+        data: {
+          patient: { id: 2, first_name: "Another", last_name: "Person", mrn: "MRN-2", sex: "F" },
+          conditions: [], medications: [],
+        },
+      })),
+    );
+    renderWithProviders(<CopilotPage />, { initialRoute: "/copilot?patient=1" });
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Patient 1 could not be loaded");
+    expect(screen.queryByText("Another Person")).not.toBeInTheDocument();
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+  });
+
   it("does not trigger any LLM request on patient load until clinician clicks action, then shows degraded banner", async () => {
     let trialMatchCalls = 0;
 
@@ -138,7 +154,8 @@ describe("Copilot FastAPI decision_support.py contract alignment", () => {
       expect(screen.getByText(/Ada Lovelace/i)).toBeInTheDocument(),
     );
 
-    // Zero model calls fired automatically on patient load!
+    expect(screen.getByText("MRN MRN-1")).toBeInTheDocument();
+    // Loading a chart never invokes a model.
     expect(trialMatchCalls).toBe(0);
 
     // Explicit click triggers /trial-match and surfaces degraded banner

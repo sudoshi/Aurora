@@ -18,7 +18,7 @@ function stay(visit: ClinicalEvent): string | null {
 
 function EventGroups({ events, patientId }: { events: ClinicalEvent[]; patientId: number }) {
   return (
-    <div className="visit-groups">
+    <div className="visit-groups neo-well">
       {ORDER.map((domain) => ({ domain, rows: events.filter((e) => e.domain === domain) })).filter((g) => g.rows.length > 0).map(({ domain, rows }) => (
         <section key={domain} aria-label={LANE_META[domain].label}>
           <h3 className={`lane-key lane-${domain}`}>{LANE_META[domain].label}</h3>

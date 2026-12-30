@@ -20,10 +20,18 @@ describe("MeasurementPanel", () => {
   });
   afterEach(() => resetStores());
 
+  it("withholds measurements and correction actions if a row belongs to another study", async () => {
+    rows = [{ ...lesion, study_id: 9 }];
+    renderWithProviders(<MeasurementPanel studyId={3} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Unable to load the measurements.");
+    expect(screen.queryByText("Target lesion 1")).toBeNull();
+    expect(screen.queryByRole("button", { name: /Remove|Correct/ })).toBeNull();
+  });
+
   it("corrects a value and sends emptied fields as null, so the old ones do not stay", async () => {
     const user = userEvent.setup();
     const puts = route("put", "/api/imaging/measurements/5", () => { rows = [{ ...lesion, value_as_number: 19 }]; return ok(rows[0] as never); });
-    renderWithProviders(<MeasurementPanel studyId={3} />);
+    renderWithProviders(<MeasurementPanel studyId={3} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
     const cells = within(await screen.findByRole("region", { name: "Measurements" })).getAllByRole("cell").map((cell) => cell.textContent);
     expect(cells.slice(1, 6)).toEqual(["21.46 mm", "Lymph node, left", "Lesion 1", "Clinician91% confidence", "Mar 4, 2026"]);
     await user.click(screen.getByRole("button", { name: "Edit Target lesion 1" }));
@@ -38,7 +46,7 @@ describe("MeasurementPanel", () => {
   it("starts from a RECIST template as a numbered target lesion", async () => {
     const user = userEvent.setup();
     const posts = route("post", "/api/imaging/studies/3/measurements", (_, count) => (count === 1 ? fail(422, "The value is too large.") : ok(lesion as never, 201)));
-    renderWithProviders(<MeasurementPanel studyId={3} />);
+    renderWithProviders(<MeasurementPanel studyId={3} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
     expect(await screen.findByText("Not available right now")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Solid tumor \(RECIST\)/ }));
     await user.click(screen.getByRole("button", { name: "Target lesion 2 (mm)" }));
@@ -56,9 +64,11 @@ describe("MeasurementPanel", () => {
   it("removes a value after a confirmation that names it", async () => {
     const user = userEvent.setup();
     route("delete", "/api/imaging/measurements/5", () => { rows = []; return ok(null); });
-    renderWithProviders(<MeasurementPanel studyId={3} />);
+    renderWithProviders(<MeasurementPanel studyId={3} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
     await user.click(await screen.findByRole("button", { name: "Remove Target lesion 1" }));
     expect(screen.getByRole("dialog")).toHaveTextContent("Target lesion 1, 21.46 mm.");
+    expect(screen.getByRole("dialog")).toHaveTextContent("Test patient · MRN SYN-1");
+    expect(screen.getByRole("dialog")).toHaveTextContent("Study 3 · Jan 1, 2026");
     await user.click(screen.getByRole("button", { name: "Remove measurement" }));
     expect(await screen.findByText("No measurement yet")).toBeInTheDocument();
   });
@@ -66,7 +76,7 @@ describe("MeasurementPanel", () => {
   it("asks for the chosen volume and reports how many values were added", async () => {
     const user = userEvent.setup();
     const posts = route("post", "/api/imaging/studies/3/ai-extract", (_, count) => (count === 1 ? fail(503) : ok({ extracted: 1, measurement_types: ["organ_volume"] })));
-    renderWithProviders(<MeasurementPanel studyId={3} />);
+    renderWithProviders(<MeasurementPanel studyId={3} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
     await user.selectOptions(await screen.findByLabelText("Volume to work out"), "Organ volume");
     await user.click(screen.getByRole("button", { name: "Extract measurements" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Measurement extraction is unavailable. Recorded values are unchanged.");

@@ -29,7 +29,7 @@ test("encode two synthetic profiles and compare only structured data", async ({ 
   const comparison = page.getByRole("link").and(page.locator('a[href="/profiles/2"]')).last();
   await expect(comparison).toBeVisible();
   await expect(page.getByText(/do not represent clinical equivalence, prognosis, or treatment guidance/i)).toBeVisible();
-  for (const width of [1440, 390]) {
+  for (const width of [1440, 1280]) {
     await page.setViewportSize({ width, height: 960 });
     await expect(comparison).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

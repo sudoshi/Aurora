@@ -88,14 +88,14 @@ export function PermissionMatrix({ roles, permissionsByDomain }: { roles: Role[]
           </tbody>
         </table>
       </div>
-      <div className="pagination">
+      <div className={changed.length > 0 ? "pagination admin-matrix-bar is-dirty" : "pagination admin-matrix-bar"}>
         <span>{changed.length === 0 ? "super-admin always holds every permission." : `Unsaved changes to ${changed.map(({ name }) => name).join(", ")}`}</span>
         <span className="toolbar">
           {changed.length > 0 && <Button size="sm" variant="ghost" disabled={update.isPending} onClick={() => setEdits({})}>Discard</Button>}
           <Button size="sm" variant="primary" disabled={changed.length === 0 || update.isPending} onClick={() => void save()}>{update.isPending ? "Saving" : "Save changes"}</Button>
         </span>
       </div>
-      {error && <p role="alert" className="form-error" style={{ padding: "0 16px 12px" }}>{error}</p>}
+      {error && <p role="alert" className="form-error admin-matrix-error">{error}</p>}
     </div>
   );
 }

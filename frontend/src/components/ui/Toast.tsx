@@ -78,8 +78,8 @@ export function ToastContainer() {
     <div className="toast-container">
       {items.map((t) => (
         <div key={t.id} className={cn("toast", `toast-${t.variant}`)}>
-          <span className="toast-icon">{icons[t.variant]}</span>
-          <span className="toast-message">{t.message}</span>
+          <span className="toast-icon" aria-hidden="true">{icons[t.variant]}</span>
+          <span className="toast-message" role={t.variant === "error" ? "alert" : "status"}>{t.message}</span>
           {t.action && (
             <button
               className="toast-action"

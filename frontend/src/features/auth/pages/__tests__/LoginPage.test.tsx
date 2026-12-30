@@ -5,11 +5,14 @@ import { http, HttpResponse } from "msw";
 import { server } from "@/test/mocks/server";
 import { renderWithProviders, resetStores } from "@/test/utils";
 import { useAuthStore } from "@/stores/authStore";
+import { useUiStore } from "@/stores/uiStore";
 import { createMockUser } from "@/test/factories";
 import LoginPage from "../LoginPage";
 
 describe("LoginPage", () => {
   afterEach(() => {
+    useUiStore.getState().chooseTheme("night");
+    localStorage.removeItem("aurora-theme");
     resetStores();
     server.resetHandlers();
   });
@@ -121,5 +124,32 @@ describe("LoginPage", () => {
     expect(
       await screen.findByText("Authentik login is not enabled for this environment."),
     ).toBeInTheDocument();
+  });
+
+  it("toggles password visibility and switches between Night and Day themes via useUiStore", async () => {
+    const user = userEvent.setup();
+    useUiStore.getState().chooseTheme("night");
+
+    renderWithProviders(<LoginPage />);
+
+    const passwordInput = screen.getByLabelText(/password/i);
+    expect(passwordInput).toHaveAttribute("type", "password");
+
+    const togglePw = screen.getByRole("button", { name: "Reveal characters" });
+    expect(togglePw).toHaveAttribute("aria-controls", "password");
+    await user.click(togglePw);
+    expect(passwordInput).toHaveAttribute("type", "text");
+    expect(screen.getByRole("button", { name: "Hide characters" })).toHaveAttribute("aria-pressed", "true");
+
+    const themeBtn = screen.getByRole("button", { name: "Switch to Day theme" });
+    await user.click(themeBtn);
+    expect(useUiStore.getState().theme).toBe("day");
+    expect(document.documentElement.dataset.theme).toBe("day");
+    expect(localStorage.getItem("aurora-theme")).toBe("day");
+
+    await user.click(screen.getByRole("button", { name: "Switch to Night theme" }));
+    expect(useUiStore.getState().theme).toBe("night");
+    expect(document.documentElement.dataset.theme).toBe("night");
+    expect(localStorage.getItem("aurora-theme")).toBe("night");
   });
 });

@@ -30,13 +30,13 @@ export default function SystemHealthPage() {
       {isError && <QueryErrorState message="The service status did not load." onRetry={() => void refetch()} isRetrying={isFetching} />}
       {isLoading && <div className="skeleton skeleton-card" />}
       {services.length > 0 && (
-        <ul className="panel panel-flush rows">
+        <ul className="panel panel-flush rows health-list">
           {services.map((service) => (
             <li key={service.key}>
               <button type="button" className="row" onClick={() => setSelected(service)}>
                 <span className={`status-dot ${DOTS[service.status]}`} aria-hidden="true" />
                 <span className="row-main"><span className="row-title">{service.name}</span><span className="row-meta">{serviceMessage(service)}</span></span>
-                <span className="section-note">{statusLabel(service)}</span>
+                <span className={`health-status is-${service.status}`}>{statusLabel(service)}</span>
               </button>
             </li>
           ))}
@@ -56,7 +56,7 @@ function ServiceDrawer({ service, onClose }: { service: SystemHealthService; onC
       {isLoading && <div className="skeleton skeleton-card" />}
       {isError && <QueryErrorState compact message="The details did not load." onRetry={() => void refetch()} />}
       {data && metrics.length === 0 && <p className="section-note">This service reports no measurements.</p>}
-      {metrics.length > 0 && <Metrics entries={metrics} />}
+      {metrics.length > 0 && <div className="admin-well"><Metrics entries={metrics} /></div>}
     </Drawer>
   );
 }

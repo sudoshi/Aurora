@@ -21,7 +21,7 @@ export function FlagList({ patientId, flags, onOpen }: { patientId: number; flag
     <>
       <ul className="rows">
         {[...flags].sort((a, b) => SEVERITY[a.severity] - SEVERITY[b.severity]).map((flag) => (
-          <li key={flag.id} className="row row-top">
+          <li key={flag.id} className={`row row-top flag-row is-${flag.severity}`}>
             <span className="row-main">
               <button type="button" className="row-title link-quiet" onClick={() => onOpen(...viewForRef(flag.record_ref))}>{flag.title}</button>
               {flag.description && <span className="row-text">{flag.description}</span>}

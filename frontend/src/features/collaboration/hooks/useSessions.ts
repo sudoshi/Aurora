@@ -38,6 +38,13 @@ export const useSession = (id: number) =>
   useQuery({
     queryKey: ["sessions", id],
     queryFn: () => getSession(id),
+    select: (session) => {
+      if (session.id !== id || session.session_cases?.some(item =>
+        item.session_id !== id || (item.clinical_case && item.clinical_case.id !== item.case_id))) {
+        throw new Error("The session and its agenda could not be verified.");
+      }
+      return session;
+    },
     enabled: id > 0,
   });
 

@@ -101,7 +101,7 @@ export default function ResponseAssessmentPanel({ personId, studies }: { personI
       </div>
 
       <div className="panel">
-        <p className="section-note" style={{ marginBottom: 12, maxWidth: "90ch" }}>
+        <p className="imaging-caveat">
           Limited research-only comparison of RECIST 1.1 target lesion sums: response from baseline, progression from the smallest earlier sum. Non-target lesions and new lesions are not evaluated. A computed result stays unconfirmed until a clinician reviews it.
         </p>
         <div className="form-grid">

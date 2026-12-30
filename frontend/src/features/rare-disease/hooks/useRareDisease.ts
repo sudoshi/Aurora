@@ -28,7 +28,14 @@ export function useOdyssey(id: number) {
   return useQuery({
     queryKey: [KEY, "odyssey", id],
     queryFn: () => getOdyssey(id),
-    enabled: Number.isFinite(id) && id > 0,
+    select: (detail) => {
+      const { odyssey } = detail;
+      if (odyssey.id !== id || (odyssey.patient && odyssey.patient.id !== odyssey.patient_id)) {
+        throw new Error("The odyssey and its patient could not be verified.");
+      }
+      return detail;
+    },
+    enabled: Number.isSafeInteger(id) && id > 0,
   });
 }
 

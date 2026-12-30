@@ -20,7 +20,7 @@ export function AcmgPointsBar({ classification, points }: AcmgPointsBarProps) {
   const signed = points > 0 ? `+${points}` : `${points}`.replace("-", "−");
   const position = ((Math.min(Math.max(points, LOW + 0.5), HIGH - 0.5) - LOW) / (HIGH - LOW)) * 100;
   return (
-    <div>
+    <div className="neo-well acmg">
       <p className="acmg-call">
         <strong className={`call ${CLASSIFICATION_TONE[classification]}`}>{CLASSIFICATION_LABEL[classification]}</strong>
         <span className="num">{signed} points</span>

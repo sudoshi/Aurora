@@ -17,11 +17,12 @@ describe("buildCourse", () => {
     expect(course?.modalities[0].marks).toHaveLength(2);
   });
 
-  it("clips a treatment that began earlier and runs an open one to the edge", () => {
+  it("clips an earlier interval and plots only the recorded start if the end is unknown", () => {
     const course = buildCourse([study(1, "CT", "2025-01-10"), study(2, "CT", "2025-06-10")], [drug("Old", "2015-01-01", "2025-03-01"), drug("Open", "2025-02-01", null), drug("Ended", "2010-01-01", "2011-01-01")]);
     const bars = Object.fromEntries(course!.treatments.map((t) => [t.name, t.bars[0]]));
-    expect(bars.Old).toMatchObject({ earlier: true, left: 0, ongoing: false });
-    expect(bars.Open.left + bars.Open.width).toBeCloseTo(100);
+    expect(bars.Old).toMatchObject({ earlier: true, left: 0 });
+    expect(bars.Open.left).toBeGreaterThan(0);
+    expect(bars.Open.width).toBe(0);
     expect(bars.Ended).toBeUndefined();
     expect(course?.hiddenTreatments).toBe(1);
   });

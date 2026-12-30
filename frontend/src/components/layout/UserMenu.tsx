@@ -18,6 +18,13 @@ export function UserMenu() {
   const [loggingOut, setLoggingOut] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  const closeAndFocus = () => {
+    setOpen(false);
+    trigger.current?.focus();
+  };
+
   const handleLogout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
@@ -47,18 +54,21 @@ export function UserMenu() {
 
   useEffect(() => {
     if (!open) return;
-    const handleClickOutside = (e: MouseEvent) => {
+    ref.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+    const handleClickOutside = (e: Event) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closeAndFocus();
     };
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("focusin", handleClickOutside);
     document.addEventListener("keydown", handleEscape);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("focusin", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
     };
   }, [open]);
@@ -69,9 +79,12 @@ export function UserMenu() {
     <div ref={ref} className="relative">
       <button
         type="button"
+        ref={trigger}
         onClick={() => setOpen((prev) => !prev)}
-        className="btn btn-ghost btn-sm"
-        style={{ gap: "var(--space-1)" }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") { event.preventDefault(); setOpen(true); }
+        }}
+        className="btn account-trigger"
         aria-label={user?.name ? `${user.name} account menu` : "Account menu"}
         aria-expanded={open}
         aria-haspopup="menu"
@@ -86,7 +99,7 @@ export function UserMenu() {
         ) : (
           <User size={16} aria-hidden="true" />
         )}
-        <span className="hidden sm:inline" style={{ color: "var(--text-secondary)", fontSize: "var(--text-sm)" }}>
+        <span className="account-name">
           {user?.name}
         </span>
         <ChevronDown size={14} aria-hidden="true" style={{ color: "var(--text-muted)" }} />
@@ -96,6 +109,18 @@ export function UserMenu() {
         <div
           role="menu"
           className="menu"
+          aria-label="Account options"
+          onKeyDown={(event) => {
+            const items = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)'))
+              .filter((button) => button.getClientRects().length);
+            if (!items.length) return;
+            const current = items.findIndex((button) => button === event.target);
+            const target = { Home: 0, End: items.length - 1, ArrowDown: (current + 1) % items.length,
+              ArrowUp: (current - 1 + items.length) % items.length }[event.key];
+            if (target === undefined) return;
+            event.preventDefault();
+            items[target].focus();
+          }}
         >
           <button
             type="button"

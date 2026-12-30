@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { humanize } from "@/lib/dates";
 import { useImagingFeatures, useImagingStats } from "../hooks/useImaging";
-import { usePatientNames } from "../hooks/usePatientNames";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { FEATURE_TYPE_NAMES, plural } from "../lib/labels";
 import { FeatureTable } from "./FeatureTable";
 
@@ -14,17 +14,19 @@ export function ImagingFeaturesTab() {
   const stats = useImagingStats();
   const recorded = Object.keys(stats.data?.features_by_type ?? {});
   const types = recorded.length > 0 ? recorded : Object.keys(FEATURE_TYPE_NAMES);
-  const nameOf = usePatientNames();
+  const nameOf = usePatientLabels("family");
   const { data, isLoading, isError, isFetching, refetch } = useImagingFeatures({ feature_type: type || undefined, per_page: 50, page });
 
   return (
     <div className="stack" style={{ gap: 12 }}>
-      <div className="toolbar">
-        <select className="form-input form-select" aria-label="Feature type" value={type} onChange={(e) => { setType(e.target.value); setPage(1); }}>
-          <option value="">All feature types</option>
-          {types.map((t) => <option key={t} value={t}>{FEATURE_TYPE_NAMES[t] ?? humanize(t)}</option>)}
-        </select>
-        <span className="toolbar-end" role="status">{data ? plural(data.total, "feature") : ""}</span>
+      <div className="panel imaging-filter-bar">
+        <div className="toolbar">
+          <select className="form-input form-select" aria-label="Feature type" value={type} onChange={(e) => { setType(e.target.value); setPage(1); }}>
+            <option value="">All feature types</option>
+            {types.map((t) => <option key={t} value={t}>{FEATURE_TYPE_NAMES[t] ?? humanize(t)}</option>)}
+          </select>
+          <span className="toolbar-end" role="status">{data ? plural(data.total, "feature") : ""}</span>
+        </div>
       </div>
       {isLoading && <div role="status" className="skeleton skeleton-card" aria-label="Loading features" />}
       {isError && <QueryErrorState message="Unable to load the imaging features." onRetry={() => refetch()} isRetrying={isFetching} />}

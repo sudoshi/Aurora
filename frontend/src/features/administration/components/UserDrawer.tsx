@@ -27,13 +27,15 @@ export function UserDrawer({ user, roles, onClose }: UserDrawerProps) {
   return (
     <Drawer open onClose={onClose} title={user.name}>
       <div className="stack">
-        <dl className="definition">
-          <dt>Email</dt><dd>{user.email}</dd>
-          <dt>Account</dt><dd>{isActive ? "Active" : <Badge variant="warning">Inactive, cannot sign in</Badge>}</dd>
-          <dt>Password</dt><dd>{user.must_change_password ? "Must be changed at next sign-in" : "Set by the user"}</dd>
-          <dt>Joined</dt><dd>{formatDate(user.created_at)}</dd>
-          <dt>Last active</dt><dd>{user.last_active_at ? formatDateTime(user.last_active_at) : "Never"}</dd>
-        </dl>
+        <div className="admin-well">
+          <dl className="definition">
+            <dt>Email</dt><dd>{user.email}</dd>
+            <dt>Account</dt><dd>{isActive ? "Active" : <Badge variant="warning">Inactive, cannot sign in</Badge>}</dd>
+            <dt>Password</dt><dd>{user.must_change_password ? "Must be changed at next sign-in" : "Set by the user"}</dd>
+            <dt>Joined</dt><dd>{formatDate(user.created_at)}</dd>
+            <dt>Last active</dt><dd>{user.last_active_at ? formatDateTime(user.last_active_at) : "Never"}</dd>
+          </dl>
+        </div>
         {detail.isError
           ? <QueryErrorState compact message="The roles did not load." onRetry={() => void detail.refetch()} />
           : detail.data
@@ -59,9 +61,9 @@ function RoleEditor({ user, roles }: { user: User; roles: Role[] }) {
       {sync.isError && <p role="alert" className="form-error">{apiErrorMessage(sync.error, "The roles were not saved. Try again.")}</p>}
       <div className="toolbar" style={{ marginTop: 10 }}>
         <Button size="sm" variant="primary" disabled={!changed || sync.isPending} onClick={() => sync.mutate({ id: user.id, roles: selected })}>{sync.isPending ? "Saving" : "Save roles"}</Button>
-        {sync.isSuccess && !changed && <span role="status" className="section-note">Saved</span>}
+        {sync.isSuccess && !changed && <span role="status" className="settings-saved">Saved</span>}
       </div>
-      <p className="section-note" style={{ marginTop: 10 }}>
+      <p className="admin-perm-summary">
         {permissions.length > 0 ? `Permissions from these roles: ${permissions.join(", ")}` : "These roles carry no named permissions."}
       </p>
     </section>
@@ -71,7 +73,7 @@ function RoleEditor({ user, roles }: { user: User; roles: Role[] }) {
 function RecentActivity({ userId }: { userId: number }) {
   const { data, isLoading, isError, refetch } = useUserAuditLog(userId, { per_page: 10 });
   return (
-    <section>
+    <section className="admin-drawer-section">
       <div className="section-head">
         <h3 className="section-title">Recent activity</h3>
         <Link className="link" to={`/admin/user-audit?user=${userId}`}>Full audit log</Link>

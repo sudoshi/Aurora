@@ -33,7 +33,7 @@ Record the revision, browser, viewport, account role and pass/fail result for ea
 
 ## Accessibility pass
 
-Repeat the main flows at phone width and with the keyboard alone. Check that Tab stays in an open dialog, Escape closes a dismissible dialog, and focus returns to the initiating control. An enforced password change cannot be dismissed.
+Repeat the main flows on a laptop at 1280 × 800 and with the keyboard alone. On a 1920 × 1080 workstation, repeat the record and decision reviews at 200% browser zoom. Follow the [desktop checks](../ux/beta.md). Check that Tab stays in an open dialog, Escape closes a dismissible dialog, and focus returns to the initiating control. An enforced password change cannot be dismissed.
 
 ## Reporting a problem
 

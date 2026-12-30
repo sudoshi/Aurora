@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState, useMemo, useCallback } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { useUiStore } from "@/stores/uiStore";
 import { useAbbyStore } from "@/stores/abbyStore";
-import { useAuthStore } from "@/stores/authStore";
+import { useWorkspaceNavigation } from "@/config/useWorkspaceNavigation";
 import apiClient from "@/lib/api-client";
-import { BookOpen, FileText, HeartPulse, Search, Sparkles, Sun, Users, type LucideIcon } from "lucide-react";
-import { navGroups, settingsItem } from "@/config/navigation";
+import { BookOpen, FileText, HeartPulse, Search, Sparkles, Sun, Users, X, type LucideIcon } from "lucide-react";
+import { settingsItem } from "@/config/navigation";
 import type { HandbookPage } from "@/features/handbook/content";
-import { cn } from "@/lib/utils";
+import { useModalFocus } from "@/hooks/useModalFocus";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 interface CommandItem {
@@ -23,30 +23,42 @@ interface CommandItem {
 }
 
 export function CommandPalette() {
+  const open = useUiStore((s) => s.commandPaletteOpen);
+  const setOpen = useUiStore((s) => s.setCommandPaletteOpen);
+  return open ? <SearchDialog close={() => setOpen(false)} /> : null;
+}
+
+// Mount a fresh search on each open. Neither query nor results survive closing.
+function SearchDialog({ close }: { close: () => void }) {
   const navigate = useNavigate();
-  const { commandPaletteOpen, setCommandPaletteOpen } = useUiStore();
+  const dialog = useRef<HTMLDivElement>(null);
   const toggleAbbyPanel = useAbbyStore((s) => s.togglePanel);
-  const isAdmin = useAuthStore((s) => s.isAdmin);
-  const isSuperAdmin = useAuthStore((s) => s.isSuperAdmin);
+  const { groups: navigation } = useWorkspaceNavigation();
   const toggleTheme = useUiStore((s) => s.toggleTheme);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  useModalFocus(dialog, true, close, inputRef);
+  const [selection, setSelection] = useState<string | null>(null);
   const [searchResults, setSearchResults] = useState<CommandItem[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState(false);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const request = useRef<AbortController | null>(null);
+  const activeOption = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
 
-  const latestSearch = useRef("");
+  // Invalidate on the keystroke itself, including a query changed A → B → A.
+  const changeQuery = (text: string) => {
+    request.current?.abort();
+    setQuery(text);
+    setSelection(null);
+    setSearchResults([]);
+    setSearchError(false);
+    setSearching(text.trim().length >= 2);
+    if (list.current) list.current.scrollTop = 0;
+  };
 
   const fetchSearchResults = useCallback(
-    async (q: string) => {
-      latestSearch.current = q;
-      if (q.length < 2) {
-        setSearchResults([]);
-        setSearchError(false);
-        return;
-      }
+    async (q: string, signal: AbortSignal) => {
       setSearching(true);
       setSearchError(false);
       try {
@@ -60,7 +72,7 @@ export function CommandPalette() {
               url: string;
             }>;
           };
-        }>("/search", { params: { q, limit: 8 } });
+        }>("/search", { params: { q, limit: 8 }, signal });
         const items: CommandItem[] = (res.data.data?.results ?? []).map((r) => ({
           id: `search-${r.type}-${r.id}`,
           label: r.title,
@@ -72,15 +84,15 @@ export function CommandPalette() {
                 ? HeartPulse
                 : FileText,
           action: () => navigate(r.url),
-          hint: r.subtitle,
+          hint: `${r.subtitle} · Aurora ID ${r.id}`,
         }));
-        if (latestSearch.current === q) setSearchResults(items);
+        if (!signal.aborted) setSearchResults(items);
       } catch {
-        if (latestSearch.current !== q) return;
+        if (signal.aborted) return;
         setSearchResults([]);
         setSearchError(true);
       } finally {
-        if (latestSearch.current === q) setSearching(false);
+        if (!signal.aborted) setSearching(false);
       }
     },
     [navigate],
@@ -89,17 +101,14 @@ export function CommandPalette() {
   // The handbook text is large, so it loads with the first opening of the palette.
   const [handbookPages, setHandbookPages] = useState<HandbookPage[]>([]);
   useEffect(() => {
-    if (!commandPaletteOpen) return;
     let current = true;
     import("@/features/handbook/content").then((m) => { if (current) setHandbookPages(m.handbookPages); }, () => undefined);
     return () => { current = false; };
-  }, [commandPaletteOpen]);
+  }, []);
 
   const commands = useMemo<CommandItem[]>(() => {
-    const destinations = navGroups
-      .filter((group) => !group.adminOnly || isAdmin())
+    const destinations = navigation
       .flatMap((group) => group.items
-        .filter((item) => !item.superAdminOnly || isSuperAdmin())
         .map((item): CommandItem => ({
           id: item.path, label: item.label, hint: item.hint, group: group.label, icon: item.icon,
           action: () => navigate(item.path), keywords: `${item.hint} ${item.keywords ?? ""}`,
@@ -115,21 +124,16 @@ export function CommandPalette() {
       { id: "ai", label: "Ask Abby", group: "Actions", icon: Sparkles, action: () => toggleAbbyPanel(), shortcut: "Ctrl+Shift+A", keywords: "abby chat ai assistant" },
       ...pages,
     ];
-  }, [navigate, toggleAbbyPanel, toggleTheme, isAdmin, isSuperAdmin, handbookPages]);
+  }, [navigate, toggleAbbyPanel, toggleTheme, navigation, handbookPages]);
 
-  // Debounced search
   useEffect(() => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    if (query.trim().length >= 2) {
-      debounceRef.current = setTimeout(() => void fetchSearchResults(query.trim()), 300);
-    } else {
-      latestSearch.current = "";
-      setSearching(false);
-      setSearchResults([]);
-      setSearchError(false);
-    }
+    if (query.trim().length < 2) return;
+    const controller = new AbortController();
+    request.current = controller;
+    const timer = window.setTimeout(() => void fetchSearchResults(query.trim(), controller.signal), 300);
     return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
+      window.clearTimeout(timer);
+      controller.abort();
     };
   }, [query, fetchSearchResults]);
 
@@ -157,120 +161,102 @@ export function CommandPalette() {
     return map;
   }, [filtered]);
 
-  // Reset on open
-  useEffect(() => {
-    if (commandPaletteOpen) {
-      setQuery("");
-      setSelectedIndex(0);
-      setSearchError(false);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
-  }, [commandPaletteOpen]);
+  // Keep a deliberate choice stable when async results are inserted above it.
+  const selectedIndex = selection === null
+    ? (filtered.length && !searching ? 0 : -1)
+    : filtered.findIndex((item) => item.id === selection);
 
-  // Clamp selected index
-  useEffect(() => {
-    if (selectedIndex >= filtered.length) setSelectedIndex(Math.max(0, filtered.length - 1));
-  }, [filtered.length, selectedIndex]);
+  useLayoutEffect(() => {
+    if (selection !== null) activeOption.current?.scrollIntoView?.({ block: "nearest" });
+  }, [selection, selectedIndex]);
 
-  const runSelected = () => {
-    const item = filtered[selectedIndex];
-    if (item) {
-      item.action();
-      setCommandPaletteOpen(false);
-    }
+  const activate = (item: CommandItem) => {
+    close();
+    item.action();
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex((i) => Math.min(i + 1, filtered.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setSelectedIndex((i) => Math.max(i - 1, 0));
+      const direction = e.key === "ArrowDown" ? 1 : -1;
+      const index = Math.max(0, Math.min(filtered.length - 1, selectedIndex + direction));
+      setSelection(filtered[index]?.id ?? null);
     } else if (e.key === "Enter") {
       e.preventDefault();
-      runSelected();
-    } else if (e.key === "Escape") {
-      setCommandPaletteOpen(false);
+      if (filtered[selectedIndex]) activate(filtered[selectedIndex]);
     }
   };
-
-  if (!commandPaletteOpen) return null;
 
   let flatIndex = 0;
 
   return createPortal(
     <>
-      <div
-        className="command-palette-backdrop"
-        onClick={() => setCommandPaletteOpen(false)}
-      />
-      <div className="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
-        <div className="flex items-center" style={{ padding: "0 var(--space-4)" }}>
-          <Search size={18} style={{ color: "var(--text-ghost)", flexShrink: 0 }} />
-          <input
-            ref={inputRef}
-            className="command-palette-input"
-            placeholder="Find a patient, case, session, page or method"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            style={{ borderBottom: "none", paddingLeft: "var(--space-3)" }}
-          />
+      <div className="command-palette-backdrop" onClick={close} />
+      <div className="command-palette neo-surface" role="dialog" aria-modal="true" aria-label="Command palette" ref={dialog} tabIndex={-1}>
+        <div className="command-search">
+          <label className="search-bar">
+            <Search size={18} aria-hidden="true" />
+            <input
+              ref={inputRef}
+              role="combobox"
+              aria-label="Search patients, cases, sessions and pages"
+              aria-expanded="true"
+              aria-autocomplete="list"
+              aria-controls="command-options"
+              aria-activedescendant={selectedIndex >= 0 ? `command-option-${selectedIndex}` : undefined}
+              autoComplete="off"
+              placeholder="Find a patient, case, session, page or method"
+              value={query}
+              onChange={(e) => changeQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+          </label>
+          <button type="button" className="btn btn-icon" aria-label="Close search" onClick={close}><X size={17} /></button>
         </div>
-        <div className="command-palette-list" role="listbox" aria-label="Commands and search results">
-          {searchError && query.trim().length >= 2 && (
-            <div className="p-2">
-              <QueryErrorState
-                key={query.trim()}
-                compact
-                message="Live search is temporarily unavailable. Navigation commands remain available."
-                onRetry={() => void fetchSearchResults(query.trim())}
-                isRetrying={searching}
-              />
-            </div>
-          )}
-          {searching && filtered.length > 0 && (
-            <div className="px-4 py-1.5 text-xs text-[var(--text-muted)]" role="status">
-              Searching records...
-            </div>
-          )}
-          {filtered.length === 0 && !searchError && (
-            <div style={{ padding: "var(--space-6)", textAlign: "center", color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>
-              {searching ? "Searching..." : "No results found"}
-            </div>
-          )}
+        {searchError && (
+          <QueryErrorState
+            compact
+            message="Live search is temporarily unavailable. Navigation commands remain available."
+            onRetry={() => { if (request.current) void fetchSearchResults(query.trim(), request.current.signal); }}
+            isRetrying={searching}
+          />
+        )}
+        <div role="status" className={searching || (!filtered.length && !searchError) ? "command-status" : "sr-only"}>
+          {searching ? "Searching records…" : !filtered.length && !searchError ? "No results found" : `${filtered.length} results`}
+        </div>
+        <div className="command-palette-list neo-well" id="command-options" ref={list} role="listbox" aria-label="Commands and search results">
           {Array.from(groups.entries()).map(([group, items]) => (
-            <div key={group}>
-              <div className="command-palette-group">{group}</div>
+            <div key={group} role="group" aria-label={group}>
+              <div className="command-palette-group" aria-hidden="true">{group}</div>
               {items.map((item) => {
                 const idx = flatIndex++;
+                const selected = selectedIndex === idx;
                 return (
                   <div
                     key={item.id}
+                    id={`command-option-${idx}`}
+                    ref={selected ? activeOption : undefined}
                     role="option"
-                    aria-selected={selectedIndex === idx}
-                    className={cn("command-palette-item")}
-                    data-selected={selectedIndex === idx ? "true" : undefined}
-                    onClick={() => {
-                      item.action();
-                      setCommandPaletteOpen(false);
-                    }}
-                    onMouseEnter={() => setSelectedIndex(idx)}
+                    aria-selected={selected}
+                    className="command-palette-item"
+                    onClick={() => activate(item)}
+                    onMouseDown={(event) => event.preventDefault()}
                   >
-                    <item.icon size={16} />
-                    <div className="min-w-0 flex-1 truncate">
-                      <span>{item.label}</span>
-                      {item.hint && <span className="ml-2 text-sm text-[var(--text-muted)]">{item.hint}</span>}
+                    <item.icon size={17} aria-hidden="true" />
+                    <div className="row-main">
+                      <span className="row-title">{item.label}</span>
+                      {item.hint && <span className="row-meta">{item.hint}</span>}
                     </div>
-                    {item.shortcut && (
-                      <span className="command-shortcut">{item.shortcut}</span>
-                    )}
+                    {item.shortcut && <span className="command-shortcut">{item.shortcut}</span>}
                   </div>
                 );
               })}
             </div>
           ))}
+        </div>
+        <div className="command-keys" aria-hidden="true">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> Choose</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span>
         </div>
       </div>
     </>,

@@ -13,6 +13,8 @@ export interface BoardReviewData {
 export interface Decision {
   id: number;
   case_id: number;
+  /** Patient linked when the decision was proposed, if included in this response. */
+  patient_id?: number | null;
   session_id: number | null;
   proposed_by: number;
   decision_type: DecisionType;

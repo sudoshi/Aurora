@@ -1,3 +1,4 @@
+import { checkAccessibility, checkDesktopFrame } from "./interfaceChecks";
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { submitSignIn } from "./helpers";
@@ -36,6 +37,8 @@ test.describe("Assigned-account synthetic beta", () => {
     await expect(page.getByText(/Review required:/i)).toBeVisible({timeout: 20_000});
     const summary = page.getByTestId("upload-parse-summary");
     await expect(summary).toContainText(/1 skipped row/);
+    await checkDesktopFrame(page);
+    await checkAccessibility(page);
     await expect(summary).toContainText(/alternate|allele|skipped/i);
     await page.reload();
     await expect(summary).toContainText(/1 skipped row/);

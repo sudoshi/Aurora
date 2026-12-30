@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
+import { axe } from "vitest-axe";
 import { fail, ok, paged, rosterPatient, route } from "@/test/api";
 import { renderWithProviders, resetStores } from "@/test/utils";
 import ImagingStudyPage from "../ImagingStudyPage";
@@ -23,21 +24,42 @@ function open(path = "/imaging/studies/31", overrides: object = {}) {
   route("get", "/api/workspace/patients", () => ok([rosterPatient({ id: 7 }), rosterPatient({ id: 8, first_name: "Otto", last_name: "Brill" })]));
   route("get", "/api/imaging/studies/31/measurements", () => ok([]));
   route("get", "/api/imaging/studies/31/suggest-template", () => ok({ template: "recist", fields: [] }));
-  renderWithProviders(<Routes><Route path="/imaging/studies/:id" element={<ImagingStudyPage />} /></Routes>, { initialRoute: path });
-  return loads;
+  const view = renderWithProviders(<Routes><Route path="/imaging/studies/:id" element={<ImagingStudyPage />} /></Routes>, { initialRoute: path });
+  return Object.assign(loads, { container: view.container });
 }
 
 afterEach(() => { resetStores(); vi.unstubAllEnvs(); });
 
 describe("ImagingStudyPage", () => {
+  it("keeps the selected patient and study next to the measurement action", async () => {
+    open("/imaging/studies/31?tab=measurements");
+    await userEvent.click(await screen.findByRole("button", { name: "Add measurement" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "Add a measurement" }));
+    expect(await dialog.findByText("Ashdown, Wren · MRN SYN-7")).toBeInTheDocument();
+    expect(dialog.getByText("Study 31 · May 4, 2026")).toBeVisible();
+  });
+
+  it("does not present images, measurements or linking controls for an unexpected study", async () => {
+    open("/imaging/studies/31", { id: 42 });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Unable to open this study");
+    expect(screen.queryByText("Liver protocol")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Link to patient" })).not.toBeInTheDocument();
+  });
+
   it("names the study and patient, and offers no viewer when no images are stored", async () => {
-    open();
+    const loads = open("/imaging/studies/31", { accession_number: "ACC-9901" });
     expect(await screen.findByRole("heading", { level: 1, name: "Liver protocol" })).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: "Ashdown, Wren" })).toHaveAttribute("href", "/profiles/7");
+    expect(await screen.findByRole("link", { name: "Ashdown, Wren · MRN SYN-7" })).toHaveAttribute("href", "/profiles/7");
     expect(screen.getByText(/^MRI, Abdomen, May 4, 2026/)).toBeInTheDocument();
     expect(screen.getByText(/No images are stored for this study/)).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: "Images" })).not.toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Measurements" })).toHaveAttribute("aria-selected", "true");
+    // Identification strip surfaces existing DICOM identifiers cleanly
+    const ids = within(screen.getByLabelText("Study identifiers"));
+    expect(ids.getByText("Not stored")).toBeInTheDocument();
+    expect(ids.getByText("ACC-9901")).toBeInTheDocument();
+    expect(ids.getByText("1.2.3")).toBeInTheDocument();
+    expect((await axe(loads.container)).violations).toEqual([]);
   });
 
   it("reports volumes in cm³, totals only what was measured, and marks software outlines", async () => {
@@ -100,12 +122,16 @@ describe("ImagingStudyPage", () => {
   it("links the study to the patient chosen", async () => {
     const sent = route("post", "/api/imaging/studies/31/link-person", (_s, n) => (n === 1 ? fail(404, "Patient not found") : ok(study)));
     open();
-    await screen.findByRole("link", { name: "Ashdown, Wren" });
+    await screen.findByRole("link", { name: "Ashdown, Wren · MRN SYN-7" });
     await userEvent.click(screen.getByRole("button", { name: "Link to patient" }));
     const dialog = within(screen.getByRole("dialog", { name: "Link this study to a patient" }));
-    expect(dialog.getByText(/^Now linked to Ashdown, Wren\./)).toBeInTheDocument();
+    expect(dialog.getByText(/^Now linked to Ashdown, Wren · MRN SYN-7\./)).toBeInTheDocument();
     expect(dialog.getByRole("button", { name: "Link" })).toBeDisabled();
     await userEvent.selectOptions(dialog.getByLabelText("Patient"), "8");
+    const target = dialog.getByRole("region", { name: "Destination record" });
+    expect(target).toHaveTextContent("Otto Brill");
+    expect(target).toHaveTextContent("MRN SYN-8");
+    expect(dialog.getByText(/replaces the current patient link/)).toBeVisible();
     await userEvent.click(dialog.getByRole("button", { name: "Link" }));
     expect(await dialog.findByRole("alert")).toHaveTextContent("Patient not found");
     await userEvent.click(dialog.getByRole("button", { name: "Link" }));

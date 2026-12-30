@@ -4,6 +4,7 @@ import { apiErrorMessage } from "@/lib/api-error";
 import { formatDate, humanize } from "@/lib/dates";
 import { useAddTeamMember, useRemoveTeamMember, useTeamCandidates } from "../hooks/useCases";
 import type { CaseTeamMember, TeamMemberRole } from "../types/case";
+import { CaseDestination, type CaseContext } from "./CaseDestination";
 import { PersonPicker, type Person } from "./PersonPicker";
 
 const ROLES: { value: TeamMemberRole; label: string }[] = [
@@ -13,7 +14,8 @@ const ROLES: { value: TeamMemberRole; label: string }[] = [
   { value: "coordinator", label: "Coordinator" },
 ];
 
-function AddMemberDialog({ caseId, onAdded, onClose }: { caseId: number; onAdded: (name: string) => void; onClose: () => void }) {
+function AddMemberDialog({ record, onAdded, onClose }: { record: CaseContext; onAdded: (name: string) => void; onClose: () => void }) {
+  const caseId = record.id;
   const add = useAddTeamMember();
   const [query, setQuery] = useState("");
   const [person, setPerson] = useState<Person | null>(null);
@@ -22,15 +24,16 @@ function AddMemberDialog({ caseId, onAdded, onClose }: { caseId: number; onAdded
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!person) return;
+    if (!person || add.isPending) return;
     add.mutate({ caseId, userId: person.id, role }, { onSuccess: () => { onAdded(person.name); onClose(); } });
   };
 
   return (
-    <Modal open onClose={onClose} title="Add team member" size="sm" footer={(
+    <Modal open onClose={onClose} title="Add team member" footer={(
       <>
+        <CaseDestination record={record} id="member-destination" />
         <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-        <button type="submit" form="add-member" className="btn btn-primary" disabled={!person || add.isPending}>Add member</button>
+        <button type="submit" form="add-member" className="btn btn-primary" aria-describedby="member-destination" disabled={!person || add.isPending}>Add member</button>
       </>
     )}>
       <form id="add-member" onSubmit={submit}>
@@ -47,9 +50,10 @@ function AddMemberDialog({ caseId, onAdded, onClose }: { caseId: number; onAdded
   );
 }
 
-interface CaseTeamPanelProps { caseId: number; createdBy: number; teamMembers: CaseTeamMember[]; canManage?: boolean }
+interface CaseTeamPanelProps { record: CaseContext; teamMembers: CaseTeamMember[]; canManage?: boolean }
 
-export function CaseTeamPanel({ caseId, createdBy, teamMembers, canManage = true }: CaseTeamPanelProps) {
+export function CaseTeamPanel({ record, teamMembers, canManage = true }: CaseTeamPanelProps) {
+  const { id: caseId, created_by: createdBy } = record;
   const [adding, setAdding] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const remove = useRemoveTeamMember();
@@ -88,7 +92,7 @@ export function CaseTeamPanel({ caseId, createdBy, teamMembers, canManage = true
           })}
         </ul>
       )}
-      {adding && <AddMemberDialog caseId={caseId} onAdded={(name) => setMessage(`Added ${name} to the team.`)} onClose={close} />}
+      {adding && <AddMemberDialog record={record} onAdded={(name) => setMessage(`Added ${name} to the team.`)} onClose={close} />}
     </section>
   );
 }

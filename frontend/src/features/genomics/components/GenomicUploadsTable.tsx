@@ -13,13 +13,14 @@ function formatBytes(bytes: number): string {
   return `${unit === 0 ? value : value.toFixed(1)} ${units[unit]}`;
 }
 
-/** "2 skipped, 1 parse error", or an empty string when the file was read whole. */
+/** "2 skipped, 1 parse error, 1 duplicate", or an empty string when the file was read whole. */
 function parseNotes(upload: GenomicUpload): string {
   const parse = upload.last_result?.parse;
   const errors = Array.isArray(parse?.errors) ? parse.errors.length : 0;
   return [
     parse?.skipped ? `${parse.skipped} skipped` : "",
     errors ? `${errors} parse error${errors === 1 ? "" : "s"}` : "",
+    parse?.duplicates ? `${parse.duplicates} duplicate${parse.duplicates === 1 ? "" : "s"}` : "",
   ].filter(Boolean).join(", ");
 }
 
@@ -70,7 +71,7 @@ export function GenomicUploadsTable({ uploadsPage, isLoading, onPageChange, curr
                     <span className="row-meta">{upload.file_format.replace("_", " ").toUpperCase()}, {formatBytes(upload.file_size_bytes)}</span>
                   </td>
                   <td>{upload.genome_build ?? "Unknown"}</td>
-                  <td className="right">{(upload.total_variants ?? 0).toLocaleString()}{notes && <span className="row-meta">{notes}</span>}</td>
+                  <td className="right">{(upload.total_variants ?? 0).toLocaleString()}{notes && <span className="row-meta is-incomplete">{notes}</span>}</td>
                   <td><StateBadge value={upload.status} /></td>
                   <td>{formatDate(upload.created_at)}</td>
                   <td className="right">

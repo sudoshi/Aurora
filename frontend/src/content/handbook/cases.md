@@ -16,11 +16,15 @@ Cases are the team-scoped unit of clinical review in Aurora. While underlying pa
 
 1. Open `Cases` from the `Case review` group in the left sidebar.
 2. Filter the case list by `Status` (including `Archived` to list archived cases), `Specialty`, `Urgency`, or `Search cases`, click `Board templates` to inspect available templates, or select any open or closed case row to open it.
-3. Click `New case`, enter a title, specialty, case type, and urgency, optionally link a patient and board template, and enter the clinical question, summary, and board inputs.
+3. Click `New case`, enter a title, specialty, case type and urgency, then enter the clinical question and any board inputs. To link a patient, search by name or MRN and select a result. Check the name and identifier. Clear the search if you intend to create a case without a link.
 4. Inside a case, switch between `Overview`, `Discussion`, `Decisions`, `Documents`, `Annotations`, and `Team`.
 5. On `Team`, search active teammates by display name and assign a role (`presenter`, `reviewer`, `observer`, or `coordinator`).
 6. On `Overview`, advance a stateful board case with `Next stage` and `Change stage`, edit inputs with `Edit inputs`, close the case (`Case status` -> `Closed`, which locks edits until the creator or an administrator clicks `Reopen case`), or click `Archive` to archive it.
 7. To return an archived case to active review, select `Archived` under `Status` on `Cases` and click `Restore` beside the case (available to the case creator and administrators).
+
+### Changing a patient link
+
+Use `Edit case` and `Clear patient` to remove the current selection. Select a new patient or leave the search empty to remove the link. Choose `Review patient change` and compare the current and proposed records. Existing discussions, documents and decisions remain with the case. Check that they belong with the intended record. If you are unsure, choose `Cancel` to return to your draft. If the link changed during editing, close the form and check the case again. After saving, verify the identifiers in the case header.
 
 ## Data
 

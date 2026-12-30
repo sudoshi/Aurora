@@ -26,10 +26,10 @@ export function ActionableVariantCard({ variant, interactions, correlations, pat
   ].filter(Boolean).join(", ");
 
   return (
-    <article className="panel" aria-label={`${gene} ${alteration}`}>
+    <article className="panel variant-card" aria-label={`${gene} ${alteration}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="call-change"><span className="gene">{gene}</span> <span className="mono">{alteration}</span> <Call value={getVariantSignificance(variant)} /></p>
+          <p className="call-change variant-name"><span className="gene">{gene}</span> <span className="mono">{alteration}</span> <Call value={getVariantSignificance(variant)} /></p>
           {facts && <p className="row-meta">{facts}</p>}
         </div>
         <InlineActionMenu recordRef={`genomic:${variant.id}`} domain="genomic" patientId={patientId} label={`${gene} ${alteration}`} />

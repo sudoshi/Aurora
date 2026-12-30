@@ -43,7 +43,7 @@ export function DrugReferenceTab() {
         <h2 className="section-title">Gene and drug associations</h2>
         <span className="section-note">Reference evidence. It does not take a patient's other findings into account.</span>
       </div>
-      <div className="toolbar mb-3">
+      <div className="toolbar filter-bar neo-surface mb-3">
         <div className="segmented" role="group" aria-label="Reference list">
           <button type="button" aria-pressed={source === "library"} onClick={() => { setSource("library"); setRelationship(""); }}>Evidence library</button>
           <button type="button" aria-pressed={source === "radiogenomics"} onClick={() => { setSource("radiogenomics"); setRelationship(""); }}>Used in patient recommendations</button>

@@ -45,7 +45,7 @@ export function MessageList({ messages, isLoading, slug, currentUserId, isAdmin 
   useEffect(() => {
     const node = highlightId && !isLoading ? nodes.current.get(highlightId) : undefined;
     if (!node) return;
-    node.scrollIntoView({ behavior: "smooth", block: "center" });
+    node.scrollIntoView({ behavior: "auto", block: "center" });
     node.classList.add("msg-highlight");
     const timer = setTimeout(() => {
       node.classList.remove("msg-highlight");

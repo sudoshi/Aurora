@@ -18,10 +18,10 @@ The `Today` workspace home at `/` aggregates open work for the signed-in clinici
 
 1. Sign in with your assigned account to open the `Today` screen.
 2. Check the nine clickable workspace totals (`Patients`, `Open cases`, `Upcoming sessions`, `Decisions awaiting you`, `Open flags`, `Reanalysis alerts`, `Open odysseys`, `Variants`, and `Imaging studies`) or click `Schedule session` / `New case` in the page header.
-3. Inspect `Records for all N patients` (the merged activity spectrum across the curated roster) and click any record lane to filter `Patients` to patients with records in that lane.
-4. Review `Open clinical questions` (up to 10 open patient cases sorted by urgency: `emergent`, then `urgent`, then `routine`).
-5. Review `Sessions`, `Awaiting your vote`, and `Tasks and follow-up` (tasks and decision follow-ups merged and sorted soonest due first) and select any row to open the session, decision, case, or patient record.
-6. Use the permanent left sidebar (`Work`, `Case review`, `Evidence`, `Reference`, and `Administration`) or press `Ctrl+K` to jump anywhere in Aurora.
+3. Start with `Open clinical questions`. The list puts emergent cases before urgent and routine cases. The first ten questions appear initially. Use `Show more` to reveal another ten. Select `Urgent or emergent` to narrow the list, and select it again to restore all priorities.
+4. Check the name and MRN on a question before opening it. For a roster overview, inspect the chart under `Records for all N patients`. Select a lane to filter the patient list by record type. Use the arrow keys on `Inspect record period` or choose `Show as table` for the counts.
+5. Review `Sessions`, `Awaiting your vote` and `Tasks and follow-up`. These are short lists. Use `All sessions` or `All decisions` for the full worklists. A loading error means the list is unavailable. Retry the request before assuming your queue is empty.
+6. Use the left navigation or press `Ctrl+K` to find another destination. Administration links depend on your role.
 
 ## Data
 

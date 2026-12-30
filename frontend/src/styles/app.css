@@ -1,8 +1,11 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./primitives.css";
+@import "./frame.css";
 @import "./shell.css";
 @import "./components.css";
 @import "./record.css";
+@import "./dashboard.css";
 @import "./patient.css";
 @import "./handbook.css";
 @import "./cases.css";
@@ -10,6 +13,8 @@
 @import "./commons.css";
 @import "./admin.css";
 @import "./imaging.css";
+@import "./discovery.css";
+@import "./accessibility.css";
 
 @theme {
   --color-background: var(--surface-base);
@@ -18,7 +23,7 @@
   --color-primary-foreground: var(--on-primary);
   --color-border: var(--border-default);
   --font-sans: var(--font-body);
-  --font-mono: 'Atkinson Hyperlegible Mono Variable', Consolas, monospace;
+  --font-mono: 'Fira Code Variable', Consolas, monospace;
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4;
   --text-sm: 0.875rem;
@@ -35,14 +40,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .panel-title, .section-title, .modal-title, .empty-title { font-family: var(--font-display); text-wrap: balance; word-spacing: 0.08em; }
+h1, h2, h3, .panel-title, .section-title, .modal-title, .empty-title { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.015em; }
 button, [role='button'], summary { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 table { font-variant-numeric: tabular-nums; }
 .mono { font-family: var(--font-mono); font-size: 0.94em; }
+.mono, .font-mono, .num, code, pre { font-variant-ligatures: none; }
 .num { font-variant-numeric: tabular-nums; }
 
-* { scrollbar-width: thin; scrollbar-color: var(--surface-highlight) transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--border-hover) transparent; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 ::selection { background: color-mix(in srgb, var(--focus) 32%, transparent); }
@@ -58,17 +64,3 @@ table { font-variant-numeric: tabular-nums; }
 @keyframes slideIn { from { transform: translateX(24px); opacity: 0 } }
 @keyframes shimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
 @keyframes subtlePulse { 50% { opacity: 0.5 } }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-@media print {
-  .nav, .topbar, .toast-container { display: none !important; }
-  .app-shell, .content-main { display: block; height: auto; overflow: visible; }
-}

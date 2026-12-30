@@ -12,7 +12,7 @@ export function ImagingStatsBar() {
     { label: "AI features", value: data.total_features },
   ];
   return (
-    <div className="figures" role="group" aria-label="Imaging totals">
+    <div className="figures imaging-stats" role="group" aria-label="Imaging totals">
       {items.map((i) => <div key={i.label} className="figure"><span className="figure-value">{(i.value ?? 0).toLocaleString()}</span><span className="figure-label">{i.label}</span></div>)}
     </div>
   );

@@ -5,7 +5,7 @@ import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGenomicVariants } from "../hooks/useGenomics";
-import { usePatientNames } from "../hooks/usePatientNames";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import type { GeneDrugInteraction } from "../types";
 import { formatFraction, formatVariantAlteration, getVariantSignificance } from "../utils/variantClassification";
 import { Call } from "./Call";
@@ -40,7 +40,7 @@ export function GenomicVariantTable({ interactions, patientId, uploadId, title =
   const [significance, setSignificance] = useState("");
   const [typed, setTyped] = useState(gene ?? "");
   const [expandedId, setExpandedId] = useState<number | null>(null);
-  const nameOf = usePatientNames();
+  const nameOf = usePatientLabels();
   const geneText = useDebounce((gene ?? typed).trim(), 250);
   const everyone = patientId == null && uploadId == null;
   const withPatient = patientId == null;
@@ -66,7 +66,7 @@ export function GenomicVariantTable({ interactions, patientId, uploadId, title =
         <h3 className="section-title">{title} <span className="tab-count">({(data?.total ?? variants.length).toLocaleString()})</span></h3>
         <span className="section-note">Open a row to classify it against the ACMG criteria.</span>
       </div>
-      <div className="toolbar mb-3">
+      <div className="toolbar filter-bar neo-surface mb-3">
         <div className="search-bar">
           <Search size={15} aria-hidden="true" />
           <input type="text" aria-label="Filter variants by gene" placeholder="Gene symbol, such as TP53" value={gene ?? typed}
@@ -82,7 +82,7 @@ export function GenomicVariantTable({ interactions, patientId, uploadId, title =
           : isError ? <div className="p-4"><QueryErrorState compact message="Unable to load variants." onRetry={() => void refetch()} isRetrying={isFetching} /></div>
           : (
             <div className="table-wrap" aria-busy={isFetching} tabIndex={0} role="region" aria-label="Variants">
-              <table className="data-table">
+              <table className="data-table variant-table">
                 <thead>
                   <tr>
                     <th scope="col"><span className="sr-only">Details</span></th>
@@ -113,7 +113,7 @@ export function GenomicVariantTable({ interactions, patientId, uploadId, title =
                             ? <Link className="link" to={`/profiles/${v.person_id}`} onClick={(e) => e.stopPropagation()}>{nameOf(v.person_id)}</Link>
                             : v.sample_id ? `Sample ${v.sample_id}` : "Unmatched"}</td>}
                           <td>{v.variant_type ?? "Not recorded"}</td>
-                          <td className="right">{formatFraction(v.allele_frequency)}</td>
+                          <td className="right num">{formatFraction(v.allele_frequency)}</td>
                           <td><Call value={getVariantSignificance(v)} /></td>
                           {uploadId != null && <td><StateBadge value={v.mapping_status} /></td>}
                         </tr>

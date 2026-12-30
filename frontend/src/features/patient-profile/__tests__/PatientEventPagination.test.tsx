@@ -44,6 +44,21 @@ function SwitchableProfileHarness() {
 }
 
 describe("Patient event pagination, server CSV export, and patient switching", () => {
+  it("withholds the chart and export when the profile ID differs from the route", async () => {
+    server.use(
+      http.get("/api/patients/88/profile", () => HttpResponse.json({
+        data: { patient: { id: 89, mrn: "OTHER-89", first_name: "Other", last_name: "Patient" } },
+      })),
+      http.get("/api/patients/88/stats", () => HttpResponse.json({ data: {} })),
+      http.get("/api/workspace/patients", () => HttpResponse.json({ data: [] })),
+    );
+    renderWithProviders(<SwitchableProfileHarness />, { initialRoute: "/profiles/88" });
+    expect(await screen.findByText(/record could not be loaded/i)).toBeVisible();
+    expect(screen.queryByText(/OTHER-89/)).toBeNull();
+    expect(screen.queryByRole("button", { name: /export/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Team activity" })).toBeNull();
+  });
+
   it("loads 2 pages with domain+id deduplication, handles load error + retry, exports complete server CSV, resets on patient switch, and passes axe", async () => {
     const user = userEvent.setup();
     const createObjectUrlSpy = vi.fn(() => "blob:mock-csv");

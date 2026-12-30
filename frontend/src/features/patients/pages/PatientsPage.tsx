@@ -9,6 +9,7 @@ import { CATEGORY_LABELS, sexLabel } from "@/config/clinical";
 import { LANE_META, RECORD_LANES, type RecordLane } from "@/config/lanes";
 import { useRoster, type PatientCategory, type RosterPatient } from "@/features/workspace/api";
 import { ageAt, parseClinicalDate } from "@/lib/dates";
+import { patientIdentifier, patientLabel, patientName } from "@/lib/patientLabel";
 import { useProfileStore } from "@/stores/profileStore";
 import { AddPatientDialog } from "../components/AddPatientDialog";
 
@@ -72,7 +73,7 @@ export function PatientsPage() {
         <div className="page-actions"><button type="button" className="btn btn-primary" onClick={() => set("new", "1")}>Add patient</button></div>
       </header>
 
-      <div className="toolbar">
+      <div className="toolbar roster-toolbar neo-surface">
         <label className="search-bar"><Search size={16} aria-hidden="true" />
           <input type="search" aria-label="Search patients" placeholder="Name, MRN or condition" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
@@ -95,12 +96,19 @@ export function PatientsPage() {
       {!filtered && recentProfiles.length > 0 && (
         <nav className="toolbar" aria-label="Recently viewed">
           <span className="section-note">Recent</span>
-          {recentProfiles.slice(0, 6).map((r) => <Link key={r.patientId} className="filter-chip" to={`/profiles/${r.patientId}`}>{r.name}</Link>)}
+          {recentProfiles.slice(0, 6).map((r) => {
+            const current = all.find(p => p.id === r.patientId);
+            return (
+              <Link key={r.patientId} className="filter-chip" to={`/profiles/${r.patientId}`}>
+                {current ? patientLabel(current) : patientIdentifier({ id: r.patientId })}
+              </Link>
+            );
+          })}
           <button type="button" className="btn btn-ghost btn-sm" onClick={clearRecentProfiles}>Clear recent</button>
         </nav>
       )}
 
-      <ul className="lane-legend" aria-label="Record types">
+      <ul className="lane-legend roster-legend neo-well" aria-label="Record types">
         {RECORD_LANES.map((lane) => <li key={lane} className={`lane-key lane-${lane}`}>{LANE_META[lane].label}</li>)}
       </ul>
 
@@ -121,12 +129,12 @@ export function PatientsPage() {
               {shown.map((p) => (
                 <tr key={p.id} className="clickable" onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) navigate(`/profiles/${p.id}`); }}>
                   <td>
-                    <Link className="row-title roster-name" to={`/profiles/${p.id}`}>{p.last_name}, {p.first_name}</Link>
-                    <span className="row-meta mono">{p.mrn}</span>
+                    <Link className="row-title roster-name" to={`/profiles/${p.id}`} aria-describedby={`roster-mrn-${p.id}`}>{patientName(p, "family")}</Link>
+                    <span className="row-meta mono" id={`roster-mrn-${p.id}`}>{patientIdentifier(p)}</span>
                   </td>
                   <td className="num">{[age(p), sexLabel(p.sex)].filter(Boolean).join(" ")}{p.deceased_at && <span className="row-meta">Deceased</span>}</td>
                   <td className="roster-problem">{p.primary_condition ?? "None recorded"}<span className="row-meta">{CATEGORY_LABELS[p.category]}</span></td>
-                  <td className="roster-strip"><SpectrumStrip activity={p.activity} end={end} /></td>
+                  <td className="roster-strip"><span className="strip-well neo-well"><SpectrumStrip activity={p.activity} end={end} /></span></td>
                   <td className="num right">{total(p)}{p.open_flags > 0 && <span className="row-meta roster-flags"><Flag size={12} aria-hidden="true" />{p.open_flags} {p.open_flags === 1 ? "flag" : "flags"}</span>}</td>
                   <td>{p.case ? <Link className="link" to={`/cases/${p.case.id}`}><StateBadge value={p.case.urgency === "routine" ? p.case.status : p.case.urgency} /><span className="sr-only"> case: {p.case.title}</span></Link> : <span className="row-meta">None</span>}</td>
                 </tr>

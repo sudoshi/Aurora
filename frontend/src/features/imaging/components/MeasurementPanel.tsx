@@ -35,7 +35,7 @@ function Templates({ studyId, onPick }: { studyId: number; onPick: (field: Templ
         <button type="button" className="choice" aria-pressed={chosen === SUGGESTED} onClick={() => setChosen(SUGGESTED)}><strong>Suggested for this study</strong>{suggestion.isError ? "Not available right now" : "From its modality and body part"}</button>
         {MEASUREMENT_TEMPLATES.map((t, i) => <button key={t.label} type="button" className="choice" aria-pressed={chosen === i} onClick={() => setChosen(i)}><strong>{t.label}</strong>{t.description}</button>)}
       </div>
-      <div className="toolbar" style={{ marginTop: 12 }}>
+      <div className="toolbar imaging-template-chips">
         {fields.map((f) => <button key={f.name} type="button" className="filter-chip" onClick={() => onPick(f)}>{f.name} ({f.unit})</button>)}
       </div>
     </section>
@@ -43,13 +43,30 @@ function Templates({ studyId, onPick }: { studyId: number; onPick: (field: Templ
 }
 
 /** The measurements of one study: read, add, correct, remove, or gather by software. */
-export default function MeasurementPanel({ studyId }: { studyId: number }) {
+interface PanelProps {
+  studyId: number;
+  patientLabel: string;
+  studyDate: string | null;
+  example: boolean;
+}
+
+export default function MeasurementPanel({ studyId, patientLabel, studyDate, example }: PanelProps) {
   const { data, isLoading, isError, isFetching, refetch } = useStudyMeasurements(studyId);
   const remove = useDeleteMeasurement();
   const extract = useAiExtractMeasurements();
   const [volume, setVolume] = useState<"tumor_volume" | "organ_volume">("tumor_volume");
   const [editor, setEditor] = useState<{ field?: TemplateField; measurement?: ImagingMeasurement } | null>(null);
   const [removing, setRemoving] = useState<ImagingMeasurement | null>(null);
+  if (isError) {
+    return <QueryErrorState message="Unable to load the measurements." onRetry={() => refetch()} isRetrying={isFetching} />;
+  }
+  const context = (
+    <div className="imaging-commit-context" id="measurement-context">
+      <strong>{patientLabel}</strong>
+      <span>Study {studyId} · {studyDate ? formatDate(studyDate) : "Date unknown"}</span>
+      {example && <span className="text-warning">The example scan is from a different person.</span>}
+    </div>
+  );
 
   return (
     <div className="stack">
@@ -59,7 +76,6 @@ export default function MeasurementPanel({ studyId }: { studyId: number }) {
           <button type="button" className="btn btn-primary btn-sm" onClick={() => setEditor({})}>Add measurement</button>
         </div>
         {isLoading && <div role="status" className="skeleton skeleton-card" aria-label="Loading measurements" />}
-        {isError && <QueryErrorState message="Unable to load the measurements." onRetry={() => refetch()} isRetrying={isFetching} />}
         {data?.length === 0 && <div className="empty-state"><h3 className="empty-title">No measurement yet</h3><p className="empty-message">Add a value, or start from a template below.</p></div>}
         {data && data.length > 0 && (
           <div className="panel panel-flush table-wrap" tabIndex={0} role="region" aria-label="Measurements">
@@ -88,7 +104,7 @@ export default function MeasurementPanel({ studyId }: { studyId: number }) {
 
       <Templates studyId={studyId} onPick={(field) => setEditor({ field })} />
 
-      <section className="panel" aria-labelledby="extract-title">
+      <section className="panel imaging-ai-panel" aria-labelledby="extract-title">
         <div className="section-head"><h2 className="section-title" id="extract-title">Work out a volume</h2><Badge variant="accent">AI service</Badge></div>
         <p className="section-note" style={{ marginBottom: 10 }}>Combines the values already recorded for this study. The images are not read. The result is saved as computed and needs review.</p>
         <div className="toolbar">
@@ -99,10 +115,11 @@ export default function MeasurementPanel({ studyId }: { studyId: number }) {
         {extract.isError && <p role="alert" className="notice notice-warning" style={{ marginTop: 10 }}>{apiErrorMessage(extract.error, "Measurement extraction is unavailable. Recorded values are unchanged.")}</p>}
       </section>
 
-      {editor && <MeasurementForm studyId={studyId} {...editor} onClose={() => setEditor(null)} />}
-      <Modal open={removing !== null} onClose={() => setRemoving(null)} title="Remove this measurement?" size="sm" footer={<>
+      {editor && <MeasurementForm studyId={studyId} context={context} {...editor} onClose={() => setEditor(null)} />}
+      <Modal open={removing !== null} onClose={() => setRemoving(null)} title="Remove this measurement?" size="lg" footer={<>
+        {context}
         <button type="button" className="btn btn-ghost" onClick={() => setRemoving(null)}>Keep it</button>
-        <button type="button" className="btn btn-danger" disabled={remove.isPending} onClick={() => removing && remove.mutate(removing.id, { onSuccess: () => { toast.success("Measurement removed."); setRemoving(null); }, onError: (e) => toast.error(apiErrorMessage(e, "Unable to remove the measurement.")) })}>Remove measurement</button>
+        <button type="button" className="btn btn-danger" aria-describedby="measurement-context" disabled={remove.isPending} onClick={() => removing && remove.mutate(removing.id, { onSuccess: () => { toast.success("Measurement removed."); setRemoving(null); }, onError: (e) => toast.error(apiErrorMessage(e, "Unable to remove the measurement.")) })}>Remove measurement</button>
       </>}>
         {removing && <p>{measurementTypeName(removing.measurement_name)}, {formatValue(removing.value_as_number)} {removing.unit}. Trends and response will no longer use it.</p>}
       </Modal>

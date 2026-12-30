@@ -22,9 +22,9 @@ export function ReanalysisAlertsPanel({ patientId }: { patientId: number }) {
       {open.length === 0 ? (
         <p className="row-meta">No reanalysis alerts{closed > 0 ? ` are open. ${closed} ${closed === 1 ? "was" : "were"} resolved earlier` : " for this patient"}.</p>
       ) : (
-        <ul className="rows">
+        <ul className="rows panel panel-flush">
           {open.map((a) => (
-            <li key={a.id} className="row flex-wrap">
+            <li key={a.id} className={`row flex-wrap alert-row is-${a.severity}`}>
               <span className="row-main">
                 <span className="call-change"><span className="gene">{alertGene(a)}</span><AlertChange alert={a} /><StateBadge value={a.severity} label={a.severity === "high" ? "High priority" : "Medium priority"} /></span>
                 <AlertBasis alert={a} />

@@ -28,6 +28,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     manifest: true,
+    // The viewer and application policies allow local fonts only. Serve even
+    // tiny Unicode subsets (e.g. Fira Code symbols) as same-origin files.
+    assetsInlineLimit: (file) => /\.woff2?$/i.test(file) ? false : undefined,
     rollupOptions: {
       input: resolve(import.meta.dirname, 'index.html'),
       output: {

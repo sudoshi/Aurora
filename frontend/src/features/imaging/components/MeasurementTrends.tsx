@@ -29,15 +29,17 @@ function Trend({ series, domain, max }: { series: TrendSeries; domain: [number, 
         <strong>{series.name}{series.computed && <> <Badge variant="accent">AI</Badge></>}</strong>
         <span className="num">{formatValue(last.value)} {series.unit}{change !== null && `, ${signedPercent(change)}`}</span>
       </figcaption>
-      <ResponsiveContainer width="100%" height={118}>
-        <LineChart data={series.points} margin={{ top: 6, right: 26, bottom: 0, left: 0 }}>
-          <CartesianGrid vertical={false} stroke="var(--border-subtle)" />
-          <XAxis dataKey="time" type="number" domain={domain} ticks={domain} tickFormatter={monthName} tick={{ fill: "var(--text-muted)", fontSize: 12 }} axisLine={{ stroke: "var(--border-hover)" }} tickLine={false} interval={0} padding={{ left: 14, right: 14 }} />
-          <YAxis domain={[0, max]} ticks={[0, max]} tickFormatter={formatValue} width={34} tick={{ fill: "var(--text-muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
-          <Tooltip content={<PointTip unit={series.unit} first={series.points[0].value} />} cursor={{ stroke: "var(--border-hover)" }} />
-          <Line dataKey="value" type="linear" stroke="var(--domain-measurement)" strokeWidth={2} dot={{ r: 4, fill: "var(--domain-measurement)", stroke: "var(--surface-raised)", strokeWidth: 1.5 }} activeDot={{ r: 5 }} isAnimationActive={false} />
-        </LineChart>
-      </ResponsiveContainer>
+      <div className="trend-chart-well">
+        <ResponsiveContainer width="100%" height={118}>
+          <LineChart data={series.points} margin={{ top: 6, right: 26, bottom: 0, left: 0 }}>
+            <CartesianGrid vertical={false} stroke="var(--border-subtle)" />
+            <XAxis dataKey="time" type="number" domain={domain} ticks={domain} tickFormatter={monthName} tick={{ fill: "var(--text-muted)", fontSize: 12 }} axisLine={{ stroke: "var(--border-hover)" }} tickLine={false} interval={0} padding={{ left: 14, right: 14 }} />
+            <YAxis domain={[0, max]} ticks={[0, max]} tickFormatter={formatValue} width={34} tick={{ fill: "var(--text-muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <Tooltip content={<PointTip unit={series.unit} first={series.points[0].value} />} cursor={{ stroke: "var(--border-hover)" }} />
+            <Line dataKey="value" type="linear" stroke="var(--domain-measurement)" strokeWidth={2} dot={{ r: 4, fill: "var(--domain-measurement)", stroke: "var(--bg-well)", strokeWidth: 1.5 }} activeDot={{ r: 5 }} isAnimationActive={false} />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
     </figure>
   );
 }
@@ -115,7 +117,7 @@ export function MeasurementTrends({ personId }: { personId: number }) {
           {shown.length > 0 && <div className="trend-grid">{shown.map((s) => <Trend key={s.key} series={s} domain={domain} max={max(s.unit)} />)}</div>}
           {repeated.length > shown.length && <button type="button" className="btn btn-secondary btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => setShowAll(true)}>Show {repeated.length - shown.length} more</button>}
           {once.length > 0 && (
-            <div>
+            <div className="trend-once">
               <p className="section-note">{plural(once.length, "value")} measured once</p>
               <div className="toolbar" style={{ marginTop: 6 }}>{once.map((s) => <span key={s.key} className="badge">{s.name}: {formatValue(s.points[0].value)} {s.unit}, {formatDate(s.points[0].date)}</span>)}</div>
             </div>

@@ -1,10 +1,10 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { ScrollableBody } from "./ScrollableBody";
+import { SyntheticBetaNotice } from "./SyntheticBetaNotice";
+import { useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+import { useModalFocus } from "@/hooks/useModalFocus";
 
 export interface ModalProps {
   open: boolean;
@@ -26,61 +26,13 @@ export function Modal({
   className,
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
-  // Callers often pass a new function on each render. That must not move the focus.
-  const close = useRef(onClose);
-  useEffect(() => { close.current = onClose; }, [onClose]);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        close.current();
-        return;
-      }
-      if (e.key === "Tab" && modalRef.current) {
-        const focusables = Array.from(
-          modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        ).filter((el) => el.offsetParent !== null);
-        if (focusables.length === 0) {
-          e.preventDefault();
-          modalRef.current.focus();
-          return;
-        }
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first || document.activeElement === modalRef.current) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else if (document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    modalRef.current?.focus();
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-      previouslyFocused?.focus?.();
-    };
-  }, [open]);
+  useModalFocus(modalRef, open, onClose);
 
   if (!open) return null;
 
   return createPortal(
-    <>
-      <div className="modal-backdrop" onClick={onClose} />
-      <div className="modal-container">
+    <div className="modal-container">
+        <div className="modal-backdrop" onClick={onClose} />
         <div
           ref={modalRef}
           className={cn(
@@ -99,6 +51,7 @@ export function Modal({
           {title && (
             <div className="modal-header">
               <h2 className="modal-title">{title}</h2>
+              <SyntheticBetaNotice />
               <button
                 type="button"
                 className="modal-close"
@@ -109,11 +62,10 @@ export function Modal({
               </button>
             </div>
           )}
-          <div className="modal-body">{children}</div>
+          <ScrollableBody className="modal-body">{children}</ScrollableBody>
           {footer && <div className="modal-footer">{footer}</div>}
         </div>
-      </div>
-    </>,
+    </div>,
     document.body,
   );
 }

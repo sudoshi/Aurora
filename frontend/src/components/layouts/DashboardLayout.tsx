@@ -6,7 +6,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { AbbyPanel } from "@/components/layout/AbbyPanel";
 import ChangePasswordModal from "@/features/auth/components/ChangePasswordModal";
-import { ResearchUseOnlyNotice } from "@/components/ui/ResearchUseOnlyNotice";
+import { WorkspaceStatus } from "@/components/layout/WorkspaceStatus";
 import { SyntheticBetaNotice } from "@/components/ui/SyntheticBetaNotice";
 import { ThrottleNotice } from "@/components/layout/ThrottleNotice";
 import { ToastContainer } from "@/components/ui/Toast";
@@ -21,8 +21,11 @@ import { useAbbyStore } from "@/stores/abbyStore";
 function AuthenticatedDashboardShell() {
   const user = useAuthStore((s) => s.user);
   const navCollapsed = useUiStore((s) => s.navCollapsed);
-  // A new area starts at the top; moving between records keeps the scroll container.
-  const section = useLocation().pathname.split("/")[1];
+  // Changing records must expose the new identity and clear record-specific UI
+  // state (drafts, selections, dialogs). A tab change keeps the same workspace.
+  const pathname = useLocation().pathname;
+  const workspace = /^\/(profiles|cases|sessions|odysseys|imaging\/studies|genomics\/uploads)\//.test(pathname)
+    ? pathname : pathname.split("/")[1];
   const toggleCommandPalette = useUiStore((s) => s.toggleCommandPalette);
   const toggleAbbyPanel = useAbbyStore((s) => s.togglePanel);
 
@@ -36,7 +39,10 @@ function AuthenticatedDashboardShell() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey;
-      if (!mod) return;
+      if (!mod || e.repeat || e.defaultPrevented || e.isComposing) return;
+      // Keep global shortcuts out of confirmation, password and edit dialogs.
+      if (document.querySelector('[aria-modal="true"]:not(.command-palette)')) return;
+      if (useUiStore.getState().commandPaletteOpen && e.key.toLowerCase() !== "k") return;
 
       if (e.key.toLowerCase() === "k" && !e.shiftKey && !e.altKey) {
         e.preventDefault();
@@ -54,25 +60,21 @@ function AuthenticatedDashboardShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [toggleCommandPalette, toggleAbbyPanel]);
 
-  const degraded =
-    realtimeStatus === "disconnected" || realtimeStatus === "unavailable";
-
   return (
     <div className="app-shell" data-nav={navCollapsed ? "collapsed" : "open"}>
       <a href="#main" className="skip-link">Skip to main content</a>
       {user?.must_change_password && <ChangePasswordModal />}
+      <Header />
       <Sidebar />
       <div className="app-main">
-        <Header />
-        <main id="main" key={section} className="content-main" tabIndex={0} aria-label="Main content">
+        <main id="main" key={workspace} className="content-main" tabIndex={0} aria-label="Main content">
           <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
         </main>
         {/* In the page flow, so it never covers a control. */}
-        {degraded && <p role="status" className="live-paused">Reconnecting. Live updates are paused.</p>}
         <ThrottleNotice />
-        <ResearchUseOnlyNotice />
       </div>
       <AbbyPanel />
+      <WorkspaceStatus realtimeStatus={realtimeStatus} />
       <ToastContainer />
       <CommandPalette />
     </div>

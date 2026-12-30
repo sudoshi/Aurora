@@ -37,6 +37,27 @@ function signInWithPermissions(permissions: string[], roles: string[] = ["clinic
 }
 
 describe("SimilarPatientsTab & FingerprintBanner contract", () => {
+  it("keeps misidentified matches and outcomes out of the active record", async () => {
+    signInWithPermissions(["fingerprint.view", "fingerprint.search", "fingerprint.assess"]);
+    server.use(
+      http.get("/api/fingerprint/weights", () => HttpResponse.json({ data: [] })),
+      http.get("/api/fingerprint/patients/12", () => HttpResponse.json({
+        data: { patient_id: 12, has_fingerprint: true, dimensions: { clinical: true } },
+      })),
+      http.get("/api/fingerprint/patients/12/outcome", () => HttpResponse.json({
+        data: { patient_id: 13, has_outcome: false },
+      })),
+      http.post("/api/fingerprint/search", () => HttpResponse.json({
+        data: { meta: { query_patient_id: 12 }, results: [{ patient_id: 25, patient: { id: 26 } }] },
+      })),
+    );
+    renderWithProviders(<SimilarPatientsTab patientId={12} />);
+    expect(await screen.findByText(/Unable to run similar-patient search/)).toBeVisible();
+    expect(await screen.findByText("Unable to load the outcome.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Assess outcome" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Similar patients" })).not.toBeInTheDocument();
+  });
+
   it("handles has_fingerprint=false without crashing on omitted confidence/encoded_at, renders record-only disclaimer, and encodes via full envelope", async () => {
     const user = userEvent.setup();
     let encoded = false;
@@ -150,6 +171,7 @@ describe("SimilarPatientsTab & FingerprintBanner contract", () => {
       /structured record features \(structured-v3\)/i,
     );
     expect(await screen.findByText("Morgan, Alex")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Morgan, Alex" })).toHaveAccessibleDescription(/MRN SYN-0025/);
     expect(screen.getByText("84%")).toBeInTheDocument();
     expect(screen.getByText(/compared across 2\/3 dimensions/i)).toBeInTheDocument();
     expect(

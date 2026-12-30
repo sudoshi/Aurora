@@ -2,7 +2,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
-import { useRoster } from "@/features/workspace/api";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { apiErrorMessage } from "@/lib/api-error";
 import type { SimilarPatient } from "../api/similarityApi";
 import { useEmbedPatient, useSimilarPatients } from "../hooks/useSimilarity";
@@ -27,9 +27,8 @@ function Match({ patient, name }: { patient: SimilarPatient; name: string }) {
 export function PatientsLikeThis({ patientId }: { patientId: number }) {
   const { data, isLoading, isError, error, refetch, isFetching } = useSimilarPatients(patientId);
   const embed = useEmbedPatient();
-  const { data: roster } = useRoster();
+  const nameOf = usePatientLabels("family");
   const missing = axios.isAxiosError(error) && error.response?.status === 404;
-  const nameOf = (id: number) => { const p = roster?.find((r) => r.id === id); return p ? `${p.last_name}, ${p.first_name}` : `Patient ${id}`; };
 
   return (
     <section className="stack" style={{ gap: 12 }} aria-labelledby="like-this-title">
@@ -44,8 +43,8 @@ export function PatientsLikeThis({ patientId }: { patientId: number }) {
       {isError && (missing
         ? <div className="empty-state"><h3 className="empty-title">This patient is not prepared yet</h3><p className="empty-message">Choose Prepare this patient to let the AI service read the record. Only prepared patients can be compared.</p></div>
         : <QueryErrorState message="Unable to search by AI summary. The AI service may be unavailable." onRetry={() => refetch()} isRetrying={isFetching} />)}
-      {data?.results.length === 0 && <div className="empty-state"><h3 className="empty-title">No match yet</h3><p className="empty-message">No other prepared patient could be compared.</p></div>}
-      {data && data.results.length > 0 && <ul className="stack" style={{ gap: 12 }}>{data.results.map((p) => <Match key={p.patient_id} patient={p} name={nameOf(p.patient_id)} />)}</ul>}
+      {!isError && data?.results.length === 0 && <div className="empty-state"><h3 className="empty-title">No match yet</h3><p className="empty-message">No other prepared patient could be compared.</p></div>}
+      {!isError && data && data.results.length > 0 && <ul className="stack" style={{ gap: 12 }}>{data.results.map((p) => <Match key={p.patient_id} patient={p} name={nameOf(p.patient_id)} />)}</ul>}
     </section>
   );
 }

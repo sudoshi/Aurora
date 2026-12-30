@@ -36,7 +36,7 @@ export default function AiProvidersPage() {
         </div>
       </header>
       {readOnly && isAiConnected() && <BetaConnection />}
-      {readOnly && !isAiConnected() && <p role="note" className="notice notice-warning" style={{ marginBottom: 16 }}>Offline synthetic beta: these settings are read-only, and nothing is sent to an outside model.</p>}
+      {readOnly && !isAiConnected() && <p role="note" className="notice notice-warning settings-beta-banner" style={{ marginBottom: 16 }}>Offline synthetic beta: these settings are read-only, and nothing is sent to an outside model.</p>}
       {isError && <QueryErrorState message="The AI providers did not load." onRetry={() => void refetch()} isRetrying={isFetching} />}
       {isLoading && <div className="skeleton skeleton-card" />}
       {providers?.length === 0 && !(readOnly && isAiConnected()) && (
@@ -56,12 +56,12 @@ export default function AiProvidersPage() {
 function BetaConnection() {
   const { data: usage, isError } = useAiUsage(true);
   return (
-    <section className="panel" aria-label="Connected model" style={{ marginBottom: 16 }}>
+    <section className="panel admin-connected-panel" aria-label="Connected model">
       <h2 className="section-title">{usage?.model ? `Connected to Google Gemini, ${usage.model}` : "Connected to Google Gemini"}</h2>
       <p className="section-note">The key is kept in the server settings. The saved providers below are read-only here and have no effect.</p>
       {isError && <p role="alert" className="form-error">Today's use could not be loaded.</p>}
       {usage?.request_limit !== undefined && (
-        <p>
+        <p className="admin-usage-well">
           <span className="num">{usage.requests?.toLocaleString()}</span> of <span className="num">{usage.request_limit.toLocaleString()}</span> requests and{" "}
           <span className="num">{usage.tokens?.toLocaleString()}</span> of <span className="num">{usage.token_limit?.toLocaleString()}</span> tokens used today. Abby stops for the day at either limit.
         </p>
@@ -92,10 +92,11 @@ function AiProvider({ provider, readOnly }: { provider: AiProviderSetting; readO
     <ProviderCard
       name={name}
       enabled={provider.is_enabled}
+      active={active}
       readOnly={readOnly}
       startOpen={active}
       onToggle={(enabled) => toggle.mutate({ type, enabled })}
-      meta={<>{active && <Badge>Active</Badge>} {REGIONS[type] ?? "Region not listed"}{provider.model && `, ${provider.model}`}</>}
+      meta={<>{active && <Badge variant="success">Active</Badge>} {REGIONS[type] ?? "Region not listed"}{provider.model && `, ${provider.model}`}</>}
     >
       <form onSubmit={save}>
         <div className="form-grid">
@@ -117,7 +118,7 @@ function AiProvider({ provider, readOnly }: { provider: AiProviderSetting; readO
           <Button type="submit" size="sm" variant="primary" disabled={readOnly || update.isPending || !model.trim()}>{update.isPending ? "Saving" : "Save settings"}</Button>
           <Button size="sm" disabled={readOnly || test.isPending} onClick={() => test.mutate(type)}>{test.isPending ? "Testing" : "Test connection"}</Button>
           <Button size="sm" disabled={readOnly || active || activate.isPending} onClick={() => activate.mutate(type)}>{active ? "Currently active" : "Make active"}</Button>
-          {update.isSuccess && <span role="status" className="section-note">Saved</span>}
+          {update.isSuccess && <span role="status" className="settings-saved">Saved</span>}
         </div>
         {test.data && <TestOutcome result={test.data} />}
       </form>

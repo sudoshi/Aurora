@@ -156,6 +156,17 @@ function renderCaseDetail() {
 }
 
 describe("CaseDetailPage", () => {
+  it("does not combine a case with another person's chart", async () => {
+    mockCaseEndpoints();
+    server.use(http.get(`/api/cases/${CASE_ID}`, () => HttpResponse.json({
+      data: { ...mockCase, patient: { ...mockCase.patient, id: PATIENT_ID + 1 } },
+    })));
+    renderCaseDetail();
+    expect(await screen.findByText(/unable to load this case/i)).toBeVisible();
+    expect(screen.queryByText(mockCase.title)).not.toBeInTheDocument();
+    expect(screen.queryByRole("tablist", { name: "Case" })).not.toBeInTheDocument();
+  });
+
   it("renders the case header with title and status/specialty/urgency badges", async () => {
     mockCaseEndpoints();
     renderCaseDetail();

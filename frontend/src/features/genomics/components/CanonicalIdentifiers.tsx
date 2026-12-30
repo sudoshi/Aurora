@@ -12,13 +12,13 @@ export function CanonicalIdentifiers({ variantId }: { variantId: number }) {
   ].filter((entry): entry is [string, string] => Boolean(entry[1])) : [];
 
   return (
-    <section>
+    <section className="panel">
       <h4 className="subhead">Reanalysis tracking</h4>
       <p className="row-meta mb-2">
         Resolve the identifiers of this variant and store its current ClinVar call. Aurora raises an alert when that call changes.
       </p>
       {ids && (
-        <div role="status" className="mb-2">
+        <div role="status" className="neo-well record-well mb-2">
           {found.length > 0
             ? <dl className="definition">{found.map(([label, value]) => <div key={label} className="contents"><dt>{label}</dt><dd className="mono">{value}</dd></div>)}</dl>
             : <p>Checked {formatDateTime(ids.baselined_at)}. No registry match was found, so changes cannot be tracked yet. A match needs a genome build with a position, or a full HGVS expression.</p>}

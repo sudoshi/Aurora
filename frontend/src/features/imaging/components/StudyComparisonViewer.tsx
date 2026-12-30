@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePatientLabels } from "@/features/workspace/usePatientLabels";
 import { formatDate, parseClinicalDate } from "@/lib/dates";
 import type { ImagingStudy } from "../types";
 import { bodyPartName, modalityName, plural, studyTitle } from "../lib/labels";
@@ -14,6 +15,7 @@ function interval(from: string | null, to: string | null): string | null {
 
 /** Two studies side by side: images when they are stored, and their measurements either way. */
 export function StudyComparisonViewer({ earlier, later, onClose }: StudyComparisonViewerProps) {
+  const nameOf = usePatientLabels("family");
   const [stacked, setStacked] = useState(false);
   const [swapped, setSwapped] = useState(false);
   const pair = swapped ? [later, earlier] : [earlier, later];
@@ -32,13 +34,15 @@ export function StudyComparisonViewer({ earlier, later, onClose }: StudyComparis
       </div>
       <div className={stacked ? "stack" : "halves"}>
         {pair.map((study) => (
-          <div key={study.id} className="stack" style={{ gap: 10 }}>
-            <div>
+          <div key={study.id} className="comparison-card">
+            <div className="comparison-head">
               <strong className="row-title">{study.id === earlier.id ? "Earlier" : "Later"}: {studyTitle(study)}</strong>
               <span className="row-meta">{[formatDate(study.study_date), modalityName(study.modality), bodyPartName(study.body_part)].filter(Boolean).join(", ")}</span>
             </div>
-            <StudyImages study={study} />
-            <StudyValues studyId={study.id} />
+            <StudyImages study={study} patientLabel={nameOf(study.person_id)} />
+            <div className="comparison-values">
+              <StudyValues studyId={study.id} />
+            </div>
           </div>
         ))}
       </div>

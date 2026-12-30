@@ -54,8 +54,14 @@ export function ProfileTab() {
 
   return (
     <div className="stack">
-      <AvatarUpload />
-      <form onSubmit={save}>
+      <section className="panel settings-card" aria-label="Profile photo">
+        <AvatarUpload />
+      </section>
+      <form className="panel settings-card" onSubmit={save}>
+        <div className="settings-card-head">
+          <h2 className="section-title">Profile details</h2>
+          <span className="section-note">Shown alongside your notes, cases and commons posts.</span>
+        </div>
         <div className="form-grid">
           {FIELDS.map(({ key, label, type }) => (
             <div key={key} className="form-group">
@@ -72,7 +78,7 @@ export function ProfileTab() {
         {update.isError && <p role="alert" className="form-error">{apiErrorMessage(update.error, "The profile was not saved. Try again.")}</p>}
         <div className="toolbar">
           <Button type="submit" variant="primary" disabled={update.isPending || !form.name.trim()}>{update.isPending ? "Saving" : "Save profile"}</Button>
-          {update.isSuccess && <span role="status" className="section-note">Saved</span>}
+          {update.isSuccess && <span role="status" className="settings-saved">Saved</span>}
         </div>
       </form>
     </div>

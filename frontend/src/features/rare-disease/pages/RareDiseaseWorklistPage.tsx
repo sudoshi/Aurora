@@ -4,9 +4,10 @@ import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
 import { Pager } from "@/features/genomics/components/Pager";
 import { formatDate } from "@/lib/dates";
+import { patientIdentifier, patientName } from "@/lib/patientLabel";
 import { CreateOdysseyDialog } from "../components/CreateOdysseyDialog";
 import { useOdysseyWorklist } from "../hooks/useRareDisease";
-import { ODYSSEY_LABELS, ODYSSEY_STATES, PROGRESS_LABELS, odysseyPatientName, type OdysseyStatus } from "../types";
+import { ODYSSEY_LABELS, ODYSSEY_STATES, PROGRESS_LABELS, type OdysseyStatus } from "../types";
 
 export default function RareDiseaseWorklistPage() {
   const [status, setStatus] = useState<OdysseyStatus | "">("");
@@ -25,7 +26,7 @@ export default function RareDiseaseWorklistPage() {
         <div className="page-actions"><button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>New odyssey</button></div>
       </header>
 
-      <div className="toolbar">
+      <div className="toolbar filter-bar neo-surface">
         <select className="form-input form-select" aria-label="Filter by stage" value={status} onChange={(e) => { setStatus(e.target.value as OdysseyStatus | ""); setPage(1); }}>
           <option value="">Any stage</option>
           {ODYSSEY_STATES.map((s) => <option key={s} value={s}>{ODYSSEY_LABELS[s]}</option>)}
@@ -48,10 +49,15 @@ export default function RareDiseaseWorklistPage() {
                   {odysseys.map((o) => (
                     <tr key={o.id}>
                       <td className="strong"><Link className="link" to={`/odysseys/${o.id}`}>{o.title}</Link></td>
-                      <td><Link className="link" to={`/profiles/${o.patient_id}`}>{odysseyPatientName(o.patient)}</Link></td>
+                      <td>{o.patient && o.patient.id === o.patient_id ? (
+                        <>
+                          <Link className="link" aria-describedby={`odyssey-patient-${o.id}`} to={`/profiles/${o.patient_id}`}>{patientName(o.patient)}</Link>
+                          <span id={`odyssey-patient-${o.id}`} className="row-meta mono">{patientIdentifier(o.patient)}</span>
+                        </>
+                      ) : <Link className="link" to={`/profiles/${o.patient_id}`}>{patientIdentifier({ id: o.patient_id })}</Link>}</td>
                       <td><StateBadge value={o.status} label={ODYSSEY_LABELS[o.status]} /></td>
                       <td>{PROGRESS_LABELS[o.progress_status]}</td>
-                      <td className="right">{o.phenotype_features_count ?? 0}</td>
+                      <td className="right num">{o.phenotype_features_count ?? 0}</td>
                       <td>{formatDate(o.updated_at)}</td>
                     </tr>
                   ))}

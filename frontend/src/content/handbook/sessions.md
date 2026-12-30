@@ -17,7 +17,7 @@ Sessions coordinate scheduled and live multidisciplinary meetings (such as tumor
 1. Open `Sessions` from the `Case review` group in the left sidebar.
 2. Filter by session type (`All types` or a specific type chip) and browse `Upcoming` and `Past` sections.
 3. Click `Schedule session`, enter a title, future scheduled timestamp, duration (5 to 480 minutes), and session type (`tumor_board`, `mdc`, `surgical_planning`, `grand_rounds`, or `ad_hoc`), and submit.
-4. Open a session to add accessible cases to its agenda, assign presenters and time allotments, reorder the agenda, or propose decisions with `Propose decision`.
+4. Open a session to add accessible cases, assign presenters and time allotments, or reorder the agenda. In `Decisions`, choose `Propose decision`. The case being presented or the only available case is preselected. Otherwise, choose a case. Verify the case and patient identifiers before typing. Editing a draft locks its case. Use `Cancel` to discard the draft and start again for another case. To review an existing decision, select its row and check the linked case and patient again before voting.
 5. In `Participants`, click `Invite` to search active colleagues by name (`Person`) and assign a `Role` (`moderator`, `presenter`, `reviewer`, or `observer`), or join and leave the session yourself.
 6. If you created the session or are an administrator, click `Start session` to go `live`, update agenda item discussion status (`pending`, `presenting`, `discussed`, or `skipped`), and click `End session` or `Cancel session` when complete.
 

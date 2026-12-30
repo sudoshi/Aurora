@@ -78,7 +78,7 @@ export function ClinVarPanel({ initialGene = "" }: { initialGene?: string }) {
         </div>
       ) : (
         <section className="stack">
-          <div className="toolbar">
+          <div className="toolbar filter-bar neo-surface">
             <div className="search-bar">
               <Search size={15} aria-hidden="true" />
               <input type="text" aria-label="Search ClinVar by variant, disease or rs number" placeholder="Variant, disease or rs number" value={filters.text} onChange={(e) => change({ text: e.target.value })} />

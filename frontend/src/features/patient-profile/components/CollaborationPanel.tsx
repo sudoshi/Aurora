@@ -1,4 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useModalFocus } from "@/hooks/useModalFocus";
+import { useAbbyStore } from "@/stores/abbyStore";
+import { PatientIdentity } from "@/components/ui/PatientIdentity";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Plus, X } from "lucide-react";
@@ -11,7 +16,7 @@ import { viewForRef, type OpenView } from "../hooks/useRecordView";
 import type { AnchoredDiscussion } from "../types/collaboration";
 import { DecisionList, FlagList, WorkList } from "./record/OpenItems";
 import { TaskDialog } from "./record/RecordDialogs";
-import type { PanelTab } from "./record/RecordPanelContext";
+import { useRecordPanel, type PanelTab } from "./record/RecordPanelContext";
 
 const TABS: { id: PanelTab; label: string }[] = [
   { id: "discuss", label: "Discussion" }, { id: "tasks", label: "Tasks" }, { id: "flags", label: "Flags" }, { id: "decisions", label: "Decisions" },
@@ -45,8 +50,13 @@ function Discussion({ threads, onOpen, refLabel }: { threads: AnchoredDiscussion
   );
 }
 
-function Composer({ patientId, caseId, refs, onClearRefs, refLabel }: Pick<CollaborationPanelProps, "patientId" | "refs" | "onClearRefs" | "refLabel"> & { caseId: number }) {
-  const [draft, setDraft] = useState("");
+type ComposerProps = Pick<CollaborationPanelProps, "patientId" | "refs" | "onClearRefs" | "refLabel"> & {
+  caseId: number;
+  draft: string;
+  setDraft: (value: string) => void;
+};
+
+function Composer({ patientId, caseId, refs, onClearRefs, refLabel, draft, setDraft }: ComposerProps) {
   const queryClient = useQueryClient();
   const post = useMutation({
     mutationFn: async (content: string) => {
@@ -80,12 +90,20 @@ function Composer({ patientId, caseId, refs, onClearRefs, refLabel }: Pick<Colla
 export function CollaborationPanel({ patientId, caseId, tab, onTab, refs, onClearRefs, refLabel, onOpen, onClose }: CollaborationPanelProps) {
   const { data, isLoading, isError, refetch, isFetching } = usePatientCollaboration(patientId);
   const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState("");
+  const panel = useRef<HTMLElement>(null);
+  const abbyOpen = useAbbyStore((s) => s.panelOpen);
+  const overlay = useMediaQuery(abbyOpen ? "(max-width: 1660px)" : "(max-width: 1279px)");
+  const patient = useRecordPanel()?.patient;
+  useModalFocus(panel, overlay, onClose);
   const counts: Partial<Record<PanelTab, number>> = { tasks: (data?.tasks ?? []).length + (data?.follow_ups ?? []).length, flags: (data?.flags ?? []).length };
 
-  return (
-    <aside className="record-panel" aria-label="Team activity">
+  const content = (
+    <aside className="record-panel" aria-label="Team activity" ref={panel}
+      role={overlay ? "dialog" : undefined} aria-modal={overlay || undefined} tabIndex={-1}>
       <div className="record-panel-head"><h2 className="section-title">Team activity</h2>
         <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Close team activity" onClick={onClose}><X size={16} aria-hidden="true" /></button></div>
+      {overlay && patient?.id === patientId && <PatientIdentity patient={patient} variant="confirmation" />}
       <div className="tab-bar" role="group" aria-label="Team activity sections">
         {TABS.map((t) => <button key={t.id} type="button" className={`tab-item ${tab === t.id ? "active" : ""}`} aria-pressed={tab === t.id} onClick={() => onTab(t.id)}>{t.label}{counts[t.id] ? <span className="tab-count">{counts[t.id]}</span> : null}</button>)}
       </div>
@@ -99,9 +117,13 @@ export function CollaborationPanel({ patientId, caseId, tab, onTab, refs, onClea
         {data && tab === "decisions" && <DecisionList decisions={data.decisions ?? []} />}
       </div>
       {tab === "discuss" && (caseId
-        ? <Composer patientId={patientId} caseId={caseId} refs={refs} onClearRefs={onClearRefs} refLabel={refLabel} />
+        ? <Composer patientId={patientId} caseId={caseId} refs={refs} onClearRefs={onClearRefs} refLabel={refLabel} draft={draft} setDraft={setDraft} />
         : <p className="record-composer row-meta">Comments belong to a case. <Link className="link" to={`/cases?new=1&patient=${patientId}`}>Open a case</Link> to start a discussion.</p>)}
       {adding && <TaskDialog patientId={patientId} onClose={() => setAdding(false)} />}
     </aside>
   );
+  return overlay ? createPortal(
+    <><div className="drawer-backdrop" onClick={onClose} />{content}</>,
+    document.body,
+  ) : content;
 }

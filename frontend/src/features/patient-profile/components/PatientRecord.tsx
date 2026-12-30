@@ -1,3 +1,4 @@
+import { useActiveTabScroll } from "@/components/ui/useActiveTabScroll";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
@@ -41,19 +42,11 @@ interface PatientRecordProps {
   viewParam?: string;
 }
 
-/** On a narrow screen the open view's tab may lie outside the scrolled strip. */
-function showActiveTab(bar: HTMLElement | null) {
-  const tab = bar?.querySelector<HTMLElement>('[aria-current="page"]');
-  if (bar && tab) bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
-}
-
 /** Everything recorded about one patient, with the team's flags, tasks and comments beside it. */
 export function PatientRecord({ patientId, caseId, viewParam = "view" }: PatientRecordProps) {
   const { view, domain, openView } = useRecordView(viewParam);
   const [panel, setPanel] = useState<{ tab: PanelTab; refs: string[] } | null>(null);
-  // A new callback for each view, so React runs it again when the view changes.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const tabBar = useCallback((bar: HTMLElement | null) => showActiveTab(bar), [view]);
+  const tabBar = useActiveTabScroll(view);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const { canView: canCompare } = useFingerprintPermissions();
@@ -64,6 +57,7 @@ export function PatientRecord({ patientId, caseId, viewParam = "view" }: Patient
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.isComposing || document.querySelector('[aria-modal="true"]:not(.record-panel)')) return;
       if (!((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "c")) return;
       event.preventDefault();
       setPanel((open) => (open ? null : { tab: "discuss", refs: [] }));
@@ -72,7 +66,10 @@ export function PatientRecord({ patientId, caseId, viewParam = "view" }: Patient
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const recordPanel = useMemo<RecordPanel>(() => ({ openPanel: (tab, refs = []) => setPanel({ tab, refs }) }), []);
+  const recordPanel = useMemo<RecordPanel>(() => ({
+    patient: profile?.patient,
+    openPanel: (tab, refs = []) => setPanel({ tab, refs }),
+  }), [profile?.patient]);
   const names = useMemo(() => new Map(allEvents.map((e) => [`${e.domain}:${e.id}`, e.concept_name])), [allEvents]);
   const refLabel = useCallback((ref: string) => {
     const [kind, id] = ref.split(":");
@@ -111,7 +108,7 @@ export function PatientRecord({ patientId, caseId, viewParam = "view" }: Patient
 
   return (
     <RecordPanelContext.Provider value={recordPanel}>
-      <div className="record-bar">
+      <div className="record-bar neo-surface">
         <nav className="tab-bar" aria-label="Record views" ref={tabBar}>
           {views.map((v) => (
             <button key={v} type="button" className={`tab-item ${active === v ? "active" : ""}`} aria-current={active === v ? "page" : undefined} onClick={() => openView(v)}>

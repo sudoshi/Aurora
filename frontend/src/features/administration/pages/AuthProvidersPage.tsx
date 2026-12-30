@@ -32,7 +32,7 @@ export default function AuthProvidersPage() {
           <p className="page-subtitle">Email and password sign-in is always on. Add a provider here for single sign-on.</p>
         </div>
       </header>
-      {readOnly && <p role="note" className="notice notice-warning" style={{ marginBottom: 16 }}>Offline synthetic beta: these settings are read-only, and only email and password sign-in works.</p>}
+      {readOnly && <p role="note" className="notice notice-warning settings-beta-banner" style={{ marginBottom: 16 }}>Offline synthetic beta: these settings are read-only, and only email and password sign-in works.</p>}
       {isError && <QueryErrorState message="The sign-in providers did not load." onRetry={() => void refetch()} isRetrying={isFetching} />}
       {isLoading && <div className="skeleton skeleton-card" />}
       <ul className="provider-list">
@@ -70,7 +70,7 @@ function AuthProvider({ provider, readOnly }: { provider: AuthProviderSetting; r
         <div className="toolbar">
           <Button type="submit" size="sm" variant="primary" disabled={readOnly || update.isPending || Object.keys(edits).length === 0}>{update.isPending ? "Saving" : "Save settings"}</Button>
           {TESTABLE.includes(type) && <Button size="sm" disabled={readOnly || test.isPending} onClick={() => test.mutate(type)}>{test.isPending ? "Testing" : "Test connection"}</Button>}
-          {update.isSuccess && Object.keys(edits).length === 0 && <span role="status" className="section-note">Saved</span>}
+          {update.isSuccess && Object.keys(edits).length === 0 && <span role="status" className="settings-saved">Saved</span>}
         </div>
         {test.data && <TestOutcome result={test.data} />}
       </form>

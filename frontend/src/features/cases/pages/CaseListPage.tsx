@@ -7,6 +7,7 @@ import { useRoster } from "@/features/workspace/api";
 import { useDebounce } from "@/hooks/useDebounce";
 import { apiErrorMessage } from "@/lib/api-error";
 import { formatDate } from "@/lib/dates";
+import { patientIdentifier, patientName } from "@/lib/patientLabel";
 import { ArchivedCases } from "../components/ArchivedCases";
 import { CaseForm } from "../components/CaseForm";
 import { TemplateBrowser } from "../components/TemplateBrowser";
@@ -30,16 +31,21 @@ function CaseTable({ cases }: { cases: ClinicalCase[] }) {
         <thead><tr><th scope="col">Case</th><th scope="col">Patient</th><th scope="col">Specialty</th><th scope="col">Status</th><th scope="col">Activity</th><th scope="col">Updated</th></tr></thead>
         <tbody>
           {cases.map((c) => (
-            <tr key={c.id} className="clickable" onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) navigate(`/cases/${c.id}`); }}>
-              <td style={{ minWidth: 300, maxWidth: 520 }}>
-                <Link className="row-title" style={{ fontWeight: 600 }} to={`/cases/${c.id}`}>{c.title}</Link>
+            <tr key={c.id} data-urgency={c.urgency} className="clickable" onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) navigate(`/cases/${c.id}`); }}>
+              <td className="case-subject">
+                <Link className="row-title" to={`/cases/${c.id}`}>{c.title}</Link>
                 {c.clinical_question && <span className="row-meta clamp-2">{c.clinical_question}</span>}
               </td>
-              <td style={{ whiteSpace: "nowrap" }}>{c.patient ? <Link className="link" to={`/profiles/${c.patient.id}`}>{[c.patient.first_name, c.patient.last_name].filter(Boolean).join(" ") || c.patient.mrn}</Link> : <span className="row-meta">Not linked</span>}</td>
-              <td style={{ whiteSpace: "nowrap" }}>{labelOf(SPECIALTIES, c.specialty)}</td>
-              <td><span className="meta-line" style={{ flexWrap: "nowrap" }}><StateBadge value={c.status} />{c.urgency !== "routine" && <StateBadge value={c.urgency} />}</span></td>
-              <td style={{ minWidth: 150 }}>{activity(c)}</td>
-              <td className="num" style={{ whiteSpace: "nowrap" }}>{formatDate(c.updated_at)}</td>
+              <td>{c.patient && c.patient.id === c.patient_id ? (
+                <div>
+                  <Link className="link" to={`/profiles/${c.patient.id}`} aria-describedby={`case-mrn-${c.id}`}>{patientName(c.patient)}</Link>
+                  <span className="row-meta mono" id={`case-mrn-${c.id}`}>{patientIdentifier(c.patient)}</span>
+                </div>
+              ) : <span className="row-meta">{c.patient_id ? "Details unavailable" : "Not linked"}</span>}</td>
+              <td>{labelOf(SPECIALTIES, c.specialty)}</td>
+              <td><span className="meta-line"><StateBadge value={c.status} />{c.urgency !== "routine" && <StateBadge value={c.urgency} />}</span></td>
+              <td>{activity(c)}</td>
+              <td className="num">{formatDate(c.updated_at)}</td>
             </tr>
           ))}
         </tbody>
@@ -76,7 +82,13 @@ export default function CaseListPage() {
   const roster = useRoster();
   const presetPatient = presetId ? roster.data?.find((p) => p.id === presetId) ?? { id: presetId } : null;
   const filtered = Boolean(status || specialty || urgency || search);
-  const page = cases.data;
+  // During debounce, only keep title matches from the current filter set.
+  // Don't suggest this local subset is the full result count.
+  const searching = search !== query || cases.isPlaceholderData;
+  const page = searching ? undefined : cases.data;
+  const matches = search && search !== query && !cases.isPlaceholderData && !cases.isError
+    ? cases.data?.data.filter((row) => row.title.toLowerCase().includes(search.toLowerCase()))
+    : undefined;
   const { reset } = create;
   const closeForm = useCallback(() => { reset(); change({ new: null, template: null, patient: null }); }, [reset, change]);
   const closeTemplates = useCallback(() => change({ templates: null }), [change]);
@@ -101,17 +113,18 @@ export default function CaseListPage() {
           <button type="button" className="btn btn-primary" onClick={() => change({ new: "1" })}>New case</button>
         </div>
       </header>
-      <div className="toolbar">
+      <div className="toolbar neo-surface case-filters">
         <label className="search-bar"><Search size={16} aria-hidden="true" />
           <input type="search" aria-label="Search cases" placeholder="Case title" value={text} onChange={(e) => onSearch(e.target.value)} />
         </label>
         {select("status", "Status", "Any open or closed status", status, [...OPEN_STATUSES, { value: "archived", label: "Archived" }])}
         {select("specialty", "Specialty", "All specialties", specialty, SPECIALTIES)}
         {select("urgency", "Urgency", "Any urgency", urgency, URGENCIES)}
-        <span className="toolbar-end" role="status">{page ? plural(page.total, "case") : ""}</span>
+        <span className="toolbar-end" role="status">{searching ? "Searching cases…" : page ? plural(page.total, "case") : ""}</span>
       </div>
-      {cases.isLoading && <div role="status" className="stack" aria-label="Loading cases">{Array.from({ length: 6 }, (_, i) => <div key={i} className="skeleton" style={{ height: 48 }} />)}</div>}
-      {cases.isError && <QueryErrorState message="Unable to load cases. Please try again." onRetry={() => cases.refetch()} isRetrying={cases.isFetching} />}
+      {(cases.isLoading || (searching && !matches?.length)) && <div role="status" className="stack" aria-label="Loading cases">{Array.from({ length: 6 }, (_, i) => <div key={i} className="skeleton" style={{ height: 48 }} />)}</div>}
+      {!!matches?.length && (status === "archived" ? <ArchivedCases cases={matches} /> : <CaseTable cases={matches} />)}
+      {!searching && cases.isError && <QueryErrorState message="Unable to load cases. Please try again." onRetry={() => cases.refetch()} isRetrying={cases.isFetching} />}
       {page?.data.length === 0 && (
         <div className="empty-state">
           <h2 className="empty-title">{filtered ? "No case matches" : "No cases yet"}</h2>
@@ -130,7 +143,7 @@ export default function CaseListPage() {
       )}
       {params.get("templates") && <TemplateBrowser onClose={closeTemplates} onUse={(slug) => change({ templates: null, new: "1", template: slug })} />}
       {params.get("new") && (
-        <CaseForm templateSlug={params.get("template")} presetPatient={presetPatient} isPending={create.isPending} onClose={closeForm}
+        <CaseForm key={presetId} templateSlug={params.get("template")} presetPatient={presetPatient} isPending={create.isPending} onClose={closeForm}
           error={create.isError ? apiErrorMessage(create.error, "Unable to create the case. Please try again.") : null}
           onSubmit={(data) => create.mutate(data as CreateCaseData, { onSuccess: (created) => navigate(`/cases/${created.id}`) })} />
       )}

@@ -92,6 +92,13 @@ test("record a decision, vote, approve and verify the saved state after reload",
   await expect(row.getByText("1 vote", {exact:true})).toBeVisible();
   const finalized = page.waitForResponse(r => r.url().endsWith("/api/decisions/" + decision.id + "/finalize"));
   await row.getByRole("button", {name: "Approve", exact:true}).click();
+  const review = page.getByRole("dialog", { name: "Approve decision?" });
+  await expect(review).toContainText(proposal);
+  await expect(review).toContainText("MRN");
+  await review.getByRole("button", { name: "Cancel" }).click();
+  await expect(row.getByRole("button", {name: "Approve", exact:true})).toBeFocused();
+  await row.getByRole("button", {name: "Approve", exact:true}).click();
+  await review.getByRole("button", { name: "Confirm approval" }).click();
   expect((await finalized).ok()).toBe(true);
   await page.reload();
   await expect(page.getByText(proposal, {exact:true})).toBeVisible();

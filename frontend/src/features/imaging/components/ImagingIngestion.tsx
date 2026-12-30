@@ -67,7 +67,7 @@ export function ImagingIngestion({ modality }: { modality?: string }) {
         <form className="form-group" onSubmit={submitImport}>
           <label className="form-label" htmlFor="ingest-path">Folder on the server</label>
           <div className="toolbar">
-            <input id="ingest-path" className="form-input mono" style={{ flex: "1 1 200px" }} placeholder="/data/dicom-imports/run-001" value={path} disabled={beta} onChange={(e) => setPath(e.target.value)} />
+            <input id="ingest-path" className="form-input mono imaging-ingest-input" placeholder="/data/dicom-imports/run-001" value={path} disabled={beta} onChange={(e) => setPath(e.target.value)} />
             <button type="submit" className="btn btn-secondary" disabled={beta || !path.trim() || importLocal.isPending}>{importLocal.isPending ? "Queuing" : "Queue import"}</button>
           </div>
         </form>

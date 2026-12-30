@@ -21,7 +21,7 @@ export function WeightControls({ weights, onChange }: WeightControlsProps) {
         </div>
       )}
       {DIMENSIONS.map(({ key, label }) => (
-        <label key={key} className={`dimension dimension-${key}`}>
+        <label key={key} className={`dimension weight-control dimension-${key}`}>
           <span>{label}</span>
           <input type="range" min={0} max={100} aria-label={`${label} similarity weight`} value={Math.round(weights[key] * 100)} onChange={(e) => onChange(rebalance(weights, key, Number(e.target.value) / 100))} />
           <span>{percent(weights[key])}</span>

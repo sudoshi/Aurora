@@ -103,10 +103,17 @@ describe("Matches by AI summary", () => {
     await user.click(screen.getByRole("button", { name: "Prepare this patient" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("could not prepare this patient");
     await user.click(screen.getByRole("button", { name: "Prepare this patient" }));
-    const match = within((await screen.findByRole("link", { name: "Brill, Otto" })).closest("li") as HTMLElement);
+    const match = within((await screen.findByRole("link", { name: "Brill, Otto · MRN SYN-8" })).closest("li") as HTMLElement);
     expect(match.getByText("91%")).toBeInTheDocument();
     expect(match.queryByText("Shared medications")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Patient 99" })).toHaveAttribute("href", "/profiles/99");
+    expect(screen.getByRole("link", { name: "Aurora ID 99" })).toHaveAttribute("href", "/profiles/99");
     expect(embeds[1].body).toEqual({ patient_id: 7 });
+  });
+
+  it("withholds matches returned for a different source patient", async () => {
+    route("post", "/api/ai/similarity/search", () => ok({ query_patient_id: 9, results: [] }));
+    renderWithProviders(<PatientsLikeThis patientId={7} />);
+    expect(await screen.findByText(/Unable to search by AI summary/)).toBeVisible();
+    expect(screen.queryByText("No match yet")).not.toBeInTheDocument();
   });
 });

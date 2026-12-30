@@ -9,7 +9,8 @@ import { OutcomeBadge } from "./OutcomeBadge";
 /** This patient's own outcome, which colleagues see when the record matches theirs. */
 export function PatientOutcomePanel({ patientId }: { patientId: number }) {
   const { canAssess } = useFingerprintPermissions();
-  const { data, isLoading, isError, isFetching, refetch } = usePatientOutcome(patientId);
+  const { data: result, isLoading, isError, isFetching, refetch } = usePatientOutcome(patientId);
+  const data = isError ? undefined : result;
   const [open, setOpen] = useState(false);
   const assessment = data?.assessment;
   const computed = data?.computed;
@@ -38,7 +39,7 @@ export function PatientOutcomePanel({ patientId }: { patientId: number }) {
           {subScores.map(([name, value]) => [<dt key={`${name}t`}>{humanize(name)}</dt>, <dd key={name} className="num">{percent(value)}</dd>])}
         </dl>
       )}
-      {open && <OutcomeAssessmentModal open patientId={patientId} current={assessment} onClose={() => setOpen(false)} />}
+      {open && data && <OutcomeAssessmentModal open patientId={patientId} current={assessment} onClose={() => setOpen(false)} />}
     </section>
   );
 }

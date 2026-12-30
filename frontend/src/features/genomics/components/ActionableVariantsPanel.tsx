@@ -70,7 +70,7 @@ export function ActionableVariantsPanel({ variants = [], summary, interactions, 
           </div>
           {summary?.uncertain_truncated && <TruncationNote shown={uncertain.length} total={uncertainCount} kind="uncertain" href={allVariantsHref} />}
           {showUncertain && (
-            <ul className="rows">
+            <ul className="rows panel panel-flush">
               {uncertain.map((v) => (
                 <li key={v.id} className="row">
                   <span className="row-main"><span className="gene">{v.gene_symbol ?? v.gene ?? "Unknown"}</span> <span className="mono">{formatVariantAlteration(v)}</span></span>

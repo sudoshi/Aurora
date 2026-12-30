@@ -122,10 +122,3 @@ export const HPO_FREQUENCY: HpoChoice[] = [
   { id: "HP:0040280", label: "Always present" }, { id: "HP:0040281", label: "Very frequent" }, { id: "HP:0040282", label: "Frequent" },
   { id: "HP:0040283", label: "Occasional" }, { id: "HP:0040284", label: "Very rare" },
 ];
-
-/** Display helper: "First Last" (falls back to MRN, then id). */
-export function odysseyPatientName(p?: OdysseyPatient): string {
-  if (!p) return "Unknown patient";
-  const full = [p.first_name, p.last_name].filter(Boolean).join(" ").trim();
-  return full || p.mrn || `#${p.id}`;
-}

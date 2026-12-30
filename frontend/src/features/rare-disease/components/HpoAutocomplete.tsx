@@ -209,7 +209,7 @@ export function HpoAutocomplete({
       )}
 
       {showDropdown && (
-        <div className="suggestions">
+        <div className="suggestions hpo-suggestions">
           {isFetching && (
             <p
               role="status"

@@ -17,12 +17,13 @@ interface Props {
   agendaSessions?: { id: number; title: string; status: string }[];
   /** Set when proposing from inside a session. */
   sessionId?: number;
+  onEdit?: () => void;
   templateSlug?: string | null;
   onProposed: () => void;
   onCancel: () => void;
 }
 
-export function ProposeDecisionForm({ caseId, agendaSessions = [], sessionId, templateSlug, onProposed, onCancel }: Props) {
+export function ProposeDecisionForm({ caseId, agendaSessions = [], sessionId, templateSlug, onEdit, onProposed, onCancel }: Props) {
   const create = useCreateDecision();
   const [type, setType] = useState<DecisionType>("treatment_recommendation");
   const [urgency, setUrgency] = useState("routine");
@@ -38,6 +39,7 @@ export function ProposeDecisionForm({ caseId, agendaSessions = [], sessionId, te
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (create.isPending || !recommendation.trim()) return;
     create.mutate({
       case_id: caseId, decision_type: type, urgency, recommendation: recommendation.trim(),
       ...(session ? { session_id: Number(session) } : {}),
@@ -48,11 +50,11 @@ export function ProposeDecisionForm({ caseId, agendaSessions = [], sessionId, te
   };
 
   return (
-    <form className="panel" onSubmit={submit} aria-labelledby="propose-title">
+    <form className="panel" onSubmit={submit} onChange={onEdit} aria-labelledby="propose-title" aria-busy={create.isPending}>
       <h3 className="section-title" id="propose-title" style={{ marginBottom: 12 }}>Propose a decision</h3>
       <div className="form-group">
         <label className="form-label" htmlFor="decision-rec">Recommendation</label>
-        <textarea id="decision-rec" className="form-input form-textarea" required placeholder="What is the recommendation?" value={recommendation} onChange={(e) => setRecommendation(e.target.value)} />
+        <textarea id="decision-rec" className="form-input form-textarea" autoFocus={!sessionId} required placeholder="What is the recommendation?" value={recommendation} onChange={(e) => setRecommendation(e.target.value)} />
       </div>
       <div className="form-group">
         <label className="form-label" htmlFor="decision-rationale">Rationale</label>
@@ -107,8 +109,8 @@ export function ProposeDecisionForm({ caseId, agendaSessions = [], sessionId, te
       )}
       {create.isError && <p className="form-error" role="alert">{apiErrorMessage(create.error, "Unable to propose the decision. Please try again.")}</p>}
       <div className="case-composer-actions">
-        <button type="button" className="btn btn-ghost" onClick={onCancel}>Cancel</button>
-        <button type="submit" className="btn btn-primary" disabled={!recommendation.trim() || create.isPending}>Propose</button>
+        <button type="button" className="btn btn-ghost" disabled={create.isPending} onClick={onCancel}>Cancel</button>
+        <button type="submit" className="btn btn-primary" disabled={!recommendation.trim() || create.isPending}>{create.isPending ? "Proposing…" : "Propose"}</button>
       </div>
     </form>
   );

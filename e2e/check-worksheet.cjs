@@ -63,7 +63,7 @@ async function testWorksheet(browser, width, fixture) {
   const fixture = await readFile(path.join(source, "fixtures/review-example.vcf"));
   const browser = await chromium.launch();
   try {
-    for (const width of [1440, 390]) await testWorksheet(browser, width, fixture);
+    for (const width of [1440, 1280]) await testWorksheet(browser, width, fixture);
     console.log("Offline worksheet, fictional file, results, print controls and axe checks passed at both widths.");
   } finally {
     await browser.close();

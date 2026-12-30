@@ -68,12 +68,12 @@ describe("MeasurementPanel source provenance", () => {
   });
 
   it("renders a Source column", () => {
-    renderWithProviders(<MeasurementPanel studyId={1} />);
+    renderWithProviders(<MeasurementPanel studyId={1} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
     expect(screen.getByText("Source")).toBeInTheDocument();
   });
 
   it("labels clinician-entered and computed measurements with accessible text", () => {
-    renderWithProviders(<MeasurementPanel studyId={1} />);
+    renderWithProviders(<MeasurementPanel studyId={1} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
 
     // Not color-only: each provenance is conveyed by an explicit text label.
     expect(screen.getByText("Clinician")).toBeInTheDocument();
@@ -83,7 +83,7 @@ describe("MeasurementPanel source provenance", () => {
 
   it("starts a measurement from the suggested template", async () => {
     const user = userEvent.setup();
-    renderWithProviders(<MeasurementPanel studyId={1} />);
+    renderWithProviders(<MeasurementPanel studyId={1} studyDate="2026-01-01" patientLabel="Test patient · MRN SYN-1" example={false} />);
     await user.click(screen.getByRole("button", { name: "Target Lesion 1 (mm)" }));
     expect(screen.getByLabelText("Name")).toHaveValue("Target Lesion 1");
     expect(screen.getByLabelText("Unit")).toHaveValue("mm");

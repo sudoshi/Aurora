@@ -1,0 +1,709 @@
+/* =============================================================================
+   Aurora Auth — Medgnosis × Aetheris Adaptive Neomorphic System
+   Scoped strictly to auth surfaces (.auth, .auth-lock) while consuming global
+   tokens (--neo-raised, --neo-raised-sm, --neo-raised-hover, --neo-inset,
+   --neo-inset-deep, --surface-*, --text-*, --border-*, --focus*) with safe
+   theme-aware fallbacks for both Night (Obsidian) and Day (Ceramic) modes.
+   ============================================================================= */
+
+.auth,
+.auth-lock {
+  --auth-neo-raised: var(
+    --neo-raised,
+    -2px -2px 6px rgba(164, 204, 255, 0.045),
+    3px 4px 12px rgba(2, 5, 10, 0.56),
+    inset 0 1px 0 rgba(200, 226, 255, 0.07)
+  );
+  --auth-neo-raised-sm: var(
+    --neo-raised-sm,
+    -1px -1px 4px rgba(164, 204, 255, 0.04),
+    2px 2px 6px rgba(2, 5, 10, 0.5),
+    inset 0 1px 0 rgba(200, 226, 255, 0.06)
+  );
+  --auth-neo-raised-hover: var(
+    --neo-raised-hover,
+    -3px -3px 10px rgba(185, 220, 255, 0.075),
+    5px 6px 14px rgba(0, 2, 6, 0.68),
+    inset 0 1px 0 rgba(205, 232, 255, 0.1)
+  );
+  --auth-neo-inset: var(
+    --neo-inset,
+    inset 2px 2px 6px rgba(2, 5, 10, 0.54),
+    inset -1px -1px 4px rgba(164, 204, 255, 0.04)
+  );
+  --auth-neo-inset-deep: var(
+    --neo-inset-deep,
+    inset 3px 3px 8px rgba(0, 2, 6, 0.68),
+    inset -2px -2px 6px rgba(155, 195, 255, 0.035)
+  );
+  --auth-radius-sm: var(--neo-radius-sm, 10px);
+  --auth-radius-md: var(--neo-radius-md, 13px);
+  --auth-radius-lg: var(--neo-radius-lg, 16px);
+  --auth-ease: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  --auth-glow-a: rgba(56, 189, 248, 0.08);
+  --auth-glow-b: rgba(46, 230, 166, 0.055);
+  --auth-scrim-bg: rgba(11, 16, 23, 0.86);
+  --auth-scrim-border: rgba(180, 215, 255, 0.2);
+  --auth-scrim-ink: #eaf2fb;
+  --auth-scrim-muted: #b3c6db;
+}
+
+:root[data-theme="day"] .auth,
+:root[data-theme="day"] .auth-lock {
+  --auth-neo-raised: var(
+    --neo-raised,
+    -2px -2px 6px rgba(255, 255, 255, 0.82),
+    3px 3px 9px rgba(130, 148, 168, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92)
+  );
+  --auth-neo-raised-sm: var(
+    --neo-raised-sm,
+    -1px -1px 4px rgba(255, 255, 255, 0.78),
+    2px 2px 5px rgba(130, 148, 168, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88)
+  );
+  --auth-neo-raised-hover: var(
+    --neo-raised-hover,
+    -3px -3px 9px rgba(255, 255, 255, 0.95),
+    4px 5px 12px rgba(118, 138, 162, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 1)
+  );
+  --auth-neo-inset: var(
+    --neo-inset,
+    inset 2px 2px 5px rgba(134, 152, 174, 0.3),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.76)
+  );
+  --auth-neo-inset-deep: var(
+    --neo-inset-deep,
+    inset 3px 3px 7px rgba(124, 144, 168, 0.36),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.8)
+  );
+  --auth-glow-a: rgba(14, 102, 121, 0.06);
+  --auth-glow-b: rgba(27, 107, 69, 0.05);
+}
+
+/* ── Atmospheric Dual-Radial Split Canvas ────────────────────────────────── */
+.auth {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(0, 1.32fr);
+  min-height: 100dvh;
+  background-color: var(--surface-base);
+  background-image:
+    radial-gradient(ellipse 72% 48% at 12% -6%, var(--auth-glow-a) 0%, transparent 65%),
+    radial-gradient(ellipse 58% 42% at 88% 106%, var(--auth-glow-b) 0%, transparent 65%);
+  color: var(--text-primary);
+}
+
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px clamp(20px, 4.5vw, 56px) 16px;
+}
+
+/* ── Header: Aurora Emblem Lockup + Dual-Mode Theme Pill ─────────────────── */
+.auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.auth-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--auth-radius-sm);
+  background: var(--bg-well, var(--surface-base));
+  border: 1px solid var(--border-default);
+  box-shadow: var(--auth-neo-inset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-emblem svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.auth-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.auth-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.auth-brand-sub {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--auth-neo-raised-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 150ms var(--auth-ease),
+    border-color 150ms var(--auth-ease),
+    box-shadow 180ms var(--auth-ease),
+    transform 150ms var(--auth-ease);
+}
+
+.auth-theme-toggle:hover {
+  background: var(--surface-overlay);
+  border-color: var(--border-hover);
+  box-shadow: var(--auth-neo-raised-hover);
+  transform: translateY(-1px);
+}
+
+.auth-theme-toggle:active {
+  box-shadow: var(--auth-neo-inset);
+  transform: translateY(0);
+}
+
+.auth-theme-toggle:focus-visible {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring), var(--auth-neo-raised-sm);
+}
+
+/* ── Raised Tactile Neomorphic Auth Card ─────────────────────────────────── */
+.auth-form {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 8px 0;
+}
+
+.auth-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--auth-radius-lg);
+  box-shadow: var(--auth-neo-raised);
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.auth-card-head {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.auth-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--info);
+}
+
+.auth-card .page-title {
+  font-size: clamp(1.45rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.025em;
+}
+
+.auth-card .auth-intro {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.auth-card .beta-tag {
+  margin: 0 0 16px;
+  background: var(--surface-base);
+  box-shadow: var(--auth-neo-inset);
+  border-color: var(--warning-border);
+  padding: 5px 11px;
+  font-weight: 600;
+}
+
+/* ── Recessed Neomorphic Input Wells ─────────────────────────────────────── */
+.auth-card .form-group,
+.auth-modal-card .form-group {
+  margin-bottom: 16px;
+}
+
+.auth-card .form-label,
+.auth-modal-card .form-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+.auth-card .form-input,
+.auth-modal-card .form-input {
+  min-height: 42px;
+  padding: 9px 13px;
+  border-radius: var(--auth-radius-sm);
+  background: var(--bg-well, var(--surface-base));
+  border: 1px solid var(--border-control, var(--border-default));
+  box-shadow: var(--auth-neo-inset);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  transition:
+    border-color 150ms var(--auth-ease),
+    box-shadow 180ms var(--auth-ease),
+    background 150ms var(--auth-ease);
+}
+
+.auth-card .form-input:hover:not(:disabled),
+.auth-modal-card .form-input:hover:not(:disabled) {
+  border-color: var(--border-hover);
+}
+
+.auth-card .form-input:focus,
+.auth-modal-card .form-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring), var(--auth-neo-inset-deep);
+}
+
+.auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-password-wrap .form-input {
+  padding-right: 44px;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color 150ms var(--auth-ease),
+    background 150ms var(--auth-ease),
+    box-shadow 150ms var(--auth-ease),
+    border-color 150ms var(--auth-ease);
+}
+
+.auth-password-toggle:hover {
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  border-color: var(--border-subtle);
+  box-shadow: var(--auth-neo-raised-sm);
+}
+
+.auth-password-toggle:active {
+  box-shadow: var(--auth-neo-inset);
+}
+
+.auth-password-toggle:focus-visible {
+  outline: none;
+  color: var(--text-primary);
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Tactile Neomorphic Buttons ──────────────────────────────────────────── */
+.auth-card .btn.auth-wide,
+.auth-modal-card .btn.auth-wide {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--auth-radius-sm);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition:
+    background 150ms var(--auth-ease),
+    border-color 150ms var(--auth-ease),
+    box-shadow 180ms var(--auth-ease),
+    transform 150ms var(--auth-ease);
+}
+
+.auth-card .btn-primary.auth-wide,
+.auth-modal-card .btn-primary.auth-wide {
+  box-shadow: var(--auth-neo-raised-sm);
+  border: 1px solid var(--border-default);
+}
+
+.auth-card .btn-primary.auth-wide:hover:not(:disabled),
+.auth-modal-card .btn-primary.auth-wide:hover:not(:disabled) {
+  box-shadow: var(--auth-neo-raised-hover);
+  transform: translateY(-1px);
+}
+
+.auth-card .btn-primary.auth-wide:active:not(:disabled),
+.auth-modal-card .btn-primary.auth-wide:active:not(:disabled) {
+  box-shadow: var(--auth-neo-inset);
+  transform: translateY(0);
+}
+
+.auth-card .btn-secondary.auth-wide {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--auth-neo-raised-sm);
+  color: var(--text-primary);
+}
+
+.auth-card .btn-secondary.auth-wide:hover:not([aria-disabled="true"]):not(:disabled) {
+  background: var(--surface-overlay);
+  border-color: var(--border-hover);
+  box-shadow: var(--auth-neo-raised-hover);
+  transform: translateY(-1px);
+}
+
+.auth-card .btn-secondary.auth-wide:active:not([aria-disabled="true"]):not(:disabled) {
+  box-shadow: var(--auth-neo-inset);
+  transform: translateY(0);
+}
+
+.auth-card .btn.auth-wide:focus-visible,
+.auth-modal-card .btn.auth-wide:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), var(--auth-neo-raised-sm);
+}
+
+.auth-card .auth-wide[aria-disabled="true"] {
+  opacity: 0.58;
+  cursor: not-allowed;
+  box-shadow: var(--auth-neo-inset);
+}
+
+/* ── Recessed Alert & Status Wells ───────────────────────────────────────── */
+.auth-card .notice,
+.auth-modal-card .notice {
+  margin: 0 0 16px;
+  padding: 11px 13px;
+  border-radius: var(--auth-radius-sm);
+  background: var(--surface-base);
+  box-shadow: var(--auth-neo-inset);
+  border: 1px solid var(--border-default);
+  border-left-width: 3px;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.auth-card .notice-critical,
+.auth-modal-card .notice-critical {
+  border-color: var(--critical-border);
+  border-left-color: var(--critical);
+  background: var(--critical-bg);
+}
+
+.auth-card .notice-warning,
+.auth-modal-card .notice-warning {
+  border-color: var(--warning-border);
+  border-left-color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.auth-card .notice-info,
+.auth-modal-card .notice-info {
+  border-color: var(--info-border);
+  border-left-color: var(--info);
+  background: var(--info-bg);
+}
+
+.auth-status-well {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--auth-radius-sm);
+  background: var(--surface-base);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--auth-neo-inset);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.auth-status-well .auth-spinner {
+  color: var(--info);
+  flex-shrink: 0;
+  animation: auth-turn 1s linear infinite;
+}
+
+@keyframes auth-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Divider & Card Footer ───────────────────────────────────────────────── */
+.auth-card .auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth-card .auth-divider::before,
+.auth-card .auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-default);
+}
+
+.auth-card .auth-footer {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.auth-card .auth-footer a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-card .auth-footer a:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--focus-ring);
+}
+
+.auth-side .auth-notice {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  border: 0;
+  padding: 6px 2px 8px;
+  text-align: left;
+  color: var(--text-muted);
+}
+
+/* ── Right Showcase Panel: Preserved Aurora Imagery + Glass Caption Island ─ */
+.auth-photo {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--border-default);
+  background: #090d0f;
+}
+
+.auth-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.auth-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 13, 15, 0.14) 0%,
+    rgba(9, 13, 15, 0.08) 48%,
+    rgba(9, 13, 15, 0.72) 100%
+  );
+}
+
+.auth-photo figcaption {
+  position: absolute;
+  inset: auto 24px 24px 24px;
+  z-index: 2;
+  padding: 16px 20px;
+  border-radius: var(--auth-radius-md);
+  background: var(--auth-scrim-bg);
+  border: 1px solid var(--auth-scrim-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--auth-scrim-ink);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.auth-photo-caption-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--auth-scrim-ink);
+}
+
+.auth-photo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.auth-photo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(14, 20, 29, 0.72);
+  border: 1px solid rgba(180, 215, 255, 0.22);
+  color: var(--auth-scrim-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.auth-beacon {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.auth-beacon-imaging {
+  background: #66c9db;
+}
+
+.auth-beacon-genomics {
+  background: #74d0a0;
+}
+
+.auth-beacon-rare {
+  background: #aca6f4;
+}
+
+/* ── Forced ChangePasswordModal Neomorphic Surface ───────────────────────── */
+.auth-lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--surface-base);
+  background-image:
+    radial-gradient(ellipse 70% 48% at 15% 0%, var(--auth-glow-a) 0%, transparent 65%),
+    radial-gradient(ellipse 56% 42% at 86% 100%, var(--auth-glow-b) 0%, transparent 65%);
+}
+
+.auth-modal-card {
+  border-radius: var(--auth-radius-lg);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--auth-neo-raised);
+}
+
+.auth-modal-card .modal-body {
+  padding: clamp(22px, 3vw, 28px);
+}
+
+.auth-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.auth-modal-card .auth-intro {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* ── Responsive & Accessibility Safeguards ───────────────────────────────── */
+@media (max-width: 960px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-photo {
+    display: none;
+  }
+
+  .auth-side {
+    padding: 18px 16px 14px;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-theme-toggle,
+  .auth-password-toggle,
+  .auth-card .form-input,
+  .auth-modal-card .form-input,
+  .auth-card .btn.auth-wide,
+  .auth-modal-card .btn.auth-wide,
+  .auth-spinner {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .auth-card,
+  .auth-modal-card,
+  .auth-card .form-input,
+  .auth-modal-card .form-input,
+  .auth-theme-toggle,
+  .auth-card .btn.auth-wide {
+    border-color: var(--border-hover);
+  }
+}

@@ -8,9 +8,10 @@ import LoginPage from "@/features/auth/pages/LoginPage";
 import OidcCallbackPage from "@/features/auth/pages/OidcCallbackPage";
 import RegisterPage from "@/features/auth/pages/RegisterPage";
 import PrivateRoute from "@/components/ui/PrivateRoute";
-import RequireSuperAdmin from "@/components/ui/RequireSuperAdmin";
+import AdministrationRoute from "@/components/ui/AdministrationRoute";
 import { PageLoader } from "@/components/layout/PageLoader";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
+import { DocumentTitle } from "@/components/layout/pageTitle";
 
 // Lazy-loaded feature pages
 const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
@@ -82,6 +83,7 @@ export default function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
+          <DocumentTitle />
           <Suspense fallback={<PageLoader />}>
             <Routes>
               {/* Public routes */}
@@ -153,20 +155,15 @@ export default function App() {
                 <Route path="settings" element={<SettingsPage />} />
 
                 {/* Admin */}
-                <Route path="admin" element={<AdminDashboardPage />} />
-                <Route path="admin/users" element={<UsersPage />} />
-                <Route path="admin/user-audit" element={<UserAuditPage />} />
-                <Route path="admin/roles" element={<RolesPage />} />
-                <Route
-                  path="admin/auth-providers"
-                  element={
-                    <RequireSuperAdmin>
-                      <AuthProvidersPage />
-                    </RequireSuperAdmin>
-                  }
-                />
-                <Route path="admin/ai-providers" element={<AiProvidersPage />} />
-                <Route path="admin/system-health" element={<SystemHealthPage />} />
+                <Route element={<AdministrationRoute />}>
+                  <Route path="admin" element={<AdminDashboardPage />} />
+                  <Route path="admin/users" element={<UsersPage />} />
+                  <Route path="admin/user-audit" element={<UserAuditPage />} />
+                  <Route path="admin/roles" element={<RolesPage />} />
+                  <Route path="admin/auth-providers" element={<AuthProvidersPage />} />
+                  <Route path="admin/ai-providers" element={<AiProvidersPage />} />
+                  <Route path="admin/system-health" element={<SystemHealthPage />} />
+                </Route>
 
                 {/* 404 */}
                 <Route path="*" element={<NotFound />} />

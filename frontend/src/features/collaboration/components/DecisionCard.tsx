@@ -1,6 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { Modal } from "@/components/ui/Modal";
+import { PatientIdentity } from "@/components/ui/PatientIdentity";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { StateBadge } from "@/components/ui/StateBadge";
+import { useCase } from "@/features/cases/hooks/useCases";
+import { useIsObserver } from "@/features/cases/hooks/useIsObserver";
 import { apiErrorMessage } from "@/lib/api-error";
 import { formatDate, humanize } from "@/lib/dates";
 import { useAuthStore } from "@/stores/authStore";
@@ -11,6 +16,65 @@ import { FollowUpList } from "./FollowUpList";
 
 const VOTES: { value: VoteType; label: string }[] = [{ value: "agree", label: "Agree" }, { value: "disagree", label: "Disagree" }, { value: "abstain", label: "Abstain" }];
 const OUTCOMES = [{ status: "approved", label: "Approve" }, { status: "deferred", label: "Defer" }, { status: "rejected", label: "Reject" }] as const;
+type FinalOutcome = "approved" | "rejected";
+
+/** A tally refresh alone leaves the proposed clinical content unchanged. */
+function sameProposal(before: Decision, after: Decision) {
+  return before.id === after.id && before.case_id === after.case_id && before.patient_id === after.patient_id &&
+    before.status === after.status && before.decision_type === after.decision_type && before.urgency === after.urgency &&
+    before.recommendation === after.recommendation && before.rationale === after.rationale &&
+    before.guideline_reference === after.guideline_reference &&
+    before.board_review?.candidacy === after.board_review?.candidacy &&
+    before.board_review?.optimization_plan === after.board_review?.optimization_plan &&
+    before.board_review?.procedural_plan === after.board_review?.procedural_plan &&
+    before.board_review?.follow_up_plan === after.board_review?.follow_up_plan;
+}
+
+/** A vote can be updated. Approval and rejection end voting for everyone. */
+function ReviewOutcome({ decision, outcome, current, onClose, onConfirm }: {
+  decision: Decision;
+  outcome: FinalOutcome;
+  current: boolean;
+  onClose: () => void;
+  onConfirm: () => void;
+}) {
+  const record = useCase(decision.case_id);
+  const observing = useIsObserver(record.data);
+  const verified = record.data?.id === decision.case_id &&
+    (decision.patient_id === undefined || decision.patient_id === record.data.patient_id);
+  const allowed = verified && !record.isError && !record.isFetching && !observing && current;
+  const approving = outcome === "approved";
+  return (
+    <Modal open onClose={onClose} title={approving ? "Approve decision?" : "Reject decision?"}
+      footer={(
+        <>
+          <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
+          <button type="button" className={approving ? "btn btn-primary" : "btn btn-danger"} disabled={!allowed}
+            aria-describedby={allowed ? "outcome-case outcome-identity outcome-consequence" : undefined} onClick={onConfirm}>
+            {approving ? "Confirm approval" : "Confirm rejection"}
+          </button>
+        </>
+      )}>
+      <div className="stack">
+        {!current && <p className="notice notice-warning" role="alert">The decision changed. Close this window and review it again.</p>}
+        {record.isLoading && <p role="status">Checking the linked case…</p>}
+        {(record.isError || (!record.isLoading && !verified)) && (
+          <QueryErrorState message="Unable to verify the case and patient. Reload before continuing." onRetry={() => record.refetch()} isRetrying={record.isFetching} />
+        )}
+        {record.data && verified && !record.isError && (
+          <>
+            <h3 id="outcome-case" className="section-title">{record.data.title}</h3>
+            {record.data.patient ? <PatientIdentity id="outcome-identity" variant="confirmation" patient={record.data.patient} />
+              : <p id="outcome-identity" className="section-note">No patient is linked to this case.</p>}
+            {observing && <p role="alert" className="notice notice-warning">You are an observer on this case.</p>}
+          </>
+        )}
+        <p className="decision-text">{decision.recommendation}</p>
+        <p id="outcome-consequence" className="notice notice-warning">Marking this recommendation {outcome} closes voting and editing. A change requires a new decision.</p>
+      </div>
+    </Modal>
+  );
+}
 
 function tally(decision: Decision) {
   if (decision.votes_summary) return decision.votes_summary;
@@ -93,6 +157,7 @@ interface Props {
 export function DecisionCard({ decision, showCase = false, alwaysOpen = false, observing = false }: Props) {
   const [expanded, setExpanded] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [review, setReview] = useState<{ outcome: FinalOutcome; decision: Decision } | null>(null);
   const [comment, setComment] = useState("");
   const [notice, setNotice] = useState<{ message: string | null; error?: string }>({ message: null });
   const open = alwaysOpen || expanded;
@@ -101,7 +166,8 @@ export function DecisionCard({ decision, showCase = false, alwaysOpen = false, o
   const mine = (votes.data ?? decision.votes ?? []).find((v) => v.user_id === userId)?.vote;
   const vote = useCastVote();
   const finalize = useFinalizeDecision();
-  const final = isFinal(decision.status);
+  const status = finalize.data && isFinal(finalize.data.status) ? finalize.data.status : decision.status;
+  const final = isFinal(status);
   const canAct = !final && !observing;
   const counts = tally(decision);
   const total = decision.votes_count ?? counts.agree + counts.disagree + counts.abstain;
@@ -118,7 +184,7 @@ export function DecisionCard({ decision, showCase = false, alwaysOpen = false, o
   return (
     <article className="decision" aria-label={decision.recommendation}>
       <div className="meta-line">
-        <StateBadge value={decision.status} />
+        <StateBadge value={status} />
         {decision.urgency !== "routine" && <StateBadge value={decision.urgency} />}
         <span>{humanize(decision.decision_type)}</span>
         {showCase && <Link className="link" to={`/cases/${decision.case_id}?tab=decisions`}>{decision.clinical_case?.title ?? "Open the case"}</Link>}
@@ -134,15 +200,25 @@ export function DecisionCard({ decision, showCase = false, alwaysOpen = false, o
 
       <div className="decision-bar">
         {canAct && (
-          <div className="segmented" role="group" aria-label="Your vote">
-            {VOTES.map((v) => <button key={v.value} type="button" aria-pressed={mine === v.value} disabled={vote.isPending} onClick={() => castVote(v.value)}>{v.label} {counts[v.value]}</button>)}
+          <div className="vote-controls">
+            <span className="section-note">Your vote</span>
+            <div className="segmented" role="group" aria-label="Your vote">
+              {VOTES.map((v) => <button key={v.value} type="button" aria-pressed={mine === v.value} disabled={vote.isPending || finalize.isPending} onClick={() => castVote(v.value)}>{v.label} {counts[v.value]}</button>)}
+            </div>
+            <span className="section-note">{total} {total === 1 ? "vote" : "votes"}</span>
           </div>
         )}
         {!canAct && <span className="section-note">{counts.agree} agreed, {counts.disagree} disagreed, {counts.abstain} abstained</span>}
-        {canAct && <span className="section-note">{total} {total === 1 ? "vote" : "votes"}</span>}
-        {canAct && OUTCOMES.filter((o) => o.status !== decision.status).map((o) => (
-          <button key={o.status} type="button" className="btn btn-secondary btn-sm" disabled={finalize.isPending} onClick={() => decide(o.status)}>{o.label}</button>
-        ))}
+        {canAct && (
+          <div className="outcome-controls" role="group" aria-label="Board outcome">
+            <span className="section-note">Board outcome</span>
+            {OUTCOMES.filter((o) => o.status !== decision.status).map(({ status, label }) => (
+              <button key={status} type="button" className={status === "rejected" ? "btn btn-danger btn-sm" : "btn btn-secondary btn-sm"}
+                disabled={finalize.isPending || vote.isPending || editing} aria-haspopup={status === "deferred" ? undefined : "dialog"}
+                onClick={() => status === "deferred" ? decide(status) : setReview({ outcome: status, decision })}>{label}</button>
+            ))}
+          </div>
+        )}
         {canAct && open && !editing && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditing(true)}>Edit decision</button>}
         {!alwaysOpen && (
           <button type="button" className="btn btn-ghost btn-sm" style={{ marginLeft: "auto" }} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
@@ -150,12 +226,19 @@ export function DecisionCard({ decision, showCase = false, alwaysOpen = false, o
           </button>
         )}
       </div>
+      {review && (
+        <ReviewOutcome
+          outcome={review.outcome} decision={review.decision}
+          current={canAct && sameProposal(review.decision, decision)}
+          onClose={() => setReview(null)} onConfirm={() => { setReview(null); decide(review.outcome); }}
+        />
+      )}
       {notice.message && <p className="section-note" role="status" style={{ marginTop: 8 }}>{notice.message}</p>}
       {notice.error && <p className="form-error" role="alert">{notice.error}</p>}
 
       {open && (
         <div className="decision-more">
-          {editing && <EditForm decision={decision} onFail={fail("Unable to save the decision. Please try again.")} onDone={(saved) => { setEditing(false); if (saved) report("Decision updated"); }} />}
+          {editing && canAct && <EditForm decision={decision} onFail={fail("Unable to save the decision. Please try again.")} onDone={(saved) => { setEditing(false); if (saved) report("Decision updated"); }} />}
           <div>
             <VoteList decision={decision} />
             {canAct && (

@@ -45,12 +45,14 @@ export default function UsersPage() {
         <div className="page-actions"><Button variant="primary" onClick={() => setEditing(null)}><Plus size={16} aria-hidden="true" />New user</Button></div>
       </header>
 
-      <div className="toolbar" style={{ marginBottom: 14 }}>
-        <input type="search" aria-label="Search users by name or email" placeholder="Name or email" className="form-input" style={{ maxWidth: 280 }} value={search} onChange={(event) => { setSearch(event.target.value); setFilters((current) => ({ ...current, page: 1 })); }} />
-        <select aria-label="Filter users by role" className="form-input form-select" style={{ width: "auto" }} value={filters.role ?? ""} onChange={(event) => setFilters((current) => ({ ...current, page: 1, role: event.target.value || undefined }))}>
-          <option value="">All roles</option>
-          {roles.map(({ id, name }) => <option key={id} value={name}>{name}</option>)}
-        </select>
+      <div className="panel admin-filter-bar">
+        <div className="toolbar">
+          <input type="search" aria-label="Search users by name or email" placeholder="Name or email" className="form-input admin-filter-search" value={search} onChange={(event) => { setSearch(event.target.value); setFilters((current) => ({ ...current, page: 1 })); }} />
+          <select aria-label="Filter users by role" className="form-input form-select filter-select" value={filters.role ?? ""} onChange={(event) => setFilters((current) => ({ ...current, page: 1, role: event.target.value || undefined }))}>
+            <option value="">All roles</option>
+            {roles.map(({ id, name }) => <option key={id} value={name}>{name}</option>)}
+          </select>
+        </div>
       </div>
 
       {isError ? <QueryErrorState message="The users did not load." onRetry={() => void refetch()} isRetrying={isFetching} /> : (
@@ -64,7 +66,7 @@ export default function UsersPage() {
                     const Arrow = filters.sort_dir === "asc" ? ArrowUp : ArrowDown;
                     return (
                       <th key={key} aria-sort={active ? (filters.sort_dir === "asc" ? "ascending" : "descending") : "none"}>
-                        <button type="button" className="sort-button" onClick={() => sort(key)}>{label}{active && <Arrow size={13} aria-hidden="true" />}</button>
+                        <button type="button" className="sort-button" data-active={active || undefined} onClick={() => sort(key)}>{label}{active && <Arrow size={13} aria-hidden="true" />}</button>
                       </th>
                     );
                   })}

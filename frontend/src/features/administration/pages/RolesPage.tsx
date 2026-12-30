@@ -71,7 +71,7 @@ function RoleTable({ roles, onEdit, onDelete }: { roles: Role[]; onEdit: (role: 
                 <tr key={role.id}>
                   <td className="strong">{role.name}{!builtIn && <span className="row-meta">Added here</span>}</td>
                   <td className="right num">{role.users_count ?? 0}</td>
-                  <td>{role.name === "super-admin" ? "Everything" : role.permissions?.map(({ name }) => name).join(", ") || "None"}</td>
+                  <td className="admin-perm-cell">{role.name === "super-admin" ? "Everything" : role.permissions?.map(({ name }) => name).join(", ") || "None"}</td>
                   <td className="right">
                     <span className="row-actions">
                       {role.name !== "super-admin" && <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Edit ${role.name}`} onClick={() => onEdit(role)}><Pencil size={15} aria-hidden="true" /></button>}

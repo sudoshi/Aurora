@@ -75,14 +75,14 @@ export function MmeMatchesPanel({ odysseyId }: MmeMatchesPanelProps) {
       {matches && matches.length > 0 && (
         <ul className="rows">
           {matches.map((m) => (
-            <li key={m.id} className="row">
+            <li key={m.id} className="row mme-match">
               <span className="row-main">
                 <span className="row-title">{m.matched_label ?? "External case"}</span>
                 {m.matched_contact_href && m.matched_contact_name && (
                   <span className="row-meta">Contact: <a className="link" href={m.matched_contact_href}>{m.matched_contact_name}</a></span>
                 )}
               </span>
-              <span className="num">{Math.round(m.score * 100)}%</span>
+              <span className="mme-score"><span className="num">{Math.round(m.score * 100)}%</span><span className="row-meta">Match score</span></span>
               <StateBadge value={m.status} />
             </li>
           ))}

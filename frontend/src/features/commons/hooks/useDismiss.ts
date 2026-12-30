@@ -8,7 +8,11 @@ export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, on
       if (ref.current && !ref.current.contains(event.target as Node)) onClose();
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape" || event.defaultPrevented || event.repeat || event.isComposing) return;
+      if (document.querySelector('[aria-modal="true"]') && !ref.current?.closest('[aria-modal="true"]')) return;
+      event.preventDefault();
+      ref.current?.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus();
+      onClose();
     };
     document.addEventListener("mousedown", onPress);
     document.addEventListener("keydown", onKey);

@@ -25,7 +25,7 @@ function Ranked({ title, rows, first, unit, extra }: { title: string; rows: Rank
         <thead><tr><th scope="col">{first}</th><th scope="col"><span className="sr-only">Share</span></th><th scope="col" className="num">{unit}</th>{extra && <th scope="col" className="num">{extra}</th>}</tr></thead>
         <tbody>
           {shown.map((r) => (
-            <tr key={r.name} title={`${r.name}: ${r.value.toLocaleString()} ${unit.toLowerCase()}`}><th scope="row">{r.name}</th><td><span className="ranked-bar" style={{ width: `${(r.value / max) * 100}%` }} /></td><td className="num">{r.value.toLocaleString()}</td>{extra && <td className="num">{r.extra}</td>}</tr>
+            <tr key={r.name} title={`${r.name}: ${r.value.toLocaleString()} ${unit.toLowerCase()}`}><th scope="row">{r.name}</th><td><span className="ranked-track"><span className="ranked-bar" style={{ width: `${(r.value / max) * 100}%` }} /></span></td><td className="num">{r.value.toLocaleString()}</td>{extra && <td className="num">{r.extra}</td>}</tr>
           ))}
         </tbody>
       </table>
@@ -52,11 +52,13 @@ export function ImagingAnalyticsTab() {
 
   return (
     <div className="stack">
-      <div className="toolbar">
-        <select className="form-input form-select" aria-label="Modality" value={modality} onChange={(e) => setModality(e.target.value)}>
-          <option value="">All modalities</option>
-          {modalityOptions(stats.data?.modality_counts ?? {}).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-        </select>
+      <div className="panel imaging-filter-bar">
+        <div className="toolbar">
+          <select className="form-input form-select" aria-label="Modality" value={modality} onChange={(e) => setModality(e.target.value)}>
+            <option value="">All modalities</option>
+            {modalityOptions(stats.data?.modality_counts ?? {}).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        </div>
       </div>
       {isLoading && <div role="status" className="skeleton" style={{ height: 260 }} aria-label="Loading population figures" />}
       {isError && <QueryErrorState message="Unable to load the population figures." onRetry={() => refetch()} isRetrying={isFetching} />}

@@ -17,8 +17,8 @@ Decisions and voting record formal recommendations produced during case review, 
 1. Open `Decisions` from the `Case review` group and switch between `All decisions`, `Awaiting your vote`, and `Follow-up` (or open the `Decisions` tab inside a case).
 2. Filter `All decisions` by `Status`, `Type`, or `Urgency`, or select any decision row to open its full detail dialog.
 3. From an accessible case's `Decisions` tab (or a session's decision log), non-observer team members and administrators click `Propose decision`, choose a decision type, enter the recommendation, optional rationale, guideline reference, urgency, and optional agenda session, and submit.
-4. On any decision card, click `Votes and follow-up` to expand votes and follow-ups; on an open decision, non-observer team members and administrators can record or update a vote (`Agree`, `Disagree`, or `Abstain`) with an optional comment or click `Edit decision`.
-5. Finalize an open or deferred decision using `Approve`, `Defer`, or `Reject` (non-observer team members and administrators); Aurora stamps the finalizing clinician and timestamp. Case observers view decisions and vote counts read-only and do not see observer cases under `Awaiting your vote`.
+4. Check the case, patient identifiers and recommendation. Under `Your vote`, select `Agree`, `Disagree` or `Abstain` to record or update your vote. Add an optional comment before voting. Use `Votes and follow-up` on a collapsed card to inspect the details.
+5. Use `Board outcome` only when recording the board's decision. `Defer` takes effect immediately and leaves the decision open. `Approve` and `Reject` open a review dialog. Recheck the patient, case, recommendation and proposed outcome. Choose `Cancel` if anything differs. If Aurora reports a change, close the dialog and review the updated decision. `Confirm approval` and `Confirm rejection` are final. Observers can read the decision and vote counts.
 
 ## Data
 

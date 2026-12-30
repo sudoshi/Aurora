@@ -29,7 +29,7 @@ describe("PatientAutocomplete", () => {
     expect(input).toHaveAttribute("aria-activedescendant", screen.getByRole("option", { name: /Bexley, Wrenna/ }).id);
     await user.keyboard("{Home}{ArrowDown}{ArrowUp}{Enter}");
     expect(onSelect).toHaveBeenCalledExactlyOnceWith(11, expect.objectContaining({ mrn: "SYN-11" }));
-    expect(input).toHaveValue("Wren Ashdown (#11)");
+    expect(input).toHaveValue("Wren Ashdown · MRN SYN-11");
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
   });
 

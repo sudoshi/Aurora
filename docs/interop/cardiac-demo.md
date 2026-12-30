@@ -58,6 +58,6 @@ To hide the board from the new-case form, set `is_active` to false on `cardiac-h
 
 ## Verification and limits
 
-Run `AURORA_BETA_CARDIAC=1 scripts/beta.sh test` after installing the pack. Chromium creates a new case at 390px, edits and reopens the record, advances a stage and links a review to the seeded agenda. The backend tests cover vote, finalization, follow-up, closure, concurrent stage changes and team visibility.
+Run `AURORA_BETA_CARDIAC=1 scripts/beta.sh test` after installing the pack. Chromium creates a new case at 1280 × 800, edits and reopens the record, advances a stage and links a review to the seeded agenda. The backend tests cover vote, finalization, follow-up, closure, concurrent stage changes and team visibility.
 
 The stage and case status are separate. Only cases on a meeting's agenda can link a decision to that meeting. Cancelling a meeting removes it from new choices. A review is optional. Candidacy records what the reviewer entered and never initiates an intervention. This demonstration supplies no validated rubric, score, treatment protocol, complete imaging dataset or clinical advice.
