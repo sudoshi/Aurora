@@ -1,83 +1,41 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
+import { formatDateTime } from "@/lib/dates";
 import { useSearchMessages } from "../../api";
-import { avatarColor } from "../../utils/avatarColor";
+import { plainText } from "../../utils/text";
 
-interface SearchPanelProps {
-  slug: string;
-  onNavigate?: (channelSlug: string) => void;
-}
-
-export function SearchPanel({ slug }: SearchPanelProps) {
+export function SearchPanel({ slug }: { slug: string }) {
   const [query, setQuery] = useState("");
-  const { data: results = [], isLoading } = useSearchMessages(query, slug);
+  const [everywhere, setEverywhere] = useState(false);
+  const term = query.trim();
+  const { data: results = [], isLoading, isError } = useSearchMessages(term, everywhere ? undefined : slug);
 
   return (
-    <div className="flex flex-1 flex-col">
-      <div className="px-3 py-3">
-        <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search messages..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-md border border-border bg-muted pl-8 pr-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-          />
-        </div>
+    <>
+      <div className="search-bar">
+        <Search size={15} aria-hidden="true" />
+        <input type="text" aria-label="Search messages" placeholder="Search messages" value={query} onChange={(event) => setQuery(event.target.value)} />
       </div>
-
-      <div className="flex-1 overflow-y-auto">
-        {query.length < 2 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 pt-12 text-center">
-            <Search className="h-8 w-8 text-muted-foreground/50" />
-            <p className="text-[13px] font-medium text-muted-foreground">Search Messages</p>
-            <p className="text-xs text-muted-foreground">
-              Type at least 2 characters to search
-            </p>
-          </div>
-        ) : isLoading ? (
-          <p className="px-4 py-3 text-xs text-muted-foreground">Searching...</p>
-        ) : results.length === 0 ? (
-          <p className="px-4 py-3 text-xs text-muted-foreground">
-            No messages found for &ldquo;{query}&rdquo;
-          </p>
-        ) : (
-          results.map((msg) => (
-            <div
-              key={msg.id}
-              className="border-b border-border px-4 py-3 hover:bg-muted/30"
-            >
-              <div className="flex items-start gap-2">
-                <div
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white"
-                  style={{ backgroundColor: avatarColor(msg.user.id) }}
-                >
-                  {msg.user.name
-                    .split(" ")
-                    .map((p) => p[0])
-                    .join("")
-                    .toUpperCase()
-                    .slice(0, 2)}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-xs font-semibold text-foreground">
-                      {msg.user.name}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground">
-                      in #{msg.channel.slug}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs text-muted-foreground line-clamp-3">
-                    {msg.body}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+      <label className="form-check section-note" style={{ margin: "9px 0 12px" }}>
+        <input type="checkbox" checked={everywhere} onChange={(event) => setEverywhere(event.target.checked)} />All channels
+      </label>
+      {term.length < 2 && <p className="section-note">Type at least two characters. The search matches whole words.</p>}
+      {isLoading && <div className="skeleton skeleton-card" />}
+      {isError && <p role="alert" className="form-error">The search failed. Try again.</p>}
+      {term.length >= 2 && !isLoading && !isError && results.length === 0 && <p className="section-note">No message matches “{term}”.</p>}
+      <ul className="rows">
+        {results.map((message) => (
+          <li key={message.id}>
+            <Link className="row" to={`/commons/${message.channel.slug}?highlight=${message.id}`}>
+              <span className="row-main">
+                <span className="row-title clamp-3">{plainText(message.body)}</span>
+                <span className="row-meta">{message.user.name} in #{message.channel.slug}, {formatDateTime(message.created_at)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

@@ -1,14 +1,6 @@
-/**
- * PatientGenomicsTab — Unified patient genomics summary & variant browser.
- *
- * Composes 4 sections:
- * 1. GenomicBriefing — Explicit-request Abby AI narrative summary (guarded)
- * 2. ActionableVariantsPanel — Recorded P/LP and VUS classifications with full counts
- * 3. TreatmentTimeline — Drug exposure timeline with genomic overlaps
- * 4. GenomicVariantTable — Full searchable/filterable paginated variant table
- */
-import { useMemo } from "react";
-import { Dna, Loader2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { FileText } from "lucide-react";
 import {
   usePatientVariantSummary,
   useRadiogenomicsPanel,
@@ -16,6 +8,8 @@ import {
 } from "@/features/genomics/hooks/useGenomics";
 import { GenomicBriefing } from "@/features/genomics/components/GenomicBriefing";
 import { ActionableVariantsPanel } from "@/features/genomics/components/ActionableVariantsPanel";
+import { FhirReportDialog } from "@/features/genomics/components/FhirReportDialog";
+import { PrecisionRecommendations } from "@/features/genomics/components/PrecisionRecommendations";
 import { TreatmentTimeline } from "@/features/genomics/components/TreatmentTimeline";
 import { GenomicVariantTable } from "@/features/genomics/components/GenomicVariantTable";
 import type {
@@ -24,6 +18,8 @@ import type {
   GenomicBriefingDrugExposure,
   GenomicBriefingInteraction,
 } from "@/features/genomics/types";
+import { ReanalysisAlertsPanel } from "@/features/reanalysis/components/ReanalysisAlertsPanel";
+import { formatDate } from "@/lib/dates";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { isSyntheticBeta } from "@/lib/syntheticBeta";
 import {
@@ -33,11 +29,16 @@ import {
   normalizeClinicalSignificance,
 } from "@/features/genomics/utils/variantClassification";
 
+const FIRST_STUDIES = 4;
+
 interface PatientGenomicsTabProps {
   patientId: number;
 }
 
+/** Variants, their consequences for treatment, and the imaging and drugs recorded beside them. */
 export default function PatientGenomicsTab({ patientId }: PatientGenomicsTabProps) {
+  const [allStudies, setAllStudies] = useState(false);
+  const [showReport, setShowReport] = useState(false);
   const {
     data: summary,
     isLoading: loadingSummary,
@@ -129,23 +130,16 @@ export default function PatientGenomicsTab({ patientId }: PatientGenomicsTabProp
   const briefingDisabledReason = syntheticBeta
     ? "AI genomic briefing is disabled in the synthetic preview environment."
     : summary?.pathogenic_truncated
-      ? `Briefing is disabled while the pathogenic / likely pathogenic list is truncated (${pathogenicVariants.length} of ${summary.pathogenic_count} loaded). Review all variants in the table below.`
+      ? `Briefing is disabled while the pathogenic or oncogenic list is truncated (${pathogenicVariants.length} of ${summary.pathogenic_count} loaded). Review all variants in the table below.`
       : panelError || interactionsError
         ? "Briefing is disabled because supporting treatment exposure or gene-drug reference queries failed to load. Retry those queries first."
         : null;
 
-  // Loading state
-  const isLoading = loadingSummary || loadingPanel || loadingInteractions;
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center gap-2 py-16 text-sm text-[var(--text-muted)]">
-        <Loader2 size={24} className="animate-spin text-[#A78BFA]" aria-hidden="true" />
-        <span>Loading patient genomic data...</span>
-      </div>
-    );
+  if (loadingSummary || loadingPanel || loadingInteractions) {
+    return <div className="skeleton skeleton-card" role="status" aria-label="Loading patient genomic data" />;
   }
 
-  // Error state (avoid misreporting load failure as no genomic data)
+  // A failed request must not read as "no genomic data".
   if (summaryError || !summary) {
     return (
       <QueryErrorState
@@ -160,19 +154,23 @@ export default function PatientGenomicsTab({ patientId }: PatientGenomicsTabProp
     );
   }
 
-  // Empty state
   if (summary.total_variant_count === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-[var(--text-muted)]">
-        <Dna size={36} className="mb-3 opacity-40" aria-hidden="true" />
-        <p className="text-sm font-medium text-[#7A8298]">No genomic data available</p>
-        <p className="text-xs mt-1">Upload variant files to see genomic data for this patient</p>
+      <div className="empty-state">
+        <p className="empty-title">No genomic data available</p>
+        <p className="empty-message">Upload a variant file and match its samples to this patient to see variants here.</p>
+        <Link className="btn btn-secondary" to="/genomics?tab=uploads">Go to uploads</Link>
       </div>
     );
   }
 
+  const studies = panel?.imaging.studies ?? [];
   return (
-    <div className="space-y-6">
+    <div className="stack">
+      <div className="toolbar">
+        <Link className="btn btn-ghost btn-sm" to={`/genomics/tumor-board?patient=${patientId}`}>Compare with similar patients</Link>
+        <button type="button" className="btn btn-secondary btn-sm toolbar-end" onClick={() => setShowReport(true)}><FileText size={15} aria-hidden="true" /> FHIR report</button>
+      </div>
       {(panelError || interactionsError) && (
         <QueryErrorState
           compact
@@ -184,36 +182,37 @@ export default function PatientGenomicsTab({ patientId }: PatientGenomicsTabProp
           isRetrying={fetchingPanel || fetchingInteractions}
         />
       )}
-
-      {/* Section 1: Explicit-request Abby Genomic Briefing */}
-      <GenomicBriefing
-        briefingData={briefingData}
-        disabledReason={briefingDisabledReason}
-      />
-
-      {/* Section 2: Recorded P/LP and VUS Classifications */}
-      <ActionableVariantsPanel
-        summary={summary}
-        interactions={allInteractions}
-        correlations={correlations}
-        drugExposures={drugExposures}
-        patientId={patientId}
-        allVariantsHref="#all-variants-table"
-      />
-
-      {/* Section 3: Treatment Timeline */}
-      <TreatmentTimeline
-        drugExposures={drugExposures}
-        correlations={correlations}
-      />
-
-      {/* Section 4: Full Paginated Variant Table */}
+      <ActionableVariantsPanel summary={summary} interactions={allInteractions} correlations={correlations} patientId={patientId} />
+      <PrecisionRecommendations recommendations={panel?.recommendations ?? []} />
+      <GenomicBriefing briefingData={briefingData} disabledReason={briefingDisabledReason} />
+      <section>
+        <div className="section-head"><h3 className="section-title">Reanalysis alerts</h3></div>
+        <ReanalysisAlertsPanel patientId={patientId} />
+      </section>
+      <TreatmentTimeline drugExposures={drugExposures} correlations={correlations} />
+      {studies.length > 0 && (
+        <section>
+          <div className="section-head"><h3 className="section-title">Imaging to read beside the variants</h3></div>
+          <ul className="rows">
+            {(allStudies ? studies : studies.slice(0, FIRST_STUDIES)).map((s) => (
+              <li key={s.id}>
+                <Link className="row" to={`/imaging/studies/${s.id}`}>
+                  <span className="lane-key lane-imaging" aria-hidden="true" />
+                  <span className="row-main">
+                    <span className="row-title">{[s.modality, s.description ?? s.body_part].filter(Boolean).join(", ")}</span>
+                    <span className="row-meta">{formatDate(s.study_date)}{s.measurement_count > 0 && `, ${s.measurement_count} ${s.measurement_count === 1 ? "measurement" : "measurements"}`}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {studies.length > FIRST_STUDIES && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAllStudies((v) => !v)}>{allStudies ? "Show fewer" : `Show all ${studies.length} studies`}</button>}
+        </section>
+      )}
       <div id="all-variants-table">
-        <GenomicVariantTable
-          patientId={patientId}
-          interactions={allInteractions}
-        />
+        <GenomicVariantTable patientId={patientId} interactions={allInteractions} />
       </div>
+      {showReport && <FhirReportDialog patientId={patientId} onClose={() => setShowReport(false)} />}
     </div>
   );
 }

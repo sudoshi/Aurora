@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CaseDocumentController extends Controller
 {
@@ -29,7 +30,7 @@ class CaseDocumentController extends Controller
         $this->authorize('view', $clinicalCase);
 
         $documents = CaseDocument::where('case_id', $case)
-            ->with('uploader')
+            ->with('uploader:id,name')
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -71,10 +72,27 @@ class CaseDocumentController extends Controller
         ]);
 
         return ApiResponse::success(
-            $document->load('uploader'),
+            $document->load('uploader:id,name'),
             'Document uploaded',
             201,
         );
+    }
+
+    /**
+     * GET /api/documents/{document}/download
+     * Always an attachment, so an uploaded HTML or SVG file never runs in the app's origin.
+     */
+    public function download(int $document): StreamedResponse
+    {
+        $doc = CaseDocument::findOrFail($document);
+        $this->authorize('view', ClinicalCase::findOrFail($doc->case_id));
+
+        abort_unless(Storage::disk('local')->exists($doc->filepath), 404, 'The stored file is missing.');
+
+        return Storage::disk('local')->download($doc->filepath, $doc->filename, [
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store',
+        ]);
     }
 
     /**
@@ -96,6 +114,12 @@ class CaseDocumentController extends Controller
         }
 
         $this->authorize('view', $clinicalCase);
+
+        // Reading a case does not include removing what a colleague filed.
+        if ((int) $doc->uploaded_by !== (int) request()->user()->id
+            && ! request()->user()->can('delete', $clinicalCase)) {
+            return ApiResponse::error('Only the uploader, the case owner or an administrator can delete this document.', 403);
+        }
 
         // Delete the file from storage
         if (Storage::disk('local')->exists($doc->filepath)) {

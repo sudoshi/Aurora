@@ -1,7 +1,7 @@
-import { useEffect, useRef, useMemo, useCallback } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Hash } from "lucide-react";
 import type { Message } from "../../types";
+import { dayLabel, isSameDay } from "../../utils/time";
 import { MessageItem } from "./MessageItem";
 import { TypingIndicator } from "./TypingIndicator";
 
@@ -15,165 +15,84 @@ interface MessageListProps {
   lastReadAt?: string | null;
 }
 
-function formatDateLabel(dateStr: string): string {
-  const date = new Date(dateStr);
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const yesterday = new Date(today);
-  yesterday.setDate(yesterday.getDate() - 1);
-  const msgDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+/** How close to the end the reader must be for a new message to scroll the list. */
+const NEAR_END_PX = 100;
 
-  if (msgDate.getTime() === today.getTime()) return "Today";
-  if (msgDate.getTime() === yesterday.getTime()) return "Yesterday";
-  return date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-}
+export function MessageList({ messages, isLoading, slug, currentUserId, isAdmin = false, isTyping = false, lastReadAt }: MessageListProps) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const previousCount = useRef(messages.length);
+  const nodes = useRef<Map<number, HTMLDivElement>>(new Map());
+  const [params, setParams] = useSearchParams();
+  const highlightId = Number(params.get("highlight")) || null;
 
-function isSameDay(a: string, b: string): boolean {
-  const da = new Date(a);
-  const db = new Date(b);
-  return da.getFullYear() === db.getFullYear() && da.getMonth() === db.getMonth() && da.getDate() === db.getDate();
-}
-
-function DateSeparator({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-3 px-5 py-2">
-      <div className="flex-1 h-px bg-white/[0.06]" />
-      <span className="text-[11px] font-medium text-muted-foreground select-none">{label}</span>
-      <div className="flex-1 h-px bg-white/[0.06]" />
-    </div>
-  );
-}
-
-function UnreadDivider() {
-  return (
-    <div className="flex items-center gap-3 px-5 py-1">
-      <div className="flex-1 h-px bg-red-500/40" />
-      <span className="text-[10px] font-semibold text-red-400 uppercase tracking-wider select-none">New messages</span>
-      <div className="flex-1 h-px bg-red-500/40" />
-    </div>
-  );
-}
-
-export function MessageList({
-  messages,
-  isLoading,
-  slug,
-  currentUserId,
-  isAdmin = false,
-  isTyping = false,
-  lastReadAt,
-}: MessageListProps) {
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const prevCountRef = useRef(messages.length);
-  const msgRefs = useRef<Map<number, HTMLDivElement>>(new Map());
-  const [searchParams, setSearchParams] = useSearchParams();
-  const highlightId = searchParams.get("highlight") ? Number(searchParams.get("highlight")) : null;
-
-  const setMsgRef = useCallback((id: number) => (el: HTMLDivElement | null) => {
-    if (el) {
-      msgRefs.current.set(id, el);
-    } else {
-      msgRefs.current.delete(id);
-    }
+  const track = useCallback((id: number) => (node: HTMLDivElement | null) => {
+    if (node) nodes.current.set(id, node);
+    else nodes.current.delete(id);
   }, []);
 
-  // Auto-scroll to bottom when new messages arrive (if already at bottom)
   useEffect(() => {
-    if (messages.length > prevCountRef.current) {
-      const container = containerRef.current;
-      if (container) {
-        const isAtBottom =
-          container.scrollHeight - container.scrollTop - container.clientHeight < 100;
-        if (isAtBottom) {
-          bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-        }
-      }
+    const box = viewport.current;
+    if (box && messages.length > previousCount.current && box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END_PX) {
+      box.scrollTop = box.scrollHeight;
     }
-    prevCountRef.current = messages.length;
+    previousCount.current = messages.length;
   }, [messages.length]);
 
-  // Scroll to bottom on initial load
   useEffect(() => {
-    if (!isLoading && messages.length > 0) {
-      bottomRef.current?.scrollIntoView();
-    }
-  }, [isLoading]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!isLoading && viewport.current) viewport.current.scrollTop = viewport.current.scrollHeight;
+  }, [isLoading, slug]);
 
-  // Scroll to and briefly highlight the target message from ?highlight= param
   useEffect(() => {
-    if (!highlightId || isLoading) return;
-    const el = msgRefs.current.get(highlightId);
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    el.classList.add("msg-highlight");
+    const node = highlightId && !isLoading ? nodes.current.get(highlightId) : undefined;
+    if (!node) return;
+    node.scrollIntoView({ behavior: "smooth", block: "center" });
+    node.classList.add("msg-highlight");
     const timer = setTimeout(() => {
-      el.classList.remove("msg-highlight");
-      // Remove the param from the URL so refreshing doesn't re-highlight
-      setSearchParams((prev) => { prev.delete("highlight"); return prev; }, { replace: true });
+      node.classList.remove("msg-highlight");
+      setParams((current) => {
+        const next = new URLSearchParams(current);
+        next.delete("highlight");
+        return next;
+      }, { replace: true });
     }, 2000);
     return () => clearTimeout(timer);
-  }, [highlightId, isLoading, setSearchParams]);
+  }, [highlightId, isLoading, messages.length, setParams]);
 
-  // Messages come from API in descending order — reverse for display
-  const sorted = useMemo(() => [...messages].reverse(), [messages]);
-
-  // Find the index where unread messages start
-  const unreadIndex = useMemo(() => {
+  // The API sends newest first.
+  const ordered = useMemo(() => [...messages].reverse(), [messages]);
+  const firstUnread = useMemo(() => {
     if (!lastReadAt) return -1;
-    const readTime = new Date(lastReadAt).getTime();
-    return sorted.findIndex((msg) => new Date(msg.created_at).getTime() > readTime);
-  }, [sorted, lastReadAt]);
-
-  if (isLoading) {
-    return (
-      <div className="flex flex-1 items-center justify-center">
-        <p className="text-sm text-muted-foreground">Loading messages...</p>
-      </div>
-    );
-  }
+    const read = new Date(lastReadAt).getTime();
+    return ordered.findIndex((message) => message.user?.id !== currentUserId && new Date(message.created_at).getTime() > read);
+  }, [ordered, lastReadAt, currentUserId]);
 
   return (
-    <div
-      ref={containerRef}
-      tabIndex={0}
-      role="region"
-      aria-label={`Messages in #${slug}`}
-      className="flex-1 overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primary)]"
-    >
-      {sorted.length === 0 ? (
-        <div className="flex h-full flex-col items-center justify-center gap-3">
-          <div className="rounded-full bg-white/[0.03] p-5">
-            <Hash className="h-8 w-8 text-muted-foreground/20" />
-          </div>
-          <div className="text-center">
-            <p className="text-[13px] text-muted-foreground">No messages yet</p>
-            <p className="text-[11px] text-muted-foreground mt-1">Be the first to say something</p>
+    <div ref={viewport} tabIndex={0} role="region" aria-label={`Messages in #${slug}`} aria-busy={isLoading} className="commons-scroll">
+      {isLoading && (
+        <div style={{ padding: 18 }}>
+          {[62, 40, 74, 51].map((width) => <div key={width} className="skeleton skeleton-text" style={{ width: `${width}%`, marginBottom: 18 }} />)}
+        </div>
+      )}
+      {!isLoading && ordered.length === 0 && (
+        <div className="commons-view">
+          <div className="empty-state">
+            <p className="empty-title">No messages yet</p>
+            <p className="empty-message">Write the first one below. You can mention people with @, attach files, and link a case or patient. Type @Abby and a question to bring the assistant in.</p>
           </div>
         </div>
-      ) : (
-        <div className="py-4">
-          {sorted.map((msg, i) => {
-            const showDateSep = i === 0 || !isSameDay(sorted[i - 1].created_at, msg.created_at);
-            const showUnread = unreadIndex === i && i > 0;
-
-            return (
-              <div key={msg.id} ref={setMsgRef(msg.id)}>
-                {showDateSep && <DateSeparator label={formatDateLabel(msg.created_at)} />}
-                {showUnread && <UnreadDivider />}
-                <MessageItem
-                  message={msg}
-                  slug={slug}
-                  currentUserId={currentUserId}
-                  isAdmin={isAdmin}
-                />
-              </div>
-            );
-          })}
+      )}
+      {!isLoading && ordered.length > 0 && (
+        <div style={{ paddingBlock: 10 }}>
+          {ordered.map((message, index) => (
+            <div key={message.id} ref={track(message.id)}>
+              {(index === 0 || !isSameDay(ordered[index - 1].created_at, message.created_at)) && <div className="msg-day">{dayLabel(message.created_at)}</div>}
+              {firstUnread === index && index > 0 && <div className="msg-day is-new">New messages</div>}
+              <MessageItem message={message} slug={slug} currentUserId={currentUserId} isAdmin={isAdmin} />
+            </div>
+          ))}
         </div>
       )}
       <TypingIndicator isTyping={isTyping} />
-      <div ref={bottomRef} />
     </div>
   );
 }

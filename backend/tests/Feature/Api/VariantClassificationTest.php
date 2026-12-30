@@ -83,3 +83,31 @@ it('applies a gene-specific BA1 threshold from a seeded spec', function () {
     $response->assertStatus(201);
     expect(collect($response->json('data.criteria'))->pluck('code'))->toContain('BA1');
 });
+
+it('lists the classifications of a variant, newest first', function () {
+    [$old, $new] = VariantClassification::factory()->count(2)
+        ->create(['genomic_variant_id' => $this->variant->id, 'created_by' => $this->user->id])->all();
+    VariantClassification::factory()->create(['created_by' => $this->user->id]);
+
+    $response = $this->actingAs($this->user, 'sanctum')
+        ->getJson("/api/genomic-variants/{$this->variant->id}/classifications")->assertOk();
+
+    expect($response->json('data.*.id'))->toBe([$new->id, $old->id]);
+});
+
+it('refuses every change after sign-off', function () {
+    $c = VariantClassification::factory()->create([
+        'genomic_variant_id' => $this->variant->id, 'created_by' => $this->user->id,
+        'computed_classification' => 'vus', 'computed_points' => 1,
+    ]);
+    $this->actingAs($this->user, 'sanctum');
+    $criterion = $this->postJson("/api/classifications/{$c->id}/criteria", ['code' => 'PM2', 'applied_strength' => 'supporting'])
+        ->assertOk()->json('data.criteria.0.id');
+    $this->postJson("/api/classifications/{$c->id}/confirm", ['final_classification' => 'vus'])->assertOk();
+
+    $this->postJson("/api/classifications/{$c->id}/criteria", ['code' => 'PVS1', 'applied_strength' => 'very_strong'])->assertStatus(409);
+    $this->deleteJson("/api/classification-criteria/{$criterion}")->assertStatus(409);
+    $this->postJson("/api/classifications/{$c->id}/confirm", ['final_classification' => 'pathogenic', 'override_reason' => 'x'])->assertStatus(409);
+
+    expect($c->fresh('criteria'))->final_classification->toBe('vus')->criteria->toHaveCount(1);
+});

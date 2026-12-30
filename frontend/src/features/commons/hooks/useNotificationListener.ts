@@ -45,11 +45,12 @@ export function useNotificationListener(): void {
       ".NotificationSent",
       (event: { notification: CommonsNotification }) => {
         const n = event.notification;
+        const known = qc.getQueryData<CommonsNotification[]>([NOTIFICATIONS_KEY]);
+        if (known?.some((x) => x.id === n.id)) return;
 
         // 1. Prepend to notification list cache
         qc.setQueryData<CommonsNotification[]>([NOTIFICATIONS_KEY], (old) => {
           if (!old) return [n];
-          if (old.some((x) => x.id === n.id)) return old;
           return [n, ...old];
         });
 

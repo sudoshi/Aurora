@@ -21,4 +21,3 @@ export * from "./notifications";
 export * from "./activity";
 export * from "./announcements";
 export * from "./wiki";
-export * from "./abby";

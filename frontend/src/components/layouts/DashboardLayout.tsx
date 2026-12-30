@@ -1,11 +1,14 @@
-import { useEffect } from "react";
-import { Outlet } from "react-router-dom";
+import { Suspense, useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { PageLoader } from "@/components/layout/PageLoader";
 import { Header } from "@/components/layout/Header";
+import { Sidebar } from "@/components/layout/Sidebar";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { AbbyPanel } from "@/components/layout/AbbyPanel";
 import ChangePasswordModal from "@/features/auth/components/ChangePasswordModal";
 import { ResearchUseOnlyNotice } from "@/components/ui/ResearchUseOnlyNotice";
 import { SyntheticBetaNotice } from "@/components/ui/SyntheticBetaNotice";
+import { ThrottleNotice } from "@/components/layout/ThrottleNotice";
 import { ToastContainer } from "@/components/ui/Toast";
 import { useNotificationListener } from "@/features/commons/hooks/useNotificationListener";
 import { useGlobalPresence } from "@/features/commons/hooks/usePresence";
@@ -17,6 +20,9 @@ import { useAbbyStore } from "@/stores/abbyStore";
 
 function AuthenticatedDashboardShell() {
   const user = useAuthStore((s) => s.user);
+  const navCollapsed = useUiStore((s) => s.navCollapsed);
+  // A new area starts at the top; moving between records keeps the scroll container.
+  const section = useLocation().pathname.split("/")[1];
   const toggleCommandPalette = useUiStore((s) => s.toggleCommandPalette);
   const toggleAbbyPanel = useAbbyStore((s) => s.togglePanel);
 
@@ -52,33 +58,23 @@ function AuthenticatedDashboardShell() {
     realtimeStatus === "disconnected" || realtimeStatus === "unavailable";
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-nav={navCollapsed ? "collapsed" : "open"}>
+      <a href="#main" className="skip-link">Skip to main content</a>
       {user?.must_change_password && <ChangePasswordModal />}
-      <Header />
-      <SyntheticBetaNotice variant="shell" />
-      <div className="app-body">
-        <div className="app-content">
-          <main
-            className="content-main"
-            tabIndex={0}
-            aria-label="Main content"
-          >
-            <Outlet />
-          </main>
-        </div>
+      <Sidebar />
+      <div className="app-main">
+        <Header />
+        <main id="main" key={section} className="content-main" tabIndex={0} aria-label="Main content">
+          <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
+        </main>
+        {/* In the page flow, so it never covers a control. */}
+        {degraded && <p role="status" className="live-paused">Reconnecting. Live updates are paused.</p>}
+        <ThrottleNotice />
+        <ResearchUseOnlyNotice />
       </div>
-      <ResearchUseOnlyNotice />
-      {degraded && (
-        <div
-          role="status"
-          className="fixed bottom-10 right-3 z-50 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-medium text-amber-300 ring-1 ring-amber-500/30"
-        >
-          Reconnecting… live updates paused
-        </div>
-      )}
+      <AbbyPanel />
       <ToastContainer />
       <CommandPalette />
-      <AbbyPanel />
     </div>
   );
 }
@@ -90,11 +86,11 @@ export default function DashboardLayout() {
   // password before mounting protected shell queries, effects, or Reverb.
   if (isSyntheticBeta() && user?.must_change_password) {
     return (
-      <div className="app-shell">
+      <div>
         <SyntheticBetaNotice
           variant="shell"
-          className="fixed top-0 left-0 right-0"
-          style={{ zIndex: 1100 }}
+          className="fixed top-3 left-1/2 -translate-x-1/2"
+          style={{ zIndex: 1100, background: "var(--surface-base)" }}
         />
         <ChangePasswordModal />
       </div>

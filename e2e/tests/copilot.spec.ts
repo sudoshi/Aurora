@@ -11,7 +11,7 @@ test.describe("AI Copilot", () => {
   test("provides patient search and a research-use notice", async ({ page }) => {
     await expect(page.getByRole("combobox", {name: /search patient/i})).toBeVisible();
     await expect(page.getByRole("heading", {name: /select a patient/i})).toBeVisible();
-    await expect(page.getByRole("note", {name:/research use only/i})).toBeVisible();
+    await expect(page.getByRole("note", {name:"Research use only", exact:true})).toBeVisible();
   });
 
   test("selects a synthetic patient, opens every support tab and labels each panel", async ({ page }) => {

@@ -1,22 +1,15 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   fetchRoles,
-  fetchRole,
   fetchPermissions,
   createRole,
   updateRole,
   deleteRole,
 } from "../api/adminApi";
 
-export const useRoles = () =>
-  useQuery({ queryKey: ["admin", "roles"], queryFn: fetchRoles });
-
-export const useRole = (id: number) =>
-  useQuery({
-    queryKey: ["admin", "roles", id],
-    queryFn: () => fetchRole(id),
-    enabled: id > 0,
-  });
+/** Super-admins only; pass false for anyone else. */
+export const useRoles = (enabled = true) =>
+  useQuery({ queryKey: ["admin", "roles"], queryFn: fetchRoles, enabled });
 
 export const usePermissions = () =>
   useQuery({ queryKey: ["admin", "permissions"], queryFn: fetchPermissions });

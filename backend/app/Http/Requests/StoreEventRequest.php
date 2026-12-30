@@ -24,14 +24,14 @@ class StoreEventRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'nullable|string|max:5000',
             'time' => 'required|date',
-            'duration' => 'required|integer',
+            'duration' => 'required|integer|min:1|max:1440',
             'location' => 'required|string|max:255',
             'category' => 'required|string|max:255',
             'team_members' => 'nullable|array',
-            'team_members.*.user_id' => 'required|exists:app.users,id',
-            'team_members.*.role' => 'nullable|string',
+            'team_members.*.user_id' => 'required|integer|distinct|exists:app.users,id',
+            'team_members.*.role' => 'nullable|string|max:255',
             'patient_ids' => 'nullable|array',
             'patient_ids.*' => 'required|exists:dev.patients,id',
         ];

@@ -1,234 +1,132 @@
-import { useState, Fragment } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  Search,
-  Dna,
-  ShieldAlert,
-  ShieldCheck,
-  ShieldQuestion,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useGenomicVariants } from "../hooks/useGenomics";
-import { VariantExpandedRow } from "./VariantExpandedRow";
-import type { GeneDrugInteraction } from "../types";
+import { Fragment, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ChevronDown, ChevronRight, Search } from "lucide-react";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
-import {
-  formatVariantAlteration,
-  getSignificanceBadge,
-  getVariantSignificance,
-  type SignificanceTone,
-} from "../utils/variantClassification";
+import { StateBadge } from "@/components/ui/StateBadge";
+import { useDebounce } from "@/hooks/useDebounce";
+import { useGenomicVariants } from "../hooks/useGenomics";
+import { usePatientNames } from "../hooks/usePatientNames";
+import type { GeneDrugInteraction } from "../types";
+import { formatFraction, formatVariantAlteration, getVariantSignificance } from "../utils/variantClassification";
+import { Call } from "./Call";
+import { Pager } from "./Pager";
+import { VariantExpandedRow } from "./VariantExpandedRow";
 
 interface GenomicVariantTableProps {
-  patientId: number;
   interactions: GeneDrugInteraction[];
+  /** Limits the table to one patient. */
+  patientId?: number;
+  /** Limits the table to one uploaded file, and shows how each row was matched. */
+  uploadId?: number;
+  title?: string;
+  gene?: string;
+  onGeneChange?: (gene: string) => void;
 }
 
 const SIGNIFICANCE_OPTIONS = [
-  { value: "", label: "All" },
+  { value: "", label: "Any classification" },
   { value: "pathogenic", label: "Pathogenic" },
-  { value: "likely_pathogenic", label: "Likely Pathogenic" },
-  { value: "pathogenic/likely_pathogenic", label: "Pathogenic / Likely Pathogenic" },
-  { value: "VUS", label: "VUS / Uncertain Significance" },
+  { value: "likely_pathogenic", label: "Likely pathogenic" },
+  { value: "pathogenic/likely_pathogenic", label: "Pathogenic / Likely pathogenic (combined)" },
+  { value: "oncogenic", label: "Oncogenic" },
+  { value: "likely_oncogenic", label: "Likely oncogenic" },
+  { value: "VUS", label: "Uncertain significance" },
+  { value: "likely_benign", label: "Likely benign" },
   { value: "benign", label: "Benign" },
-  { value: "likely_benign", label: "Likely Benign" },
 ];
 
-const TONE_BADGE_STYLE: Record<SignificanceTone, { cls: string; icon: typeof ShieldAlert }> = {
-  pathogenic: { cls: "bg-[#F0607A]/15 text-[#F0607A]", icon: ShieldAlert },
-  likely_pathogenic: { cls: "bg-orange-400/15 text-orange-400", icon: ShieldAlert },
-  pathogenic_likely_pathogenic: { cls: "bg-rose-400/15 text-rose-300", icon: ShieldAlert },
-  uncertain: { cls: "bg-[#F59E0B]/15 text-[#F59E0B]", icon: ShieldQuestion },
-  likely_benign: { cls: "bg-blue-400/15 text-blue-400", icon: ShieldCheck },
-  benign: { cls: "bg-[#2DD4BF]/15 text-[#2DD4BF]", icon: ShieldCheck },
-  other: { cls: "bg-[#7A8298]/15 text-[#B4BAC8]", icon: ShieldQuestion },
-};
-
-function getTableSigBadge(sig: string | null) {
-  const badge = getSignificanceBadge(sig);
-  if (!badge) return null;
-  const style = TONE_BADGE_STYLE[badge.tone];
-  return { ...style, label: badge.label };
-}
-
-export function GenomicVariantTable({ patientId, interactions }: GenomicVariantTableProps) {
+export function GenomicVariantTable({ interactions, patientId, uploadId, title = "All variants", gene, onGeneChange }: GenomicVariantTableProps) {
   const [page, setPage] = useState(1);
-  const [sigFilter, setSigFilter] = useState("");
-  const [geneSearch, setGeneSearch] = useState("");
+  const [significance, setSignificance] = useState("");
+  const [typed, setTyped] = useState(gene ?? "");
   const [expandedId, setExpandedId] = useState<number | null>(null);
+  const nameOf = usePatientNames();
+  const geneText = useDebounce((gene ?? typed).trim(), 250);
+  const everyone = patientId == null && uploadId == null;
+  const withPatient = patientId == null;
 
-  const {
-    data: variantsPage,
-    isLoading,
-    isError,
-    isFetching,
-    refetch,
-  } = useGenomicVariants({
-    person_id: patientId,
+  // A filter set from outside, such as a gene chip, starts from its first page.
+  useEffect(() => { setPage(1); setExpandedId(null); }, [gene]);
+
+  const { data, isLoading, isError, isFetching, refetch } = useGenomicVariants({
+    ...(patientId != null ? { person_id: patientId } : {}),
+    ...(uploadId != null ? { upload_id: uploadId } : {}),
     per_page: 25,
     page,
-    ...(sigFilter ? { clinvar_significance: sigFilter } : {}),
-    ...(geneSearch.trim() ? { gene: geneSearch.trim() } : {}),
-  });
+    ...(significance ? { clinvar_significance: significance } : {}),
+    ...(geneText ? { gene: geneText } : {}),
+  }, { allPatients: everyone });
 
-  const variants = variantsPage?.data ?? [];
-  const totalPages = variantsPage?.last_page ?? 1;
-  const totalVariants = variantsPage?.total ?? variants.length;
+  const variants = data?.data ?? [];
+  const columns = 6 + (withPatient ? 1 : 0) + (uploadId != null ? 1 : 0);
 
   return (
-    <div className="space-y-3">
-      {/* Header + filters */}
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center gap-2">
-          <Dna size={16} className="text-[#A78BFA]" />
-          <h3 className="text-sm font-semibold text-[#E8ECF4]">
-            All Variants{" "}
-            <span className="ml-1 text-xs text-[var(--text-muted)] font-normal">
-              ({totalVariants})
-            </span>
-          </h3>
+    <section>
+      <div className="section-head">
+        <h3 className="section-title">{title} <span className="tab-count">({(data?.total ?? variants.length).toLocaleString()})</span></h3>
+        <span className="section-note">Open a row to classify it against the ACMG criteria.</span>
+      </div>
+      <div className="toolbar mb-3">
+        <div className="search-bar">
+          <Search size={15} aria-hidden="true" />
+          <input type="text" aria-label="Filter variants by gene" placeholder="Gene symbol, such as TP53" value={gene ?? typed}
+            onChange={(e) => { setPage(1); if (onGeneChange) onGeneChange(e.target.value.toUpperCase()); else setTyped(e.target.value); }} />
         </div>
-        <div className="flex items-center gap-2">
-          {/* Significance filter */}
-          <select
-            aria-label="Filter variants by clinical significance"
-            value={sigFilter}
-            onChange={(e) => { setSigFilter(e.target.value); setPage(1); }}
-            className="rounded-md border border-[#1C1C48] bg-[#10102A] px-2 py-1.5 text-xs text-[#B4BAC8] focus:border-[#2A2A60] focus:outline-none"
-          >
-            {SIGNIFICANCE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
-            ))}
-          </select>
-          {/* Gene search */}
-          <div className="relative">
-            <Search size={12} aria-hidden="true" className="absolute left-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-            <input
-              type="text"
-              aria-label="Filter variants by gene"
-              value={geneSearch}
-              onChange={(e) => { setGeneSearch(e.target.value); setPage(1); }}
-              placeholder="Gene..."
-              className="w-24 rounded-md border border-[#1C1C48] bg-[#10102A] pl-6 pr-2 py-1.5 text-xs text-[#B4BAC8] placeholder:text-[var(--text-ghost)] focus:border-[#2A2A60] focus:outline-none"
-            />
-          </div>
-        </div>
+        <select aria-label="Filter variants by clinical significance" className="form-input form-select" value={significance} onChange={(e) => { setSignificance(e.target.value); setPage(1); }}>
+          {SIGNIFICANCE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
       </div>
 
-      {/* Table */}
-      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] overflow-hidden">
-        {isLoading ? (
-          <div className="flex items-center justify-center py-12">
-            <span className="text-sm text-[#7A8298]">Loading variants...</span>
-          </div>
-        ) : isError ? (
-          <div className="p-4">
-            <QueryErrorState
-              compact
-              message="Unable to load patient variants."
-              onRetry={() => void refetch()}
-              isRetrying={isFetching}
-            />
-          </div>
-        ) : variants.length === 0 ? (
-          <div className="flex items-center justify-center py-12">
-            <span className="text-sm text-[#7A8298]">No variants match filters</span>
-          </div>
-        ) : (
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="border-b border-[#1C1C48]">
-                {["Gene", "Alteration", "Type", "AF", "ClinVar", ""].map((h) => (
-                  <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#16163A]">
-              {variants.map((v) => {
-                const badge = getTableSigBadge(getVariantSignificance(v));
-                const BadgeIcon = badge?.icon ?? ShieldQuestion;
-                const isExpanded = expandedId === v.id;
-
-                return (
-                  <Fragment key={v.id}>
-                    <tr
-                      className="hover:bg-[#16163A] cursor-pointer transition-colors"
-                      onClick={() => setExpandedId(isExpanded ? null : v.id)}
-                    >
-                      <td className="px-4 py-2.5">
-                        <span className="font-semibold text-[#A78BFA]">{v.gene_symbol ?? v.gene ?? "—"}</span>
-                      </td>
-                      <td className="px-4 py-2.5 font-mono text-[#B4BAC8]">
-                        {formatVariantAlteration(v)}
-                      </td>
-                      <td className="px-4 py-2.5 text-[#7A8298]">{v.variant_type ?? "—"}</td>
-                      <td className="px-4 py-2.5 text-[#7A8298]">
-                        {v.allele_frequency != null ? `${(Number(v.allele_frequency) * 100).toFixed(1)}%` : "—"}
-                      </td>
-                      <td className="px-4 py-2.5">
-                        {badge ? (
-                          <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium", badge.cls)}>
-                            <BadgeIcon size={10} />
-                            {badge.label}
-                          </span>
-                        ) : (
-                          <span className="text-[10px] text-[#4A5068]">—</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-2.5 text-[#4A5068]">
-                        <ChevronDown
-                          size={12}
-                          className={cn("transition-transform", isExpanded && "rotate-180")}
-                        />
-                      </td>
-                    </tr>
-                    {isExpanded && (
-                      <tr>
-                        <td colSpan={6} className="p-0">
-                          <VariantExpandedRow
-                            variant={v}
-                            interactions={interactions}
-                            patientId={patientId}
-                          />
-                        </td>
-                      </tr>
-                    )}
-                  </Fragment>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
-
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between px-4 py-3 border-t border-[#1C1C48]">
-            <span className="text-xs text-[#4A5068]">Page {page} of {totalPages}</span>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={page === 1}
-                className="p-1.5 rounded text-[#4A5068] hover:text-[#B4BAC8] hover:bg-[#1C1C48] disabled:opacity-30 transition-colors"
-              >
-                <ChevronLeft size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                disabled={page === totalPages}
-                className="p-1.5 rounded text-[#4A5068] hover:text-[#B4BAC8] hover:bg-[#1C1C48] disabled:opacity-30 transition-colors"
-              >
-                <ChevronRight size={14} />
-              </button>
+      <div className="panel panel-flush">
+        {isLoading ? <p className="p-4 row-meta" role="status">Loading variants...</p>
+          : isError ? <div className="p-4"><QueryErrorState compact message="Unable to load variants." onRetry={() => void refetch()} isRetrying={isFetching} /></div>
+          : (
+            <div className="table-wrap" aria-busy={isFetching} tabIndex={0} role="region" aria-label="Variants">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col"><span className="sr-only">Details</span></th>
+                    <th scope="col">Gene</th><th scope="col">Alteration</th>
+                    {withPatient && <th scope="col">Patient</th>}
+                    <th scope="col">Type</th><th scope="col" className="right">Allele fraction</th><th scope="col">Classification</th>
+                    {uploadId != null && <th scope="col">Patient match</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {variants.length === 0 && <tr><td colSpan={columns} className="table-empty">No variants match filters</td></tr>}
+                  {variants.map((v) => {
+                    const open = expandedId === v.id;
+                    const symbol = v.gene_symbol ?? v.gene ?? "Unknown";
+                    const alteration = formatVariantAlteration(v);
+                    return (
+                      <Fragment key={v.id}>
+                        <tr className={`clickable ${open ? "selected" : ""}`} onClick={() => setExpandedId(open ? null : v.id)}>
+                          <td className="expand-cell">
+                            <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-expanded={open} aria-label={`Details of ${symbol} ${alteration}`}
+                              onClick={(e) => { e.stopPropagation(); setExpandedId(open ? null : v.id); }}>
+                              {open ? <ChevronDown size={16} aria-hidden="true" /> : <ChevronRight size={16} aria-hidden="true" />}
+                            </button>
+                          </td>
+                          <td><span className="gene">{symbol}</span></td>
+                          <td className="mono variant-cell">{alteration}</td>
+                          {withPatient && <td>{v.person_id != null
+                            ? <Link className="link" to={`/profiles/${v.person_id}`} onClick={(e) => e.stopPropagation()}>{nameOf(v.person_id)}</Link>
+                            : v.sample_id ? `Sample ${v.sample_id}` : "Unmatched"}</td>}
+                          <td>{v.variant_type ?? "Not recorded"}</td>
+                          <td className="right">{formatFraction(v.allele_frequency)}</td>
+                          <td><Call value={getVariantSignificance(v)} /></td>
+                          {uploadId != null && <td><StateBadge value={v.mapping_status} /></td>}
+                        </tr>
+                        {open && <tr className="detail-row"><td colSpan={columns}><VariantExpandedRow variant={v} interactions={interactions} /></td></tr>}
+                      </Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
-          </div>
-        )}
+          )}
+        <Pager page={page} lastPage={data?.last_page ?? 1} total={data?.total ?? 0} noun="variants" onChange={(next) => { setPage(next); setExpandedId(null); }} />
       </div>
-    </div>
+    </section>
   );
 }

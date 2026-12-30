@@ -9,7 +9,7 @@ test.describe("Commons chat", () => {
     await expect(page.getByRole("heading", { name: "Commons" })).toBeVisible();
     await expect(page.getByPlaceholder("Write a message...")).toBeVisible();
     await page.getByRole("button", { name: "Knowledge Base" }).click();
-    await page.getByRole("button", { name: /^#\s*tumor-board$/i }).click();
+    await page.getByRole("button", { name: /^#\s*tumor-board(\s*\d+\+? unread)?$/i }).click();
     await expect(page).toHaveURL(/\/commons\/tumor-board/);
     await expect(page.getByPlaceholder("Write a message...")).toBeVisible();
   });
@@ -53,7 +53,7 @@ test("the receiving browser gets the attachment after the message and can downlo
     await reviewer.getByLabel(/email/i).fill("reviewer@aurora.example");
     await reviewer.getByLabel(/password/i).fill(fixturePassword("reviewer"));
     await reviewer.getByRole("button", { name: /^sign in$/i }).click();
-    await expect(reviewer.getByRole("heading", { name: /dashboard/i })).toBeVisible();
+    await expect(reviewer.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await Promise.all([page.goto("/commons/general"), reviewer.goto("/commons/general")]);
     await expect(reviewer.getByTitle("Message Aurora Admin")).toBeVisible();
     await expect(page.getByTitle("Message Aurora Reviewer")).toBeVisible();

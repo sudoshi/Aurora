@@ -1,152 +1,56 @@
 import { Link } from "react-router-dom";
-import {
-  Activity, Bot, KeyRound, ShieldCheck, Users, ArrowRight,
-  type LucideIcon,
-} from "lucide-react";
-import { MetricCard } from "@/components/ui/MetricCard";
-import { Panel } from "@/components/ui/Panel";
-import { useUsers } from "../hooks/useAdminUsers";
-import { useRoles } from "../hooks/useAdminRoles";
-import { useAiProviders, useSystemHealth } from "../hooks/useAiProviders";
+import { ChevronRight } from "lucide-react";
 import { useAuthStore } from "@/stores/authStore";
+import { ApplicationSettings } from "../components/ApplicationSettings";
+import { DiscoverySettings } from "../components/DiscoverySettings";
+import { useRoles } from "../hooks/useAdminRoles";
+import { useUsers } from "../hooks/useAdminUsers";
+import { useAiProviders, useSystemHealth } from "../hooks/useAiProviders";
+import { needsAttention } from "../serviceHealth";
 
-interface NavCard {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  href: string;
-  color: string;
-  bg: string;
-  adminOnly?: boolean;
-  superAdminOnly?: boolean;
-}
-
-const NAV_CARDS: NavCard[] = [
-  {
-    title: "User Management",
-    description: "Create, edit, and deactivate user accounts. Assign roles to control access.",
-    icon: Users,
-    href: "/admin/users",
-    color: "text-blue-500",
-    bg: "bg-blue-500/10",
-  },
-  {
-    title: "Roles & Permissions",
-    description: "Define custom roles and fine-tune permission assignments across all domains.",
-    icon: ShieldCheck,
-    href: "/admin/roles",
-    color: "text-purple-500",
-    bg: "bg-purple-500/10",
-    adminOnly: true,
-  },
-  {
-    title: "Authentication Providers",
-    description: "Enable and configure LDAP, OAuth 2.0, SAML 2.0, or OIDC for SSO.",
-    icon: KeyRound,
-    href: "/admin/auth-providers",
-    color: "text-amber-500",
-    bg: "bg-amber-500/10",
-    superAdminOnly: true,
-  },
-  {
-    title: "AI Provider Configuration",
-    description: "Switch Abby's backend between local Ollama, Anthropic, OpenAI, Gemini, and more.",
-    icon: Bot,
-    href: "/admin/ai-providers",
-    color: "text-orange-500",
-    bg: "bg-orange-500/10",
-    adminOnly: true,
-  },
-  {
-    title: "System Health",
-    description: "Live status of Aurora services: database, cache, queue, and AI backend.",
-    icon: Activity,
-    href: "/admin/system-health",
-    color: "text-emerald-500",
-    bg: "bg-emerald-500/10",
-  },
+const AREAS = [
+  { href: "/admin/users", title: "Users", text: "Create accounts, assign roles and see what each person has done" },
+  { href: "/admin/roles", title: "Roles and permissions", text: "Decide what each role can open and change", superAdminOnly: true },
+  { href: "/admin/user-audit", title: "Audit log", text: "Sign-ins and every request that touched a patient record" },
+  { href: "/admin/auth-providers", title: "Sign-in providers", text: "Single sign-on through LDAP, OAuth, SAML or OpenID Connect", superAdminOnly: true },
+  { href: "/admin/ai-providers", title: "AI providers", text: "The model behind Abby, its key and its connection test", superAdminOnly: true },
+  { href: "/admin/system-health", title: "System health", text: "The database, queue, imaging server and data feeds" },
 ];
 
 export default function AdminDashboardPage() {
-  const { isAdmin, isSuperAdmin } = useAuthStore();
-  const { data: usersPage } = useUsers({ per_page: 1 });
-  const { data: roles } = useRoles();
-  const { data: aiProviders } = useAiProviders();
+  const superAdmin = useAuthStore((state) => state.isSuperAdmin());
+  const { data: users } = useUsers({ per_page: 1 });
+  const { data: roles } = useRoles(superAdmin);
+  const { data: aiProviders } = useAiProviders(superAdmin);
   const { data: health } = useSystemHealth();
-
-  const activeAiProvider = aiProviders?.find((p) => p.is_active);
-  const overallHealth = health?.services.every((s) => s.status === "healthy")
-    ? "Healthy"
-    : health?.services.some((s) => s.status === "down")
-      ? "Degraded"
-      : health
-        ? "Warning"
-        : "--";
-
-  const visibleCards = NAV_CARDS.filter((card) => {
-    if (card.superAdminOnly) return isSuperAdmin();
-    if (card.adminOnly) return isAdmin();
-    return true;
-  });
+  const activeAi = aiProviders?.find(({ is_active }) => is_active);
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-[#E8ECF4]">Administration</h1>
-        <p className="mt-1 text-sm text-[#7A8298]">
-          Manage users, roles, permissions, and platform configuration.
-        </p>
+    <div className="page">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">Administration</h1>
+          <p className="page-subtitle">Accounts, access and the services behind Aurora.</p>
+        </div>
+      </header>
+      <div className="figures">
+        <Link className="figure" to="/admin/users"><span className="figure-value">{users?.total ?? "–"}</span><span className="figure-label">Accounts</span></Link>
+        {superAdmin && <Link className="figure" to="/admin/roles"><span className="figure-value">{roles?.length ?? "–"}</span><span className="figure-label">Roles</span></Link>}
+        <Link className="figure" to="/admin/system-health"><span className="figure-value">{health?.services.filter(needsAttention).length ?? "–"}</span><span className="figure-label">Services needing attention</span></Link>
+        {superAdmin && <Link className="figure" to="/admin/ai-providers"><span className="figure-value">{aiProviders ? (activeAi?.display_name ?? "None") : "–"}</span><span className="figure-label">Active AI provider</span></Link>}
       </div>
-
-      {/* Quick stats */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <MetricCard
-          label="Total Users"
-          value={usersPage?.total ?? "--"}
-          icon={<Users size={16} />}
-          to="/admin/users"
-        />
-        <MetricCard
-          label="Roles Defined"
-          value={roles?.length ?? "--"}
-          icon={<ShieldCheck size={16} />}
-          to="/admin/roles"
-        />
-        <MetricCard
-          label="System Health"
-          value={overallHealth}
-          icon={<Activity size={16} />}
-          to="/admin/system-health"
-        />
-        <MetricCard
-          label="Active AI"
-          value={activeAiProvider?.display_name ?? "--"}
-          description={activeAiProvider?.model}
-          icon={<Bot size={16} />}
-          to="/admin/ai-providers"
-        />
-      </div>
-
-      {/* Navigation cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {visibleCards.map((card) => (
-          <Link key={card.href} to={card.href} className="block">
-            <Panel className="group h-full cursor-pointer transition-colors hover:border-[#2DD4BF]/50">
-              <div className="flex h-full flex-col justify-between">
-                <div>
-                  <div className={`inline-flex rounded-md p-2 ${card.bg}`}>
-                    <card.icon className={`h-5 w-5 ${card.color}`} />
-                  </div>
-                  <h3 className="mt-4 text-base font-semibold text-[#E8ECF4]">{card.title}</h3>
-                  <p className="mt-1 text-sm text-[#7A8298]">{card.description}</p>
-                </div>
-                <div className="mt-4 flex items-center gap-1 text-sm font-medium text-[#2DD4BF] opacity-0 transition-opacity group-hover:opacity-100">
-                  Open <ArrowRight className="h-4 w-4" />
-                </div>
-              </div>
-            </Panel>
-          </Link>
-        ))}
+      <div className="split" style={{ marginTop: 20 }}>
+        <ul className="panel panel-flush rows" style={{ alignSelf: "start" }}>
+          {AREAS.filter((area) => superAdmin || !area.superAdminOnly).map(({ href, title, text }) => (
+            <li key={href}>
+              <Link to={href} className="row">
+                <span className="row-main"><h2 className="row-title">{title}</h2><span className="row-meta">{text}</span></span>
+                <ChevronRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="stack"><ApplicationSettings /><DiscoverySettings /></div>
       </div>
     </div>
   );

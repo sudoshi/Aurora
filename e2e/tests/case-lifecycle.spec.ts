@@ -37,8 +37,8 @@ test.describe.serial("Case lifecycle", () => {
       timeout: 10_000,
     });
 
-    // Assert the newly created case title appears in the case list
-    await expect(page.getByText(caseTitle)).toBeVisible({ timeout: 10_000 });
+    // Creating a case opens it.
+    await expect(page.getByRole("heading", { name: caseTitle })).toBeVisible({ timeout: 10_000 });
   });
 
   test("can view case detail and team tab", async ({ page }) => {
@@ -49,8 +49,9 @@ test.describe.serial("Case lifecycle", () => {
       page.getByRole("heading", { name: /cases/i })
     ).toBeVisible();
 
-    // Click on the case we just created (rendered as a CaseCard with onClick navigate)
-    const caseLink = page.getByText(caseTitle);
+    // Click on the case we just created
+    await page.getByLabel("Search cases").fill(caseTitle);
+    const caseLink = page.getByRole("link", { name: caseTitle });
     await expect(caseLink).toBeVisible({ timeout: 10_000 });
     await caseLink.click();
 
@@ -83,7 +84,7 @@ test("record a decision, vote, approve and verify the saved state after reload",
   const response = await created;
   expect(response.status()).toBe(201);
   const decision = (await response.json()).data;
-  const row = page.getByText(proposal, {exact:true}).locator("xpath=ancestor::div[.//button[starts-with(normalize-space(.), 'Agree')]][1]");
+  const row = page.getByRole("article", {name: proposal, exact:true});
   await expect(row).toBeVisible();
   const voted = page.waitForResponse(r => r.url().endsWith("/api/decisions/" + decision.id + "/vote"));
   await row.getByRole("button", {name:/^Agree/}).click();
@@ -94,5 +95,6 @@ test("record a decision, vote, approve and verify the saved state after reload",
   expect((await finalized).ok()).toBe(true);
   await page.reload();
   await expect(page.getByText(proposal, {exact:true})).toBeVisible();
-  await expect(page.getByText(proposal, {exact:true}).locator('xpath=ancestor::div[.//span[normalize-space(.)="approved"]][1]')).toBeVisible();
+  await expect(row.getByText("Approved", {exact:true})).toBeVisible();
+  await expect(row.getByRole("button", {name:/^Agree/})).toHaveCount(0);
 });

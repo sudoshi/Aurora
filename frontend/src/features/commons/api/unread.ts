@@ -6,11 +6,16 @@ import { UNREAD_KEY } from "./keys";
 // API functions
 // ---------------------------------------------------------------------------
 
-async function fetchUnreadCounts(): Promise<Record<string, number>> {
-  const { data } = await apiClient.get<{ data: Record<string, number> }>(
-    "/commons/channels/unread",
-  );
-  return data.data;
+interface UnreadRow {
+  channel_id: number;
+  unread: number;
+}
+
+/** Unread messages per channel id. */
+async function fetchUnreadCounts(): Promise<Record<number, number>> {
+  const { data } = await apiClient.get<{ data: UnreadRow[] | null }>("/commons/channels/unread");
+  const rows = Array.isArray(data.data) ? data.data : [];
+  return Object.fromEntries(rows.map((row) => [row.channel_id, Number(row.unread)]));
 }
 
 // ---------------------------------------------------------------------------

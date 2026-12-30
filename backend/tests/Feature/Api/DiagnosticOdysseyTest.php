@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Clinical\ClinicalPatient;
+use App\Models\ClinicalCase;
 use App\Models\DiagnosticOdyssey;
 use App\Models\User;
 use Database\Seeders\SuperuserSeeder;
@@ -23,6 +24,18 @@ describe('POST /api/patients/{patient}/odysseys', function () {
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.status', 'referral')
             ->assertJsonPath('data.progress_status', 'in_progress');
+    });
+
+    it('accepts only a case about the same patient', function () {
+        $url = "/api/patients/{$this->patient->id}/odysseys";
+        $own = ClinicalCase::factory()->create(['patient_id' => $this->patient->id, 'created_by' => $this->user->id]);
+        $other = ClinicalCase::factory()->create(['patient_id' => ClinicalPatient::factory(), 'created_by' => $this->user->id]);
+        $this->actingAs($this->user, 'sanctum');
+
+        $this->postJson($url, ['title' => 'Linked', 'case_id' => $own->id])->assertStatus(201);
+        $this->postJson($url, ['title' => 'Mislinked', 'case_id' => $other->id])->assertStatus(422);
+        $this->actingAs(User::factory()->create(), 'sanctum')
+            ->postJson($url, ['title' => 'No access', 'case_id' => $own->id])->assertStatus(403);
     });
 
     it('requires a title', function () {

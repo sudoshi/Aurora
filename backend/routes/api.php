@@ -34,6 +34,7 @@ use App\Http\Controllers\Commons\WikiController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DecisionController;
 use App\Http\Controllers\DiagnosticOdysseyController;
+use App\Http\Controllers\DiscussionAttachmentController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FingerprintController;
 use App\Http\Controllers\GenomicAnalysisController;
@@ -50,6 +51,7 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientEventController;
 use App\Http\Controllers\PatientFlagController;
 use App\Http\Controllers\PatientTaskController;
+use App\Http\Controllers\PeopleController;
 use App\Http\Controllers\PhenotypeFeatureController;
 use App\Http\Controllers\RadiogenomicsController;
 use App\Http\Controllers\SearchController;
@@ -57,6 +59,7 @@ use App\Http\Controllers\SessionController;
 use App\Http\Controllers\UserSettingsController;
 use App\Http\Controllers\VariantClassificationController;
 use App\Http\Controllers\VariantReanalysisController;
+use App\Http\Controllers\WorkspaceController;
 use App\Http\Middleware\RequireAssignedAccount;
 use App\Http\Middleware\RequireConnectedMode;
 use App\Http\Middleware\RequireDiscoveryEnabled;
@@ -125,6 +128,10 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
     // Dashboard
     Route::get('/search', [SearchController::class, 'index'])->middleware('audit.phi:search');
     Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->middleware('audit.phi:dashboard');
+    Route::prefix('workspace')->middleware('audit.phi:dashboard')->group(function () {
+        Route::get('/overview', [WorkspaceController::class, 'overview']);
+        Route::get('/patients', [WorkspaceController::class, 'patients']);
+    });
 
     // AI Service Proxy (forwards to FastAPI — rate limited: 30/min)
     Route::prefix('ai')->middleware('throttle:30,1')->middleware('audit.phi:ai')->group(function () {
@@ -258,6 +265,7 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
         Route::get('/uploads', [GenomicsController::class, 'listUploads']);
         Route::post('/uploads', [GenomicsController::class, 'storeUpload']);
         Route::get('/uploads/{id}', [GenomicsController::class, 'showUpload']);
+        Route::get('/uploads/{id}/staged-variants', [GenomicsController::class, 'stagedVariants'])->whereNumber('id');
         Route::delete('/uploads/{id}', [GenomicsController::class, 'destroyUpload']);
         Route::post('/uploads/{id}/match-persons', [GenomicsController::class, 'matchPersons']);
         Route::post('/uploads/{id}/import', [GenomicsController::class, 'importToOmop']);
@@ -291,6 +299,7 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
 
         // ── ACMG variant classification ─────────────────────────────────────
         Route::get('/acmg/criteria', [VariantClassificationController::class, 'catalog']);
+        Route::get('/genomic-variants/{variant}/classifications', [VariantClassificationController::class, 'index']);
         Route::post('/genomic-variants/{variant}/classifications', [VariantClassificationController::class, 'store']);
         Route::get('/classifications/{classification}', [VariantClassificationController::class, 'show']);
         Route::post('/classifications/{classification}/criteria', [VariantClassificationController::class, 'addCriterion']);
@@ -318,6 +327,9 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
         Route::put('/patients/{id}/outcome/assess', [FingerprintController::class, 'assessOutcome'])->middleware('permission:fingerprint.assess');
     });
 
+    // ── People ────────────────────────────────────────────────────────────
+    Route::get('/people', [PeopleController::class, 'index'])->middleware('throttle:60,1');
+
     // ── Case Templates ────────────────────────────────────────────────────
     Route::get('/case-templates', [CaseTemplateController::class, 'index']);
     Route::get('/case-templates/{slug}', [CaseTemplateController::class, 'show']);
@@ -330,6 +342,7 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
     Route::middleware('audit.phi:cases')->group(function () {
         Route::apiResource('cases', CaseController::class);
         Route::post('cases/{case}/transition', [CaseController::class, 'transition'])->whereNumber('case');
+        Route::post('cases/{case}/restore', [CaseController::class, 'restore'])->whereNumber('case');
         Route::get('cases/{case}/team/candidates', [CaseController::class, 'teamCandidates'])->whereNumber('case');
         Route::post('cases/{case}/team', [CaseController::class, 'addTeamMember']);
         Route::delete('cases/{case}/team/{user}', [CaseController::class, 'removeTeamMember']);
@@ -337,10 +350,13 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
         // Case sub-resources
         Route::get('cases/{case}/discussions', [CaseDiscussionController::class, 'index']);
         Route::post('cases/{case}/discussions', [CaseDiscussionController::class, 'store']);
+        Route::post('discussions/{discussion}/attachments', [DiscussionAttachmentController::class, 'store'])->whereNumber('discussion')->middleware('throttle:20,1');
+        Route::get('discussion-attachments/{attachment}/download', [DiscussionAttachmentController::class, 'download'])->whereNumber('attachment');
         Route::get('cases/{case}/annotations', [CaseAnnotationController::class, 'index']);
         Route::post('cases/{case}/annotations', [CaseAnnotationController::class, 'store']);
         Route::get('cases/{case}/documents', [CaseDocumentController::class, 'index']);
         Route::post('cases/{case}/documents', [CaseDocumentController::class, 'store'])->middleware('throttle:10,1');
+        Route::get('documents/{document}/download', [CaseDocumentController::class, 'download'])->whereNumber('document');
         Route::delete('documents/{document}', [CaseDocumentController::class, 'destroy']);
     });
 
@@ -386,6 +402,7 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
         Route::get('channels/{slug}', [ChannelController::class, 'show']);
         Route::patch('channels/{slug}', [ChannelController::class, 'update']);
         Route::post('channels/{slug}/archive', [ChannelController::class, 'archive']);
+        Route::post('channels/{slug}/restore', [ChannelController::class, 'restore']);
 
         // Messages
         Route::get('channels/{slug}/messages', [MessageController::class, 'index']);
@@ -466,6 +483,7 @@ Route::middleware(['auth:sanctum', RequireAssignedAccount::class, 'throttle:api'
         Route::get('/users/roles', [AdminUserController::class, 'roles']);
         Route::get('/users/{user}', [AdminUserController::class, 'show']);
         Route::put('/users/{user}', [AdminUserController::class, 'update']);
+        Route::put('/users/{user}/active', [AdminUserController::class, 'setActive']);
         Route::delete('/users/{user}', [AdminUserController::class, 'destroy']);
         Route::put('/users/{user}/roles', [AdminUserController::class, 'syncRoles']);
         Route::get('/users/{user}/audit', [UserAuditController::class, 'forUser']);

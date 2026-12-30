@@ -186,19 +186,18 @@ describe("Patient event pagination, server CSV export, and patient switching", (
 
     expect(await screen.findByRole("heading", { level: 1, name: "Ada Lovelace" })).toBeInTheDocument();
     expect(seenProfileEventLimit).toBe("300");
-    expect(screen.getByText("Clinical Events (2 of 4 loaded)")).toBeInTheDocument();
 
-    // Switch to List view -> partial status notice + domain count (2/4)
-    await user.click(screen.getByRole("button", { name: /^list$/i }));
+    // Open All records view -> partial status notice + domain count (2/4)
+    await user.click(screen.getByRole("button", { name: "All records" }));
     expect(screen.getByRole("status")).toHaveTextContent(/partial history loaded/i);
-    expect(screen.getByRole("button", { name: /measurements \(2\/4\)/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Labs and vitals (2/4)" })).toBeInTheDocument();
 
     // Verify accessibility of partial status & controls
     const axeResults = await axe(container);
     expect(axeResults.violations.filter((v) => v.impact === "critical" || v.impact === "serious")).toEqual([]);
 
     // Server CSV export downloads complete selected CSV even while partial
-    await user.click(screen.getByRole("button", { name: /measurements \(2\/4\)/i }));
+    await user.click(screen.getByRole("button", { name: "Labs and vitals (2/4)" }));
     await user.click(screen.getByRole("button", { name: /export csv/i }));
     await waitFor(() => expect(csvRequests).toEqual(["measurement"]));
     expect(createObjectUrlSpy).toHaveBeenCalledTimes(1);
@@ -211,13 +210,13 @@ describe("Patient event pagination, server CSV export, and patient switching", (
     await user.click(screen.getByRole("button", { name: /retry measurements/i }));
     expect(await screen.findByText("Hemoglobin Older B")).toBeInTheDocument();
     expect(screen.getAllByText("Hemoglobin Boundary")).toHaveLength(1);
-    expect(screen.getByText("Clinical Events (4)")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Labs and vitals (4)" })).toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
 
     // Switch patient -> extra loaded events from Patient 88 must reset cleanly
     await user.click(screen.getByRole("button", { name: /switch to patient 89/i }));
     expect(await screen.findByRole("heading", { level: 1, name: "Katherine Johnson" })).toBeInTheDocument();
-    expect(screen.getByText("Clinical Events (1)")).toBeInTheDocument();
+    expect(await screen.findByRole("navigation", { name: "Record views" })).toBeInTheDocument();
     expect(screen.queryByText("Hemoglobin Older B")).not.toBeInTheDocument();
   });
 
@@ -295,15 +294,12 @@ describe("Patient event pagination, server CSV export, and patient switching", (
 
     renderWithProviders(<CaseOverviewTab clinicalCase={mockCase} onEdit={() => {}} />);
 
-    expect(await screen.findByText("Clinical Events (2 of 15 loaded)")).toBeInTheDocument();
+    expect(await screen.findByText(/partial history loaded for summary/i)).toBeInTheDocument();
     expect(overviewEventLimit).toBe("300");
-    // Briefing tab must warn about partial conditions so Active Problems is never silently partial
-    expect(screen.getByRole("status")).toHaveTextContent(/partial history loaded for briefing/i);
-
     // Switch to List -> click Export CSV -> server 500 must show alert and NOT fall back to truncated client CSV
-    await user.click(screen.getByRole("button", { name: /^list$/i }));
+    await user.click(screen.getByRole("button", { name: "All records" }));
     await user.click(screen.getByRole("button", { name: /export csv/i }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(/unable to export complete csv/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/complete csv could not be exported/i);
     expect(createObjectUrlSpy).not.toHaveBeenCalled();
   });
 });

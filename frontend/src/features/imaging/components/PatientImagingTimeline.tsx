@@ -1,184 +1,72 @@
 import { useState } from "react";
-import {
-  Search, Users, ChevronRight, Loader2, ScanLine,
-} from "lucide-react";
-import {
-  usePatientsWithImaging,
-  usePatientTimeline,
-} from "../hooks/useImaging";
-import PatientTimeline from "./PatientTimeline";
+import { Link, useSearchParams } from "react-router-dom";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { ageAt } from "@/lib/dates";
+import { usePatientsWithImaging } from "../hooks/useImaging";
+import { usePatientNames } from "../hooks/usePatientNames";
+import { plural } from "../lib/labels";
+import { PatientImagingHistory } from "./PatientImagingHistory";
 
+const MINIMUMS = [1, 2, 3, 5, 10];
+
+/** Chooses a patient with imaging, then shows the whole history. */
 export default function PatientImagingTimeline() {
-  const [personIdInput, setPersonIdInput] = useState("");
-  const [selectedPersonId, setSelectedPersonId] = useState<number>(0);
-  const [minStudies, setMinStudies] = useState(2);
-
-  const { data: patients, isLoading: patientsLoading } = usePatientsWithImaging({
-    min_studies: minStudies,
-    per_page: 20,
-  });
-
-  const {
-    data: timeline,
-    isLoading: timelineLoading,
-    error: timelineError,
-  } = usePatientTimeline(selectedPersonId);
-
-  const handleSearch = () => {
-    const pid = parseInt(personIdInput);
-    if (pid > 0) setSelectedPersonId(pid);
+  const [params, setParams] = useSearchParams();
+  const [least, setLeast] = useState(2);
+  const [page, setPage] = useState(1);
+  const patient = Number(params.get("patient")) || null;
+  const nameOf = usePatientNames();
+  const list = usePatientsWithImaging({ min_studies: least, per_page: 25, page });
+  const choose = (id: number | null) => {
+    const next = new URLSearchParams(params);
+    if (id) next.set("patient", String(id)); else next.delete("patient");
+    setParams(next);
   };
 
-  const handleSelectPatient = (personId: number) => {
-    setSelectedPersonId(personId);
-    setPersonIdInput(String(personId));
-  };
-
-  return (
-    <div className="space-y-6">
-      {/* Search bar */}
-      <div className="flex items-end gap-4 flex-wrap">
-        <div className="flex-1 min-w-[200px]">
-          <label className="block text-xs text-[#7A8298] mb-1.5">Patient Person ID</label>
-          <div className="flex gap-2">
-            <input
-              className="flex-1 rounded-lg bg-[#10102A] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors font-mono"
-              placeholder="Enter OMOP person_id..."
-              value={personIdInput}
-              onChange={(e) => setPersonIdInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-            />
-            <button
-              type="button"
-              onClick={handleSearch}
-              disabled={!personIdInput}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2DD4BF] px-4 py-2 text-sm font-medium text-[#0A0A18] hover:bg-[#26B8A5] disabled:opacity-50 transition-colors"
-            >
-              <Search size={14} />
-              View Timeline
-            </button>
-          </div>
+  if (patient) {
+    return (
+      <div className="stack">
+        <div className="section-head" style={{ marginBottom: 0 }}>
+          <h2 className="section-title">{nameOf(patient)}</h2>
+          <Link className="link" to={`/profiles/${patient}`} style={{ marginLeft: 0 }}>Open the record</Link>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => choose(null)}>Choose another patient</button>
         </div>
-
+        <PatientImagingHistory key={patient} personId={patient} />
       </div>
-
-      {/* Timeline view (when a patient is selected) */}
-      {selectedPersonId > 0 && (
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 border-b border-[#1C1C48] pb-3">
-            <Users size={14} className="text-[#A78BFA]" />
-            <h3 className="text-sm font-semibold text-[#E8ECF4]">
-              Patient Timeline -- Person {selectedPersonId}
-            </h3>
-            <button
-              type="button"
-              onClick={() => setSelectedPersonId(0)}
-              className="ml-auto text-xs text-[var(--text-muted)] hover:text-[#7A8298] transition-colors"
-            >
-              Back to patient list
-            </button>
+    );
+  }
+  return (
+    <div className="stack" style={{ gap: 12 }}>
+      <div className="toolbar">
+        <select className="form-input form-select" aria-label="Fewest studies" value={least} onChange={(e) => { setLeast(Number(e.target.value)); setPage(1); }}>
+          {MINIMUMS.map((n) => <option key={n} value={n}>{n === 1 ? "Any number of studies" : `${n} or more studies`}</option>)}
+        </select>
+        <span className="toolbar-end" role="status">{list.data ? plural(list.data.total, "patient") : ""}</span>
+      </div>
+      {list.isLoading && <div role="status" className="skeleton skeleton-card" aria-label="Loading patients" />}
+      {list.isError && <QueryErrorState message="Unable to load patients with imaging." onRetry={() => list.refetch()} isRetrying={list.isFetching} />}
+      {list.data?.data.length === 0 && <div className="empty-state"><h2 className="empty-title">No patient matches</h2><p className="empty-message">Lower the number of studies.</p></div>}
+      {list.data && list.data.data.length > 0 && (
+        <div className="panel panel-flush">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Patients with imaging">
+            <table className="data-table">
+              <thead><tr><th scope="col">Patient</th><th scope="col">Age</th><th scope="col" className="right">Studies</th></tr></thead>
+              <tbody>
+                {list.data.data.map((p) => (
+                  <tr key={p.person_id}>
+                    <td><button type="button" className="link" onClick={() => choose(p.person_id)}>{p.last_name ? `${p.last_name}, ${p.first_name}` : nameOf(p.person_id)}</button></td>
+                    <td className="num">{ageAt(p.date_of_birth) ?? "Not recorded"}</td>
+                    <td className="num right">{p.study_count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          {timeline && (
-            <PatientTimeline
-              data={timeline}
-              isLoading={timelineLoading}
-              error={timelineError as Error | null}
-            />
-          )}
-          {timelineLoading && (
-            <div className="flex items-center justify-center py-16">
-              <Loader2 size={24} className="animate-spin text-[#2DD4BF]" />
-            </div>
-          )}
-          {timelineError && !timeline && (
-            <div className="rounded-lg border border-[#F0607A]/30 bg-[#F0607A]/10 p-6 text-center text-sm text-[#F0607A]">
-              Failed to load timeline: {(timelineError as Error).message}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Patients with imaging list (when no patient selected) */}
-      {selectedPersonId === 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <h3 className="text-sm font-semibold text-[#E8ECF4] flex items-center gap-2">
-              <Users size={14} className="text-[#A78BFA]" />
-              Patients with Longitudinal Imaging
-            </h3>
-            <div className="flex items-center gap-2 ml-auto">
-              <label className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">Min studies</label>
-              <select
-                className="rounded-lg bg-[#10102A] border border-[#1C1C48] px-2 py-1 text-xs text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-                value={minStudies}
-                onChange={(e) => setMinStudies(parseInt(e.target.value))}
-              >
-                <option value="1">1+</option>
-                <option value="2">2+</option>
-                <option value="3">3+</option>
-                <option value="5">5+</option>
-              </select>
-            </div>
-          </div>
-
-          {patientsLoading && (
-            <div className="flex items-center gap-2 py-8 justify-center text-[var(--text-muted)]">
-              <Loader2 size={16} className="animate-spin text-[#2DD4BF]" />
-              <span className="text-sm">Loading patients...</span>
-            </div>
-          )}
-
-          {!patientsLoading && (!patients?.data || patients.data.length === 0) && (
-            <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-10 text-center text-sm text-[var(--text-muted)]">
-              No patients with linked imaging studies found.
-            </div>
-          )}
-
-          {patients && patients.data && patients.data.length > 0 && (
-            <div className="rounded-lg border border-[#1C1C48] bg-[#10102A]">
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-[#1C1C48]">
-                      {["Person ID", "Studies", "Modalities", "First Study", "Last Study", ""].map(h => (
-                        <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#16163A]">
-                    {patients.data.map((p) => (
-                      <tr key={p.person_id} className="hover:bg-[#16163A] transition-colors cursor-pointer" onClick={() => handleSelectPatient(p.person_id)}>
-                        <td className="px-4 py-3 text-[#E8ECF4] text-xs font-mono font-semibold">{p.person_id}</td>
-                        <td className="px-4 py-3">
-                          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold bg-[#60A5FA]/15 text-[#60A5FA]">
-                            <ScanLine size={10} />
-                            {p.study_count}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-[#7A8298] text-xs">
-                          {(Array.isArray(p.modalities) ? p.modalities : []).filter(Boolean).join(", ") || "--"}
-                        </td>
-                        <td className="px-4 py-3 text-[#B4BAC8] text-xs">{p.first_study_date ?? "--"}</td>
-                        <td className="px-4 py-3 text-[#B4BAC8] text-xs">{p.last_study_date ?? "--"}</td>
-                        <td className="px-4 py-3">
-                          <button
-                            type="button"
-                            className="inline-flex items-center gap-1 text-xs text-[#2DD4BF] hover:text-[#26B8A5] transition-colors"
-                          >
-                            Timeline <ChevronRight size={12} />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="px-4 py-2.5 text-xs text-[var(--text-muted)] border-t border-[#1C1C48]">
-                {patients.total} patients · page {patients.current_page} of {patients.last_page}
-              </div>
+          {list.data.last_page > 1 && (
+            <div className="pagination">
+              <button type="button" className="btn btn-secondary btn-sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+              <span>Page {list.data.current_page} of {list.data.last_page}</span>
+              <button type="button" className="btn btn-secondary btn-sm" disabled={page >= list.data.last_page} onClick={() => setPage(page + 1)}>Next</button>
             </div>
           )}
         </div>

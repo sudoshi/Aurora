@@ -2,7 +2,7 @@ import { type HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const RUO_TEXT =
-  "Research Use Only — not validated for primary clinical decision-making.";
+  "Research Use Only: not validated for primary clinical decision-making.";
 
 export interface ResearchUseOnlyNoticeProps
   extends HTMLAttributes<HTMLDivElement> {
@@ -30,9 +30,9 @@ export function ResearchUseOnlyNotice({
       role="note"
       aria-label="Research Use Only disclaimer"
       className={cn(
-        "select-none text-[11px] leading-tight text-muted-foreground",
+        "select-none text-xs leading-tight text-[var(--text-muted)]",
         variant === "footer"
-          ? "w-full border-t border-border/40 bg-background/60 px-4 py-1.5 text-center"
+          ? "w-full shrink-0 border-t border-[var(--border-default)] px-4 py-1 text-center"
           : "fixed bottom-3 left-3 z-50 rounded-full border border-border/40 bg-background/80 px-3 py-1 backdrop-blur",
         className,
       )}

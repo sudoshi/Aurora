@@ -1,82 +1,76 @@
-import { ArrowLeft, Pencil } from "lucide-react";
-import type { NavigateFunction } from "react-router-dom";
-import type { ClinicalCase } from "../../types/case";
+import { useCallback, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Modal } from "@/components/ui/Modal";
+import { StateBadge } from "@/components/ui/StateBadge";
+import { apiErrorMessage } from "@/lib/api-error";
+import { useAuthStore } from "@/stores/authStore";
+import { useDeleteCase, useUpdateCase } from "../../hooks/useCases";
+import { labelOf, OPEN_STATUSES, SPECIALTIES } from "../../options";
+import type { CaseStatus, ClinicalCase } from "../../types/case";
 
-interface CaseHeaderProps {
-  clinicalCase: ClinicalCase;
-  statusColors: { bg: string; text: string };
-  specialtyColor: string;
-  urgencyColor: string;
-  navigate: NavigateFunction;
-  onEdit: () => void;
+function ConfirmClose({ clinicalCase, action, onClose }: { clinicalCase: ClinicalCase; action: "close" | "archive"; onClose: () => void }) {
+  const navigate = useNavigate();
+  const update = useUpdateCase();
+  const archive = useDeleteCase();
+  const pending = update.isPending || archive.isPending;
+  const error = update.error ?? archive.error;
+  const run = () => {
+    if (action === "archive") archive.mutate(clinicalCase.id, { onSuccess: () => navigate("/cases") });
+    else update.mutate({ id: clinicalCase.id, data: { status: "closed" } }, { onSuccess: onClose });
+  };
+  return (
+    <Modal open onClose={onClose} title={action === "archive" ? "Archive case" : "Close case"} size="sm" footer={(
+      <>
+        <button type="button" className="btn btn-ghost" onClick={onClose}>Keep it open</button>
+        <button type="button" className={action === "archive" ? "btn btn-danger" : "btn btn-primary"} disabled={pending} onClick={run}>{action === "archive" ? "Archive case" : "Close case"}</button>
+      </>
+    )}>
+      <p>{action === "archive"
+        ? "An archived case leaves every list and cannot be opened until you restore it. To restore it, choose Archived in the status filter on Cases. The patient record is not affected."
+        : "Closing locks the board inputs and stage. Decisions and discussion stay readable, and you can reopen the case."}</p>
+      {error && <p className="form-error" role="alert">{apiErrorMessage(error, "Unable to change the case. Please try again.")}</p>}
+    </Modal>
+  );
 }
 
-export function CaseHeader({
-  clinicalCase,
-  statusColors,
-  specialtyColor,
-  urgencyColor,
-  navigate,
-  onEdit,
-}: CaseHeaderProps) {
+export function CaseHeader({ clinicalCase, onEdit }: { clinicalCase: ClinicalCase; onEdit: () => void }) {
+  const [confirm, setConfirm] = useState<"close" | "archive" | null>(null);
+  const update = useUpdateCase();
+  const userId = useAuthStore((s) => s.user?.id);
+  const isAdmin = useAuthStore((s) => s.isAdmin());
+  const owns = isAdmin || clinicalCase.created_by === userId;
+  const ended = clinicalCase.status === "closed" || clinicalCase.status === "archived";
+  const editable = clinicalCase.can_update === true && !ended;
+  const patient = clinicalCase.patient;
+  const closeConfirm = useCallback(() => setConfirm(null), []);
+  const setStatus = (status: CaseStatus) => {
+    if (status === "closed") setConfirm("close");
+    else update.mutate({ id: clinicalCase.id, data: { status } });
+  };
+
   return (
-    <div>
-      <button
-        type="button"
-        onClick={() => navigate("/cases")}
-        className="mb-4 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] transition-colors hover:text-[#7A8298]"
-      >
-        <ArrowLeft size={12} />
-        Back to Cases
-      </button>
-
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#E8ECF4]">
-            {clinicalCase.title}
-          </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium capitalize"
-              style={{ backgroundColor: statusColors.bg, color: statusColors.text }}
-            >
-              {clinicalCase.status.replace(/_/g, " ")}
-            </span>
-            <span
-              className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
-              style={{ backgroundColor: `${specialtyColor}15`, color: specialtyColor }}
-            >
-              {clinicalCase.specialty.replace(/_/g, " ")}
-            </span>
-            <span
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
-              style={{ backgroundColor: `${urgencyColor}15`, color: urgencyColor }}
-            >
-              <span
-                className="inline-block h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: urgencyColor }}
-              />
-              {clinicalCase.urgency}
-            </span>
-            {clinicalCase.state && (
-              <span className="inline-flex items-center rounded-full border border-[#60A5FA]/30 bg-[#60A5FA]/10 px-2 py-0.5 text-[10px] font-medium capitalize text-[#60A5FA]">
-                {clinicalCase.state.replace(/_/g, " ")}
-              </span>
-            )}
-          </div>
+    <header className="page-header" style={{ marginBottom: 0 }}>
+      <div>
+        <h1 className="page-title">{clinicalCase.title}</h1>
+        <div className="meta-line" style={{ marginTop: 7 }}>
+          {patient && <Link className="link" to={`/profiles/${patient.id}`}>{[patient.first_name, patient.last_name].filter(Boolean).join(" ") || patient.mrn}</Link>}
+          <span>{labelOf(SPECIALTIES, clinicalCase.specialty)}</span>
+          {!editable && <StateBadge value={clinicalCase.status} />}
+          {clinicalCase.urgency !== "routine" && <StateBadge value={clinicalCase.urgency} />}
         </div>
-
-        {clinicalCase.can_update !== false && (
-          <button
-            type="button"
-            onClick={onEdit}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#222256] bg-[#10102A] px-3 py-2 text-sm text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8]"
-          >
-            <Pencil size={14} />
-            Edit
-          </button>
-        )}
+        {update.isError && <p className="form-error" role="alert">{apiErrorMessage(update.error, "Unable to change the status. Please try again.")}</p>}
       </div>
-    </div>
+      <div className="page-actions">
+        {editable && (
+          <select className="form-input form-select select-quiet" aria-label="Case status" value={clinicalCase.status} disabled={update.isPending} onChange={(e) => setStatus(e.target.value as CaseStatus)}>
+            {OPEN_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+          </select>
+        )}
+        {editable && <button type="button" className="btn btn-secondary" onClick={onEdit}>Edit case</button>}
+        {clinicalCase.status === "closed" && owns && <button type="button" className="btn btn-secondary" disabled={update.isPending} onClick={() => setStatus("active")}>Reopen case</button>}
+        {owns && <button type="button" className="btn btn-ghost" onClick={() => setConfirm("archive")}>Archive</button>}
+      </div>
+      {confirm && <ConfirmClose clinicalCase={clinicalCase} action={confirm} onClose={closeConfirm} />}
+    </header>
   );
 }

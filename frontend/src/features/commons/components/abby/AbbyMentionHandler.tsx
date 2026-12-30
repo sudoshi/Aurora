@@ -1,139 +1,52 @@
-import { useCallback, useEffect, useState } from "react";
-import AbbyTypingIndicator from "./AbbyTypingIndicator";
-import AbbyResponseCard from "./AbbyResponseCard";
-import { useAbbyQuery, useAbbyMention } from "../../hooks/useAbby";
-import { submitFeedback } from "../../services/abbyService";
-import type { AbbyMentionHandlerProps, AbbyFeedbackRequest } from "../../types/abby";
+import { useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { X } from "lucide-react";
+import { AbbyReply } from "@/components/layout/abby/AbbyReply";
+import { queryAbby } from "../../services/abbyService";
 
-export default function AbbyMentionHandler({
-  channelId,
-  channelName,
-  parentMessageId,
-  onQueryStart,
-  onQueryComplete,
-  onQueryError,
-}: AbbyMentionHandlerProps) {
-  const { response, pipelineState, isLoading, error, sendQuery } =
-    useAbbyQuery();
-  const { extractQuery, containsMention } = useAbbyMention();
-  const [pendingText, setPendingText] = useState<string | null>(null);
+const EVENT = "commons:message-sent";
 
-  const handleMessageWithMention = useCallback(
-    (messageText: string, userName: string) => {
-      const query = extractQuery(messageText);
-      if (!query) return;
+function questionIn(text: string): string | null {
+  return /@abby\s+([\s\S]+)/i.exec(text)?.[1].trim() || null;
+}
 
-      setPendingText(query);
-      onQueryStart?.();
-
-      sendQuery({
-        query,
-        channel_id: channelId,
-        channel_name: channelName,
-        user_name: userName,
-        parent_message_id: parentMessageId,
-      });
-    },
-    [channelId, channelName, parentMessageId, extractQuery, sendQuery, onQueryStart]
-  );
+/** Answers a channel message that says "@Abby …". The answer is shown to its author and is not posted. */
+export default function AbbyMentionHandler({ channelId, channelName }: { channelId: string; channelName: string }) {
+  const ask = useMutation({
+    mutationFn: (query: string) => queryAbby({ query, channel_id: channelId, channel_name: channelName, user_name: "" }),
+  });
+  const { mutate, reset } = ask;
 
   useEffect(() => {
-    if (response) {
-      onQueryComplete?.(response);
-    }
-  }, [response, onQueryComplete]);
-
-  useEffect(() => {
-    if (error) {
-      onQueryError?.(error);
-    }
-  }, [error, onQueryError]);
-
-  const handleFeedback = useCallback(async (feedback: AbbyFeedbackRequest) => {
-    await submitFeedback(feedback);
-  }, []);
-
-  // Listen for message-sent custom events
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ text: string; userName: string }>).detail;
-      if (containsMention(detail.text)) {
-        handleMessageWithMention(detail.text, detail.userName);
-      }
+    reset();
+    const onSent = (event: Event) => {
+      const query = questionIn((event as CustomEvent<string>).detail);
+      if (query) mutate(query);
     };
+    window.addEventListener(EVENT, onSent);
+    return () => window.removeEventListener(EVENT, onSent);
+  }, [mutate, reset, channelId]);
 
-    window.addEventListener("commons:message-sent", handler);
-    return () => {
-      window.removeEventListener("commons:message-sent", handler);
-    };
-  }, [containsMention, handleMessageWithMention]);
+  if (ask.isIdle) return null;
+  const retry = () => ask.variables && mutate(ask.variables);
 
   return (
-    <>
-      {isLoading && <AbbyTypingIndicator pipelineState={pipelineState} />}
-
-      {response && !isLoading && (
-        <AbbyResponseCard
-          message={{
-            id: response.message_id ?? crypto.randomUUID(),
-            channel_id: channelId,
-            user_id: "abby-system-user",
-            body: response.content,
-            object_references: response.object_references,
-            created_at: new Date().toISOString(),
-            metadata: {
-              is_ai_generated: true,
-              model: "MedGemma1.5:4b",
-              sources: response.sources,
-              confidence_score: response.confidence_score,
-              collections_searched: response.collections_searched,
-              retrieval_time_ms: response.retrieval_time_ms,
-              generation_time_ms: response.generation_time_ms,
-            },
-          }}
-          sources={response.sources}
-          objectReferences={response.object_references}
-          onFeedback={
-            response.ai_status === "degraded" || !response.message_id
-              ? undefined
-              : handleFeedback
-          }
-        />
+    <section className="panel" aria-label="Answer from Abby" style={{ maxHeight: "42vh", overflowY: "auto" }}>
+      <div className="section-head">
+        <h3 className="section-title">Abby</h3>
+        <span className="section-note">Only you can see this answer.</span>
+        <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Dismiss answer" onClick={reset}><X size={16} aria-hidden="true" /></button>
+      </div>
+      {ask.isPending && <p role="status" className="section-note">Abby is thinking</p>}
+      {ask.isError && <AbbyReply aiStatus="unavailable" content="Your question did not reach the assistant. Your message was posted." onRetry={retry} />}
+      {ask.isSuccess && (
+        <AbbyReply messageId={ask.data.message_id} content={ask.data.content} aiStatus={ask.data.ai_status} evidenceGrade={ask.data.evidence_grade} disclaimer={ask.data.disclaimer} onRetry={ask.data.ai_status === "degraded" ? retry : undefined} />
       )}
-
-      {error && !isLoading && (
-        <div className="flex gap-2.5 px-4 py-3">
-          <div className="ml-10 px-3 py-2 bg-red-500/10 rounded-lg">
-            <p className="text-[12px] text-red-400">
-              Abby couldn't process your question: {error.message}
-            </p>
-            <button
-              className="mt-1.5 text-[11px] text-red-400 underline cursor-pointer hover:text-red-300"
-              onClick={() => {
-                if (pendingText) {
-                  sendQuery({
-                    query: pendingText,
-                    channel_id: channelId,
-                    channel_name: channelName,
-                    user_name: "Unknown",
-                  });
-                }
-              }}
-            >
-              Try again
-            </button>
-          </div>
-        </div>
-      )}
-    </>
+    </section>
   );
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export function dispatchAbbyMentionEvent(text: string, userName: string) {
-  window.dispatchEvent(
-    new CustomEvent("commons:message-sent", {
-      detail: { text, userName },
-    })
-  );
+export function dispatchAbbyMentionEvent(text: string): void {
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: text }));
 }

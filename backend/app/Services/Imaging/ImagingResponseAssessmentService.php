@@ -13,13 +13,14 @@ use Illuminate\Support\Str;
  * RECIST response assessment: stored listings, manual creation, computed
  * assessments, previews, and the shared baseline-vs-current categorisation.
  * A comparison the recorded measurements cannot support is NE, without numbers.
- * Keep the rules in step with ai/app/services/response_assessment.py.
+ * ai/app/services/response_assessment.py has the same pairing rules, but sees two
+ * studies only, so it cannot know the nadir.
  * Returns arrays/collections/result tuples; the controller owns validation
  * and HTTP envelopes.
  */
 class ImagingResponseAssessmentService
 {
-    private const VERSION = 'paired-targets-v2';
+    private const VERSION = 'paired-targets-nadir-v3';
 
     /** Lengths are compared as whole millionths of a mm, the precision stored. */
     private const UNITS_PER_MM = 1_000_000;
@@ -47,9 +48,10 @@ class ImagingResponseAssessmentService
         if ($stored->isEmpty()) {
             return null;
         }
+        $studies = $this->studiesInOrder($personId)->get();
 
         return $stored
-            ->map(function (ImagingResponseAssessment $assessment) {
+            ->map(function (ImagingResponseAssessment $assessment) use ($studies) {
                 $row = $this->formatter->formatResponseAssessment($assessment);
                 if ($row['source_type'] !== 'computed') {
                     return $row;
@@ -60,8 +62,8 @@ class ImagingResponseAssessmentService
                 if ($current) {
                     // A correction or deletion can invalidate an earlier comparison.
                     // Never change a stored record in a read request.
-                    $now = $this->compare($assessment->baselineStudy, $assessment->currentStudy, $row['criteria_type']);
-                    foreach (['response_category', 'baseline_value', 'current_value', 'percent_change_from_baseline'] as $key) {
+                    $now = $this->compare($assessment->baselineStudy, $assessment->currentStudy, $row['criteria_type'], $studies);
+                    foreach (['response_category', 'baseline_value', 'nadir_value', 'current_value', 'percent_change_from_baseline'] as $key) {
                         if ($row[$key] !== $now[$key]) {
                             $current = false;
                             break;
@@ -120,6 +122,8 @@ class ImagingResponseAssessmentService
             return ['ok' => false, 'status' => 404, 'message' => 'Current study not found for this patient'];
         }
 
+        $studies = $this->studiesInOrder($personId)->get();
+
         // A requested baseline is never swapped for another study
         if (isset($validated['baseline_study_id'])) {
             $baselineStudy = ImagingStudy::where('id', $validated['baseline_study_id'])
@@ -131,7 +135,7 @@ class ImagingResponseAssessmentService
                 return ['ok' => false, 'status' => 404, 'message' => 'Baseline study not found for this patient'];
             }
         } else {
-            $baselineStudy = $this->studiesInOrder($personId)->first();
+            $baselineStudy = $this->baselineOf($studies);
         }
 
         if (! $baselineStudy || $baselineStudy->id === $currentStudy->id) {
@@ -139,15 +143,23 @@ class ImagingResponseAssessmentService
         }
 
         $criteriaType = $this->criteriaType($validated);
-        $result = $this->compare($baselineStudy, $currentStudy, $criteriaType);
+        $result = $this->compare($baselineStudy, $currentStudy, $criteriaType, $studies);
 
-        $assessment = ImagingResponseAssessment::updateOrCreate([
+        $comparison = [
             'patient_id' => $personId,
             'criteria_type' => $criteriaType,
             'baseline_study_id' => $baselineStudy->id,
             'current_study_id' => $currentStudy->id,
             'source_type' => 'computed',
-        ], [
+        ];
+        // Running the same comparison again must not undo a clinician's confirmation.
+        $confirmed = ImagingResponseAssessment::where($comparison)->where('is_confirmed', true)
+            ->where('calculation_version', self::VERSION)->first();
+        if ($confirmed && $this->sameResult($this->formatter->formatResponseAssessment($confirmed), $result)) {
+            return ['ok' => true, 'data' => $this->formatter->formatResponseAssessment($confirmed->load(['baselineStudy', 'currentStudy']))];
+        }
+
+        $assessment = ImagingResponseAssessment::updateOrCreate($comparison, [
             'assessment_date' => now()->toDateString(),
             'body_site' => $currentStudy->body_part,
             ...$result,
@@ -173,7 +185,8 @@ class ImagingResponseAssessmentService
             return ['ok' => false, 'status' => 404, 'message' => 'Current study not found for this patient'];
         }
 
-        $baselineStudy = $this->studiesInOrder($personId)->first();
+        $studies = $this->studiesInOrder($personId)->get();
+        $baselineStudy = $this->baselineOf($studies);
 
         if (! $baselineStudy || $baselineStudy->id === $currentStudy->id) {
             return ['ok' => true, 'data' => [
@@ -184,7 +197,7 @@ class ImagingResponseAssessmentService
 
         return ['ok' => true, 'data' => [
             'criteria_type' => $criteriaType,
-            ...$this->compare($baselineStudy, $currentStudy, $criteriaType),
+            ...$this->compare($baselineStudy, $currentStudy, $criteriaType, $studies),
         ]];
     }
 
@@ -202,19 +215,40 @@ class ImagingResponseAssessmentService
         }
 
         $assessments = [];
-        $baseline = $studies->first();
+        $baseline = $this->baselineOf($studies);
 
-        foreach ($studies->skip(1) as $current) {
+        foreach ($studies->skipUntil(fn (ImagingStudy $study) => $study->id === $baseline->id)->skip(1) as $current) {
             $assessments[] = $this->computedResponsePayload(
                 $patientId,
                 $baseline,
                 $current,
                 'recist',
-                $this->compare($baseline, $current, 'recist')
+                $this->compare($baseline, $current, 'recist', $studies)
             );
         }
 
         return ['ok' => true, 'message' => 'Response assessments retrieved', 'data' => $assessments];
+    }
+
+    /** The first study with target lesions. An earlier scan without them has nothing to compare. */
+    private function baselineOf(Collection $studies): ?ImagingStudy
+    {
+        return $studies->first(fn (ImagingStudy $study) => $this->targets($study)->isNotEmpty()) ?? $studies->first();
+    }
+
+    /**
+     * @param  array<string, mixed>  $stored
+     * @param  array<string, mixed>  $result
+     */
+    private function sameResult(array $stored, array $result): bool
+    {
+        foreach (['response_category', 'baseline_value', 'nadir_value', 'current_value'] as $key) {
+            if ($stored[$key] !== $result[$key]) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** Undated studies come last, and studies on one day keep a fixed order. */
@@ -234,11 +268,13 @@ class ImagingResponseAssessmentService
     }
 
     /**
-     * Compare two studies, or say why they cannot be compared.
+     * Compare two studies, or say why they cannot be compared. The studies between
+     * them supply the nadir, the smallest sum so far, which progression is measured from.
      *
+     * @param  Collection<int, ImagingStudy>  $studies  every study of the patient
      * @return array<string, float|string|null>
      */
-    private function compare(ImagingStudy $baseline, ImagingStudy $current, string $criteriaType): array
+    private function compare(ImagingStudy $baseline, ImagingStudy $current, string $criteriaType, Collection $studies): array
     {
         if ($criteriaType !== 'recist') {
             return $this->notEvaluable('only RECIST can be calculated.');
@@ -267,15 +303,18 @@ class ImagingResponseAssessmentService
             return $this->notEvaluable('the baseline sum is zero.');
         }
 
+        [$nadir, $skipped] = $this->nadir($baseline, $current, $before, $baselineSum, $studies);
+
         return [
-            'response_category' => $this->categorize($baselineSum, $currentSum),
+            'response_category' => $this->categorize($baselineSum, $nadir, $currentSum),
             'baseline_value' => round($baselineSum / self::UNITS_PER_MM, 2),
-            'nadir_value' => null,
+            'nadir_value' => round($nadir / self::UNITS_PER_MM, 2),
             'current_value' => round($currentSum / self::UNITS_PER_MM, 2),
             'percent_change_from_baseline' => round((($currentSum - $baselineSum) / $baselineSum) * 100, 2),
-            'percent_change_from_nadir' => null,
-            'rationale' => 'Target lesion sums compared with baseline. '
-                .'The nadir, other lesions and new lesions are not assessed.',
+            'percent_change_from_nadir' => $nadir > 0 ? round((($currentSum - $nadir) / $nadir) * 100, 2) : null,
+            'rationale' => 'Target lesion sums compared with baseline and with the smallest earlier sum. '
+                .($skipped > 0 ? "Earlier studies left out because their target lesions do not match: {$skipped}. " : '')
+                .'Other lesions and new lesions are not assessed.',
         ];
     }
 
@@ -294,19 +333,51 @@ class ImagingResponseAssessmentService
     }
 
     /**
-     * RECIST thresholds on target lesion sums, compared with baseline rather
-     * than the nadir. Whole numbers keep a value exactly on a threshold exact.
+     * RECIST thresholds on target lesion sums: progression against the nadir, response
+     * against the baseline. Progression comes first, since a sum can rise well above the
+     * nadir and still be 30% below baseline. Whole numbers keep a threshold exact.
      */
-    private function categorize(int $baseline, int $current): string
+    private function categorize(int $baseline, int $nadir, int $current): string
     {
         return match (true) {
             $current === 0 => 'CR',
-            // At least 30% smaller
+            // Target disease that had disappeared is back
+            $nadir === 0 => 'PD',
+            // At least 20% and 5 mm larger than the smallest sum
+            $current * 10 >= $nadir * 12 && $current - $nadir >= 5 * self::UNITS_PER_MM => 'PD',
+            // At least 30% smaller than baseline
             $current * 10 <= $baseline * 7 => 'PR',
-            // At least 20% and 5 mm larger
-            $current * 10 >= $baseline * 12 && $current - $baseline >= 5 * self::UNITS_PER_MM => 'PD',
             default => 'SD',
         };
+    }
+
+    /**
+     * The smallest comparable sum from the baseline up to the current study, and
+     * how many studies with target lesions in between could not be compared.
+     *
+     * @return array{int, int}
+     */
+    private function nadir(ImagingStudy $baseline, ImagingStudy $current, Collection $before, int $baselineSum, Collection $studies): array
+    {
+        $nadir = $baselineSum;
+        $skipped = 0;
+        $between = $studies->filter(fn (ImagingStudy $study) => $study->study_date
+            && $study->study_date->gt($baseline->study_date) && $study->study_date->lt($current->study_date));
+
+        foreach ($between as $study) {
+            $targets = $this->targets($study);
+            if ($targets->isEmpty()) {
+                continue;
+            }
+            $sum = $this->mismatch($before, $targets) === null ? $this->sum($targets) : null;
+            if ($sum === null) {
+                $skipped++;
+            } else {
+                $nadir = min($nadir, $sum);
+            }
+        }
+
+        return [$nadir, $skipped];
     }
 
     /**

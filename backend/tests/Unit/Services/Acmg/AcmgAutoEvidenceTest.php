@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Clinical\ClinVarVariant;
+use App\Models\Clinical\GenomicVariant;
 use App\Services\Genomics\Acmg\AcmgAutoEvidence;
 use App\Services\Genomics\Acmg\GeneSpecificationResolver;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -84,3 +85,19 @@ it('proposes nothing from ClinVar when the residue is unseen or the change is no
     expect($this->auto->fromClinVar('TP53', 'p.Arg175His'))->toBe([]);
     expect($this->auto->fromClinVar('TP53', 'c.524G>A'))->toBe([]);
 });
+
+it('does not let a variant support itself as PS1', function (array $variant, bool $supported) {
+    ClinVarVariant::create([
+        'chromosome' => '17', 'position' => 7675088, 'reference_allele' => 'C', 'alternate_allele' => 'T', 'genome_build' => 'GRCh38',
+        'gene_symbol' => 'TP53', 'hgvs' => 'NP_000537.3:p.Arg175His', 'is_pathogenic' => true, 'clinical_significance' => 'Pathogenic',
+    ]);
+    $own = new GenomicVariant(['position' => 7675088, 'ref_allele' => 'C', 'alt_allele' => 'T', 'genome_build' => 'GRCh38', ...$variant]);
+
+    expect(collect($this->auto->fromClinVar('TP53', 'p.Arg175His', $own))->pluck('code')->all())->toBe($supported ? ['PS1'] : []);
+})->with([
+    'the same change' => [[], false],
+    'the same change in another build' => [['position' => 7578406, 'genome_build' => 'GRCh37'], false],
+    'no alleles recorded' => [['ref_allele' => null, 'alt_allele' => null], false],
+    'another nucleotide change' => [['ref_allele' => 'CG', 'alt_allele' => 'AT'], true],
+    'another place in the codon' => [['position' => 7675089], true],
+]);

@@ -1,106 +1,58 @@
 import { useState } from "react";
-import {
-  ChevronDown, ChevronUp, MessageSquare, Tag, FileText, Gavel,
-} from "lucide-react";
+import { Link } from "react-router-dom";
+import { StateBadge } from "@/components/ui/StateBadge";
+import { useAddSessionCase, useSessions } from "@/features/collaboration/hooks/useSessions";
+import { apiErrorMessage } from "@/lib/api-error";
+import { formatDate, formatDateTime } from "@/lib/dates";
+import { SpecialtyWorkflow } from "../../components/SpecialtyWorkflow";
+import { CASE_TYPES, labelOf, URGENCIES } from "../../options";
 import type { ClinicalCase } from "../../types/case";
 
-export function CaseContextPanel({ clinicalCase }: { clinicalCase: ClinicalCase }) {
-  const [contextCollapsed, setContextCollapsed] = useState(false);
-
+function CaseSessions({ clinicalCase }: { clinicalCase: ClinicalCase }) {
+  const linked = clinicalCase.agenda_sessions ?? [];
+  const scheduled = useSessions({ status: "scheduled", per_page: 100 });
+  const [choice, setChoice] = useState("");
+  const add = useAddSessionCase();
+  const open = (scheduled.data?.data ?? []).filter((s) => !linked.some((l) => l.id === s.id));
+  const chosen = open.find((s) => String(s.id) === choice);
+  const submit = () => add.mutate({ sessionId: Number(choice), data: { case_id: clinicalCase.id, order: (chosen?.session_cases_count ?? 0) + 1, time_allotted_minutes: 15 } }, { onSuccess: () => setChoice("") });
   return (
-    <div className="rounded-lg border border-[#1C1C48] bg-[#16163A]">
-      <button
-        type="button"
-        onClick={() => setContextCollapsed((prev) => !prev)}
-        className="flex w-full items-center justify-between px-4 py-3 text-left"
-      >
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
-          Case Context
-        </span>
-        {contextCollapsed ? (
-          <ChevronDown size={14} className="text-[var(--text-muted)]" />
-        ) : (
-          <ChevronUp size={14} className="text-[var(--text-muted)]" />
-        )}
-      </button>
-
-      {!contextCollapsed && (
-        <div className="space-y-4 border-t border-[#1C1C48] px-4 pb-4 pt-3">
-          {/* Clinical question */}
-          {clinicalCase.clinical_question && (
-            <div>
-              <h4 className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Clinical Question
-              </h4>
-              <p className="text-sm text-[#B4BAC8] whitespace-pre-wrap">
-                {clinicalCase.clinical_question}
-              </p>
-            </div>
-          )}
-
-          {/* Summary */}
-          {clinicalCase.summary && (
-            <div>
-              <h4 className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Summary
-              </h4>
-              <p className="text-sm text-[#B4BAC8] whitespace-pre-wrap">
-                {clinicalCase.summary}
-              </p>
-            </div>
-          )}
-
-          {/* Details row */}
-          <div className="flex flex-wrap items-center gap-4 text-xs text-[#7A8298]">
-            <span>
-              <span className="text-[var(--text-muted)]">Type:</span>{" "}
-              {clinicalCase.case_type.replace(/_/g, " ")}
-            </span>
-            <span>
-              <span className="text-[var(--text-muted)]">Created:</span>{" "}
-              {new Date(clinicalCase.created_at).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </span>
-            {clinicalCase.scheduled_at && (
-              <span>
-                <span className="text-[var(--text-muted)]">Scheduled:</span>{" "}
-                {new Date(clinicalCase.scheduled_at).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
-            )}
-            <span>
-              <span className="text-[var(--text-muted)]">By:</span>{" "}
-              {clinicalCase.creator?.name ?? `User #${clinicalCase.created_by}`}
-            </span>
-          </div>
-
-          {/* Activity stats row */}
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-1.5 text-xs text-[#7A8298]">
-              <MessageSquare size={12} className="text-[var(--text-muted)]" />
-              <span>{clinicalCase.discussions_count ?? 0} discussions</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs text-[#7A8298]">
-              <Tag size={12} className="text-[var(--text-muted)]" />
-              <span>{clinicalCase.annotations_count ?? 0} annotations</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs text-[#7A8298]">
-              <FileText size={12} className="text-[var(--text-muted)]" />
-              <span>{clinicalCase.documents_count ?? 0} documents</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs text-[#7A8298]">
-              <Gavel size={12} className="text-[var(--text-muted)]" />
-              <span>{clinicalCase.decisions_count ?? 0} decisions</span>
-            </div>
-          </div>
+    <section className="panel" aria-labelledby="case-sessions">
+      <h2 className="section-title" id="case-sessions" style={{ marginBottom: 6 }}>Sessions</h2>
+      {linked.length === 0 && <p className="section-note">Not on an agenda yet.</p>}
+      <ul className="rows">
+        {linked.map((s) => <li key={s.id}><Link className="row" to={`/sessions/${s.id}`}><span className="row-main row-title">{s.title}</span><StateBadge value={s.status} /></Link></li>)}
+      </ul>
+      {clinicalCase.can_update && open.length > 0 && (
+        <div className="toolbar" style={{ marginTop: 10, flexWrap: "nowrap" }}>
+          <select className="form-input form-select" style={{ minWidth: 0, flex: 1 }} aria-label="Session to add this case to" value={choice} onChange={(e) => setChoice(e.target.value)}>
+            <option value="">Choose a session</option>
+            {open.map((s) => <option key={s.id} value={s.id}>{s.title}, {formatDateTime(s.scheduled_at)}</option>)}
+          </select>
+          <button type="button" className="btn btn-secondary" disabled={!choice || add.isPending} onClick={submit}>Add</button>
         </div>
       )}
-    </div>
+      {add.isError && <p className="form-error" role="alert">{apiErrorMessage(add.error, "Unable to add the case to this session. Please try again.")}</p>}
+    </section>
+  );
+}
+
+export function CaseContextPanel({ clinicalCase }: { clinicalCase: ClinicalCase }) {
+  return (
+    <aside className="stack" aria-label="About this case">
+      <section className="panel" aria-labelledby="case-details">
+        <h2 className="section-title" id="case-details" style={{ marginBottom: 10 }}>Details</h2>
+        <dl className="definition">
+          <dt>Case type</dt><dd>{labelOf(CASE_TYPES, clinicalCase.case_type)}</dd>
+          <dt>Urgency</dt><dd>{labelOf(URGENCIES, clinicalCase.urgency)}</dd>
+          {clinicalCase.patient && <><dt>MRN</dt><dd className="mono">{clinicalCase.patient.mrn}</dd></>}
+          {clinicalCase.scheduled_at && <><dt>Review date</dt><dd>{formatDateTime(clinicalCase.scheduled_at)}</dd></>}
+          <dt>Opened</dt><dd>{formatDate(clinicalCase.created_at)}{clinicalCase.creator ? ` by ${clinicalCase.creator.name}` : ""}</dd>
+          {clinicalCase.closed_at && <><dt>Closed</dt><dd>{formatDate(clinicalCase.closed_at)}</dd></>}
+        </dl>
+      </section>
+      <CaseSessions clinicalCase={clinicalCase} />
+      <SpecialtyWorkflow templateSlug={clinicalCase.template?.slug} caseType={clinicalCase.case_type} />
+    </aside>
   );
 }

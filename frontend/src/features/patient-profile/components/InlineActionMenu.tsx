@@ -1,226 +1,81 @@
-/**
- * InlineActionMenu — context menu for data rows that lets clinicians
- * flag, discuss, create tasks, or annotate individual data points.
- */
-import { useState, useRef, useEffect } from "react";
-import {
-  MoreVertical,
-  Flag,
-  MessageSquare,
-  CheckSquare,
-  PenLine,
-} from "lucide-react";
-import { useCreateFlag, useCreateTask } from "../hooks/useCollaboration";
-import type { ClinicalDomain, FlagSeverity } from "../types/collaboration";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { CheckSquare, Flag, MessageSquare, MoreVertical } from "lucide-react";
+import type { ClinicalDomain } from "../types/collaboration";
+import { useRecordPanel } from "./record/RecordPanelContext";
+import { FlagDialog, TaskDialog } from "./record/RecordDialogs";
 
 interface InlineActionMenuProps {
   recordRef: string;
   domain: ClinicalDomain;
   patientId: number;
-  onFlag?: () => void;
-  onTask?: () => void;
-  onDiscuss?: () => void;
+  /** Names the record for screen readers and in the dialogs. */
+  label?: string;
 }
 
-type ActiveForm = null | "flag" | "task";
+const MENU_WIDTH = 190;
 
-export function InlineActionMenu({
-  recordRef,
-  domain,
-  patientId,
-  onFlag,
-  onTask,
-  onDiscuss,
-}: InlineActionMenuProps) {
-  const [open, setOpen] = useState(false);
-  const [activeForm, setActiveForm] = useState<ActiveForm>(null);
-  const [flagTitle, setFlagTitle] = useState("");
-  const [flagSeverity, setFlagSeverity] = useState<FlagSeverity>("attention");
-  const [taskTitle, setTaskTitle] = useState("");
+/** Flag, assign or discuss one entry of the record. */
+export function InlineActionMenu({ recordRef, domain, patientId, label }: InlineActionMenuProps) {
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
+  const [dialog, setDialog] = useState<"flag" | "task" | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const panel = useRecordPanel();
 
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  const createFlag = useCreateFlag(patientId);
-  const createTask = useCreateTask(patientId);
-
-  // Close on outside click
   useEffect(() => {
-    if (!open) return;
-    function handleClick(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setOpen(false);
-        setActiveForm(null);
+    if (!position) return;
+    menu.current?.querySelector("button")?.focus();
+    const close = (event: Event) => {
+      if (event instanceof MouseEvent && menu.current?.contains(event.target as Node)) return;
+      setPosition(null);
+    };
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPosition(null);
+        button.current?.focus();
       }
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, [open]);
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      const items = [...(menu.current?.querySelectorAll("button") ?? [])];
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      items[(items.indexOf(document.activeElement as HTMLButtonElement) + step + items.length) % items.length]?.focus();
+    };
+    document.addEventListener("mousedown", close);
+    window.addEventListener("scroll", close, true);
+    document.addEventListener("keydown", keys);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      window.removeEventListener("scroll", close, true);
+      document.removeEventListener("keydown", keys);
+    };
+  }, [position]);
 
-  function closeAll() {
-    setOpen(false);
-    setActiveForm(null);
-    setFlagTitle("");
-    setTaskTitle("");
-    setFlagSeverity("attention");
-  }
-
-  function handleFlagSubmit() {
-    if (!flagTitle.trim()) return;
-    createFlag.mutate(
-      { domain, record_ref: recordRef, severity: flagSeverity, title: flagTitle.trim() },
-      {
-        onSuccess: () => {
-          closeAll();
-          onFlag?.();
-        },
-      },
-    );
-  }
-
-  function handleTaskSubmit() {
-    if (!taskTitle.trim()) return;
-    createTask.mutate(
-      { title: taskTitle.trim(), domain, record_ref: recordRef },
-      {
-        onSuccess: () => {
-          closeAll();
-          onTask?.();
-        },
-      },
-    );
-  }
+  const toggle = () => {
+    const box = button.current?.getBoundingClientRect();
+    if (position || !box) return setPosition(null);
+    setPosition({ top: Math.min(box.bottom + 4, window.innerHeight - 130), left: Math.max(8, box.right - MENU_WIDTH) });
+  };
+  const choose = (action: () => void) => {
+    setPosition(null);
+    action();
+  };
 
   return (
-    <div className="relative inline-block" ref={menuRef}>
-      {/* Trigger */}
-      <button
-        type="button"
-        aria-label="Row actions"
-        onClick={() => {
-          setOpen((v) => !v);
-          setActiveForm(null);
-        }}
-        className="flex items-center justify-center w-6 h-6 rounded text-[var(--text-muted)] hover:text-[#B4BAC8] hover:bg-[#1E2235] transition-colors"
-      >
-        <MoreVertical size={14} />
+    <>
+      <button ref={button} type="button" className="btn btn-ghost btn-icon btn-sm" aria-haspopup="menu" aria-expanded={position !== null} aria-label={label ? `Actions for ${label}` : "Row actions"} onClick={toggle}>
+        <MoreVertical size={15} aria-hidden="true" />
       </button>
-
-      {/* Dropdown */}
-      {open && (
-        <div
-          className="absolute right-0 top-7 z-50 min-w-[200px] rounded-lg border border-[#2A2F45] bg-[#161929] shadow-xl"
-          style={{ boxShadow: "0 8px 24px rgba(0,0,0,0.4)" }}
-        >
-          {/* Flag for review */}
-          <div>
-            <button
-              type="button"
-              onClick={() =>
-                setActiveForm(activeForm === "flag" ? null : "flag")
-              }
-              className="flex w-full items-center gap-2.5 px-3 py-2 text-[12px] text-[#B4BAC8] hover:bg-[#1E2235] hover:text-[#E8ECF4] transition-colors rounded-t-lg"
-            >
-              <Flag size={12} className="text-[#F0607A] shrink-0" />
-              Flag for review
-            </button>
-
-            {activeForm === "flag" && (
-              <div className="px-3 pb-3 space-y-1.5 border-t border-[#2A2F45]">
-                <input
-                  type="text"
-                  placeholder="Flag title…"
-                  value={flagTitle}
-                  onChange={(e) => setFlagTitle(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleFlagSubmit()}
-                  autoFocus
-                  className="mt-2 w-full rounded border border-[#2A2F45] bg-[#0E1120] px-2 py-1 text-[12px] text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#A78BFA]/50 focus:outline-none"
-                />
-                <select
-                  value={flagSeverity}
-                  onChange={(e) =>
-                    setFlagSeverity(e.target.value as FlagSeverity)
-                  }
-                  className="w-full rounded border border-[#2A2F45] bg-[#0E1120] px-2 py-1 text-[12px] text-[#B4BAC8] focus:border-[#A78BFA]/50 focus:outline-none"
-                >
-                  <option value="critical">Critical</option>
-                  <option value="attention">Attention</option>
-                  <option value="informational">Informational</option>
-                </select>
-                <button
-                  type="button"
-                  disabled={!flagTitle.trim() || createFlag.isPending}
-                  onClick={handleFlagSubmit}
-                  className="w-full rounded bg-[#F0607A]/80 px-2 py-1 text-[11px] font-medium text-white hover:bg-[#F0607A] disabled:opacity-40 transition-colors"
-                >
-                  {createFlag.isPending ? "Saving…" : "Submit Flag"}
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Add to discussion */}
-          <button
-            type="button"
-            onClick={() => {
-              closeAll();
-              onDiscuss?.();
-            }}
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-[12px] text-[#B4BAC8] hover:bg-[#1E2235] hover:text-[#E8ECF4] transition-colors"
-          >
-            <MessageSquare size={12} className="text-[#60A5FA] shrink-0" />
-            Add to discussion
-          </button>
-
-          {/* Create task */}
-          <div>
-            <button
-              type="button"
-              onClick={() =>
-                setActiveForm(activeForm === "task" ? null : "task")
-              }
-              className="flex w-full items-center gap-2.5 px-3 py-2 text-[12px] text-[#B4BAC8] hover:bg-[#1E2235] hover:text-[#E8ECF4] transition-colors"
-            >
-              <CheckSquare size={12} className="text-[#2DD4BF] shrink-0" />
-              Create task
-            </button>
-
-            {activeForm === "task" && (
-              <div className="px-3 pb-3 space-y-1.5 border-t border-[#2A2F45]">
-                <input
-                  type="text"
-                  placeholder="Task title…"
-                  value={taskTitle}
-                  onChange={(e) => setTaskTitle(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleTaskSubmit()}
-                  autoFocus
-                  className="mt-2 w-full rounded border border-[#2A2F45] bg-[#0E1120] px-2 py-1 text-[12px] text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#A78BFA]/50 focus:outline-none"
-                />
-                <button
-                  type="button"
-                  disabled={!taskTitle.trim() || createTask.isPending}
-                  onClick={handleTaskSubmit}
-                  className="w-full rounded bg-[#2DD4BF]/80 px-2 py-1 text-[11px] font-medium text-[#0E1120] hover:bg-[#2DD4BF] disabled:opacity-40 transition-colors"
-                >
-                  {createTask.isPending ? "Saving…" : "Create Task"}
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Annotate */}
-          <button
-            type="button"
-            onClick={() => {
-              closeAll();
-              onDiscuss?.();
-            }}
-            className="flex w-full items-center gap-2.5 px-3 py-2 text-[12px] text-[#B4BAC8] hover:bg-[#1E2235] hover:text-[#E8ECF4] transition-colors rounded-b-lg"
-          >
-            <PenLine size={12} className="text-[#A78BFA] shrink-0" />
-            Annotate
-          </button>
-        </div>
+      {position && createPortal(
+        <div ref={menu} role="menu" className="row-menu" style={{ ...position, width: MENU_WIDTH }}>
+          <button type="button" role="menuitem" onClick={() => choose(() => setDialog("flag"))}><Flag size={14} aria-hidden="true" />Flag for review</button>
+          <button type="button" role="menuitem" onClick={() => choose(() => setDialog("task"))}><CheckSquare size={14} aria-hidden="true" />Create task</button>
+          {panel && <button type="button" role="menuitem" onClick={() => choose(() => panel.openPanel("discuss", [recordRef]))}><MessageSquare size={14} aria-hidden="true" />Discuss</button>}
+        </div>,
+        document.body,
       )}
-    </div>
+      {dialog === "flag" && <FlagDialog patientId={patientId} domain={domain} refs={[recordRef]} subject={label} onClose={() => setDialog(null)} />}
+      {dialog === "task" && <TaskDialog patientId={patientId} domain={domain} recordRef={recordRef} subject={label} onClose={() => setDialog(null)} />}
+    </>
   );
 }

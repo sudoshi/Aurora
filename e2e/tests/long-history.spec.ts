@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { openRecordView } from "./helpers";
 
 test("show partial lab history, export the complete record and load the final page", async ({ page, baseURL }) => {
   test.skip(process.env.AURORA_SYNTHETIC_BETA !== "true", "Requires the local paginated fixture");
@@ -16,8 +17,8 @@ test("show partial lab history, export the complete record and load the final pa
   expect(result.measurements).toHaveLength(300);
   expect(result.event_pages.measurement).toMatchObject({ total: 327, has_more: true });
 
-  await page.getByRole("button", { name: /^List\b/ }).click();
-  await expect(page.getByText(/showing newest 300 of 327/i)).toBeVisible();
+  await openRecordView(page, "All records");
+  await expect(page.getByText(/newest 300 of 327 records/i)).toBeVisible();
   const csv = page.waitForResponse(res => res.url().includes(`/api/patients/${id}/events.csv`));
   const saved = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export CSV" }).click();
@@ -30,7 +31,7 @@ test("show partial lab history, export the complete record and load the final pa
   expect(lines[1]).toContain(",327,demo");
   expect(lines.at(-1)).toContain(",1,demo");
 
-  await page.getByRole("button", { name: /^Labs\b/ }).click();
+  await openRecordView(page, "Labs and vitals");
   await expect(page.getByText(/partial history loaded for labs/i)).toBeVisible();
   const older = page.waitForResponse(res => res.url().includes(`/api/patients/${id}/events?`));
   await page.getByRole("button", { name: /Load older/ }).click();
@@ -41,6 +42,6 @@ test("show partial lab history, export the complete record and load the final pa
   expect(tail.data).toHaveLength(27);
   expect(tail.meta).toMatchObject({ has_more: false, total: 327 });
   await expect(page.getByText(/partial history loaded/i)).toHaveCount(0);
-  await page.getByRole("button", { name: /^List\b/ }).click();
+  await openRecordView(page, "All records");
   await expect(page.getByText(/partial history loaded/i)).toHaveCount(0);
 });

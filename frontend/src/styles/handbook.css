@@ -1,0 +1,27 @@
+/* Handbook and capabilities */
+.capability-section { margin-top: 28px; }
+.capability-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); border-top: 1px solid var(--border-default); column-gap: 32px; }
+.capability { display: flex; flex-direction: column; gap: 5px; padding: 14px 0 16px; border-bottom: 1px solid var(--border-subtle); }
+.capability-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.capability h3 { margin: 0; font-size: var(--text-base); font-weight: 600; color: var(--text-primary); }
+.capability p { margin: 0; color: var(--text-muted); font-size: var(--text-sm); text-wrap: pretty; }
+.capability-links { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 5px; font-size: var(--text-sm); }
+
+.handbook { display: grid; gap: 24px 48px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .handbook { grid-template-columns: 250px minmax(0, 1fr); } .handbook-nav { position: sticky; top: 0; align-self: start; max-height: calc(100dvh - 110px); overflow-y: auto; } }
+.handbook-nav { display: grid; align-content: start; gap: 4px; padding: 3px; font-size: var(--text-sm); }
+.handbook-nav .search-bar { margin-bottom: 8px; }
+.handbook-nav summary { padding: 6px 4px; font-weight: 600; color: var(--text-secondary); } .handbook-nav summary .tab-count { margin-left: 7px; }
+.handbook-nav ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.handbook-nav li a { display: block; padding: 5px 10px; border-left: 2px solid var(--border-default); color: var(--text-muted); text-decoration: none; }
+.handbook-nav li a:hover { color: var(--text-primary); }
+.handbook-nav li a.active { color: var(--text-primary); border-left-color: currentColor; font-weight: 600; }
+@media (max-width: 999px) { .handbook-nav { max-height: 300px; overflow-y: auto; border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 12px; } }
+.handbook-page { min-width: 0; max-width: 800px; scroll-margin-top: 80px; }
+.handbook-page > header .toolbar { margin-top: 12px; }
+.handbook-page .prose { margin-top: 26px; font-size: 1.0625rem; } .handbook-page .prose h2 { scroll-margin-top: 20px; }
+.handbook-toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 16px 0 0; padding: 10px 0; list-style: none; border-block: 1px solid var(--border-default); font-size: var(--text-sm); }
+.handbook-toc a { color: var(--text-muted); } .handbook-toc a:hover { color: var(--text-primary); text-decoration: underline; }
+.handbook-footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border-default); }
+.handbook-footer a { font-weight: 600; } .handbook-footer a:last-child { text-align: right; } .handbook-footer a:hover { text-decoration: underline; }
+.prose table code { overflow-wrap: break-word; }

@@ -1,7 +1,9 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getGenomicsStats,
   listUploads,
+  getUpload,
+  listStagedVariants,
   uploadVariantFile,
   deleteUpload,
   matchPersons,
@@ -10,6 +12,7 @@ import {
   getPatientVariantSummary,
   listCriteria,
   createCriterion,
+  updateCriterion,
   deleteCriterion,
   getClinVarStatus,
   searchClinVar,
@@ -17,6 +20,9 @@ import {
   annotateClinVar,
   getInteractions,
   getRadiogenomicsPanel,
+  getReferenceDrugInteractions,
+  getFhirReport,
+  canonicalizeVariant,
   generateGenomicBriefing,
   interpretVariant,
 } from "../api/genomicsApi";
@@ -56,6 +62,26 @@ export function useGenomicUploads(params?: {
       return hasActive ? 3000 : false;
     },
     refetchIntervalInBackground: false,
+  });
+}
+
+export function useStagedVariants(uploadId: number, params: { page: number; mapping_status?: string }) {
+  return useQuery({
+    queryKey: ["genomics", "uploads", uploadId, "staged", params],
+    queryFn: () => listStagedVariants(uploadId, params),
+    enabled: uploadId > 0,
+  });
+}
+
+export function useGenomicUpload(id: number) {
+  return useQuery({
+    queryKey: ["genomics", "uploads", id],
+    queryFn: () => getUpload(id),
+    enabled: id > 0,
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      return status === "parsing" || status === "pending" ? 3000 : false;
+    },
   });
 }
 
@@ -120,11 +146,13 @@ export function useGenomicVariants(params?: {
   mapping_status?: string;
   per_page?: number;
   page?: number;
-}) {
+}, { allPatients = false }: { allPatients?: boolean } = {}) {
   return useQuery({
     queryKey: ["genomics", "variants", params],
     queryFn: () => listVariants(params),
-    enabled: !!(params?.upload_id || params?.person_id || params?.gene),
+    // Listing every patient's variants has to be asked for, so a missing id never does it.
+    enabled: allPatients || !!(params?.upload_id || params?.person_id || params?.gene),
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -149,6 +177,14 @@ export function useCreateCriterion() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: createCriterion,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["genomics", "criteria"] }),
+  });
+}
+
+export function useUpdateCriterion() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...payload }: { id: number } & Parameters<typeof updateCriterion>[1]) => updateCriterion(id, payload),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["genomics", "criteria"] }),
   });
 }
@@ -216,7 +252,7 @@ export function useAnnotateClinVar() {
 export function useGeneDrugInteractions(gene?: string) {
   return useQuery({
     queryKey: ["gene-drug-interactions", gene],
-    queryFn: () => getInteractions(gene ? { gene } : {}),
+    queryFn: () => getInteractions(gene ? { gene } : { limit: 200 }),
     staleTime: 300_000,
   });
 }
@@ -228,6 +264,27 @@ export function useRadiogenomicsPanel(patientId: number | null) {
     enabled: patientId != null && patientId > 0,
     staleTime: 60_000,
   });
+}
+
+export function useReferenceDrugInteractions(enabled = true) {
+  return useQuery({
+    queryKey: ["radiogenomics-reference"],
+    queryFn: getReferenceDrugInteractions,
+    staleTime: 300_000,
+    enabled,
+  });
+}
+
+export function useFhirReport(patientId: number, enabled: boolean) {
+  return useQuery({
+    queryKey: ["genomics", "fhir-report", patientId],
+    queryFn: () => getFhirReport(patientId),
+    enabled,
+  });
+}
+
+export function useCanonicalizeVariant() {
+  return useMutation({ mutationFn: canonicalizeVariant });
 }
 
 export function useGenomicBriefing() {

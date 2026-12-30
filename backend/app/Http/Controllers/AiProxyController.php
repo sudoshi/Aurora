@@ -8,6 +8,7 @@ use App\Services\Genomics\RecordedSignificance;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 /**
  * Proxies requests from the frontend to the AI (FastAPI) service.
@@ -35,7 +36,7 @@ class AiProxyController extends Controller
                 'patient_id' => 'required|integer|exists:clinical.patients,id',
                 'total_variant_count' => 'required|integer|min:0',
                 'variants' => 'present|array|list|max:100',
-                'variants.*.classification' => 'required|string|in:pathogenic,likely_pathogenic,pathogenic/likely_pathogenic',
+                'variants.*.classification' => ['required', 'string', Rule::in(RecordedSignificance::PATHOGENIC)],
             ]);
             $summary = RecordedSignificance::forPatient($request->integer('patient_id'), fn ($row) => $row->id);
             if ($summary['pathogenic_truncated'] || $summary['total_variant_count'] !== (int) $validated['total_variant_count']

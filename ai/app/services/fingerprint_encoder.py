@@ -12,6 +12,7 @@ import numpy as np
 
 from app.config import settings
 from app.services.embedding_service import _embedding_with_model
+from app.services.variant_labels import DISEASE_CAUSING_LABELS
 
 VECTOR_DIM = 256
 
@@ -35,10 +36,10 @@ def encoder_version() -> str:
     """The DB stores one encoder version for all three dimensions."""
     mode = settings.fingerprint_encoder
     if mode == "structured":
-        return "structured-v2"
+        return "structured-v3"
     model = settings.ollama_model if mode == "ollama" else settings.sapbert_model
     label = hashlib.sha256(model.encode("utf-8")).hexdigest()[:16]
-    return f"{mode}-v2-{label}"
+    return f"{mode}-v3-{label}"
 
 
 async def _text_features(text: str) -> np.ndarray:
@@ -75,10 +76,7 @@ async def encode_genomic(
         )
         for v in variants
     ]
-    recorded = sum(
-        label in {"pathogenic", "likely_pathogenic", "pathogenic/likely_pathogenic"}
-        for label in labels
-    )
+    recorded = sum(label in DISEASE_CAUSING_LABELS for label in labels)
     vus_count = sum(label in {"vus", "uncertain_significance"} for label in labels)
 
     # Variant type distribution
@@ -89,7 +87,7 @@ async def encode_genomic(
 
     structured = np.zeros(64, dtype=np.float32)
     structured[0] = min(n_variants / 50.0, 1.0)  # normalized variant count
-    structured[1] = min(recorded / 10.0, 1.0)  # Recorded P/LP labels
+    structured[1] = min(recorded / 10.0, 1.0)  # Recorded pathogenic or oncogenic labels
     structured[2] = min(vus_count / 20.0, 1.0)  # normalized VUS count
     structured[3] = len(genes) / max(n_variants, 1)  # gene diversity
     structured[4] = type_counts.get("snv", 0) / max(n_variants, 1)

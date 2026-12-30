@@ -1,0 +1,1858 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "CX-MED-004",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-03F43E66",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "conditions": {
+    "G62.81": {
+      "concept_name": "Critical illness polyneuropathy",
+      "concept_code": "G62.81",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-10-24"
+    },
+    "J18.9": {
+      "concept_name": "Multifocal pneumonia",
+      "concept_code": "J18.9",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-10-01",
+      "resolution_date": "2026-10-19"
+    },
+    "J96.01": {
+      "concept_name": "Acute hypoxemic respiratory failure",
+      "concept_code": "J96.01",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-10-02",
+      "resolution_date": "2026-10-22"
+    },
+    "R13.12": {
+      "concept_name": "Oropharyngeal dysphagia after intubation",
+      "concept_code": "R13.12",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-10-19"
+    },
+    "E11.65": {
+      "concept_name": "Type 2 diabetes with hyperglycemia",
+      "concept_code": "E11.65",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2017-05-08"
+    },
+    "I10": {
+      "concept_name": "Hypertension",
+      "concept_code": "I10",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2013-03-04"
+    },
+    "M62.81": {
+      "concept_name": "Generalized muscle weakness",
+      "concept_code": "M62.81",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-10-19"
+    }
+  },
+  "condition_eras": {
+    "G62.81": {
+      "concept_name": "Critical illness polyneuropathy",
+      "era_start": "2026-10-24",
+      "occurrence_count": 1
+    },
+    "J18.9": {
+      "concept_name": "Multifocal pneumonia",
+      "era_start": "2026-10-01",
+      "era_end": "2026-10-19",
+      "occurrence_count": 1
+    },
+    "J96.01": {
+      "concept_name": "Acute hypoxemic respiratory failure",
+      "era_start": "2026-10-02",
+      "era_end": "2026-10-22",
+      "occurrence_count": 1
+    },
+    "R13.12": {
+      "concept_name": "Oropharyngeal dysphagia after intubation",
+      "era_start": "2026-10-19",
+      "occurrence_count": 1
+    },
+    "E11.65": {
+      "concept_name": "Type 2 diabetes with hyperglycemia",
+      "era_start": "2017-05-08",
+      "occurrence_count": 1
+    },
+    "I10": {
+      "concept_name": "Hypertension",
+      "era_start": "2013-03-04",
+      "occurrence_count": 1
+    },
+    "M62.81": {
+      "concept_name": "Generalized muscle weakness",
+      "era_start": "2026-10-19",
+      "occurrence_count": 1
+    }
+  },
+  "medications": {
+    "6809-2017-05-08": {
+      "drug_name": "Metformin",
+      "concept_code": "6809",
+      "vocabulary": "RxNorm",
+      "dose_value": 500,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily with food",
+      "start_date": "2017-05-08",
+      "end_date": "2026-10-01",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "274783-2026-10-21": {
+      "drug_name": "Insulin glargine",
+      "concept_code": "274783",
+      "vocabulary": "RxNorm",
+      "dose_value": 12,
+      "dose_unit": "units",
+      "route": "subcutaneous",
+      "frequency": "at bedtime",
+      "start_date": "2026-10-21",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "25480-2026-11-02": {
+      "drug_name": "Gabapentin",
+      "concept_code": "25480",
+      "vocabulary": "RxNorm",
+      "dose_value": 100,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "at bedtime",
+      "start_date": "2026-11-02",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "40790-2026-10-02": {
+      "drug_name": "Pantoprazole",
+      "concept_code": "40790",
+      "vocabulary": "RxNorm",
+      "dose_value": 40,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "daily",
+      "start_date": "2026-10-02",
+      "end_date": "2026-10-19",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "17767-2026-11-02": {
+      "drug_name": "Amlodipine",
+      "concept_code": "17767",
+      "vocabulary": "RxNorm",
+      "dose_value": 5,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2026-11-02",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "2193-2026-10-01": {
+      "drug_name": "Ceftriaxone",
+      "concept_code": "2193",
+      "vocabulary": "RxNorm",
+      "dose_value": 2,
+      "dose_unit": "g",
+      "route": "IV",
+      "frequency": "daily",
+      "start_date": "2026-10-01",
+      "end_date": "2026-10-07",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "18631-2026-10-01": {
+      "drug_name": "Azithromycin",
+      "concept_code": "18631",
+      "vocabulary": "RxNorm",
+      "dose_value": 500,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "daily",
+      "start_date": "2026-10-01",
+      "end_date": "2026-10-03",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "631657-2026-10-02": {
+      "drug_name": "Regular human insulin",
+      "concept_code": "631657",
+      "vocabulary": "RxNorm",
+      "dose_value": 2,
+      "dose_unit": "units/hour initially",
+      "route": "intravenous",
+      "frequency": "continuous, titrated to bedside glucose",
+      "start_date": "2026-10-02",
+      "end_date": "2026-10-21",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    }
+  },
+  "drug_eras": {
+    "6809-2017-05-08": {
+      "drug_name": "Metformin",
+      "era_start": "2017-05-08",
+      "era_end": "2026-10-01",
+      "gap_days": 0
+    },
+    "274783-2026-10-21": {
+      "drug_name": "Insulin glargine",
+      "era_start": "2026-10-21",
+      "gap_days": 0
+    },
+    "25480-2026-11-02": {
+      "drug_name": "Gabapentin",
+      "era_start": "2026-11-02",
+      "gap_days": 0
+    },
+    "40790-2026-10-02": {
+      "drug_name": "Pantoprazole",
+      "era_start": "2026-10-02",
+      "era_end": "2026-10-19",
+      "gap_days": 0
+    },
+    "17767-2026-11-02": {
+      "drug_name": "Amlodipine",
+      "era_start": "2026-11-02",
+      "gap_days": 0
+    },
+    "2193-2026-10-01": {
+      "drug_name": "Ceftriaxone",
+      "era_start": "2026-10-01",
+      "era_end": "2026-10-07",
+      "gap_days": 0
+    },
+    "18631-2026-10-01": {
+      "drug_name": "Azithromycin",
+      "era_start": "2026-10-01",
+      "era_end": "2026-10-03",
+      "gap_days": 0
+    },
+    "631657-2026-10-02": {
+      "drug_name": "Regular human insulin",
+      "era_start": "2026-10-02",
+      "era_end": "2026-10-21",
+      "gap_days": 0
+    }
+  },
+  "observations": {
+    "drug-6809-2017-05-08": {
+      "observation_name": "Medication indication · Metformin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Diabetes before acute illness. Held during respiratory failure.",
+      "observed_at": "2017-05-08 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-274783-2026-10-21": {
+      "observation_name": "Medication indication · Insulin glargine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Persistent hyperglycemia after intensive care",
+      "observed_at": "2026-10-21 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-25480-2026-11-02": {
+      "observation_name": "Medication indication · Gabapentin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Burning soles interfering with sleep",
+      "observed_at": "2026-11-02 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-40790-2026-10-02": {
+      "observation_name": "Medication indication · Pantoprazole",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Stress ulcer prophylaxis during ventilation",
+      "observed_at": "2026-10-02 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-17767-2026-11-02": {
+      "observation_name": "Medication indication · Amlodipine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Hypertension in recovery",
+      "observed_at": "2026-11-02 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Oxycodone caused confusion during an earlier injury. No immune-mediated drug allergy elicited.",
+      "observed_at": "2026-12-16 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Mother had type 2 diabetes. No known neuromuscular illness in either parent or two brothers.",
+      "observed_at": "2026-12-16 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Warehouse dispatcher on leave. Five stairs to the entrance. Spouse works mornings and can supervise dinner but cannot assist with lifting. Stopped smoking ten years ago.",
+      "observed_at": "2026-12-16 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Barthel index 70/100. Needs help with bathing and steps. Walks 50 metres using a rolling walker before a seated rest.",
+      "observed_at": "2026-12-16 11:15:00",
+      "category": "functional_status"
+    },
+    "drug-2193-2026-10-01": {
+      "observation_name": "Medication indication · Ceftriaxone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Severe community-acquired pneumonia",
+      "observed_at": "2026-10-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-18631-2026-10-01": {
+      "observation_name": "Medication indication · Azithromycin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Initial combination coverage for severe pneumonia",
+      "observed_at": "2026-10-01 10:30:00",
+      "category": "medication_history"
+    },
+    "reason-2026-10-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Dyspnea and reduced oral intake",
+      "observed_at": "2026-10-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-10-02": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Escalation of respiratory support overnight",
+      "observed_at": "2026-10-02 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Videofluoroscopic assessment of airway protection",
+      "observed_at": "2026-11-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Transfer safety at the end of a therapy session",
+      "observed_at": "2026-11-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-30": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Pacing during a supervised lunch",
+      "observed_at": "2026-11-30 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Timed standing and stair preparation",
+      "observed_at": "2026-12-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Options beyond the skilled nursing stay",
+      "observed_at": "2026-12-28 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-22": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Bathroom and entryway simulation",
+      "observed_at": "2026-12-22 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-631657-2026-10-02": {
+      "observation_name": "Medication indication · Regular human insulin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Persistent hyperglycemia with critical illness and variable feeding until transition to basal insulin",
+      "observed_at": "2026-10-02 10:30:00",
+      "category": "medication_history"
+    }
+  },
+  "measurements": {
+    "hb-2026-10-01": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.6,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "hb-2026-10-04": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "hb-2026-10-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "hb-2026-10-24": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "hb-2026-11-02": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "hb-2026-11-30": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "hb-2026-12-16": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "hb-2026-12-28": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "wbc-2026-10-01": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 18.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "wbc-2026-10-04": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 20.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "wbc-2026-10-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "wbc-2026-10-24": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "wbc-2026-11-02": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "wbc-2026-11-30": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "wbc-2026-12-16": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "wbc-2026-12-28": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "cr-2026-10-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "cr-2026-10-04": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.5,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "cr-2026-10-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.05,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "cr-2026-10-24": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.86,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "cr-2026-11-02": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.84,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "cr-2026-11-30": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.88,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "cr-2026-12-16": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "cr-2026-12-28": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.91,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "alb-2026-10-01": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "alb-2026-10-04": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "alb-2026-10-15": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.3,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "alb-2026-10-24": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.5,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "alb-2026-11-02": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.8,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "alb-2026-11-30": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "alb-2026-12-16": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.4,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "alb-2026-12-28": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "glu-2026-10-01": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 247,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "glu-2026-10-04": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 286,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "glu-2026-10-15": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 218,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "glu-2026-10-24": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 184,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "glu-2026-11-02": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 173,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "glu-2026-11-30": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 152,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "glu-2026-12-16": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 138,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "glu-2026-12-28": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 129,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "crp-2026-10-01": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 188,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "crp-2026-10-04": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 222,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "crp-2026-10-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 61,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "crp-2026-10-24": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 20,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "crp-2026-11-02": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 14,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "crp-2026-11-30": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 8,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "crp-2026-12-16": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 4,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "crp-2026-12-28": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 3,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "o2-2026-10-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 86,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "o2-2026-10-04": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "o2-2026-10-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "o2-2026-10-24": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "o2-2026-11-02": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "o2-2026-11-30": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "o2-2026-12-16": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "o2-2026-12-28": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "rr-2026-10-01": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 32,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "rr-2026-10-04": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 22,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "rr-2026-10-15": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 18,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "rr-2026-10-24": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 20,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "rr-2026-11-02": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 18,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "rr-2026-11-30": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 18,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "rr-2026-12-16": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 16,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "rr-2026-12-28": {
+      "measurement_name": "Respiratory rate",
+      "concept_code": "9279-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 16,
+      "unit": "/min",
+      "reference_range_low": 12,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "sbp-2026-10-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 101,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "sbp-2026-10-04": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 114,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "sbp-2026-10-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 127,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "sbp-2026-10-24": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "sbp-2026-11-02": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 152,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "sbp-2026-11-30": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 139,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "sbp-2026-12-16": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 136,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "sbp-2026-12-28": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "dbp-2026-10-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 62,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "dbp-2026-10-04": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 69,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "dbp-2026-10-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "dbp-2026-10-24": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "dbp-2026-11-02": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "dbp-2026-11-30": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "dbp-2026-12-16": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "dbp-2026-12-28": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "pulse-2026-10-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 119,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-01 09:15:00"
+    },
+    "pulse-2026-10-04": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 108,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-04 09:15:00"
+    },
+    "pulse-2026-10-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 94,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-15 09:15:00"
+    },
+    "pulse-2026-10-24": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 91,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-24 09:15:00"
+    },
+    "pulse-2026-11-02": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-02 09:15:00"
+    },
+    "pulse-2026-11-30": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-30 09:15:00"
+    },
+    "pulse-2026-12-16": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-16 09:15:00"
+    },
+    "pulse-2026-12-28": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "glu-2026-10-02": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 263,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-02 08:20:00"
+    }
+  },
+  "procedures": {
+    "2026-10-01-71046": {
+      "procedure_name": "Two-view chest radiograph",
+      "concept_code": "71046",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-01",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Chest",
+      "notes": "Bilateral lower zone airspace consolidation."
+    },
+    "2026-10-24-95911": {
+      "procedure_name": "Nerve conduction study of nine nerves",
+      "concept_code": "95911",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-24",
+      "performer": "Lyle Tirren, MD",
+      "body_site": "Limbs",
+      "notes": "Reduced motor and sensory amplitudes on a nine-nerve study."
+    },
+    "2026-10-24-95886": {
+      "procedure_name": "Needle electromyography with nerve conduction studies",
+      "concept_code": "95886",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-24",
+      "performer": "Lyle Tirren, MD",
+      "body_site": "Lower extremity",
+      "laterality": "Right",
+      "notes": "Distal denervation without primary myopathic pattern."
+    },
+    "2026-11-10-92611": {
+      "procedure_name": "Videofluoroscopic swallow function assessment",
+      "concept_code": "92611",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-10",
+      "performer": "Nell Ithra, SLP",
+      "body_site": "Pharynx",
+      "notes": "Trace aspiration with consecutive thin liquid swallows."
+    },
+    "2026-11-30-92526": {
+      "procedure_name": "Swallowing therapy",
+      "concept_code": "92526",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-30",
+      "performer": "Nell Ithra, SLP",
+      "body_site": "Oropharynx",
+      "notes": "Pacing, single sips and fatigue recognition."
+    },
+    "2026-12-16-97110": {
+      "procedure_name": "Supervised therapeutic exercises",
+      "concept_code": "97110",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-16",
+      "performer": "Sorin Elbre, PT",
+      "body_site": "Lower extremities",
+      "notes": "Sit-to-stand repetitions and step practice with rests."
+    },
+    "2026-10-02-31500": {
+      "procedure_name": "Emergency endotracheal intubation",
+      "concept_code": "31500",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-02",
+      "performer": "Hava Mirost, MD",
+      "body_site": "Trachea",
+      "notes": "Airway secured for worsening hypoxemia and respiratory exhaustion. Continuous exhaled carbon dioxide detected."
+    },
+    "2026-10-02-94002": {
+      "procedure_name": "Invasive ventilatory support, initial day",
+      "concept_code": "94002",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-02",
+      "performer": "Hava Mirost, MD",
+      "body_site": "Lungs",
+      "notes": "Support continued through extubation on October 18."
+    }
+  },
+  "imaging_studies": {
+    "2026-10-01-DX": {
+      "study_uid": "2.25.49759537718249776386812409146257685180",
+      "modality": "DX",
+      "study_date": "2026-10-01",
+      "description": "Bilateral basilar consolidation, greater on the right",
+      "body_part": "chest",
+      "accession_number": "AV41F1733E",
+      "num_series": 1,
+      "num_instances": 2
+    },
+    "2026-11-10-RF": {
+      "study_uid": "2.25.89098357970849676026259521699882164323",
+      "modality": "RF",
+      "study_date": "2026-11-10",
+      "description": "Videofluoroscopy demonstrates delayed airway closure with serial sips",
+      "body_part": "pharynx",
+      "accession_number": "AV79E19D79",
+      "num_series": 2,
+      "num_instances": 92
+    }
+  },
+  "imaging_series": {
+    "2026-10-01-DX1": {
+      "study_key": "2026-10-01-DX",
+      "series_uid": "2.25.20361496401985165666262858757626785705",
+      "series_number": 1,
+      "modality": "DX",
+      "description": "Upright PA and lateral chest",
+      "num_instances": 2
+    },
+    "2026-11-10-RF1": {
+      "study_key": "2026-11-10-RF",
+      "series_uid": "2.25.296681742365557470295915011100336671876",
+      "series_number": 1,
+      "modality": "RF",
+      "description": "Lateral swallowing sequence",
+      "num_instances": 68
+    },
+    "2026-11-10-RF2": {
+      "study_key": "2026-11-10-RF",
+      "series_uid": "2.25.80050521452668209822141626232264748953",
+      "series_number": 2,
+      "modality": "RF",
+      "description": "Anteroposterior clearance",
+      "num_instances": 24
+    }
+  },
+  "visits": {
+    "2026-10-01": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-10-01 07:30:00",
+      "discharge_date": "2026-10-01 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Emergency medicine"
+    },
+    "2026-10-02": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-10-02 07:30:00",
+      "discharge_date": "2026-11-02 18:30:00",
+      "attending_provider": "Hava Mirost, MD",
+      "department": "Critical care"
+    },
+    "2026-11-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-10 07:30:00",
+      "discharge_date": "2026-11-10 18:30:00",
+      "attending_provider": "Nell Ithra, SLP",
+      "department": "Swallowing laboratory"
+    },
+    "2026-11-18": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-18 07:30:00",
+      "discharge_date": "2026-11-18 18:30:00",
+      "attending_provider": "Emrie Delrose, MD",
+      "department": "Rehabilitation medicine"
+    },
+    "2026-11-30": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-30 07:30:00",
+      "discharge_date": "2026-11-30 18:30:00",
+      "attending_provider": "Nell Ithra, SLP",
+      "department": "Speech and swallowing"
+    },
+    "2026-12-16": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-16 07:30:00",
+      "discharge_date": "2026-12-16 18:30:00",
+      "attending_provider": "Sorin Elbre, PT",
+      "department": "Physical therapy"
+    },
+    "2026-12-28": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-28 07:30:00",
+      "discharge_date": "2026-12-28 18:30:00",
+      "attending_provider": "Emrie Delrose, MD",
+      "department": "Rehabilitation conference"
+    },
+    "2026-12-22": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-22 07:30:00",
+      "discharge_date": "2026-12-22 18:30:00",
+      "attending_provider": "Tali Nerow, OT",
+      "department": "Occupational therapy"
+    }
+  },
+  "clinical_notes": {
+    "2026-10-01-emergency": {
+      "visit_key": "2026-10-01",
+      "note_type": "emergency",
+      "title": "Dyspnea and reduced oral intake",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-10-01 14:10:00",
+      "content": "Presentation and examination\nRowan arrived after a neighbor found him too breathless to complete a sentence. He had three days of productive cough and chills. Oxygen saturation was 86% on room air, respiratory rate 32 and pulse 119. Supplemental oxygen was applied before transfer to radiology. Two chest views show dense right basal and less extensive left basal opacities. The white count is 18.7 and glucose 247.\n\nEmergency course and disposition\nThe history and examination are most consistent with multifocal pneumonia. There is no prior home oxygen use or baseline walking aid. He normally climbs the entrance stairs carrying groceries. His spouse confirmed the last metformin dose this morning and left a contact number for the admitting service."
+    },
+    "2026-10-02-history_and_physical": {
+      "visit_key": "2026-10-02",
+      "note_type": "history_and_physical",
+      "title": "Escalation of respiratory support overnight",
+      "author": "Hava Mirost, MD",
+      "authored_at": "2026-10-02 14:10:00",
+      "content": "History and examination\nGas exchange deteriorated despite increasing oxygen delivery and he became exhausted with accessory muscle use. He was transferred to intensive care for invasive ventilation. Bilateral crackles persist. Bedside assessment does not suggest an acute cardiogenic cause. Empirical antimicrobial treatment was started on admission and the team will reassess it with the clinical course.\n\nInvestigations and plan\nMetformin remains off. A second glucose of 263 led to a monitored insulin infusion, initially 2 units per hour with bedside titration. The family described normal strength and a physically demanding routine before this episode. A history of confusion with oxycodone was entered in the adverse reaction record. We discussed anticipated problems with delirium and deconditioning, and his spouse plans to bring his glasses and an orientation calendar."
+    },
+    "2026-10-15-progress_note": {
+      "visit_key": "2026-10-02",
+      "note_type": "progress_note",
+      "title": "Falling inflammatory markers but limited endurance",
+      "author": "Hava Mirost, MD",
+      "authored_at": "2026-10-15 14:10:00",
+      "content": "Interval history and examination\nHe opens his eyes to voice and follows the bedside team's instructions. Oxygen saturation is 96% on ventilator support. White count has fallen to 11.8 and CRP to 61. Creatinine has improved to 1.05. He tires early during assisted breathing trials despite improved oxygenation. Grip is weak bilaterally and he struggles to lift the heels from the bed.\n\nAssessment and plan\nThe change in strength appears symmetric. There is no facial asymmetry or abrupt focal deficit. Glucose remains above target at 218 during changes in tube feeding and the nurses are titrating the insulin infusion. Therapy has started supported sitting with attention to fatigue and line safety. The family understands that a better chest examination alone will not restore the endurance needed for independent breathing and transfers."
+    },
+    "2026-10-24-procedure_note": {
+      "visit_key": "2026-10-02",
+      "note_type": "procedure_note",
+      "title": "Nerve conduction and needle examination after extubation",
+      "author": "Lyle Tirren, MD",
+      "authored_at": "2026-10-24 14:10:00",
+      "content": "Indication and technique\nHe was extubated on October 18 and is now maintaining oxygenation without continuous supplemental oxygen. There is distal foot weakness, reduced ankle reflexes and burning discomfort in both soles. Motor and sensory responses are low in amplitude in a length-dependent distribution. Conduction velocities are relatively preserved. Needle examination of the right leg shows active denervation, most pronounced distally.\n\nFindings and disposition\nThe electrophysiologic pattern favors an axonal sensorimotor neuropathy associated with critical illness. Diabetes could contribute, but the abrupt functional loss during the admission is important. I found no convincing primary myopathic pattern. The rehabilitation team will reassess ankle stability and fall risk before attempting stairs."
+    },
+    "2026-11-02-discharge_summary": {
+      "visit_key": "2026-10-02",
+      "note_type": "discharge_summary",
+      "title": "Transfer to skilled nursing after prolonged admission",
+      "author": "Hava Mirost, MD",
+      "authored_at": "2026-11-02 14:10:00",
+      "content": "Hospital course\nPneumonia and acute respiratory failure have resolved. He is awake, conversant and off oxygen at rest, with saturation 95%. Glucose remains elevated at 173 and hemoglobin is 10.2. He needs two people to help him transfer from bed to chair and coughs when drinking quickly. A swallowing assessment and supervised meals are arranged at the receiving facility.\n\nDischarge plan\nThe current list includes basal insulin, amlodipine and a low bedtime dose of gabapentin for burning feet. Stress ulcer prophylaxis ended after ventilation. The therapy packet includes the nerve study and his previous independent mobility. His spouse has marked the five entrance steps on a sketch of the home."
+    },
+    "2026-11-10-imaging_report": {
+      "visit_key": "2026-11-10",
+      "note_type": "imaging_report",
+      "title": "Videofluoroscopic assessment of airway protection",
+      "author": "Nell Ithra, SLP",
+      "authored_at": "2026-11-10 14:10:00",
+      "content": "Findings\nOral preparation of soft solids is slow but effective. Consecutive thin liquid swallows lead to delayed laryngeal closure with a small amount of material below the cords. He coughs and clears it when prompted. No aspiration is visible during paced single sips. There is modest vallecular residue late in the study that clears with a second swallow.\n\nImpression\nPerformance deteriorated as the examination progressed. The effect of fatigue should be considered when interpreting a short bedside screen. We practiced pausing between sips with the patient and an aide. The receiving staff will document meal length, cough and the level of cueing needed when he is tired."
+    },
+    "2026-11-18-consult_note": {
+      "visit_key": "2026-11-18",
+      "note_type": "consult_note",
+      "title": "Transfer safety at the end of a therapy session",
+      "author": "Emrie Delrose, MD",
+      "authored_at": "2026-11-18 14:10:00",
+      "content": "Clinical findings\nHe can stand with both arms against the chair and a therapist at his hip. After three attempts the right knee starts to buckle. Distal foot clearance remains inconsistent. His spouse can steady the walker but cannot lift him if he loses balance. They describe a narrow turn immediately inside the front door.\n\nOpinion and recommendations\nThe therapy team will practice that turn with the same width marked on the gym floor. A second session after lunch will assess the effect of exertion and meal fatigue together. He wants to return home before the holidays and understands why the number of steps and the timing of meals matter to that decision."
+    },
+    "2026-11-30-progress_note": {
+      "visit_key": "2026-11-30",
+      "note_type": "progress_note",
+      "title": "Pacing during a supervised lunch",
+      "author": "Nell Ithra, SLP",
+      "authored_at": "2026-11-30 14:10:00",
+      "content": "Interval history and examination\nHe began lunch upright and independently used a second swallow after solids. After twenty minutes his pace increased, with two episodes of coughing during serial drinks. A visual cue on the cup restored single sips. He finished the meal without a change in voice or respiratory distress. The morning oxygen saturation was 97%.\n\nAssessment and plan\nWe asked nursing to record whether a cue was needed, instead of simply checking the meal as completed. His spouse was able to describe the pacing strategy and would be available for evening meals. Morning supervision remains unresolved. The team will coordinate lunch with a subsequent mobility trial to assess how much help he needs when fatigued."
+    },
+    "2026-12-16-procedure_note": {
+      "visit_key": "2026-12-16",
+      "note_type": "procedure_note",
+      "title": "Timed standing and stair preparation",
+      "author": "Sorin Elbre, PT",
+      "authored_at": "2026-12-16 14:10:00",
+      "content": "Indication and technique\nToday he walked 50 metres behind a rolling walker with a seated rest afterwards. Repeated sit-to-stand exercises required arm support, and we stopped step practice at the third rise when the knees began to tremble. He recovered with a short rest. No supplemental oxygen was needed. The Barthel score is 70/100, with bathing and stairs accounting for much of the residual dependence.\n\nFindings and disposition\nWe measured the practice step against the dimensions sent by his spouse. His preferred strategy of pulling on the rail places too much load through the wrists. The next session will test a lower pace with guarding from below and a chair available at the landing."
+    },
+    "2026-12-28-mdt_note": {
+      "visit_key": "2026-12-28",
+      "note_type": "mdt_note",
+      "title": "Options beyond the skilled nursing stay",
+      "author": "Emrie Delrose, MD",
+      "authored_at": "2026-12-28 14:10:00",
+      "content": "Conference review\nRowan can now transfer from a raised seat with standby assistance. He still requires hands-on help on steps after lunch. He remains off oxygen and reports less burning in the feet. Resting saturation 97%, hemoglobin 12.2 and albumin 3.6. Speech therapy reports that he needs fewer cues early in meals but still rushes at the end.\n\nRecommendations and ownership\nThe family can cover evening meals. They cannot safely provide lifting assistance at the entrance. We are requesting an assessment for a more intensive rehabilitation interval and a combined meal and stair trial. Tomorrow's transition round will consider access to the home, the spouse's schedule and what he can manage after exertion."
+    },
+    "2026-12-22-progress_note": {
+      "visit_key": "2026-12-22",
+      "note_type": "progress_note",
+      "title": "Bathroom and entryway simulation",
+      "author": "Tali Nerow, OT",
+      "authored_at": "2026-12-22 14:10:00",
+      "content": "Interval history and examination\nRowan brought the floor plan his spouse sketched. The walker clears the bathroom doorway with less than a hand width to spare. He needed a single prompt to lock the raised seat in place before turning. At the second transfer he reached for the towel rail, then corrected himself when reminded it would not bear his weight. Foot clearance was worse after the third repetition.\n\nAssessment and plan\nWe practiced turning toward the stable surface using the space available at home. His spouse can remove a small cabinet to widen the approach. We deferred an unsupervised trial pending the combined assessment after lunch. He is keen to demonstrate the transfer again without cues."
+    },
+    "2026-10-01-radiology_report": {
+      "visit_key": "2026-10-01",
+      "note_type": "radiology_report",
+      "title": "Chest radiographs for hypoxemia and productive cough",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-10-01 14:10:00",
+      "content": "Findings\nFrontal and lateral chest images were obtained with supplemental oxygen in place. Inspiratory excursion is reduced. There is dense airspace opacity posteriorly at the right base with visible air bronchograms. Less extensive patchy consolidation is present behind the left heart border. No large pleural effusion or pneumothorax is seen. The pulmonary vessels are not diffusely engorged.\n\nImpression\nBilateral lower lobe consolidation, more extensive on the right. In the setting of acute cough, chills and increasing oxygen requirements, multifocal pneumonia is favored. Findings were relayed to the emergency clinician."
+    },
+    "2026-10-21-progress_note": {
+      "visit_key": "2026-10-02",
+      "note_type": "progress_note",
+      "title": "Three days after extubation",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-10-21 14:35:00",
+      "content": "Respiratory and functional review\nThe tube came out on October 18. He speaks in short phrases without stridor and is tolerating longer periods off oxygen. His cough weakens with repetition. The swallow team advises continued supervision and a more detailed assessment as endurance improves. He cannot dorsiflex either foot against resistance.\n\nTransition plan\nEnteral intake is more predictable. The evening team will give the first 12 units of subcutaneous glargine at bedtime, with monitored overlap before stopping the intravenous insulin. Requested nerve conduction studies and a rehabilitation assessment. His spouse has asked how much help he will need for a pivot transfer."
+    }
+  },
+  "repairs": {
+    "imaging_studies": {
+      "2026-10-01-DX": {
+        "sha256": "2891192337f62db98d668b8cabaefc6b1f6260425d8b1282da5258f8c68eec7a",
+        "fill": [
+          "body_part"
+        ]
+      },
+      "2026-11-10-RF": {
+        "sha256": "66f5d9b39eab2b0311a4a080d2f0a1f616be3b4d4a1dd18468999dca32663338",
+        "fill": [
+          "body_part"
+        ]
+      }
+    },
+    "clinical_notes": {
+      "2026-10-01-emergency": {
+        "sha256": "69c710d860d5ff7a65ac37ba0ab378a2422a029554663e51078b0e409cfcc1cc",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-10-02-history_and_physical": {
+        "sha256": "510396c8636bb4d3998994c391a03aeaeeb513fe5fadbf6fbae8ddb2c38a09db",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "801e703d5a24ccf25775b75b5640de1297b03043e44887c14a7b2055d569f81a": [
+            "author",
+            "content"
+          ],
+          "e0b0830feb50b256b2d3c9b54263a9e70aaf303e7a754e2aa6161c11dd4d8773": [
+            "author"
+          ]
+        }
+      },
+      "2026-10-15-progress_note": {
+        "sha256": "b53ba892a4f2d890deff250d73c6b86e40d58a14a76b76605c2d37f15d63d977",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "eb227a504f1e003d572a6021ef634cfca0533f44adbcac0c620a9ba1979639dd": [
+            "author",
+            "content"
+          ],
+          "edf3aa780f404da1c3801b22977b25c64fd5fb057355fcf4dbe8936677482acf": [
+            "author"
+          ]
+        }
+      },
+      "2026-10-24-procedure_note": {
+        "sha256": "f54d57aca24a7e50b7725e8e13ad787925666015434f3215bef3dd5e73c28020",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-02-discharge_summary": {
+        "sha256": "7ce3430a7afdeb69b4b2d04a5087eba93839510258e0c0c4da71e7e1cb3c4d10",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "3164bb698fc4024ed4c0233bfab8f52e5d28eba2fc45feb161a3220f839a7ca9": [
+            "author",
+            "content"
+          ],
+          "03cee6007cf8676c63d6687ebcc5b6c9d10617069f55cb4b4061b0a64c75213c": [
+            "author"
+          ]
+        }
+      },
+      "2026-11-10-imaging_report": {
+        "sha256": "ba786071a94aafe47858736e70fdb524bd7f956eed207f24e7c392c95f67ef29",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-18-consult_note": {
+        "sha256": "3b6bc7e6e6f3ac1faff197375e2e40c30161dbbe10a6c2763bb68749f34724be",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "f8960f64a82e182669e65353869c0bca97690d9efc3ae1c531a29fe7d4de3343": [
+            "author"
+          ]
+        }
+      },
+      "2026-11-30-progress_note": {
+        "sha256": "61851515ab6b4a2b62f971252851c67b4e783110addd4f4aeed1fea36e15b88e",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-16-procedure_note": {
+        "sha256": "bae67bc4b1378f7b3c9abe153b24ec16fdf64d0e8c2f2f2cce7ac72e6b1148d4",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-28-mdt_note": {
+        "sha256": "3e44d463cb8b00f7e30fcf338619a1cc5d00455b5a4433729a31f2108a35de20",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "25f942032dd65b242f2fb730f5bcbc4dafdd17e14c37e9a336c992ad24d506f7": [
+            "author"
+          ]
+        }
+      },
+      "2026-12-22-progress_note": {
+        "sha256": "06f5d1bc05869a271d3ae082d794fc475e58b4b81ebd908725db558b03cb3dbb",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "procedures": {
+      "2026-11-10-92611": {
+        "sha256": "21a1644a706f945ba64f146ac71f3d5d9982940721bb1b352a91aab60d6636fd",
+        "fill": [
+          "performer"
+        ]
+      }
+    },
+    "visits": {
+      "2026-10-02": {
+        "sha256": "8f3d8ecc6a2887b694a7885d0e11a0ec5b089200965805a7230283b9a2d950e7",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-11-18": {
+        "sha256": "2d062e3393913ca85b3b71c8841bf350a29a9bd591b6eab4d239e502d969439b",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-12-28": {
+        "sha256": "8dcac3d888b572326a4111027bdcc81dd193588d642a4e90e13e188ec45a5d4c",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    }
+  }
+}

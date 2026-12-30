@@ -1,0 +1,4868 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-RD-002",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-0BB13B64",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "c51693b47ff223b75f3a30eb31181928142d001f56de81ced808727acf2f9465",
+        "set": {
+          "measured_at": "2012-07-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-1": {
+        "sha256": "6458d7893f5290a9de48510ce28889e2397a7e428c45ea4ad786428d5ff4d884",
+        "set": {
+          "measured_at": "2012-07-10 09:15:00",
+          "unit": "g/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-2": {
+        "sha256": "d5686b724c2c96ed26197b907c9dec23433b0d4a9374ad94536eca34993f0491",
+        "set": {
+          "measured_at": "2012-07-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "361b29c6e3ceee1c55ef08d6e2981d6b02b5ac2e88eee1b9a338e48a481f114a": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "283a4e82e469a1c42acbe75045df38064618c71963926984e056930e6ee4e86d",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-4": {
+        "sha256": "20b8a28c77f3333ff15a84781f3afc61b150c45619c90f0fba995f14d6ae8b37",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-5": {
+        "sha256": "9bfca21445b4b22dca9347ed0e8c102ba9b656d94d7f35c34fe58e678a27a3a2",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-6": {
+        "sha256": "131e92ff198a00e643bfafdd6c74ec926e73e458d841d08b98ddccabeb0d81f1",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "7d63403692acbf4fcc2c195f467f3da9e8305d43274be3c889b40d6518f40010": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-7": {
+        "sha256": "1a5a8a4b7bd7c7578bde5eee08af871869c804b29e7c638de49b6bd766960fcd",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N",
+          "value_numeric": 0.4
+        },
+        "earlier": {
+          "bb32d1c8870d7d9b7e56c59217d0b12ac2be817336e60d2366d5fb0c2cbdcd66": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "aff6521ef2d78c01fee55ec8ceb2ae9bf8a2f88db69a299ec8f611d4eb3adcc1",
+        "set": {
+          "concept_code": "50384-7",
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 150,
+          "abnormal_flag": "N",
+          "measurement_name": "eGFR (bedside Schwartz)"
+        },
+        "earlier": {
+          "95dcddcb7bc2740fc19df290e051da86d09340a529fbb4842b17656582377a3b": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-9": {
+        "sha256": "e018c44884cc51b69d20c67e094f544ba3d6a3a72804a347b176b0f724d0942d",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-10": {
+        "sha256": "3317da2e0df34515305a06d0428eab01a976b91067f52ea30ecbf94272b193a3",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-11": {
+        "sha256": "a51dac985b63d0438da23c280d1429c8c55a43294d65599d9e0cacdf0b80c705",
+        "set": {
+          "measured_at": "2018-01-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-12": {
+        "sha256": "dd216da9946d7d28dc29a4ec7e267656713752de12cfcb9e8cf2f9d0e1b89d8f",
+        "set": {
+          "concept_code": "50544-6",
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "ng/mL",
+          "abnormal_flag": "N",
+          "measurement_name": "Everolimus trough"
+        },
+        "earlier": {
+          "8ecac88811847d735c288eb05688cb7fd3b6e3e37a6b40a4684497b8d3f96b3e": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-13": {
+        "sha256": "1518fbd53e0a18e56e3cbca41574b41d7cd971b5316b94874456906c8c81912b",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-14": {
+        "sha256": "31338eb2eb5f5069a4fc60e0ced9b17940355112f157b1470ddfc8ca139f7899",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-15": {
+        "sha256": "3f0598ae35977c7d17aa590655ed6f25fa2c7a12ca5900c868dd5d34ad33c817",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-16": {
+        "sha256": "cb98110020cc6928984eaf67a5d0d3971484091b0e8128fcfeeafe9b52fe1c2c",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "354eddfb98b8677b1a06e6c1b53aefd49d9bde093a3f7c3e42ca43f697f08494": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-17": {
+        "sha256": "3b1667e3d93acc21be0cafd129a4c36f1d8d2330cb0a0d25dc04252d3ae9c62b",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N",
+          "value_numeric": 0.44
+        },
+        "earlier": {
+          "4aaf1fedc648382a3c4b709768ba9bd06fcf7991723b6a1bee24708d3938b1b3": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-18": {
+        "sha256": "17ea7dfc499fb7f414b92c596c2d34626478f0dbd235af9aa63c2f8545a7f577",
+        "set": {
+          "concept_code": "50384-7",
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 150,
+          "abnormal_flag": "N",
+          "measurement_name": "eGFR (bedside Schwartz)"
+        },
+        "earlier": {
+          "2b6f72cf73c73e7f6b415aa185c601b0ea82536e6e1473fc5d405695c68888ea": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-19": {
+        "sha256": "b2b69af6badd05aadae5d5cfa73dad5e0c2527dcbc76d3b6329795703ddde977",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-20": {
+        "sha256": "05f4d0c8b17e4173581fefaf606ebb5ca839cd841d5369e23bc18dbfe0756fa3",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-21": {
+        "sha256": "2d18c5e7751972f1199e40436813041a36c775722cd75ba26cfd89207464f43a",
+        "set": {
+          "measured_at": "2019-01-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-22": {
+        "sha256": "ed435769cf7263c035db0c0293942e4b2c1520818e53b67439290e8a6517aa13",
+        "set": {
+          "concept_code": "50544-6",
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "ng/mL",
+          "abnormal_flag": "N",
+          "measurement_name": "Everolimus trough"
+        },
+        "earlier": {
+          "7e6565d5434adb517e9f122f35322e80c92772aceec0ef2b3cf5de902406d189": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-23": {
+        "sha256": "1cb37eb7ac67c09fc274bb4e67b8e72b38c450307e78031131e1249be7639ef2",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-24": {
+        "sha256": "01398865b527bbf43183e4156cce589f76e8924fcd621eb7f4bd6e7b875bdeff",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-25": {
+        "sha256": "1928fe77932c65d8d37fde578be9696c87da584fe6da787a98415a56ccae721e",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-26": {
+        "sha256": "333a56df77867d2341925a5044dccd9eeab93eb0746d28c2a7de7c04e44437fd",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "8222ef83af620a8dee041819ae7c65328eceb48c7037b9daa576b7b7b09f4458": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-27": {
+        "sha256": "c21f453094df43cd8a8ed46b791cb1dcf27b4e7b3b357554853b0dcaf2e8ac1c",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N",
+          "value_numeric": 0.54
+        },
+        "earlier": {
+          "c85785d467fae57e21a9adbd85165f41c24a9380313a20665a4c9877fd691dd7": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-28": {
+        "sha256": "93b07a5e2e9999b7117eda3cb338d2fd01deb3e47f02e33974a6e047af75ae78",
+        "set": {
+          "concept_code": "50384-7",
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 150,
+          "abnormal_flag": "N",
+          "measurement_name": "eGFR (bedside Schwartz)"
+        },
+        "earlier": {
+          "715e25ab2a46bdf0764a556e648a7a50f2cd6c80d97c5b1ad215eeb5e32cb168": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-29": {
+        "sha256": "665f5c7261d6cc1a112809291e48413a56dfd92c75fc4f31380952e2339e6aca",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-30": {
+        "sha256": "d31ce0c3fcb639ab7681f7dec5125cd384e455219af6bbd748453b28116310e7",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-31": {
+        "sha256": "ad3e71f3ca8239c9d7a7d0720cb3590632e830ffab8857acd4e054bee996b02b",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-32": {
+        "sha256": "131e55c8f2599ce3bcf50555a56861b7a6db3b8f27214e39d10e036294fe15ac",
+        "set": {
+          "measured_at": "2022-01-10 09:15:00",
+          "abnormal_flag": "N",
+          "concept_code": "20454-5",
+          "unit": null,
+          "measurement_name": "Dipstick protein"
+        },
+        "earlier": {
+          "0b4a95339bd3b5cd8ef49954c2d0c48bbd2d0288156082945d5ed2cb74a92228": [
+            "concept_code",
+            "unit",
+            "measurement_name"
+          ]
+        }
+      },
+      "base-33": {
+        "sha256": "d076c794b43b839167eee1807012fd482ca613a47491a09f4ada972d5211711f",
+        "set": {
+          "concept_code": "50544-6",
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "ng/mL",
+          "abnormal_flag": "N",
+          "measurement_name": "Everolimus trough"
+        },
+        "earlier": {
+          "0782a057cfe08ef28b9a50280ba81ddda828636c48298fa941d1e512642b17df": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-34": {
+        "sha256": "fc5efffa41bc90a115d36cc97b85e163595a595f3125af8a92506e9719d7adc9",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-35": {
+        "sha256": "db17df4b3a96241e852b9a338d2a78eb226410c31393f0a40290ae1b3c509b08",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-36": {
+        "sha256": "6ae816bbdd140ed04d641b5b7410d87b148e380f0bde5c841acd9b7a998ec7c7",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-37": {
+        "sha256": "8f2bf1d6f59b8a4e4132c062b0f3bbe23cf856a854aa6e03e9df8ee8368d1d4a",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "0283d53c91f519e181580a3e477041039082b49ef15acb4dbf6859c8c6e76a40": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-38": {
+        "sha256": "71eadda2e7626ab58cdb7c6d90d1eb4026b7d7365da768613e86b3a4f0a070f7",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N",
+          "value_numeric": 0.65
+        },
+        "earlier": {
+          "5341f16db27e64f6b1775872d5ce3ae95b8643d396176b4f0dfc6b9f414c017e": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-39": {
+        "sha256": "ffdfe6f795cd6fe70bf9e15018ab461910256d803eea56a0d853201786ed1883",
+        "set": {
+          "concept_code": "50384-7",
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 150,
+          "abnormal_flag": "N",
+          "measurement_name": "eGFR (bedside Schwartz)"
+        },
+        "earlier": {
+          "2fe4c06a40e5fabd9c80b9f5a2bdeca46483960e33a4819e589d537cc964cfbe": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-40": {
+        "sha256": "aa679c078b85edeed23803ace32aebf797f41a66529aeede28edebfb62f89bb5",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-41": {
+        "sha256": "02fbb4b8acb3e695c3e582662bcebf92ca536fdcebf7aeb741bddec921169d80",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-42": {
+        "sha256": "11d444189cf1df65e9df41139f0093157659891d302dd1e78cc20a2dac5f5014",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-43": {
+        "sha256": "b974e2cc4ace8cb9afa5584516963893f4a6289f425e90d1403244691e965450",
+        "set": {
+          "measured_at": "2026-01-10 09:15:00",
+          "abnormal_flag": "N",
+          "concept_code": "20454-5",
+          "unit": null,
+          "measurement_name": "Dipstick protein"
+        },
+        "earlier": {
+          "32ba23632c7d8e373e6b3c5c9cc2642e369b7b1de6105142a5b56624776dc59f": [
+            "concept_code",
+            "unit",
+            "measurement_name"
+          ]
+        }
+      },
+      "alt-2020-06-15": {
+        "sha256": "a8fa12e235ce53c7a15811eac860414b42e8fdf9ee793672920f8b513b970f1c",
+        "fill": [
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "alt-2024-07-15": {
+        "sha256": "a8676172bca5ed8f49628a1d4b6169f8c322f079a49e94d09a8328ef65799cea",
+        "fill": [
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "alt-2026-12-08": {
+        "sha256": "163fd4d66f900a398f4813a0368e28afe922a6e562d85c6badeb494c6158337f",
+        "fill": [
+          "reference_range_high"
+        ]
+      },
+      "cr-2020-06-15": {
+        "sha256": "9e9dcabc2077e2e6f2885be39379b9a9f903087394dc0e1c05a34a79b70db7ad",
+        "fill": [
+          "value_numeric"
+        ]
+      },
+      "cr-2024-07-15": {
+        "sha256": "4ea93c504a4a9dbce543adb5b41d569eb1108cce379a52166aba019e88aac9bb",
+        "fill": [
+          "value_numeric"
+        ]
+      },
+      "cr-2026-12-08": {
+        "sha256": "015ef290fb1a936c0c60954e5aea3762a43a72234f26f3c1a4d744449e7184fc",
+        "fill": [
+          "value_numeric"
+        ]
+      },
+      "ever-2020-06-15": {
+        "sha256": "816ff08ca8f0518a9eef07b3991719cb5828b58d087ddc7f3812f8771c6248ea",
+        "fill": [
+          "measured_at"
+        ]
+      },
+      "na-2018-01-10": {
+        "sha256": "a0d0f26a9d12c4667dbd3b9279a94369b87b0e2311de1cf7b695caae73921728",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2019-01-10": {
+        "sha256": "6003bfb9f5feddbe7407896ce4f689a4e3e6ab164954aed680ffee08cc760482",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2020-01-15": {
+        "sha256": "0b23fa455b2a147b6fb6fe895abf2d2170d4d270e13f0cafab77ccd920bc6f6f",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2022-01-10": {
+        "sha256": "e5db2f5c5147c3dde62baad22e3d1917e859ae7ae50eddad7b15bbb794d64c6f",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2024-07-15": {
+        "sha256": "2b8754dffc6205c7826074901e052bbfb00b3a12ef3df139a432499a9f9a4352",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2026-01-10": {
+        "sha256": "89442ab15f1063ab1516b163d6d3ee8108d7fec39278b0f86c1d00aadc76a7c2",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2026-12-08": {
+        "sha256": "ed57e83f6757a6b74e8f2eb76a792a65bd9f1acee02f9d0d05222e500a19cc5a",
+        "fill": [
+          "measurement_name"
+        ]
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "94284b376ebd518991f48ce301226061ea2a2598e90a0e3cf0f8c5746f16428c",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "718384003",
+          "observed_at": "2015-01-20 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "84138484655d3d54930b7f84efe2a0761f17b468590ab2eead43f50b1027eba6",
+        "set": {
+          "concept_code": "99312-1",
+          "observed_at": "2012-06-08 10:15:00",
+          "value_text": "Five clusters in the day before presentation at five months"
+        }
+      },
+      "base-2": {
+        "sha256": "b8f7863403e50ff3715fe421d4f6cb2112eb9e65ef69f78a1b891b69b8392864",
+        "set": {
+          "concept_code": "99312-1",
+          "observed_at": "2012-07-10 10:15:00",
+          "value_text": "No daily spasms at six months on vigabatrin"
+        }
+      },
+      "base-3": {
+        "sha256": "471d8ecf8924920cbe0a6c486650631894bef6f3d542455eeda545665a36ef57",
+        "set": {
+          "concept_code": "99312-1",
+          "observed_at": "2014-01-10 10:15:00"
+        }
+      },
+      "base-4": {
+        "sha256": "7a3f7a617554efe39ce764ee7f270354a2cc96ee1b6bf3b1c5646a274e856018",
+        "set": {
+          "concept_code": "99312-1",
+          "observed_at": "2022-01-10 10:15:00"
+        }
+      },
+      "base-5": {
+        "sha256": "52659e6209b91825c94e970b115c0b06420983520dbd854513e5da7cde58015a",
+        "set": {
+          "concept_code": "99312-1",
+          "observed_at": "2026-01-10 10:15:00"
+        }
+      },
+      "base-6": {
+        "sha256": "85d8130b316042d7b88843048d9feed026ef16634ce7bfd1b46b48f5ba429837",
+        "set": {
+          "concept_code": "33728-7",
+          "observed_at": "2012-01-10 10:15:00",
+          "observation_name": "Left subependymal nodule size"
+        }
+      },
+      "base-7": {
+        "sha256": "376bf8cd3dfd585b08f751a998a7a43ac5c7fe728fc208b2d7a3943762423300",
+        "set": {
+          "concept_code": "33728-7",
+          "observed_at": "2016-01-10 10:15:00",
+          "observation_name": "Left subependymal nodule size"
+        }
+      },
+      "base-8": {
+        "sha256": "85fd1faa144e35352f56c22cad7e850bbe26511bab09dcbe9e187c633b6c853d",
+        "set": {
+          "concept_code": "33728-7",
+          "observed_at": "2018-01-10 10:15:00"
+        }
+      },
+      "base-9": {
+        "sha256": "c808e3a6a811694f2a5d7bf7ec73ded5709232c3fffa661396a8791af15e730a",
+        "set": {
+          "concept_code": "33728-7",
+          "observed_at": "2019-01-10 10:15:00"
+        }
+      },
+      "base-10": {
+        "sha256": "f8e802a3ce1057c31ddbbc6ec7c5773fbe2fc4b4c6cbf7fc5f3ca4f393064f2e",
+        "set": {
+          "concept_code": "33728-7",
+          "observed_at": "2020-01-10 10:15:00"
+        }
+      },
+      "base-11": {
+        "sha256": "b22cfb73d9558c2c4c962c0ce1b4d57f8fb83bb2ea010400741d51f6e08357ff",
+        "set": {
+          "concept_code": "33728-7",
+          "observed_at": "2022-01-10 10:15:00"
+        }
+      },
+      "base-12": {
+        "sha256": "88268df6142e9637fa26e7b92f5f533045601e9649ee3f4bda138c8225e914d4",
+        "set": {
+          "concept_code": "33728-7",
+          "observed_at": "2026-01-10 10:15:00"
+        }
+      },
+      "drug-prior-4": {
+        "sha256": "4c1d8d84da8e2e79b33ef1db132d256f548bf955e4799df23c7dddfe90abcefb",
+        "fill": [
+          "value_text"
+        ]
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "d5b1c3111c56cd30094c1abbe10ec745142eb96a72d55b98e2d6a2406f007267",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "13f4bc80711104b72f5a1c2c8fd5cf01486ec5a368d4f347e2ead85e64106932",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "490a728545be45bdc596da68c343f8223f675e426508733f624ab19ac5665450",
+        "set": {
+          "admission_date": "2012-01-08 07:30:00",
+          "discharge_date": "2012-01-08 12:00:00",
+          "department": "Newborn cardiology · fetal study review",
+          "visit_type": "outpatient_procedure",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-1": {
+        "sha256": "d020f5ce99ebd7e0aff5a9fdcb08d50c0dabcda17573995cb649ce05a70e2271",
+        "set": {
+          "admission_date": "2012-01-08 12:30:00",
+          "discharge_date": "2012-01-15 18:30:00",
+          "attending_provider": "Liselle Avren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "14d5bc163553d1fe6ae72a2d4cfaee859735e8ab7b25006015c58fefe72ef789": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "b9c4df415b3340ae007956d8d36c95d2799b22cbfc0b24aed560504fcbc0a3b8",
+        "set": {
+          "admission_date": "2012-02-10 07:30:00",
+          "discharge_date": "2012-02-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-3": {
+        "sha256": "44e73de738fd9b8e3a4b5f165553a3c21a25569de987432c120231ae30907d9b",
+        "set": {
+          "admission_date": "2012-07-10 07:30:00",
+          "discharge_date": "2012-07-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-4": {
+        "sha256": "0d170801c91a61a10110d0608908f5982ca20da7d257b71cca32f485b82ffbc3",
+        "set": {
+          "admission_date": "2013-01-10 07:30:00",
+          "discharge_date": "2013-01-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "93decd4ab9514851b9666a94b588d40c0afefb46d3c2ff1c6db38a31554a3a6d",
+        "set": {
+          "admission_date": "2014-01-10 07:30:00",
+          "discharge_date": "2014-01-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-6": {
+        "sha256": "6ffb1022c8fd915993faa60637a710ca7e1ac59345400a5ed91f1cea54cbd6d9",
+        "set": {
+          "admission_date": "2012-03-15 07:30:00",
+          "discharge_date": "2012-03-15 18:30:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-7": {
+        "sha256": "541186468270f38ae4b91d700067538e496dd0ea9c079a003873945c935a8651",
+        "set": {
+          "admission_date": "2012-06-08 07:30:00",
+          "discharge_date": "2012-06-08 12:00:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-8": {
+        "sha256": "8f6de9c6d5417e2c525d5175f051bf05af426a2ead13775acca6eca1fc9df649",
+        "set": {
+          "admission_date": "2012-06-08 12:30:00",
+          "discharge_date": "2012-06-18 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "1a10bc88470ce17ce7eb3ecd9af52279e29181fc7e9f9e2cd9154a2445a4937d": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-9": {
+        "sha256": "b8a2fafc7e91251f6708fc08887332a8f423b2f8701f030ce2dfce3b86f6550e",
+        "set": {
+          "admission_date": "2012-08-15 07:30:00",
+          "discharge_date": "2012-08-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "51bcbc556439d20daa374f0512aabd2fb0b1f4887a037965155e2501e75d14e2": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-10": {
+        "sha256": "b0626981223028ff88a60168917b929e600cafed9a1c373b9f3d9066e7bdc19e",
+        "set": {
+          "admission_date": "2013-01-15 07:30:00",
+          "discharge_date": "2013-01-15 12:00:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "7a25b125ecad464f15d64fe6b3642e46e812f9df3594eb10012bb8c8f490f9e8": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-11": {
+        "sha256": "c68a883f320f545643507b1ad638bd47f0cc2b4784b3559677454b452650da4d",
+        "set": {
+          "admission_date": "2013-07-15 07:30:00",
+          "discharge_date": "2013-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "6250c320828f32b4a0aa07f689ef0fc811afdc3bbf4299a3bd862ca799a4220b": [
+            "attending_provider"
+          ],
+          "b102b1bfacc9f501e531a82ab9f509e3ed686c4c6f086023c49136860ab7baf4": []
+        }
+      },
+      "base-12": {
+        "sha256": "70938e259ca1e996840753d2fe3219a90d89e24592421f9cddab49ed92cc90a0",
+        "set": {
+          "admission_date": "2014-07-15 07:30:00",
+          "discharge_date": "2014-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "c9f7f9618e7e8df9b8feb3e12564cf2d4ee8ae035d8b114f52d9a909dc8d00a7": [
+            "attending_provider"
+          ],
+          "4bc09ae318c23bd1794a7c6893588b45af0b8c7f7a49e4426901e745ea20bcc0": []
+        }
+      },
+      "base-13": {
+        "sha256": "9a54bfa20ef21cbf8f1541efaad8abbed2a86fa752d0626f0e643775b2154c8a",
+        "set": {
+          "admission_date": "2015-07-15 07:30:00",
+          "discharge_date": "2015-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "0935d8a55cecaa89db735b91033cc3216dbdfe231109b90c5de9ae58f415ddfc": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-14": {
+        "sha256": "9c8b937191f0c6f6100140841f168f9dfbcd246634bd45e295bead6398637280",
+        "set": {
+          "admission_date": "2016-07-15 07:30:00",
+          "discharge_date": "2016-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "1ec2e341441be3462e5ca50b6b2490b8a282ebe89e0cc50f256daf11a9e7ab5d": [
+            "attending_provider"
+          ],
+          "59629b70c8442459c6c79c36035e8d3f7919f524868f844cbb44e339f1a55a74": []
+        }
+      },
+      "base-15": {
+        "sha256": "683191bdb8517832e0a98e555c42cd4e479a8d2a5814b3effd3dd7c194ff43a1",
+        "set": {
+          "admission_date": "2017-07-15 07:30:00",
+          "discharge_date": "2017-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "e3a31ddf18ac732264bb810b51f180e1bf307c2f836d297645e29853ff6e5a25": [
+            "attending_provider"
+          ],
+          "80a398baaf3da748ebfa4021602b6ade74ec7488e16ccd728419cc98e3cfa821": []
+        }
+      },
+      "base-16": {
+        "sha256": "f0915bc7f70efab07c97a38acb056723c40e5f79307b85bce908970d29a08588",
+        "set": {
+          "admission_date": "2018-01-20 07:30:00",
+          "discharge_date": "2018-01-20 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "a30c15aa9678f0b847e7445dfaf43ff67fd32cf8904de5264670c4669d175b50": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-17": {
+        "sha256": "a4406073b06492d8d47b37a2274b134ccc623acf8ad1975cb71867dc7d7caf5b",
+        "set": {
+          "admission_date": "2019-01-15 07:30:00",
+          "discharge_date": "2019-01-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "b46f4cf32e6c42547a02fae2249cc1ae54165305abe9435b2caa381e94707219": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-18": {
+        "sha256": "34c6ffff46b107ebc5f2768ef41ab3cc5d82761f4f32b2c652984f81fe394107",
+        "set": {
+          "admission_date": "2020-07-15 07:30:00",
+          "discharge_date": "2020-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "599d213659176ba976be741ce5f02b1b0dc8c936b571f82a4043235b93815e1c": [
+            "attending_provider"
+          ],
+          "10742c6bb6bd72bef547ec7f991ff436fc88eddf20c4dbba6ec059cf05f7499f": []
+        }
+      },
+      "base-19": {
+        "sha256": "3605fd3457dfdebe546f35d241fcedbd8abbaa93cedf2c43892c6b30359c0aee",
+        "set": {
+          "admission_date": "2021-07-15 07:30:00",
+          "discharge_date": "2021-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "c618b3b8c35c1f345a642a9145caaf7e19d1acd8358dfb56c3db951b0f556c7f": [
+            "attending_provider"
+          ],
+          "eedcc65a0f65417916df987daeeb8cae963f291f3292fad360596bc5f2481357": []
+        }
+      },
+      "base-20": {
+        "sha256": "d8c14463b6adefc5d83992dbec25720738aea5030d1e41ff125377504c2bc584",
+        "set": {
+          "admission_date": "2022-07-15 07:30:00",
+          "discharge_date": "2022-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "97957ec8a339dabc253a35ff4950c1066cff3e275ca4448105b0d3e79cec5180": [
+            "attending_provider"
+          ],
+          "a07409068cb0c3a4e1a76ce451f6f7f48d67b0af8332dc5ed65154adf06bfef5": []
+        }
+      },
+      "base-21": {
+        "sha256": "a338a944e9195a796086fdbd7c0b9f216fd7068a3ac1875a5967a3d26d6ab539",
+        "set": {
+          "admission_date": "2023-07-15 07:30:00",
+          "discharge_date": "2023-07-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "4bd2645d633f2d0a7a8bb1606a359b1b2c4f5f62cdf4e320464da2637bf2bd5f": [
+            "attending_provider"
+          ],
+          "a4c5e7f94ec0b6e1311a5fa56720332513452229cc77e11aef84a528429da648": []
+        }
+      },
+      "base-22": {
+        "sha256": "b6044af7aabcdff139a4b25a156d009e8e2ae9f914125e5687770af9ee07351c",
+        "set": {
+          "admission_date": "2024-01-15 07:30:00",
+          "discharge_date": "2024-01-15 18:30:00",
+          "attending_provider": "Kalven Morlin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "b107de7b9872c7114e4621275fc77c15242cb2adcf73d9d89d812c037097dc10": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-23": {
+        "sha256": "673ff1fafc6b63e3534076e7cc210f70673017039a51a24153697387f1c4b07d",
+        "set": {
+          "admission_date": "2025-01-10 07:30:00",
+          "discharge_date": "2025-01-16 18:30:00",
+          "visit_type": "inpatient",
+          "attending_provider": "Everil Mondren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "b0fdbd1dae144d9c3048347f38bf2e983dfb8b0b95562420ee9c1b4eb29228d3": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-24": {
+        "sha256": "1ed5411463704028313fdfc10cd5bfb621ebc97ffcfb979da35710eb9f42a2e3",
+        "set": {
+          "admission_date": "2025-03-10 07:30:00",
+          "discharge_date": "2025-03-12 18:30:00",
+          "attending_provider": "Everil Mondren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "46a8257969a42d0ce1dbbd484a88a792fe10cfcc9c130f28433767293b67eb1e": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-25": {
+        "sha256": "c14b8e7a1fa4439ce9e8a654e94185d0268c20b74464b5d49bf767c2129f862b",
+        "set": {
+          "admission_date": "2013-01-15 12:30:00",
+          "discharge_date": "2013-01-15 18:30:00",
+          "attending_provider": "Marna Olven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-26": {
+        "sha256": "aa6eca85d99b85166956a296c5738462efa22578a018a21ec5bf5da2f413c77b",
+        "set": {
+          "admission_date": "2016-01-15 07:30:00",
+          "discharge_date": "2016-01-15 18:30:00",
+          "attending_provider": "Marna Olven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "96f389fed52919f3c29d30f09c630215839d59fa7371ee60d34e22aafc5745ec": []
+        }
+      },
+      "base-27": {
+        "sha256": "8f41cccd13b8f08989ed2c2e7dcefc9ede13774b2800362412c2358ce094600b",
+        "set": {
+          "admission_date": "2022-01-15 07:30:00",
+          "discharge_date": "2022-01-15 12:00:00",
+          "attending_provider": "Marna Olven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "cd90ef96cd1f3c9aec9cbfba466a10b150ae87f2a8830615a5453165d20f3f80": []
+        }
+      },
+      "base-28": {
+        "sha256": "e89c6929c750600eb7d0dc1cb8bb5395cdf304fec15696c845d77163c75139e6",
+        "set": {
+          "admission_date": "2017-06-01 07:30:00",
+          "discharge_date": "2017-06-01 18:30:00",
+          "attending_provider": "Vern Tirrell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-29": {
+        "sha256": "4daba4b68a440c3e66e95a3fd7cc2295d8689eaa2dd0db6cbbe013faf54f3508",
+        "set": {
+          "admission_date": "2020-06-01 07:30:00",
+          "discharge_date": "2020-06-01 18:30:00",
+          "attending_provider": "Vern Tirrell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "b7bf7d5ac97ae6041b8200a89fe60a85a428674c15a5cdc9f6d1565b982c3dbb": []
+        }
+      },
+      "base-30": {
+        "sha256": "1792a42407e920c4576bd4f5fb9a22fdd1babb6c96ddf7f518ea8ce8459f4c08",
+        "set": {
+          "admission_date": "2015-01-20 07:30:00",
+          "discharge_date": "2015-01-20 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-31": {
+        "sha256": "a7895b0b5a157764f73fd1d1c76a94fc3e7543bc5bdbd133c8d3a7fa881d42b1",
+        "set": {
+          "admission_date": "2016-06-15 07:30:00",
+          "discharge_date": "2016-06-15 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "80cb9ed024e2fd74aee1ffca68fbb57c38686bc3c688b579fd97040e2481e888": []
+        }
+      },
+      "base-32": {
+        "sha256": "a173d1b5c5b5ecf8bfbbb06cdacbc4764dc0f66863467e2b9b0ebb269f11aafb",
+        "set": {
+          "admission_date": "2017-01-15 07:30:00",
+          "discharge_date": "2017-01-15 18:30:00",
+          "attending_provider": "Mira Sevrel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "9ea2b702142db55ae65133073196805d0da36fb257f68d7bb08edc88be5de4eb": []
+        }
+      },
+      "base-33": {
+        "sha256": "a81985678f773e8c337c53e5a98f7a7c5bdb63515ac6d83dbca85a4ab80bed89",
+        "set": {
+          "admission_date": "2019-06-15 07:30:00",
+          "discharge_date": "2019-06-15 18:30:00",
+          "attending_provider": "Mira Sevrel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "1819d10227497ca2f1db6f10e6ec4cc79c67dc0e6b71cc12d14d5410488ba8df": []
+        }
+      },
+      "base-34": {
+        "sha256": "8a9ca55614685576b4f064de464f7d638a2406004c6080f1c294a03190c2ca7d",
+        "set": {
+          "admission_date": "2020-01-15 07:30:00",
+          "discharge_date": "2020-01-15 18:30:00",
+          "attending_provider": "Nara Astorel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-35": {
+        "sha256": "1bea1aab4a42e66505ab6460a5c394f0a90ad0acbd8296c6af5602b25edf1260",
+        "set": {
+          "admission_date": "2022-01-15 12:30:00",
+          "discharge_date": "2022-01-15 18:30:00",
+          "attending_provider": "Nara Astorel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "503bc2cf3eb6489932dfceeafb48d01f26dde1d3eb6e877b20bef1b1d03eb4d0": []
+        }
+      },
+      "base-36": {
+        "sha256": "bc2913f7ab14c0a5a8df74e1b3d1b1a9a09eebef152a96a9ea7fd2c5bbea7f78",
+        "set": {
+          "admission_date": "2024-07-15 07:30:00",
+          "discharge_date": "2024-07-15 18:30:00",
+          "attending_provider": "Nara Astorel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "ec1d50cc64b28785b57e555ecf9297a4be9d160bd926a834ae225daa2aa7eb5a": []
+        }
+      },
+      "base-37": {
+        "sha256": "915fc46ad681768c2ed2c8443ec53411b09ff746bf122e15d575ac4f6ec43fba",
+        "set": {
+          "admission_date": "2023-01-10 07:30:00",
+          "discharge_date": "2023-01-10 18:30:00",
+          "attending_provider": "Aslen Vorne, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-38": {
+        "sha256": "e1001f0b093f213ea59b2abe2294a7d61cc241955009af5c7a84b6b07bbfdd79",
+        "set": {
+          "admission_date": "2018-06-15 07:30:00",
+          "discharge_date": "2018-06-15 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "020bbb290bb1b09e4c118880f092f0e93c8d73cc35f4f3f71f23e1fd7e6b552b": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-39": {
+        "sha256": "c7c7c5a0ec7729f4f756b520229cd81e37522f60cc1dccaf76af1b78cf12df3d",
+        "set": {
+          "admission_date": "2020-06-15 07:30:00",
+          "discharge_date": "2020-06-15 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "5742580321798488575f666ba6adaa2e6018b6a412299cfe46b2b25584a8cf99": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-40": {
+        "sha256": "a3786dc3456ff9fbc8e5dc4d1f91e269ca1877d1d47d2633a7db8c0e2cacdb23",
+        "set": {
+          "admission_date": "2022-06-15 07:30:00",
+          "discharge_date": "2022-06-15 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "8387cfc810c5cf9b6868cd7281c8951ccb709585c5b6ea928930e4c0c487f299": [
+            "attending_provider"
+          ],
+          "9575138858c1a993b1f4071b0eb4c444e68ef192f8d73c41b82349b7834695ef": []
+        }
+      },
+      "base-41": {
+        "sha256": "fec103100b7be824d63ade1a073d669c5a3fd4093654d8b143ed21c547d7af48",
+        "set": {
+          "admission_date": "2024-06-15 07:30:00",
+          "discharge_date": "2024-06-15 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "31961a8c6845bad31bca1a80c0be8887896efee6677b00b8aa0d00ca633045ea": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-42": {
+        "sha256": "ac83a4c0e1311028f86a80f5537cea238e3bac37e10c6b36631db87bc6b5b79f",
+        "set": {
+          "admission_date": "2026-01-15 07:30:00",
+          "discharge_date": "2026-01-15 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "701fc3c7be600444aaadaa4e55febf7ef05718391d9e50564bd0126836a6c289": [
+            "attending_provider"
+          ]
+        }
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "8605755be2ba29289fa552aae1572f5d0db57ffdceb5d2422d894405b9617ae0",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Roya Fenwicke, MD",
+          "concept_code": "93304",
+          "procedure_name": "Limited newborn echo with review of prior fetal study",
+          "performed_date": "2012-01-08",
+          "notes": "Targeted postnatal assessment of outflow after fetal echocardiography showed ventricular tumors. Largest 12 mm on the left."
+        }
+      },
+      "base-1": {
+        "sha256": "3db8fac5df7959397f066d23567165ff9fffed4e723006127c1e2f86a4204104",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Miko Alvren, MD",
+          "concept_code": "70551",
+          "procedure_name": "Noncontrast neonatal brain MRI"
+        },
+        "earlier": {
+          "13b82d4bf50afe2c3e74d9f4aebbffccb901adc378196446f6bb1ad9c709af9e": [
+            "concept_code",
+            "procedure_name"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "99468d3e00cc3d308b56dc2b4e9b280cbce30b6bd76f85fbfbf78671fdfa85dd",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Kalven Morlin, MD"
+        },
+        "earlier": {
+          "64be14b9198b5078a7053623da8f057c01acb7c9772719f478d922a79edcfe32": [
+            "performer"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "46328adcb4b6479e0090eb8c4c2727e95de8be54a2572b220af5440ef7811a8b",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Kalven Morlin, MD"
+        },
+        "earlier": {
+          "891fba344bdf2f83630cc9590ae335db0d1911123327e7d2fe5fd84b6f122a9a": [
+            "performer"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "1e8cffb04e3c223017446394af69781f03d7e184b18e91d3fbe28a5b5fce2432",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Kalven Morlin, MD"
+        },
+        "earlier": {
+          "e449412b7a1508a52f38788f27f1092ec5c91bea040402377c271352e3649a6a": [
+            "performer"
+          ]
+        }
+      },
+      "base-5": {
+        "sha256": "3bda9ff24063fab25f31148a70aedd7aac9cd909fef122bc47411415895c3491",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Kalven Morlin, MD"
+        },
+        "earlier": {
+          "c2093f378c60732730e554fa9ec7f9e76449be83c464a1bfa168899637ee4066": [
+            "performer"
+          ]
+        }
+      },
+      "base-6": {
+        "sha256": "78fc200d8fdbac66f475f4df0d9783402db75de7068f4955c4db481aa29c4341",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Kalven Morlin, MD",
+          "concept_code": "95726",
+          "procedure_name": "Interpretation of five-day stereo-EEG with video"
+        },
+        "earlier": {
+          "494c3915595c863930d00aea692ec82e67100c6a35cbb18924b8869dfe0250b8": [
+            "performer"
+          ]
+        }
+      },
+      "base-7": {
+        "sha256": "4bf2c4266d6f4e7235fdceb3d3f6ae96556f746aeb665976baf0c8304963db5a",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Everil Mondren, MD",
+          "laterality": "left",
+          "body_site": "Cervical vagus nerve"
+        },
+        "earlier": {
+          "5870b923dbb17a5a73e68c8ab0c55b80ea5a53a909eae6a7890c074898b51136": [
+            "performer"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "0f3a0b1355993c5fa80a3bb95bea6d476254a478dee38b2461a84e5b1b2f3322",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Marna Olven, MD"
+        }
+      },
+      "2012-06-15-95816": {
+        "sha256": "80157066bae19d8b0c0ba57df1357678c5e98defc21323bb97b24e8b24320f94",
+        "fill": [
+          "performer"
+        ]
+      },
+      "2025-01-10-61760": {
+        "sha256": "f21d5f4732bb19fac96b35b35c6d9cf7f4ff1a8acd0e0183fef460946764ef8a",
+        "fill": [
+          "performer"
+        ]
+      },
+      "2025-01-10-95700": {
+        "sha256": "9d904d823d532ae2d7d53cc5730aa94be532d600c770968209baea63c979079d",
+        "fill": [
+          "performer"
+        ]
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "3faf51468fd50c11a4086ce4882232889127de24dc6ad6d7cb612bff4fbc7580",
+        "set": {
+          "title": "Preserving function during adolescence with TSC2-related disease",
+          "clinical_question": "Can we align renal and brain surveillance with stimulator checks and review everolimus exposure before changing seizure therapy?",
+          "summary": "She is 14. Infantile spasms gave way to refractory focal seizures. She now averages two seizures per month on oxcarbazepine, cannabidiol and vagus nerve stimulation. The left subependymal giant cell astrocytoma measures 9 mm and the largest right angiomyolipoma 32 mm.",
+          "scheduled_at": "2026-12-30 10:30:00",
+          "created_at": "2026-12-16 11:18:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "e7b3c3337795c2333b419e9f22038aebe7515f836ab62e5f3ec5acd75dacff85": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "5d90452cb86efb43ffae2aab3cd59c9d4841b695c948d843e67849eae45e4b30",
+        "set": {}
+      },
+      "base-1": {
+        "sha256": "95f78aa26a9b5fa09b346abd35827d4198c2b916a624afc81171ee40025fc3d6",
+        "set": {
+          "onset_date": "2012-06-08"
+        }
+      },
+      "base-2": {
+        "sha256": "227b3efb7ccd53935c17cc6ae77d4a580802e6691bd4bab19f575eb7fd2c9ee8",
+        "set": {}
+      },
+      "base-3": {
+        "sha256": "6a67c536a4352c0ae2e895a068d4c0d3e8e0fadba88071638ef60d6636f58308",
+        "set": {
+          "onset_date": "2018-01-10"
+        }
+      },
+      "base-4": {
+        "sha256": "d377fbe080b15e682835c9bd6ccb58a29b5c12780b48c8207d4e9cea23cd5f31",
+        "set": {
+          "concept_code": "D17.71",
+          "onset_date": "2020-01-10"
+        }
+      },
+      "base-5": {
+        "sha256": "07454ea1d542c824f67ad7458a31da72ffa85701be9036099221d46f5390f40a",
+        "set": {
+          "onset_date": "2015-01-20"
+        }
+      },
+      "base-6": {
+        "sha256": "818489eba205b411db9115d27217793adba1787a1584d761fc7f30220bf0cf38",
+        "set": {
+          "onset_date": "2015-01-20"
+        }
+      },
+      "base-7": {
+        "sha256": "b7b2bfa6736bcba76ffed1c64d53564efd8e449ae48d532e38ad3303f95570f1",
+        "set": {
+          "concept_code": "D23.39"
+        }
+      },
+      "base-8": {
+        "sha256": "1124adbd6078b312378a710cddc777008824eab35ee22c9869036682ebef067f",
+        "set": {
+          "concept_name": "Solitary retinal astrocytic hamartoma",
+          "concept_code": "D31.21",
+          "onset_date": "2013-01-15"
+        }
+      },
+      "base-9": {
+        "sha256": "5f45a7b58fdc2e84be96e72c1bc0eef2c1c579d21402b8d4f3def1501cd06bff",
+        "set": {}
+      },
+      "base-10": {
+        "sha256": "151901189ed8381cf4e5c5a5ac3fe170c1cb573bf308f3db581ce9c1e36f5b80",
+        "set": {}
+      },
+      "base-11": {
+        "sha256": "7511f9c3f3eb26759512ec5f29143e3a7d005ed6cc1d61cc681d6d7dd0f0864d",
+        "set": {
+          "concept_code": "254244007",
+          "vocabulary": "SNOMED"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "82e43f9644fab8b8ef77a607d200892a0016caa6f1ad4ec6d4ef6d6001cc3a70",
+        "set": {
+          "concept_code": "14851",
+          "vocabulary": "RxNorm",
+          "frequency": "in two divided doses",
+          "prescriber": "Kalven Morlin, MD",
+          "start_date": "2012-06-10"
+        },
+        "earlier": {
+          "5c6bfac1a2991915bf03b9d0d1ed24efd90f6ee040c22206fec117439c23342a": [
+            "prescriber"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "3294c19024973fbe3f7608c9cee8df33721235f7a9f6e2b74d6497d103d94090",
+        "set": {
+          "concept_code": "32624",
+          "vocabulary": "RxNorm",
+          "frequency": "in two divided doses",
+          "prescriber": "Kalven Morlin, MD"
+        },
+        "earlier": {
+          "a1ab6031990302718ca9af248d1eb529521fac96c905cd6158b488e06f1ca734": [
+            "prescriber"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "d27d98c1e5ed106ec4d14a7005fdd3ccf686240a5f6b054be50e444557c10647",
+        "set": {
+          "concept_code": "141704",
+          "vocabulary": "RxNorm",
+          "prescriber": "Kalven Morlin, MD",
+          "end_date": "2020-05-31",
+          "status": "completed"
+        },
+        "earlier": {
+          "daf451225ec708a1227549fcaef47cab3cc9d27019fb3eab0136ef85ed1b0015": [
+            "prescriber",
+            "end_date",
+            "status"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "d495ea53889dcee741ba935d7d2a0fef6976698f7bb7a8c68d3ed12a112fbae3",
+        "set": {
+          "drug_name": "Sirolimus",
+          "concept_code": "35302",
+          "vocabulary": "RxNorm",
+          "prescriber": "Vern Tirrell, MD"
+        }
+      },
+      "base-4": {
+        "sha256": "c23a48824bf961f68cb933311b466df4412624d1927bc957879f3104472bca3c",
+        "set": {
+          "drug_name": "Cannabidiol",
+          "concept_code": "2045371",
+          "vocabulary": "RxNorm",
+          "frequency": "in two divided doses",
+          "prescriber": "Kalven Morlin, MD",
+          "end_date": "2024-01-16",
+          "status": "completed",
+          "dose_value": 5
+        },
+        "earlier": {
+          "381a7c647c44c5926dfdd1b5f2e4f95ea753cf5211359bda21cc71c1080d8d80": [
+            "prescriber",
+            "end_date",
+            "status",
+            "dose_value"
+          ]
+        }
+      },
+      "base-5": {
+        "sha256": "4d3ea19cb11b7168db7c50224b2903984a9c69bcea60de73399f40232197ff73",
+        "set": {
+          "concept_code": "6711",
+          "vocabulary": "RxNorm",
+          "prescriber": "Risa Delvine, MD"
+        }
+      }
+    },
+    "drug_eras": {
+      "base-0": {
+        "sha256": "639246fcdf111c37eb49483e2d89160e05dc8dc295684d8a25681edcb32d8698",
+        "set": {
+          "era_start": "2012-06-10"
+        }
+      },
+      "base-1": {
+        "sha256": "72ac7265d17a7fddebaaf8d6cec67b37c6a09020c24590d9df99a49bdf349399",
+        "set": {}
+      },
+      "base-2": {
+        "sha256": "39ef8eb9767508aeb21179c525f0d56f36f798f930462c0273c3a0f06cb0bfd6",
+        "set": {
+          "era_end": "2020-05-31"
+        }
+      },
+      "base-4": {
+        "sha256": "2dbc2dc01ecdadf8e3638f2a29735f164d3baed22038c9c7de5be2f19d41b1e2",
+        "set": {
+          "drug_name": "Cannabidiol",
+          "era_end": "2024-01-16"
+        },
+        "earlier": {
+          "3f73596372871074874342dddb7d936e4360e3fb58f568621d5e3274540f1b76": [
+            "era_end"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "e766c9617e1fcf77e242db35d2ba041b9c2697a152137137d7b261450459f404",
+        "set": {
+          "drug_name": "Sirolimus"
+        }
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "396942978f49d9d447c890c1cc438b9b53014cbdfb85f7e80b98588ba96e5e0d",
+        "set": {
+          "concept_name": "Drug-resistant focal epilepsy",
+          "era_start": "2013-07-01"
+        }
+      },
+      "base-1": {
+        "sha256": "07cb5bcbb49a6e6ad840dd7cf7dd875b826865b7721567aff9ac4a9ac3569c43",
+        "set": {
+          "era_start": "2018-01-10"
+        }
+      },
+      "base-2": {
+        "sha256": "1bb357bf9df649c5f32c79a8b726a1ee8ac1b1d49be6793b72098cf4fc7b33a2",
+        "set": {
+          "concept_name": "Bilateral renal angiomyolipomas",
+          "era_start": "2020-01-10"
+        }
+      },
+      "base-3": {
+        "sha256": "f2309a4adf1e2e23535ca71c4e3d91635a7290bc5547a6f24cab52ba51712626",
+        "set": {
+          "era_start": "2015-01-20"
+        }
+      },
+      "base-4": {
+        "sha256": "47b15b80cd5e5b450b891ab7ad12e03b42afaab03297d79a96dc9603bf796ee9",
+        "set": {}
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "46d1f6e5662c36536284d6286edf0f395b4ff74f5f8874ffbd2775cdd6adf3b4",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2012-01-08 11:10:00",
+          "visit_key": "base-0",
+          "title": "Fetal echo review and limited newborn echocardiogram",
+          "content": "Findings\nThe maternal record includes a fetal echo from 15 September 2011 with multiple bright ventricular masses. Today, after delivery, I reviewed those clips and obtained limited parasternal and apical views in the nursery. The largest left ventricular focus measures 12 mm. Both outflow tracts are patent and there is no pericardial fluid.\n\nImpression\nLikely multiple rhabdomyomas. This entry dates the newborn examination and review of prenatal images. Transfer for rhythm observation, a full congenital heart survey and assessment for tuberous sclerosis."
+        }
+      },
+      "base-1": {
+        "sha256": "6da32f4b58729694ff4eeb8c34b42c596eea4f76b5c4af3e2c37ea9ace3d216b",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2012-01-10 14:20:00",
+          "visit_key": "base-1",
+          "note_type": "radiology_report",
+          "content": "Findings\nOn complete postnatal imaging there are two homogeneous masses in the left ventricle measuring 12 and 8 mm, with a 6 mm focus in the right ventricle. Inflow and outflow are unobstructed. Systolic function is normal on both sides and there has been no sustained tachycardia on monitoring.\n\nImpression\nMultiple nonobstructive rhabdomyomas, in keeping with the prenatal suspicion. Check rhythm after discharge and document regression with serial echocardiography. Return sooner for poor feeding, color change or sweating with feeds."
+        }
+      },
+      "base-2": {
+        "sha256": "435e3f11436e5a936a7057d469cf2e24aeac664061cd6238482d60acf46e8e0c",
+        "set": {
+          "author": "Miko Alvren, MD",
+          "authored_at": "2012-01-10 15:15:00",
+          "visit_key": "base-1",
+          "content": "Findings\nAge-appropriate immature myelination. There are at least twelve areas of abnormal cortical thickening and signal, concentrated in the frontal and temporal lobes. Several subependymal nodules project into the lateral ventricles. The largest measures 5 mm just behind the left foramen of Monro. No transependymal edema or ventricular enlargement.\n\nImpression\nCombination of cortical tubers and subependymal nodules supports tuberous sclerosis complex. The left periventricular nodule provides a baseline for surveillance."
+        },
+        "earlier": {
+          "169bff12e1ad7a49ab9ad4ddd5343eef1ff1e041863568f6da4ba61ce00f37ff": [
+            "authored_at"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "359270059571d63a004fc14eac8a2b27a2cdf6953fc4e74ca9ff8b122c684b5f",
+        "set": {
+          "author": "Inez Sorevin, MD",
+          "authored_at": "2012-03-15 14:20:00",
+          "visit_key": "base-6",
+          "note_type": "genetics_consult",
+          "content": "Phenotype and pedigree\nBlood testing identifies heterozygous TSC2 NM_000548.5:c.5024C>T (p.Pro1675Leu), reported pathogenic. The cardiac and brain findings independently meet clinical criteria. Targeted testing of both parents is negative in peripheral blood, supporting an apparent de novo event. A negative parental test cannot exclude germ cell mosaicism.\n\nCounseling and testing\nDiscussed variable expression and the limits of predicting seizure severity from genotype. Parents will record any repetitive movements, especially on waking. Arrange renal, ophthalmic, developmental and serial neurologic assessment."
+        }
+      },
+      "base-4": {
+        "sha256": "c4daec889dcb8ec594d753713d4c8448ce207216b9bc0eeb81df75d6ab9894eb",
+        "set": {
+          "author": "Risa Delvine, MD",
+          "authored_at": "2012-06-08 11:10:00",
+          "visit_key": "base-7",
+          "content": "Presentation and examination\nFive months old today. Her mother counted five clusters of sudden flexion yesterday, each with ten or more individual movements. She has stopped reaching for a familiar toy. Between spells she tracks briefly, moves all four limbs and is breathing comfortably. No fever or recent change in feeding.\n\nEmergency course and disposition\nReviewed the home recording with the neurology service. Concern for infantile spasms in a child with cortical tubers. Admit for urgent EEG and observed treatment. Her parents know to call staff at the beginning of a cluster."
+        }
+      },
+      "base-5": {
+        "sha256": "57489355581f2eaca01395d6e37407cf41a9f95c56e647b287138b3801e835c0",
+        "set": {
+          "author": "Kalven Morlin, MD",
+          "authored_at": "2012-06-15 14:20:00",
+          "visit_key": "base-8",
+          "content": "Clinical review\nEEG on June 10 showed hypsarrhythmia. Vigabatrin was begun that day at a total of 50 mg/kg/day in two doses. The family has seen no clusters since yesterday morning and the repeat tracing today no longer shows hypsarrhythmia. She reaches for the red ring again.\n\nPlan\nContinue observation and reinforce the suspension preparation with both caregivers. Ophthalmology documented baseline visual behavior and a fundus examination. Formal perimetry is not feasible at this age. We discussed the potential for permanent visual loss and the need for serial review."
+        },
+        "earlier": {
+          "4f95132756a59ef1f0ed91141d9912bdd41529e5dd1d8a31d803f08b1e0524d3": [
+            "author"
+          ]
+        }
+      },
+      "base-6": {
+        "sha256": "f656209c35bb357ca28020f45d7de27ac6a5bcc06880b5383c73c03304dff11d",
+        "set": {
+          "author": "Kalven Morlin, MD",
+          "authored_at": "2012-08-15 14:20:00",
+          "visit_key": "base-9",
+          "content": "Clinical review\nFollow-up EEG at 7 months of age shows no recurrence of hypsarrhythmia. Background activity improved but still showing multifocal sharp waves predominantly right temporal. Developmental assessment shows some recovery but remains delayed. Continue vigabatrin with ophthalmology monitoring.\n\nPlan\nHer mother will continue to mark any brief periods of arrest in the home calendar. We reviewed how the persistent spikes differ from a clinical recurrence and arranged early developmental therapy."
+        },
+        "earlier": {
+          "652559a22fc624a46c5b802ecdcb8b2c3c1b6f57fb82eac29472dcd7a56dfeb6": [
+            "author"
+          ]
+        }
+      },
+      "base-7": {
+        "sha256": "641ff6c09ca69f913a805189fd8ec80c643e620958a315dc91cebdcaeab144d3",
+        "set": {
+          "author": "Marna Olven, MD",
+          "authored_at": "2013-01-15 14:20:00",
+          "visit_key": "base-25",
+          "content": "Clinical review\nDilated fundoscopic exam reveals a solitary retinal astrocytic hamartoma near right optic disc, approximately 1mm. Left eye unremarkable. No evidence of vigabatrin retinal toxicity on electroretinography. Hamartoma is non-visually significant. Annual surveillance recommended.\n\nPlan\nI reviewed the fundus drawing with the parents. Fixation is central with either eye uncovered. Arrange interim safety checks while she remains on vigabatrin and retain the annual retinal photographs for comparison."
+        }
+      },
+      "base-8": {
+        "sha256": "957eb548143a9aa9bf89288c950db04d22797c8beb38ad14c80ebcc6d7f54c34",
+        "set": {
+          "author": "Risa Delvine, MD",
+          "authored_at": "2015-01-20 14:20:00",
+          "visit_key": "base-30",
+          "content": "Clinical review\nAt three years her Bayley-III cognitive composite is 72 and expressive language approximates an 18-month level. Social reciprocity is limited on structured observation, with repetitive sorting and distress at transitions. ADOS-2 supports autism. Adaptive skills across dressing, feeding and communication lag substantially even with modeling at home.\n\nPlan\nAutism and a working diagnosis of mild intellectual disability based on the combined adaptive and developmental assessment. Reassess cognition after entry into school. Refer for occupational therapy, speech therapy, behavioral support and a visual schedule."
+        }
+      },
+      "base-9": {
+        "sha256": "dbea99367e7600d4b159ddd4e372c3cc7c87f04609e8fb2c6a1d04792ac4f252",
+        "set": {
+          "author": "Vern Tirrell, MD",
+          "authored_at": "2017-06-01 15:00:00",
+          "visit_key": "base-28",
+          "content": "Clinical review\nExam reveals multiple small facial angiofibromas (adenoma sebaceum) across malar region, typical TSC distribution. Also noted: >3 hypomelanotic macules on trunk and lumbosacral shagreen patch. Topical sirolimus 0.1% initiated for facial angiofibromas with good evidence base in TSC.\n\nPlan\nHer mother demonstrated application to the raised facial papules while avoiding the eyelids and lips. The lumbar plaque is asymptomatic. Photographs today will allow a site-by-site comparison if the papules bleed or become more prominent."
+        },
+        "earlier": {
+          "277067ef7991965a067a1a86ecaead8c1f1678d5589ff675ed5d3c09bc6d1272": [
+            "authored_at"
+          ]
+        }
+      },
+      "base-10": {
+        "sha256": "3865f4f86a6b33ebbdab1a8af089f98d8cf03fc2d5c3dedcba5d73a01cb05972",
+        "set": {
+          "author": "Kalven Morlin, MD",
+          "authored_at": "2018-01-20 14:20:00",
+          "visit_key": "base-16",
+          "content": "Clinical review\nReviewed the January 10 MRI with pediatric neurosurgery and her mother. The nodule behind the left foramen of Monro is now 13 mm, previously 9 mm. There is early ventricular asymmetry without headache, vomiting or altered arousal. The trajectory and location support SEGA. A complete resection would carry risk to the adjacent fornix.\n\nPlan\nAfter discussing monitoring and surgical alternatives the family elected everolimus at an initial 4.5 mg/m² daily. Check trough, lipids, counts and liver tests. New vomiting, headache or somnolence requires urgent reassessment for obstruction."
+        },
+        "earlier": {
+          "cbdb39bc30b2897b265191374f36a10f6b1cdf1cd3c0030d1588dffa0fd3cc3c": [
+            "author"
+          ]
+        }
+      },
+      "base-11": {
+        "sha256": "357fc3e830595f80ffffc74f48138889dc030317e1670f590b73e39ba72029bd",
+        "set": {
+          "author": "Risa Delvine, MD",
+          "authored_at": "2018-06-15 14:20:00",
+          "visit_key": "base-38",
+          "title": "Early tolerance of everolimus and oral ulcer review",
+          "content": "Clinical review\nFive months into everolimus her appetite dipped during a short episode of oral soreness. The two buccal ulcers have healed and intake has returned to baseline. No morning vomiting, change in gait or difficulty waking. The family brings the dosing record and asks about long-term monitoring.\n\nPlan\nContinue mouth care and watch for recurrent stomatitis. Obtain interval brain imaging and pre-dose drug concentration with fasting metabolic tests. Revisit systemic treatment if the ventricular asymmetry persists or toxicity interferes with feeding."
+        }
+      },
+      "base-12": {
+        "sha256": "47bef23f35fb7c0337fab45ad58f496a4280d92130912e696f0e8854281782fc",
+        "set": {
+          "author": "Nara Astorel, MD",
+          "authored_at": "2020-01-15 14:20:00",
+          "visit_key": "base-34",
+          "content": "Clinical review\nFirst definite bilateral fat-containing renal masses on the January 10 examination. The dominant right lesion measures 21 mm and the left lesions 15 and 8 mm. No blood in the collecting systems or evidence of a recent bleed. Pressure is 101/63 and there has been no visible hematuria.\n\nPlan\nAngiomyolipomas in a child already taking everolimus for SEGA. Review renal imaging at least annually while establishing growth rate. Her mother will seek assessment for new flank pain, pallor or gross hematuria."
+        }
+      },
+      "base-13": {
+        "sha256": "c0f22fc48253e8500d9c56d9edbc4e314a14d8041619ae810411a7069de6d5b0",
+        "set": {
+          "author": "Kalven Morlin, MD",
+          "authored_at": "2025-01-15 14:20:00",
+          "visit_key": "base-23",
+          "content": "Clinical review\nStereo-EEG with 14 depth electrodes over 5 days reveals at least 4 independent seizure foci involving bilateral frontal and right temporal regions. Given multifocal onset, resective epilepsy surgery is not recommended. VNS implantation offered as palliative neuromodulation approach.\n\nPlan\nOne habitual event began with right hand stiffening and preserved contact, another with a brief startle. The differing electrographic onsets explain the limited value of targeting a single tuber. Her last everolimus dose before implantation of the electrodes was January 2. Keep it on hold until the surgical team has inspected the scalp after electrode removal. Discuss the aim of reducing injury and recovery time with the family."
+        },
+        "earlier": {
+          "1b5c136cfe091227a5152624d5baff6a10edfdae7331c5a6ae05515778fce22f": [
+            "author",
+            "content"
+          ]
+        }
+      },
+      "base-14": {
+        "sha256": "d3b08da14a5daa4c4e57d6c4e68d9628b6ac3caa93954cc9cab1926c15adf855",
+        "set": {
+          "author": "Everil Mondren, MD",
+          "authored_at": "2025-03-10 14:20:00",
+          "visit_key": "base-24",
+          "note_type": "operative_note",
+          "content": "Exposure and findings\nThrough a transverse left neck incision the carotid sheath was opened and the vagus nerve isolated under direct vision. Coils were seated without tension. The lead was tunneled to a left infraclavicular generator pocket and secured with a slack loop. Impedance was within specification and no rhythm change occurred on testing.\n\nProcedure and recovery\nHemostasis confirmed before layered closure. Extubated with symmetric movement and an audible voice. Output left off pending wound review. Plan initial stimulation at 0.25 mA for 30 seconds every five minutes with outpatient titration."
+        },
+        "earlier": {
+          "016739175b1bacec35bae51ac0e7f81daeea35f569399618cde4c771af1969ee": [
+            "author",
+            "content"
+          ],
+          "617a35f4426bb440f9617a7f395c6ad651e0e12b6d30368535b00e5c488b83f2": [
+            "author"
+          ]
+        }
+      },
+      "base-15": {
+        "sha256": "6771b3b08d57424107d6dde44401dbf9cc9193d8aeffc1230b4a6d606922e906",
+        "set": {
+          "author": "Risa Delvine, MD",
+          "authored_at": "2026-01-15 16:30:00",
+          "visit_key": "base-42",
+          "content": "Clinical review\nAt 14 she is managing a longer school day with an aide and a communication tablet. Since stimulation began, her family reports about two seizures per month, down from four. Brain imaging shows an unchanged 9 mm SEGA. We deferred abdominal MRI after implant review. Ultrasound shows a 32 mm right renal lesion. Prior chest CT for exertional symptoms showed no cystic change.\n\nPlan\nStart the transition checklist with her mother, including a medication sheet, the device card and school instructions. She will practice pointing to the site of pain on a body diagram before visits."
+        },
+        "earlier": {
+          "6a1d4da21f8bd55dea7801b3f5d2613ffa7550b09dd3debf052ca714180b0379": [
+            "authored_at",
+            "content"
+          ]
+        }
+      },
+      "base-16": {
+        "sha256": "8f25af6335f1747bfb81ae4620a5d400c9ab600dd7d14d3836b12a2a7fbdb46d",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2012-02-10 14:20:00",
+          "visit_key": "base-2",
+          "content": "Clinical review\nReview of her two newborn echocardiograms shows stable cardiac rhabdomyomas. Natural regression expected. No arrhythmias on Holter monitor. Normal biventricular function maintained. Continue serial echo every 6 months until regression documented.\n\nPlan\nHer parents describe comfortable feeds without cyanosis. Femoral pulses are equal and there is no hepatomegaly. The next visit will compare the left ventricular focus directly with the original 12 mm measurement.",
+          "title": "One-month rhythm and rhabdomyoma review"
+        },
+        "earlier": {
+          "7d5bb9b50531a3d6aafd7e5c7851d521391cee5c457bfd33e1b98f55ed1ba802": [
+            "content",
+            "title"
+          ]
+        }
+      },
+      "base-17": {
+        "sha256": "9f5e2c5193d82f5d5bcecd09c6f007d6ed0bed696d641b521fa9bf61625e860a",
+        "set": {
+          "author": "Risa Delvine, MD",
+          "authored_at": "2026-01-15 11:35:00",
+          "visit_key": "base-42",
+          "content": "Clinical review\nEight years of treatment this month. The January 10 pre-dose level is 8.4 ng/mL within the 5–15 target. Height 154.3 cm and creatinine 0.65 mg/dL give a bedside Schwartz estimate of 98 mL/min/1.73 m². ALT is just above the local upper limit. Cholesterol is 225 and triglycerides 195 mg/dL. The diary documents the prior fourteen-day hold for stomatitis in 2020 and both surgical interruptions last year. She remains on 3 mg daily.\n\nPlan\nContinue dietary review and repeat the fasting panel. Check the everolimus level around changes in cannabidiol or oxcarbazepine exposure. Obtain a first morning urine specimen if trace protein persists."
+        },
+        "earlier": {
+          "43e097dc14ca44e94c8f7dbbfd8034a570474ccb62335926d285337db4b9a760": [
+            "authored_at",
+            "content"
+          ]
+        }
+      },
+      "base-18": {
+        "sha256": "a40e8e436dbbe927d8e158df8bc95c8b98ccb83b2907f94a3f1f33a8ae97148c",
+        "set": {
+          "author": "Kalven Morlin, MD",
+          "authored_at": "2026-01-15 12:45:00",
+          "visit_key": "base-42",
+          "content": "Clinical review\nVNS implanted March 2025, titrated to therapeutic settings over 3 months. Seizure frequency reduced from approximately 4/month pre-VNS to 2/month. She takes oxcarbazepine 30 mg/kg/day and cannabidiol 10 mg/kg/day. Family reports improved alertness and reduced postictal periods.\n\nPlan\nNeither parent has needed to use the magnet for a prolonged event this term. Repeat the school teaching session and review logs before increasing output, as the family notices brief voice changes during stimulation."
+        },
+        "earlier": {
+          "b582a18baa9e9bbf02e3ecfe1be3387a09e5b586019d856bf1c1fac245c1d12f": [
+            "author",
+            "authored_at",
+            "content"
+          ]
+        }
+      },
+      "base-19": {
+        "sha256": "b85cbe41403208f148d8bf1609e5a0fb16b5849ca07c7c5c0473c31634d04e13",
+        "set": {
+          "author": "Risa Delvine, MD",
+          "authored_at": "2026-01-15 09:40:00",
+          "visit_key": "base-42",
+          "content": "Clinical review\nIsabella attends special education program with 1:1 aide. ABA therapy discontinued at age 10 per family preference. Speech therapy continues twice weekly. Functional communication via AAC device with some verbal phrases. Sleep improved on melatonin 3mg nightly. No significant behavioral crises in past year.\n\nPlan\nShe selected the picture for school when asked where she would like to practice new words. Her aide will use the same symbols for headache and abdominal pain at home and in class."
+        },
+        "earlier": {
+          "1268169a74e3f52ce43f194d21f2ca8d330af9dca27ad200a9effb56d3675fa2": [
+            "authored_at"
+          ]
+        }
+      },
+      "2012-06-18-discharge_summary": {
+        "sha256": "3798b6be0258fe7c588d0324916d6c6daf7dcdba449fa76c287ee769d570dec4",
+        "fill": [
+          "author"
+        ]
+      },
+      "2019-01-15-progress_note": {
+        "sha256": "11751a1c40670c298002e530693b4cd81883d3a022c4f0409fb82c62a0116a36",
+        "fill": [
+          "author"
+        ]
+      },
+      "2022-01-10-radiology_report-2": {
+        "sha256": "ebdc0d6e4e5730310b766e223ffe618830c367308610e702172e90a0be9e2481",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2025-03-12-discharge_summary": {
+        "sha256": "aea6661700c6c4c62a831bf3837c72f880ea09fecad50bce52e3918b9f7b4037",
+        "fill": [
+          "author",
+          "content"
+        ]
+      },
+      "2026-01-10-radiology_report-2": {
+        "sha256": "29f558acf3504fdcd121e95c597a946ef2ed36ca50df3faccd5618989e1e7486",
+        "fill": [
+          "title",
+          "authored_at",
+          "content"
+        ]
+      },
+      "2026-12-08-mdt_note": {
+        "sha256": "2c4b1f6b85a72ef1f7d2ef8d336fe2dd39e2fac9487215c9969af35b3f4ff3a6",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "b0f0604edbf18dee5d8200e5954af6dfddbe81f183da644fca0cd5ecda706341",
+        "set": {
+          "study_uid": "2.25.281392493870737021378645200279467032748",
+          "study_date": "2012-01-08",
+          "body_part": "heart",
+          "description": "Limited neonatal echo with review of the fetal echocardiogram",
+          "accession_number": "AVD096AF53"
+        }
+      },
+      "base-1": {
+        "sha256": "a7e1d51d66edf03645bdd6949338787e23f0fb941809c81a55aa8324ceb5625c",
+        "set": {
+          "study_uid": "2.25.90577751735213933369558404340265414517",
+          "body_part": "heart",
+          "description": "Full neonatal cardiac survey for multiple rhabdomyomas",
+          "accession_number": "AV23791EEF"
+        }
+      },
+      "base-2": {
+        "sha256": "5d891e8f3083f599b9624cb951b6782afe4ec47afe1dcc281ad923e1af735c92",
+        "set": {
+          "study_uid": "2.25.196380580075088173421686372434772975545",
+          "body_part": "heart",
+          "description": "Six-month echo for cardiac rhabdomyomas",
+          "accession_number": "AV637329BB"
+        }
+      },
+      "base-3": {
+        "sha256": "60b2e4bc046d927552db7fa0bde7272fd2c0bf59f5f646794a637c0ac4bae598",
+        "set": {
+          "study_uid": "2.25.166872597662312194640632584331338828147",
+          "body_part": "heart",
+          "description": "Residual cardiac mass at one year",
+          "accession_number": "AV47314471"
+        }
+      },
+      "base-4": {
+        "sha256": "c0e4e19f5c5213c87fa880c00dd12b80664edd6a07202a16c295847b80b5319e",
+        "set": {
+          "study_uid": "2.25.304774386027976308982550281335227119843",
+          "body_part": "heart",
+          "description": "Two-year cardiac surveillance",
+          "accession_number": "AV9A3A160C"
+        }
+      },
+      "base-5": {
+        "sha256": "40b3a901052fc374e4ba2792359ecc47d015b8cbe4e17b4a82aeeef8a75ede5e",
+        "set": {
+          "study_uid": "2.25.237403759525332660535575914968300028879",
+          "modality": "MR",
+          "body_part": "brain",
+          "description": "Neonatal MRI with cortical tubers and a left subependymal nodule",
+          "accession_number": "AV81A49987"
+        }
+      },
+      "base-6": {
+        "sha256": "22d3f91198a4200f1d723f0384bb0e5112c3abac8fb4de4db3ef5423265ba711",
+        "set": {
+          "study_uid": "2.25.75434021179114935360823853945525207450",
+          "modality": "MR",
+          "body_part": "brain",
+          "description": "Growing subependymal nodule beside the left foramen of Monro",
+          "accession_number": "AV40922C5B"
+        }
+      },
+      "base-7": {
+        "sha256": "0df6b9c2518a7bc06c1d4d9f94acd7845c7b71474782559de57accdce405c8bf",
+        "set": {
+          "study_uid": "2.25.243876430643786560838860515225307993306",
+          "modality": "MR",
+          "body_part": "brain",
+          "description": "Enlarging SEGA with early left ventricular dilatation",
+          "accession_number": "AVDF9A6914"
+        }
+      },
+      "base-8": {
+        "sha256": "8c647be5535a773f445698313bbf4726a478b9b23fc0d94b25ead54317656df9",
+        "set": {
+          "study_uid": "2.25.158353953593973049522924285644081732496",
+          "modality": "MR",
+          "body_part": "brain",
+          "description": "Reduction of SEGA on mTOR inhibition",
+          "accession_number": "AV9D0DA3CA"
+        }
+      },
+      "base-9": {
+        "sha256": "08f06428fd6200292fc73b774bf69cdbc6f54cebf2dd90169d3c42ebf8c0a41d",
+        "set": {
+          "study_uid": "2.25.251841975806894018186378969930326622783",
+          "modality": "MR",
+          "body_part": "brain",
+          "description": "Brain surveillance during everolimus treatment",
+          "accession_number": "AV814E7A4C"
+        }
+      },
+      "base-10": {
+        "sha256": "6f4e743c2686163e53e18374f09bdcf343b7f6a5afcfd4c6d02b6f3d3a20f908",
+        "set": {
+          "study_uid": "2.25.44096829805535385496158594787352208456",
+          "modality": "MR",
+          "body_part": "brain",
+          "description": "Follow-up brain MRI after VNS placement",
+          "accession_number": "AV9E4E8C12"
+        }
+      },
+      "base-11": {
+        "sha256": "c646c60fe33ea4b43c72572f3f640fef0cb5dae4747f677ed93f78be3615ddc1",
+        "set": {
+          "study_uid": "2.25.84172035953344925099439122497802429513",
+          "modality": "MR",
+          "body_part": "kidneys",
+          "description": "First measurable bilateral renal angiomyolipomas",
+          "accession_number": "AVA1D8250D"
+        }
+      },
+      "base-12": {
+        "sha256": "f0c282771c96f855015af31865518ca749ed68408237ceb3a75a3024740a82a9",
+        "set": {
+          "study_uid": "2.25.300831480794686692785104142359237720573",
+          "modality": "MR",
+          "body_part": "kidneys",
+          "description": "Asymmetric growth of the right angiomyolipoma",
+          "accession_number": "AV6159A5E9"
+        }
+      },
+      "base-13": {
+        "sha256": "a85d7d4491162659433769cd12ad2b0713d395fb8a7e601080e4d980941888ad",
+        "set": {
+          "study_uid": "2.25.338311057854898039208758271719100880899",
+          "modality": "US",
+          "body_part": "kidneys",
+          "description": "Renal ultrasound after stimulator placement",
+          "accession_number": "AVF33CA5B0",
+          "num_instances": 51
+        },
+        "earlier": {
+          "a8a473624696b2aa6cec9ceb941daf8773ae90b8180a90ca29fb53be59d06213": [
+            "modality",
+            "description",
+            "num_instances"
+          ]
+        }
+      },
+      "base-14": {
+        "sha256": "8e1dbc6a3ce3d2c25ec02a3447368a57e0fe148340a75706bfd6be0fb882ec52",
+        "set": {
+          "study_uid": "2.25.60172428179802766420635172492514843147",
+          "body_part": "chest",
+          "description": "Chest CT for exertional breathlessness in tuberous sclerosis",
+          "accession_number": "AV74B9FA7D"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "617719f0f59055e9a79e56264fd2360c254091e669b3599cbc0e6e21bf2807bd",
+        "set": {
+          "series_uid": "2.25.145275451661092600594174191144055885515",
+          "description": "Ventricular cine and color Doppler",
+          "num_instances": 45
+        }
+      },
+      "base-1": {
+        "sha256": "16e16b02a8f3f005c0c59c443fc0470c3695dee9f43a394ff945e81238d5d55e",
+        "set": {
+          "series_uid": "2.25.193823557831272686558891612465022470994",
+          "description": "Ventricular cine and color Doppler",
+          "num_instances": 52
+        }
+      },
+      "base-2": {
+        "sha256": "08f4dfd161607fb9e39c136b96cbeb09240eefb9d764ee8e6b7c4a94597ba44f",
+        "set": {
+          "series_uid": "2.25.103686299374231378778890546304735971968",
+          "description": "Ventricular cine and color Doppler",
+          "num_instances": 48
+        }
+      },
+      "base-3": {
+        "sha256": "23b9f848cf79dbd0ef26086aec49cfc54a8e9d00d9f35c5810850107277801c8",
+        "set": {
+          "series_uid": "2.25.161091974392639675785267778417515297185",
+          "description": "Ventricular cine and color Doppler",
+          "num_instances": 40
+        }
+      },
+      "base-4": {
+        "sha256": "a9794e9207a1f2eb3ae86e277b65facaaca5c93194570fb5a004717b34c76035",
+        "set": {
+          "series_uid": "2.25.327939478086460205297668566044465967702",
+          "description": "Ventricular cine and color Doppler",
+          "num_instances": 38
+        }
+      },
+      "base-5": {
+        "sha256": "667125b4fccc4dd121955f5f568bc7fe6a84e721fef1b2ec17483927d780a9a7",
+        "set": {
+          "series_uid": "2.25.190393268532933918743009668826544269688",
+          "modality": "MR",
+          "description": "Axial T2",
+          "num_instances": 40
+        }
+      },
+      "base-6": {
+        "sha256": "0b2bea1decc39507f460549029a371aa4a74e1a5b3b7e78d7f0147d88b768ad0",
+        "set": {
+          "series_uid": "2.25.31314092400422199214520226684649206640",
+          "modality": "MR",
+          "description": "Axial T2",
+          "num_instances": 40
+        }
+      },
+      "base-7": {
+        "sha256": "286b6c0d04f1729358b2fcd5bc4591c907b0e2dc2bf3aaa64fca5d74710c148e",
+        "set": {
+          "series_uid": "2.25.329497270290304166455832633758997934455",
+          "modality": "MR",
+          "description": "Axial T2",
+          "num_instances": 40
+        }
+      },
+      "base-8": {
+        "sha256": "85b530689345601539812e25e822ee6862f1078918edd8cd97615420cca07d36",
+        "set": {
+          "series_uid": "2.25.275625717667497377176893955031186484106",
+          "modality": "MR",
+          "description": "Axial T2",
+          "num_instances": 40
+        }
+      },
+      "base-9": {
+        "sha256": "584b2286ba0968816bf82ac108d641bb6cff8b1f060d17b4b59c316fac44b5de",
+        "set": {
+          "series_uid": "2.25.279495405055808590017304552382206511253",
+          "modality": "MR",
+          "description": "Axial T2",
+          "num_instances": 40
+        }
+      },
+      "base-10": {
+        "sha256": "1204ee2e9a86017f98706cda499cc65230de4010969506602d59673e0d12c81d",
+        "set": {
+          "series_uid": "2.25.105859489316340649376980075394745800260",
+          "modality": "MR",
+          "description": "Axial T2",
+          "num_instances": 40
+        }
+      },
+      "base-11": {
+        "sha256": "6d17936eb9dfa012c64d5b6555258a0914a067c884ac116f7c0beac4ebfebd8a",
+        "set": {
+          "series_uid": "2.25.175804039378336939151605651579467138899",
+          "modality": "MR",
+          "description": "Coronal T2",
+          "num_instances": 32
+        }
+      },
+      "base-12": {
+        "sha256": "e656798290f8557cb5cb9944e5adb4e99613f6054bfeaf8d38474b74bc5cba0b",
+        "set": {
+          "series_uid": "2.25.126592502904420352352315556073279033949",
+          "modality": "MR",
+          "description": "Coronal T2",
+          "num_instances": 32
+        }
+      },
+      "base-13": {
+        "sha256": "9a4aa30bd07fc84cf999b8c687fe64629e418a17323cd9ddd781847edf2db8b5",
+        "set": {
+          "series_uid": "2.25.92132338504934150096340279858148556471",
+          "modality": "US",
+          "description": "Bilateral gray scale renal survey",
+          "num_instances": 20
+        },
+        "earlier": {
+          "c8582f5ab399c8fe280136fcb2299a221504dd1b047b0aaabdef160469cee4bf": [
+            "modality",
+            "description",
+            "num_instances"
+          ]
+        }
+      },
+      "base-14": {
+        "sha256": "38dca61dccfd833438e40f56f82fcbc7b2dc5603e5c3a3d351d69b037b68cd82",
+        "set": {
+          "series_uid": "2.25.163078045937809825380676838012874651884",
+          "description": "Low-dose thin sections",
+          "num_instances": 104
+        }
+      },
+      "base-13-2": {
+        "sha256": "bc7326c439d6b7874fa4af7ebe0fe8a328610b11b01c34329aaa4d9f7f1a3f1f",
+        "fill": [
+          "modality",
+          "description",
+          "num_instances"
+        ]
+      },
+      "base-13-3": {
+        "sha256": "0870877a0202f09a4d03d11b7597d4a422ae798e4f9d30a479aa67803697d45e",
+        "fill": [
+          "modality",
+          "description",
+          "num_instances"
+        ]
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "55d635d0dc97e24fc52ed02c8b4dd15758f61290d2db59a7681199f1f219633a",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000548.5:c.5024C>T (p.Pro1675Leu)",
+          "position": 2087897,
+          "actionability": "Coordinate renal imaging and neurologic surveillance.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0-0": {
+        "sha256": "3ac22a969865a586754fc35f4b1643235cbac5eedad2a4f58ac4ef81d5a9de34",
+        "fill": [
+          "measured_at"
+        ]
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Newborn cardiac assessment after masses on the fetal echocardiogram",
+      "observed_at": "2012-01-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Multisystem evaluation after transfer to the neonatal unit",
+      "observed_at": "2012-01-08 13:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of rhythm monitoring and ventricular function",
+      "observed_at": "2012-02-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Cardiac tumor size and feeding tolerance at six months",
+      "observed_at": "2012-07-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Residual left ventricular mass at one year",
+      "observed_at": "2013-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Check for residual obstruction or intracavitary tumor",
+      "observed_at": "2014-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-6": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Disclosure of TSC2 sequencing and parental results",
+      "observed_at": "2012-03-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-7": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Clusters of flexion events with loss of previously acquired skills",
+      "observed_at": "2012-06-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-8": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "EEG confirmation and supervised introduction of vigabatrin",
+      "observed_at": "2012-06-08 13:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-9": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Repeat EEG after cessation of clinical spasms",
+      "observed_at": "2012-08-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Medication tolerance and developmental progress after West syndrome",
+      "observed_at": "2013-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "New right temporal epileptiform discharges off vigabatrin",
+      "observed_at": "2013-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Focal seizure burden and safety in childcare",
+      "observed_at": "2014-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-13": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Language delay and the effect of disrupted sleep on seizures",
+      "observed_at": "2015-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of a growing left subependymal nodule",
+      "observed_at": "2016-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Planning brain surveillance with behavioral support for scans",
+      "observed_at": "2017-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Ventricular enlargement adjacent to a growing intraventricular lesion",
+      "observed_at": "2018-01-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-17": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of imaging and laboratory response to everolimus",
+      "observed_at": "2019-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Return to therapy after painful oral ulcers",
+      "observed_at": "2020-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-19": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "School rescue plan and review of awake focal seizures",
+      "observed_at": "2021-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Persistent seizures despite weight adjustment of oxcarbazepine",
+      "observed_at": "2022-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of possible surgical localization",
+      "observed_at": "2023-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-22": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Tolerability after introduction of cannabidiol",
+      "observed_at": "2024-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-23": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Invasive localization of refractory focal seizures",
+      "observed_at": "2025-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-24": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Implantation of left vagus nerve stimulation system",
+      "observed_at": "2025-03-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-25": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Retinal examination during vigabatrin exposure",
+      "observed_at": "2013-01-15 13:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-26": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Position of right peripapillary hamartoma",
+      "observed_at": "2016-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-27": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Visual behavior and comparison of fundus photographs",
+      "observed_at": "2022-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Facial papules and a lumbosacral plaque",
+      "observed_at": "2017-06-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-29": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of benefit from topical sirolimus",
+      "observed_at": "2020-06-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-30": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Social communication concerns and language regression",
+      "observed_at": "2015-01-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-31": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Speech therapy and classroom support needs",
+      "observed_at": "2016-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-32": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Sleep onset and sensory intolerance",
+      "observed_at": "2017-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-33": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Functional communication in the classroom",
+      "observed_at": "2019-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-34": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Bilateral renal lesions with macroscopic fat",
+      "observed_at": "2020-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-35": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of right renal lesion enlargement",
+      "observed_at": "2022-01-15 13:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-36": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Interval flank symptoms and renal function on mTOR inhibition",
+      "observed_at": "2024-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-37": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Exertional breathlessness and assessment for pulmonary cysts",
+      "observed_at": "2023-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-38": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Oral discomfort early in systemic mTOR treatment",
+      "observed_at": "2018-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-39": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Restart after a two-week interruption for stomatitis",
+      "observed_at": "2020-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-40": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Dyslipidemia and persistent renal tumor burden",
+      "observed_at": "2022-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-41": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Joint epilepsy and kidney follow-up on combined therapy",
+      "observed_at": "2024-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-42": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Transition readiness and seizure burden after stimulator placement",
+      "observed_at": "2026-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Vigabatrin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Initial daily total for clusters of infantile spasms with hypsarrhythmia, tapered off after sustained control",
+      "observed_at": "2012-06-10 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Oxcarbazepine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Weight-adjusted maintenance for focal seizures following resolution of spasms",
+      "observed_at": "2013-07-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Everolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Enlarging left subependymal giant cell astrocytoma with early ventricular dilatation, dose adjusted to trough",
+      "observed_at": "2018-01-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Sirolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Apply a thin layer to the facial angiofibromas only",
+      "observed_at": "2017-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Cannabidiol",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Initial week of adjunctive cannabidiol for continued focal events despite prior medication trials",
+      "observed_at": "2024-01-10 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-5": {
+      "observation_name": "Medication indication · Melatonin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Difficulty initiating sleep despite a consistent bedtime routine",
+      "observed_at": "2015-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No medication allergy. Two painful episodes of mouth ulcers on everolimus, including a two-week interruption in 2020.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "No affected first-degree relatives. Neither parent had the TSC2 change on blood testing. Low-level parental mosaicism remains possible.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Lives with her mother and brother. A classroom aide carries the seizure plan and communication tablet. No smoke exposure. Her mother attends every medication review.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Lansky 80. Walks and participates in adapted physical education. Uses short phrases and augmentative communication. Requires an adult for medications, bathing and travel.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "TSC2 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000548.5:c.5024C>T (p.Pro1675Leu) · pathogenic. Coordinate renal imaging and neurologic surveillance. ClinVar 12393.",
+      "observed_at": "2012-03-15 10:20:00",
+      "category": "genomics"
+    },
+    "reason-2026-12-08": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "School participation and shared monitoring plan",
+      "observed_at": "2026-12-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2016-01-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Growing subependymal nodule beside the left foramen of Monro",
+      "observed_at": "2016-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2018-01-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Enlarging SEGA with early left ventricular dilatation",
+      "observed_at": "2018-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2019-01-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Reduction of SEGA on mTOR inhibition",
+      "observed_at": "2019-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2022-01-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Brain surveillance during everolimus treatment",
+      "observed_at": "2022-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-01-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Follow-up brain MRI after VNS placement",
+      "observed_at": "2026-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2020-01-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First measurable bilateral renal angiomyolipomas",
+      "observed_at": "2020-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-114477-2014-07-15": {
+      "observation_name": "Medication indication · Levetiracetam",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Persistent focal seizures despite oxcarbazepine. Withdrawn after a trial without sustained improvement.",
+      "observed_at": "2014-07-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-2045371-2024-01-17": {
+      "observation_name": "Medication indication · Cannabidiol",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Further escalation for TSC-associated seizures limited by daytime somnolence",
+      "observed_at": "2024-01-17 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-141704-2020-06-15": {
+      "observation_name": "Medication indication · Everolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Resume SEGA therapy after complete healing of the oral ulcers",
+      "observed_at": "2020-06-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-141704-2024-01-10": {
+      "observation_name": "Medication indication · Everolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Lower daily tablet dose during cannabidiol titration with early trough monitoring",
+      "observed_at": "2024-01-10 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-141704-2025-02-03": {
+      "observation_name": "Medication indication · Everolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Resume after scalp wound healing until one week before stimulator surgery",
+      "observed_at": "2025-02-03 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-141704-2025-03-31": {
+      "observation_name": "Medication indication · Everolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Resume after neck and chest wounds healed. Continue monitoring SEGA and blood levels.",
+      "observed_at": "2025-03-31 10:30:00",
+      "category": "medication_history"
+    },
+    "reason-2025-03-31": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Incision review and first activation of the left vagus nerve stimulator",
+      "observed_at": "2025-03-31 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Tuberous sclerosis complex",
+      "era_start": "2012-01-08",
+      "occurrence_count": 1
+    },
+    "history-1": {
+      "concept_name": "Infantile spasms (West syndrome)",
+      "era_start": "2012-06-08",
+      "era_end": "2012-08-01",
+      "occurrence_count": 1
+    },
+    "history-6": {
+      "concept_name": "Mild intellectual disability",
+      "era_start": "2015-01-20",
+      "occurrence_count": 1
+    },
+    "history-7": {
+      "concept_name": "Facial angiofibromas",
+      "era_start": "2017-01-01",
+      "occurrence_count": 1
+    },
+    "history-8": {
+      "concept_name": "Solitary retinal astrocytic hamartoma",
+      "era_start": "2013-01-15",
+      "occurrence_count": 1
+    },
+    "history-10": {
+      "concept_name": "Hypomelanotic macules",
+      "era_start": "2014-01-01",
+      "occurrence_count": 1
+    },
+    "history-11": {
+      "concept_name": "Shagreen patch",
+      "era_start": "2014-01-01",
+      "occurrence_count": 1
+    },
+    "G91.1": {
+      "concept_name": "Early obstructive hydrocephalus at the left foramen of Monro",
+      "era_start": "2018-01-10",
+      "era_end": "2019-01-10",
+      "occurrence_count": 1
+    },
+    "E78.2": {
+      "concept_name": "Mixed hyperlipidemia during everolimus therapy",
+      "era_start": "2019-01-10",
+      "occurrence_count": 1
+    },
+    "K12.1": {
+      "concept_name": "Painful stomatitis during systemic mTOR treatment",
+      "era_start": "2020-06-01",
+      "era_end": "2020-06-15",
+      "occurrence_count": 1
+    }
+  },
+  "drug_eras": {
+    "prior-5": {
+      "drug_name": "Melatonin",
+      "era_start": "2015-06-01",
+      "gap_days": 0
+    },
+    "114477-2014-07-15": {
+      "drug_name": "Levetiracetam",
+      "era_start": "2014-07-15",
+      "era_end": "2015-07-15",
+      "gap_days": 0
+    },
+    "2045371-2024-01-17": {
+      "drug_name": "Cannabidiol",
+      "era_start": "2024-01-17",
+      "gap_days": 0
+    },
+    "141704-2020-06-15": {
+      "drug_name": "Everolimus",
+      "era_start": "2020-06-15",
+      "era_end": "2024-01-09",
+      "gap_days": 0
+    },
+    "141704-2024-01-10": {
+      "drug_name": "Everolimus",
+      "era_start": "2024-01-10",
+      "era_end": "2025-01-02",
+      "gap_days": 0
+    },
+    "141704-2025-02-03": {
+      "drug_name": "Everolimus",
+      "era_start": "2025-02-03",
+      "era_end": "2025-03-02",
+      "gap_days": 0
+    },
+    "141704-2025-03-31": {
+      "drug_name": "Everolimus",
+      "era_start": "2025-03-31",
+      "gap_days": 0
+    }
+  },
+  "procedures": {
+    "2012-01-10-93303": {
+      "procedure_name": "Complete congenital transthoracic echocardiography",
+      "concept_code": "93303",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2012-01-10",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Complete assessment after the limited newborn study."
+    },
+    "2012-06-15-95816": {
+      "procedure_name": "Awake and drowsy EEG",
+      "concept_code": "95816",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2012-06-15",
+      "performer": "Kalven Morlin, MD",
+      "body_site": "Brain",
+      "notes": "Hypsarrhythmia has cleared five days after starting vigabatrin."
+    },
+    "2025-01-10-61760": {
+      "procedure_name": "Stereotactic placement of depth electrodes",
+      "concept_code": "61760",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-01-10",
+      "performer": "Everil Mondren, MD",
+      "body_site": "Cerebral hemispheres",
+      "laterality": "bilateral",
+      "notes": "Fourteen depth electrodes placed with bilateral frontal and temporal sampling."
+    },
+    "2025-01-10-95700": {
+      "procedure_name": "Continuous EEG electrode setup",
+      "concept_code": "95700",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-01-10",
+      "performer": "Kalven Morlin, MD",
+      "body_site": "Scalp and implanted contacts",
+      "notes": "Continuous video recording started after impedance check."
+    },
+    "2026-01-10-76770": {
+      "procedure_name": "Complete renal and bladder ultrasound",
+      "concept_code": "76770",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-01-10",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Retroperitoneum",
+      "notes": "Right 32 mm and two left echogenic lesions, no adjacent collection."
+    },
+    "2026-01-10-70551": {
+      "procedure_name": "Noncontrast MRI of the brain",
+      "concept_code": "70551",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-01-10",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Brain",
+      "notes": "Unchanged left 9 mm SEGA. Stimulation restored after the scan."
+    },
+    "2025-03-31-95976": {
+      "procedure_name": "Simple programming of the vagus nerve stimulator",
+      "concept_code": "95976",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-03-31",
+      "performer": "Kalven Morlin, MD",
+      "body_site": "Left cervical vagus nerve",
+      "notes": "Initial output 0.25 mA. Brief change of voice, no persistent cough."
+    }
+  },
+  "measurements": {
+    "sbp-2018-01-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2018-01-10 09:15:00"
+    },
+    "sbp-2019-01-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 100.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2019-01-10 09:15:00"
+    },
+    "sbp-2020-01-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 101.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2020-01-15 09:15:00"
+    },
+    "sbp-2022-01-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 104.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2022-01-10 09:15:00"
+    },
+    "sbp-2024-07-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 106.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "sbp-2026-01-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-10 09:15:00"
+    },
+    "sbp-2026-12-08": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "dbp-2018-01-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2018-01-10 09:15:00"
+    },
+    "dbp-2019-01-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 61.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2019-01-10 09:15:00"
+    },
+    "dbp-2020-01-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2020-01-15 09:15:00"
+    },
+    "dbp-2022-01-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2022-01-10 09:15:00"
+    },
+    "dbp-2024-07-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 67.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "dbp-2026-01-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-10 09:15:00"
+    },
+    "dbp-2026-12-08": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "pulse-2018-01-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2018-01-10 09:15:00"
+    },
+    "pulse-2019-01-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2019-01-10 09:15:00"
+    },
+    "pulse-2020-01-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2020-01-15 09:15:00"
+    },
+    "pulse-2022-01-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2022-01-10 09:15:00"
+    },
+    "pulse-2024-07-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "pulse-2026-01-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 82.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-10 09:15:00"
+    },
+    "pulse-2026-12-08": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "o2-2018-01-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2018-01-10 09:15:00"
+    },
+    "o2-2019-01-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2019-01-10 09:15:00"
+    },
+    "o2-2020-01-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2020-01-15 09:15:00"
+    },
+    "o2-2022-01-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2022-01-10 09:15:00"
+    },
+    "o2-2024-07-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "o2-2026-01-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-10 09:15:00"
+    },
+    "o2-2026-12-08": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "na-2018-01-10": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2018-01-10 09:15:00"
+    },
+    "na-2019-01-10": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2019-01-10 09:15:00"
+    },
+    "na-2020-01-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 136.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2020-01-15 09:15:00"
+    },
+    "na-2022-01-10": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 137.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2022-01-10 09:15:00"
+    },
+    "na-2024-07-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 136.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "na-2026-01-10": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 136.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-10 09:15:00"
+    },
+    "na-2026-12-08": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 137.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "hb-2018-01-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.8,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2018-01-10 09:15:00"
+    },
+    "hb-2019-01-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.4,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2019-01-10 09:15:00"
+    },
+    "hb-2020-01-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.6,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2020-01-15 09:15:00"
+    },
+    "hb-2022-01-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.3,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2022-01-10 09:15:00"
+    },
+    "hb-2024-07-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.9,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "hb-2026-01-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.2,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-10 09:15:00"
+    },
+    "hb-2026-12-08": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.1,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "ever-2020-06-15": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.8,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2020-06-29 09:15:00"
+    },
+    "ever-2024-07-15": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.6,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "ever-2026-12-08": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.1,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "alt-2020-06-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 41.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2020-06-15 09:15:00"
+    },
+    "alt-2024-07-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 38.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "alt-2026-12-08": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 34.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 35,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "cr-2020-06-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.48,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2020-06-15 09:15:00"
+    },
+    "cr-2024-07-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.61,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "cr-2026-12-08": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.66,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "height-2018-01-10": {
+      "measurement_name": "Standing height (CDC P3–P97)",
+      "concept_code": "8302-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 116,
+      "unit": "cm",
+      "reference_range_low": 105.8,
+      "reference_range_high": 125.3,
+      "abnormal_flag": "N",
+      "measured_at": "2018-01-10 09:15:00"
+    },
+    "height-2019-01-10": {
+      "measurement_name": "Standing height (CDC P3–P97)",
+      "concept_code": "8302-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 122.5,
+      "unit": "cm",
+      "reference_range_low": 111.9,
+      "reference_range_high": 132.7,
+      "abnormal_flag": "N",
+      "measured_at": "2019-01-10 09:15:00"
+    },
+    "height-2020-06-15": {
+      "measurement_name": "Standing height (CDC P3–P97)",
+      "concept_code": "8302-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 128,
+      "unit": "cm",
+      "reference_range_low": 119.3,
+      "reference_range_high": 142,
+      "abnormal_flag": "N",
+      "measured_at": "2020-06-15 09:15:00"
+    },
+    "egfr-2020-06-15": {
+      "measurement_name": "eGFR (bedside Schwartz)",
+      "concept_code": "50384-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 110,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 90,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2020-06-15 09:15:00"
+    },
+    "height-2022-01-10": {
+      "measurement_name": "Standing height (CDC P3–P97)",
+      "concept_code": "8302-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 137,
+      "unit": "cm",
+      "reference_range_low": 126,
+      "reference_range_high": 151.3,
+      "abnormal_flag": "N",
+      "measured_at": "2022-01-10 09:15:00"
+    },
+    "height-2024-07-15": {
+      "measurement_name": "Standing height (CDC P3–P97)",
+      "concept_code": "8302-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 150,
+      "unit": "cm",
+      "reference_range_low": 141.1,
+      "reference_range_high": 168,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "egfr-2024-07-15": {
+      "measurement_name": "eGFR (bedside Schwartz)",
+      "concept_code": "50384-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 102,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 90,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "height-2026-01-10": {
+      "measurement_name": "Standing height (CDC P3–P97)",
+      "concept_code": "8302-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 154.3,
+      "unit": "cm",
+      "reference_range_low": 148.1,
+      "reference_range_high": 172.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-10 09:15:00"
+    },
+    "height-2026-12-08": {
+      "measurement_name": "Standing height (CDC P3–P97)",
+      "concept_code": "8302-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 156,
+      "unit": "cm",
+      "reference_range_low": 149.7,
+      "reference_range_high": 174.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "egfr-2026-12-08": {
+      "measurement_name": "eGFR (bedside Schwartz)",
+      "concept_code": "50384-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 98,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 90,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-08 09:15:00"
+    },
+    "ever-2018-02-02": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.1,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2018-02-02 09:15:00"
+    },
+    "ever-2018-06-15": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.5,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2018-06-15 09:15:00"
+    },
+    "ever-2024-01-09": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.8,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-09 09:15:00"
+    },
+    "ever-2024-01-24": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.1,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-24 09:15:00"
+    },
+    "ever-2024-02-12": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.8,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-12 09:15:00"
+    },
+    "ever-2025-02-17": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-17 09:15:00"
+    },
+    "ever-2025-04-14": {
+      "measurement_name": "Everolimus trough",
+      "concept_code": "50544-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.7,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 15,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-14 09:15:00"
+    },
+    "alt-2024-01-09": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 34,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 35,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-09 09:15:00"
+    },
+    "ast-2024-01-09": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 31,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-09 09:15:00"
+    },
+    "tbil-2024-01-09": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.4,
+      "unit": "mg/dL",
+      "reference_range_low": 0.1,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-09 09:15:00"
+    },
+    "alt-2024-02-12": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 39,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2024-02-12 09:15:00"
+    },
+    "ast-2024-02-12": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 36,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-12 09:15:00"
+    },
+    "tbil-2024-02-12": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.4,
+      "unit": "mg/dL",
+      "reference_range_low": 0.1,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-12 09:15:00"
+    },
+    "alt-2024-04-11": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 37,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2024-04-11 09:15:00"
+    },
+    "ast-2024-04-11": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 33,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-11 09:15:00"
+    },
+    "tbil-2024-04-11": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0.1,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-11 09:15:00"
+    },
+    "ast-2024-07-15": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 34,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "tbil-2024-07-15": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.4,
+      "unit": "mg/dL",
+      "reference_range_low": 0.1,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    }
+  },
+  "clinical_notes": {
+    "2012-06-18-discharge_summary": {
+      "visit_key": "base-8",
+      "note_type": "discharge_summary",
+      "title": "Discharge after electroclinical control of spasms",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2012-06-18 14:10:00",
+      "content": "Hospital course\nAdmitted June 8 after clusters of flexion with loss of reaching. Hypsarrhythmia was documented before the first vigabatrin dose on June 10. The June 15 recording is substantially improved and there have been no further clinical clusters on the ward. Family preparation of the oral medication was observed before discharge.\n\nDischarge plan\nContinue the recorded daily total of 50 mg/kg divided morning and evening. Eye follow-up and a repeat EEG are arranged. The family will call for any return of clusters or new loss of skills."
+    },
+    "2019-01-15-progress_note": {
+      "visit_key": "base-17",
+      "note_type": "progress_note",
+      "title": "Imaging response with metabolic changes at one year",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2019-01-15 14:10:00",
+      "content": "Interval history and examination\nThe left-sided lesion is down from 13 to 9 mm on the scan five days ago and the ventricles are symmetric again. Trough is 7.2 ng/mL. Fasting cholesterol is 198 and triglycerides 165 mg/dL, both higher than before treatment. AST 42 and ALT 48 U/L are mildly above the reporting range.\n\nAssessment and plan\nNo current mouth pain. Review the fasting specimen with nutrition and repeat liver tests. The imaging response favors continuing the current exposure with close attention to toxicity."
+    },
+    "2025-03-12-discharge_summary": {
+      "visit_key": "base-24",
+      "note_type": "discharge_summary",
+      "title": "Home after cervical stimulator placement",
+      "author": "Everil Mondren, MD",
+      "authored_at": "2025-03-12 14:10:00",
+      "content": "Hospital course\nShe is taking liquids and soft food without coughing. There is a small rim of bruising over the chest generator with dry, intact neck and chest wounds. The family recognizes both incision sites and can locate the generator without pressing it. No stridor or new weakness.\n\nDischarge plan\nThe device remains inactive until the outpatient review. Continue oxcarbazepine and cannabidiol. Everolimus resumed on February 3 once the scalp sites healed. The last dose before this procedure was March 2. Do not resume until the neck and chest wounds have been reviewed. Seek urgent attention for enlarging neck swelling, breathing difficulty or drainage. Bring the implant card and seizure calendar for activation."
+    },
+    "2026-12-08-mdt_note": {
+      "visit_key": "2026-12-08",
+      "note_type": "mdt_note",
+      "title": "School participation and shared monitoring plan",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2026-12-08 14:10:00",
+      "content": "Conference review\nMother and aide describe two brief focal events in the past month. There has been no new morning headache or flank pain. Today pressure is 109/68, pulse 80 and everolimus trough 8.1 ng/mL. She signs that the stimulation sometimes changes her voice but has not interrupted eating.\n\nRecommendations and ownership\nThe epilepsy nurse will confirm device settings before the next imaging cycle. The kidney service will use ultrasound while the MRI safety officer reviews any future request for cross-sectional imaging. Permission for brain imaging does not extend to the abdomen. We will send a simplified symptom card to school and bring the combined surveillance question to the inherited disease board."
+    },
+    "2012-07-10-radiology_report": {
+      "visit_key": "base-3",
+      "note_type": "radiology_report",
+      "title": "Six-month echo for cardiac rhabdomyomas",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2012-07-10 14:10:00",
+      "content": "Findings\nThe largest intramural left ventricular focus is now 9 mm, previously 12 mm. Smaller lesions are indistinct. Normal biventricular contraction and unobstructed ventricular outflow. No pericardial effusion.\n\nImpression\nInterval regression without a hemodynamic consequence. Repeat imaging during the next year of growth."
+    },
+    "2013-01-10-radiology_report": {
+      "visit_key": "base-4",
+      "note_type": "radiology_report",
+      "title": "Residual cardiac mass at one year",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2013-01-10 14:10:00",
+      "content": "Findings\nA 4 mm echogenic focus remains in the left ventricular wall. No discrete right ventricular mass is measurable. Inflow velocities are unremarkable and the septum moves normally.\n\nImpression\nContinued involution of rhabdomyomas. No obstruction or ventricular dysfunction to explain episodic symptoms."
+    },
+    "2014-01-10-radiology_report": {
+      "visit_key": "base-5",
+      "note_type": "radiology_report",
+      "title": "Two-year cardiac surveillance",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2014-01-10 14:10:00",
+      "content": "Findings\nThere is only a faint echo at the site of the prior left ventricular focus and no reproducible mass to measure. No right-sided lesion, valve interference or abnormal gradient.\n\nImpression\nNear-complete involution with preserved function. Clinical review can guide further cardiac imaging."
+    },
+    "2016-01-10-radiology_report": {
+      "visit_key": "2016-01-10",
+      "note_type": "radiology_report",
+      "title": "Growing subependymal nodule beside the left foramen of Monro",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2016-01-10 14:10:00",
+      "content": "Findings\nCompared with the neonatal baseline, the left anterior subependymal focus has enlarged from 5 to 9 mm. It approaches the foramen without effacement. The other nodules are small and the ventricles remain symmetric.\n\nImpression\nDocumented growth in a location at risk for obstruction. Repeat imaging to establish whether this continues to enlarge."
+    },
+    "2018-01-10-radiology_report": {
+      "visit_key": "2018-01-10",
+      "note_type": "radiology_report",
+      "title": "Enlarging SEGA with early left ventricular dilatation",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2018-01-10 14:10:00",
+      "content": "Findings\nThe previously 9 mm nodule beside the left foramen of Monro now measures 13 mm and enhances. The left lateral ventricular body is larger than on the comparison examination. No transependymal fluid or downward displacement.\n\nImpression\nInterval growth consistent with a subependymal giant cell astrocytoma. Early obstructive change warrants prompt clinical and neurosurgical review."
+    },
+    "2019-01-10-radiology_report": {
+      "visit_key": "2019-01-10",
+      "note_type": "radiology_report",
+      "title": "Reduction of SEGA on mTOR inhibition",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2019-01-10 14:10:00",
+      "content": "Findings\nThe dominant left intraventricular lesion has decreased from 13 to 9 mm. CSF is visible through the foramen and both lateral ventricles have returned to a similar caliber. No interval parenchymal lesion.\n\nImpression\nPartial involution of the SEGA with resolution of early hydrocephalus."
+    },
+    "2022-01-10-radiology_report": {
+      "visit_key": "2022-01-10",
+      "note_type": "radiology_report",
+      "title": "Brain surveillance during everolimus treatment",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2022-01-10 14:10:00",
+      "content": "Findings\nOn matched sections through the frontal horns the left subependymal mass remains 9 mm. Smaller calcified nodules are unchanged. Numerous frontotemporal cortical tubers without increased mass effect.\n\nImpression\nStable treated SEGA. No recurrent hydrocephalus or new intracranial mass."
+    },
+    "2026-01-10-radiology_report": {
+      "visit_key": "2026-01-10",
+      "note_type": "radiology_report",
+      "title": "Follow-up brain MRI after VNS placement",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-01-10 14:10:00",
+      "content": "Findings\nDevice conditions were checked and stimulation suspended for scanning. Minor artifact inferiorly spares the level of the foramina. The left lesion measures 9 mm, with unchanged ventricular caliber. No new diffusion restriction or edema around the cortical tubers.\n\nImpression\nNo enlargement of the treated lesion. The epilepsy service restored baseline settings after imaging."
+    },
+    "2020-01-10-radiology_report": {
+      "visit_key": "2020-01-10",
+      "note_type": "radiology_report",
+      "title": "First measurable bilateral renal angiomyolipomas",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2020-01-10 14:10:00",
+      "content": "Findings\nSeveral circumscribed masses lose signal with fat suppression. The dominant right lesion measures 21 mm. On the left there are separate 15 mm upper and 8 mm lower pole lesions. No surrounding hematoma or collecting system dilatation.\n\nImpression\nBilateral fat-rich angiomyolipomas. Establish these as the baseline for growth surveillance."
+    },
+    "2022-01-10-radiology_report-2": {
+      "visit_key": "2022-01-10",
+      "note_type": "radiology_report",
+      "title": "Asymmetric growth of the right angiomyolipoma",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2022-01-10 15:10:00",
+      "content": "Findings\nThe dominant right renal mass now measures 35 mm on matched chemical shift images, previously 21 mm. The left upper and lower lesions remain 15 and 8 mm. There is no retroperitoneal fluid.\n\nImpression\nInterval growth on the right without acute bleeding. Review interval drug exposure and renal surveillance with the treating team."
+    },
+    "2026-01-10-radiology_report-2": {
+      "visit_key": "2026-01-10",
+      "note_type": "radiology_report",
+      "title": "Renal ultrasound after stimulator placement",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-01-10 14:55:00",
+      "content": "Findings\nThe proposed abdominal MR examination was deferred after review of the implant restrictions. Ultrasound shows three echogenic lesions corresponding to the previously documented fat-rich masses. The largest right lesion spans 32 mm. The upper and lower left lesions measure 14 and 8 mm. No adjacent collection, hydronephrosis or gross bladder abnormality.\n\nImpression\nBilateral angiomyolipomas. Size comparisons with MR are approximate. No convincing interval enlargement or evidence of acute hemorrhage. The largest remains on the right."
+    },
+    "2023-01-10-radiology_report": {
+      "visit_key": "base-37",
+      "note_type": "radiology_report",
+      "title": "Chest CT for exertional breathlessness in tuberous sclerosis",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2023-01-10 14:10:00",
+      "content": "Findings\nLung inflation is adequate. No diffuse thin-walled cysts, chylous effusion or pneumothorax. The central bronchi are patent. There is no focal consolidation or thoracic adenopathy.\n\nImpression\nNo CT pattern of lymphangioleiomyomatosis to explain symptoms at this examination. Review other causes of exercise limitation."
+    },
+    "2024-07-15-radiology_report": {
+      "visit_key": "base-36",
+      "note_type": "radiology_report",
+      "title": "Interval assessment of the dominant right renal lesion",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2024-07-15 14:35:00",
+      "content": "Findings\nThe largest angiomyolipoma on the right now measures 33 mm in the coronal plane, compared with 35 mm in 2022. Both smaller left lesions remain visible. No surrounding edema or collection. No hydroureter or pelvicalyceal dilatation on either side.\n\nImpression\nNo sign of hemorrhage to explain the brief episode of flank discomfort. The small difference on the right is within the limits of repeat measurement."
+    },
+    "2015-07-15-progress_note": {
+      "visit_key": "base-13",
+      "note_type": "progress_note",
+      "title": "Second antiseizure trial and broken sleep",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2015-07-15 14:35:00",
+      "content": "Seizure diary\nBrief right hand stiffening continues once or twice each week. She generally follows her mother with her eyes throughout. The episodes are more frequent after a night of repeated waking. There have been no recurrent flexion clusters. Adding levetiracetam last summer produced no lasting change even after titration to 40 mg/kg/day.\n\nMedication plan\nToday completes the supervised taper. Continue weight-adjusted oxcarbazepine. Melatonin has helped sleep onset but she still wakes early. Her mother and childcare team will use the same observation sheet to distinguish these focal events from startles."
+    },
+    "2020-06-15-medication_review": {
+      "visit_key": "base-39",
+      "note_type": "medication_review",
+      "title": "Oral intake restored following the June interruption",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2020-06-15 14:35:00",
+      "content": "Interval history\nThe family withheld everolimus from June 1 through yesterday. Two painful ulcers had made it difficult to chew the school lunch. The ulcers healed with local care and she now takes her usual meals. The mild soreness in 2018 resolved without an interruption. No new vomiting or early morning headache.\n\nReconciliation\nWe inspected the buccal surfaces together and saw no persistent ulcer or thrush. Restart the previous surface-area dose today and obtain the next trough before the morning dose in two weeks. I sent the restart date to pediatric neurology so the concentration is interpreted against actual exposure."
+    },
+    "2024-01-15-medication_review": {
+      "visit_key": "base-22",
+      "note_type": "medication_review",
+      "title": "Combined antiseizure and SEGA therapy during cannabidiol titration",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2024-01-15 14:35:00",
+      "content": "Family dosing record\nFocal events are still occurring about four times per month. Cannabidiol started January 10 at 5 mg/kg per day in two doses. She is mildly sleepy after the morning dose and her mother has been able to keep her awake for breakfast. No vomiting or new change in balance.\n\nDrug interaction review\nEverolimus trough was 7.8 on January 9. Because cannabidiol can raise exposure, the TSC clinic changed the daily everolimus tablet dose to 3 mg on January 10. We planned a cautious increase in cannabidiol to a daily total of 10 mg/kg on January 17 if alertness allows, with repeat troughs and liver tests. Her mother will call before any further increase."
+    },
+    "2024-06-15-progress_note": {
+      "visit_key": "base-41",
+      "note_type": "progress_note",
+      "title": "Sleepiness has limited further cannabidiol increases",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2024-06-15 14:35:00",
+      "content": "Classroom account\nThe aide can redirect her when she nods off during quiet activities. More pronounced somnolence after the January increase kept the family from escalating beyond 10 mg/kg/day. They have kept a diary of four short focal events in an average month.\n\nReview with epilepsy and nephrology\nOn everolimus 3 mg each day the January and February troughs were 10.1 and 9.8 ng/mL. ALT fell from 39 to 37 in April and bilirubin remained normal. The kidney team will obtain interval imaging with the next blood draw. Her mother would like to discuss additional localization before trying another sedating medicine."
+    },
+    "2025-03-31-procedure_note": {
+      "visit_key": "2025-03-31",
+      "note_type": "procedure_note",
+      "title": "First stimulation after the neck and chest wounds healed",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2025-03-31 14:35:00",
+      "content": "Inspection\nThe neck and left upper chest incisions are closed and dry without tenderness or redness. The family has the device card and seizure diary. Impedance is satisfactory. She has had two short focal events since discharge.\n\nProgramming and medication review\nStarted stimulation at 0.25 mA for 30 seconds with five minutes off. She pointed to her throat during the first cycle. Her voice changed briefly without persistent cough or trouble swallowing. Her mother practiced using the magnet. The surgeon has cleared resumption of everolimus 3 mg daily today. Recheck a pre-dose concentration in two weeks."
+    },
+    "follow-up-11": {
+      "visit_key": "base-11",
+      "note_type": "progress_note",
+      "title": "A different event after the spasm treatment ended",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2013-07-15 18:05:00",
+      "content": "Description from mother\nThe events she brought on video are brief arrests with a turn of the head and unilateral stiffening. They occur singly. She has seen none of the old runs of flexion on waking. Vigabatrin ended July 1. The July 10 EEG shows right temporal discharges with secondary spread.\n\nEpilepsy plan\nWe reviewed the appearance of a focal seizure. Begin oxcarbazepine, titrating to a daily total of 30 mg/kg divided between morning and evening. Mother will keep the videos with the event diary and contact us promptly for renewed clusters or loss of skills."
+    },
+    "follow-up-12": {
+      "visit_key": "base-12",
+      "note_type": "progress_note",
+      "title": "Caregiver reports of events during play",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2014-07-15 18:04:00",
+      "content": "Seizure history\nThe childcare worker has observed her stop playing, stare and stiffen briefly. Her mother estimates two episodes a week despite regular weight-adjusted oxcarbazepine. No repeat of the earlier spasms. The carers are unsure when she can safely return to activity.\n\nTreatment and supervision\nWe agreed to add levetiracetam in two divided doses, targeting a total of 40 mg/kg/day after titration. I asked the staff to time each event, remain with her through recovery and document alertness and any change in behavior after the new medicine."
+    },
+    "follow-up-26": {
+      "visit_key": "base-26",
+      "note_type": "progress_note",
+      "title": "Right peripapillary retinal lesion on interval examination",
+      "author": "Marna Olven, MD",
+      "authored_at": "2016-01-15 17:50:00",
+      "content": "Visual behavior\nShe resists occlusion but reaches accurately for a small brightly colored toy with either eye viewing. There is no new preference for a head turn. The pale nodular lesion remains beside the right disc, away from the fovea. No exudate and no similar lesion in the left fundus.\n\nFollow-up\nI reviewed the location with her mother. We will keep the prior fundus images for comparison and repeat the examination if reaching, fixation or ocular alignment changes. Cooperation limits formal field testing."
+    },
+    "follow-up-31": {
+      "visit_key": "base-31",
+      "note_type": "progress_note",
+      "title": "Preparing for the new classroom",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2016-06-15 17:45:00",
+      "content": "Developmental observations\nShe uses a small set of words to request familiar objects. When the room gets busy she takes an adult by the hand and points. She followed the picture sequence for putting a toy away and choosing another when we demonstrated it slowly. Her mother sees more frustration at transitions than during quiet play.\n\nSchool meeting\nThe speech therapist will send a common picture set for home and class. We asked the classroom team to allow response time and record spontaneous requests separately from prompted repetition."
+    },
+    "follow-up-14": {
+      "visit_key": "base-14",
+      "note_type": "progress_note",
+      "title": "Review of the left ventricular nodule with her mother",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2016-07-15 18:02:00",
+      "content": "Interval findings\nWe reviewed the January brain images together. The focus beside the left foramen of Monro grew from 5 to 9 mm. The ventricles were symmetric. Mother has observed no recurrent morning emesis, deterioration in walking or prolonged change in alertness after waking.\n\nSurveillance\nGrowth at this location warrants serial comparison even while she appears well. We discussed bringing her back urgently for vomiting with lethargy or a change in balance. Keep neurology and developmental follow-up coordinated so that new loss of skills is recognized."
+    },
+    "follow-up-32": {
+      "visit_key": "base-32",
+      "note_type": "progress_note",
+      "title": "Bedtime transitions and sensitivity to noise",
+      "author": "Mira Sevrel, MD",
+      "authored_at": "2017-01-15 17:44:00",
+      "content": "Family observations\nShe settles more readily after melatonin 3 mg at night but wakes early if there is noise in the hallway. In the clinic she covered her ears when the paper dispenser ran, then resumed sorting shapes once the room was quiet. No prolonged staring or stiffening accompanied this behavior.\n\nBehavioral plan\nUse the same short sequence of pictures before bed and practice introducing one change at a time during the day. Her mother will record early waking alongside the seizure diary. We did not change the melatonin dose."
+    },
+    "follow-up-15": {
+      "visit_key": "base-15",
+      "note_type": "progress_note",
+      "title": "Preparing for repeat brain imaging",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2017-07-15 18:01:00",
+      "content": "Discussion\nHer mother is concerned that the noise and the confined space will make the next scan difficult. No recent vomiting or persistent change in gait. The last study showed enlargement of the nodule near the left foramen without obstruction at that time.\n\nPreparation\nThe child life team will rehearse the sequence with a picture book, ear protection and short periods lying still. We asked radiology to retrieve the prior study for direct comparison of ventricular caliber and nodule size. New drowsiness or unsteadiness should prompt reassessment before the scheduled scan."
+    },
+    "follow-up-33": {
+      "visit_key": "base-33",
+      "note_type": "progress_note",
+      "title": "Using pictures and speech to request a break",
+      "author": "Mira Sevrel, MD",
+      "authored_at": "2019-06-15 17:43:00",
+      "content": "School report\nShe can choose a snack from two pictures and now uses the symbol for a break before leaving a noisy activity. Spoken requests are less consistent after a poor night of sleep. In the office she pointed to the door, then returned to the table when shown the last item in the sequence.\n\nPlan for communication\nHer aide will introduce the same symbols on a communication tablet while keeping the paper copy available. We asked the family and teacher to compare how often she makes a request without an adult cue."
+    },
+    "follow-up-29": {
+      "visit_key": "base-29",
+      "note_type": "progress_note",
+      "title": "Facial papules and new painful mouth ulcers",
+      "author": "Vern Tirrell, MD",
+      "authored_at": "2020-06-01 17:47:00",
+      "content": "Skin examination\nThe papules across the cheeks and nose are flatter with daily topical sirolimus 0.1%. No crusting or erosion at application sites. Mother applies it only to the facial skin. Two ulcers inside the cheeks are interfering with chewing. The child can still take liquids.\n\nCoordination with the TSC clinic\nThe oral everolimus was withheld this morning after yesterday’s dose. We spoke with the systemic treatment team and arranged reassessment of intake and healing before resumption. Her mother can distinguish the topical preparation from the oral medicine."
+    },
+    "follow-up-18": {
+      "visit_key": "base-18",
+      "note_type": "medication_review",
+      "title": "Medication review one month after restarting everolimus",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2020-07-15 17:58:00",
+      "content": "Tolerance\nShe is eating solid food again and both cheeks have healed. Her mother correctly marked June 1 through 14 as days off oral treatment. She restarted on June 15 at the prior daily dose of 4.5 mg/m². The trough on June 29 was 6.8 ng/mL. No recurrence of the painful ulcers or change in gait.\n\nDiscussion\nWe reviewed the interruption with neurology because treatment is directed at the left subependymal lesion. Keep the present schedule and contact the TSC service at the first sign of mouth pain limiting food or fluids."
+    },
+    "follow-up-19": {
+      "visit_key": "base-19",
+      "note_type": "progress_note",
+      "title": "Updated seizure instructions for the classroom aide",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2021-07-15 17:57:00",
+      "content": "Events at school\nDuring an awake spell she stops sorting the cards, stares and briefly stiffens. She is quieter afterward but usually returns to the task with prompting. Her mother recognizes the same sequence at home. No runs of spasms on waking.\n\nWritten instructions\nThe aide and mother reviewed how to clear the area, stay with her and time the spell through return of awareness. We marked prolonged activity, repeated events without recovery and impaired breathing as reasons to activate emergency help. A signed copy went home for school."
+    },
+    "follow-up-27": {
+      "visit_key": "base-27",
+      "note_type": "progress_note",
+      "title": "Comparison of the right disc photographs",
+      "author": "Marna Olven, MD",
+      "authored_at": "2022-01-15 11:19:00",
+      "content": "Behavior and examination\nMother has seen no new head turn or tendency to miss objects on one side. She can find her usual symbols on the communication screen with either eye viewing. Comparison with earlier photographs shows the same pale lesion beside the right optic disc. No fluid or traction toward the macula. Left posterior pole clear.\n\nAssessment\nStable right retinal hamartoma without visible threat to central fixation. Retain the paired images for the next examination. We finished early enough for her afternoon renal appointment."
+    },
+    "follow-up-35": {
+      "visit_key": "base-35",
+      "note_type": "progress_note",
+      "title": "Growth of the dominant right renal lesion during treatment",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2022-01-15 17:41:00",
+      "content": "Review of the January images\nThe right angiomyolipoma has increased from 21 to 35 mm. Two lesions on the left remain 15 and 8 mm. No blood around either kidney. She has had no flank pain or visible blood in the urine. Creatinine is 0.54 mg/dL and the dipstick shows trace protein.\n\nAssessment and discussion\nThe renal trajectory differs from that of the intracranial lesion. We will review the images with the TSC team before altering everolimus exposure. I showed her mother where to seek urgent care for abrupt flank pain or pallor."
+    },
+    "follow-up-40": {
+      "visit_key": "base-40",
+      "note_type": "progress_note",
+      "title": "Metabolic effects and renal surveillance on everolimus",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2022-06-15 18:13:00",
+      "content": "Combined clinic review\nHer mother brought the January results. Cholesterol was 210 and triglycerides 180 mg/dL with a trough of 9.1 ng/mL. The left subependymal lesion measured 9 mm while the right renal mass reached 35 mm. She reports no change in urine color or recent mouth pain.\n\nAgreed follow-up\nWe reviewed food choices she accepts despite texture sensitivity and arranged repeat fasting studies with drug monitoring. Nephrology will compare the dominant right lesion on the next abdominal study. Continue the current dose for now."
+    },
+    "follow-up-20": {
+      "visit_key": "base-20",
+      "note_type": "progress_note",
+      "title": "Persistent interruptions of awareness despite weight adjustment",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2022-07-15 17:56:00",
+      "content": "Seizure diary\nHer mother and aide are still recording about four events a month. There was no sustained fall in frequency after adjusting oxcarbazepine for weight. The episodes occur on weekends as well as school days. Mother reports no difficulty giving both daily doses. Levetiracetam had little lasting benefit in the past.\n\nReview\nI asked the family to capture the first seconds of a habitual event when safe, particularly eye and head position. We will review the recordings with the epilepsy service before selecting another adjunct."
+    },
+    "follow-up-21": {
+      "visit_key": "base-21",
+      "note_type": "consult_note",
+      "title": "Discussion of localization in the setting of multiple tubers",
+      "author": "Kalven Morlin, MD",
+      "authored_at": "2023-07-15 17:55:00",
+      "content": "Reason for referral\nBrief focal seizures continue to interrupt school activities. The old scalp study showed right temporal discharges, but she has abnormalities in several regions on structural imaging. The family asked whether removing the lesion beside the left foramen would control the spells.\n\nDiscussion with mother\nThat lesion has been followed for its effect on ventricular outflow. The onset of her habitual seizures still needs to be established independently. We discussed prolonged recording, the possibility of more than one focus and an additional medication trial during the evaluation."
+    }
+  },
+  "visits": {
+    "2026-12-08": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-08 07:30:00",
+      "discharge_date": "2026-12-08 18:30:00",
+      "attending_provider": "Risa Delvine, MD",
+      "department": "Adolescent TSC clinic"
+    },
+    "2016-01-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2016-01-10 07:30:00",
+      "discharge_date": "2016-01-10 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2018-01-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2018-01-10 07:30:00",
+      "discharge_date": "2018-01-10 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2019-01-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2019-01-10 07:30:00",
+      "discharge_date": "2019-01-10 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2022-01-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2022-01-10 07:30:00",
+      "discharge_date": "2022-01-10 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-01-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-01-10 07:30:00",
+      "discharge_date": "2026-01-10 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2020-01-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2020-01-10 07:30:00",
+      "discharge_date": "2020-01-10 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2025-03-31": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-31 07:30:00",
+      "discharge_date": "2025-03-31 18:30:00",
+      "attending_provider": "Kalven Morlin, MD",
+      "department": "Pediatric epilepsy service"
+    }
+  },
+  "imaging_measurements": {
+    "base-0-0": {
+      "study_key": "base-0",
+      "measurement_name": "Largest left ventricular rhabdomyoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 12,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2012-01-08 10:42:00",
+      "source": "clinician",
+      "series_key": "base-0"
+    },
+    "base-1-0": {
+      "study_key": "base-1",
+      "measurement_name": "Largest left ventricular rhabdomyoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 12,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2012-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1"
+    },
+    "base-2-0": {
+      "study_key": "base-2",
+      "measurement_name": "Largest left ventricular rhabdomyoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 9,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2012-07-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-2"
+    },
+    "base-3-0": {
+      "study_key": "base-3",
+      "measurement_name": "Largest left ventricular rhabdomyoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 4,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2013-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-3"
+    },
+    "base-5-0": {
+      "study_key": "base-5",
+      "measurement_name": "Left subependymal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Foramen of Monro",
+      "laterality": "left",
+      "value_numeric": 5,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2012-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-5"
+    },
+    "base-6-0": {
+      "study_key": "base-6",
+      "measurement_name": "Left subependymal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Foramen of Monro",
+      "laterality": "left",
+      "value_numeric": 9,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2016-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-6"
+    },
+    "base-7-0": {
+      "study_key": "base-7",
+      "measurement_name": "Left subependymal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Foramen of Monro",
+      "laterality": "left",
+      "value_numeric": 13,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2018-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-7"
+    },
+    "base-8-0": {
+      "study_key": "base-8",
+      "measurement_name": "Left subependymal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Foramen of Monro",
+      "laterality": "left",
+      "value_numeric": 9,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2019-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-8"
+    },
+    "base-9-0": {
+      "study_key": "base-9",
+      "measurement_name": "Left subependymal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Foramen of Monro",
+      "laterality": "left",
+      "value_numeric": 9,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2022-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-9"
+    },
+    "base-10-0": {
+      "study_key": "base-10",
+      "measurement_name": "Left subependymal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Foramen of Monro",
+      "laterality": "left",
+      "value_numeric": 9,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-10"
+    },
+    "base-11-0": {
+      "study_key": "base-11",
+      "measurement_name": "Dominant right angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "right",
+      "value_numeric": 21,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2020-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-11-2"
+    },
+    "base-11-1": {
+      "study_key": "base-11",
+      "measurement_name": "Upper left angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "left",
+      "value_numeric": 15,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2020-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-11-2"
+    },
+    "base-11-2": {
+      "study_key": "base-11",
+      "measurement_name": "Lower left angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "left",
+      "value_numeric": 8,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2020-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-11-2"
+    },
+    "base-12-0": {
+      "study_key": "base-12",
+      "measurement_name": "Dominant right angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "right",
+      "value_numeric": 35,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2022-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-12-2"
+    },
+    "base-12-1": {
+      "study_key": "base-12",
+      "measurement_name": "Upper left angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "left",
+      "value_numeric": 15,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2022-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-12-2"
+    },
+    "base-12-2": {
+      "study_key": "base-12",
+      "measurement_name": "Lower left angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "left",
+      "value_numeric": 8,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2022-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-12-2"
+    },
+    "base-13-0": {
+      "study_key": "base-13",
+      "measurement_name": "Dominant right angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "right",
+      "value_numeric": 32,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-13-2"
+    },
+    "base-13-1": {
+      "study_key": "base-13",
+      "measurement_name": "Upper left angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "left",
+      "value_numeric": 14,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-13-2"
+    },
+    "base-13-2": {
+      "study_key": "base-13",
+      "measurement_name": "Lower left angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Kidney",
+      "laterality": "left",
+      "value_numeric": 8,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-01-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-13-2"
+    },
+    "renal-2024": {
+      "study_key": "2024-07-15-MR",
+      "series_key": "2024-07-15-MR2",
+      "measurement_name": "Dominant right angiomyolipoma",
+      "measurement_type": "longest_diameter",
+      "body_site": "Kidney",
+      "laterality": "right",
+      "value_numeric": 33,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2024-07-15 12:15:00",
+      "source": "clinician",
+      "target_lesion": false
+    }
+  },
+  "imaging_series": {
+    "base-5-2": {
+      "study_key": "base-5",
+      "series_uid": "2.25.22931188986334442210334866673139704115",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Coronal FLAIR",
+      "num_instances": 32
+    },
+    "base-5-3": {
+      "study_key": "base-5",
+      "series_uid": "2.25.80029556758125236954240868047986227752",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion",
+      "num_instances": 40
+    },
+    "base-5-4": {
+      "study_key": "base-5",
+      "series_uid": "2.25.148196620683790268173644538028668651037",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Susceptibility",
+      "num_instances": 30
+    },
+    "base-5-5": {
+      "study_key": "base-5",
+      "series_uid": "2.25.193127406895773032443555130112033322880",
+      "series_number": 5,
+      "modality": "MR",
+      "description": "Sagittal T1",
+      "num_instances": 38
+    },
+    "base-6-2": {
+      "study_key": "base-6",
+      "series_uid": "2.25.291393453363594663694240502121040375137",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Coronal FLAIR",
+      "num_instances": 32
+    },
+    "base-6-3": {
+      "study_key": "base-6",
+      "series_uid": "2.25.104058563813486842715402931558968699761",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion",
+      "num_instances": 40
+    },
+    "base-6-4": {
+      "study_key": "base-6",
+      "series_uid": "2.25.119743892011121838607993963015881439956",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Susceptibility",
+      "num_instances": 30
+    },
+    "base-6-5": {
+      "study_key": "base-6",
+      "series_uid": "2.25.154299040876062867364349483457636622300",
+      "series_number": 5,
+      "modality": "MR",
+      "description": "Sagittal T1",
+      "num_instances": 58
+    },
+    "base-7-2": {
+      "study_key": "base-7",
+      "series_uid": "2.25.292056443556738047639736307847950782632",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Coronal FLAIR",
+      "num_instances": 32
+    },
+    "base-7-3": {
+      "study_key": "base-7",
+      "series_uid": "2.25.2282814368238449973693941864788169895",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion",
+      "num_instances": 40
+    },
+    "base-7-4": {
+      "study_key": "base-7",
+      "series_uid": "2.25.49576615976426106450596921515097714234",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Susceptibility",
+      "num_instances": 30
+    },
+    "base-7-5": {
+      "study_key": "base-7",
+      "series_uid": "2.25.69090995380538618792174174913633489769",
+      "series_number": 5,
+      "modality": "MR",
+      "description": "Sagittal T1",
+      "num_instances": 38
+    },
+    "base-7-6": {
+      "study_key": "base-7",
+      "series_uid": "2.25.260373451846338278265787897967379938117",
+      "series_number": 6,
+      "modality": "MR",
+      "description": "Postcontrast axial T1",
+      "num_instances": 40
+    },
+    "base-8-2": {
+      "study_key": "base-8",
+      "series_uid": "2.25.144478269406019195079285366793381849029",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Coronal FLAIR",
+      "num_instances": 32
+    },
+    "base-8-3": {
+      "study_key": "base-8",
+      "series_uid": "2.25.107646601468031985694292406879309281128",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion",
+      "num_instances": 40
+    },
+    "base-8-4": {
+      "study_key": "base-8",
+      "series_uid": "2.25.151470846188603322875039225679188661914",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Susceptibility",
+      "num_instances": 30
+    },
+    "base-8-5": {
+      "study_key": "base-8",
+      "series_uid": "2.25.335796535771385526766067274198184948717",
+      "series_number": 5,
+      "modality": "MR",
+      "description": "Sagittal T1",
+      "num_instances": 68
+    },
+    "base-9-2": {
+      "study_key": "base-9",
+      "series_uid": "2.25.42688616779967913738440823617738193238",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Coronal FLAIR",
+      "num_instances": 32
+    },
+    "base-9-3": {
+      "study_key": "base-9",
+      "series_uid": "2.25.261955022812155748849387678482476074213",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion",
+      "num_instances": 40
+    },
+    "base-9-4": {
+      "study_key": "base-9",
+      "series_uid": "2.25.316308238338835884589472298626184307969",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Susceptibility",
+      "num_instances": 30
+    },
+    "base-9-5": {
+      "study_key": "base-9",
+      "series_uid": "2.25.225971623664522948774705241383873873150",
+      "series_number": 5,
+      "modality": "MR",
+      "description": "Sagittal T1",
+      "num_instances": 73
+    },
+    "base-10-2": {
+      "study_key": "base-10",
+      "series_uid": "2.25.79659090656461925082693682254808159641",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Coronal FLAIR",
+      "num_instances": 32
+    },
+    "base-10-3": {
+      "study_key": "base-10",
+      "series_uid": "2.25.62801637306580545288995958661446138346",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion",
+      "num_instances": 40
+    },
+    "base-10-4": {
+      "study_key": "base-10",
+      "series_uid": "2.25.152071619752016778466606370383678720894",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Susceptibility",
+      "num_instances": 30
+    },
+    "base-10-5": {
+      "study_key": "base-10",
+      "series_uid": "2.25.332727814213102790588587657637389166940",
+      "series_number": 5,
+      "modality": "MR",
+      "description": "Sagittal T1",
+      "num_instances": 83
+    },
+    "base-11-2": {
+      "study_key": "base-11",
+      "series_uid": "2.25.180177261560294318000670908996970289925",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Chemical shift acquisitions",
+      "num_instances": 56
+    },
+    "base-11-3": {
+      "study_key": "base-11",
+      "series_uid": "2.25.318850096716754791847143200521068858879",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Axial fat suppression",
+      "num_instances": 32
+    },
+    "base-12-2": {
+      "study_key": "base-12",
+      "series_uid": "2.25.55773897838653481749318320861518472885",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Chemical shift acquisitions",
+      "num_instances": 61
+    },
+    "base-12-3": {
+      "study_key": "base-12",
+      "series_uid": "2.25.192377793611259264538502523498399466139",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Axial fat suppression",
+      "num_instances": 32
+    },
+    "base-13-2": {
+      "study_key": "base-13",
+      "series_uid": "2.25.254019826690220270659039349336051403086",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Long and short axes through the three masses",
+      "num_instances": 21
+    },
+    "base-13-3": {
+      "study_key": "base-13",
+      "series_uid": "2.25.101908622119024084218574660115158403165",
+      "series_number": 3,
+      "modality": "US",
+      "description": "Color Doppler and bladder views",
+      "num_instances": 10
+    },
+    "base-14-2": {
+      "study_key": "base-14",
+      "series_uid": "2.25.218518031779066672276992118879349556200",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Coronal lung reformats",
+      "num_instances": 46
+    },
+    "2024-07-15-MR1": {
+      "study_key": "2024-07-15-MR",
+      "series_uid": "2.25.318754404436266349094169249536736167380",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial T2",
+      "num_instances": 42
+    },
+    "2024-07-15-MR2": {
+      "study_key": "2024-07-15-MR",
+      "series_uid": "2.25.51110043871180698934722442835250548459",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Coronal chemical shift acquisitions",
+      "num_instances": 84
+    }
+  },
+  "imaging_studies": {
+    "2024-07-15-MR": {
+      "study_uid": "2.25.227616060098725272305486159571033269549",
+      "modality": "MR",
+      "study_date": "2024-07-15",
+      "description": "Interval assessment of the dominant right renal lesion",
+      "body_part": "kidneys",
+      "accession_number": "AV16BF6D7A",
+      "num_series": 2,
+      "num_instances": 126
+    }
+  },
+  "conditions": {
+    "G91.1": {
+      "concept_name": "Early obstructive hydrocephalus at the left foramen of Monro",
+      "concept_code": "G91.1",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2018-01-10",
+      "resolution_date": "2019-01-10",
+      "body_site": "Left lateral ventricle"
+    },
+    "E78.2": {
+      "concept_name": "Mixed hyperlipidemia during everolimus therapy",
+      "concept_code": "E78.2",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2019-01-10"
+    },
+    "K12.1": {
+      "concept_name": "Painful stomatitis during systemic mTOR treatment",
+      "concept_code": "K12.1",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2020-06-01",
+      "resolution_date": "2020-06-15",
+      "body_site": "Buccal mucosa"
+    }
+  },
+  "medications": {
+    "114477-2014-07-15": {
+      "drug_name": "Levetiracetam",
+      "concept_code": "114477",
+      "vocabulary": "RxNorm",
+      "dose_value": 40,
+      "dose_unit": "mg/kg/day",
+      "route": "oral",
+      "frequency": "in two divided doses after titration",
+      "start_date": "2014-07-15",
+      "end_date": "2015-07-15",
+      "status": "completed",
+      "prescriber": "Kalven Morlin, MD"
+    },
+    "2045371-2024-01-17": {
+      "drug_name": "Cannabidiol",
+      "concept_code": "2045371",
+      "vocabulary": "RxNorm",
+      "dose_value": 10,
+      "dose_unit": "mg/kg/day",
+      "route": "oral",
+      "frequency": "in two divided doses",
+      "start_date": "2024-01-17",
+      "status": "active",
+      "prescriber": "Kalven Morlin, MD"
+    },
+    "141704-2020-06-15": {
+      "drug_name": "Everolimus",
+      "concept_code": "141704",
+      "vocabulary": "RxNorm",
+      "dose_value": 4.5,
+      "dose_unit": "mg/m2/day",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2020-06-15",
+      "end_date": "2024-01-09",
+      "status": "completed",
+      "prescriber": "Kalven Morlin, MD"
+    },
+    "141704-2024-01-10": {
+      "drug_name": "Everolimus",
+      "concept_code": "141704",
+      "vocabulary": "RxNorm",
+      "dose_value": 3,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2024-01-10",
+      "end_date": "2025-01-02",
+      "status": "completed",
+      "prescriber": "Kalven Morlin, MD"
+    },
+    "141704-2025-02-03": {
+      "drug_name": "Everolimus",
+      "concept_code": "141704",
+      "vocabulary": "RxNorm",
+      "dose_value": 3,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2025-02-03",
+      "end_date": "2025-03-02",
+      "status": "completed",
+      "prescriber": "Kalven Morlin, MD"
+    },
+    "141704-2025-03-31": {
+      "drug_name": "Everolimus",
+      "concept_code": "141704",
+      "vocabulary": "RxNorm",
+      "dose_value": 3,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2025-03-31",
+      "status": "active",
+      "prescriber": "Kalven Morlin, MD"
+    }
+  }
+}

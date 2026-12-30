@@ -70,7 +70,7 @@ describe("W12-T02 explicit error, empty, loading states and bounded retry", () =
     useUiStore.getState().setCommandPaletteOpen(true);
     renderWithProviders(<CommandPalette />);
 
-    const input = screen.getByPlaceholderText(/type a command or search/i);
+    const input = screen.getByPlaceholderText(/find a patient, case, session/i);
     await user.type(input, "Elena");
 
     const alert = await screen.findByRole("alert");

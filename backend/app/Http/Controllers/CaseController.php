@@ -43,6 +43,10 @@ class CaseController extends Controller
             $request->only(['status', 'specialty', 'urgency', 'search', 'per_page']),
         );
 
+        if ($request->input('status') === 'archived') {
+            $cases->getCollection()->each(fn (ClinicalCase $case) => $case->setAttribute('can_restore', $request->user()->can('delete', $case)));
+        }
+
         return ApiResponse::paginated($cases, 'Cases retrieved');
     }
 
@@ -96,12 +100,13 @@ class CaseController extends Controller
     public function show(int $case): JsonResponse
     {
         $clinicalCase = ClinicalCase::with([
-            'creator',
+            // Names only: the account record also holds contact and sign-in fields.
+            'creator:id,name',
             'patient',
-            'teamMembers.user',
-            'annotations.user',
-            'discussions.user',
-            'discussions.replies.user',
+            'teamMembers.user:id,name,email',
+            'annotations.user:id,name',
+            'discussions.user:id,name',
+            'discussions.replies.user:id,name',
             'documents',
             'decisions',
         ])->find($case);
@@ -138,6 +143,12 @@ class CaseController extends Controller
 
         $this->authorize('update', $clinicalCase);
 
+        // A closed case is a record. Its status is the only field that may change, to reopen it.
+        $isEnded = in_array($clinicalCase->status, ['archived', 'closed'], true);
+        if ($isEnded && array_diff(array_keys($request->all()), ['status']) !== []) {
+            return ApiResponse::error('This case is closed. Reopen it to make changes.', 422);
+        }
+
         $validated = $request->validate([
             'title' => 'sometimes|string|max:255',
             'specialty' => 'sometimes|string|in:oncology,surgical,rare_disease,complex_medical',
@@ -155,8 +166,8 @@ class CaseController extends Controller
 
         $warnings = [];
         if (array_key_exists('structured_data', $validated)) {
-            if (! $clinicalCase->template || in_array($clinicalCase->status, ['archived', 'closed'], true)) {
-                return ApiResponse::error('Only open cases with a board can update these fields.', 422);
+            if (! $clinicalCase->template) {
+                return ApiResponse::error('Only cases with a board have these fields.', 422);
             }
             $warnings = $this->boardTemplateService->validate($clinicalCase->template, $validated['structured_data']);
         }
@@ -213,6 +224,21 @@ class CaseController extends Controller
     }
 
     /**
+     * POST /api/cases/{case}/restore
+     * Return an archived case to the active list. Reserved to its creator or an administrator.
+     */
+    public function restore(int $case): JsonResponse
+    {
+        $record = ClinicalCase::withTrashed()->findOrFail($case);
+        $this->authorize('delete', $record);
+        if ($record->status !== 'archived') {
+            return ApiResponse::error('Only an archived case can be restored.', 422);
+        }
+
+        return ApiResponse::success($this->caseService->restoreCase($record), 'Case restored');
+    }
+
+    /**
      * Find active teammates by display name, excluding existing members.
      *
      * @queryParam q string required Part of a display name (2 to 80 characters).
@@ -261,7 +287,7 @@ class CaseController extends Controller
                 $validated['role'],
             );
 
-            return ApiResponse::success($member->load('user'), 'Team member added', 201);
+            return ApiResponse::success($member->load('user:id,name,email'), 'Team member added', 201);
         } catch (\InvalidArgumentException $e) {
             return ApiResponse::error($e->getMessage(), 409);
         }

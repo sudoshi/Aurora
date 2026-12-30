@@ -52,7 +52,6 @@ export interface AiProviderSetting {
 }
 
 export interface SystemHealth {
-  status: string;
   services: SystemHealthService[];
   checked_at: string;
 }
@@ -60,10 +59,9 @@ export interface SystemHealth {
 export interface SystemHealthService {
   key: string;
   name: string;
-  status: "healthy" | "degraded" | "down";
+  status: "healthy" | "degraded" | "down" | "unknown";
   message: string;
   details?: Record<string, unknown>;
-  checked_at: string;
 }
 
 // ── Users ─────────────────────────────────────────────────────────────────────
@@ -182,6 +180,11 @@ export const updateUser = (
 export const deleteUser = (id: number) =>
   apiClient.delete(`/admin/users/${id}`);
 
+export const setUserActive = (id: number, active: boolean) =>
+  apiClient
+    .put<User | { data: User }>(`/admin/users/${id}/active`, { is_active: active })
+    .then((r) => normalizeUser(r.data));
+
 export const syncUserRoles = (id: number, roles: string[]) =>
   apiClient
     .put<User | { data: User }>(`/admin/users/${id}/roles`, { roles })
@@ -203,9 +206,6 @@ export type PermissionsByDomain = Record<string, Array<{ id: number; name: strin
 
 export const fetchRoles = () =>
   apiClient.get<Role[]>("/admin/roles").then((r) => r.data);
-
-export const fetchRole = (id: number) =>
-  apiClient.get<Role>(`/admin/roles/${id}`).then((r) => r.data);
 
 export const fetchPermissions = () =>
   apiClient.get<PermissionsByDomain>("/admin/roles/permissions").then((r) => r.data);
@@ -232,9 +232,6 @@ export interface TestResult {
 export const fetchAuthProviders = () =>
   apiClient.get<AuthProviderSetting[]>("/admin/auth-providers").then((r) => r.data);
 
-export const fetchAuthProvider = (type: string) =>
-  apiClient.get<AuthProviderSetting>(`/admin/auth-providers/${type}`).then((r) => r.data);
-
 export const updateAuthProvider = (type: string, data: Partial<AuthProviderSetting>) =>
   apiClient.put<AuthProviderSetting>(`/admin/auth-providers/${type}`, data).then((r) => r.data);
 
@@ -251,9 +248,6 @@ export const testAuthProvider = (type: string) =>
 
 export const fetchAiProviders = () =>
   apiClient.get<AiProviderSetting[]>("/admin/ai-providers").then((r) => r.data);
-
-export const fetchAiProvider = (type: string) =>
-  apiClient.get<AiProviderSetting>(`/admin/ai-providers/${type}`).then((r) => r.data);
 
 export const updateAiProvider = (
   type: string,
@@ -277,15 +271,8 @@ export const testAiProvider = (type: string) =>
 export const fetchSystemHealth = () =>
   apiClient.get<SystemHealth>("/admin/system-health").then((r) => r.data);
 
-export interface ServiceLogEntry {
-  timestamp: string;
-  level: string;
-  message: string;
-}
-
 export interface ServiceDetail {
   service: SystemHealthService;
-  logs: ServiceLogEntry[];
   metrics: Record<string, unknown>;
   checked_at: string;
 }
@@ -338,3 +325,38 @@ export const fetchAuditSummary = () =>
 
 export const fetchUserAuditLog = (userId: number, params?: { per_page?: number; page?: number }) =>
   apiClient.get<PaginatedAuditLog>(`/admin/users/${userId}/audit`, { params }).then((r) => r.data);
+
+// ── Application settings ─────────────────────────────────────────────────────
+
+export interface AppSettings {
+  default_sql_dialect: string;
+  available_dialects: Array<{ value: string; label: string }>;
+  updated_at: string | null;
+}
+
+export const fetchAppSettings = () =>
+  apiClient.get<{ data: AppSettings }>("/app-settings").then((r) => r.data.data);
+
+export const updateAppSettings = (data: Pick<AppSettings, "default_sql_dialect">) =>
+  apiClient.patch<{ data: AppSettings }>("/app-settings", data).then((r) => r.data.data);
+
+// ── Discovery ────────────────────────────────────────────────────────────────
+
+/** GA4GH Beacon v2 "info" response, the parts shown here. */
+export interface BeaconInfo {
+  id?: string;
+  name?: string;
+  apiVersion?: string;
+  environment?: string;
+  description?: string;
+  welcomeUrl?: string;
+  organization?: { id?: string; name?: string };
+}
+
+/** Null when Beacon is off: every Beacon address then answers 404. */
+export const fetchBeaconInfo = async (): Promise<BeaconInfo | null> => {
+  const { status, data } = await apiClient.get<{ response?: BeaconInfo } & BeaconInfo>("/beacon/info", {
+    validateStatus: (code) => (code >= 200 && code < 300) || code === 404,
+  });
+  return status === 404 ? null : (data.response ?? data);
+};

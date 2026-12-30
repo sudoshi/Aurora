@@ -34,7 +34,7 @@ def test_encode_contract_is_versioned_finite_and_identifiable(
     )
     assert response.status_code == 200
     parsed = response.json()
-    assert parsed["encoder_version"] == "structured-v2"
+    assert parsed["encoder_version"] == "structured-v3"
     assert parsed["patient_id"] == 8
     assert parsed["dimension"] == dimension
     assert 0 <= parsed["confidence"] <= 1

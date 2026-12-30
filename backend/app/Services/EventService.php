@@ -9,14 +9,17 @@ use Illuminate\Support\Arr;
 
 class EventService
 {
+    /** People are returned by id and name only; every signed-in user can read the calendar. */
+    private const RELATIONS = ['teamMembers:id,name', 'patients', 'creator:id,name'];
+
     /**
      * List events with optional filters and pagination.
      *
-     * @param  array{search?: string, start_date?: string, end_date?: string, category?: string, per_page?: int}  $filters
+     * @param  array{search?: string, start_date?: string, end_date?: string, category?: string, order?: string, per_page?: int}  $filters
      */
     public function list(array $filters = []): LengthAwarePaginator
     {
-        $query = Event::with(['teamMembers', 'patients']);
+        $query = Event::with(self::RELATIONS);
 
         if (! empty($filters['search'])) {
             $search = $filters['search'];
@@ -41,7 +44,9 @@ class EventService
 
         $perPage = min((int) ($filters['per_page'] ?? 15), 100);
 
-        return $query->orderBy('time', 'desc')->paginate($perPage);
+        $direction = ($filters['order'] ?? null) === 'asc' ? 'asc' : 'desc';
+
+        return $query->orderBy('time', $direction)->orderBy('id', $direction)->paginate($perPage);
     }
 
     /**
@@ -49,7 +54,7 @@ class EventService
      */
     public function find(int $id): Event
     {
-        return Event::with(['teamMembers', 'patients'])->findOrFail($id);
+        return Event::with(self::RELATIONS)->findOrFail($id);
     }
 
     /**
@@ -65,7 +70,7 @@ class EventService
             foreach ($data['team_members'] as $teamMember) {
                 $event->teamMembers()->attach(
                     $teamMember['user_id'],
-                    ['role' => $teamMember['role']]
+                    ['role' => $teamMember['role'] ?? null]
                 );
             }
         }
@@ -74,7 +79,7 @@ class EventService
             $event->patients()->sync($data['patient_ids']);
         }
 
-        return $event->load(['teamMembers', 'patients']);
+        return $event->load(self::RELATIONS);
     }
 
     /**
@@ -89,7 +94,7 @@ class EventService
         if (isset($data['team_members'])) {
             $teamMemberIds = [];
             foreach ($data['team_members'] as $teamMember) {
-                $teamMemberIds[$teamMember['user_id']] = ['role' => $teamMember['role']];
+                $teamMemberIds[$teamMember['user_id']] = ['role' => $teamMember['role'] ?? null];
             }
             $event->teamMembers()->sync($teamMemberIds);
         }
@@ -98,7 +103,7 @@ class EventService
             $event->patients()->sync($data['patient_ids']);
         }
 
-        return $event->load(['teamMembers', 'patients']);
+        return $event->load(self::RELATIONS);
     }
 
     /**
@@ -114,7 +119,7 @@ class EventService
      */
     public function getUpcoming(int $limit = 5): Collection
     {
-        return Event::with(['teamMembers', 'patients'])
+        return Event::with(self::RELATIONS)
             ->where('time', '>=', now())
             ->orderBy('time', 'asc')
             ->limit($limit)

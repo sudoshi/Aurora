@@ -18,6 +18,7 @@ export interface FingerprintPermissions {
   canSearch: boolean;
   canEncode: boolean;
   canAssess: boolean;
+  canEncodeMany: boolean;
 }
 
 export function useFingerprintPermissions(): FingerprintPermissions {
@@ -30,6 +31,7 @@ export function useFingerprintPermissions(): FingerprintPermissions {
     canSearch: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.search"))),
     canEncode: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.encode"))),
     canAssess: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.assess"))),
+    canEncodeMany: Boolean(user && (isSuperAdmin || perms.includes("fingerprint.admin"))),
   };
 }
 
@@ -89,7 +91,8 @@ export function useEncodeBatch() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (patientIds: number[]) => encodeBatch(patientIds),
-    onSuccess: () => {
+    // A batch that fails part of the way has still encoded the patients before it.
+    onSettled: () => {
       qc.invalidateQueries({ queryKey: ["fingerprint"] });
     },
   });
@@ -118,6 +121,7 @@ export function useAssessOutcome() {
     onSuccess: (_data, { patientId }) => {
       qc.invalidateQueries({ queryKey: ["fingerprint", "outcome", patientId] });
       qc.invalidateQueries({ queryKey: ["fingerprint", "search"] });
+      qc.invalidateQueries({ queryKey: ["fingerprint", "stats"] });
     },
   });
 }

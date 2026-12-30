@@ -15,7 +15,7 @@ describe("EvidenceBadge", () => {
 
   it("renders source when provided", () => {
     renderWithProviders(<EvidenceBadge evidenceLevel="2A" source="oncokb" />);
-    expect(screen.getByText("oncokb")).toBeInTheDocument();
+    expect(screen.getByText("OncoKB")).toBeInTheDocument();
   });
 
   it("shows stale warning when lastVerifiedAt is >30 days ago", () => {

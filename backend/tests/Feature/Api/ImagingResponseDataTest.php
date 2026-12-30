@@ -86,7 +86,7 @@ it('keeps the coded thresholds', function (float $baseline, float $current, stri
             ->and((float) $result['percent_change_from_baseline'])->toBe($change)
             ->and((float) $result['baseline_value'])->toBe($baseline)
             ->and((float) $result['current_value'])->toBe(round($current, 2))
-            ->and($result['nadir_value'])->toBeNull()
+            ->and((float) $result['nadir_value'])->toBe($baseline)
             ->and($result['criteria_type'])->toBe('recist')
             ->and($result['rationale'])->toContain('not assessed');
     }
@@ -115,7 +115,6 @@ it('is not evaluable when the measurements cannot be compared', function (array 
     }
 })->with([
     'no follow-up measurements' => [[40], []],
-    'no baseline measurements' => [[], [40]],
     'only non-target lesions' => [[40], [['target_lesion' => false]]],
     'only model output' => [[40], [['source_type' => 'ai_extraction']]],
     'cm' => [[40], [['value_numeric' => 4, 'unit' => 'cm']]],
@@ -283,7 +282,7 @@ it('withholds legacy and outdated calculations without overwriting the stored hi
     $payload = ['baseline_study_id' => $baseline->id, 'current_study_id' => $current->id, 'criteria_type' => 'recist'];
     $this->actingAs($this->user, 'sanctum');
     $this->postJson("$url/compute-response", $payload)->assertSuccessful()
-        ->assertJsonPath('data.calculation_version', 'paired-targets-v2');
+        ->assertJsonPath('data.calculation_version', 'paired-targets-nadir-v3');
     $this->getJson("$url/response-assessments")->assertOk()
         ->assertJsonPath('data.0.requires_recalculation', false)->assertJsonPath('data.0.response_category', 'PR');
     $row = ImagingResponseAssessment::sole();
@@ -298,4 +297,66 @@ it('withholds legacy and outdated calculations without overwriting the stored hi
         ->assertJsonPath('data.0.requires_recalculation', true)->json('data.0');
     expectNotEvaluable($outdated);
     expect($row->fresh()->response_category)->toBe('PR');
+});
+
+it('measures progression from the smallest earlier sum, not from baseline', function (array $sums, string $category, float $nadir, ?float $fromNadir) {
+    $studies = collect($sums)->map(fn ($sum, $month) => responseStudy($this->patient, sprintf('2026-%02d-01', $month + 1), [$sum]));
+    $results = responseResults($this, $studies->first(), $studies->last());
+    $results['list'] = $this->getJson("/api/imaging/patients/{$this->patient->id}/response-assessments")->json('data.0');
+
+    foreach (['preview', 'compute'] as $endpoint) {
+        expect($results[$endpoint]['response_category'])->toBe($category)
+            ->and((float) $results[$endpoint]['nadir_value'])->toBe($nadir)
+            ->and($results[$endpoint]['percent_change_from_nadir'])->toEqual($fromNadir);
+    }
+    expect($results['list']['requires_recalculation'])->toBeFalse();
+})->with([
+    'regrowth still below baseline' => [[100.0, 50.0, 80.0], 'PD', 50.0, 60.0],
+    'regrowth that is also 30% below baseline' => [[100.0, 40.0, 60.0], 'PD', 40.0, 50.0],
+    'regrowth under 5 mm' => [[20.0, 10.0, 14.0], 'PR', 10.0, 40.0],
+    'return after disappearing' => [[30.0, 0.0, 4.0], 'PD', 0.0, null],
+    'still shrinking' => [[100.0, 60.0, 50.0], 'PR', 60.0, -16.67],
+]);
+
+it('names earlier studies whose lesions do not match and leaves them out of the nadir', function () {
+    responseStudy($this->patient, '2026-01-01', [['target_lesion_number' => 1, 'value_numeric' => 100]]);
+    responseStudy($this->patient, '2026-02-01', [['target_lesion_number' => 9, 'value_numeric' => 10]]);
+    $current = responseStudy($this->patient, '2026-03-01', [['target_lesion_number' => 1, 'value_numeric' => 100]]);
+
+    $result = $this->actingAs($this->user, 'sanctum')
+        ->postJson("/api/imaging/patients/{$this->patient->id}/compute-response", ['current_study_id' => $current->id])->json('data');
+    expect($result['response_category'])->toBe('SD')
+        ->and((float) $result['nadir_value'])->toBe(100.0)
+        ->and($result['rationale'])->toContain('do not match: 1');
+});
+
+it('starts from the first study that has target lesions', function () {
+    $scout = responseStudy($this->patient, '2026-01-01', []);
+    $baseline = responseStudy($this->patient, '2026-02-01', [50]);
+    $url = "/api/imaging/patients/{$this->patient->id}";
+    $this->actingAs($this->user, 'sanctum');
+
+    $this->getJson("$url/response-assessments")->assertOk()->assertJsonCount(0, 'data');
+    expectNotEvaluable($this->postJson("$url/compute-response", [
+        'baseline_study_id' => $scout->id, 'current_study_id' => $baseline->id,
+    ])->json('data'));
+
+    $current = responseStudy($this->patient, '2026-03-01', [30]);
+    $this->postJson("$url/compute-response", ['current_study_id' => $current->id])
+        ->assertJsonPath('data.baseline_study_id', $baseline->id)->assertJsonPath('data.response_category', 'PR');
+});
+
+it('keeps a confirmation when the same result is computed again', function () {
+    $baseline = responseStudy($this->patient, '2026-01-01', [30]);
+    $current = responseStudy($this->patient, '2026-03-01', [15]);
+    $url = "/api/imaging/patients/{$this->patient->id}/compute-response";
+    $payload = ['baseline_study_id' => $baseline->id, 'current_study_id' => $current->id];
+    $this->actingAs($this->user, 'sanctum')->postJson($url, $payload)->assertOk();
+    ImagingResponseAssessment::sole()->update(['is_confirmed' => true]);
+
+    $this->postJson($url, $payload)->assertOk()->assertJsonPath('data.is_confirmed', true);
+
+    $current->imagingMeasurements()->update(['value_numeric' => 60]);
+    $this->postJson($url, $payload)->assertOk()
+        ->assertJsonPath('data.is_confirmed', false)->assertJsonPath('data.response_category', 'PD');
 });

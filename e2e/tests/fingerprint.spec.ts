@@ -1,5 +1,6 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { openRecordView } from "./helpers";
 
 test("encode two synthetic profiles and compare only structured data", async ({ page, baseURL }) => {
   test.skip(process.env.AURORA_SYNTHETIC_BETA !== "true", "Requires generated patient records");
@@ -9,7 +10,7 @@ test("encode two synthetic profiles and compare only structured data", async ({ 
   page.on("pageerror", error => errors.push(error.name));
   for (const id of [2, 1]) {
     await page.goto("/profiles/" + id);
-    await page.getByRole("button", { name: "Similar Patients", exact: true }).click();
+    await openRecordView(page, "Similar patients");
     const button = page.getByRole("button", { name: /^(Re-)?encode$/i });
     await expect(button).toBeEnabled();
     const encoded = page.waitForResponse(r =>
@@ -19,15 +20,15 @@ test("encode two synthetic profiles and compare only structured data", async ({ 
     const response = await encoded;
     expect(response.status()).toBe(200);
     const { data } = await response.json();
-    expect(data).toMatchObject({ has_fingerprint: true, encoder_version: "structured-v2", patient_id: id });
+    expect(data).toMatchObject({ has_fingerprint: true, encoder_version: "structured-v3", patient_id: id });
     expect(data.dimension_count).toBeGreaterThan(0);
-    await expect(page.getByTestId("fingerprint-encoder-version")).toContainText("structured-v2");
+    await expect(page.getByTestId("fingerprint-encoder-version")).toContainText("structured-v3");
     await expect(page.getByRole("button", { name: "Re-encode" })).toBeEnabled();
   }
 
   const comparison = page.getByRole("link").and(page.locator('a[href="/profiles/2"]')).last();
   await expect(comparison).toBeVisible();
-  await expect(page.getByText("Record-characteristics similarity only:", { exact: true })).toBeVisible();
+  await expect(page.getByText(/do not represent clinical equivalence, prognosis, or treatment guidance/i)).toBeVisible();
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 960 });
     await expect(comparison).toBeVisible();

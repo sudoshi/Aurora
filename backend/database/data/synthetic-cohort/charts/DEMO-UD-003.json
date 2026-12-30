@@ -1,0 +1,3255 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-UD-003",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-277DC4D8",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "b597a18402604598e585be4dfb5f750be5c34c26bfe9c552ffb05c86bd53ba0f",
+        "set": {
+          "measured_at": "2023-03-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-1": {
+        "sha256": "c103b2f6d4435ba441c94b920c4ea8d503beb63f092b99c386c66d3d807bbc17",
+        "set": {
+          "measured_at": "2023-09-15 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-2": {
+        "sha256": "cacdc751230f005e3cd8a2c9adf4133b27b46fad0d8acb46bbe8b6f9131b50c5",
+        "set": {
+          "measured_at": "2023-09-15 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-3": {
+        "sha256": "457895591971912353f2b03b80cc5ba646b67bb979839707b95bf9b38f2e9edb",
+        "set": {
+          "measured_at": "2023-09-15 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-4": {
+        "sha256": "bb9471ecda9f81e8042ef37d6dba8570832123e6315cf2f9c6fa1b56ebee65cd",
+        "set": {
+          "measured_at": "2023-09-15 09:15:00",
+          "unit": "{cells}/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-5": {
+        "sha256": "b309d008640b94d7bd7316b50d1b4980d287c5cb52ea42f3f50181b6c753f3b9",
+        "set": {
+          "concept_code": "14135-8",
+          "measured_at": "2023-09-15 09:15:00",
+          "unit": "{cells}/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-6": {
+        "sha256": "3e57f9ada2e1dc0dd091ac9cf2df88faf4c9160a595fac40658ab6330f5ed44d",
+        "set": {
+          "measured_at": "2023-09-15 09:15:00",
+          "unit": "{ratio}",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-7": {
+        "sha256": "6fe69a7ab550d90c7b5dbca7335627ec0e9063feed36856635825f3d099f944a",
+        "set": {
+          "concept_code": "30152-3",
+          "measured_at": "2023-09-15 09:15:00",
+          "unit": "ng/mL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-8": {
+        "sha256": "d7484b164e0a82c05bfadd039978116140c625ad0f795eb86873088d694aeed9",
+        "set": {
+          "measured_at": "2023-09-15 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-9": {
+        "sha256": "0ef833bcb7033111b05de22bcb61e028e77ca7fcdd90bb1ac0344b206f7fab97",
+        "set": {
+          "concept_code": "30903-9",
+          "measured_at": "2023-09-15 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-10": {
+        "sha256": "c6468a06978180f0a098a26b9e9863a4c5f88fae1505cb4922732ccd51b562bd",
+        "set": {
+          "measured_at": "2024-03-15 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-11": {
+        "sha256": "8c63e56298f021c65394eaa3bddbf4f7d78b0f0b4477bb8578d7771d37784edd",
+        "set": {
+          "measured_at": "2024-03-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-12": {
+        "sha256": "6e3ffa9275679208633d5ea59bd3bda8c5220c73d786d9e1fc2526547229c1b7",
+        "set": {
+          "measured_at": "2024-03-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-13": {
+        "sha256": "fdc2cbcfdf01dfd33c925f87a1a2e1dff48f34706b3fae33337751acffd75a4c",
+        "set": {
+          "measured_at": "2024-03-15 09:15:00",
+          "unit": "g/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-14": {
+        "sha256": "390fd88951a76e619caf10c60cb0184f0f1db04660559c33123d42964a6197f0",
+        "set": {
+          "measured_at": "2024-03-15 09:15:00",
+          "unit": "pg/mL",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-15": {
+        "sha256": "8a4bfd05d340595f0f5ffac01143835b940bab7039159e0ff6baea063c3ee376",
+        "set": {
+          "measured_at": "2024-03-15 09:15:00",
+          "unit": "ng/mL",
+          "abnormal_flag": "N",
+          "measurement_name": "25-hydroxyvitamin D3"
+        }
+      },
+      "base-16": {
+        "sha256": "ea756a0a4910eb1820158417a3ad4e7690ce6083165569edfda2c9f7afead72e",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "313510008",
+          "measured_at": "2024-04-15 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-17": {
+        "sha256": "78966578c69b080379a764d2af2c49a0c15de02077f210a962dafb05689f47ad",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "252332007",
+          "measured_at": "2024-04-15 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-18": {
+        "sha256": "ea1761043deb726aaf105e524490d97d69cb19ea7bca83b16efb3f95d992094e",
+        "set": {
+          "measured_at": "2024-04-15 09:15:00",
+          "unit": "ug/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-19": {
+        "sha256": "eb88586c93a301973b4795820a8398102b820583af3b6f18ef15392feac3d0c3",
+        "set": {
+          "concept_code": "26528-0",
+          "measured_at": "2024-04-15 10:15:00",
+          "unit": "ug/dL",
+          "reference_range_high": 45,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-20": {
+        "sha256": "b2a92ea21ff192841aa4e57ae17fd14843f78ed58da34551f1d58a7e7734afd5",
+        "set": {
+          "measured_at": "2024-04-15 09:15:00",
+          "unit": "mIU/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-21": {
+        "sha256": "7297f975e55db270d15035f582eba72400603ca6768f5fd0c57bc8fa680576e4",
+        "set": {
+          "measured_at": "2024-04-15 09:15:00",
+          "unit": "ng/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-22": {
+        "sha256": "7986bfb6b07f3380e9f092ab9648de7bc6686eabf654cd4e9141a60d2fa709ca",
+        "set": {
+          "measured_at": "2025-03-20 09:15:00",
+          "unit": "mm/h"
+        }
+      },
+      "base-23": {
+        "sha256": "6d76e105dfd7e9dbbb925e383f9d4e0a840d86f9816a6f180a6b46f573a7ea6f",
+        "set": {
+          "measured_at": "2025-03-20 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-24": {
+        "sha256": "cc9bdf52f4c0393573c1b9f03f0bd3f455e94c8b747903afa8b195b3d43703d0",
+        "set": {
+          "measured_at": "2025-03-20 09:15:00",
+          "unit": "[IU]/mL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-25": {
+        "sha256": "2a555658b5171a023d94c1ef1c218f5b0fb9a0f5b0e329d2545b5b676d5594fd",
+        "set": {
+          "measured_at": "2025-03-20 09:15:00",
+          "unit": "U/mL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-26": {
+        "sha256": "d462d6c83dee6541f0d04d10c9a88cd91667b90b77298bce10c3f48a0b029c36",
+        "set": {
+          "concept_code": "29953-7",
+          "measured_at": "2025-03-20 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-27": {
+        "sha256": "3b444d563704c5634796787ff20fc15aa895dc9ec9b8f41551ea60ded59fdcb6",
+        "set": {
+          "concept_code": "4821-5",
+          "measured_at": "2025-03-20 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-28": {
+        "sha256": "6f419b5a9c965b3525c430f2d3f99625911cee6753a496ff7afa71eb44fd0835",
+        "set": {
+          "measured_at": "2025-07-15 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-29": {
+        "sha256": "4bcf5078ad5eb5f38b156c2637b4cc320470d42b809a55e9b9e0b423e97c3bf1",
+        "set": {
+          "measured_at": "2025-07-15 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-30": {
+        "sha256": "612c504afeec9bf9eb05861cbdcfe41c21cc8dbab4e1118e00c06bc4a0f2a2f8",
+        "set": {
+          "measured_at": "2025-07-15 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-31": {
+        "sha256": "b9c6459448e0ab4b47977285031cfea61f24a840443dc366bb74b9d9e77c302d",
+        "set": {
+          "measured_at": "2025-07-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-32": {
+        "sha256": "2cbe6d7abc0f0f9773776821c66cc9bdf352269803c9960a13ef7564764fb532",
+        "set": {
+          "measured_at": "2025-07-15 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-33": {
+        "sha256": "d58bd2a1e000f2ad10c8365ee0398bdc30f2f84fc7e21053db80be32e6a1511d",
+        "set": {
+          "measured_at": "2025-07-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-34": {
+        "sha256": "1c2f14c43b07d036b09ebd6f2246dda08c2a459659b2c556c547451a85c265d3",
+        "set": {
+          "concept_code": "8095-2",
+          "measured_at": "2025-07-15 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-35": {
+        "sha256": "5d252b1f46e6b2631784f0c381af6ae5234f066adccb17dc02ecfe285ba32468",
+        "set": {
+          "concept_code": "30535-9",
+          "measured_at": "2025-07-15 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-36": {
+        "sha256": "615d5a68dfbeb235a7036727bcfb6e598fa2fe80bed1af23fc215fd5ea88a1e6",
+        "set": {
+          "concept_code": "29003-1",
+          "measured_at": "2026-05-10 09:15:00",
+          "unit": "mm",
+          "reference_range_high": 35,
+          "measurement_name": "Schirmer I, right eye"
+        }
+      },
+      "base-37": {
+        "sha256": "a730ee3cade3f523a57a0825290c70a6e2bd17ae870dd8444201c696792c173d",
+        "set": {
+          "measured_at": "2026-06-10 09:15:00",
+          "unit": "ug/dL",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-38": {
+        "sha256": "05e9682a9d259e820691fa68bd5db8687f82ad95123e4ad72a587a52b8bc586d",
+        "set": {
+          "measured_at": "2026-06-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-39": {
+        "sha256": "b24f0b77ce0b2d231021bd36c936c6ca0c166ab2d0bd6ed76522cbe0685cf025",
+        "set": {
+          "concept_code": "26528-0",
+          "measured_at": "2026-06-10 10:15:00",
+          "unit": "ug/dL",
+          "reference_range_high": 45,
+          "abnormal_flag": "L"
+        }
+      },
+      "base-40": {
+        "sha256": "b67ad91b1aca13566ebb6fde011ec78a555b64969d7479e16f2e00657a247036",
+        "set": {
+          "measured_at": "2026-06-10 09:15:00",
+          "unit": "ng/dL"
+        }
+      },
+      "base-41": {
+        "sha256": "6cdf2e01318c6540e0bdf5c2ba3cb536423a8a0e4fb8f096bb257670574cf976",
+        "set": {
+          "measured_at": "2026-06-10 09:15:00",
+          "unit": "ng/mL/h"
+        }
+      },
+      "base-42": {
+        "sha256": "8cf04e9602013782e8916caa39b8dc87b40a740cc80b40af899909673fbca2d2",
+        "set": {
+          "measured_at": "2026-06-10 09:15:00",
+          "unit": "mmol/L"
+        }
+      },
+      "base-43": {
+        "sha256": "9310452223f52d22693979cb8e8534dae94a6561447f7f998af48206ca27147d",
+        "set": {
+          "measured_at": "2026-06-10 09:15:00",
+          "unit": "mmol/L"
+        }
+      },
+      "base-44": {
+        "sha256": "1d390c767c1f4907f4b62e91f1e3d813653362e2ffda8d9d2ae42a4ba4a86bad",
+        "set": {
+          "concept_code": "85363-0",
+          "measured_at": "2026-06-10 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-45": {
+        "sha256": "c2bdabcdfb849d624bc855dfbbbce297dba9d3f1c35a716d1d488e43ba7530c2",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "1007661000000106",
+          "measured_at": "2026-09-15 09:15:00",
+          "unit": "[arb'U]/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-46": {
+        "sha256": "2c4bbaae21ec5dab211a8e14a29f8b99086cb9c016ed81706c1ceec6a0810403",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "252332007",
+          "measured_at": "2026-09-15 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-47": {
+        "sha256": "9269037965bd5d905be17345fad4ac855809fa5fa067845bf6eb583e7a5ab04d",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "252332007",
+          "measured_at": "2026-09-15 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-48": {
+        "sha256": "ac418fff4e957503b244c906076d67661c413d771aa3dac5085d197bcb3a017f",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "252332007",
+          "measured_at": "2026-09-15 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "calchild-2023-03-15": {
+        "sha256": "77444a276d4a0304d3d0fb7d1b4d295349ed97d78ed78a09f8e354af52b9f10d",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "calchild-2024-03-15": {
+        "sha256": "6b303b6fdbf39cc694e51e22552af9cb283d54bbac25b4143bb568d6175b085f",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "dbp-2026-06-10": {
+        "sha256": "157338e43ea928d8739d30ce7f27c03ef33f359f3c9fcf7130cbea8b664ebb94",
+        "fill": [
+          "measured_at"
+        ]
+      },
+      "o2-2026-06-10": {
+        "sha256": "abdd5e394bd656d2279e7a7f320c0c6367ea528027df7776fc2dfb7026bd6498",
+        "fill": [
+          "measured_at"
+        ]
+      },
+      "pulse-2026-06-10": {
+        "sha256": "bd860f71231c295e2ba64c10263a96feb105c0b6a37cd35e5594f5be681f76cb",
+        "fill": [
+          "measured_at"
+        ]
+      },
+      "sbp-2026-06-10": {
+        "sha256": "0599d238d5ba3bef4bf37e9378bd5d324085c797c728393b736bca5a4769cc81",
+        "fill": [
+          "measured_at"
+        ]
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "be2e690d0b2777a80da5a89a3a347f17af911b2d96696267a460ed4b205a1532",
+        "set": {
+          "concept_code": "8636-3",
+          "observed_at": "2024-03-15 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "d9d00f4cb895e8991689b6cc82ebc6362182d444bc2de8d8411ccd1ed0f06ae0",
+        "set": {
+          "observed_at": "2023-09-20 10:15:00",
+          "value_text": "Recurrent candidiasis with unrevealing first-line immune screening"
+        }
+      },
+      "base-2": {
+        "sha256": "d688a50cbc46c4c18a4b134599ca527cf78b8583d5fcfa0bc30a6d861a1c74c3",
+        "set": {
+          "observed_at": "2023-05-20 10:15:00"
+        }
+      },
+      "base-3": {
+        "sha256": "b49473349113871aaf2560912ed1a92eb5cc285a983242f75584b27b878f6867",
+        "set": {
+          "observed_at": "2024-04-20 10:15:00"
+        }
+      },
+      "base-4": {
+        "sha256": "c0fc18adbf5fb34232089c6b04fe60c1f1dc7d314d7bbb9f65ee2c71e5bb9cb1",
+        "set": {
+          "observed_at": "2024-09-15 10:15:00"
+        }
+      },
+      "base-5": {
+        "sha256": "b21a9672715b890c0b1580be2e7c70f3e9abaf7864d162208cee4f6dd9d05e8f",
+        "set": {
+          "observed_at": "2025-03-25 10:15:00"
+        }
+      },
+      "base-6": {
+        "sha256": "bf7310c2b32bbc01793dfa0838fbf1b05c5a3c5c01e17b29c18e03bb2f585f04",
+        "set": {
+          "observed_at": "2025-08-15 10:15:00"
+        }
+      },
+      "base-7": {
+        "sha256": "e298721d2e42028a0725cac7a0aa0cf20b22ee302cdb15d9ce95cfe62e6849c0",
+        "set": {
+          "observed_at": "2026-09-15 10:15:00"
+        }
+      },
+      "base-8": {
+        "sha256": "ee8f8a6d3be0a76c0d877532ef18f03755b48bd21b9a800b1b4ca811d11d87db",
+        "set": {
+          "concept_code": "51969-4",
+          "observed_at": "2024-04-18 10:15:00"
+        }
+      },
+      "base-9": {
+        "sha256": "392395c3a4cecd34ee09608aac0eb73cf2607ec97b72067bf3b140cffc491996",
+        "set": {
+          "concept_code": "57298-2",
+          "observed_at": "2026-09-15 10:15:00",
+          "value_text": "HLA-DRB1*04:04 recorded as background typing. The AIRE findings explain the inherited disorder."
+        }
+      },
+      "drug-5492-2026-06-10": {
+        "sha256": "8e6f6725befb4fc587d9eec12e7018dd853312a94708b6b4e5121b0429c57e6c",
+        "fill": [
+          "observed_at"
+        ]
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "29800df42aa4ca9889b165d68dfabe9d561ebb7b2a8a2d99fb0420dc87be7ef8",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "e923ce9a6ca32c4d3d2570c6d6c906e7ea177a782e2fb01f7313e38ff4ae14dc",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "ea6a0bf5120f099b8c34262c16790e905a348de911a6317b6699605fb9d00c3c",
+        "set": {
+          "admission_date": "2023-03-15 07:30:00",
+          "discharge_date": "2023-03-15 18:30:00",
+          "attending_provider": "Risa Delvine, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-1": {
+        "sha256": "e64441269f23341bb5f89aebcd5a10e9a769d067ef7e8551c3fa632aa4458231",
+        "set": {
+          "admission_date": "2023-05-15 07:30:00",
+          "discharge_date": "2023-05-15 18:30:00",
+          "attending_provider": "Vern Tirrell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-2": {
+        "sha256": "e5f96097be016b1be690654b26b0e749a2bd8923a0f5576d3fe62cf8f1e4c70e",
+        "set": {
+          "admission_date": "2023-05-20 07:30:00",
+          "discharge_date": "2023-05-20 18:30:00",
+          "attending_provider": "Vern Tirrell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-3": {
+        "sha256": "08c3d3f0e4233f57e770ccdc70d3f4193d765702f0317a64008157f1e4cea005",
+        "set": {
+          "admission_date": "2023-09-15 07:30:00",
+          "discharge_date": "2023-09-15 18:30:00",
+          "attending_provider": "Sieva Ardel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-4": {
+        "sha256": "7319c87f84222373e9bf965bf40c63d0308bf7a128f0be01a8f0d93e6ba2cdf7",
+        "set": {
+          "admission_date": "2023-09-20 07:30:00",
+          "discharge_date": "2023-09-20 18:30:00",
+          "attending_provider": "Sieva Ardel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "f0b41abcc2622724088df1e9bfddb4b5cb34be9bac4b3f8690d214f1b9f56bf7",
+        "set": {
+          "visit_type": "inpatient",
+          "department": "Pediatric intensive care",
+          "admission_date": "2024-03-15 07:30:00",
+          "discharge_date": "2024-03-18 18:30:00",
+          "attending_provider": "Liselle Avren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "6c934a9ff182e511793f2317107f063465824278a7b359a443a9bbd21830779a": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-6": {
+        "sha256": "6ebe954ad7024ebba2b209fd70c42cca03c02a96adfc4a64842bb10481cab171",
+        "set": {
+          "admission_date": "2024-04-15 07:30:00",
+          "discharge_date": "2024-04-15 18:30:00",
+          "attending_provider": "Meya Ternall, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-7": {
+        "sha256": "d43022349656837df5ccefd8382329e84dd94825c5ab6f6e89ac940b1ee77118",
+        "set": {
+          "admission_date": "2024-09-15 07:30:00",
+          "discharge_date": "2024-09-15 18:30:00",
+          "attending_provider": "Iria Kelven, DDS",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "738ca877aa44e62adde2bb7b9972eeff5b9692fea6b5630e2d4af19b746bf84e": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "3f0b2746a03ff45ef3575324281eb24d1b51720fa12a4bec61e36518620657a7",
+        "set": {
+          "admission_date": "2025-03-20 07:30:00",
+          "discharge_date": "2025-03-20 18:30:00",
+          "attending_provider": "Sieva Ardel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-9": {
+        "sha256": "017146e62f4e33d51340388244834de034f2d5b1e8fcdf07a9ee8a52880bddaf",
+        "set": {
+          "admission_date": "2025-07-15 07:30:00",
+          "discharge_date": "2025-07-15 18:30:00",
+          "attending_provider": "Ferran Lestrel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-10": {
+        "sha256": "c1677f3ffb79729ca58557a2d40fef6eb18b8d8a85d84966ecd5fbb3e292a5ca",
+        "set": {
+          "visit_type": "outpatient_procedure",
+          "admission_date": "2025-08-10 07:30:00",
+          "discharge_date": "2025-08-10 18:30:00",
+          "attending_provider": "Ferran Lestrel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-11": {
+        "sha256": "eaf736fbca944d11dc6f57f830c64c1472dbbc67d0c29eb75c3e5799b22db97a",
+        "set": {
+          "admission_date": "2025-08-15 07:30:00",
+          "discharge_date": "2025-08-15 18:30:00",
+          "attending_provider": "Ferran Lestrel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-12": {
+        "sha256": "8d2aee7c01198439f92ab9472b7a310f46b289ea38812e9dcb6d4cdad74d5ea6",
+        "set": {
+          "admission_date": "2026-05-10 07:30:00",
+          "discharge_date": "2026-05-10 18:30:00",
+          "attending_provider": "Marna Olven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-13": {
+        "sha256": "27d99babdeff928e79388516214fc5adc487c82098be79030bd639bb92f0c319",
+        "set": {
+          "visit_type": "inpatient",
+          "department": "Pediatric endocrinology",
+          "discharge_date": "2026-06-13 18:30:00",
+          "admission_date": "2026-06-10 07:30:00",
+          "attending_provider": "Meya Ternall, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-14": {
+        "sha256": "50d6e90930b4d9217a6bf525080b42c5516e29b777460102bd6acb127b64c769",
+        "set": {
+          "admission_date": "2026-09-15 07:30:00",
+          "discharge_date": "2026-09-15 18:30:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "e843fbd2db9d20bbe7eb603082b05b6e2b83913bd774f1fa577cba19456c5646",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Vern Tirrell, MD",
+          "concept_code": "11104",
+          "procedure_name": "Punch biopsy of vertex scalp"
+        }
+      },
+      "base-1": {
+        "sha256": "412b6ef8e82eb6009c799a17ff9f2acede24de20b20ca761a532814f73ff9b53",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Lissen Waverell, MD"
+        }
+      },
+      "base-2": {
+        "sha256": "52eba89747e4954caa2caeb30a23ac08db8e6c8c8359fd4372d4e8970b775744",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Miko Alvren, MD",
+          "concept_code": "47000",
+          "procedure_name": "Percutaneous liver core biopsy"
+        }
+      },
+      "base-3": {
+        "sha256": "4377dbda1a317a2a314bd3cdd38b1263dbe6c03e6e7f36d924794d1c3699d6cc",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Marna Olven, MD"
+        }
+      },
+      "base-4": {
+        "sha256": "c64081937b638bc4981fdee9c69c9456fbd861cab8bb2002a46381a3d41c2e9f",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Meya Ternall, MD"
+        }
+      },
+      "2024-09-15-70355": {
+        "sha256": "3bcf9bae6408a3288d26acdc4fded94a3c0dc4144a14b245022826271b0ef4c1",
+        "fill": [
+          "performer"
+        ]
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "b05b4baa1c53003b1660d58c0c4c8891bcbf3731909d632f9ccf1c0a68f14898",
+        "set": {
+          "title": "School and home planning after recognition of AIRE-related disease",
+          "clinical_question": "Who will coordinate emergency steroid coverage, calcium monitoring and infection review during school trips while she remains on treatment for hepatitis?",
+          "summary": "She is 11 with recurrent mucosal candidiasis, hypoparathyroidism, autoimmune hepatitis and primary adrenal insufficiency. Two pathogenic AIRE changes were confirmed in trans. Liver enzymes have improved on azathioprine and the electrolytes are stable on replacement.",
+          "scheduled_at": "2026-12-29 12:00:00",
+          "urgency": "urgent",
+          "status": "in_review",
+          "created_at": "2026-12-16 12:18:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "08c4d5eabb1c1e0cf7caae2c6b98b839fadcbdbfc448f5295663cdd9b922ebbc": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "702a137648036f10e41b55a08902c452ca21dcb72b157accda89ec749a21470a",
+        "set": {
+          "onset_date": "2026-09-15"
+        }
+      },
+      "base-1": {
+        "sha256": "37abb531054980ac8e88575944e1749422f2f628776f48163ec454ba86b2aa9f",
+        "set": {
+          "concept_code": "234568006",
+          "vocabulary": "SNOMED",
+          "onset_date": "2023-03-15"
+        }
+      },
+      "base-2": {
+        "sha256": "2156cc3fe2c385aa8fd24c74ae90166d5b0868c28f9ebdd9ff7fdcdc9a5de882",
+        "set": {
+          "concept_code": "75316000",
+          "vocabulary": "SNOMED",
+          "onset_date": "2024-03-15"
+        }
+      },
+      "base-3": {
+        "sha256": "635192af990fd4c117816336a3955393a52a0d6e4a4e089935f4401148a2042c",
+        "set": {
+          "onset_date": "2026-06-10"
+        }
+      },
+      "base-4": {
+        "sha256": "a360cc4c23f2181de6525742b4232c0d4cb2d4f73bd42e255d152e26cdcbc8b1",
+        "set": {
+          "concept_name": "Autoimmune hepatitis with smooth muscle antibodies",
+          "onset_date": "2025-07-15"
+        }
+      },
+      "base-5": {
+        "sha256": "565d98c7a942017c5440859c060ccaea8d441b1f243b6763264118f47ff5f3df",
+        "set": {}
+      },
+      "base-6": {
+        "sha256": "d4f727513f3c0bafee5e557d4f1175a4cf6081b8af484c4a80f2490736824968",
+        "set": {}
+      },
+      "base-7": {
+        "sha256": "1bfe68346210317b67359b3afbb1bc14c85e28f4e40b0102f5304070b99afad8",
+        "set": {
+          "concept_name": "Oligoarticular childhood arthritis, provisional juvenile idiopathic arthritis label",
+          "onset_date": "2025-03-20",
+          "resolution_date": "2025-09-01",
+          "laterality": "bilateral",
+          "body_site": "Knees"
+        }
+      },
+      "base-8": {
+        "sha256": "8ad4b167b4b95a145fd0339414d1cb47ccba951cc6f4658a5f3921646b1f3b64",
+        "set": {
+          "concept_code": "H16.223",
+          "onset_date": "2026-05-10"
+        }
+      },
+      "base-9": {
+        "sha256": "7945579bb3c8d1ab84994a9d445b6128eaaf293b63cbe06eb40980557aa2a9a0",
+        "set": {
+          "onset_date": "2024-09-15"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "f241c9724b71763a3964b9748f7784be344ca82e5766207826f525150ee274f1",
+        "set": {
+          "route": "oral",
+          "prescriber": "Risa Delvine, MD",
+          "end_date": "2024-01-15",
+          "status": "completed"
+        }
+      },
+      "base-1": {
+        "sha256": "9045e8d148f2d8dfc491d54a95719d30983044d2c32a52dad00d1e2929576983",
+        "set": {
+          "dose_unit": "mg elemental calcium",
+          "route": "oral",
+          "frequency": "three times daily",
+          "prescriber": "Meya Ternall, MD",
+          "start_date": "2024-03-16"
+        }
+      },
+      "base-2": {
+        "sha256": "ef67514c5dc430230e74929df6bb9571b6ef465bcdb1133a42715111487590c0",
+        "set": {
+          "concept_code": "1894",
+          "route": "oral",
+          "frequency": "twice daily",
+          "prescriber": "Meya Ternall, MD",
+          "start_date": "2024-03-16"
+        }
+      },
+      "base-3": {
+        "sha256": "1ac9f6383183e884b0459cba795cde039fc66a2ecf2d50996802de8e0649ca02",
+        "set": {
+          "route": "oral",
+          "frequency": "in three divided doses",
+          "prescriber": "Meya Ternall, MD",
+          "start_date": "2026-06-12"
+        }
+      },
+      "base-4": {
+        "sha256": "02bd158b28bd363c37acc9b2690c5abaef90625f4d55e33805fa3a1196f7acc5",
+        "set": {
+          "concept_code": "4452",
+          "route": "oral",
+          "prescriber": "Meya Ternall, MD",
+          "start_date": "2026-06-12"
+        }
+      },
+      "base-5": {
+        "sha256": "f96ee0c703dfb922c0f0633f3b1be448eb8691d0c1a49e561a7db03dfbbce442",
+        "set": {
+          "route": "oral",
+          "prescriber": "Ferran Lestrel, MD",
+          "start_date": "2025-08-15"
+        }
+      },
+      "base-6": {
+        "sha256": "000dd26c2381ed07a9d45d54fbcbc1777326f74c67f89dd9048d5f3dcab686a9",
+        "set": {
+          "route": "oral",
+          "prescriber": "Ferran Lestrel, MD",
+          "start_date": "2025-08-29"
+        }
+      },
+      "base-7": {
+        "sha256": "e4b9ce811275290283216ba1ccf574b720ce0fe378d7f393d744e66a3f987ddb",
+        "set": {
+          "drug_name": "Carboxymethylcellulose sodium",
+          "concept_code": "491498",
+          "frequency": "each eye as needed",
+          "prescriber": "Marna Olven, MD"
+        }
+      },
+      "base-8": {
+        "sha256": "a580f6404dee9ff9678992e8ca066431e6b48590bf15daedda18ef29111e06fe",
+        "set": {
+          "route": "oral",
+          "frequency": "in two divided doses",
+          "prescriber": "Sieva Ardel, MD",
+          "end_date": "2025-05-20"
+        }
+      },
+      "5492-2026-06-10": {
+        "sha256": "0d1a8b8d91a58047383dd96fc9ccf0e9bedef471e3b2bcfd32553de03f1980c5",
+        "fill": [
+          "concept_code"
+        ]
+      }
+    },
+    "drug_eras": {
+      "base-0": {
+        "sha256": "1641446013971d9974d9f0c1647473bf2b2a1a6e9137502faddf1c036ad4c78b",
+        "set": {
+          "era_end": "2024-01-15"
+        }
+      },
+      "base-2": {
+        "sha256": "07ca715a207ba805147822ea1bec4b65b9a59a250718a7b40e85e56a656e0086",
+        "set": {
+          "era_start": "2025-08-29"
+        }
+      },
+      "base-1": {
+        "sha256": "ce613debd349129fe84f63c82ce5b7d0a4a01f220217a667620b9f3fc10d433f",
+        "set": {
+          "drug_name": "Calcium carbonate",
+          "era_start": "2024-03-16"
+        }
+      },
+      "base-3": {
+        "sha256": "8f0b993c1fadb2bf85ab418dbe83564fcb8ed19425d726bb07696c0b393f60ec",
+        "set": {
+          "drug_name": "Hydrocortisone",
+          "era_start": "2026-06-12"
+        }
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "637512ed38a7879103fbf1d16b8e3dfaa81c4ab8610a02a4f9215abc7798bc5d",
+        "set": {
+          "concept_name": "Chronic mucocutaneous candidiasis",
+          "era_start": "2023-03-15"
+        }
+      },
+      "base-1": {
+        "sha256": "0217280f46ea3132d1400cc16c34f74c9553a39333d40b71c4aa1d96a0888af1",
+        "set": {
+          "concept_name": "Autoimmune hypoparathyroidism",
+          "era_start": "2024-03-15"
+        }
+      },
+      "base-2": {
+        "sha256": "df48956328e907a8dc643fa103a8fcf185ca6c11ef96d507ed0aa8c9f8b8d522",
+        "set": {
+          "concept_name": "Autoimmune hepatitis with smooth muscle antibodies",
+          "era_start": "2025-07-15"
+        }
+      },
+      "base-3": {
+        "sha256": "2dc10925613c463c01ea776f0c34e29cba097bab73344464a1110fea1083267a",
+        "set": {
+          "concept_name": "Primary adrenal insufficiency (Addison disease)",
+          "era_start": "2026-06-10"
+        }
+      },
+      "base-4": {
+        "sha256": "6ee0dd00f3b99f8826fe49427f1f1a3efeb048791321857c7bc02ecdcecb8d1c",
+        "set": {
+          "concept_name": "Oligoarticular childhood arthritis, provisional juvenile idiopathic arthritis label",
+          "era_start": "2025-03-20",
+          "era_end": "2025-09-01"
+        }
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "baba8ad0e0de2bdb7590817d0ad1e3793b7f9d40c60a3a1845555f3f328cdc97",
+        "set": {
+          "author": "Risa Delvine, MD",
+          "authored_at": "2023-03-15 14:20:00",
+          "visit_key": "base-0",
+          "content": "Interval history and examination\nShe turns eight next week. Her mother reports four episodes of oral thrush over the past year, new patchy scalp hair loss and rough nails. White plaques are present on the tongue and buccal mucosa. There is a nonscarring patch on the vertex and fine ridging of all fingernails. She has occasional calf cramps. Calcium is mildly low at 8.2 mg/dL.\n\nAssessment and plan\nTreat the symptomatic oral lesions with nystatin. Arrange a repeat calcium measurement and review of the hair and nail changes. Reassess the pattern of mucosal infection even though growth has been preserved."
+        }
+      },
+      "base-1": {
+        "sha256": "f926a7eefd43d8b506627cd982dfc44f0ddd73662b6885964e230b6438d8312e",
+        "set": {
+          "author": "Vern Tirrell, MD",
+          "authored_at": "2023-05-20 14:20:00",
+          "visit_key": "base-2",
+          "note_type": "pathology_report",
+          "title": "Nonscarring alopecia of the vertex",
+          "content": "Microscopy\nA 4 mm punch from the edge of the vertex patch shows a cuff of small lymphocytes around anagen bulbs and an increased proportion of catagen and telogen follicles. No perifollicular fibrosis, destructive granulomas or fungal elements seen. Clinically there is widespread trachyonychia.\n\nDiagnosis and comment\nThe sample supports alopecia areata. Discussed the variable course with her mother. Recheck the patch and nail surfaces in three months and coordinate review with the pediatric service given the recurring mucosal symptoms."
+        }
+      },
+      "base-2": {
+        "sha256": "4632ad444482c39cc9fe3e7ffa1ef32ba607b2bdaad491517f0fb9e5db2079a1",
+        "set": {
+          "author": "Sieva Ardel, MD",
+          "authored_at": "2023-09-20 14:20:00",
+          "visit_key": "base-4",
+          "title": "Recurrent candidiasis with reassuring initial immune studies",
+          "content": "Clinical findings\nRepeated painful oral plaques despite topical courses, with a history of esophageal symptoms. No recurrent serious bacterial infections. IgG 1050, IgA 145 and IgM 120 mg/dL. CD4 count 850, CD8 420 and ratio 2.0. Oxidative burst is normal and HIV testing negative. Growth is tracking along her prior curve.\n\nOpinion and recommendations\nInitial immune studies do not explain the selective mucosal pattern. Review the limited course of daily fluconazole begun September 1 and monitor tolerability. Reassess if endocrine or additional autoimmune findings emerge. Her mother also describes occasional muscle cramps."
+        },
+        "earlier": {
+          "7d517d406874202feaaa1abba231fda75dfa86181ecf279a54fa27ffecbad7eb": [
+            "author"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "6f9bfe2c0b137593e0eb4185aaeccdc581aafb1c7c10972e7e9b22ed4d17905b",
+        "set": {
+          "author": "Liselle Avren, MD",
+          "authored_at": "2024-03-15 14:20:00",
+          "visit_key": "base-5",
+          "note_type": "emergency",
+          "title": "Seizure during severe hypocalcemia",
+          "content": "Presentation and examination\nAt school she had a witnessed three-minute generalized seizure. She is eight, afebrile and improving from a postictal state. Carpal spasm was seen during cuff inflation. Calcium 6.8 with albumin 4.0, phosphorus 7.2, magnesium 1.6 and PTH 4. Corrected QT interval 502 ms. EEG shows generalized slowing without epileptiform discharges.\n\nEmergency course and disposition\nAcute symptomatic seizure during severe hypocalcemia with an inappropriately low PTH. Intravenous calcium given under cardiac observation and magnesium reviewed. Admit to pediatric intensive care for serial electrolytes and rhythm checks. Arrange transition to oral calcium and active vitamin D with endocrinology."
+        },
+        "earlier": {
+          "ecfacec6443819c7a43de4abfa0dcfc33d3682e7ada687bf8885fff1a0fc558e": [
+            "author"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "d4f9b15e46757ea2940fc6129cd1e0046a9fb1071d9fc04628006757e102b116",
+        "set": {
+          "author": "Meya Ternall, MD",
+          "authored_at": "2024-04-15 14:20:00",
+          "visit_key": "base-6",
+          "title": "Hypoparathyroidism and initial adrenal assessment",
+          "content": "Clinical findings\nNo further spells on calcium and calcitriol. Total calcium today is 8.7 mg/dL. Parathyroid antibody testing is positive at 1:320 and calcium-sensing receptor antibodies are reported. Morning cortisol 12 mcg/dL rose to 22 at one hour. TSH 3.2 and free T4 1.2. Chromosomal testing is pending.\n\nOpinion and recommendations\nAutoimmune hypoparathyroidism is favored. Current adrenal reserve is reassuring, although candidiasis and ectodermal findings warrant ongoing review for a broader syndrome. Continue calcium and calcitriol with renal and serum monitoring. Explain symptoms of adrenal disease to both parents."
+        }
+      },
+      "base-5": {
+        "sha256": "9e208a6d078037bb8579a25a240c77e8b5a95131d66b017718a0cf967f224fd9",
+        "set": {
+          "author": "Iria Kelven, DDS",
+          "authored_at": "2024-09-15 14:20:00",
+          "visit_key": "base-7",
+          "content": "Interval history and examination\nHorizontal pits affect the permanent incisors and first molars on both sides. The enamel is thin and yellow at the affected bands. Remaining primary teeth lack comparable defects. No cavity or gingival inflammation today. Panoramic imaging also shows reduced enamel thickness over several permanent crowns.\n\nAssessment and plan\nDevelopmental enamel hypoplasia. Apply protective varnish and arrange shorter recall for preventive care. Send the distribution of defects to endocrinology given her history of childhood calcium disturbance, nail changes and alopecia."
+        }
+      },
+      "base-6": {
+        "sha256": "a5847cc640ab3c779f39c53c7ad1ca897191d6c74e96800d96fc2a0eeef0aba5",
+        "set": {
+          "author": "Sieva Ardel, MD",
+          "authored_at": "2025-03-20 14:20:00",
+          "visit_key": "base-8",
+          "title": "Bilateral knee synovitis in a child with endocrine disease",
+          "content": "Clinical findings\nAlmost ten years old with six weeks of swelling of both knees. Warm effusions with flexion to 100 degrees, no additional active joint or enthesitis. Ultrasound shows bilateral synovial thickening. ESR 38, CRP 1.8 mg/dL and ANA 1:160 speckled. Rheumatoid factor 8, anti-CCP 15 and HLA-B27 negative.\n\nOpinion and recommendations\nOligoarticular inflammatory arthritis. The juvenile idiopathic arthritis label is provisional given her broader autoimmune history. Trial naproxen at a total of 10 mg/kg/day divided twice daily. Arrange ophthalmic screening and reassessment of both knees."
+        }
+      },
+      "base-7": {
+        "sha256": "04ef7ba0a69d43185827c72dd3f343bb8110277245fb96c664950b0cc366e8fa",
+        "set": {
+          "author": "Ilyan Marreth, MD",
+          "authored_at": "2025-08-15 11:10:00",
+          "visit_key": "base-11",
+          "note_type": "pathology_report",
+          "title": "Interface hepatitis without established fibrosis",
+          "content": "Microscopy\nThe August 10 percutaneous core shows a portal infiltrate rich in lymphocytes and plasma cells with interface activity, lobular extension and occasional hepatocyte rosettes. No significant fibrosis, destructive duct lesion, iron excess or steatosis. Serum IgG was 1850 mg/dL, smooth muscle antibody 1:80 and LKM-1 antibody negative.\n\nDiagnosis and comment\nThe combined findings support autoimmune hepatitis. Review exposure history, viral exclusion and earlier endocrine and mucosal disease with pediatric hepatology. The biopsy establishes the inflammatory pattern but cannot distinguish isolated disease from a syndromic presentation."
+        },
+        "earlier": {
+          "7d6754d9ff7920f4f51524ffe4b1c595b6bd99dd82ee2abcec8148043844bfea": [
+            "authored_at"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "4fe20388726ea08380d38f22b8c076f38896431e19c7ec93845a391b6d92181f",
+        "set": {
+          "author": "Meya Ternall, MD",
+          "authored_at": "2026-06-10 14:20:00",
+          "visit_key": "base-13",
+          "note_type": "history_and_physical",
+          "title": "Symptomatic primary adrenal failure with pigmentary change",
+          "content": "History and examination\nAt 11 she reports salt craving, fatigue and dizziness. New pigmentation along the gums and palmar creases. Cortisol was 3.2 mcg/dL at baseline and 4.8 at 60 minutes. ACTH 280 pg/mL. She was stable during stimulation testing. Shortly after the final specimen she became lightheaded with pressure 88/54. Chemistry returned with sodium 132 and potassium 5.8. Renin is high with low aldosterone.\n\nInvestigations and plan\nNew primary adrenal failure in a child with hypoparathyroidism and recurrent mucosal candidiasis. We gave 50 mg/m² IV hydrocortisone and began fluid resuscitation immediately for hypotension. Continue parenteral coverage at 50 mg/m²/day in four divided doses while reassessing oral intake. Admit for monitored replacement. Send adrenal antibodies and arrange AIRE testing with parental samples. The prior prednisolone course ended in January."
+        },
+        "earlier": {
+          "e8d1a704d4ea2a2018b121d86fbe0848cefb0d5a5972319feac441e49ee4671b": [
+            "content"
+          ]
+        }
+      },
+      "base-9": {
+        "sha256": "4aadd11fd212e30453a3081d3d8a0197ec0a74aa1dc7f721f557e902e3b36c9b",
+        "set": {
+          "author": "Inez Sorevin, MD",
+          "authored_at": "2026-09-15 14:20:00",
+          "visit_key": "base-14",
+          "note_type": "genetic_report",
+          "title": "AIRE findings in trans confirm the multisystem diagnosis",
+          "content": "Result and interpretation\nTesting identified AIRE NM_000383.4:c.769C>T (p.Arg257Ter) and c.967_979del (p.Leu323fs). The two pathogenic variants segregate with different parents. The reference antibody panel includes markedly elevated anti-interferon omega at 300 assay units/mL and positive anti-interferon alpha, anti-IL-17F and anti-IL-22 results.\n\nCounseling\nBiallelic AIRE disease confirms APECED. The endocrine failures, candidiasis, enamel and nail changes, alopecia and hepatitis belong in a shared follow-up plan. Review the earlier arthritis designation with rheumatology. Offered recessive inheritance counseling and a separate visit for her brother."
+        }
+      },
+      "2024-03-18-discharge_summary": {
+        "sha256": "58167f80a9eb44f3f20002cf061b050f4350308ae3e509eb1fdb9d2eafc4ad6a",
+        "fill": [
+          "author"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "33fd20db5d9a4186ac3de918cae9feffea66bc75b20054b252d217e377a71d89",
+        "set": {
+          "study_uid": "2.25.41275544800102037720665660323048369511",
+          "body_part": "knees",
+          "laterality": "bilateral",
+          "description": "Bilateral joint survey for limited knee flexion",
+          "accession_number": "AVF844AB3F"
+        }
+      },
+      "base-1": {
+        "sha256": "bd54b136b87a6a962cfb1fe817d9d443df5a62c31e9c7bca3f4ee0b422409893",
+        "set": {
+          "study_uid": "2.25.277004110196083023096106500821290644990",
+          "body_part": "abdomen",
+          "description": "Liver morphology during evaluation of hepatitis",
+          "accession_number": "AVAAE432BF"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "747fb285d9c0857e5934c68c2017cb9097ced6fb86052b24c5990641cc0883ff",
+        "set": {
+          "series_uid": "2.25.94534405844869100416934209168353852300",
+          "description": "Suprapatellar recesses and synovium",
+          "num_instances": 20
+        }
+      },
+      "base-1": {
+        "sha256": "782063dc26b2f96f21354af09957e6bae8a7d267090f138409de68e689389db1",
+        "set": {
+          "series_uid": "2.25.288807975555180840371874849459864599885",
+          "description": "Hepatobiliary survey and portal Doppler",
+          "num_instances": 30
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "aef3732185869c7f628b1450d91b8813a559ba9f4055eab4dcee003a7998704e",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "21",
+          "variant": "NM_000383.4:c.769C>T (p.Arg257Ter)",
+          "position": 44289773,
+          "ref_allele": "C",
+          "alt_allele": "T",
+          "actionability": "Interpret with the other allele and endocrine phenotype.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-2": {
+        "sha256": "fc28f6b7fae55bc9be6c0ddbd5751e4e53ca74df1794b1abaf2bb2bebfe9d1cf",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "21",
+          "variant": "NM_000383.4:c.967_979del (p.Leu323fs)",
+          "position": 44291179,
+          "ref_allele": "TGCCTGTCCCCTCC",
+          "alt_allele": "T",
+          "actionability": "Interpret with the other allele and endocrine phenotype.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recurrent thrush, rough nails and patches of hair loss",
+      "observed_at": "2023-03-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Sampling of a nonscarring patch on the vertex",
+      "observed_at": "2023-05-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Skin pathology review and discussion of nail changes",
+      "observed_at": "2023-05-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Evaluation of recurrent mucosal infection with preserved growth",
+      "observed_at": "2023-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Interpretation of screening immune studies",
+      "observed_at": "2023-09-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Generalized seizure with severe hypocalcemia and a long QT interval",
+      "observed_at": "2024-03-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-6": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Calcium management and baseline adrenal assessment",
+      "observed_at": "2024-04-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-7": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "New pitting of permanent incisors and molars",
+      "observed_at": "2024-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-8": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Persistent swelling of both knees and loss of flexion",
+      "observed_at": "2025-03-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-9": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Aminotransferase elevation in a child with multiple autoimmune findings",
+      "observed_at": "2025-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Liver core sampling for persistent unexplained hepatitis",
+      "observed_at": "2025-08-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of interface hepatitis and maintenance immunosuppression",
+      "observed_at": "2025-08-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Gritty eyes during surveillance for inflammatory eye disease",
+      "observed_at": "2026-05-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-13": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Hyperpigmentation, dizziness and impaired adrenal reserve",
+      "observed_at": "2026-06-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Family review of paired AIRE variants and antibody results",
+      "observed_at": "2026-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Fluconazole",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Time-limited suppression after recurrent symptomatic mucosal disease, stopped before subsequent metabolic admission",
+      "observed_at": "2023-09-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Calcium carbonate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Calcium replacement after symptomatic hypoparathyroidism",
+      "observed_at": "2024-03-16 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Calcitriol",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Active vitamin D replacement with low parathyroid hormone",
+      "observed_at": "2024-03-16 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Hydrocortisone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Maintenance replacement for primary adrenal insufficiency following acute treatment",
+      "observed_at": "2026-06-12 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Fludrocortisone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Mineralocorticoid replacement for low aldosterone with high renin",
+      "observed_at": "2026-06-12 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-5": {
+      "observation_name": "Medication indication · Prednisolone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Induction for immune-mediated hepatitis following biopsy and subsequent taper",
+      "observed_at": "2025-08-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-6": {
+      "observation_name": "Medication indication · Azathioprine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Steroid-sparing treatment of interface hepatitis with liver and blood count monitoring",
+      "observed_at": "2025-08-29 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-7": {
+      "observation_name": "Medication indication · Carboxymethylcellulose sodium",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Lubrication for bilateral aqueous tear deficiency",
+      "observed_at": "2026-05-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-8": {
+      "observation_name": "Medication indication · Naproxen",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Limited course for bilateral inflammatory knee effusions, withdrawn before liver evaluation",
+      "observed_at": "2025-03-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-7597-2023-03-15": {
+      "observation_name": "Medication indication · Nystatin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Symptomatic oral candidiasis with discomfort during meals",
+      "observed_at": "2023-03-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-1908-2024-03-15": {
+      "observation_name": "Medication indication · Calcium gluconate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Symptomatic hypocalcemia with seizure and QT prolongation",
+      "observed_at": "2024-03-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-235483-2026-06-10": {
+      "observation_name": "Medication indication · Hydrocortisone sodium succinate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Symptomatic hypotension at presentation with adrenal failure",
+      "observed_at": "2026-06-10 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-5492-2026-06-10": {
+      "observation_name": "Medication indication · Hydrocortisone sodium succinate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Monitored stress coverage pending reliable oral intake",
+      "observed_at": "2026-06-10 16:30:00",
+      "category": "medication_history"
+    },
+    "drug-7597-2026-10-11": {
+      "observation_name": "Medication indication · Nystatin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Focal oral recurrence during immune suppression",
+      "observed_at": "2026-10-11 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No medication allergy. Prior prolonged systemic azole exposure is listed for interaction and hepatic review.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Each parent carries one of her AIRE findings. Neither parent has the full childhood phenotype. Her younger brother is well and a separate counseling visit is planned.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Lives with her parents and younger brother. Enjoys school choir and wants to attend an overnight science trip. No household smoke. A school nurse stores an emergency kit.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Lansky 90. Attends full school days and joins most games. Needs adult help with replacement medicines, the illness plan and emergency supplies.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "AIRE interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000383.4:c.769C>T (p.Arg257Ter) · pathogenic. Interpret with the other allele and endocrine phenotype. ClinVar 3307.",
+      "observed_at": "2026-09-15 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-2": {
+      "observation_name": "AIRE interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000383.4:c.967_979del (p.Leu323fs) · pathogenic. Interpret with the other allele and endocrine phenotype. ClinVar 3309.",
+      "observed_at": "2026-09-15 10:20:00",
+      "category": "genomics"
+    },
+    "reason-2025-12-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Biochemical improvement on steroid-sparing treatment",
+      "observed_at": "2025-12-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-07": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Preparing for an overnight school trip",
+      "observed_at": "2026-12-07 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-03-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Bilateral joint survey for limited knee flexion",
+      "observed_at": "2025-03-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-07-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Liver morphology during evaluation of hepatitis",
+      "observed_at": "2025-07-12 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Autoimmune polyendocrine syndrome type 1 (APECED)",
+      "era_start": "2026-09-15",
+      "occurrence_count": 1
+    },
+    "history-5": {
+      "concept_name": "Alopecia areata",
+      "era_start": "2023-03-01",
+      "occurrence_count": 1
+    },
+    "history-6": {
+      "concept_name": "Nail dystrophy (trachyonychia)",
+      "era_start": "2023-03-01",
+      "occurrence_count": 1
+    },
+    "history-8": {
+      "concept_name": "Keratoconjunctivitis sicca",
+      "era_start": "2026-05-10",
+      "occurrence_count": 1
+    },
+    "history-9": {
+      "concept_name": "Dental enamel hypoplasia",
+      "era_start": "2024-09-15",
+      "occurrence_count": 1
+    },
+    "E83.51": {
+      "concept_name": "Symptomatic hypocalcemia at presentation",
+      "era_start": "2024-03-15",
+      "era_end": "2024-03-18",
+      "occurrence_count": 1
+    },
+    "R56.9": {
+      "concept_name": "Acute symptomatic seizure during severe hypocalcemia",
+      "era_start": "2024-03-15",
+      "era_end": "2024-03-15",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "E83.51": {
+      "concept_name": "Symptomatic hypocalcemia at presentation",
+      "concept_code": "E83.51",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2024-03-15",
+      "resolution_date": "2024-03-18"
+    },
+    "R56.9": {
+      "concept_name": "Acute symptomatic seizure during severe hypocalcemia",
+      "concept_code": "R56.9",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2024-03-15",
+      "resolution_date": "2024-03-15"
+    }
+  },
+  "drug_eras": {
+    "prior-2": {
+      "drug_name": "Calcitriol",
+      "era_start": "2024-03-16",
+      "gap_days": 0
+    },
+    "prior-4": {
+      "drug_name": "Fludrocortisone",
+      "era_start": "2026-06-12",
+      "gap_days": 0
+    },
+    "prior-5": {
+      "drug_name": "Prednisolone",
+      "era_start": "2025-08-15",
+      "era_end": "2026-01-15",
+      "gap_days": 0
+    },
+    "prior-7": {
+      "drug_name": "Carboxymethylcellulose sodium",
+      "era_start": "2026-05-15",
+      "gap_days": 0
+    },
+    "prior-8": {
+      "drug_name": "Naproxen",
+      "era_start": "2025-03-20",
+      "era_end": "2025-05-20",
+      "gap_days": 0
+    },
+    "7597-2023-03-15": {
+      "drug_name": "Nystatin",
+      "era_start": "2023-03-15",
+      "era_end": "2023-03-28",
+      "gap_days": 0
+    },
+    "1908-2024-03-15": {
+      "drug_name": "Calcium gluconate",
+      "era_start": "2024-03-15",
+      "era_end": "2024-03-15",
+      "gap_days": 0
+    },
+    "235483-2026-06-10": {
+      "drug_name": "Hydrocortisone sodium succinate",
+      "era_start": "2026-06-10",
+      "era_end": "2026-06-10",
+      "gap_days": 0
+    },
+    "5492-2026-06-10": {
+      "drug_name": "Hydrocortisone sodium succinate",
+      "era_start": "2026-06-10",
+      "era_end": "2026-06-11",
+      "gap_days": 0
+    },
+    "7597-2026-10-11": {
+      "drug_name": "Nystatin",
+      "era_start": "2026-10-11",
+      "era_end": "2026-10-24",
+      "gap_days": 0
+    }
+  },
+  "medications": {
+    "7597-2023-03-15": {
+      "drug_name": "Nystatin",
+      "concept_code": "7597",
+      "vocabulary": "RxNorm",
+      "dose_value": 400000,
+      "dose_unit": "units",
+      "route": "oral",
+      "frequency": "four times daily",
+      "start_date": "2023-03-15",
+      "end_date": "2023-03-28",
+      "status": "completed",
+      "prescriber": "Risa Delvine, MD"
+    },
+    "1908-2024-03-15": {
+      "drug_name": "Calcium gluconate",
+      "concept_code": "1908",
+      "vocabulary": "RxNorm",
+      "dose_value": 1,
+      "dose_unit": "g",
+      "route": "intravenous",
+      "frequency": "monitored initial replacement",
+      "start_date": "2024-03-15",
+      "end_date": "2024-03-15",
+      "status": "completed",
+      "prescriber": "Risa Delvine, MD"
+    },
+    "235483-2026-06-10": {
+      "drug_name": "Hydrocortisone sodium succinate",
+      "concept_code": "235483",
+      "vocabulary": "RxNorm",
+      "dose_value": 50,
+      "dose_unit": "mg/m²",
+      "route": "intravenous",
+      "frequency": "initial emergency dose",
+      "start_date": "2026-06-10",
+      "end_date": "2026-06-10",
+      "status": "completed",
+      "prescriber": "Meya Ternall, MD"
+    },
+    "5492-2026-06-10": {
+      "drug_name": "Hydrocortisone sodium succinate",
+      "concept_code": "235483",
+      "vocabulary": "RxNorm",
+      "dose_value": 50,
+      "dose_unit": "mg/m²/day",
+      "route": "intravenous",
+      "frequency": "divided every six hours",
+      "start_date": "2026-06-10",
+      "end_date": "2026-06-11",
+      "status": "completed",
+      "prescriber": "Meya Ternall, MD"
+    },
+    "7597-2026-10-11": {
+      "drug_name": "Nystatin",
+      "concept_code": "7597",
+      "vocabulary": "RxNorm",
+      "dose_value": 400000,
+      "dose_unit": "units",
+      "route": "oral",
+      "frequency": "four times daily",
+      "start_date": "2026-10-11",
+      "end_date": "2026-10-24",
+      "status": "completed",
+      "prescriber": "Risa Delvine, MD"
+    }
+  },
+  "procedures": {
+    "2024-03-15-93005": {
+      "procedure_name": "Twelve-lead electrocardiographic tracing",
+      "concept_code": "93005",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2024-03-15",
+      "performer": "Risa Delvine, MD",
+      "body_site": "Heart",
+      "notes": "Prolonged QTc of 502 ms during hypocalcemia."
+    },
+    "2024-04-15-80400": {
+      "procedure_name": "Baseline and stimulated cortisol panel",
+      "concept_code": "80400",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2024-04-15",
+      "performer": "Meya Ternall, MD",
+      "body_site": "Blood",
+      "notes": "Cortisol rose from 12 to 22 mcg/dL at 60 minutes."
+    },
+    "2024-09-15-70355": {
+      "procedure_name": "Panoramic dental radiograph",
+      "concept_code": "70355",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2024-09-15",
+      "performer": "Iria Kelven, DDS",
+      "body_site": "Dentition",
+      "notes": "Thin enamel over erupting permanent crowns."
+    }
+  },
+  "measurements": {
+    "schirmer-left": {
+      "measurement_name": "Schirmer I, left eye",
+      "concept_code": "29004-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 5,
+      "unit": "mm",
+      "reference_range_low": 10,
+      "reference_range_high": 35,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-10 09:20:00"
+    },
+    "sbp-2023-03-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2023-03-15 09:15:00"
+    },
+    "sbp-2024-03-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 102.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-15 09:15:00"
+    },
+    "sbp-2024-03-18": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 100.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-18 09:15:00"
+    },
+    "sbp-2024-04-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 101.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "sbp-2025-03-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 104.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-20 09:15:00"
+    },
+    "sbp-2025-07-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 100.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "sbp-2025-08-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 106.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "sbp-2025-12-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 104.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "sbp-2026-06-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-10 10:24:00"
+    },
+    "sbp-2026-06-13": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 101.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-13 09:15:00"
+    },
+    "sbp-2026-09-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 104.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "sbp-2026-12-07": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 105.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "dbp-2023-03-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 61.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2023-03-15 09:15:00"
+    },
+    "dbp-2024-03-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-15 09:15:00"
+    },
+    "dbp-2024-03-18": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-18 09:15:00"
+    },
+    "dbp-2024-04-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "dbp-2025-03-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 66.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-20 09:15:00"
+    },
+    "dbp-2025-07-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "dbp-2025-08-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "dbp-2025-12-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "dbp-2026-06-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 54.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-10 10:24:00"
+    },
+    "dbp-2026-06-13": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-13 09:15:00"
+    },
+    "dbp-2026-09-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "dbp-2026-12-07": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 67.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "pulse-2023-03-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2023-03-15 09:15:00"
+    },
+    "pulse-2024-03-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 112.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "H",
+      "measured_at": "2024-03-15 09:15:00"
+    },
+    "pulse-2024-03-18": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-18 09:15:00"
+    },
+    "pulse-2024-04-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "pulse-2025-03-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-20 09:15:00"
+    },
+    "pulse-2025-07-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "pulse-2025-08-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "pulse-2025-12-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "pulse-2026-06-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "H",
+      "measured_at": "2026-06-10 10:24:00"
+    },
+    "pulse-2026-06-13": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-13 09:15:00"
+    },
+    "pulse-2026-09-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "pulse-2026-12-07": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "o2-2023-03-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-03-15 09:15:00"
+    },
+    "o2-2024-03-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-15 09:15:00"
+    },
+    "o2-2024-03-18": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-18 09:15:00"
+    },
+    "o2-2024-04-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "o2-2025-03-20": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-20 09:15:00"
+    },
+    "o2-2025-07-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "o2-2025-08-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "o2-2025-12-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "o2-2026-06-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-10 10:24:00"
+    },
+    "o2-2026-06-13": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-13 09:15:00"
+    },
+    "o2-2026-09-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "o2-2026-12-07": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "calchild-2023-03-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.5,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "L",
+      "measured_at": "2023-09-15 09:15:00"
+    },
+    "calchild-2024-03-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.9,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "L",
+      "measured_at": "2024-03-16 09:15:00"
+    },
+    "calchild-2024-03-18": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.4,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "L",
+      "measured_at": "2024-03-18 09:15:00"
+    },
+    "calchild-2024-04-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.7,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "L",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "calchild-2025-03-20": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.8,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-20 09:15:00"
+    },
+    "calchild-2025-07-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.6,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "L",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "calchild-2025-08-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.8,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "calchild-2025-12-10": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.7,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "calchild-2026-06-10": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.5,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-10 09:15:00"
+    },
+    "calchild-2026-06-13": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.8,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-13 09:15:00"
+    },
+    "calchild-2026-09-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.9,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "calchild-2026-12-07": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.9,
+      "unit": "mg/dL",
+      "reference_range_low": 8.8,
+      "reference_range_high": 10.8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "na-2023-03-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2023-03-15 09:15:00"
+    },
+    "na-2024-03-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-15 09:15:00"
+    },
+    "na-2024-03-18": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-18 09:15:00"
+    },
+    "na-2024-04-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "na-2025-03-20": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-20 09:15:00"
+    },
+    "na-2025-07-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 137.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "na-2025-08-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "na-2025-12-10": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 136.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "na-2026-06-13": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 137.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-13 09:15:00"
+    },
+    "na-2026-09-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "na-2026-12-07": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "k-2023-03-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2023-03-15 09:15:00"
+    },
+    "k-2024-03-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-15 09:15:00"
+    },
+    "k-2024-03-18": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2024-03-18 09:15:00"
+    },
+    "k-2024-04-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "k-2025-03-20": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-20 09:15:00"
+    },
+    "k-2025-07-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.5,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "k-2025-08-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "k-2025-12-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.7,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "k-2026-06-13": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.5,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-13 09:15:00"
+    },
+    "k-2026-09-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "k-2026-12-07": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "ast-2025-08-15": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 158.0,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "H",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "ast-2025-09-18": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-18 09:15:00"
+    },
+    "ast-2025-12-10": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 39.0,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "ast-2026-06-10": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 34.0,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-10 09:15:00"
+    },
+    "ast-2026-09-15": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 31.0,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "ast-2026-12-07": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 28.0,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "alt-2025-08-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 214.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "H",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "alt-2025-09-18": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-18 09:15:00"
+    },
+    "alt-2025-12-10": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 45.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "alt-2026-06-10": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 33.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-10 09:15:00"
+    },
+    "alt-2026-09-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 30.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "alt-2026-12-07": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 27.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "bili-2025-08-15": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.5,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "bili-2025-09-18": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-18 09:15:00"
+    },
+    "bili-2025-12-10": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "bili-2026-06-10": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.6,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-10 09:15:00"
+    },
+    "bili-2026-09-15": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.6,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "bili-2026-12-07": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.5,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "wbc-2025-07-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "wbc-2025-08-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "wbc-2025-09-18": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-18 09:15:00"
+    },
+    "wbc-2025-12-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "wbc-2026-06-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-10 09:15:00"
+    },
+    "wbc-2026-09-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "wbc-2026-12-07": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "hb-2025-07-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.6,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "hb-2025-08-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.0,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "hb-2025-09-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.2,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-18 09:15:00"
+    },
+    "hb-2025-12-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.4,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "hb-2026-06-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.2,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-10 09:15:00"
+    },
+    "hb-2026-09-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.8,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "hb-2026-12-07": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.9,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "plt-2025-07-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 258.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-15 09:15:00"
+    },
+    "plt-2025-08-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 234.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-15 09:15:00"
+    },
+    "plt-2025-09-18": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 246.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-18 09:15:00"
+    },
+    "plt-2025-12-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 223.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-10 09:15:00"
+    },
+    "plt-2026-06-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 235.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-10 09:15:00"
+    },
+    "plt-2026-09-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 229.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-15 09:15:00"
+    },
+    "plt-2026-12-07": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 236.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    }
+  },
+  "clinical_notes": {
+    "2024-03-18-discharge_summary": {
+      "visit_key": "base-5",
+      "note_type": "discharge_summary",
+      "title": "Oral replacement after a hypocalcemic seizure",
+      "author": "Liselle Avren, MD",
+      "authored_at": "2024-03-18 14:10:00",
+      "content": "Hospital course\nNo additional seizures after calcium replacement. She is walking and eating normally. Calcium has risen to 8.4 mg/dL and QT prolongation improved with correction. Oral treatment began March 16. We reviewed the earlier calcium of 8.2 and the episodes of cramping with both parents.\n\nDischarge plan\nContinue calcium carbonate providing 500 mg elemental calcium three times daily and calcitriol 0.25 mcg twice daily. Arrange early calcium review and endocrine follow-up. The school will have instructions for recurrent spasm, confusion or seizure."
+    },
+    "2025-08-15-medication_review": {
+      "visit_key": "base-11",
+      "note_type": "medication_review",
+      "title": "Liver induction treatment after tissue review",
+      "author": "Ferran Lestrel, MD",
+      "authored_at": "2025-08-15 14:10:00",
+      "content": "Medication reconciliation\nAST 158 and ALT 214 U/L remain elevated off naproxen. The biopsy supports immune-mediated hepatitis and the infectious evaluation did not identify another cause. No clinical ascites or altered attention. Knee swelling has receded. She has had no further generalized seizure.\n\nClinical assessment\nBegin prednisolone 1 mg/kg daily with taper guided by liver tests. Review blood counts and thiopurine suitability before adding azathioprine. Ask immunology to revisit the combination of mucosal, skin, dental and endocrine findings with the family."
+    },
+    "2025-12-10-progress_note": {
+      "visit_key": "2025-12-10",
+      "note_type": "progress_note",
+      "title": "Biochemical improvement on steroid-sparing treatment",
+      "author": "Ferran Lestrel, MD",
+      "authored_at": "2025-12-10 14:10:00",
+      "content": "Interval history and examination\nAzathioprine was added August 29 and is now taken reliably at 1 mg/kg daily. ALT fell from 214 to 96 in September and is 45 today. AST is 39 and bilirubin 0.7. No new abdominal pain or jaundice. Knee swelling settled by September. Current count shows no treatment-limiting cytopenia.\n\nAssessment and plan\nContinue the prednisolone taper toward completion in January if the improvement holds. Reinforce prompt review of new oral plaques. Repeat liver and endocrine testing and reconcile the calcium schedule at the next visit."
+    },
+    "2026-05-10-consult_note": {
+      "visit_key": "base-12",
+      "note_type": "consult_note",
+      "title": "Ocular surface discomfort during arthritis follow-up",
+      "author": "Marna Olven, MD",
+      "authored_at": "2026-05-10 14:10:00",
+      "content": "Clinical findings\nShe reports gritty eyes toward the end of reading sessions. There is mild punctate surface staining but no anterior chamber cells, posterior synechiae or corneal ulcer. Schirmer I wetting is 4 mm on the right and 5 mm on the left. Visual acuity is maintained with correction.\n\nOpinion and recommendations\nBilateral tear deficiency without active uveitis today. Arrange a trial of lubricating drops and review sooner for photophobia, pain or reduced acuity. Include this finding in the next immunology summary."
+    },
+    "2026-06-13-discharge_summary": {
+      "visit_key": "base-13",
+      "note_type": "discharge_summary",
+      "title": "Family training after stabilization of adrenal function",
+      "author": "Meya Ternall, MD",
+      "authored_at": "2026-06-13 14:10:00",
+      "content": "Hospital course\nPressure and appetite improved on parenteral hydrocortisone and fluids. The 21-hydroxylase antibody result is positive. Sodium is 137 and potassium 4.5 today. Maintenance replacement began yesterday and she has retained each oral dose. No interval tetany. The family practiced using the emergency kit with the nurse.\n\nDischarge plan\nContinue the total hydrocortisone replacement of 10 mg/m²/day in three divided doses and fludrocortisone 0.1 mg daily. Both parents have written illness and emergency plans. Maintain her calcium, calcitriol and liver medicines. Genetics follow-up is arranged."
+    },
+    "2026-12-07-mdt_note": {
+      "visit_key": "2026-12-07",
+      "note_type": "mdt_note",
+      "title": "Preparing for an overnight school trip",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2026-12-07 14:10:00",
+      "content": "Conference review\nShe has returned to full school days. The October episode of thrush cleared on topical treatment. Calcium is 8.9 mg/dL, sodium 139 and potassium 4.2. AST 28 and ALT 27 U/L with preserved counts on azathioprine. There is no new knee swelling. She hopes to take part in a science trip.\n\nRecommendations and ownership\nHer parents brought two different steroid sheets. Mark the hepatitis taper as completed and retain the current adrenal instructions. Confirm access to the emergency kit on the bus and at the overnight site. Review oral intake, infection and calcium concerns at the combined conference."
+    },
+    "2025-03-18-radiology_report": {
+      "visit_key": "2025-03-18",
+      "note_type": "radiology_report",
+      "title": "Bilateral joint survey for limited knee flexion",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-03-18 14:10:00",
+      "content": "Findings\nFluid distends both suprapatellar recesses to 9 mm on the right and 8 mm on the left. Mild bilateral synovial thickening with increased vascular signal. No discrete popliteal cyst or cortical erosion.\n\nImpression\nBilateral effusions with synovitis. No drainable periarticular collection."
+    },
+    "2025-07-12-radiology_report": {
+      "visit_key": "2025-07-12",
+      "note_type": "radiology_report",
+      "title": "Liver morphology during evaluation of hepatitis",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-07-12 14:10:00",
+      "content": "Findings\nRight lobe length approximately 14 cm, prominent for habitus, with mildly increased parenchymal echogenicity. No focal mass, ductal enlargement or perihepatic fluid. Normal direction of portal flow and normal spleen size.\n\nImpression\nMildly prominent echogenic liver. No sonographic evidence of an obstructive cause for the liver test abnormality."
+    },
+    "2024-09-15-radiology_report": {
+      "visit_key": "base-7",
+      "note_type": "radiology_report",
+      "title": "Panoramic assessment of permanent tooth development",
+      "author": "Iria Kelven, DDS",
+      "authored_at": "2024-09-15 14:10:00",
+      "content": "Findings\nRelatively thin enamel outlines the erupted permanent incisors and first molars on both sides. No focal periapical lucency, displaced unerupted tooth or destructive mandibular lesion.\n\nImpression\nImaging supports the clinical finding of enamel hypoplasia. No evidence of a dental abscess."
+    },
+    "2026-12-07-radiology_report": {
+      "visit_key": "2026-12-07",
+      "note_type": "radiology_report",
+      "title": "Renal surveillance during long-term calcium replacement",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-07 14:10:00",
+      "content": "Findings\nBoth kidneys demonstrate preserved corticomedullary definition. No medullary echogenic deposits or shadowing stone. No calyceal dilatation or visible bladder calculus.\n\nImpression\nNo ultrasound evidence of nephrocalcinosis or obstructive change during replacement therapy."
+    }
+  },
+  "visits": {
+    "2025-12-10": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-12-10 07:30:00",
+      "discharge_date": "2025-12-10 18:30:00",
+      "attending_provider": "Ferran Lestrel, MD",
+      "department": "Hepatology"
+    },
+    "2026-12-07": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-07 07:30:00",
+      "discharge_date": "2026-12-07 18:30:00",
+      "attending_provider": "Risa Delvine, MD",
+      "department": "Pediatric complex care"
+    },
+    "2025-03-18": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-18 07:30:00",
+      "discharge_date": "2025-03-18 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2025-07-12": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-07-12 07:30:00",
+      "discharge_date": "2025-07-12 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    }
+  },
+  "imaging_measurements": {
+    "base-0-0": {
+      "study_key": "base-0",
+      "measurement_name": "Right suprapatellar fluid depth",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Knee",
+      "laterality": "right",
+      "value_numeric": 9,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-03-18 12:15:00",
+      "source": "clinician",
+      "series_key": "base-0"
+    },
+    "base-0-1": {
+      "study_key": "base-0",
+      "measurement_name": "Left suprapatellar fluid depth",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Knee",
+      "laterality": "left",
+      "value_numeric": 8,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-03-18 12:15:00",
+      "source": "clinician",
+      "series_key": "base-0"
+    },
+    "base-1-0": {
+      "study_key": "base-1",
+      "measurement_name": "Craniocaudal liver span",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Liver",
+      "laterality": "right",
+      "value_numeric": 14,
+      "unit": "cm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-07-12 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1"
+    }
+  },
+  "imaging_studies": {
+    "2024-09-15-DX": {
+      "study_uid": "2.25.59333809164730678824993278626493640242",
+      "study_date": "2024-09-15",
+      "modality": "DX",
+      "body_part": "teeth",
+      "description": "Panoramic assessment of permanent tooth development",
+      "accession_number": "AV61AFEE7C",
+      "num_series": 1,
+      "num_instances": 1
+    },
+    "2026-12-07-US": {
+      "study_uid": "2.25.174877299875149115838156961649227111252",
+      "study_date": "2026-12-07",
+      "modality": "US",
+      "body_part": "kidneys",
+      "description": "Renal surveillance during long-term calcium replacement",
+      "laterality": "bilateral",
+      "accession_number": "AVF2D6A25E",
+      "num_series": 1,
+      "num_instances": 26
+    }
+  },
+  "imaging_series": {
+    "2024-09-15-DX-1": {
+      "study_key": "2024-09-15-DX",
+      "series_uid": "2.25.113076692687557561053378130321055350739",
+      "series_number": 1,
+      "modality": "DX",
+      "description": "Panoramic projection",
+      "num_instances": 1
+    },
+    "2026-12-07-US-1": {
+      "study_key": "2026-12-07-US",
+      "series_uid": "2.25.204793748604125539463409726932746121106",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Renal cortical and medullary survey",
+      "num_instances": 26
+    }
+  }
+}

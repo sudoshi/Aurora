@@ -6,6 +6,8 @@ use App\Contracts\ClinicalDataAdapter;
 use App\Models\Clinical\ClinicalNote;
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\Condition;
+use App\Models\Clinical\ConditionEra;
+use App\Models\Clinical\DrugEra;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\ImagingStudy;
 use App\Models\Clinical\Measurement;
@@ -143,8 +145,47 @@ class ManualAdapter implements ClinicalDataAdapter
             'notes' => $this->getNotes($patientId),
             'imaging' => $this->getImaging($patientId),
             'genomics' => $this->getGenomics($patientId),
-            'condition_eras', 'drug_eras', 'observation_periods' => [],
+            'condition_eras' => $this->conditionEras($patientId),
+            'drug_eras' => $this->drugEras($patientId),
+            // The clinical schema has no observation_period table.
+            'observation_periods' => [],
         };
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function conditionEras(string $patientId): array
+    {
+        return ConditionEra::where('patient_id', $patientId)
+            ->orderBy('era_start')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (ConditionEra $era): array => [
+                'id' => $era->id,
+                'condition_name' => $era->concept_name,
+                'condition_code' => null,
+                'start_date' => $era->era_start->toDateString(),
+                'end_date' => $era->era_end?->toDateString(),
+                'occurrence_count' => $era->occurrence_count,
+            ])
+            ->all();
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function drugEras(string $patientId): array
+    {
+        return DrugEra::where('patient_id', $patientId)
+            ->orderBy('era_start')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (DrugEra $era): array => [
+                'id' => $era->id,
+                'drug_name' => $era->drug_name,
+                'drug_code' => null,
+                'start_date' => $era->era_start->toDateString(),
+                'end_date' => $era->era_end?->toDateString(),
+                'gap_days' => $era->gap_days,
+            ])
+            ->all();
     }
 
     // ── Normalization helpers ────────────────────────────────────────────

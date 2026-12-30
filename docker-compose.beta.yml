@@ -8,6 +8,7 @@ x-app: &app
   APP_URL: "${BETA_URL:?}"
   APP_NAME: Aurora
   AURORA_SYNTHETIC_BETA: "true"
+  AURORA_API_RATE_LIMIT: "${BETA_API_RATE_LIMIT:-300}"
   LOG_CHANNEL: json
   LOG_LEVEL: warning
   REQUEST_METRICS_ENABLED: "true"

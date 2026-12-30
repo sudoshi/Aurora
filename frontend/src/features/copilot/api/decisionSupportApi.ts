@@ -6,6 +6,7 @@ import type {
   VariantInterpretResponse,
   PrognosticResponse,
   PatientContext,
+  RareDiseaseMatchResponse,
 } from "../types/decision-support";
 
 function unwrap<T>(raw: unknown): T {
@@ -130,4 +131,14 @@ export async function calculatePrognosticScores(
     disclaimer: payload.disclaimer,
     ai_status: payload.ai_status ?? "ok",
   };
+}
+
+// ---------------------------------------------------------------------------
+// 6. Rare disease matching — POST /ai/decision-support/rare-disease
+// ---------------------------------------------------------------------------
+
+export async function matchRareDiseases(symptoms: string[], patientContext: PatientContext): Promise<RareDiseaseMatchResponse> {
+  const { data } = await apiClient.post<unknown>("/ai/decision-support/rare-disease", { symptoms, patient_context: patientContext });
+  const payload = unwrap<Partial<RareDiseaseMatchResponse>>(data);
+  return { ...payload, matches: payload.matches ?? [], ai_status: payload.ai_status ?? "ok" };
 }

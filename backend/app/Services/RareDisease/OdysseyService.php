@@ -35,16 +35,17 @@ class OdysseyService
 
     public function transition(DiagnosticOdyssey $odyssey, string $to, int $actorId, ?string $note = null): DiagnosticOdyssey
     {
-        $from = $odyssey->status;
+        return DB::transaction(function () use ($odyssey, $to, $actorId, $note) {
+            // Two people may move the same odyssey at once; each step starts from the saved stage.
+            $odyssey = DiagnosticOdyssey::lockForUpdate()->findOrFail($odyssey->id);
+            $from = $odyssey->status;
+            if (! $this->machine->canTransition($from, $to)) {
+                throw new InvalidOdysseyTransitionException($from, $to);
+            }
 
-        if (! $this->machine->canTransition($from, $to)) {
-            throw new InvalidOdysseyTransitionException($from, $to);
-        }
-
-        return DB::transaction(function () use ($odyssey, $from, $to, $actorId, $note) {
             $odyssey->update([
                 'status' => $to,
-                'progress_status' => $this->machine->progressStatusFor($to),
+                'progress_status' => $this->machine->progressStatusFor($to, $odyssey->progress_status),
                 'solved_at' => $to === 'diagnosed' ? now() : $odyssey->solved_at,
             ]);
 

@@ -55,14 +55,25 @@ class RecordUserActivity
         }
 
         // Throttle: one entry per (user, feature) per hour to avoid log flood
-        $recentKey = "audit:{$user->id}:{$feature}:".now()->format('Y-m-d-H');
-        if (cache()->has($recentKey)) {
-            return $response;
+        try {
+            $this->record($request, $user->id, $feature);
+        } catch (\Throwable $e) {
+            // Usage counts must never fail the request they describe.
+            report($e);
         }
-        cache()->put($recentKey, 1, 3600);
+
+        return $response;
+    }
+
+    private function record(Request $request, int $userId, string $feature): void
+    {
+        $recentKey = "audit:{$userId}:{$feature}:".now()->format('Y-m-d-H');
+        if (! cache()->add($recentKey, 1, 3600)) {
+            return;
+        }
 
         UserAuditLog::create([
-            'user_id' => $user->id,
+            'user_id' => $userId,
             'action' => 'api_access',
             'feature' => $feature,
             'ip_address' => $request->ip(),
@@ -72,8 +83,6 @@ class RecordUserActivity
                 'path' => $request->path(),
             ],
         ]);
-
-        return $response;
     }
 
     private function resolveFeature(string $path): ?string

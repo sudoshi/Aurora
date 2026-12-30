@@ -35,7 +35,7 @@ def test_briefing_no_actionable_variants(client, vus_only_payload):
 
     assert response.status_code == 200
     data = response.json()
-    assert "No pathogenic or likely pathogenic labels were supplied" in data["briefing"]
+    assert "No pathogenic or oncogenic labels were supplied" in data["briefing"]
     assert data["actionable_count"] == 0
 
 
@@ -50,7 +50,7 @@ def test_briefing_empty_variants(client):
 
     assert response.status_code == 200
     data = response.json()
-    assert "No pathogenic or likely pathogenic labels were supplied" in data["briefing"]
+    assert "No pathogenic or oncogenic labels were supplied" in data["briefing"]
 
 
 def test_briefing_invalid_payload(client):

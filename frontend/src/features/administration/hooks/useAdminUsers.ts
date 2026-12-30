@@ -5,6 +5,7 @@ import {
   createUser,
   updateUser,
   deleteUser,
+  setUserActive,
   syncUserRoles,
   fetchAvailableRoles,
   type UserFilters,
@@ -51,6 +52,14 @@ export const useDeleteUser = () => {
   return useMutation({
     mutationFn: deleteUser,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "users"] }),
+  });
+};
+
+export const useSetUserActive = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, active }: { id: number; active: boolean }) => setUserActive(id, active),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["admin"] }); },
   });
 };
 

@@ -50,10 +50,10 @@ describe("ActionableVariantsPanel", () => {
       <ActionableVariantsPanel {...defaultProps} variants={[variant]} />,
     );
     expect(
-      screen.getByText("Recorded Pathogenic / Likely Pathogenic Variants"),
+      screen.getByText("Pathogenic or oncogenic"),
     ).toBeInTheDocument();
     expect(screen.getByText("c.5946delT (p.Ser1982fs)")).toBeInTheDocument();
-    expect(screen.getByText("Recorded: Pathogenic / Likely pathogenic")).toBeInTheDocument();
+    expect(screen.getByText("Pathogenic / Likely pathogenic")).toBeInTheDocument();
   });
 
   it("renders VUS accordion and toggles on click", async () => {
@@ -69,7 +69,7 @@ describe("ActionableVariantsPanel", () => {
       <ActionableVariantsPanel {...defaultProps} variants={[vusVariant]} />,
     );
     expect(
-      screen.getByText("Recorded Variants of Uncertain Significance"),
+      screen.getByText("Uncertain significance"),
     ).toBeInTheDocument();
 
     expect(screen.queryByText("TP53")).not.toBeInTheDocument();
@@ -104,10 +104,10 @@ describe("ActionableVariantsPanel", () => {
     expect(screen.getByText("(145)")).toBeInTheDocument();
     expect(screen.getByText("(112)")).toBeInTheDocument();
     expect(
-      screen.getByText(/showing newest 1 of 145 recorded pathogenic \/ likely pathogenic variants/i),
+      screen.getByText(/showing newest 1 of 145 recorded pathogenic or oncogenic variants/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/showing newest 1 of 112 recorded vus \/ uncertain significance variants/i),
+      screen.getByText(/showing newest 1 of 112 recorded uncertain variants/i),
     ).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: /all variants table/i });
     expect(links.length).toBeGreaterThanOrEqual(3);

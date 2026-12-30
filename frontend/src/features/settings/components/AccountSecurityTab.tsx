@@ -1,201 +1,69 @@
-import { useState } from "react";
-import { Loader2, Lock, CheckCircle2, AlertCircle, Mail } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useAuthStore } from "@/stores/authStore";
+import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/Button";
 import { authApi } from "@/features/auth/api/authApi";
+import { apiErrorMessage } from "@/lib/api-error";
+import { useAuthStore } from "@/stores/authStore";
 
-interface Toast {
-  id: number;
-  message: string;
-  type: "success" | "error";
-}
+const EMPTY = { current_password: "", new_password: "", new_password_confirmation: "" };
+const MIN_LENGTH = 8;
+
+const FIELDS = [
+  { key: "current_password", id: "account-current-password", label: "Current password", autoComplete: "current-password" },
+  { key: "new_password", id: "account-new-password", label: "New password", autoComplete: "new-password" },
+  { key: "new_password_confirmation", id: "account-confirm-password", label: "New password again", autoComplete: "new-password" },
+] as const;
 
 export function AccountSecurityTab() {
-  const user = useAuthStore((s) => s.user);
-  const setAuth = useAuthStore((s) => s.setAuth);
-  const updateUser = useAuthStore((s) => s.updateUser);
-  const [toasts, setToasts] = useState<Toast[]>([]);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const user = useAuthStore((state) => state.user);
+  const setAuth = useAuthStore((state) => state.setAuth);
+  const updateUser = useAuthStore((state) => state.updateUser);
+  const [form, setForm] = useState(EMPTY);
+  const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const matches = form.new_password === form.new_password_confirmation;
+  const ready = form.current_password.length > 0 && form.new_password.length >= MIN_LENGTH && matches && state !== "saving";
 
-  const [form, setForm] = useState({
-    current_password: "",
-    new_password: "",
-    new_password_confirmation: "",
-  });
-
-  const showToast = (message: string, type: "success" | "error") => {
-    const toastId = Date.now();
-    setToasts((prev) => [...prev, { id: toastId, message, type }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== toastId));
-    }, 4000);
-  };
-
-  const passwordsMatch =
-    form.new_password === form.new_password_confirmation;
-
-  const canSubmit =
-    form.current_password.length > 0 &&
-    form.new_password.length >= 8 &&
-    passwordsMatch &&
-    !isSubmitting;
-
-  const handleSubmit = async () => {
-    if (!canSubmit) return;
-    setIsSubmitting(true);
-
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!ready) return;
+    setState("saving");
+    setError(null);
     try {
-      const { data } = await authApi.changePassword(
-        form.current_password,
-        form.new_password,
-        form.new_password_confirmation,
-      );
-      const nextToken = data.token ?? data.access_token;
-      if (nextToken && data.user) {
-        setAuth(nextToken, data.user);
-      } else if (data.user) {
-        updateUser(data.user);
-      }
-      setForm({ current_password: "", new_password: "", new_password_confirmation: "" });
-      showToast("Password changed successfully", "success");
-    } catch (err: unknown) {
-      const message =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-        "Failed to change password";
-      showToast(message, "error");
-    } finally {
-      setIsSubmitting(false);
+      const { data } = await authApi.changePassword(form.current_password, form.new_password, form.new_password_confirmation);
+      const token = data.token ?? data.access_token;
+      if (token && data.user) setAuth(token, data.user);
+      else if (data.user) updateUser(data.user);
+      setForm(EMPTY);
+      setState("saved");
+    } catch (cause) {
+      setError(apiErrorMessage(cause, "The password was not changed. Try again."));
+      setState("idle");
     }
-  };
-
-  const inputClass = cn(
-    "w-full rounded-lg border border-[#1C1C48] bg-[#0A0A18] px-3 py-2 text-sm",
-    "text-[#E8ECF4] placeholder:text-[var(--text-ghost)]",
-    "focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40",
-  );
+  }
 
   return (
-    <div className="max-w-2xl space-y-8">
-      {/* Email (read-only) */}
-      <section className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-6 space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#2DD4BF]/10">
-            <Mail size={18} className="text-[#2DD4BF]" />
-          </div>
-          <div>
-            <h2 className="text-sm font-semibold text-[#E8ECF4]">Email Address</h2>
-            <p className="text-xs text-[var(--text-muted)]">Your login email cannot be changed here</p>
-          </div>
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor="account-email" className="sr-only">
-            Email Address
-          </label>
-          <input
-            id="account-email"
-            type="email"
-            value={user?.email ?? ""}
-            disabled
-            className={cn(inputClass, "opacity-60 cursor-not-allowed")}
-          />
-          <p className="text-xs text-[var(--text-muted)]">Contact your administrator to change your email address.</p>
-        </div>
-      </section>
-
-      {/* Change Password */}
-      <section className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-6 space-y-5">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#2DD4BF]/10">
-            <Lock size={18} className="text-[#2DD4BF]" />
-          </div>
-          <div>
-            <h2 className="text-sm font-semibold text-[#E8ECF4]">Change Password</h2>
-            <p className="text-xs text-[var(--text-muted)]">Update your password regularly for security</p>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <div className="space-y-1.5">
-            <label htmlFor="account-current-password" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Current Password
-            </label>
-            <input
-              id="account-current-password"
-              type="password"
-              value={form.current_password}
-              onChange={(e) => setForm((prev) => ({ ...prev, current_password: e.target.value }))}
-              className={inputClass}
-              placeholder="Enter current password"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="account-new-password" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              New Password
-            </label>
-            <input
-              id="account-new-password"
-              type="password"
-              value={form.new_password}
-              onChange={(e) => setForm((prev) => ({ ...prev, new_password: e.target.value }))}
-              className={inputClass}
-              placeholder="Minimum 8 characters"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="account-confirm-password" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Confirm New Password
-            </label>
-            <input
-              id="account-confirm-password"
-              type="password"
-              value={form.new_password_confirmation}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, new_password_confirmation: e.target.value }))
-              }
-              className={inputClass}
-              placeholder="Re-enter new password"
-            />
-            {form.new_password_confirmation && !passwordsMatch && (
-              <p role="alert" className="text-xs text-[#F0607A]">Passwords do not match</p>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-end">
-          <button
-            type="button"
-            onClick={handleSubmit}
-            disabled={!canSubmit}
-            className={cn(
-              "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors",
-              "bg-[#2DD4BF] text-[#0A0A18] hover:bg-[#26B8A5] disabled:opacity-50",
-            )}
-          >
-            {isSubmitting ? <Loader2 size={14} className="animate-spin" /> : <Lock size={14} />}
-            Change Password
-          </button>
-        </div>
-      </section>
-
-      {/* Toasts */}
-      <div className="fixed bottom-6 right-6 z-50 space-y-2">
-        {toasts.map((toast) => (
-          <div
-            key={toast.id}
-            className={cn(
-              "flex items-center gap-2 rounded-lg border px-4 py-3 text-sm shadow-lg animate-in slide-in-from-bottom-2",
-              toast.type === "success"
-                ? "border-[#2DD4BF]/30 bg-[#10102A] text-[#2DD4BF]"
-                : "border-[#F0607A]/30 bg-[#10102A] text-[#F0607A]",
-            )}
-          >
-            {toast.type === "success" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
-            {toast.message}
+    <div className="stack">
+      <dl className="definition">
+        <dt>Sign-in email</dt><dd>{user?.email}</dd>
+        <dt>Roles</dt><dd>{user?.roles?.join(", ") || "None"}</dd>
+      </dl>
+      <p className="section-note">An administrator can change your email address and roles.</p>
+      <form onSubmit={(event) => void submit(event)} style={{ maxWidth: 400 }}>
+        <h2 className="section-title" style={{ marginBottom: 14 }}>Change password</h2>
+        {FIELDS.map(({ key, id, label, autoComplete }) => (
+          <div key={key} className="form-group">
+            <label className="form-label" htmlFor={id}>{label}</label>
+            <input id={id} type="password" autoComplete={autoComplete} className="form-input" value={form[key]} onChange={(event) => { setState("idle"); setForm({ ...form, [key]: event.target.value }); }} />
+            {key === "new_password" && <p className="form-helper">At least {MIN_LENGTH} characters.</p>}
+            {key === "new_password_confirmation" && form[key] !== "" && !matches && <p role="alert" className="form-error">The two new passwords differ.</p>}
           </div>
         ))}
-      </div>
+        {error && <p role="alert" className="form-error">{error}</p>}
+        <div className="toolbar">
+          <Button type="submit" variant="primary" disabled={!ready}>{state === "saving" ? "Changing" : "Change password"}</Button>
+          {state === "saved" && <span role="status" className="section-note">Password changed. Other sessions were signed out.</span>}
+        </div>
+      </form>
     </div>
   );
 }

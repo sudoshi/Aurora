@@ -176,7 +176,7 @@ describe("DecisionCapture & decisionsApi PHP contract alignment", () => {
     expect(getCount).toBeGreaterThanOrEqual(2);
 
     // Expand card -> add follow-up -> refetches and shows new follow-up
-    await user.click(screen.getByRole("button", { name: /expand decision details/i }));
+    await user.click(screen.getByRole("button", { name: /^votes and follow-up/i }));
     await user.type(screen.getByLabelText(/follow-up task title/i), "Schedule 4-week CT");
     await user.click(screen.getByRole("button", { name: /add follow-up/i }));
 
@@ -197,7 +197,7 @@ describe("DecisionCapture & decisionsApi PHP contract alignment", () => {
     // Finalize -> approves and refetches status
     await user.click(screen.getByRole("button", { name: /^approve$/i }));
     await waitFor(() => {
-      expect(screen.getByText("approved")).toBeInTheDocument();
+      expect(screen.getByText("Approved")).toBeInTheDocument();
     });
     expect(screen.getByRole("status")).toHaveTextContent(/decision marked approved/i);
   });

@@ -6,7 +6,8 @@ import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { renderWithProviders, resetStores } from "@/test/utils";
 import { useAuthStore, type User } from "@/stores/authStore";
-import GenomicAnalysisPage, { computeKM } from "../GenomicAnalysisPage";
+import GenomicAnalysisPage from "../GenomicAnalysisPage";
+import { computeKM } from "../../utils/survival";
 import TumorBoardPage from "../TumorBoardPage";
 import { ClinVarPanel } from "../../components/ClinVarPanel";
 
@@ -97,7 +98,7 @@ describe("GenomicAnalysisPage, TumorBoardPage, and ClinVarPanel accuracy", () =>
     expect(screen.getByLabelText(/exact variant text/i)).toBeInTheDocument();
 
     expect(
-      await screen.findByText(/TP53 — Recorded variant \(n=1\)/i),
+      await screen.findByText(/TP53, recorded variant \(n=1\)/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/No matching record \(n=1\)/i)).toBeInTheDocument();
     expect(screen.queryByText(/wild-type\s*\(/i)).not.toBeInTheDocument();
@@ -183,7 +184,7 @@ describe("GenomicAnalysisPage, TumorBoardPage, and ClinVarPanel accuracy", () =>
     await user.click(screen.getByRole("button", { name: /load panel/i }));
 
     expect(await screen.findByText("p.Leu858Arg")).toBeInTheDocument();
-    expect(screen.getByText("EGFR · Recorded Tier I/II")).toBeInTheDocument();
+    expect(screen.getByText("EGFR, recorded tier I/II")).toBeInTheDocument();
     expect(screen.getByText("Tier I - Strong")).toBeInTheDocument();
     expect(screen.getByText("Pathogenic")).toBeInTheDocument();
     expect(screen.getByText("Not reached")).toBeInTheDocument();

@@ -12,6 +12,8 @@ import type {
   PatientWithImaging,
   MeasurementTrend,
   PaginatedResponse,
+  ResponsePreview,
+  SuggestedTemplate,
   ApiPaginatedResponse,
 } from "../types";
 
@@ -68,9 +70,16 @@ export const imagingApi = {
       )
       .then((r) => r.data.data),
 
+  getIngestionRuns: (params?: { status?: string; run_type?: string; per_page?: number }) =>
+    apiClient
+      .get<ApiPaginatedResponse<ImagingIngestionRun>>("/imaging/ingestion-runs", { params })
+      .then((r) => normalizePaginated(r.data)),
+
   // Features
   getFeatures: (params?: {
     study_id?: number;
+    person_id?: number;
+    page?: number;
     feature_type?: string;
     per_page?: number;
   }) =>
@@ -150,11 +159,6 @@ export const imagingApi = {
         study_ids: studyIds,
         person_id: personId,
       })
-      .then((r) => r.data.data),
-
-  autoLinkStudies: () =>
-    apiClient
-      .post<{ data: { linked: number } }>("/imaging/studies/auto-link")
       .then((r) => r.data.data),
 
   // Measurements
@@ -244,23 +248,24 @@ export const imagingApi = {
     criteria_type?: string;
   }) =>
     apiClient
-      .post<{ data: { response_category: string; criteria_type: string; rationale: string; baseline_value: number | null; nadir_value: number | null; current_value: number | null; percent_change_from_baseline: number | null; percent_change_from_nadir: number | null } }>(
+      .post<{ data: ResponsePreview }>(
         `/imaging/patients/${personId}/assess-preview`,
         payload,
       )
       .then((r) => r.data.data),
 
   // AI-powered measurement extraction
-  aiExtractMeasurements: (studyId: number) =>
+  aiExtractMeasurements: (studyId: number, measurementType: "tumor_volume" | "organ_volume" = "tumor_volume") =>
     apiClient
       .post<{ data: { extracted: number; measurement_types: string[] } }>(
         `/imaging/studies/${studyId}/ai-extract`,
+        { measurement_type: measurementType },
       )
       .then((r) => r.data.data),
 
   suggestTemplate: (studyId: number) =>
     apiClient
-      .get<{ data: { template: string; fields: Array<{ type: string; name: string; unit: string }> } }>(
+      .get<{ data: SuggestedTemplate }>(
         `/imaging/studies/${studyId}/suggest-template`,
       )
       .then((r) => r.data.data),

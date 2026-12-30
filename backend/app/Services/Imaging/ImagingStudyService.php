@@ -65,7 +65,7 @@ class ImagingStudyService
         // Eager-load measurement/segmentation counts so formatStudy() reads the
         // *_count attributes instead of issuing a count() per study (N+1).
         $query = ImagingStudy::withCount(['imagingMeasurements', 'segmentations'])
-            ->orderBy('study_date', 'desc');
+            ->orderBy('study_date', 'desc')->orderByDesc('id');
 
         if ($modality !== null) {
             $query->where('modality', $modality);
@@ -457,7 +457,7 @@ class ImagingStudyService
     {
         return ImagingStudy::where('patient_id', $personId)
             ->withCount(['imagingMeasurements', 'segmentations'])
-            ->orderBy('study_date', 'desc')
+            ->orderBy('study_date', 'desc')->orderByDesc('id')
             ->get()
             ->map(fn (ImagingStudy $s) => $this->formatter->formatStudy($s));
     }
@@ -484,7 +484,7 @@ class ImagingStudyService
             'first_name' => $p->first_name,
             'last_name' => $p->last_name,
             'date_of_birth' => $p->date_of_birth?->toDateString(),
-            'gender' => $p->gender,
+            'gender' => $p->sex,
             'study_count' => $studyCounts[$p->id] ?? 0,
         ]);
 
@@ -519,7 +519,7 @@ class ImagingStudyService
             ['type' => 'longest_diameter', 'name' => 'Longest Diameter', 'unit' => 'mm'],
         ];
 
-        if ($modality === 'PT' || str_contains($bodyPart, 'lymph')) {
+        if (in_array($modality, ['PT', 'PET'], true) || str_contains($bodyPart, 'lymph')) {
             $template = 'pet-lymphoma';
             $fields = [
                 ['type' => 'suvmax', 'name' => 'SUVmax', 'unit' => 'g/mL'],
@@ -561,7 +561,7 @@ class ImagingStudyService
     public function legacyIndex(int $patient, ?string $modality, ?string $bodyPart): Collection
     {
         $query = ImagingStudy::where('patient_id', $patient)
-            ->orderBy('study_date', 'desc');
+            ->orderBy('study_date', 'desc')->orderByDesc('id');
 
         if ($modality !== null) {
             $query->where('modality', $modality);

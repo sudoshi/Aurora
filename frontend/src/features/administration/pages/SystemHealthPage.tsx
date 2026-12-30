@@ -1,121 +1,85 @@
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
-import { Panel } from "@/components/ui/Panel";
-import { Badge, type BadgeVariant } from "@/components/ui/Badge";
-import { StatusDot, type StatusDotVariant } from "@/components/ui/StatusDot";
 import { Button } from "@/components/ui/Button";
+import { Drawer } from "@/components/ui/Drawer";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { formatDateTime, humanize } from "@/lib/dates";
 import type { SystemHealthService } from "../api/adminApi";
-import { useSystemHealth } from "../hooks/useAiProviders";
+import { needsAttention, serviceMessage, statusLabel } from "../serviceHealth";
+import { useServiceDetail, useSystemHealth } from "../hooks/useAiProviders";
 
-const STATUS_MAP: Record<string, { badge: BadgeVariant; dot: StatusDotVariant }> = {
-  healthy:  { badge: "success",  dot: "healthy" },
-  degraded: { badge: "warning",  dot: "degraded" },
-  down:     { badge: "critical", dot: "critical" },
-};
+const DOTS: Record<SystemHealthService["status"], string> = { healthy: "healthy", degraded: "degraded", down: "critical", unknown: "" };
 
-function ServiceCard({ service }: { service: SystemHealthService }) {
-  const { badge, dot } = STATUS_MAP[service.status] ?? STATUS_MAP.down;
-  const queueDetails = service.details as { pending?: number; failed?: number } | undefined;
+export default function SystemHealthPage() {
+  const { data, isLoading, isError, isFetching, refetch } = useSystemHealth();
+  const [selected, setSelected] = useState<SystemHealthService | null>(null);
+  const services = data?.services ?? [];
+  const attention = services.filter(needsAttention).length;
 
   return (
-    <Panel className="h-full">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <StatusDot status={dot} />
-          <div>
-            <p className="font-semibold text-[#E8ECF4]">{service.name}</p>
-            <p className="mt-0.5 text-sm text-[#7A8298]">{service.message}</p>
-          </div>
+    <div className="page">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">System health</h1>
+          <p className="page-subtitle">
+            {data ? `${attention === 0 ? "Every service is running" : `${attention} of ${services.length} services need attention`}. Checked ${formatDateTime(data.checked_at)}, and again every 30 seconds.` : "The services Aurora depends on"}
+          </p>
         </div>
-        <Badge variant={badge}>{service.status}</Badge>
-      </div>
-
-      {queueDetails?.pending !== undefined && (
-        <div className="mt-3 flex gap-4 text-sm">
-          <span className="text-[#7A8298]">
-            Pending:{" "}
-            <span className="font-medium text-[#E8ECF4]">{queueDetails.pending ?? 0}</span>
-          </span>
-          <span className="text-[#7A8298]">
-            Failed:{" "}
-            <span
-              className={`font-medium ${(queueDetails.failed ?? 0) > 0 ? "text-[#F0607A]" : "text-[#E8ECF4]"}`}
-            >
-              {queueDetails.failed ?? 0}
-            </span>
-          </span>
-        </div>
+        <div className="page-actions"><Button disabled={isFetching} onClick={() => void refetch()}><RefreshCw size={15} aria-hidden="true" />{isFetching ? "Checking" : "Check now"}</Button></div>
+      </header>
+      {isError && <QueryErrorState message="The service status did not load." onRetry={() => void refetch()} isRetrying={isFetching} />}
+      {isLoading && <div className="skeleton skeleton-card" />}
+      {services.length > 0 && (
+        <ul className="panel panel-flush rows">
+          {services.map((service) => (
+            <li key={service.key}>
+              <button type="button" className="row" onClick={() => setSelected(service)}>
+                <span className={`status-dot ${DOTS[service.status]}`} aria-hidden="true" />
+                <span className="row-main"><span className="row-title">{service.name}</span><span className="row-meta">{serviceMessage(service)}</span></span>
+                <span className="section-note">{statusLabel(service)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
-    </Panel>
+      {selected && <ServiceDrawer service={selected} onClose={() => setSelected(null)} />}
+    </div>
   );
 }
 
-export default function SystemHealthPage() {
-  const { data, isLoading, isFetching, refetch, dataUpdatedAt } = useSystemHealth();
-
-  const overallStatus =
-    data?.services.find((s) => s.status === "down")
-      ? "down"
-      : data?.services.find((s) => s.status === "degraded")
-        ? "degraded"
-        : "healthy";
-
-  const overallDot: StatusDotVariant = overallStatus === "healthy" ? "healthy" : "degraded";
-  const checkedAt = dataUpdatedAt ? new Date(dataUpdatedAt).toLocaleTimeString() : null;
-
+function ServiceDrawer({ service, onClose }: { service: SystemHealthService; onClose: () => void }) {
+  const { data, isLoading, isError, refetch } = useServiceDetail(service.key);
+  const metrics = Object.entries(data?.metrics ?? {}).filter(([, value]) => value !== null && value !== undefined && value !== "");
   return (
-    <div className="space-y-6">
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#E8ECF4]">System Health</h1>
-          <p className="mt-1 text-sm text-[#7A8298]">
-            Live status of Aurora services: database, cache, queue, and AI backend. Auto-refreshes every 30 seconds.
-          </p>
-        </div>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => refetch()}
-          disabled={isFetching}
-        >
-          <RefreshCw className={`h-4 w-4 mr-1 ${isFetching ? "animate-spin" : ""}`} />
-          Refresh
-        </Button>
-      </div>
+    <Drawer open onClose={onClose} title={service.name}>
+      <p style={{ marginBottom: 16 }}>{serviceMessage(data?.service ?? service)}</p>
+      {isLoading && <div className="skeleton skeleton-card" />}
+      {isError && <QueryErrorState compact message="The details did not load." onRetry={() => void refetch()} />}
+      {data && metrics.length === 0 && <p className="section-note">This service reports no measurements.</p>}
+      {metrics.length > 0 && <Metrics entries={metrics} />}
+    </Drawer>
+  );
+}
 
-      {/* Overall banner */}
-      {data && (
-        <Panel>
-          <div className="flex items-center gap-3">
-            <StatusDot status={overallDot} />
-            <span className="text-sm font-medium text-[#E8ECF4]">
-              Server Status
-            </span>
-            <Badge variant={overallStatus === "healthy" ? "success" : "warning"}>
-              {overallStatus === "healthy" ? "Healthy" : "Needs Attention"}
-            </Badge>
-            {checkedAt && (
-              <span className="ml-auto text-xs text-[#7A8298]">
-                Last checked at {checkedAt}
-              </span>
-            )}
-          </div>
-        </Panel>
-      )}
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/;
 
-      {/* Service cards */}
-      {isLoading ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-24 animate-pulse rounded-lg border border-[#1C1C48] bg-[#16163A]" />
-          ))}
+function metricText(value: unknown): string {
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "number") return value.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  if (Array.isArray(value)) return value.map(metricText).join(", ") || "None";
+  const text = String(value ?? "") || "Not set";
+  return ISO_TIME.test(text) ? formatDateTime(text) : text;
+}
+
+function Metrics({ entries }: { entries: [string, unknown][] }) {
+  return (
+    <dl className="definition">
+      {entries.map(([key, value]) => (
+        <div key={key} style={{ display: "contents" }}>
+          <dt>{humanize(key)}</dt>
+          <dd>{value !== null && typeof value === "object" && !Array.isArray(value) ? <Metrics entries={Object.entries(value)} /> : metricText(value)}</dd>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {(data?.services ?? []).map((s) => (
-            <ServiceCard key={s.key} service={s} />
-          ))}
-        </div>
-      )}
-    </div>
+      ))}
+    </dl>
   );
 }

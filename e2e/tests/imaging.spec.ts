@@ -16,48 +16,44 @@ test.describe("Imaging", () => {
     await expect(page.getByRole("tab", { name: "Studies", exact: true })).toBeVisible();
     const table = page.getByRole("table").first();
     await expect(table).toBeVisible({ timeout: 10_000 });
-    // At least one study row with an index status renders. Don't require
-    // "indexed" specifically: that status only exists after Orthanc indexing,
-    // which isn't available in CI (studies seed as "pending"). Match either.
-    await expect(table.getByText(/pending|indexed/i).first()).toBeVisible({
-      timeout: 10_000,
-    });
+    // CI has no image archive, so a study may or may not hold images.
+    await expect(table.locator("tbody tr").first()).toBeVisible();
+    await expect(table.getByRole("link").first()).toHaveAttribute("href", /\/imaging\/studies\/\d+$/);
   });
 
   test("verify stats bar renders", async ({ page }) => {
-    await expect(page.getByText("Total Studies", { exact: true }).first()).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByText("AI Features", { exact: true }).first()).toBeVisible();
-    await expect(page.getByText("Persons with Imaging", { exact: true })).toBeVisible();
+    await expect(page.getByText("Patients with imaging", { exact: true })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText("AI features", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Measurements", { exact: true }).first()).toBeVisible();
   });
 
   test("navigates to later pages and back", async ({page}) => {
-    const first = page.getByRole("link", { name: "Details" }).first();
+    const first = page.getByRole("table").getByRole("link").first();
     await expect(first).toBeVisible();
     const href = await first.getAttribute("href");
     await page.getByRole("button", {name: "Next page"}).click();
-    await expect(page.getByText(/page 2 of/)).toBeVisible();
+    await expect(page.getByText(/page 2 of/i)).toBeVisible();
     await expect(first).not.toHaveAttribute("href", href!);
     await page.getByRole("button", {name: "Previous page"}).click();
     await expect(first).toHaveAttribute("href", href!);
   });
 
   test("keeps synthetic study metadata and measurements available without a PACS", async ({page}) => {
-    await page.getByRole("link", {name:"Details"}).first().click();
+    await page.getByRole("table").getByRole("link").first().click();
     await expect(page).toHaveURL(/\/imaging\/studies\/\d+$/);
     await expect(page.getByText(/only studies indexed from orthanc|imaging viewer is not connected/i)).toBeVisible();
     await expect(page.locator('iframe[title="OHIF DICOM Viewer"]')).toHaveCount(0);
-    await page.getByRole("button", {name:"Measurements", exact:true}).click();
-    await expect(page.getByRole("button", {name:"Add Measurement"})).toBeVisible();
-    await expect(page.getByText("Study Metadata", {exact:true})).toBeHidden();
-    await page.getByRole("button", {name:"Metadata", exact:true}).click();
-    await expect(page.getByRole("button", {name:"Add Measurement"})).toBeHidden();
+    await page.getByRole("tab", {name:/^Measurements/}).click();
+    await expect(page.getByRole("button", {name:"Add measurement"})).toBeVisible();
+    await page.getByRole("tab", {name:"Metadata", exact:true}).click();
+    await expect(page.getByRole("button", {name:"Add measurement"})).toBeHidden();
   });
 
   // This separate check is selected only on an explicitly provisioned synthetic PACS.
   if (process.env.E2E_OHIF_STUDY_ID && process.env.E2E_OHIF_STUDY_UID) {
     test("opens the configured study in OHIF by StudyInstanceUID", async ({page}) => {
       await page.goto("/imaging/studies/" + process.env.E2E_OHIF_STUDY_ID);
-      await page.getByRole("button", {name:"View Scan"}).click();
+      await page.getByRole("tab", {name:"Images"}).click();
       const iframe = page.locator('iframe[title="OHIF DICOM Viewer"]');
       await expect(iframe).toBeVisible();
       const src = new URL((await iframe.getAttribute("src"))!, page.url());

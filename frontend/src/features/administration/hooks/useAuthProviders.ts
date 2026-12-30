@@ -1,7 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   fetchAuthProviders,
-  fetchAuthProvider,
   updateAuthProvider,
   enableAuthProvider,
   disableAuthProvider,
@@ -11,13 +10,6 @@ import {
 
 export const useAuthProviders = () =>
   useQuery({ queryKey: ["admin", "auth-providers"], queryFn: fetchAuthProviders });
-
-export const useAuthProvider = (type: string) =>
-  useQuery({
-    queryKey: ["admin", "auth-providers", type],
-    queryFn: () => fetchAuthProvider(type),
-    enabled: !!type,
-  });
 
 export const useUpdateAuthProvider = () => {
   const qc = useQueryClient();

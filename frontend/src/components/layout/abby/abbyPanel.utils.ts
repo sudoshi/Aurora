@@ -71,22 +71,22 @@ export const CONTEXT_SUGGESTIONS: Record<string, string[]> = {
 };
 
 export const CONTEXT_LABELS: Record<string, string> = {
-  patient_profile: "Patient Profile",
-  patient_profiles: "Patient Profiles",
+  patient_profile: "This patient",
+  patient_profiles: "Patients",
   cases: "Cases",
-  case_detail: "Case Detail",
+  case_detail: "This case",
   sessions: "Sessions",
   decisions: "Decisions",
   imaging: "Imaging",
   genomics: "Genomics",
-  rare_disease: "Rare Disease",
-  reanalysis: "Reanalysis Alerts",
-  copilot: "AI Copilot",
+  rare_disease: "Rare disease",
+  reanalysis: "Reanalysis alerts",
+  copilot: "Copilot",
   commons: "Commons",
   administration: "Administration",
   settings: "Settings",
   dashboard: "Dashboard",
-  general: "General",
+  general: "Aurora",
 };
 
 export interface AbbyChatResponse {
@@ -151,18 +151,4 @@ export function unwrapChatResponse(raw: unknown): AbbyChatResponse {
     return outer.data as AbbyChatResponse;
   }
   return outer;
-}
-
-export function formatRelativeTime(dateStr: string): string {
-  const now = new Date();
-  const date = new Date(dateStr);
-  const diffMs = now.getTime() - date.getTime();
-  const diffMin = Math.floor(diffMs / 60000);
-  if (diffMin < 1) return "just now";
-  if (diffMin < 60) return `${diffMin}m ago`;
-  const diffHrs = Math.floor(diffMin / 60);
-  if (diffHrs < 24) return `${diffHrs}h ago`;
-  const diffDays = Math.floor(diffHrs / 24);
-  if (diffDays < 7) return `${diffDays}d ago`;
-  return date.toLocaleDateString();
 }

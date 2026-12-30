@@ -64,7 +64,7 @@ export const useAbbyStore = create<AbbyState>()(
 
       messages: [WELCOME_MESSAGE],
       addMessage: (msg) => set((s) => ({ messages: [...s.messages, msg] })),
-      clearMessages: () => set({ messages: [WELCOME_MESSAGE], conversationId: null }),
+      clearMessages: () => set({ messages: [WELCOME_MESSAGE], conversationId: null, isStreaming: false }),
 
       conversationId: null,
       setConversationId: (id) => set({ conversationId: id }),

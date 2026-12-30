@@ -39,7 +39,7 @@ async def test_offline_mode_never_invents_a_text_signal(monkeypatch):
         pytest.fail("Structured comparisons must stay offline")
 
     monkeypatch.setattr(fp, "_embedding_with_model", no_request)
-    assert encoder_version() == "structured-v2"
+    assert encoder_version() == "structured-v3"
     assert not (await _text_features("example")).any()
     assert not (await _text_features("different content")).any()
 

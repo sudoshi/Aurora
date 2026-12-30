@@ -5,6 +5,7 @@ namespace App\Services\Genomics\Acmg;
 use App\Models\Clinical\ClassificationCriterion;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\VariantClassification;
+use Closure;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -32,7 +33,7 @@ class ClassificationService
             $proposed = array_merge($proposed, $this->auto->fromInSilico((float) $evidence['revel']));
         }
         if (! empty($evidence['protein_hgvs'])) {
-            $proposed = array_merge($proposed, $this->auto->fromClinVar($gene, (string) $evidence['protein_hgvs']));
+            $proposed = array_merge($proposed, $this->auto->fromClinVar($gene, (string) $evidence['protein_hgvs'], $variant));
         }
 
         $proposed = array_values(array_filter(
@@ -66,7 +67,42 @@ class ClassificationService
         int $actorId,
         ?string $rationale = null,
     ): ClassificationCriterion {
-        return $this->persistCriterion($classification, $code, $strength, 'curator', 'manual', $actorId, null, $rationale);
+        return $this->whileOpen($classification->id, function (VariantClassification $open) use ($code, $strength, $actorId, $rationale) {
+            $criterion = $this->persistCriterion($open, $code, $strength, 'curator', 'manual', $actorId, null, $rationale);
+            $this->recompute($open->fresh('criteria'));
+
+            return $criterion;
+        });
+    }
+
+    public function removeCriterion(ClassificationCriterion $criterion): VariantClassification
+    {
+        return $this->whileOpen($criterion->classification_id, function (VariantClassification $open) use ($criterion) {
+            $criterion->delete();
+
+            return $this->recompute($open->fresh('criteria'));
+        });
+    }
+
+    /**
+     * A signed-off classification is a record of a decision; a change needs a new classification.
+     * The row lock keeps an edit and a sign-off from passing this check at the same time.
+     *
+     * @template T
+     *
+     * @param  Closure(VariantClassification): T  $change
+     * @return T
+     */
+    private function whileOpen(int $classificationId, Closure $change): mixed
+    {
+        return DB::transaction(function () use ($classificationId, $change) {
+            $open = VariantClassification::lockForUpdate()->findOrFail($classificationId);
+            if ($open->status === 'confirmed') {
+                throw new ClassificationLockedException;
+            }
+
+            return $change($open);
+        });
     }
 
     public function recompute(VariantClassification $classification): VariantClassification
@@ -88,19 +124,22 @@ class ClassificationService
 
     public function confirm(VariantClassification $classification, string $final, int $actorId, ?string $overrideReason = null): VariantClassification
     {
-        if ($final !== $classification->computed_classification && empty($overrideReason)) {
-            throw new InvalidArgumentException('An override reason is required when the final classification differs from the computed one.');
-        }
+        return $this->whileOpen($classification->id, function (VariantClassification $open) use ($final, $actorId, $overrideReason) {
+            $overridden = $final !== $open->computed_classification;
+            if ($overridden && empty($overrideReason)) {
+                throw new InvalidArgumentException('An override reason is required when the final classification differs from the computed one.');
+            }
 
-        $classification->update([
-            'status' => 'confirmed',
-            'final_classification' => $final,
-            'override_reason' => $final !== $classification->computed_classification ? $overrideReason : null,
-            'confirmed_by' => $actorId,
-            'confirmed_at' => now(),
-        ]);
+            $open->update([
+                'status' => 'confirmed',
+                'final_classification' => $final,
+                'override_reason' => $overridden ? $overrideReason : null,
+                'confirmed_by' => $actorId,
+                'confirmed_at' => now(),
+            ]);
 
-        return $classification->fresh('criteria');
+            return $open->fresh('criteria');
+        });
     }
 
     private function persistCriterion(

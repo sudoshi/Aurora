@@ -11,7 +11,8 @@ use Spatie\Permission\Models\Role;
 class RoleController extends Controller
 {
     /** Protected built-in roles that cannot be deleted. */
-    private const PROTECTED = ['super-admin', 'admin', 'researcher', 'data-steward', 'mapping-reviewer', 'viewer'];
+    private const PROTECTED = ['super-admin', 'admin', 'researcher', 'data-steward', 'mapping-reviewer', 'viewer',
+        'department_head', 'attending', 'fellow', 'resident', 'nurse_coordinator', 'data_analyst', 'observer'];
 
     public function index(): JsonResponse
     {

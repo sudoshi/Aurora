@@ -1,5 +1,7 @@
-import { useDeleteMessage } from "../../api";
 import { Modal } from "@/components/ui/Modal";
+import { Button } from "@/components/ui/Button";
+import { apiErrorMessage } from "@/lib/api-error";
+import { useDeleteMessage } from "../../api";
 
 interface DeleteConfirmationProps {
   messageId: number;
@@ -7,43 +9,25 @@ interface DeleteConfirmationProps {
   onDeleted: () => void;
 }
 
-export function DeleteConfirmation({
-  messageId,
-  onCancel,
-  onDeleted,
-}: DeleteConfirmationProps) {
-  const deleteMessage = useDeleteMessage();
-
-  function handleDelete() {
-    deleteMessage.mutate(messageId, {
-      onSuccess: () => onDeleted(),
-    });
-  }
-
+export function DeleteConfirmation({ messageId, onCancel, onDeleted }: DeleteConfirmationProps) {
+  const remove = useDeleteMessage();
   return (
     <Modal
       open
       onClose={onCancel}
-      title="Delete Message"
+      title="Delete message"
       size="sm"
       footer={
         <>
-          <button className="btn btn-ghost" onClick={onCancel}>
-            Cancel
-          </button>
-          <button
-            className="btn btn-danger"
-            onClick={handleDelete}
-            disabled={deleteMessage.isPending}
-          >
-            {deleteMessage.isPending ? "Deleting..." : "Delete"}
-          </button>
+          <Button variant="ghost" onClick={onCancel}>Cancel</Button>
+          <Button variant="danger" disabled={remove.isPending} onClick={() => remove.mutate(messageId, { onSuccess: onDeleted })}>
+            {remove.isPending ? "Deleting" : "Delete"}
+          </Button>
         </>
       }
     >
-      <p style={{ color: "var(--text-secondary)", fontSize: "var(--text-sm)" }}>
-        This message will be removed from the conversation. This action cannot be undone.
-      </p>
+      <p>The text is removed for everyone. Replies stay, under a note that the message was deleted.</p>
+      {remove.isError && <p role="alert" className="form-error">{apiErrorMessage(remove.error, "The message could not be deleted. Try again.")}</p>}
     </Modal>
   );
 }

@@ -1,160 +1,55 @@
-import { useState, useCallback } from "react";
-import type { AbbyFeedbackProps, FeedbackRating, FeedbackCategory } from "../../types/abby";
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import type { AbbyFeedbackProps, AbbyFeedbackRequest, FeedbackCategory } from "../../types/abby";
 
-const FEEDBACK_CATEGORIES: { value: FeedbackCategory; label: string }[] = [
-  { value: "inaccurate_recall", label: "Inaccurate recall" },
-  { value: "wrong_source", label: "Wrong source cited" },
-  { value: "missing_context", label: "Missing context" },
-  { value: "too_verbose", label: "Too verbose" },
+const CATEGORIES: { value: FeedbackCategory; label: string }[] = [
+  { value: "inaccurate_recall", label: "Got the facts wrong" },
+  { value: "wrong_source", label: "Cited the wrong source" },
+  { value: "missing_context", label: "Missed context" },
   { value: "hallucination", label: "Made something up" },
+  { value: "too_verbose", label: "Too long" },
   { value: "other", label: "Other" },
 ];
 
-export default function AbbyFeedback({
-  messageId,
-  existingFeedback,
-  onSubmit,
-}: AbbyFeedbackProps) {
-  const [rating, setRating] = useState<FeedbackRating | null>(
-    existingFeedback?.rating ?? null
-  );
-  const [selectedCategories, setSelectedCategories] = useState<FeedbackCategory[]>(
-    existingFeedback?.categories ?? []
-  );
-  const [comment, setComment] = useState(existingFeedback?.comment ?? "");
-  const [showNegativeForm, setShowNegativeForm] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(!!existingFeedback);
-  const [error, setError] = useState<string | null>(null);
+export default function AbbyFeedback({ messageId, onSubmit }: AbbyFeedbackProps) {
+  const [state, setState] = useState<"idle" | "explaining" | "saving" | "saved">("idle");
+  const [failed, setFailed] = useState(false);
+  const [categories, setCategories] = useState<FeedbackCategory[]>([]);
+  const [comment, setComment] = useState("");
 
-  const handlePositive = useCallback(async () => {
-    setSubmitting(true);
-    setError(null);
-    setShowNegativeForm(false);
+  async function submit(feedback: Omit<AbbyFeedbackRequest, "message_id">, fallback: "idle" | "explaining") {
+    setState("saving");
+    setFailed(false);
     try {
-      await onSubmit({ message_id: messageId, rating: "helpful" });
-      setRating("helpful");
-      setSubmitted(true);
+      await onSubmit({ message_id: messageId, ...feedback });
+      setState("saved");
     } catch {
-      setError("Failed to save feedback. Please try again.");
-    } finally {
-      setSubmitting(false);
+      setFailed(true);
+      setState(fallback);
     }
-  }, [messageId, onSubmit]);
+  }
 
-  const handleNegative = useCallback(() => {
-    setError(null);
-    setRating("not_helpful");
-    setShowNegativeForm(true);
-  }, []);
-
-  const toggleCategory = useCallback((cat: FeedbackCategory) => {
-    setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    );
-  }, []);
-
-  const handleNegativeSubmit = useCallback(async () => {
-    setSubmitting(true);
-    setError(null);
-    try {
-      await onSubmit({
-        message_id: messageId,
-        rating: "not_helpful",
-        categories: selectedCategories.length ? selectedCategories : undefined,
-        comment: comment.trim() || undefined,
-      });
-      setSubmitted(true);
-      setShowNegativeForm(false);
-    } catch {
-      setError("Failed to save feedback. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  }, [messageId, selectedCategories, comment, onSubmit]);
+  if (state === "saved") return <p role="status" className="section-note">Thank you for your feedback.</p>;
 
   return (
-    <div className="mt-2.5 pt-2.5 border-t border-border">
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] border transition-all duration-150 cursor-pointer disabled:opacity-50 ${
-            rating === "helpful"
-              ? "bg-emerald-500/15 text-emerald-400 border-transparent"
-              : "bg-transparent text-muted-foreground border-border hover:bg-muted"
-          }`}
-          onClick={() => void handlePositive()}
-          disabled={submitting || (submitted && rating === "helpful")}
-        >
-          Helpful
-        </button>
-
-        <button
-          type="button"
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] border transition-all duration-150 cursor-pointer disabled:opacity-50 ${
-            rating === "not_helpful"
-              ? "bg-red-500/15 text-red-400 border-transparent"
-              : "bg-transparent text-muted-foreground border-border hover:bg-muted"
-          }`}
-          onClick={handleNegative}
-          disabled={submitting || submitted}
-        >
-          Not helpful
-        </button>
-
-        {submitted && (
-          <span className="text-[11px] text-muted-foreground ml-auto">
-            Thank you for your feedback
-          </span>
-        )}
+    <div>
+      <div className="toolbar" style={{ gap: 4 }}>
+        <Button size="sm" variant="ghost" disabled={state === "saving"} onClick={() => void submit({ rating: "helpful" }, "idle")}>Helpful</Button>
+        <Button size="sm" variant="ghost" disabled={state === "saving"} aria-expanded={state === "explaining"} onClick={() => setState("explaining")}>Not helpful</Button>
       </div>
-
-      {error && (
-        <p role="alert" className="mt-1.5 text-xs text-[var(--critical-light)]">
-          {error}
-        </p>
-      )}
-
-      {showNegativeForm && !submitted && (
-        <div className="mt-2.5 p-3 bg-muted/50 rounded-lg">
-          <p className="text-[11px] text-muted-foreground mb-2">
-            What could be improved?
-          </p>
-
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {FEEDBACK_CATEGORIES.map(({ value, label }) => (
-              <button
-                type="button"
-                key={value}
-                className={`px-2 py-0.5 rounded text-[10px] border transition-all duration-150 cursor-pointer ${
-                  selectedCategories.includes(value)
-                    ? "bg-red-500/15 text-red-400 border-transparent"
-                    : "bg-card text-muted-foreground border-border"
-                }`}
-                onClick={() => toggleCategory(value)}
-              >
-                {label}
-              </button>
+      {failed && <p role="alert" className="form-error">Failed to save feedback. Please try again.</p>}
+      {state === "explaining" && (
+        <div className="panel panel-inset" style={{ padding: 12, marginTop: 6 }}>
+          <p className="form-label">What went wrong?</p>
+          <div className="ai-suggestions">
+            {CATEGORIES.map(({ value, label }) => (
+              <button key={value} type="button" className="filter-chip" aria-pressed={categories.includes(value)} onClick={() => setCategories(categories.includes(value) ? categories.filter((item) => item !== value) : [...categories, value])}>{label}</button>
             ))}
           </div>
-
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-              placeholder="Optional: add a note..."
-              className="flex-1 h-8 px-2.5 text-[11px] bg-card border border-border rounded text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40"
-              onKeyDown={(e) => e.key === "Enter" && void handleNegativeSubmit()}
-            />
-            <button
-              type="button"
-              disabled={submitting}
-              className="h-8 px-3 text-[11px] font-medium bg-foreground text-background rounded hover:bg-foreground/80 transition-colors duration-150 cursor-pointer disabled:opacity-50"
-              onClick={() => void handleNegativeSubmit()}
-            >
-              {submitting ? "Saving..." : "Submit"}
-            </button>
+          <input className="form-input" style={{ margin: "10px 0" }} aria-label="Add a note" placeholder="Add a note (optional)" maxLength={2000} value={comment} onChange={(event) => setComment(event.target.value)} />
+          <div className="toolbar">
+            <Button size="sm" onClick={() => void submit({ rating: "not_helpful", categories: categories.length > 0 ? categories : undefined, comment: comment.trim() || undefined }, "explaining")}>Send feedback</Button>
+            <Button size="sm" variant="ghost" onClick={() => setState("idle")}>Cancel</Button>
           </div>
         </div>
       )}

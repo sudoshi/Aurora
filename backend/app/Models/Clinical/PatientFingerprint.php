@@ -46,8 +46,8 @@ class PatientFingerprint extends Model
 
     public static function supportsVersion(?string $version): bool
     {
-        return $version === 'structured-v2' || (! config('beta.synthetic')
-            && $version !== null && preg_match('/^(?:ollama|sapbert)-v2-[a-f0-9]{16}$/D', $version) === 1);
+        return $version === 'structured-v3' || (! config('beta.synthetic')
+            && $version !== null && preg_match('/^(?:ollama|sapbert)-v3-[a-f0-9]{16}$/D', $version) === 1);
     }
 
     public function getDimensionMaskAttribute(): array

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Helpers\ApiResponse;
+use App\Models\CaseTeamMember;
 use App\Models\ClinicalCase;
 use App\Models\Decision;
 use App\Models\DecisionVote;
@@ -10,11 +11,13 @@ use App\Models\FollowUp;
 use App\Models\Session;
 use App\Services\DecisionReviewService;
 use App\Services\Packs\CardiacHeartTeamPack;
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
 class DecisionController extends Controller
 {
@@ -25,7 +28,7 @@ class DecisionController extends Controller
      */
     public function dashboard(Request $request): JsonResponse
     {
-        $decisions = $this->decisionPage($request, Decision::with('clinicalCase:id,title')->visibleTo($request->user()));
+        $decisions = $this->decisionPage($request, Decision::with('clinicalCase:id,title')->visibleTo($request->user())->inOpenableCase());
 
         return ApiResponse::success($decisions, 'Decisions retrieved');
     }
@@ -108,6 +111,9 @@ class DecisionController extends Controller
         }
 
         $this->authorize('view', $clinicalCase);
+        if ($this->isObserver($request, $clinicalCase->id)) {
+            return ApiResponse::error('Observers cannot propose a decision', 403);
+        }
 
         if (config('beta.synthetic') && ($request->boolean('ai_generated') || $request->filled('draft_id')
             || $request->hasAny(['ai_model', 'ai_confidence', 'ai_rationale', 'ai_sources', 'ai_review']))) {
@@ -188,6 +194,10 @@ class DecisionController extends Controller
     {
         $this->authorizeCaseAccess($decision->case_id);
 
+        if ($this->isObserver($request, $decision->case_id)) {
+            return ApiResponse::error('Observers cannot edit a decision', 403);
+        }
+
         $validated = $request->validate([
             'recommendation' => 'sometimes|string',
             'rationale' => 'nullable|string',
@@ -196,10 +206,11 @@ class DecisionController extends Controller
             'urgency' => 'sometimes|string|in:routine,urgent,emergent',
         ]);
 
-        $decision->update($validated);
-        $decision->load('proposer:id,name');
+        return $this->whileOpen($decision, function (Decision $open) use ($validated) {
+            $open->update($validated);
 
-        return ApiResponse::success($decision, 'Decision updated');
+            return ApiResponse::success($open->load('proposer:id,name'), 'Decision updated');
+        });
     }
 
     /**
@@ -209,27 +220,23 @@ class DecisionController extends Controller
     {
         $this->authorizeCaseAccess($decision->case_id);
 
+        if ($this->isObserver($request, $decision->case_id)) {
+            return ApiResponse::error('Observers cannot vote on a decision', 403);
+        }
+
         $validated = $request->validate([
             'vote' => 'required|string|in:agree,disagree,abstain',
             'comment' => 'nullable|string',
         ]);
 
-        $userId = $request->user()->id;
+        return $this->whileOpen($decision, function (Decision $open) use ($request, $validated) {
+            $vote = DecisionVote::updateOrCreate(
+                ['decision_id' => $open->id, 'user_id' => $request->user()->id],
+                ['vote' => $validated['vote'], 'comment' => $validated['comment'] ?? null],
+            );
 
-        $vote = DecisionVote::updateOrCreate(
-            [
-                'decision_id' => $decision->id,
-                'user_id' => $userId,
-            ],
-            [
-                'vote' => $validated['vote'],
-                'comment' => $validated['comment'] ?? null,
-            ],
-        );
-
-        $vote->load('user:id,name');
-
-        return ApiResponse::success($vote, 'Vote recorded');
+            return ApiResponse::success($vote->load('user:id,name'), 'Vote recorded');
+        });
     }
 
     /**
@@ -239,19 +246,23 @@ class DecisionController extends Controller
     {
         $this->authorizeCaseAccess($decision->case_id);
 
+        if ($this->isObserver($request, $decision->case_id)) {
+            return ApiResponse::error('Observers cannot finalize a decision', 403);
+        }
+
         $validated = $request->validate([
             'status' => 'required|string|in:approved,rejected,deferred',
         ]);
 
-        $decision->update([
-            'status' => $validated['status'],
-            'finalized_at' => now(),
-            'finalized_by' => $request->user()->id,
-        ]);
+        return $this->whileOpen($decision, function (Decision $open) use ($request, $validated) {
+            $open->update([
+                'status' => $validated['status'],
+                'finalized_at' => now(),
+                'finalized_by' => $request->user()->id,
+            ]);
 
-        $decision->load('finalizer:id,name', 'votes.user:id,name');
-
-        return ApiResponse::success($decision, 'Decision finalized');
+            return ApiResponse::success($open->load('finalizer:id,name', 'votes.user:id,name'), 'Decision finalized');
+        });
     }
 
     /**
@@ -301,6 +312,32 @@ class DecisionController extends Controller
         $followUp->load('assignee:id,name');
 
         return ApiResponse::success($followUp, 'Follow-up updated');
+    }
+
+    /**
+     * An approved or rejected decision is the record of what the board decided, so
+     * its text, votes and outcome stay fixed. A deferred decision can come back.
+     * The row lock keeps two people from finalizing, or voting, at the same moment.
+     *
+     * @param  Closure(Decision): JsonResponse  $change
+     */
+    private function whileOpen(Decision $decision, Closure $change): JsonResponse
+    {
+        return DB::transaction(function () use ($decision, $change) {
+            $open = Decision::lockForUpdate()->findOrFail($decision->id);
+
+            return in_array($open->status, ['approved', 'rejected'], true)
+                ? ApiResponse::error('This decision is final. Propose a new decision to change it.', 409)
+                : $change($open);
+        });
+    }
+
+    /** An observer follows the case without taking part in its decisions. */
+    private function isObserver(Request $request, int $caseId): bool
+    {
+        return ! $request->user()->hasRole(['admin', 'super-admin'])
+            && CaseTeamMember::where('case_id', $caseId)
+                ->where('user_id', $request->user()->id)->where('role', 'observer')->exists();
     }
 
     /**

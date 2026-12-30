@@ -118,12 +118,21 @@ export const addTeamMember = (
 export const removeTeamMember = (caseId: number, userId: number) =>
   apiClient.delete(`/cases/${caseId}/team/${userId}`);
 
+export const restoreCase = (id: number) =>
+  apiClient.post(`/cases/${id}/restore`).then((r) => unwrap<ClinicalCase>(r));
+
 // ── Discussions ──────────────────────────────────────────────────────────────
 
 export const getDiscussions = (caseId: number) =>
   apiClient
     .get(`/cases/${caseId}/discussions`)
     .then((r) => unwrap<CaseDiscussion[]>(r));
+
+export const attachToDiscussion = (discussionId: number, file: File) => {
+  const form = new FormData();
+  form.append("file", file);
+  return apiClient.post(`/discussions/${discussionId}/attachments`, form, { headers: { "Content-Type": "multipart/form-data" } });
+};
 
 export const createDiscussion = (
   caseId: number,
@@ -174,6 +183,24 @@ export const uploadDocument = (
     })
     .then((r) => unwrap<CaseDocument>(r));
 };
+
+/** Fetches the file with the session token, then hands it to the browser to save. */
+interface StoredFile { id: number; filename: string }
+
+const saveFile = (data: Blob, filename: string): void => {
+  const url = URL.createObjectURL(data);
+  const anchor = window.document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+export const downloadDocument = (file: StoredFile): Promise<void> =>
+  apiClient.get<Blob>(`/documents/${file.id}/download`, { responseType: "blob" }).then((r) => saveFile(r.data, file.filename));
+
+export const downloadDiscussionAttachment = (file: StoredFile): Promise<void> =>
+  apiClient.get<Blob>(`/discussion-attachments/${file.id}/download`, { responseType: "blob" }).then((r) => saveFile(r.data, file.filename));
 
 export const deleteDocument = (documentId: number) =>
   apiClient.delete(`/documents/${documentId}`);

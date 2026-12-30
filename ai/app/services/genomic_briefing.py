@@ -10,6 +10,7 @@ from app.models.decision_support import (
     GenomicBriefingResponse,
 )
 from app.services.llm_utils import call_ollama_json
+from app.services.variant_labels import DISEASE_CAUSING_LABELS
 
 logger = logging.getLogger(__name__)
 
@@ -24,16 +25,13 @@ SYSTEM_PROMPT = (
 async def generate_briefing(request: GenomicBriefingRequest) -> GenomicBriefingResponse:
     """Generate a narrative genomic briefing from structured data."""
     actionable = [
-        v
-        for v in request.variants
-        if v.classification
-        in ("pathogenic", "likely_pathogenic", "pathogenic/likely_pathogenic")
+        v for v in request.variants if v.classification in DISEASE_CAUSING_LABELS
     ]
 
     if not actionable:
         return GenomicBriefingResponse(
             briefing=(
-                "No pathogenic or likely pathogenic labels were supplied. "
+                "No pathogenic or oncogenic labels were supplied. "
                 "Unclassified and unreported records cannot be interpreted as negative results."
             ),
             generated_at=datetime.now(timezone.utc).isoformat(),

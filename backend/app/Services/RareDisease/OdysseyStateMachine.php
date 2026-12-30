@@ -16,7 +16,7 @@ class OdysseyStateMachine
         'prioritization' => ['mdt_review'],
         'mdt_review' => ['matchmaking', 'diagnosed', 'reanalysis', 'testing'],
         'matchmaking' => ['mdt_review', 'diagnosed', 'reanalysis'],
-        'reanalysis' => ['mdt_review', 'diagnosed'],
+        'reanalysis' => ['mdt_review', 'diagnosed', 'closed'],
         'diagnosed' => ['closed', 'reanalysis'],
         'closed' => [],
     ];
@@ -32,11 +32,13 @@ class OdysseyStateMachine
         return self::TRANSITIONS[$from] ?? [];
     }
 
-    public function progressStatusFor(string $to): string
+    public function progressStatusFor(string $to, ?string $current = null): string
     {
         return match ($to) {
             'diagnosed' => 'solved',
             'reanalysis' => 'unsolved',
+            // Closing ends the work; it does not undo a diagnosis.
+            'closed' => $current === 'solved' ? 'solved' : 'unsolved',
             default => 'in_progress',
         };
     }

@@ -1,0 +1,596 @@
+{
+  "CX-RD-001": {
+    "title": "Febrile serositis and a single swollen ankle",
+    "reason": "A child with several hospital assessments for brief attacks, with normal growth and no symptoms between spells.",
+    "onset": "HP:0011463",
+    "steps": {
+      "referral": [
+        "2026-05-29 10:00:00",
+        "Intermittent abdominal pain with fever and one documented episode of ankle inflammation."
+      ],
+      "phenotyping": [
+        "2026-09-04 10:00:00",
+        "Another well-demarcated attack recorded by the school and the assessing pediatrician."
+      ],
+      "testing": [
+        "2026-09-28 10:00:00",
+        "Assent and parental permission documented for a periodic fever panel."
+      ],
+      "prioritization": [
+        "2026-11-17 10:00:00",
+        "Review of homozygous MEFV p.Met694Val with recurrence pattern and laboratory evidence."
+      ],
+      "mdt_review": [
+        "2026-12-16 10:00:00",
+        "Compare attack markers with the asymptomatic measurements and family diary."
+      ],
+      "diagnosed": [
+        "2026-12-28 12:14:00",
+        "Familial Mediterranean fever confirmed in conference. Continue renal surveillance with pediatrics."
+      ]
+    },
+    "features": {
+      "HP:0001954": [
+        false,
+        "Temperature exceeded 39 degrees during three documented episodes.",
+        "HP:0011463",
+        "HP:0012828"
+      ],
+      "HP:0002027": [
+        false,
+        "Generalized tenderness resolved rapidly during February observation.",
+        "HP:0011463",
+        "HP:0012828"
+      ],
+      "HP:0002829": [
+        false,
+        "Right ankle pain and a small effusion during the May attack.",
+        "HP:0011463",
+        "HP:0012826"
+      ],
+      "HP:0000093": [
+        true,
+        "Repeated urine protein to creatinine ratios below 200 mg/g."
+      ]
+    }
+  },
+  "CX-RD-002": {
+    "title": "Unexplained hypertrophy and low enzyme activity",
+    "reason": "Persistent left ventricular thickening disproportionate to recorded pressure, with maternal cardiac history.",
+    "onset": "HP:0003596",
+    "steps": {
+      "referral": [
+        "2026-07-23 10:00:00",
+        "Disproportionate wall thickening despite well-controlled pressure."
+      ],
+      "phenotyping": [
+        "2026-09-09 10:00:00",
+        "Septal native T1 is low, with inferolateral midwall enhancement."
+      ],
+      "testing": [
+        "2026-10-15 10:00:00",
+        "Low leukocyte enzyme activity prompts independent confirmation and sequencing."
+      ],
+      "prioritization": [
+        "2026-12-08 10:00:00",
+        "Hemizygous GLA p.Asn215Ser identified with concordant repeat enzyme activity."
+      ],
+      "mdt_review": [
+        "2026-12-16 10:00:00",
+        "Review cardiac predominance and absence of significant albuminuria."
+      ],
+      "diagnosed": [
+        "2026-12-28 12:29:00",
+        "Team confirms the later cardiac presentation of Fabry disease and requests combined follow-up."
+      ]
+    },
+    "features": {
+      "HP:0001712": [
+        false,
+        "Septum 16 mm by echocardiography and cardiac MRI.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0001962": [
+        false,
+        "An event marker captured isolated ventricular ectopy during typical symptoms.",
+        "HP:0003596",
+        "HP:0012825"
+      ],
+      "HP:0002875": [
+        false,
+        "Needs to stop partway up the hill to his workshop.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0000093": [
+        true,
+        "Serial urine albumin to creatinine ratios 12 to 16 mg/g with no reported proteinuria."
+      ]
+    }
+  },
+  "CX-RD-003": {
+    "title": "Progressive imbalance after years of night blindness",
+    "reason": "Retinal dysfunction predating a cerebellar syndrome, with incomplete paternal history and inconclusive prior testing.",
+    "onset": "HP:0011462",
+    "steps": {
+      "referral": [
+        "2026-01-12 10:00:00",
+        "Movement disorders service asks for retinal and neurogenetic evaluation."
+      ],
+      "phenotyping": [
+        "2026-03-19 10:00:00",
+        "Constricted visual fields and bilateral pigment changes recorded with cerebellar findings."
+      ],
+      "testing": [
+        "2026-04-24 10:00:00",
+        "A combined short-read panel was submitted after counseling."
+      ],
+      "prioritization": [
+        "2026-08-18 10:00:00",
+        "No diagnostic allele reported in the covered regions."
+      ],
+      "mdt_review": [
+        "2026-12-10 10:00:00",
+        "Review combined presentation with new electrophysiology and the methods summary."
+      ],
+      "reanalysis": [
+        "2026-12-29 14:16:00",
+        "Retain for reanalysis pending confirmation of repeat coverage and the patient's testing preferences."
+      ]
+    },
+    "features": {
+      "HP:0001251": [
+        false,
+        "Progressive broad-based gait, dysmetria and difficulty turning.",
+        "HP:0011462",
+        "HP:0012826"
+      ],
+      "HP:0001260": [
+        false,
+        "Slurred speech and irregular articulation since autumn 2025.",
+        "HP:0011462",
+        "HP:0012825"
+      ],
+      "HP:0000639": [
+        false,
+        "Horizontal gaze-evoked nystagmus on serial examinations.",
+        "HP:0011462",
+        "HP:0012825"
+      ],
+      "HP:0000556": [
+        false,
+        "Bilateral field loss, pigment changes and rod-predominant electrophysiologic dysfunction.",
+        "HP:0011462",
+        "HP:0012828"
+      ],
+      "HP:0001250": [
+        true,
+        "No lifetime seizure by patient and family history."
+      ],
+      "HP:0000365": [
+        true,
+        "No perceived hearing loss reported during the genetics interview."
+      ]
+    }
+  },
+  "DEMO-RD-001": {
+    "title": "A common cause for neuropathy and progressive wall thickening",
+    "reason": "Bilateral hand decompression was followed by progressive sensory loss in the feet, a fall in standing pressure and refractory congestion. The father had unexplained cardiac thickening.",
+    "steps": {
+      "referral": [
+        "2019-06-15 15:30:00",
+        "Neurology requests assessment for a systemic cause of the axonal pattern and impaired filling."
+      ],
+      "phenotyping": [
+        "2020-06-14 15:30:00",
+        "Hospitalization for fluid retention brings the restrictive physiology into focus."
+      ],
+      "testing": [
+        "2020-12-15 15:30:00",
+        "The magnetic resonance pattern favors infiltration. Arrange assessment for amyloid and its type."
+      ],
+      "prioritization": [
+        "2021-09-15 15:30:00",
+        "A positive pyrophosphate study and TTR p.Val142Ile lead the differential. Complete exclusion of a plasma cell disorder."
+      ],
+      "mdt_review": [
+        "2022-03-20 15:30:00",
+        "No monoclonal band detected. Review myocardial typing before assigning the cardiac phenotype."
+      ],
+      "diagnosed": [
+        "2022-06-20 15:30:00",
+        "Cardiac deposits typed as transthyretin with a concordant germline finding. Establish cardiac and peripheral nerve follow-up."
+      ]
+    },
+    "features": {
+      "HP:0001712": [
+        false,
+        "Septum increased from 12 to 14 mm over the two years preceding hospitalization.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0001723": [
+        false,
+        "The second echo showed biatrial enlargement and restrictive inflow with preserved contraction.",
+        "HP:0003596",
+        "HP:0012828"
+      ],
+      "HP:0001271": [
+        false,
+        "Lower limb recordings demonstrate a distal axonal process beyond the prior wrist entrapments.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0001278": [
+        false,
+        "Positional symptoms accompanied autonomic dysfunction and constrained the diuretic plan.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0001698": [
+        true,
+        "No important pericardial fluid on the initial echo to account for the raised filling pressures."
+      ]
+    }
+  },
+  "DEMO-RD-002": {
+    "title": "Multifocal ventricular masses in a newborn",
+    "reason": "The fetal examination raised concern for a syndromic process. Cardiology requested review immediately after delivery because of multiple echogenic cardiac masses.",
+    "steps": {
+      "referral": [
+        "2012-01-08 15:30:00",
+        "The nursery team confirmed the previously reported masses on a limited examination."
+      ],
+      "phenotyping": [
+        "2012-01-10 15:30:00",
+        "Nonobstructive tumors in both ventricles and cortical abnormalities prompt urgent genetics review."
+      ],
+      "testing": [
+        "2012-01-12 15:30:00",
+        "Arrange constitutional testing after parental counseling and assessment of both parents."
+      ],
+      "prioritization": [
+        "2012-03-12 15:30:00",
+        "A heterozygous TSC2 result is being reconciled with the infant’s imaging and parental samples."
+      ],
+      "mdt_review": [
+        "2012-03-15 09:10:00",
+        "Genetics and neurology agree that the cardiac and cortical findings support a clinical diagnosis."
+      ],
+      "diagnosed": [
+        "2012-03-15 16:00:00",
+        "Tuberous sclerosis complex with apparent de novo TSC2 p.Pro1675Leu. Counseled parents on seizure recognition and mosaicism."
+      ]
+    },
+    "features": {
+      "HP:0009729": [
+        false,
+        "Fetal suspicion confirmed on the newborn examination and on complete postnatal imaging with a 12 mm dominant mass.",
+        "HP:0030674",
+        "HP:0012825"
+      ],
+      "HP:0009717": [
+        false,
+        "At least twelve cortical lesions on the neonatal brain study, predominantly frontal and temporal.",
+        "HP:0003623",
+        "HP:0012826"
+      ],
+      "HP:0000238": [
+        true,
+        "No ventricular enlargement or transependymal flow on the day-two scan despite the nodule near the left foramen of Monro."
+      ],
+      "HP:0004756": [
+        true,
+        "Neonatal monitoring showed no sustained tachycardia with the ventricular lesions."
+      ]
+    }
+  },
+  "DEMO-RD-003": {
+    "title": "Is there an inherited contributor to the renal microangiopathy?",
+    "reason": "A kidney biopsy demonstrated small-vessel thrombosis in a woman with persistent antiphospholipid antibodies. Genetics was asked specifically about a second, familial complement disorder.",
+    "steps": {
+      "referral": [
+        "2025-04-14 15:30:00",
+        "Glomerular and vascular injury without immune deposits prompted review of the complement pathway."
+      ],
+      "phenotyping": [
+        "2025-04-25 15:30:00",
+        "Two pregnancy losses, venous thrombosis and persistent antibodies already favor a secondary microangiopathy."
+      ],
+      "testing": [
+        "2025-06-03 15:30:00",
+        "Send a complement panel after reviewing limits of interpretation and negative family history."
+      ],
+      "prioritization": [
+        "2025-10-15 15:30:00",
+        "CFH p.Gln950His has discordant assertions. Retain the uncertain finding for interval review."
+      ],
+      "mdt_review": [
+        "2026-04-14 15:30:00",
+        "Reassess during recovery from multiorgan thrombosis with red cell fragments and transient dialysis dependence."
+      ],
+      "reanalysis": [
+        "2026-08-15 15:30:00",
+        "Patent main renal vessels with residual scars. No convincing evidence for a second inherited process after rereview."
+      ],
+      "closed": [
+        "2026-12-09 15:30:00",
+        "Close the secondary genetic question unsolved. Catastrophic antiphospholipid syndrome remains the clinical diagnosis. Reopen for an unexplained recurrence."
+      ]
+    },
+    "features": {
+      "HP:0033505": [
+        false,
+        "Reticular skin changes with small-vessel injury on the prior skin biopsy.",
+        "HP:0011462",
+        "HP:0012825"
+      ],
+      "HP:0002204": [
+        false,
+        "Bilateral arterial filling defects with right ventricular dysfunction and severe gas exchange failure in April.",
+        "HP:0011462",
+        "HP:0012828"
+      ],
+      "HP:0001873": [
+        false,
+        "Platelet count fell to 42 thousand per microliter during the crisis.",
+        "HP:0011462",
+        "HP:0012828"
+      ],
+      "HP:0001919": [
+        false,
+        "Rapid renal deterioration required temporary hemodialysis during multiorgan thrombosis.",
+        "HP:0011462",
+        "HP:0012828"
+      ],
+      "HP:0025722": [
+        true,
+        "No acute infarction on diffusion imaging during the earlier transient focal neurologic deficit."
+      ]
+    }
+  },
+  "DEMO-UD-001": {
+    "title": "Bilateral leg pain followed by pituitary and retroperitoneal disease",
+    "reason": "Symmetric long-bone abnormalities, foamy cells and a poor response to antibiotics raised a question about an inflammatory infiltrate outside the skeleton.",
+    "steps": {
+      "referral": [
+        "2023-11-25 15:30:00",
+        "Persistent pain after two courses of antibiotics with no suppuration on the original femoral cores."
+      ],
+      "phenotyping": [
+        "2024-02-15 15:30:00",
+        "New central diabetes insipidus changes the interpretation of the bone findings."
+      ],
+      "testing": [
+        "2024-08-15 15:30:00",
+        "Perinephric tissue now surrounds both kidneys. Obtain prior slides for histiocytic markers and plan molecular testing on available material."
+      ],
+      "prioritization": [
+        "2025-04-20 15:30:00",
+        "Review of the original tissue supports a histiocytic neoplasm. Obtain tissue confirmation of plasma BRAF p.Val600Glu."
+      ],
+      "mdt_review": [
+        "2025-04-25 15:00:00",
+        "Integrate the right atrial, pituitary, perinephric and symmetric bone findings with the confirmed tissue result."
+      ],
+      "diagnosed": [
+        "2025-04-25 16:20:00",
+        "Agreement on Erdheim-Chester disease with multiorgan involvement. Refer for targeted therapy with close cardiac oversight."
+      ]
+    },
+    "features": {
+      "HP:0002653": [
+        false,
+        "Both weight-bearing legs hurt despite two empiric courses for a proposed bone infection.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0000863": [
+        false,
+        "Abnormal concentration testing led to pituitary imaging and desmopressin.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0005200": [
+        false,
+        "Retroperitoneal tissue surrounded both ureters and prompted bilateral drainage.",
+        "HP:0003596",
+        "HP:0012828"
+      ],
+      "HP:0000126": [
+        false,
+        "Dilation of both collecting systems was evident before stenting.",
+        "HP:0003596",
+        "HP:0012826"
+      ],
+      "HP:0001698": [
+        false,
+        "The initial 18 mm effusion enlarged and required percutaneous drainage.",
+        "HP:0003596",
+        "HP:0012828"
+      ],
+      "HP:0033415": [
+        true,
+        "No diastolic chamber collapse or excessive respiratory inflow variation on the first echo."
+      ]
+    }
+  },
+  "DEMO-UD-002": {
+    "title": "Inflammatory relapses with vacuolated marrow precursors",
+    "reason": "Several specialty labels had accumulated since the onset of fever and macrocytosis. An acquired blood disorder might account for the cartilage, skin, marrow and lung findings.",
+    "steps": {
+      "referral": [
+        "2024-04-15 15:30:00",
+        "Auricular inflammation follows a neutrophilic skin biopsy and unexplained macrocytosis."
+      ],
+      "phenotyping": [
+        "2025-06-15 15:30:00",
+        "Add ocular inflammation, popliteal thrombosis and neutrophilic lung disease to the marrow findings."
+      ],
+      "testing": [
+        "2026-05-15 15:30:00",
+        "Re-examination of vacuoles in myeloid and erythroid precursors prompts testing for a somatic UBA1 change."
+      ],
+      "prioritization": [
+        "2026-06-01 09:30:00",
+        "The blood report identifies p.Met41Thr in 62 percent of reads. Review for a separate myeloid process."
+      ],
+      "mdt_review": [
+        "2026-06-01 12:30:00",
+        "The provisional marrow diagnosis lacks independent support. The adult-onset inflammatory phenotype fits the acquired variant."
+      ],
+      "diagnosed": [
+        "2026-06-01 16:15:00",
+        "VEXAS syndrome established. Monitor counts and clinical response over time without inferring a familial disorder."
+      ]
+    },
+    "features": {
+      "HP:0001972": [
+        false,
+        "Persistent macrocytosis and anemia preceded the recognition of marrow vacuoles.",
+        "HP:0003584",
+        "HP:0012826"
+      ],
+      "HP:0200047": [
+        false,
+        "Relapsing tenderness and swelling involved the cartilaginous portions of the ears.",
+        "HP:0003584",
+        "HP:0012826"
+      ],
+      "HP:0012122": [
+        false,
+        "Ophthalmology documented anterior chamber inflammation during a flare with photophobia.",
+        "HP:0003584",
+        "HP:0012826"
+      ],
+      "HP:0001954": [
+        false,
+        "Febrile episodes accompanied the painful skin nodules and responded to glucocorticoids.",
+        "HP:0003584",
+        "HP:0012826"
+      ],
+      "HP:0002204": [
+        true,
+        "Chest angiography at the time of the popliteal thrombosis showed no embolus through the segmental arteries."
+      ]
+    }
+  },
+  "DEMO-UD-003": {
+    "title": "Thrush, hair loss and sequential endocrine failure",
+    "reason": "A childhood history of recurrent candidiasis, nail changes and alopecia was followed by a seizure during profound hypocalcemia. Later liver inflammation broadened the phenotype.",
+    "steps": {
+      "referral": [
+        "2024-03-18 15:30:00",
+        "Review recurrent fungal disease and the new parathyroid failure together."
+      ],
+      "phenotyping": [
+        "2025-08-15 15:30:00",
+        "Dental abnormalities, knee inflammation and interface hepatitis are now documented."
+      ],
+      "testing": [
+        "2026-06-13 15:30:00",
+        "Following primary adrenal failure the family agrees to molecular testing and paired parental studies."
+      ],
+      "prioritization": [
+        "2026-09-15 09:15:00",
+        "Two truncating AIRE alleles segregate with different parents. Review antibody results alongside the laboratory findings."
+      ],
+      "mdt_review": [
+        "2026-09-15 12:00:00",
+        "The clinical triad and elevated interferon-directed antibodies fit the molecular findings."
+      ],
+      "diagnosed": [
+        "2026-09-15 16:10:00",
+        "Autoimmune polyendocrine syndrome type 1 confirmed. Arrange separate family counseling and a shared endocrine safety plan."
+      ]
+    },
+    "features": {
+      "HP:0002728": [
+        false,
+        "Mucosal candidiasis recurred despite reassuring initial immune testing.",
+        "HP:0011463",
+        "HP:0012826"
+      ],
+      "HP:0000829": [
+        false,
+        "Parathyroid failure presented with a provoked seizure during hypocalcemia.",
+        "HP:0011463",
+        "HP:0012828"
+      ],
+      "HP:0006297": [
+        false,
+        "Panoramic dental review showed deficient enamel of the permanent teeth.",
+        "HP:0011463",
+        "HP:0012825"
+      ],
+      "HP:0000846": [
+        false,
+        "Pigmentary changes and symptomatic adrenal failure required glucocorticoid and mineralocorticoid replacement.",
+        "HP:0011463",
+        "HP:0012828"
+      ],
+      "HP:0000121": [
+        true,
+        "No nephrocalcinosis seen on subsequent December screening during calcium replacement."
+      ]
+    },
+    "recorded": "2026-12-07 16:00:00"
+  },
+  "DEMO-PS-003": {
+    "title": "Persistent right-to-left passage despite treatment of both lower lobes",
+    "reason": "The established ENG and VHL findings explain different parts of this history. The outstanding diagnostic question is whether a residual pulmonary connection accounts for persistent shunting after bilateral treatment.",
+    "steps": {
+      "referral": [
+        "2026-06-09 15:30:00",
+        "Return to the vascular anomalies service after staged occlusion of two large pulmonary communications."
+      ],
+      "phenotyping": [
+        "2026-11-18 15:30:00",
+        "Reassemble the contrast echo, procedural maps, room air saturations and iron indices before reassessing anatomy."
+      ],
+      "testing": [
+        "2026-12-04 15:30:00",
+        "Repeat angiographic CT shows marked involution of both treated sacs."
+      ],
+      "prioritization": [
+        "2026-12-05 15:30:00",
+        "A separate left upper lobe feeder measures 2.4 mm. Caliber change alone does not establish true growth."
+      ],
+      "mdt_review": [
+        "2026-12-08 15:30:00",
+        "Await joint review of residual flow and procedural access. The inherited tumor service will continue parallel neurologic surveillance."
+      ]
+    },
+    "features": {
+      "HP:0006548": [
+        false,
+        "Bilateral lower lobe malformations treated in stages with a smaller left upper lobe connection still visible.",
+        "HP:0011462",
+        "HP:0012828"
+      ],
+      "HP:0012418": [
+        false,
+        "Prior room air saturation 89 percent with delayed left heart opacification. Resting saturation is now 95 percent.",
+        "HP:0011462",
+        "HP:0012826"
+      ],
+      "HP:0001901": [
+        false,
+        "Hematocrit reached 56 percent in the setting of hypoxemia and has fallen after shunt treatment.",
+        "HP:0011462",
+        "HP:0012826"
+      ],
+      "HP:0006880": [
+        false,
+        "A prior left tumor preceded the separate obstructing vermian lesion removed this February.",
+        "HP:0011462",
+        "HP:0012828"
+      ],
+      "HP:0002408": [
+        true,
+        "Intracranial MR angiography showed vessels to the tumor without a separate cerebral nidus."
+      ]
+    }
+  }
+}

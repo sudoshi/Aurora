@@ -1,217 +1,106 @@
-import { useState, type FormEvent } from "react";
-import { Reply, Send, MessageSquare } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useCaseDiscussions, useCreateDiscussion } from "../hooks/useCases";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Paperclip } from "lucide-react";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { apiErrorMessage } from "@/lib/api-error";
+import { formatDateTime } from "@/lib/dates";
+import { useAttachToDiscussion, useCaseDiscussions, useCreateDiscussion } from "../hooks/useCases";
 import type { CaseDiscussion } from "../types/case";
+import { DiscussionFiles } from "./DiscussionFiles";
 
-// ── Single message ───────────────────────────────────────────────────────────
+const ACCEPTED = "image/jpeg,image/png,image/gif,image/webp,.pdf,.csv,.json,.txt,.xlsx,.docx";
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
-function DiscussionMessage({
-  message,
-  caseId,
-  depth,
-}: {
-  message: CaseDiscussion;
-  caseId: number;
-  depth: number;
-}) {
-  const [replying, setReplying] = useState(false);
-  const [replyContent, setReplyContent] = useState("");
-  const createDiscussion = useCreateDiscussion();
-
-  const handleReply = (e: FormEvent) => {
-    e.preventDefault();
-    if (!replyContent.trim()) return;
-
-    createDiscussion.mutate(
-      { caseId, content: replyContent.trim(), parentId: message.id },
-      {
-        onSuccess: () => {
-          setReplyContent("");
-          setReplying(false);
-        },
-      },
-    );
+function Composer({ caseId, parentId, label, submit, onDone }: { caseId: number; parentId?: number; label: string; submit: string; onDone?: () => void }) {
+  const [content, setContent] = useState("");
+  const [files, setFiles] = useState<File[]>([]);
+  const [tooLarge, setTooLarge] = useState<string[]>([]);
+  /** Set when the comment was posted but a file was refused, so trying again sends only the file. */
+  const [postedId, setPostedId] = useState<number | null>(null);
+  const create = useCreateDiscussion();
+  const attach = useAttachToDiscussion(caseId);
+  const refused = attach.data ?? [];
+  const pending = create.isPending || attach.isPending;
+  const id = `composer-${parentId ?? "new"}`;
+  const send = (event: FormEvent) => {
+    event.preventDefault();
+    if (postedId !== null) sendFiles(postedId);
+    else if (content.trim()) create.mutate({ caseId, content: content.trim(), parentId }, { onSuccess: (posted) => { if (files.length > 0) sendFiles(posted.id); else finish(); } });
   };
-
-  const initials = message.user?.name
-    ? message.user.name
-        .split(" ")
-        .map((w) => w[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
-    : "??";
-
-  const formattedDate = new Date(message.created_at).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
+  function finish() {
+    setContent("");
+    setFiles([]);
+    setPostedId(null);
+    onDone?.();
+  }
+  function sendFiles(discussionId: number) {
+    setPostedId(discussionId);
+    attach.mutate({ discussionId, files }, { onSuccess: (left) => { if (left.length === 0) finish(); else setFiles(left.map(({ file }) => file)); } });
+  }
+  function choose(event: ChangeEvent<HTMLInputElement>) {
+    const chosen = [...(event.target.files ?? [])];
+    setFiles((current) => [...current, ...chosen.filter((file) => file.size <= MAX_FILE_BYTES)]);
+    setTooLarge(chosen.filter((file) => file.size > MAX_FILE_BYTES).map((file) => file.name));
+    event.target.value = "";
+  }
   return (
-    <div className={cn(depth > 0 && "ml-6 border-l border-[#1C1C48] pl-4")}>
-      <div className="rounded-lg border border-[#1C1C48] bg-[#16163A] p-3">
-        {/* Author row */}
-        <div className="mb-2 flex items-center gap-2">
-          {message.user?.avatar ? (
-            <img
-              src={message.user.avatar}
-              alt={message.user.name}
-              className="h-6 w-6 rounded-full"
-            />
-          ) : (
-            <div
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[9px] font-bold"
-              style={{ backgroundColor: "#2DD4BF15", color: "#2DD4BF" }}
-            >
-              {initials}
-            </div>
-          )}
-          <span className="text-xs font-medium text-[#B4BAC8]">
-            {message.user?.name ?? "Unknown"}
-          </span>
-          <span className="font-['IBM_Plex_Mono',monospace] text-[10px] text-[var(--text-muted)]">
-            {formattedDate}
-          </span>
-        </div>
-
-        {/* Content */}
-        <p className="text-sm text-[#B4BAC8] whitespace-pre-wrap">{message.content}</p>
-
-        {/* Reply toggle */}
-        {depth < 3 && (
-          <button
-            type="button"
-            onClick={() => setReplying(!replying)}
-            className="mt-2 inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)] transition-colors hover:text-[#2DD4BF]"
-          >
-            <Reply size={10} />
-            Reply
-          </button>
-        )}
-
-        {/* Inline reply form */}
-        {replying && (
-          <form onSubmit={handleReply} className="mt-2 flex gap-2">
-            <input
-              type="text"
-              value={replyContent}
-              onChange={(e) => setReplyContent(e.target.value)}
-              placeholder="Write a reply..."
-              className="flex-1 rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none"
-              autoFocus
-            />
-            <button
-              type="submit"
-              disabled={!replyContent.trim() || createDiscussion.isPending}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2DD4BF] text-[#0A0A18] transition-colors hover:bg-[#25B8A5] disabled:opacity-50"
-            >
-              <Send size={12} />
-            </button>
-          </form>
-        )}
-      </div>
-
-      {/* Nested replies */}
-      {message.replies && message.replies.length > 0 && (
-        <div className="mt-2 space-y-2">
-          {message.replies.map((reply) => (
-            <DiscussionMessage
-              key={reply.id}
-              message={reply}
-              caseId={caseId}
-              depth={depth + 1}
-            />
+    <form className="case-composer" onSubmit={send}>
+      <label className="form-label" htmlFor={id}>{label}</label>
+      <textarea id={id} className="form-input form-textarea" readOnly={postedId !== null} value={content} onChange={(e) => setContent(e.target.value)} />
+      {create.isError && <p className="form-error" role="alert">{apiErrorMessage(create.error, "Unable to post. Please try again.")}</p>}
+      {files.length > 0 && (
+        <ul className="chips" aria-label="Files to attach" style={{ marginTop: 8 }}>
+          {files.map((file, index) => (
+            <li key={`${file.name}-${index}`} className="meta-line"><Paperclip size={13} aria-hidden="true" />{file.name}
+              <button type="button" className="btn btn-ghost btn-sm" aria-label={`Remove ${file.name}`} disabled={pending} onClick={() => setFiles(files.filter((_, i) => i !== index))}>Remove</button></li>
           ))}
+        </ul>
+      )}
+      {tooLarge.length > 0 && <p className="form-error" role="alert">{tooLarge.join(", ")}: over the 10 MB limit.</p>}
+      {postedId !== null && refused.length > 0 && !attach.isPending && (
+        <div className="form-error" role="alert">
+          <p>Your comment is posted, but these files were not attached.</p>
+          {refused.map(({ file, error }, index) => <p key={`${file.name}-${index}`}>{file.name}: {apiErrorMessage(error, "try again.")}</p>)}
         </div>
       )}
-    </div>
+      <div className="case-composer-actions">
+        {postedId === null && (
+          <label className="btn btn-ghost btn-sm" style={{ marginRight: "auto" }}><Paperclip size={14} aria-hidden="true" />Attach files
+            <input type="file" className="sr-only" multiple accept={ACCEPTED} onChange={choose} />
+          </label>
+        )}
+        {postedId !== null && <button type="button" className="btn btn-ghost btn-sm" disabled={pending} onClick={finish}>Leave them out</button>}
+        {onDone && postedId === null && <button type="button" className="btn btn-ghost btn-sm" onClick={onDone}>Cancel</button>}
+        <button type="submit" className="btn btn-primary btn-sm" disabled={!content.trim() || pending || (postedId !== null && files.length === 0)}>{pending ? "Posting" : postedId !== null ? "Attach again" : submit}</button>
+      </div>
+    </form>
   );
 }
 
-// ── Main thread ──────────────────────────────────────────────────────────────
-
-interface CaseDiscussionThreadProps {
-  caseId: number;
+function Message({ message, caseId, isReply = false }: { message: CaseDiscussion; caseId: number; isReply?: boolean }) {
+  const [replying, setReplying] = useState(false);
+  const replies = message.replies ?? [];
+  return (
+    <li>
+      <div className="case-message-head"><strong>{message.user?.name ?? "Former member"}</strong><time dateTime={message.created_at}>{formatDateTime(message.created_at)}</time></div>
+      <p className="case-message-body">{message.content}</p>
+      <DiscussionFiles files={message.attachments} />
+      {!isReply && !replying && <button type="button" className="link section-note" onClick={() => setReplying(true)}>Reply</button>}
+      {replies.length > 0 && <ul className="case-thread">{replies.map((reply) => <Message key={reply.id} message={reply} caseId={caseId} isReply />)}</ul>}
+      {replying && <div style={{ marginTop: 12 }}><Composer caseId={caseId} parentId={message.id} label={`Reply to ${message.user?.name ?? "this message"}`} submit="Post reply" onDone={() => setReplying(false)} /></div>}
+    </li>
+  );
 }
 
-export function CaseDiscussionThread({ caseId }: CaseDiscussionThreadProps) {
-  const { data: discussions, isLoading } = useCaseDiscussions(caseId);
-  const createDiscussion = useCreateDiscussion();
-  const [newComment, setNewComment] = useState("");
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!newComment.trim()) return;
-
-    createDiscussion.mutate(
-      { caseId, content: newComment.trim() },
-      { onSuccess: () => setNewComment("") },
-    );
-  };
-
-  // Filter top-level messages (no parent)
-  const topLevel = (discussions ?? []).filter((d) => d.parent_id === null);
-
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <span className="text-sm text-[var(--text-muted)]">Loading discussion...</span>
-      </div>
-    );
-  }
-
+export function CaseDiscussionThread({ caseId }: { caseId: number }) {
+  const discussions = useCaseDiscussions(caseId);
+  const threads = (discussions.data ?? []).filter((d) => d.parent_id === null);
   return (
-    <div className="space-y-4">
-      {/* Messages */}
-      {topLevel.length > 0 ? (
-        <div className="space-y-3">
-          {topLevel.map((msg) => (
-            <DiscussionMessage key={msg.id} message={msg} caseId={caseId} depth={0} />
-          ))}
-        </div>
-      ) : (
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-12">
-          <MessageSquare size={24} className="mb-2 text-[var(--text-muted)]" />
-          <p className="text-sm text-[#7A8298]">No discussion yet</p>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
-            Start the conversation below.
-          </p>
-        </div>
-      )}
-
-      {/* New comment form */}
-      <form
-        onSubmit={handleSubmit}
-        className="rounded-lg border border-[#1C1C48] bg-[#16163A] p-4"
-      >
-        <label htmlFor="new-comment" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
-          Add Comment
-        </label>
-        <textarea
-          id="new-comment"
-          value={newComment}
-          onChange={(e) => setNewComment(e.target.value)}
-          placeholder="Share your thoughts or clinical input..."
-          rows={3}
-          className="form-input mb-3 resize-none"
-        />
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={!newComment.trim() || createDiscussion.isPending}
-            className={cn(
-              "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
-              "bg-[#2DD4BF] text-[#0A0A18] hover:bg-[#25B8A5] disabled:opacity-50",
-            )}
-          >
-            <Send size={14} />
-            {createDiscussion.isPending ? "Posting..." : "Post Comment"}
-          </button>
-        </div>
-      </form>
-    </div>
+    <section className="stack" aria-label="Discussion">
+      {discussions.isLoading && <div className="skeleton" style={{ height: 120 }} />}
+      {discussions.isError && <QueryErrorState message="Unable to load the discussion. Please try again." onRetry={() => discussions.refetch()} isRetrying={discussions.isFetching} />}
+      {discussions.data && threads.length === 0 && <p className="section-note">No one has commented yet. Start with what the board needs to know.</p>}
+      {threads.length > 0 && <ul className="case-thread">{threads.map((message) => <Message key={message.id} message={message} caseId={caseId} />)}</ul>}
+      <Composer caseId={caseId} label="Add to the discussion" submit="Post comment" />
+    </section>
   );
 }

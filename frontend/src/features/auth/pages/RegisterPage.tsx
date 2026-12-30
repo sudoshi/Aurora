@@ -41,19 +41,16 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout>
-      <div className="flex justify-center mb-6">
-        <img src="/image/aurora.svg" alt="Aurora" className="w-32 h-32" />
-      </div>
-      <h2>{syntheticBeta ? "Assigned Test Accounts Only" : "Create Account"}</h2>
-      <p className="auth-form-subtitle">
-        {syntheticBeta ? "Self-registration is disabled in this synthetic beta" : "Join Aurora"}
+      <h1 className="page-title">{syntheticBeta ? "Assigned test accounts only" : "Create account"}</h1>
+      <p className="page-subtitle auth-intro">
+        {syntheticBeta ? "Self-registration is disabled in this synthetic beta" : "A temporary password is sent to your email address."}
       </p>
 
       {syntheticBeta ? (
-        <div className="space-y-4">
+        <div>
           <div
             role="note"
-            className="rounded-lg border border-amber-500/35 bg-amber-500/10 p-3.5 text-sm text-amber-100 leading-relaxed"
+            className="notice notice-warning"
           >
             New account requests are disabled in this isolated synthetic beta.
             External email delivery is turned off&mdash;sign in with your assigned
@@ -65,19 +62,19 @@ export default function RegisterPage() {
         </div>
       ) : success ? (
         <>
-          <div className="auth-form-success">
+          <p role="status" className="notice notice-info">
             Check your email for a temporary password
-          </div>
+          </p>
           <p className="auth-footer">
             <Link to="/login">Back to Login</Link>
           </p>
         </>
       ) : (
         <form onSubmit={handleSubmit}>
-          {error && <div className="auth-form-error">{error}</div>}
+          {error && <p role="alert" className="notice notice-critical">{error}</p>}
 
-          <div className="auth-field">
-            <label htmlFor="name" className="auth-label">Full Name</label>
+          <div className="form-group">
+            <label htmlFor="name" className="form-label">Full Name</label>
             <input
               id="name"
               type="text"
@@ -85,13 +82,13 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
-              className="auth-input"
+              className="form-input"
               placeholder="Your full name"
             />
           </div>
 
-          <div className="auth-field">
-            <label htmlFor="reg-email" className="auth-label">Email</label>
+          <div className="form-group">
+            <label htmlFor="reg-email" className="form-label">Email</label>
             <input
               id="reg-email"
               type="email"
@@ -99,14 +96,14 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
-              className="auth-input"
+              className="form-input"
               placeholder="you@example.com"
             />
           </div>
 
-          <div className="auth-field">
-            <label htmlFor="phone" className="auth-label">
-              Phone <span className="auth-optional">(optional)</span>
+          <div className="form-group">
+            <label htmlFor="phone" className="form-label">
+              Phone <span className="section-note">(optional)</span>
             </label>
             <input
               id="phone"
@@ -114,12 +111,12 @@ export default function RegisterPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               autoComplete="tel"
-              className="auth-input"
+              className="form-input"
             />
           </div>
 
-          <button type="submit" disabled={loading} className="auth-submit">
-            {loading ? "Creating Account..." : "Create Account"}
+          <button type="submit" disabled={loading} className="btn btn-primary btn-lg auth-wide">
+            {loading ? "Creating account" : "Create account"}
           </button>
 
           <p className="auth-footer">

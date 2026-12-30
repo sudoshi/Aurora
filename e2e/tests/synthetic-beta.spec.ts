@@ -7,9 +7,9 @@ test.describe("Assigned-account synthetic beta", () => {
   test("a queued upload reaches review and preserves the skipped-row report", async ({ page }) => {
     const filename = "test-" + Date.now() + ".vcf";
     await page.goto("/genomics");
-    await page.getByRole("button", { name: "Upload Variants" }).click();
-    const dialog = page.getByRole("dialog", { name: "Upload Variant File" });
-    await expect(dialog.getByRole("combobox", { name: "Genome Build" })).toHaveValue("");
+    await page.getByRole("button", { name: "Upload variants" }).click();
+    const dialog = page.getByRole("dialog", { name: "Upload variants" });
+    await expect(dialog.getByRole("combobox", { name: "Genome build" })).toHaveValue("");
     await dialog.locator('input[type="file"]').setInputFiles({
       name: filename,
       mimeType: "text/plain",
@@ -43,7 +43,7 @@ test.describe("Assigned-account synthetic beta", () => {
   test("an offline AI response stays labelled and the conversation can be reopened", async ({ page }) => {
     const question = "Synthetic chat " + Date.now();
     await page.goto("/");
-    await expect(page.getByRole("button", {name:"AI Assistant", exact:true})).toBeVisible();
+    await expect(page.getByRole("button", {name:"Ask Abby", exact:true})).toBeVisible();
     await page.keyboard.press("Control+Shift+A");
     const panel = page.getByRole("dialog", {name:"Abby AI"});
     await expect(panel).toBeVisible();
@@ -53,13 +53,15 @@ test.describe("Assigned-account synthetic beta", () => {
     const response = await completed;
     expect(response.ok()).toBe(true);
     expect((await response.json()).ai_status).toBe("degraded");
-    await expect(panel.getByText("Degraded Advisory Response")).toBeVisible();
+    await expect(panel.getByText("Degraded advisory response")).toBeVisible();
     await page.reload();
-    await page.getByRole("button", {name:"AI Assistant", exact:true}).click();
+    await page.getByRole("button", {name:"Ask Abby", exact:true}).click();
     await panel.getByRole("button", {name:"Conversation history"}).click();
     await panel.getByRole("button", {name: new RegExp("^" + question)}).click();
-    await expect(panel.getByText(question, {exact: true})).toBeVisible();
-    await expect(panel.getByText("Degraded Advisory Response")).toBeVisible();
+    await expect(panel.getByLabel("Abby conversation messages").getByText(question, {exact: true})).toBeVisible();
+    await expect(panel.getByText("Degraded advisory response")).toBeVisible();
+    await expect(panel.getByRole("heading", {name:"Conversation history"})).toBeHidden();
+    await expect(panel.getByRole("textbox")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
   });
@@ -102,9 +104,9 @@ test.describe("Assigned-account synthetic beta", () => {
       expect((await changed).status()).toBe(200);
       await expect(change).toBeHidden();
       await expect(reviewer.getByRole("navigation", {name:"Main navigation"})).toBeVisible();
-      await expect(reviewer.getByRole("button", {name:"Admin", exact:true})).toHaveCount(0);
+      await expect(reviewer.getByRole("group", {name:"Administration"})).toHaveCount(0);
       await reviewer.goto("/settings");
-      const jobTitle = reviewer.getByPlaceholder("e.g. Clinical Data Analyst");
+      const jobTitle = reviewer.getByLabel("Job title");
       await jobTitle.fill("Beta coordinator");
       const profile = reviewer.waitForResponse(res => res.request().method() === "PUT" && res.url().endsWith("/api/user/profile"));
       await reviewer.getByRole("button", {name:"Save Profile"}).click();
@@ -113,7 +115,6 @@ test.describe("Assigned-account synthetic beta", () => {
       await expect(jobTitle).toHaveValue("Beta coordinator");
       await reviewer.getByRole("tab", {name:"Notifications"}).click();
       const switches = reviewer.getByRole("switch");
-      await expect(switches).toHaveCount(2);
       await expect(switches.first()).toHaveAttribute("aria-checked","false");
       await switches.first().click();
       const saved = reviewer.waitForResponse(res => res.request().method() === "PUT" && res.url().endsWith("/api/user/notification-preferences"));
@@ -121,7 +122,7 @@ test.describe("Assigned-account synthetic beta", () => {
       expect((await saved).status()).toBe(200);
       await reviewer.goto("/settings?tab=notifications");
       await expect(switches.first()).toHaveAttribute("aria-checked","true");
-      await expect(switches.last()).toHaveAttribute("aria-checked","false");
+      await expect(switches.nth(1)).toHaveAttribute("aria-checked","false");
       await reviewer.getByRole("button", { name: /Synthetic Tester/ }).click();
       const revoked = reviewer.waitForResponse(res => res.request().method() === "POST" && res.url().endsWith("/api/auth/logout"));
       await reviewer.getByRole("menuitem", { name: "Logout" }).click();

@@ -10,6 +10,7 @@ afterEach(() => resetStores());
 describe("KbAlertWorklistPage", () => {
   it("renders a ClinVar alert row with gene, patient link, and source label", async () => {
     server.use(
+      http.get("/api/workspace/patients", () => HttpResponse.json({ success: true, data: [{ id: 7, first_name: "Tessa", last_name: "Velorin", mrn: "M7", counts: {}, activity: {} }] })),
       http.get("/api/kb-alerts", () =>
         HttpResponse.json({
           success: true,
@@ -24,7 +25,7 @@ describe("KbAlertWorklistPage", () => {
               variant: { id: 3, gene: "TP53", patient_id: 7 },
             },
           ],
-          meta: { total: 1, current_page: 1, last_page: 1, per_page: 25 },
+          meta: { total: 1, page: 1, last_page: 1, per_page: 25 },
         }),
       ),
     );
@@ -32,7 +33,7 @@ describe("KbAlertWorklistPage", () => {
     renderWithProviders(<KbAlertWorklistPage />);
 
     await waitFor(() => expect(screen.getByText("TP53")).toBeInTheDocument());
-    expect(screen.getByRole("link", { name: "#7" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Tessa Velorin" })).toHaveAttribute("href", "/profiles/7");
     expect(screen.getByText("ClinVar")).toBeInTheDocument();
   });
 });

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\CaseAnnotation;
+use App\Models\CaseTemplate;
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\ImagingStudy;
 use App\Models\ClinicalCase;
@@ -13,14 +14,15 @@ use App\Models\User;
 use App\Services\CaseService;
 use App\Services\CaseStateMachine;
 use App\Services\Packs\CardiacHeartTeamPack;
+use Carbon\CarbonImmutable;
 use Database\Seeders\DemoPatients\DemoSeederHelper;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 /**
- * Opt-in: installs the Cardiac Heart Team board and one synthetic case waiting for review.
- * Deliberately separate from DatabaseSeeder. The team's decision is left for the demo users.
+ * Installs the Cardiac Heart Team board and one synthetic case awaiting review.
+ * An optional anchor keeps the full cohort's calendar fixed across installations.
  */
 class CardiacDemoSeeder extends Seeder
 {
@@ -29,21 +31,22 @@ class CardiacDemoSeeder extends Seeder
     /** Not DEMO-*: the main demo seeder deletes and recreates those patients. */
     public const MRN = 'SYN-TAVR-001';
 
-    public function run(CardiacHeartTeamPack $pack, CaseService $cases, CaseStateMachine $machine): void
+    public function run(CardiacHeartTeamPack $pack, CaseService $cases, CaseStateMachine $machine, ?string $anchor = null): void
     {
         if (! config('beta.synthetic') || ! preg_match('/_(?:e2e|beta|test)$/', DB::connection()->getDatabaseName())) {
             throw new RuntimeException('The cardiac demo requires an isolated synthetic database.');
         }
 
-        DB::transaction(function () use ($pack, $cases, $machine) {
-            $template = $pack->install();
+        $day = CarbonImmutable::parse($anchor ?? 'now');
+        DB::transaction(function () use ($pack, $cases, $machine, $day) {
+            $template = CaseTemplate::where('slug', CardiacHeartTeamPack::SLUG)->first() ?? $pack->install();
             // Repeating the seeder must not undo anything a demo user has changed.
             if (ClinicalPatient::where('mrn', self::MRN)->exists()) {
                 return;
             }
             $owner = User::where('email', 'admin@acumenus.net')->firstOrFail();
             $reviewer = User::where('email', 'reviewer@aurora.example')->first();
-            [$patient, $echo, $ct] = $this->patient();
+            [$patient, $echo, $ct] = $this->patient($day);
 
             $case = $cases->createCase([
                 'title' => 'Heart Team review: aortic stenosis (synthetic)',
@@ -64,7 +67,7 @@ class CardiacDemoSeeder extends Seeder
 
             $this->imagingNote($case, $owner, $echo->id, 'Echocardiogram for the Heart Team to review.');
             $this->imagingNote($case, $owner, $ct->id, 'Planning CT for the Heart Team to review.');
-            $this->clearanceTasks($template->candidacy_rubric, $patient, $owner, ['echo_reviewed' => $echo->id, 'ct_reviewed' => $ct->id]);
+            $this->clearanceTasks($template->candidacy_rubric, $patient, $owner, ['echo_reviewed' => $echo->id, 'ct_reviewed' => $ct->id], $day);
 
             $pack->advance($case, 'workup');
             $pack->advance($case, 'heart_team_review');
@@ -72,7 +75,7 @@ class CardiacDemoSeeder extends Seeder
             $session = Session::create([
                 'title' => 'Cardiac Heart Team (synthetic)',
                 'description' => 'Agenda: '.implode('; ', $template->agenda).'.',
-                'scheduled_at' => now()->addDays(2)->setTime(14, 0),
+                'scheduled_at' => $day->addDays(2)->setTime(14, 0),
                 'duration_minutes' => 45,
                 'session_type' => 'mdc',
                 'status' => 'scheduled',
@@ -86,7 +89,7 @@ class CardiacDemoSeeder extends Seeder
     }
 
     /** @return array{0: ClinicalPatient, 1: ImagingStudy, 2: ImagingStudy} */
-    private function patient(): array
+    private function patient(CarbonImmutable $day): array
     {
         $patient = $this->createPatient([
             'mrn' => self::MRN, 'first_name' => 'Synthetic', 'last_name' => 'Valve-Demo',
@@ -94,17 +97,17 @@ class CardiacDemoSeeder extends Seeder
         ]);
         $this->addCondition($patient, [
             'concept_name' => 'Nonrheumatic aortic (valve) stenosis', 'concept_code' => 'I35.0', 'vocabulary' => 'ICD10CM',
-            'domain' => 'surgical', 'status' => 'active', 'onset_date' => now()->subMonths(8)->toDateString(),
+            'domain' => 'surgical', 'status' => 'active', 'onset_date' => $day->subMonths(8)->toDateString(),
         ]);
         $echo = $this->addImagingStudy($patient, [
-            'study_date' => now()->subWeeks(5)->toDateString(), 'modality' => 'US', 'body_part' => 'Heart',
+            'study_date' => $day->subWeeks(5)->toDateString(), 'modality' => 'US', 'body_part' => 'Heart',
             'description' => 'Transthoracic echocardiogram (synthetic, no images)',
         ]);
         foreach ([['Aortic Valve Area', 0.8, 'cm²'], ['Mean Aortic Gradient', 44, 'mmHg'], ['LVEF', 55, '%']] as [$type, $value, $unit]) {
             $this->addImagingMeasurement($echo, ['measurement_type' => $type, 'value_numeric' => $value, 'unit' => $unit]);
         }
         $ct = $this->addImagingStudy($patient, [
-            'study_date' => now()->subWeeks(2)->toDateString(), 'modality' => 'CT', 'body_part' => 'Heart',
+            'study_date' => $day->subWeeks(2)->toDateString(), 'modality' => 'CT', 'body_part' => 'Heart',
             'description' => 'TAVR planning CT (synthetic, no images)',
         ]);
 
@@ -164,19 +167,20 @@ class CardiacDemoSeeder extends Seeder
      * @param  list<array{key: string, label: string, required: bool}>  $rubric
      * @param  array<string, int>  $studies
      */
-    private function clearanceTasks(array $rubric, ClinicalPatient $patient, User $owner, array $studies): void
+    private function clearanceTasks(array $rubric, ClinicalPatient $patient, User $owner, array $studies, CarbonImmutable $day): void
     {
         foreach ($rubric as $item) {
             $study = $studies[$item['key']] ?? null;
-            PatientTask::create([
+            $task = new PatientTask([
                 'patient_id' => $patient->id, 'created_by' => $owner->id, 'assigned_to' => $owner->id,
                 'domain' => $study ? 'imaging' : 'general',
                 'record_ref' => $study ? "imaging:{$study}" : null,
                 'title' => $item['label'],
                 'description' => 'Heart Team checklist: '.($item['required'] ? 'required' : 'optional').'.',
-                'due_date' => now()->addDay()->toDateString(),
+                'due_date' => $day->addDay()->toDateString(),
                 'priority' => 'normal', 'status' => 'pending',
             ]);
+            $task->setCreatedAt($day)->setUpdatedAt($day)->save();
         }
     }
 }

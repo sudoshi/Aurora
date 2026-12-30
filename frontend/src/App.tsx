@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Link, Routes, Route } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { queryClient } from "@/lib/query-client";
@@ -9,10 +9,12 @@ import OidcCallbackPage from "@/features/auth/pages/OidcCallbackPage";
 import RegisterPage from "@/features/auth/pages/RegisterPage";
 import PrivateRoute from "@/components/ui/PrivateRoute";
 import RequireSuperAdmin from "@/components/ui/RequireSuperAdmin";
+import { PageLoader } from "@/components/layout/PageLoader";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 
 // Lazy-loaded feature pages
-const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPage"));
+const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
+const PatientsPage = lazy(() => import("@/features/patients/pages/PatientsPage").then((m) => ({ default: m.PatientsPage })));
 const PatientProfilePage = lazy(() => import("@/features/patient-profile/pages/PatientProfilePage"));
 const CommonsPage = lazy(() => import("@/features/commons/pages/CommonsPage"));
 const SettingsPage = lazy(() => import("@/features/settings/pages/SettingsPage"));
@@ -22,6 +24,7 @@ const CaseListPage = lazy(() => import("@/features/cases/pages/CaseListPage"));
 const CaseDetailPage = lazy(() => import("@/features/cases/pages/CaseDetailPage"));
 
 // Sessions (Collaboration)
+const CalendarPage = lazy(() => import("@/features/calendar/pages/CalendarPage"));
 const SessionListPage = lazy(() => import("@/features/collaboration/pages/SessionListPage"));
 const SessionDetailPage = lazy(() => import("@/features/collaboration/pages/SessionDetailPage"));
 
@@ -45,6 +48,13 @@ const UploadDetailPage = lazy(() => import("@/features/genomics/pages/UploadDeta
 const RareDiseaseWorklistPage = lazy(() => import("@/features/rare-disease/pages/RareDiseaseWorklistPage"));
 const OdysseyDetailPage = lazy(() => import("@/features/rare-disease/pages/OdysseyDetailPage"));
 
+// Similar patients
+const SimilarityPage = lazy(() => import("@/features/fingerprint/pages/SimilarityPage").then((m) => ({ default: m.SimilarityPage })));
+
+// Reference
+const CapabilitiesPage = lazy(() => import("@/features/handbook/pages/CapabilitiesPage").then((m) => ({ default: m.CapabilitiesPage })));
+const HandbookPage = lazy(() => import("@/features/handbook/pages/HandbookPage").then((m) => ({ default: m.HandbookPage })));
+
 // Reanalysis
 const KbAlertWorklistPage = lazy(() => import("@/features/reanalysis/pages/KbAlertWorklistPage"));
 
@@ -57,23 +67,12 @@ const AuthProvidersPage = lazy(() => import("@/features/administration/pages/Aut
 const AiProvidersPage = lazy(() => import("@/features/administration/pages/AiProvidersPage"));
 const SystemHealthPage = lazy(() => import("@/features/administration/pages/SystemHealthPage"));
 
-function PageLoader() {
-  return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "50vh" }}>
-      <div style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>Loading...</div>
-    </div>
-  );
-}
-
 function NotFound() {
   return (
-    <div>
-      <h1 style={{ fontSize: "var(--text-2xl)", fontWeight: 600, color: "var(--text-primary)", marginBottom: "var(--space-4)" }}>
-        404 — Page Not Found
-      </h1>
-      <p style={{ color: "var(--text-muted)" }}>
-        The page you are looking for does not exist.
-      </p>
+    <div className="empty-state">
+      <h1 className="empty-title">There is no page at this address</h1>
+      <p className="empty-message">The link may be old, or the address may have a typing error.</p>
+      <Link className="link" to="/capabilities">See everything Aurora can do</Link>
     </div>
   );
 }
@@ -107,11 +106,12 @@ export default function App() {
                 <Route path="cases/:id" element={<CaseDetailPage />} />
 
                 {/* Sessions */}
+                <Route path="calendar" element={<CalendarPage />} />
                 <Route path="sessions" element={<SessionListPage />} />
                 <Route path="sessions/:id" element={<SessionDetailPage />} />
 
                 {/* Patient Profiles */}
-                <Route path="profiles" element={<PatientProfilePage />} />
+                <Route path="profiles" element={<PatientsPage />} />
                 <Route path="profiles/:personId" element={<PatientProfilePage />} />
 
                 {/* Decisions */}
@@ -133,6 +133,14 @@ export default function App() {
                 {/* Rare Disease */}
                 <Route path="rare-disease" element={<RareDiseaseWorklistPage />} />
                 <Route path="odysseys/:id" element={<OdysseyDetailPage />} />
+
+                {/* Similar patients */}
+                <Route path="similarity" element={<SimilarityPage />} />
+
+                {/* Reference */}
+                <Route path="capabilities" element={<CapabilitiesPage />} />
+                <Route path="handbook" element={<HandbookPage />} />
+                <Route path="handbook/:id" element={<HandbookPage />} />
 
                 {/* Reanalysis */}
                 <Route path="kb-alerts" element={<KbAlertWorklistPage />} />

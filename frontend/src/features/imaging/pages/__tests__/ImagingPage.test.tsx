@@ -76,6 +76,10 @@ function setupImagingHandlers() {
         per_page: 50,
       }),
     ),
+    http.get("/api/imaging/ingestion-runs", () =>
+      HttpResponse.json({ data: [], total: 0, current_page: 1, last_page: 1, per_page: 10 }),
+    ),
+    http.get("/api/workspace/patients", () => HttpResponse.json({ data: [] })),
     http.get("/api/imaging/criteria", () => HttpResponse.json({ data: [] })),
     http.post("/api/imaging/criteria", async ({ request }) => {
       const body = (await request.json()) as Record<string, unknown>;
@@ -99,7 +103,7 @@ describe("ImagingPage W14-T05 extraction & W12 a11y", () => {
     server.resetHandlers();
   });
 
-  it("renders studies, filters by modality, toggles local import, and passes axe", async () => {
+  it("renders studies, filters by modality, shows the import tools, and passes axe", async () => {
     const user = userEvent.setup();
     setupImagingHandlers();
 
@@ -115,9 +119,10 @@ describe("ImagingPage W14-T05 extraction & W12 a11y", () => {
     });
     expect(screen.getByText("MRI Brain w/wo contrast")).toBeInTheDocument();
 
-    // Toggle server local import panel
-    await user.click(screen.getByRole("button", { name: /server local import/i }));
-    expect(screen.getByLabelText("Directory")).toBeInTheDocument();
+    // Every way to bring studies in is on the page
+    expect(screen.getByLabelText("Folder on the server")).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Queue DICOMweb index" })).toBeEnabled();
+    expect(await screen.findByText(/no import has run yet/i)).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results.violations).toEqual([]);
@@ -131,7 +136,7 @@ describe("ImagingPage W14-T05 extraction & W12 a11y", () => {
 
     const studiesTab = screen.getByRole("tab", { name: /studies/i });
     studiesTab.focus();
-    await user.keyboard("{ArrowRight}");
+    await user.keyboard("{ArrowRight}{ArrowRight}");
 
     expect(screen.getByRole("tab", { name: /ai features/i })).toHaveAttribute(
       "aria-selected",
@@ -146,7 +151,9 @@ describe("ImagingPage W14-T05 extraction & W12 a11y", () => {
       "true",
     );
 
-    // Invalid JSON shows role="alert"
+    // A builder criterion reads back in words; the JSON mode checks its input
+    expect(screen.getByText("Reads as: CT")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "JSON" }));
     const jsonBox = screen.getByLabelText("Definition JSON");
     await user.clear(jsonBox);
     await user.type(jsonBox, "not-json");
@@ -158,6 +165,6 @@ describe("ImagingPage W14-T05 extraction & W12 a11y", () => {
     const criteriaTab = screen.getByRole("tab", { name: /imaging criteria/i });
     criteriaTab.focus();
     await user.keyboard("{End}");
-    expect(await screen.findByText("Studies by Modality")).toBeInTheDocument();
+    expect(await screen.findByText("Studies by modality")).toBeInTheDocument();
   });
 });

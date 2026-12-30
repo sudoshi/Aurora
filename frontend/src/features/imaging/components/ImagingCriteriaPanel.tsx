@@ -1,320 +1,82 @@
-/**
- * ImagingCriteriaPanel -- adds imaging filter criteria to a cohort definition.
- *
- * Supports 5 imaging criteria types following MI-CDM / OMOP imaging extension:
- * - modality: imaging modality (CT, MR, PT, US, etc.)
- * - anatomy: body part / anatomical region
- * - quantitative: measured radiomic / AI feature with numeric threshold
- * - ai_classification: AI-derived classification label with confidence threshold
- * - dose: radiation dose constraint (max Gy)
- */
 import { useState } from "react";
-import { ScanLine, MapPin, BarChart2, Brain, Zap, X, Check, type LucideIcon } from "lucide-react";
-import type { ImagingCriterion, ImagingCriteriaType } from "../types";
+import type { ImagingCriteriaType, ImagingCriterion } from "../types";
+import { bodyPartName, modalityName } from "../lib/labels";
 
-const CRITERIA_TYPES: {
-  value: ImagingCriteriaType;
-  label: string;
-  icon: LucideIcon;
-  color: string;
-  desc: string;
-}[] = [
-  { value: "modality", label: "Modality", icon: ScanLine, color: "#60A5FA", desc: "CT, MR, PT, US, CR..." },
-  { value: "anatomy", label: "Anatomy / Body Part", icon: MapPin, color: "#2DD4BF", desc: "Chest, Abdomen, Brain..." },
-  { value: "quantitative", label: "Quantitative Feature", icon: BarChart2, color: "#A78BFA", desc: "Radiomic or AI numeric measurement" },
-  { value: "ai_classification", label: "AI Classification", icon: Brain, color: "#F59E0B", desc: "AI-derived label with confidence" },
-  { value: "dose", label: "Radiation Dose", icon: Zap, color: "#F0607A", desc: "Maximum cumulative dose (Gy)" },
+const TYPES: { value: ImagingCriteriaType; label: string; note: string }[] = [
+  { value: "modality", label: "Modality", note: "CT, MRI, PET and others" },
+  { value: "anatomy", label: "Body part", note: "Chest, abdomen, brain" },
+  { value: "quantitative", label: "Measured feature", note: "A value above or below a limit" },
+  { value: "ai_classification", label: "AI classification", note: "A label with its confidence" },
+  { value: "dose", label: "Radiation dose", note: "The highest total dose" },
+];
+const MODALITIES = ["CT", "MR", "PT", "US", "CR", "DX", "MG", "XA", "NM", "RF"];
+const BODY_PARTS = ["CHEST", "ABDOMEN", "BRAIN", "PELVIS", "SPINE", "HEAD", "NECK", "EXTREMITY", "BREAST", "HEART", "LUNG", "LIVER", "KIDNEY"];
+const OPERATORS: { value: NonNullable<ImagingCriterion["operator"]>; label: string; symbol: string }[] = [
+  { value: "gte", label: "At least", symbol: "≥" }, { value: "gt", label: "More than", symbol: ">" },
+  { value: "lte", label: "At most", symbol: "≤" }, { value: "lt", label: "Less than", symbol: "<" }, { value: "eq", label: "Exactly", symbol: "=" },
 ];
 
-const COMMON_MODALITIES = ["CT", "MR", "PT", "US", "CR", "DX", "MG", "XA", "NM", "RF"];
+interface ImagingCriteriaPanelProps { onAdd: (criterion: ImagingCriterion) => void; onCancel?: () => void; pending?: boolean }
 
-const COMMON_BODY_PARTS = [
-  "CHEST", "ABDOMEN", "BRAIN", "PELVIS", "SPINE", "HEAD", "NECK",
-  "EXTREMITY", "BREAST", "HEART", "LUNG", "LIVER", "KIDNEY",
-];
-
-const NUMERIC_OPS: { value: ImagingCriterion["operator"]; label: string }[] = [
-  { value: "gte", label: ">=" },
-  { value: "gt", label: ">" },
-  { value: "lte", label: "<=" },
-  { value: "lt", label: "<" },
-  { value: "eq", label: "=" },
-];
-
-interface Props {
-  onAdd: (criterion: ImagingCriterion) => void;
-  onCancel: () => void;
-}
-
-export function ImagingCriteriaPanel({ onAdd, onCancel }: Props) {
-  const [type, setType] = useState<ImagingCriteriaType | null>(null);
-  const [exclude, setExclude] = useState(false);
-
+/** Builds one imaging criterion, with no JSON to write. */
+export function ImagingCriteriaPanel({ onAdd, onCancel, pending }: ImagingCriteriaPanelProps) {
+  const [type, setType] = useState<ImagingCriteriaType>("modality");
   const [modality, setModality] = useState("CT");
   const [bodyPart, setBodyPart] = useState("CHEST");
   const [featureName, setFeatureName] = useState("");
-  const [operator, setOperator] = useState<ImagingCriterion["operator"]>("gte");
-  const [value, setValue] = useState<number>(0);
+  const [operator, setOperator] = useState<NonNullable<ImagingCriterion["operator"]>>("gte");
+  const [value, setValue] = useState("");
   const [unit, setUnit] = useState("HU");
-  const [classLabel, setClassLabel] = useState("");
-  const [minConfidence, setMinConfidence] = useState(0.8);
-  const [maxDoseGy, setMaxDoseGy] = useState(50);
+  const [classification, setClassification] = useState("");
+  const [confidence, setConfidence] = useState("80");
+  const [dose, setDose] = useState("50");
+  const [exclude, setExclude] = useState(false);
 
-  const canAdd = () => {
+  const build = (): Omit<ImagingCriterion, "type" | "exclude"> | null => {
     switch (type) {
-      case "modality": return modality !== "";
-      case "anatomy": return bodyPart !== "";
-      case "quantitative": return featureName.trim() !== "";
-      case "ai_classification": return classLabel.trim() !== "";
-      case "dose": return maxDoseGy > 0;
-      default: return false;
+      case "modality": return { label: modalityName(modality), modality };
+      case "anatomy": return { label: bodyPartName(bodyPart), bodyPart };
+      case "quantitative": {
+        if (!featureName.trim() || value.trim() === "" || !Number.isFinite(Number(value))) return null;
+        const symbol = OPERATORS.find((o) => o.value === operator)?.symbol;
+        return { label: `${featureName.trim()} ${symbol} ${value} ${unit.trim()}`.trim(), featureName: featureName.trim(), operator, value: Number(value), unit: unit.trim() };
+      }
+      case "ai_classification": {
+        const percent = Number(confidence);
+        if (!classification.trim() || !(percent >= 0 && percent <= 100)) return null;
+        return { label: `${classification.trim()}, at least ${percent}% confidence`, classificationLabel: classification.trim(), minConfidence: percent / 100 };
+      }
+      case "dose": return Number(dose) > 0 ? { label: `Dose ≤ ${dose} Gy`, maxDoseGy: Number(dose) } : null;
     }
   };
-
-  const buildLabel = (): string => {
-    const opLabel = NUMERIC_OPS.find((o) => o.value === operator)?.label ?? ">=";
-    switch (type) {
-      case "modality": return `Modality: ${modality}`;
-      case "anatomy": return `Body part: ${bodyPart}`;
-      case "quantitative": return `${featureName} ${opLabel} ${value} ${unit}`;
-      case "ai_classification": return `AI: ${classLabel} (>=${Math.round(minConfidence * 100)}% confidence)`;
-      case "dose": return `Dose <= ${maxDoseGy} Gy`;
-      default: return "";
-    }
-  };
-
-  const handleAdd = () => {
-    if (!type || !canAdd()) return;
-    const criterion: ImagingCriterion = {
-      type,
-      label: (exclude ? "Exclude: " : "") + buildLabel(),
-      exclude,
-      ...(type === "modality" && { modality }),
-      ...(type === "anatomy" && { bodyPart }),
-      ...(type === "quantitative" && { featureName, operator, value, unit }),
-      ...(type === "ai_classification" && { classificationLabel: classLabel, minConfidence }),
-      ...(type === "dose" && { maxDoseGy }),
-    };
-    onAdd(criterion);
-  };
-
-  const inputCls =
-    "w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors";
-  const selectCls =
-    "rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors";
+  const criterion = build();
 
   return (
-    <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4 space-y-4">
-      <div className="flex items-center justify-between">
-        <h4 className="text-sm font-semibold text-[#E8ECF4] flex items-center gap-1.5">
-          <ScanLine size={14} className="text-[#60A5FA]" />
-          Add Imaging Criterion
-        </h4>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="text-[var(--text-muted)] hover:text-[#7A8298] transition-colors"
-        >
-          <X size={14} />
-        </button>
+    <div>
+      <div className="choice-list" role="group" aria-label="Kind of criterion">
+        {TYPES.map((t) => <button key={t.value} type="button" className="choice" aria-pressed={type === t.value} onClick={() => setType(t.value)}><strong>{t.label}</strong>{t.note}</button>)}
       </div>
-
-      {/* Type selection */}
-      <div className="grid grid-cols-2 gap-2">
-        {CRITERIA_TYPES.map((ct) => {
-          const Icon = ct.icon;
-          return (
-            <button
-              key={ct.value}
-              type="button"
-              onClick={() => setType(ct.value)}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs text-left transition-colors ${
-                type === ct.value
-                  ? "border-[#2DD4BF]/40 bg-[#2DD4BF]/10 text-[#2DD4BF]"
-                  : "border-[#1C1C48] bg-[#0A0A18] text-[#7A8298] hover:text-[#B4BAC8] hover:border-[#222256]"
-              }`}
-            >
-              <Icon size={13} style={{ color: ct.color }} />
-              <div>
-                <div className="font-medium">{ct.label}</div>
-                <div className="text-[var(--text-muted)] text-[10px] mt-0.5">{ct.desc}</div>
-              </div>
-            </button>
-          );
-        })}
+      <div className="form-grid" style={{ marginTop: 14 }}>
+        {type === "modality" && <div className="form-group"><label className="form-label" htmlFor="ic-modality">Modality</label><select id="ic-modality" className="form-input form-select" value={modality} onChange={(e) => setModality(e.target.value)}>{MODALITIES.map((m) => <option key={m} value={m}>{modalityName(m) === m ? m : `${modalityName(m)} (${m})`}</option>)}</select></div>}
+        {type === "anatomy" && <div className="form-group"><label className="form-label" htmlFor="ic-body">Body part</label><select id="ic-body" className="form-input form-select" value={bodyPart} onChange={(e) => setBodyPart(e.target.value)}>{BODY_PARTS.map((b) => <option key={b} value={b}>{bodyPartName(b)}</option>)}</select></div>}
+        {type === "quantitative" && <>
+          <div className="form-group"><label className="form-label" htmlFor="ic-feature">Feature</label><input id="ic-feature" className="form-input" placeholder="Tumor volume" value={featureName} onChange={(e) => setFeatureName(e.target.value)} /></div>
+          <div className="form-group"><label className="form-label" htmlFor="ic-operator">Comparison</label><select id="ic-operator" className="form-input form-select" value={operator} onChange={(e) => setOperator(OPERATORS.find((o) => o.value === e.target.value)?.value ?? "gte")}>{OPERATORS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></div>
+          <div className="form-group"><label className="form-label" htmlFor="ic-value">Value</label><input id="ic-value" type="number" step="any" className="form-input" value={value} onChange={(e) => setValue(e.target.value)} /></div>
+          <div className="form-group"><label className="form-label" htmlFor="ic-unit">Unit</label><input id="ic-unit" className="form-input" value={unit} onChange={(e) => setUnit(e.target.value)} /></div>
+        </>}
+        {type === "ai_classification" && <>
+          <div className="form-group"><label className="form-label" htmlFor="ic-label">Classification</label><input id="ic-label" className="form-input" placeholder="Malignant" value={classification} onChange={(e) => setClassification(e.target.value)} /></div>
+          <div className="form-group"><label className="form-label" htmlFor="ic-confidence">Lowest confidence (%)</label><input id="ic-confidence" type="number" min={0} max={100} className="form-input" value={confidence} onChange={(e) => setConfidence(e.target.value)} /></div>
+        </>}
+        {type === "dose" && <div className="form-group"><label className="form-label" htmlFor="ic-dose">Highest dose (Gy)</label><input id="ic-dose" type="number" min={0} step="any" className="form-input" value={dose} onChange={(e) => setDose(e.target.value)} /></div>}
       </div>
-
-      {/* Modality */}
-      {type === "modality" && (
-        <div>
-          <label className="block text-[10px] text-[#7A8298] mb-1.5 uppercase tracking-wider">
-            Modality *
-          </label>
-          <div className="flex flex-wrap gap-1 mb-2">
-            {COMMON_MODALITIES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setModality(m)}
-                className={`px-2 py-1 rounded text-xs font-mono transition-colors ${
-                  modality === m
-                    ? "bg-[#2DD4BF]/20 border border-[#2DD4BF]/40 text-[#2DD4BF]"
-                    : "bg-[#0A0A18] border border-[#1C1C48] text-[#7A8298] hover:text-[#B4BAC8] hover:border-[#222256]"
-                }`}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
-          <input
-            className={inputCls}
-            placeholder="Or type custom modality..."
-            value={COMMON_MODALITIES.includes(modality) ? "" : modality}
-            onChange={(e) => setModality(e.target.value.toUpperCase())}
-          />
-        </div>
-      )}
-
-      {/* Anatomy */}
-      {type === "anatomy" && (
-        <div>
-          <label className="block text-[10px] text-[#7A8298] mb-1.5 uppercase tracking-wider">
-            Body Part *
-          </label>
-          <div className="flex flex-wrap gap-1 mb-2">
-            {COMMON_BODY_PARTS.map((b) => (
-              <button
-                key={b}
-                type="button"
-                onClick={() => setBodyPart(b)}
-                className={`px-2 py-1 rounded text-xs transition-colors ${
-                  bodyPart === b
-                    ? "bg-[#2DD4BF]/20 border border-[#2DD4BF]/40 text-[#2DD4BF]"
-                    : "bg-[#0A0A18] border border-[#1C1C48] text-[#7A8298] hover:text-[#B4BAC8] hover:border-[#222256]"
-                }`}
-              >
-                {b}
-              </button>
-            ))}
-          </div>
-          <input
-            className={inputCls}
-            placeholder="Or type custom body part..."
-            value={COMMON_BODY_PARTS.includes(bodyPart) ? "" : bodyPart}
-            onChange={(e) => setBodyPart(e.target.value.toUpperCase())}
-          />
-        </div>
-      )}
-
-      {/* Quantitative */}
-      {type === "quantitative" && (
-        <div className="space-y-2">
-          <div>
-            <label className="block text-[10px] text-[#7A8298] mb-1.5 uppercase tracking-wider">
-              Feature name *
-            </label>
-            <input
-              className={inputCls}
-              placeholder="e.g. mean_HU, nodule_diameter, SUVmax"
-              value={featureName}
-              onChange={(e) => setFeatureName(e.target.value)}
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <select
-              className={selectCls}
-              value={operator}
-              onChange={(e) => setOperator(e.target.value as ImagingCriterion["operator"])}
-            >
-              {NUMERIC_OPS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-            <input
-              type="number"
-              className="w-24 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-              value={value}
-              onChange={(e) => setValue(Number(e.target.value))}
-            />
-            <input
-              className="w-20 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-              placeholder="unit"
-              value={unit}
-              onChange={(e) => setUnit(e.target.value)}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* AI Classification */}
-      {type === "ai_classification" && (
-        <div className="space-y-2">
-          <div>
-            <label className="block text-[10px] text-[#7A8298] mb-1.5 uppercase tracking-wider">
-              Classification label *
-            </label>
-            <input
-              className={inputCls}
-              placeholder="e.g. pulmonary nodule, malignant, suspicious"
-              value={classLabel}
-              onChange={(e) => setClassLabel(e.target.value)}
-            />
-          </div>
-          <div className="flex items-center gap-3">
-            <label className="text-xs text-[#7A8298]">Min confidence</label>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={minConfidence}
-              onChange={(e) => setMinConfidence(Number(e.target.value))}
-              className="flex-1 accent-[#2DD4BF]"
-            />
-            <span className="text-xs text-[#B4BAC8] w-10 text-right font-mono">
-              {Math.round(minConfidence * 100)}%
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* Dose */}
-      {type === "dose" && (
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-[#7A8298]">Max cumulative dose</span>
-          <input
-            type="number"
-            className="w-24 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1.5 text-xs text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-            value={maxDoseGy}
-            onChange={(e) => setMaxDoseGy(Number(e.target.value))}
-          />
-          <span className="text-xs text-[var(--text-muted)]">Gy</span>
-        </div>
-      )}
-
-      {/* Exclude toggle + add */}
-      {type && (
-        <div className="flex items-center justify-between pt-1">
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={exclude}
-              onChange={(e) => setExclude(e.target.checked)}
-              className="rounded border-[#1C1C48] bg-[#0A0A18] text-[#F0607A] focus:ring-[#F0607A]/40"
-            />
-            <span className="text-xs text-[#7A8298]">Exclude patients with this feature</span>
-          </label>
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={!canAdd()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2DD4BF] text-[#0A0A18] text-xs font-medium hover:bg-[#26B8A5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          >
-            <Check size={12} />
-            Add Criterion
-          </button>
-        </div>
-      )}
+      <label className="form-check form-group"><input type="checkbox" checked={exclude} onChange={(e) => setExclude(e.target.checked)} />Exclude patients who match</label>
+      <div className="toolbar">
+        <button type="button" className="btn btn-primary" disabled={!criterion || pending} onClick={() => criterion && onAdd({ ...criterion, type, exclude, label: exclude ? `Exclude: ${criterion.label}` : criterion.label })}>{pending ? "Saving" : "Save criterion"}</button>
+        {onCancel && <button type="button" className="btn btn-ghost" onClick={onCancel}>Cancel</button>}
+        <span className="section-note">{criterion ? `Reads as: ${exclude ? "Exclude: " : ""}${criterion.label}` : "Fill in the fields to finish the criterion."}</span>
+      </div>
     </div>
   );
 }

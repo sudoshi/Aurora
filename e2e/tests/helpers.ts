@@ -1,4 +1,4 @@
-import { type Page, expect } from "@playwright/test";
+import { type Locator, type Page, expect } from "@playwright/test";
 
 export function fixturePassword(account: "admin" | "reviewer"): string {
   const name = account === "admin" ? "AURORA_INITIAL_ADMIN_PASSWORD" : "AURORA_REVIEWER_PASSWORD";
@@ -46,15 +46,19 @@ export async function loginAsAdmin(page: Page): Promise<void> {
 }
 
 /** Scope selectors to the main navigation so a case author's name cannot match. */
-export async function navigateTo(page: Page, label: "Copilot" | "Admin" | "Commons"): Promise<void> {
+export async function navigateTo(page: Page, label: "Copilot" | "Admin overview" | "Commons"): Promise<void> {
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   await expect(navigation).toBeVisible();
-  if (label === "Commons") {
-    await navigation.getByRole("link", {name: "Commons", exact:true}).click();
-    return;
-  }
-  const group = label === "Admin" ? "Admin" : "Intelligence";
-  const item = label === "Admin" ? "Admin Dashboard" : "AI Copilot";
-  await navigation.getByRole("button", {name: group, exact: true}).click();
-  await page.getByRole("menuitem", {name: item, exact: true}).click();
+  await navigation.getByRole("link", { name: label, exact: true }).click();
+}
+
+/** Patient record views are buttons that carry a count beside the name. */
+export function recordView(page: Page, name: string): Locator {
+  return page.getByRole("navigation", { name: "Record views" }).getByRole("button", { name: new RegExp("^" + name) });
+}
+
+export async function openRecordView(page: Page, name: string): Promise<void> {
+  const view = recordView(page, name);
+  await view.click();
+  await expect(view).toHaveAttribute("aria-current", "page");
 }

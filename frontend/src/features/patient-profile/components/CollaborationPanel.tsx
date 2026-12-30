@@ -1,145 +1,107 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
-import type { ClinicalDomain } from '../types/collaboration';
-import { PanelDiscussionTab } from './PanelDiscussionTab';
-import { PanelTasksTab } from './PanelTasksTab';
-import { PanelFlagsTab } from './PanelFlagsTab';
-import { PanelDecisionsTab } from './PanelDecisionsTab';
-import { usePatientCollaboration, useUpdateFlag, useUpdateTask } from '../hooks/useCollaboration';
+import { useState, type FormEvent } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { Plus, X } from "lucide-react";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import apiClient from "@/lib/api-client";
+import { apiErrorMessage } from "@/lib/api-error";
+import { formatDateTime } from "@/lib/dates";
+import { usePatientCollaboration } from "../hooks/useCollaboration";
+import { viewForRef, type OpenView } from "../hooks/useRecordView";
+import type { AnchoredDiscussion } from "../types/collaboration";
+import { DecisionList, FlagList, WorkList } from "./record/OpenItems";
+import { TaskDialog } from "./record/RecordDialogs";
+import type { PanelTab } from "./record/RecordPanelContext";
 
-type PanelTab = 'discuss' | 'tasks' | 'flags' | 'decisions';
+const TABS: { id: PanelTab; label: string }[] = [
+  { id: "discuss", label: "Discussion" }, { id: "tasks", label: "Tasks" }, { id: "flags", label: "Flags" }, { id: "decisions", label: "Decisions" },
+];
 
 interface CollaborationPanelProps {
   patientId: number;
-  domain?: ClinicalDomain;
-  isOpen: boolean;
+  caseId: number | null;
+  tab: PanelTab;
+  onTab: (tab: PanelTab) => void;
+  /** Records the next comment is about. */
+  refs: string[];
+  onClearRefs: () => void;
+  refLabel: (ref: string) => string;
+  onOpen: OpenView;
   onClose: () => void;
-  initialTab?: PanelTab;
-  initialRecordRef?: string;
 }
 
-const DOMAIN_LABELS: Record<string, string> = {
-  condition: 'Conditions',
-  medication: 'Medications',
-  procedure: 'Procedures',
-  measurement: 'Labs',
-  observation: 'Observations',
-  genomic: 'Genomics',
-  imaging: 'Imaging',
-  general: 'General',
-};
+function Discussion({ threads, onOpen, refLabel }: { threads: AnchoredDiscussion[]; onOpen: OpenView; refLabel: (ref: string) => string }) {
+  if (threads.length === 0) return <p className="panel-empty">No comments on this record yet.</p>;
+  return (
+    <ul className="rows">
+      {threads.map((d) => (
+        <li key={d.id} className="row row-top"><span className="row-main">
+          <span className="row-meta">{d.user?.name ?? "Unknown"}, {formatDateTime(d.created_at)}</span>
+          {d.record_ref && <button type="button" className="ref-chip" onClick={() => onOpen(...viewForRef(d.record_ref ?? ""))}>{refLabel(d.record_ref)}</button>}
+          <span className="row-text">{d.content}</span>
+        </span></li>
+      ))}
+    </ul>
+  );
+}
 
-const TABS: { key: PanelTab; label: string }[] = [
-  { key: 'discuss', label: 'Discuss' },
-  { key: 'tasks', label: 'Tasks' },
-  { key: 'flags', label: 'Flags' },
-  { key: 'decisions', label: 'Decisions' },
-];
+function Composer({ patientId, caseId, refs, onClearRefs, refLabel }: Pick<CollaborationPanelProps, "patientId" | "refs" | "onClearRefs" | "refLabel"> & { caseId: number }) {
+  const [draft, setDraft] = useState("");
+  const queryClient = useQueryClient();
+  const post = useMutation({
+    mutationFn: async (content: string) => {
+      const ref = refs.length === 1 ? refs[0] : undefined;
+      const about = refs.length > 1 ? `About ${refs.map(refLabel).join(", ")}:\n` : "";
+      await apiClient.post(`/cases/${caseId}/discussions`, { content: about + content, record_ref: ref, domain: ref?.split(":")[0] });
+    },
+    onSuccess: () => {
+      setDraft("");
+      onClearRefs();
+      void queryClient.invalidateQueries({ queryKey: ["patient-collaboration", patientId] });
+      void queryClient.invalidateQueries({ queryKey: ["cases", caseId, "discussions"] });
+    },
+  });
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (draft.trim()) post.mutate(draft.trim());
+  };
+  return (
+    <form className="record-composer" onSubmit={submit}>
+      {refs.length > 0 && <p className="row-meta">About {refs.map(refLabel).join(", ")} <button type="button" className="link" onClick={onClearRefs}>Remove</button></p>}
+      <textarea className="form-input form-textarea" aria-label="Comment" placeholder="Comment for the case team" rows={3} maxLength={4000} value={draft} onChange={(e) => setDraft(e.target.value)} />
+      {post.isError && <p className="form-error" role="alert">{apiErrorMessage(post.error, "The comment was not posted. Try again.")}</p>}
+      <div className="toolbar"><Link className="link row-meta" to={`/cases/${caseId}?tab=discussion`}>Open the case discussion</Link>
+        <button type="submit" className="btn btn-primary btn-sm toolbar-end" disabled={!draft.trim() || post.isPending}>{post.isPending ? "Posting" : "Post"}</button></div>
+    </form>
+  );
+}
 
-export function CollaborationPanel({
-  patientId,
-  domain,
-  isOpen,
-  onClose,
-  initialTab = 'discuss',
-  initialRecordRef: _initialRecordRef,
-}: CollaborationPanelProps) {
-  const [activeTab, setActiveTab] = useState<PanelTab>(initialTab);
-
-  const { data: collab, isLoading } = usePatientCollaboration(patientId, domain);
-  const updateFlag = useUpdateFlag(patientId);
-  const updateTask = useUpdateTask(patientId);
-
-  const headerTitle = domain
-    ? `${DOMAIN_LABELS[domain] ?? domain} Context`
-    : 'All Activity';
+/** Discussion, tasks, flags and decisions beside the record they are about. */
+export function CollaborationPanel({ patientId, caseId, tab, onTab, refs, onClearRefs, refLabel, onOpen, onClose }: CollaborationPanelProps) {
+  const { data, isLoading, isError, refetch, isFetching } = usePatientCollaboration(patientId);
+  const [adding, setAdding] = useState(false);
+  const counts: Partial<Record<PanelTab, number>> = { tasks: (data?.tasks ?? []).length + (data?.follow_ups ?? []).length, flags: (data?.flags ?? []).length };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ x: 320 }}
-          animate={{ x: 0 }}
-          exit={{ x: 320 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed right-0 top-0 h-full w-80 z-40 flex flex-col shadow-lg"
-          style={{
-            background: '#1a1a2e',
-            borderLeft: '1px solid rgba(255, 255, 255, 0.08)',
-          }}
-        >
-          {/* Header */}
-          <div
-            className="flex items-center justify-between px-4 py-3 shrink-0"
-            style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}
-          >
-            <span className="text-sm font-semibold text-white truncate">
-              {headerTitle}
-            </span>
-            <button
-              onClick={onClose}
-              className="ml-2 p-1 rounded text-gray-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
-              aria-label="Close panel"
-            >
-              <X size={16} />
-            </button>
-          </div>
-
-          {/* Tabs */}
-          <div
-            className="flex shrink-0"
-            style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}
-          >
-            {TABS.map((tab) => (
-              <button
-                key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                className="flex-1 py-2 text-xs font-medium transition-colors relative"
-                style={{
-                  color: activeTab === tab.key ? '#a78bfa' : 'rgba(255,255,255,0.5)',
-                }}
-              >
-                {tab.label}
-                {activeTab === tab.key && (
-                  <span
-                    className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t"
-                    style={{ background: '#a78bfa' }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-
-          {/* Tab content */}
-          <div className="flex-1 overflow-y-auto">
-            {isLoading && (
-              <div className="p-3 text-sm text-gray-500">Loading...</div>
-            )}
-            {activeTab === 'discuss' && collab && (
-              <PanelDiscussionTab discussions={collab.discussions} patientId={patientId} domain={domain} />
-            )}
-            {activeTab === 'tasks' && collab && (
-              <PanelTasksTab
-                tasks={collab.tasks}
-                followUps={collab.follow_ups}
-                patientId={patientId}
-                onCompleteTask={(id) => updateTask.mutate({ taskId: id, data: { status: 'completed' } })}
-                onCompleteFollowUp={() => {/* follow-up completion requires Decision API */}}
-              />
-            )}
-            {activeTab === 'flags' && collab && (
-              <PanelFlagsTab
-                flags={collab.flags}
-                onResolve={(id) => updateFlag.mutate({ flagId: id, data: { resolve: true } })}
-              />
-            )}
-            {activeTab === 'decisions' && collab && (
-              <PanelDecisionsTab decisions={collab.decisions} />
-            )}
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <aside className="record-panel" aria-label="Team activity">
+      <div className="record-panel-head"><h2 className="section-title">Team activity</h2>
+        <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Close team activity" onClick={onClose}><X size={16} aria-hidden="true" /></button></div>
+      <div className="tab-bar" role="group" aria-label="Team activity sections">
+        {TABS.map((t) => <button key={t.id} type="button" className={`tab-item ${tab === t.id ? "active" : ""}`} aria-pressed={tab === t.id} onClick={() => onTab(t.id)}>{t.label}{counts[t.id] ? <span className="tab-count">{counts[t.id]}</span> : null}</button>)}
+      </div>
+      <div className="record-panel-body">
+        {isLoading && <div className="skeleton skeleton-card" role="status" aria-label="Loading team activity" />}
+        {isError && <QueryErrorState compact message="Team activity could not be loaded." onRetry={() => void refetch()} isRetrying={isFetching} />}
+        {data && tab === "discuss" && <Discussion threads={(data.discussions ?? [])} onOpen={onOpen} refLabel={refLabel} />}
+        {data && tab === "tasks" && <><WorkList patientId={patientId} tasks={data.tasks ?? []} followUps={data.follow_ups ?? []} />
+          <div className="panel-empty"><button type="button" className="btn btn-secondary btn-sm" onClick={() => setAdding(true)}><Plus size={14} aria-hidden="true" />Create task</button></div></>}
+        {data && tab === "flags" && <FlagList patientId={patientId} flags={data.flags ?? []} onOpen={onOpen} />}
+        {data && tab === "decisions" && <DecisionList decisions={data.decisions ?? []} />}
+      </div>
+      {tab === "discuss" && (caseId
+        ? <Composer patientId={patientId} caseId={caseId} refs={refs} onClearRefs={onClearRefs} refLabel={refLabel} />
+        : <p className="record-composer row-meta">Comments belong to a case. <Link className="link" to={`/cases?new=1&patient=${patientId}`}>Open a case</Link> to start a discussion.</p>)}
+      {adding && <TaskDialog patientId={patientId} onClose={() => setAdding(false)} />}
+    </aside>
   );
 }

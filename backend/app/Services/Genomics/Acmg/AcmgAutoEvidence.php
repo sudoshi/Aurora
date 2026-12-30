@@ -3,6 +3,7 @@
 namespace App\Services\Genomics\Acmg;
 
 use App\Models\Clinical\ClinVarVariant;
+use App\Models\Clinical\GenomicVariant;
 
 /**
  * Conservative auto-population of the SAFE ACMG criteria from data Aurora has
@@ -79,10 +80,11 @@ class AcmgAutoEvidence
     /**
      * PS1 (same amino-acid change) / PM5 (same residue, different change) by matching
      * the variant's protein change against pathogenic ClinVar variants in the same gene.
+     * PS1 needs a different nucleotide change, so a variant never supports itself.
      *
      * @return array<int, array{code:string,strength:string,data_source:string,evidence_value:string}>
      */
-    public function fromClinVar(string $gene, ?string $proteinHgvs): array
+    public function fromClinVar(string $gene, ?string $proteinHgvs, ?GenomicVariant $variant = null): array
     {
         $target = HgvsProtein::parse($proteinHgvs);
         if ($target === null) {
@@ -97,8 +99,10 @@ class AcmgAutoEvidence
             ->where('is_pathogenic', true)
             ->whereNotNull('hgvs')
             ->where('hgvs', 'like', '%'.$target['position'].'%')
-            ->limit(2000)
-            ->get(['hgvs', 'variation_id']);
+            ->orderBy('variation_id')
+            ->orderBy('id')
+            ->select(['id', 'hgvs', 'variation_id', 'position', 'reference_allele', 'alternate_allele', 'genome_build'])
+            ->cursor();
 
         $sameResidueDifferentAa = false;
 
@@ -108,6 +112,10 @@ class AcmgAutoEvidence
                 continue;
             }
             if ($other['alt'] === $target['alt']) {
+                if ($variant !== null && ! $this->isAnotherNucleotideChange($variant, $cv)) {
+                    continue;
+                }
+
                 return [[
                     'code' => 'PS1', 'strength' => 'strong', 'data_source' => 'auto:clinvar',
                     'evidence_value' => 'ClinVar pathogenic '.$cv->hgvs.($cv->variation_id ? " (VID {$cv->variation_id})" : ''),
@@ -124,5 +132,21 @@ class AcmgAutoEvidence
         }
 
         return [];
+    }
+
+    /** False unless the coordinates prove it: without them the ClinVar record may be this same variant. */
+    private function isAnotherNucleotideChange(GenomicVariant $variant, ClinVarVariant $known): bool
+    {
+        if (! $variant->ref_allele || ! $variant->alt_allele || ! $known->reference_allele || ! $known->alternate_allele) {
+            return false;
+        }
+        if (strcasecmp($variant->ref_allele, $known->reference_allele) !== 0
+            || strcasecmp($variant->alt_allele, $known->alternate_allele) !== 0) {
+            return true;
+        }
+
+        return $variant->position !== null && $known->position !== null
+            && $variant->genome_build !== null && $variant->genome_build === $known->genome_build
+            && (int) $variant->position !== (int) $known->position;
     }
 }

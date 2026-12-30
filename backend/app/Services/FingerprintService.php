@@ -128,7 +128,7 @@ class FingerprintService
         $results = $this->executeSimilarityQuery($fingerprint, $resolvedWeights, $limit);
 
         // Generate explanations for top results
-        if (! config('beta.synthetic') && $fingerprint->encoder_version !== 'structured-v2') {
+        if (! config('beta.synthetic') && $fingerprint->encoder_version !== 'structured-v3') {
             $results = $this->enrichWithExplanations($patientId, $results);
         }
 
@@ -419,9 +419,9 @@ class FingerprintService
     public function getStats(): array
     {
         $usable = PatientFingerprint::query()->where(function ($query) {
-            $query->where('encoder_version', 'structured-v2');
+            $query->where('encoder_version', 'structured-v3');
             if (! config('beta.synthetic')) {
-                $query->orWhereRaw("encoder_version ~ '^(ollama|sapbert)-v2-[a-f0-9]{16}$'");
+                $query->orWhereRaw("encoder_version ~ '^(ollama|sapbert)-v3-[a-f0-9]{16}$'");
             }
         });
         $total = (clone $usable)->where(fn ($q) => $q->where('genomic_available', true)

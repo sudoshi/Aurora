@@ -13,6 +13,7 @@ export interface ClinicalPatient {
   ethnicity: string | null;
   deceased_at: string | null;
   category?: AuroraDomainCategory | null;
+  identifiers?: { id: number; identifier_type: string; identifier_value: string }[];
 }
 
 export type ClinicalDomain =
@@ -73,7 +74,7 @@ export interface ConditionEra {
   condition_name: string;
   condition_code: string | null;
   start_date: string;
-  end_date: string;
+  end_date: string | null;
   occurrence_count: number;
 }
 
@@ -82,8 +83,7 @@ export interface DrugEra {
   drug_name: string;
   drug_code: string | null;
   start_date: string;
-  end_date: string;
-  exposure_count: number;
+  end_date: string | null;
   gap_days: number;
 }
 

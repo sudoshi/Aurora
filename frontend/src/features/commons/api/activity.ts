@@ -7,10 +7,11 @@ import { ACTIVITIES_KEY } from "./keys";
 // API functions
 // ---------------------------------------------------------------------------
 
-async function fetchActivities(slug: string): Promise<ActivityItem[]> {
-  const { data } = await apiClient.get<{ data: ActivityItem[] }>(
-    `/commons/channels/${slug}/activities`,
-  );
+/** One channel's activity, or everything the user can see when no channel is given. */
+async function fetchActivities(slug?: string): Promise<ActivityItem[]> {
+  const { data } = slug
+    ? await apiClient.get<{ data: ActivityItem[] }>(`/commons/channels/${slug}/activities`)
+    : await apiClient.get<{ data: ActivityItem[] }>("/commons/activities");
   return data.data;
 }
 
@@ -18,11 +19,10 @@ async function fetchActivities(slug: string): Promise<ActivityItem[]> {
 // TanStack Query hooks
 // ---------------------------------------------------------------------------
 
-export function useActivities(slug: string) {
+export function useActivities(slug?: string) {
   return useQuery({
-    queryKey: [ACTIVITIES_KEY, slug],
+    queryKey: [ACTIVITIES_KEY, slug ?? "all"],
     queryFn: () => fetchActivities(slug),
-    enabled: !!slug,
     staleTime: 30_000,
   });
 }

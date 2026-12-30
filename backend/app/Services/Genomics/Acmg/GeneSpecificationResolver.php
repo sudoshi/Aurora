@@ -25,7 +25,10 @@ class GeneSpecificationResolver
         if ($disease !== null) {
             $query->where(fn ($q) => $q->where('disease', $disease)->orWhereNull('disease'));
         }
-        $spec = $query->orderByDesc('spec_version')->first();
+        // Versions are semantic ("10.0.0" is newer than "9.0.0"), so SQL text order is wrong.
+        $spec = $query->orderBy('id')->get()
+            ->sort(fn (AcmgGeneSpecification $a, AcmgGeneSpecification $b): int => version_compare((string) $b->spec_version, (string) $a->spec_version))
+            ->first();
 
         $overrides = $spec?->criteria_overrides ?? [];
 

@@ -4,6 +4,11 @@ import react from '@vitejs/plugin-react-swc';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'path';
 
+// Point the dev server at a running Aurora stack, e.g.
+// VITE_API_TARGET=http://127.0.0.1:8190
+const apiTarget = process.env.VITE_API_TARGET;
+const proxied = ['/api', '/app', '/broadcasting', '/image', '/storage', '/sanctum', '/ohif', '/orthanc'];
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -15,6 +20,9 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     allowedHosts: ['aurora.acumenus.net'],
+    proxy: apiTarget
+      ? Object.fromEntries(proxied.map((path) => [`^${path}(/|$)`, { target: apiTarget, changeOrigin: false, ws: path === '/app' }]))
+      : undefined,
   },
   base: process.env.NODE_ENV === 'production' ? '/build/' : '/',
   build: {

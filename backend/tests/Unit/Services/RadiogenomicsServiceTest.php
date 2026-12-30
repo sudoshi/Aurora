@@ -162,4 +162,28 @@ describe('RadiogenomicsService::getPatientPanel', function () {
 
         expect($result['drug_exposures'])->toBe([]);
     });
+
+    it('keeps a drug warning unless the variant is recorded as harmless or uncertain', function (?string $label, bool $warned) {
+        $patient = ClinicalPatient::factory()->create();
+        GenomicVariant::factory()->create(['patient_id' => $patient->id, 'gene' => 'KRAS', 'variant' => 'p.Gly12Val', 'clinical_significance' => $label]);
+        GeneDrugInteraction::factory()->create(['gene' => 'KRAS', 'variant_pattern' => '*', 'drug' => 'Cetuximab', 'relationship' => 'resistant']);
+
+        expect($this->service->getPatientPanel($patient->id)['correlations'])->toHaveCount($warned ? 1 : 0);
+    })->with([
+        'no label' => [null, true], 'somatic label' => ['Oncogenic', true], 'pathogenic' => ['pathogenic', true],
+        'uncertain' => ['VUS', false], 'benign' => ['Benign', false], 'likely benign' => ['Likely benign', false],
+    ]);
+
+    it('matches a protein change in either spelling', function (string $variant, bool $matches) {
+        $patient = ClinicalPatient::factory()->create();
+        GenomicVariant::factory()->create(['patient_id' => $patient->id, 'gene' => 'KRAS', 'variant' => $variant, 'clinical_significance' => 'oncogenic']);
+        GeneDrugInteraction::factory()->create(['gene' => 'KRAS', 'variant_pattern' => 'G12C', 'drug' => 'Sotorasib', 'relationship' => 'sensitive']);
+        $panel = $this->service->getPatientPanel($patient->id);
+
+        expect($panel['correlations'])->toHaveCount($matches ? 1 : 0)
+            ->and($panel['recommendations'])->toHaveCount($matches ? 1 : 0);
+    })->with([
+        ['G12C', true], ['p.Gly12Cys', true], ['NM_004985.5:c.34G>T (p.Gly12Cys)', true],
+        ['NM_004985.5:c.35G>A (p.Gly12Asp)', false],
+    ]);
 });

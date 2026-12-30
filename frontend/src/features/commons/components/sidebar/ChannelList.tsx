@@ -1,171 +1,80 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { Archive, Plus, Search } from "lucide-react";
 import type { Channel } from "../../types";
-import { useUnreadCounts, useDirectMessages } from "../../api";
-import { avatarColor } from "../../utils/avatarColor";
-import { ChannelSearch } from "./ChannelSearch";
+import { useDirectMessages, useUnreadCounts } from "../../api";
+import { Initials } from "../Initials";
+import { useOpenDirectMessage } from "../../hooks/useOpenDirectMessage";
+import { ArchivedChannels } from "./ArchivedChannels";
 import { CreateChannelModal } from "./CreateChannelModal";
+import { NewDirectMessage } from "./NewDirectMessage";
 
 interface ChannelListProps {
   channels: Channel[];
-  activeSlug: string;
+  /** Null while the page shows a shared view rather than a channel. */
+  activeSlug: string | null;
 }
 
 export function ChannelList({ channels, activeSlug }: ChannelListProps) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  const { data: unreadCounts = {} } = useUnreadCounts();
-  const { data: dms = [] } = useDirectMessages();
+  const [dialog, setDialog] = useState<"create" | "archived" | "message" | null>(null);
+  const openDirectMessage = useOpenDirectMessage();
+  const { data: unread = {} } = useUnreadCounts();
+  const { data: directMessages = [] } = useDirectMessages();
 
-  const filtered = useMemo(() => {
-    if (!search) return channels;
-    const q = search.toLowerCase();
-    return channels.filter((c) => c.name.toLowerCase().includes(q));
-  }, [channels, search]);
-
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const topicChannels = filtered.filter((c) => c.type === "topic" || c.type === "custom");
-  const caseChannels = filtered.filter((c) => c.type === "case");
+  // Ask Abby has its own entry above the channels.
+  const listed = channels.filter((channel) => channel.slug !== "ask-abby" && channel.name.toLowerCase().includes(search.trim().toLowerCase()));
+  const groups = [
+    { label: "Channels", items: listed.filter((channel) => channel.type !== "case"), canCreate: true },
+    { label: "Case channels", items: listed.filter((channel) => channel.type === "case"), canCreate: false },
+  ].filter((group) => group.canCreate || group.items.length > 0);
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="px-3 pb-2">
-        <ChannelSearch onSearch={setSearch} />
+    <>
+      <div className="search-bar" style={{ marginTop: 12 }}>
+        <Search size={15} aria-hidden="true" />
+        <input type="text" aria-label="Find a channel" placeholder="Find a channel" value={search} onChange={(event) => setSearch(event.target.value)} />
       </div>
-
-      <div className="flex items-center justify-between px-4 pt-4 pb-1">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-          Channels
-        </p>
-        <button
-          type="button"
-          onClick={() => setShowCreateModal(true)}
-          aria-label="Create channel"
-          title="Create channel"
-          className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-        >
-          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-      </div>
-      {topicChannels.map((ch) => (
-        <ChannelItem
-          key={ch.id}
-          channel={ch}
-          isActive={ch.slug === activeSlug}
-          onClick={() => navigate(`/commons/${ch.slug}`)}
-          unreadCount={unreadCounts[ch.slug] ?? 0}
-        />
-      ))}
-
-      {/* AI Assistant */}
-      <SectionLabel>AI Assistant</SectionLabel>
-      <button
-        onClick={() => navigate("/commons/ask-abby")}
-        className={`flex items-center gap-2 py-1.5 px-4 text-[13px] transition-colors ${
-          activeSlug === "ask-abby"
-            ? "border-l-2 border-emerald-500 bg-emerald-500/15 text-foreground"
-            : "border-l-2 border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-        }`}
-      >
-        <span className="text-emerald-500">✦</span>
-        ask-abby
-      </button>
-
-      {caseChannels.length > 0 && (
-        <>
-          <SectionLabel>Case Channels</SectionLabel>
-          {caseChannels.map((ch) => (
-            <ChannelItem
-              key={ch.id}
-              channel={ch}
-              isActive={ch.slug === activeSlug}
-              onClick={() => navigate(`/commons/${ch.slug}`)}
-              unreadCount={unreadCounts[ch.slug] ?? 0}
-            />
-          ))}
-        </>
-      )}
-
-      <SectionLabel>Direct Messages</SectionLabel>
-      {dms.length === 0 ? (
-        <p className="px-4 text-xs italic text-muted-foreground">
-          Click a user to start a conversation
-        </p>
-      ) : (
-        dms.map((dm) => (
-          <button
-            key={dm.id}
-            onClick={() => navigate(`/commons/${dm.slug}`)}
-            className={`flex items-center gap-2 py-1.5 px-4 text-[13px] transition-colors border-l-2 ${
-              dm.slug === activeSlug
-                ? "border-primary bg-primary/15 text-foreground"
-                : "border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-            }`}
-          >
-            {dm.other_user && (
-              <div
-                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[8px] font-semibold text-white"
-                style={{ backgroundColor: avatarColor(dm.other_user.id) }}
-              >
-                {dm.other_user.name.split(" ").map((p) => p[0]).join("").toUpperCase().slice(0, 2)}
-              </div>
+      {groups.map((group) => (
+        <div key={group.label}>
+          <div className="commons-group">
+            <span>{group.label}</span>
+            {group.canCreate && (
+              <span className="row-actions">
+                <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Archived channels" title="Archived channels" onClick={() => setDialog("archived")}><Archive size={15} aria-hidden="true" /></button>
+                <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Create channel" title="Create channel" onClick={() => setDialog("create")}><Plus size={15} aria-hidden="true" /></button>
+              </span>
             )}
-            <span className="truncate">
-              {dm.other_user?.name ?? "Unknown"}
-            </span>
-          </button>
-        ))
-      )}
-
-      {showCreateModal && (
-        <CreateChannelModal onClose={() => setShowCreateModal(false)} />
-      )}
-    </div>
-  );
-}
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="px-4 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-      {children}
-    </p>
-  );
-}
-
-function ChannelItem({
-  channel,
-  isActive,
-  onClick,
-  unreadCount = 0,
-}: {
-  channel: Channel;
-  isActive: boolean;
-  onClick: () => void;
-  unreadCount?: number;
-}) {
-  const hasUnread = unreadCount > 0 && !isActive;
-  const displayCount = unreadCount > 99 ? "99+" : String(unreadCount);
-
-  return (
-    <button
-      onClick={onClick}
-      className={`flex items-center justify-between py-1.5 px-4 text-[13px] transition-all duration-150 ${
-        isActive
-          ? "border-l-2 border-primary bg-primary/10 text-foreground shadow-[inset_0_0_20px_rgba(13,148,136,0.06)]"
-          : hasUnread
-            ? "border-l-2 border-transparent text-foreground hover:bg-white/[0.04]"
-            : "border-l-2 border-transparent text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"
-      }`}
-    >
-      <span className={`truncate ${hasUnread ? "font-bold" : ""}`}>
-        # {channel.slug}
-      </span>
-      {hasUnread && (
-        <span className="ml-auto shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-semibold leading-none text-primary-foreground min-w-[18px] text-center">
-          {displayCount}
-        </span>
-      )}
-    </button>
+          </div>
+          {group.items.map((channel) => {
+            const count = channel.slug === activeSlug ? 0 : (unread[channel.id] ?? 0);
+            return (
+              <button key={channel.id} type="button" className={count > 0 ? "commons-item is-unread" : "commons-item"} aria-current={channel.slug === activeSlug ? "page" : undefined} onClick={() => navigate(`/commons/${channel.slug}`)}>
+                <span className="label"># {channel.slug}</span>
+                {count > 0 && <span className="nav-count" title={`${count} unread`}>{count > 99 ? "99+" : count}<span className="sr-only"> unread</span></span>}
+              </button>
+            );
+          })}
+          {group.items.length === 0 && <p className="panel-empty" style={{ padding: "2px 8px" }}>No channel matches.</p>}
+        </div>
+      ))}
+      <div className="commons-group">
+        <span>Direct messages</span>
+        <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="New message" title="New message" onClick={() => setDialog("message")}><Plus size={15} aria-hidden="true" /></button>
+      </div>
+      {directMessages.map((conversation) => {
+        const name = conversation.other_user?.name ?? "Former user";
+        return (
+              <button key={conversation.id} type="button" className="commons-item" aria-current={conversation.slug === activeSlug ? "page" : undefined} onClick={() => navigate(`/commons/${conversation.slug}`)}>
+                <Initials name={name} small /><span className="label">{name}</span>
+                {(unread[conversation.id] ?? 0) > 0 && conversation.slug !== activeSlug && <span className="nav-count">{unread[conversation.id]}<span className="sr-only"> unread</span></span>}
+              </button>
+        );
+      })}
+      {dialog === "create" && <CreateChannelModal onClose={() => setDialog(null)} />}
+      {dialog === "archived" && <ArchivedChannels onClose={() => setDialog(null)} />}
+      {dialog === "message" && <NewDirectMessage onClose={() => setDialog(null)} onChoose={(userId) => { setDialog(null); openDirectMessage(userId); }} />}
+    </>
   );
 }

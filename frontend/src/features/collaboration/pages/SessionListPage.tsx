@@ -1,257 +1,97 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  Plus, Loader2, Calendar, Users, Briefcase,
-  ChevronDown, ChevronUp, Radio, Clock,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useSessions, useCreateSession } from "../hooks/useSessions";
-import { SessionForm } from "../components/SessionForm";
-import type { Session, SessionFilters, CreateSessionData, UpdateSessionData } from "../types/session";
+import { useCallback } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { StateBadge } from "@/components/ui/StateBadge";
+import { apiErrorMessage } from "@/lib/api-error";
+import { formatDate, formatDateTime } from "@/lib/dates";
+import { SessionForm } from "../components/SessionForm";
+import { useCreateSession, useSessions } from "../hooks/useSessions";
+import { SESSION_TYPES, sessionTypeLabel } from "../options";
+import type { Session, SessionType } from "../types/session";
 
-// ── Color maps ───────────────────────────────────────────────────────────────
+// formatDate reads midnight UTC as a date without a time, but a session can start at that instant.
+const localDay = (at: string) => formatDate(new Date(at).toString(), { weekday: "short", month: "short", day: "numeric" });
+const localTime = (at: string) => formatDateTime(at).split(", ").pop();
+const isOpen = (s: Session) => s.status === "scheduled" || s.status === "live";
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-const TYPE_COLORS: Record<string, { bg: string; text: string }> = {
-  tumor_board:       { bg: "#F0607A15", text: "#F0607A" },
-  mdc:               { bg: "#60A5FA15", text: "#60A5FA" },
-  surgical_planning: { bg: "#2DD4BF15", text: "#2DD4BF" },
-  grand_rounds:      { bg: "#A78BFA15", text: "#A78BFA" },
-  ad_hoc:            { bg: "#F59E0B15", text: "#F59E0B" },
-};
-
-const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
-  scheduled: { bg: "#60A5FA15", text: "#60A5FA" },
-  live:      { bg: "#2DD4BF15", text: "#2DD4BF" },
-  completed: { bg: "#4A506815", text: "#4A5068" },
-  cancelled: { bg: "#2A2A6015", text: "#4A5068" },
-};
-
-// ── Session card ─────────────────────────────────────────────────────────────
-
-function SessionCard({ session }: { session: Session }) {
-  const navigate = useNavigate();
-  const typeCfg = TYPE_COLORS[session.session_type] ?? { bg: "#2A2A6020", text: "#9AA3BA" };
-  const statusCfg = STATUS_COLORS[session.status] ?? { bg: "#2A2A6020", text: "#9AA3BA" };
-
-  const scheduledDate = new Date(session.scheduled_at);
-  const dateStr = scheduledDate.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
-  const timeStr = scheduledDate.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
-  const caseCount = session.session_cases?.length ?? 0;
-  const participantCount = session.participants?.length ?? 0;
-
+function SessionRows({ title, note, sessions }: { title: string; note: string; sessions: Session[] }) {
+  const id = `sessions-${title.toLowerCase()}`;
   return (
-    <button
-      type="button"
-      onClick={() => navigate(`/sessions/${session.id}`)}
-      className={cn(
-        "w-full text-left rounded-lg border border-[#1C1C48] bg-[#10102A] p-4 transition-all",
-        "hover:border-[#2DD4BF]/30 hover:bg-[#16163A] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40",
-        session.status === "live" && "border-[#2DD4BF]/40",
+    <section aria-labelledby={id}>
+      <div className="section-head"><h2 className="section-title" id={id}>{title}</h2>{sessions.length === 0 && <span className="section-note">{note}</span>}</div>
+      {sessions.length > 0 && (
+        <ul className="rows panel panel-flush">
+          {sessions.map((s) => (
+            <li key={s.id}>
+              <Link className="row session-row" to={`/sessions/${s.id}`}>
+                <span className="session-date"><strong>{localDay(s.scheduled_at)}</strong>{localTime(s.scheduled_at)}</span>
+                <span className="row-main">
+                  <span className="row-title" style={{ fontWeight: 600 }}>{s.title}</span>
+                  {s.description && <span className="row-meta">{s.description}</span>}
+                  <span className="row-meta">{sessionTypeLabel(s.session_type)}, {s.duration_minutes} min, {plural(s.session_cases_count ?? 0, "case", "cases")}, {plural(s.participants_count ?? 0, "participant", "participants")}</span>
+                </span>
+                {s.status !== "scheduled" && <StateBadge value={s.status} />}
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
-    >
-      {/* Top row */}
-      <div className="mb-3 flex items-center gap-2">
-        <span
-          className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
-          style={{ backgroundColor: typeCfg.bg, color: typeCfg.text }}
-        >
-          {session.session_type.replace(/_/g, " ")}
-        </span>
-        <span
-          className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium capitalize"
-          style={{ backgroundColor: statusCfg.bg, color: statusCfg.text }}
-        >
-          {session.status === "live" && (
-            <Radio size={8} className="animate-pulse" />
-          )}
-          {session.status}
-        </span>
-      </div>
-
-      {/* Title */}
-      <h3 className="mb-1 text-sm font-semibold text-[#E8ECF4]">
-        {session.title}
-      </h3>
-      {session.description && (
-        <p className="mb-3 text-xs text-[#7A8298] line-clamp-1">
-          {session.description}
-        </p>
-      )}
-
-      {/* Bottom row */}
-      <div className="flex items-center justify-between border-t border-[#16163A] pt-3">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
-            <Calendar size={10} />
-            <span className="font-['IBM_Plex_Mono',monospace]">{dateStr}</span>
-          </span>
-          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
-            <Clock size={10} />
-            <span className="font-['IBM_Plex_Mono',monospace]">{timeStr}</span>
-          </span>
-          <span className="text-[10px] text-[var(--text-muted)]">
-            ({session.duration_minutes}m)
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          {caseCount > 0 && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
-              <Briefcase size={10} />
-              {caseCount} case{caseCount !== 1 ? "s" : ""}
-            </span>
-          )}
-          {participantCount > 0 && (
-            <span className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
-              <Users size={10} />
-              {participantCount}
-            </span>
-          )}
-        </div>
-      </div>
-    </button>
+    </section>
   );
 }
 
-// ── Main page ────────────────────────────────────────────────────────────────
-
 export default function SessionListPage() {
-  const [filters] = useState<SessionFilters>({ page: 1, per_page: 50 });
-  const [showForm, setShowForm] = useState(false);
-  const [showPast, setShowPast] = useState(false);
-
-  const { data, isLoading, isError, isFetching, refetch } = useSessions(filters);
-  const createSession = useCreateSession();
-
-  const sessions = data?.data ?? [];
-
-  const upcoming = sessions.filter(
-    (s) => s.status === "scheduled" || s.status === "live",
-  );
-  const past = sessions.filter(
-    (s) => s.status === "completed" || s.status === "cancelled",
-  );
-
-  const handleCreate = (formData: CreateSessionData | UpdateSessionData) => {
-    createSession.mutate(formData as CreateSessionData, {
-      onSuccess: () => setShowForm(false),
-    });
-  };
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const create = useCreateSession();
+  const type = params.get("type") as SessionType | null;
+  const page = Number(params.get("page")) || 1;
+  const sessions = useSessions({ ...(type && { session_type: type }), page, per_page: 100 });
+  const change = useCallback((updates: Record<string, string | null>) => setParams((current) => {
+    const next = new URLSearchParams(current);
+    for (const [key, value] of Object.entries(updates)) { if (value) next.set(key, value); else next.delete(key); }
+    return next;
+  }, { replace: true }), [setParams]);
+  const { reset } = create;
+  const closeForm = useCallback(() => { reset(); change({ new: null }); }, [reset, change]);
+  const all = sessions.data?.data ?? [];
+  const open = all.filter(isOpen);
+  const past = all.filter((s) => !isOpen(s)).sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at));
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
+    <div className="stack">
+      <header className="page-header" style={{ marginBottom: 0 }}>
         <div>
-          <h1 className="text-2xl font-bold text-[#E8ECF4]">Sessions</h1>
-          <p className="mt-1 text-sm text-[#7A8298]">
-            Collaborative review sessions and conferences
-          </p>
+          <h1 className="page-title">Sessions</h1>
+          <p className="page-subtitle">Board meetings with an agenda of cases, the people invited, and the decisions they record.</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowForm(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#2DD4BF] px-4 py-2 text-sm font-semibold text-[#0A0A18] transition-colors hover:bg-[#25B8A5]"
-        >
-          <Plus size={16} />
-          Schedule Session
-        </button>
+        <div className="page-actions"><button type="button" className="btn btn-primary" onClick={() => change({ new: "1" })}>Schedule session</button></div>
+      </header>
+      <div className="toolbar" role="group" aria-label="Session type">
+        <button type="button" className="filter-chip" aria-pressed={!type} onClick={() => change({ type: null, page: null })}>All types</button>
+        {SESSION_TYPES.map((t) => <button key={t.value} type="button" className="filter-chip" aria-pressed={type === t.value} onClick={() => change({ type: t.value, page: null })}>{t.label}</button>)}
       </div>
-
-      {/* Loading */}
-      {isLoading ? (
-        <div className="flex items-center justify-center gap-2 py-16 text-sm text-[var(--text-muted)]">
-          <Loader2 size={24} className="animate-spin text-[var(--text-muted)]" aria-hidden="true" />
-          <span>Loading sessions...</span>
+      {sessions.isLoading && <div role="status" className="skeleton" style={{ height: 260 }} aria-label="Loading sessions" />}
+      {sessions.isError && <QueryErrorState message="Unable to load sessions. Please try again." onRetry={() => sessions.refetch()} isRetrying={sessions.isFetching} />}
+      {sessions.data && all.length === 0 && (
+        <div className="empty-state">
+          <h2 className="empty-title">{type ? `No ${sessionTypeLabel(type).toLowerCase()} session` : "No sessions yet"}</h2>
+          <p className="empty-message">Schedule one, then add cases to its agenda.</p>
         </div>
-      ) : isError ? (
-        <QueryErrorState
-          message="Unable to load review sessions. Please try again."
-          onRetry={() => void refetch()}
-          isRetrying={isFetching}
-        />
-      ) : sessions.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-16">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#16163A]">
-            <Calendar size={24} className="text-[#7A8298]" />
-          </div>
-          <h3 className="text-lg font-semibold text-[#E8ECF4]">No sessions yet</h3>
-          <p className="mt-2 text-sm text-[#7A8298]">
-            Schedule your first collaborative session.
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowForm(true)}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#2DD4BF] px-4 py-2 text-sm font-semibold text-[#0A0A18] transition-colors hover:bg-[#25B8A5]"
-          >
-            <Plus size={16} />
-            Schedule Session
-          </button>
-        </div>
-      ) : (
-        <>
-          {/* Upcoming / Live */}
-          <div>
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#7A8298]">
-              Upcoming &amp; Live
-              <span className="ml-2 font-['IBM_Plex_Mono',monospace] text-[var(--text-muted)]">
-                ({upcoming.length})
-              </span>
-            </h2>
-            {upcoming.length > 0 ? (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {upcoming.map((s) => (
-                  <SessionCard key={s.id} session={s} />
-                ))}
-              </div>
-            ) : (
-              <p className="rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-8 text-center text-sm text-[var(--text-muted)]">
-                No upcoming sessions
-              </p>
-            )}
-          </div>
-
-          {/* Past sessions */}
-          {past.length > 0 && (
-            <div>
-              <button
-                type="button"
-                onClick={() => setShowPast(!showPast)}
-                className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#7A8298] transition-colors hover:text-[#B4BAC8]"
-              >
-                Past Sessions
-                <span className="font-['IBM_Plex_Mono',monospace] text-[var(--text-muted)]">
-                  ({past.length})
-                </span>
-                {showPast ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-              </button>
-              {showPast && (
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {past.map((s) => (
-                    <SessionCard key={s.id} session={s} />
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </>
       )}
-
-      {/* Create session modal */}
-      {showForm && (
-        <SessionForm
-          isPending={createSession.isPending}
-          onSubmit={handleCreate}
-          onClose={() => setShowForm(false)}
-        />
+      {all.length > 0 && <><SessionRows title="Upcoming" note="Nothing is scheduled." sessions={open} /><SessionRows title="Past" note="No session has ended." sessions={past} /></>}
+      {sessions.data && sessions.data.last_page > 1 && (
+        <nav className="pagination" aria-label="Pages">
+          <button type="button" className="btn btn-secondary btn-sm" disabled={page <= 1} onClick={() => change({ page: String(page - 1) })}>Previous</button>
+          <span>Page {page} of {sessions.data.last_page}</span>
+          <button type="button" className="btn btn-secondary btn-sm" disabled={page >= sessions.data.last_page} onClick={() => change({ page: String(page + 1) })}>Next</button>
+        </nav>
+      )}
+      {params.get("new") && (
+        <SessionForm isPending={create.isPending} onClose={closeForm}
+          error={create.isError ? apiErrorMessage(create.error, "Unable to schedule the session. Please try again.") : null}
+          onSubmit={(data) => create.mutate(data, { onSuccess: (s) => navigate(`/sessions/${s.id}`) })} />
       )}
     </div>
   );

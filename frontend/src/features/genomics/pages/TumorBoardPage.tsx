@@ -1,394 +1,170 @@
-/**
- * Molecular Tumor Board Dashboard
- *
- * Per-patient molecular evidence panel:
- * - Recorded variants with Aurora clinical significance and actionability tier
- * - Patient demographics
- * - Outcomes from molecularly similar patients (excluding index patient, grouped by common recorded gene)
- * - Drug exposure patterns in similar patients
- */
-import { useState } from "react";
+import { sexLabel } from "@/config/clinical";
+import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Dna,
-  User,
-  Users,
-  Pill,
-  FileText,
-  Loader2,
-  ShieldAlert,
-  ShieldCheck,
-  ShieldQuestion,
-  Info,
-} from "lucide-react";
-import apiClient from "@/lib/api-client";
-import { QueryErrorState } from "@/components/ui/QueryErrorState";
 import { PatientAutocomplete } from "@/components/ui/PatientAutocomplete";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { useRoster } from "@/features/workspace/api";
+import apiClient from "@/lib/api-client";
+import { humanize } from "@/lib/dates";
+import { BarList } from "../components/BarList";
+import { Call } from "../components/Call";
+import { usePatientNames } from "../hooks/usePatientNames";
+import { formatFraction, formatLocus } from "../utils/variantClassification";
 
-interface Variant {
+interface BoardVariant {
   id: number;
   gene: string | null;
   variant?: string | null;
   hgvs_p: string | null;
   hgvs_c: string | null;
   variant_type: string | null;
+  /** Actionability tier. */
   variant_class: string | null;
   clinical_significance?: string | null;
   clinvar_significance: string | null;
-  clinvar_id: string | null;
   allele_frequency: number | null;
   zygosity: string | null;
   chromosome: string | null;
   position: number | null;
 }
 
-interface SimilarOutcome {
-  gene: string;
-  n_similar: number;
-  median_survival_days: number | null;
-  event_rate: number;
-}
-
-interface DrugPattern {
-  drug: string;
-  n: number;
-  pct: number;
-}
-
-interface Panel {
+interface Board {
   person_id: number;
-  variants: Variant[];
+  variants: BoardVariant[];
+  truncated?: boolean;
   demographics: Record<string, string | number> | null;
   actionable_genes: string[];
-  similar_patients: SimilarOutcome[];
-  drug_patterns: DrugPattern[];
+  similar_patients: { gene: string; n_similar: number; median_survival_days: number | null; event_rate: number }[];
+  drug_patterns: { drug: string; n: number; pct: number }[];
   evidence_summary: string;
 }
 
-const SIGNIFICANCE_SEVERITY: Record<
-  string,
-  { color: string; icon: typeof ShieldAlert; label: string }
-> = {
-  pathogenic: { color: "text-[#F0607A]", icon: ShieldAlert, label: "Pathogenic" },
-  "likely pathogenic": { color: "text-orange-400", icon: ShieldAlert, label: "Likely Pathogenic" },
-  likely_pathogenic: { color: "text-orange-400", icon: ShieldAlert, label: "Likely Pathogenic" },
-  "uncertain significance": { color: "text-amber-400", icon: ShieldQuestion, label: "VUS" },
-  vus: { color: "text-amber-400", icon: ShieldQuestion, label: "VUS" },
-  "likely benign": { color: "text-blue-400", icon: ShieldCheck, label: "Likely Benign" },
-  likely_benign: { color: "text-blue-400", icon: ShieldCheck, label: "Likely Benign" },
-  benign: { color: "text-[#2DD4BF]", icon: ShieldCheck, label: "Benign" },
-};
-
-function significanceInfo(sig: string | null | undefined) {
-  if (!sig) return null;
-  const key = sig.toLowerCase().trim();
-  for (const [k, v] of Object.entries(SIGNIFICANCE_SEVERITY)) {
-    if (key === k || key.includes(k)) return v;
-  }
-  return { color: "text-[#B4BAC8]", icon: ShieldQuestion, label: sig };
+function useBoard(patientId: number | null) {
+  return useQuery({
+    queryKey: ["genomics", "tumor-board", patientId],
+    queryFn: async () => (await apiClient.get<{ data: Board }>(`/genomics/tumor-board/${patientId}`)).data.data,
+    enabled: patientId !== null,
+  });
 }
 
-function formatAlteration(v: Variant): string {
-  if (v.variant) return v.variant;
-  if (v.hgvs_p) return v.hgvs_p;
-  if (v.hgvs_c) return v.hgvs_c;
-  if (v.chromosome && v.position != null) return `${v.chromosome}:${v.position}`;
-  return v.chromosome ?? "\u2014";
+function PatientPicks({ onPick }: { onPick: (id: number) => void }) {
+  const { data } = useRoster();
+  const patients = (data ?? []).filter((p) => p.counts.genomic).sort((a, b) => b.counts.genomic! - a.counts.genomic!);
+  if (patients.length === 0) return null;
+  return (
+    <section>
+      <div className="section-head"><h2 className="section-title">Patients with recorded variants</h2></div>
+      <div className="panel panel-flush">
+        <ul className="rows">
+          {patients.map((p) => (
+            <li key={p.id}>
+              <button type="button" className="row" onClick={() => onPick(p.id)}>
+                <span className="row-main"><span className="row-title">{p.first_name} {p.last_name}</span><span className="row-meta">{p.primary_condition ?? p.mrn}</span></span>
+                <span className="num">{p.counts.genomic} {p.counts.genomic === 1 ? "variant" : "variants"}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Evidence({ board }: { board: Board }) {
+  const nameOf = usePatientNames();
+  return (
+    <>
+      <section className="panel">
+        <div className="section-head">
+          <h2 className="section-title">{nameOf(board.person_id)}</h2>
+          <Link className="section-action" to={`/profiles/${board.person_id}`}>Open record</Link>
+        </div>
+        <p className="prose">{board.evidence_summary}</p>
+        {board.actionable_genes.length > 0 && <p className="mt-2 flex flex-wrap gap-2">{board.actionable_genes.map((g) => <span key={g} className="badge">{`${g}, recorded tier I/II`}</span>)}</p>}
+        {board.demographics && Object.keys(board.demographics).length > 0 && (
+          <dl className="definition mt-3">{Object.entries(board.demographics).map(([k, v]) => <div key={k} className="contents"><dt>{humanize(k)}</dt><dd>{k === "sex" || k === "gender" ? sexLabel(String(v)) : String(v)}</dd></div>)}</dl>
+        )}
+      </section>
+
+      <section>
+        <div className="section-head"><h2 className="section-title">Recorded variants</h2>{board.truncated && <span className="section-note">Only the newest {board.variants.length} are shown.</span>}</div>
+        <div className="panel panel-flush"><div className="table-wrap" tabIndex={0} role="region" aria-label="Recorded variants">
+          <table className="data-table">
+            <thead><tr><th scope="col">Gene</th><th scope="col">Alteration</th><th scope="col">Type</th><th scope="col">Actionability</th><th scope="col" className="right">Allele fraction</th><th scope="col">Classification</th></tr></thead>
+            <tbody>
+              {board.variants.length === 0 && <tr><td colSpan={6} className="table-empty">No variant is recorded for this patient</td></tr>}
+              {board.variants.map((v) => (
+                <tr key={v.id}>
+                  <td><span className="gene">{v.gene ?? "Unknown"}</span></td>
+                  <td className="mono variant-cell">{v.variant ?? v.hgvs_p ?? v.hgvs_c ?? formatLocus({ ...v, reference_allele: null, alternate_allele: null })}</td>
+                  <td>{v.variant_type ?? "Not recorded"}</td>
+                  <td>{v.variant_class?.includes("_") ? humanize(v.variant_class) : v.variant_class ?? "Not recorded"}</td>
+                  <td className="right">{formatFraction(v.allele_frequency)}</td>
+                  <td><Call value={v.clinical_significance ?? v.clinvar_significance} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div></div>
+      </section>
+
+      <div className="halves">
+        <section>
+          <div className="section-head"><h2 className="section-title">Outcomes in molecularly similar patients</h2></div>
+          <div className="panel panel-flush"><div className="table-wrap" tabIndex={0} role="region" aria-label="Shared genes and survival">
+            <table className="data-table">
+              <thead><tr><th scope="col">Shared gene</th><th scope="col" className="right">Patients</th><th scope="col">Median survival</th><th scope="col" className="right">Recorded deaths</th></tr></thead>
+              <tbody>
+                {board.similar_patients.length === 0 && <tr><td colSpan={4} className="table-empty">No other patient has a variant in the same genes</td></tr>}
+                {board.similar_patients.map((s) => (
+                  <tr key={s.gene}>
+                    <td><span className="gene">{s.gene}</span></td>
+                    <td className="right">{s.n_similar.toLocaleString()}</td>
+                    <td>{s.median_survival_days !== null ? `${Math.round(s.median_survival_days / 30.44)} months` : "Not reached"}</td>
+                    <td className="right">{(s.event_rate * 100).toFixed(0)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div></div>
+        </section>
+        <section>
+          <div className="section-head"><h2 className="section-title">Drugs they received</h2><span className="section-note">Share of similar patients</span></div>
+          <div className="panel">
+            {board.drug_patterns.length === 0 ? <p className="row-meta">No drug is recorded for similar patients.</p>
+              : <BarList labelWidth={210} color="var(--domain-medication)" items={board.drug_patterns.map((d) => ({ label: d.drug, percent: d.pct, value: `${d.pct}% (${d.n})` }))} />}
+          </div>
+        </section>
+      </div>
+    </>
+  );
 }
 
 export default function TumorBoardPage() {
-  const [submitted, setSubmitted] = useState<number | null>(null);
-
-  const { data: panel, isLoading, isError, isFetching, refetch } = useQuery({
-    queryKey: ["genomics", "tumor-board", submitted],
-    queryFn: async () => {
-      const { data } = await apiClient.get(`/genomics/tumor-board/${submitted}`);
-      return data.data as Panel;
-    },
-    enabled: submitted !== null,
-  });
+  const [params, setParams] = useSearchParams();
+  const requested = Number(params.get("patient"));
+  const patientId = requested > 0 ? requested : null;
+  const { data: board, isError, isFetching, refetch } = useBoard(patientId);
+  const pick = (id: number) => setParams({ patient: String(id) });
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center justify-center w-9 h-9 rounded-md bg-[#A78BFA]/12 flex-shrink-0">
-          <Dna size={18} style={{ color: "#A78BFA" }} aria-hidden="true" />
-        </div>
+    <div className="stack">
+      <header className="page-header">
         <div>
-          <h1 className="text-2xl font-bold text-[#E8ECF4]">Molecular Tumor Board</h1>
-          <p className="text-sm text-[var(--text-muted)]">
-            Per-patient molecular evidence panel — recorded variants, similar patient outcomes, and drug patterns
-          </p>
+          <h1 className="page-title">Molecular board</h1>
+          <p className="page-subtitle">One patient's variants beside what happened to others with variants in the same genes.</p>
         </div>
+        {patientId !== null && <div className="page-actions"><button type="button" className="btn btn-ghost" onClick={() => setParams({})}>All patients</button></div>}
+      </header>
+      <div className="form-group">
+        <label className="form-label" htmlFor="tumor-board-patient">Select patient (name, MRN or ID)</label>
+        <PatientAutocomplete id="tumor-board-patient" placeholder="Name, MRN or ID" submitLabel="Load panel" onSelect={pick} />
       </div>
-
-      {/* Research-use & scope notice */}
-      <div
-        role="note"
-        className="flex items-start gap-2.5 rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3 text-xs text-[#B4BAC8]"
-      >
-        <Info size={14} className="mt-0.5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
-        <p>
-          <strong className="text-[#E8ECF4]">Research Use Only:</strong> Similar-patient outcomes and drug patterns exclude the index patient, group by common recorded gene, and measure survival from first recorded visit. Median survival displays &ldquo;Not reached&rdquo; when not reached (for example when no deaths are recorded in synthetic datasets).
-        </p>
-      </div>
-
-      {/* Patient search */}
-      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
-        <label htmlFor="tumor-board-patient-search" className="block text-xs text-[var(--text-muted)] mb-2">
-          Select Patient (Name, MRN, or Patient ID)
-        </label>
-        <PatientAutocomplete
-          id="tumor-board-patient-search"
-          placeholder="Search patient by name, MRN, or ID..."
-          submitLabel="Load Panel"
-          onSelect={(patientId) => setSubmitted(patientId)}
-        />
-      </div>
-
-      {isLoading && (
-        <div className="flex items-center gap-2 text-[var(--text-muted)] py-8 justify-center">
-          <Loader2 size={20} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
-          <span className="text-sm">Building evidence panel...</span>
-        </div>
-      )}
-
-      {isError && (
-        <QueryErrorState
-          message="Failed to load panel. Check that the patient exists and genomic data is available."
-          onRetry={() => void refetch()}
-          isRetrying={isFetching}
-        />
-      )}
-
-      {panel && !isLoading && (
-        <div className="space-y-4">
-          {/* Evidence summary banner */}
-          <div className="rounded-lg border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 p-4">
-            <div className="flex items-start gap-2">
-              <FileText size={16} className="text-[#2DD4BF] flex-shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h2 className="text-sm font-semibold text-[#E8ECF4] mb-1">Evidence Summary</h2>
-                <p className="text-sm text-[#B4BAC8]">{panel.evidence_summary}</p>
-                {panel.actionable_genes.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {panel.actionable_genes.map((g) => (
-                      <span
-                        key={g}
-                        className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#F0607A]/15 border border-[#F0607A]/30 text-[#F0607A]"
-                      >
-                        {g} · Recorded Tier I/II
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {/* Variants */}
-            <div className="lg:col-span-2 rounded-lg border border-[#1C1C48] bg-[#10102A]">
-              <div className="px-4 py-3 border-b border-[#1C1C48] flex items-center gap-2">
-                <Dna size={14} className="text-[#A78BFA]" aria-hidden="true" />
-                <h2 className="text-sm font-semibold text-[#E8ECF4]">
-                  Recorded Variants ({panel.variants.length})
-                </h2>
-              </div>
-              {panel.variants.length === 0 ? (
-                <p className="text-xs text-[var(--text-muted)] p-4">
-                  No genomic variants on record for this patient.
-                </p>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b border-[#1C1C48]">
-                        {["Gene", "Variant", "Type", "Actionability", "AF", "Clinical Significance"].map((h) => (
-                          <th
-                            key={h}
-                            scope="col"
-                            className="px-3 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider"
-                          >
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#16163A]">
-                      {panel.variants.map((v) => {
-                        const rawSig = v.clinical_significance ?? v.clinvar_significance;
-                        const sig = significanceInfo(rawSig);
-                        const SigIcon = sig?.icon ?? ShieldQuestion;
-                        return (
-                          <tr key={v.id} className="hover:bg-[#16163A] transition-colors">
-                            <td className="px-3 py-2.5 font-semibold text-[#A78BFA]">
-                              {v.gene ?? "\u2014"}
-                            </td>
-                            <td className="px-3 py-2.5 font-mono text-[#B4BAC8]">
-                              {formatAlteration(v)}
-                            </td>
-                            <td className="px-3 py-2.5 text-[var(--text-muted)]">{v.variant_type ?? "\u2014"}</td>
-                            <td
-                              className="px-3 py-2.5 text-[var(--text-muted)] max-w-[140px] truncate"
-                              title={v.variant_class ?? ""}
-                            >
-                              {v.variant_class ?? "\u2014"}
-                            </td>
-                            <td className="px-3 py-2.5 text-[var(--text-muted)]">
-                              {v.allele_frequency != null
-                                ? (v.allele_frequency * 100).toFixed(1) + "%"
-                                : "\u2014"}
-                            </td>
-                            <td className="px-3 py-2.5">
-                              {sig ? (
-                                <span className={`flex items-center gap-1 ${sig.color}`}>
-                                  <SigIcon size={11} aria-hidden="true" />
-                                  <span>{sig.label}</span>
-                                </span>
-                              ) : (
-                                <span className="text-[var(--text-muted)]">{"\u2014"}</span>
-                              )}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </div>
-
-            {/* Right column: demographics + drug patterns */}
-            <div className="space-y-4">
-              {/* Demographics */}
-              {panel.demographics && (
-                <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <User size={14} className="text-blue-400" aria-hidden="true" />
-                    <h2 className="text-sm font-semibold text-[#E8ECF4]">Demographics</h2>
-                  </div>
-                  <dl className="space-y-1.5">
-                    {Object.entries(panel.demographics).map(([k, v]) => (
-                      <div key={k} className="flex justify-between text-xs">
-                        <dt className="text-[var(--text-muted)] capitalize">{k.replace(/_/g, " ")}</dt>
-                        <dd className="text-[#B4BAC8] font-medium">{String(v)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              )}
-
-              {/* Drug patterns */}
-              <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <Pill size={14} className="text-[#2DD4BF]" aria-hidden="true" />
-                  <h2 className="text-sm font-semibold text-[#E8ECF4]">
-                    Drug Patterns in Similar Patients
-                  </h2>
-                </div>
-                {panel.drug_patterns.length === 0 ? (
-                  <p className="text-xs text-[var(--text-muted)]">
-                    No recorded drug exposure patterns in molecularly similar patients (excluding index patient).
-                  </p>
-                ) : (
-                  <div className="space-y-2">
-                    {panel.drug_patterns.map((d) => (
-                      <div key={d.drug} className="flex items-center gap-2">
-                        <div className="flex-1 truncate text-xs text-[#B4BAC8]" title={d.drug}>
-                          {d.drug}
-                        </div>
-                        <div className="w-24 bg-[#0A0A18] rounded-full h-1.5 overflow-hidden">
-                          <div
-                            className="h-1.5 rounded-full"
-                            style={{
-                              width: `${Math.min(d.pct, 100)}%`,
-                              backgroundColor: "#2DD4BF",
-                            }}
-                          />
-                        </div>
-                        <span className="text-[10px] text-[var(--text-muted)] w-10 text-right">
-                          {d.pct}%
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Similar patient outcomes */}
-          <div className="rounded-lg border border-[#1C1C48] bg-[#10102A]">
-            <div className="px-4 py-3 border-b border-[#1C1C48] flex items-center gap-2 flex-wrap">
-              <Users size={14} className="text-[#2DD4BF]" aria-hidden="true" />
-              <h2 className="text-sm font-semibold text-[#E8ECF4]">
-                Outcomes in Molecularly Similar Patients
-              </h2>
-              <span className="text-xs text-[var(--text-muted)]">
-                (grouped by common recorded gene, excluding index patient)
-              </span>
-            </div>
-            {panel.similar_patients.length === 0 ? (
-              <p className="text-xs text-[var(--text-muted)] p-4">
-                No other patients with matching recorded genes found.
-              </p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b border-[#1C1C48]">
-                      {["Common Recorded Gene", "Similar Patients (n)", "Median Survival", "Recorded Death Rate"].map(
-                        (h) => (
-                          <th
-                            key={h}
-                            scope="col"
-                            className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider"
-                          >
-                            {h}
-                          </th>
-                        ),
-                      )}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#16163A]">
-                    {panel.similar_patients.map((s) => (
-                      <tr key={s.gene} className="hover:bg-[#16163A] transition-colors">
-                        <td className="px-4 py-2.5 font-semibold text-[#A78BFA]">{s.gene}</td>
-                        <td className="px-4 py-2.5 text-[#B4BAC8]">
-                          {(s.n_similar ?? 0).toLocaleString()}
-                        </td>
-                        <td className="px-4 py-2.5 text-[#B4BAC8]">
-                          {s.median_survival_days !== null
-                            ? `${Math.round(s.median_survival_days / 30.4)} months`
-                            : "Not reached"}
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <div className="flex items-center gap-2">
-                            <div className="w-16 bg-[#0A0A18] rounded-full h-1.5 overflow-hidden">
-                              <div
-                                className="h-1.5 rounded-full"
-                                style={{
-                                  width: `${Math.min(s.event_rate * 100, 100)}%`,
-                                  backgroundColor: `hsl(${(1 - s.event_rate) * 120}, 60%, 50%)`,
-                                }}
-                              />
-                            </div>
-                            <span className="text-[#B4BAC8]">
-                              {(s.event_rate * 100).toFixed(1)}%
-                            </span>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+      {patientId === null ? <PatientPicks onPick={pick} />
+        : isError ? <QueryErrorState message="Unable to load the evidence for this patient." onRetry={() => void refetch()} isRetrying={isFetching} />
+        : !board ? <div className="skeleton skeleton-card" role="status" aria-label="Loading evidence" />
+        : <Evidence board={board} />}
+      <p role="note" className="row-meta">For research use. Comparisons leave out the patient shown. Survival is counted from the first recorded visit, and the median reads "Not reached" while fewer than half have a recorded death.</p>
     </div>
   );
 }

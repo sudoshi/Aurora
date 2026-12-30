@@ -36,6 +36,10 @@ tags:
   -
     name: Decisions
   -
+    name: Discussion-attachments
+  -
+    name: Discussions
+  -
     name: Documents
   -
     name: Events
@@ -66,6 +70,8 @@ tags:
   -
     name: Patients
   -
+    name: People
+  -
     name: Phenotypes
   -
     name: Radiogenomics
@@ -77,6 +83,8 @@ tags:
     name: Tasks
   -
     name: User
+  -
+    name: Workspace
 components:
   securitySchemes:
     default:
@@ -1058,6 +1066,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         404:
           description: 'Resource not found.'
           content:
@@ -1097,8 +1111,8 @@ paths:
                   example: b
                 description:
                   type: string
-                  description: ''
-                  example: 'Eius et animi quos velit et.'
+                  description: 'Must not be greater than 5000 characters.'
+                  example: 'Et animi quos velit et fugiat.'
                   nullable: true
                 time:
                   type: string
@@ -1106,21 +1120,21 @@ paths:
                   example: '2026-01-01T00:00:00'
                 duration:
                   type: integer
-                  description: ''
-                  example: 16
+                  description: 'Must be at least 1. Must not be greater than 1440.'
+                  example: 1
                 location:
                   type: string
                   description: 'Must not be greater than 255 characters.'
-                  example: 'n'
+                  example: l
                 category:
                   type: string
                   description: 'Must not be greater than 255 characters.'
-                  example: g
+                  example: j
                 team_members:
                   example:
                     -
-                      user_id: architecto
-                      role: architecto
+                      user_id: 16
+                      role: 'n'
                   type: array
                   description: ''
                   items:
@@ -1128,13 +1142,13 @@ paths:
                     nullable: true
                     properties:
                       user_id:
-                        type: string
+                        type: integer
                         description: 'Must match an existing stored value.'
-                        example: architecto
+                        example: 16
                       role:
                         type: string
-                        description: ''
-                        example: architecto
+                        description: 'Must not be greater than 255 characters.'
+                        example: 'n'
                         nullable: true
                     required:
                       - user_id
@@ -1231,6 +1245,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         404:
           description: 'Resource not found.'
           content:
@@ -1270,8 +1290,8 @@ paths:
                   example: b
                 description:
                   type: string
-                  description: ''
-                  example: 'Eius et animi quos velit et.'
+                  description: 'Must not be greater than 5000 characters.'
+                  example: 'Et animi quos velit et fugiat.'
                   nullable: true
                 time:
                   type: string
@@ -1279,21 +1299,21 @@ paths:
                   example: '2026-01-01T00:00:00'
                 duration:
                   type: integer
-                  description: ''
-                  example: 16
+                  description: 'Must be at least 1. Must not be greater than 1440.'
+                  example: 1
                 location:
                   type: string
                   description: 'Must not be greater than 255 characters.'
-                  example: 'n'
+                  example: l
                 category:
                   type: string
                   description: 'Must not be greater than 255 characters.'
-                  example: g
+                  example: j
                 team_members:
                   example:
                     -
-                      user_id: architecto
-                      role: architecto
+                      user_id: 16
+                      role: 'n'
                   type: array
                   description: ''
                   items:
@@ -1301,13 +1321,13 @@ paths:
                     nullable: true
                     properties:
                       user_id:
-                        type: string
+                        type: integer
                         description: 'Must match an existing stored value.'
-                        example: architecto
+                        example: 16
                       role:
                         type: string
-                        description: ''
-                        example: architecto
+                        description: 'Must not be greater than 255 characters.'
+                        example: 'n'
                         nullable: true
                     required:
                       - user_id
@@ -1350,6 +1370,12 @@ paths:
                     description: 'Always null.'
         401:
           description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
           content:
             application/json:
               schema:
@@ -1440,7 +1466,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         422:
-          description: 'Validation failed. Only open cases with a board can update these fields.'
+          description: 'This case is closed. Reopen it to make changes. Validation failed. Only cases with a board have these fields.'
           content:
             application/json:
               schema:
@@ -1654,7 +1680,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         422:
-          description: 'Validation failed. Only open cases with a board can update these fields.'
+          description: 'This case is closed. Reopen it to make changes. Validation failed. Only cases with a board have these fields.'
           content:
             application/json:
               schema:
@@ -3682,6 +3708,100 @@ paths:
       security:
         -
           default: []
+  /api/workspace/overview:
+    get:
+      summary: 'GET /api/workspace/overview'
+      operationId: getWorkspaceOverview
+      description: 'Open work for the signed-in user: sessions, votes, tasks and follow-ups.'
+      parameters: []
+      responses:
+        200:
+          description: OK.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    example: true
+                    type: boolean
+                  message:
+                    type: string
+                  data: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Workspace
+      security:
+        -
+          default: []
+  /api/workspace/patients:
+    get:
+      summary: 'GET /api/workspace/patients'
+      operationId: getWorkspacePatients
+      description: 'The roster with record counts per type and events per month.'
+      parameters: []
+      responses:
+        200:
+          description: OK.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    example: true
+                    type: boolean
+                  message:
+                    type: string
+                  data: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Workspace
+      security:
+        -
+          default: []
   '/api/ai/{path}':
     post:
       summary: 'Proxy a POST request to the AI service.'
@@ -4780,6 +4900,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         404:
           description: 'Resource not found.'
           content:
@@ -4787,7 +4913,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         422:
-          description: 'Validation failed.'
+          description: 'The case belongs to another patient. Validation failed.'
           content:
             application/json:
               schema:
@@ -5869,7 +5995,7 @@ paths:
                 due_date:
                   type: string
                   description: 'Must be a valid date. Must be a date after or equal to <code>today</code>.'
-                  example: '2053-01-21'
+                  example: '2053-01-22'
                   nullable: true
                 priority:
                   example: low
@@ -8632,6 +8758,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        403:
+          description: 'Only the author or an administrator can change this criterion.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         404:
           description: 'Criterion not found.'
           content:
@@ -10093,6 +10225,109 @@ paths:
         required: true
         schema:
           type: string
+  '/api/genomics/uploads/{id}/staged-variants':
+    get:
+      summary: "GET /api/genomics/uploads/{id}/staged-variants\nVariants read from the file, with how each was matched to a patient, before they are imported."
+      operationId: getGenomicsUploadsIdStagedVariants
+      description: ''
+      parameters:
+        -
+          in: query
+          name: mapping_status
+          description: 'Must not be greater than 50 characters.'
+          example: b
+          required: false
+          schema:
+            type: string
+            description: 'Must not be greater than 50 characters.'
+            example: b
+        -
+          in: query
+          name: per_page
+          description: 'Must be at least 1. Must not be greater than 100.'
+          example: 22
+          required: false
+          schema:
+            type: integer
+            description: 'Must be at least 1. Must not be greater than 100.'
+            example: 22
+        -
+          in: query
+          name: page
+          description: 'Must be at least 1.'
+          example: 67
+          required: false
+          schema:
+            type: integer
+            description: 'Must be at least 1.'
+            example: 67
+      responses:
+        200:
+          description: 'Staged variants retrieved.'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                  - meta
+                properties:
+                  success:
+                    example: true
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items: {  }
+                  meta:
+                    $ref: '#/components/schemas/Pagination'
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        422:
+          description: 'Validation failed.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Genomics
+      security:
+        -
+          default: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the upload.'
+        example: '564'
+        required: true
+        schema:
+          type: string
   '/api/genomics/uploads/{id}/match-persons':
     post:
       summary: 'POST /api/genomics/uploads/{id}/match-persons'
@@ -10890,6 +11125,7 @@ paths:
                   type: string
                   description: 'Must not be greater than 1000 characters.'
                   example: 'Eius et animi quos velit et.'
+                  nullable: true
                 is_shared:
                   example: true
                   type: boolean
@@ -10927,6 +11163,12 @@ paths:
                   data: {  }
         401:
           description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'Only the author or an administrator can change this criterion.'
           content:
             application/json:
               schema:
@@ -10980,6 +11222,7 @@ paths:
                   type: string
                   description: 'Must not be greater than 1000 characters.'
                   example: 'Et animi quos velit et fugiat.'
+                  nullable: true
                 is_shared:
                   example: true
                   type: boolean
@@ -11014,6 +11257,12 @@ paths:
                     description: 'Always null.'
         401:
           description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'Only the author or an administrator can change this criterion.'
           content:
             application/json:
               schema:
@@ -11753,6 +12002,58 @@ paths:
         -
           default: []
   '/api/genomic-variants/{variant}/classifications':
+    get:
+      summary: 'Every classification of a variant, newest first.'
+      operationId: getGenomicVariantsVariantClassifications
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: OK.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    example: true
+                    type: boolean
+                  message:
+                    type: string
+                  data: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Genomic-variants
+      security:
+        -
+          default: []
     post:
       summary: 'Variant Classification: store'
       operationId: postGenomicVariantsVariantClassifications
@@ -11937,6 +12238,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        409:
+          description: Conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         422:
           description: 'Validation failed.'
           content:
@@ -12060,6 +12367,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        409:
+          description: Conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         429:
           description: 'Too many requests.'
           content:
@@ -12118,6 +12431,12 @@ paths:
                 $ref: '#/components/schemas/Error'
         404:
           description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        409:
+          description: Conflict.
           content:
             application/json:
               schema:
@@ -13044,6 +13363,69 @@ paths:
         required: true
         schema:
           type: string
+  /api/people:
+    get:
+      summary: 'Find active colleagues by name, to message, invite or add them.'
+      operationId: getPeople
+      description: 'Returns names only; contact and sign-in details stay in administration.'
+      parameters:
+        -
+          in: query
+          name: q
+          description: 'Must be at least 2 characters. Must not be greater than 80 characters.'
+          example: b
+          required: true
+          schema:
+            type: string
+            description: 'Must be at least 2 characters. Must not be greater than 80 characters.'
+            example: b
+      responses:
+        200:
+          description: OK.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    example: true
+                    type: boolean
+                  message:
+                    type: string
+                  data: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        422:
+          description: 'Validation failed.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - People
+      security:
+        -
+          default: []
   /api/case-templates:
     get:
       summary: "GET /case-templates\nList all templates, optionally filtered by specialty or case_type."
@@ -13314,8 +13696,8 @@ paths:
                   example: b
                 description:
                   type: string
-                  description: ''
-                  example: 'Eius et animi quos velit et.'
+                  description: 'Must not be greater than 5000 characters.'
+                  example: 'Et animi quos velit et fugiat.'
                   nullable: true
                 time:
                   type: string
@@ -13323,21 +13705,21 @@ paths:
                   example: '2026-01-01T00:00:00'
                 duration:
                   type: integer
-                  description: ''
-                  example: 16
+                  description: 'Must be at least 1. Must not be greater than 1440.'
+                  example: 1
                 location:
                   type: string
                   description: 'Must not be greater than 255 characters.'
-                  example: 'n'
+                  example: l
                 category:
                   type: string
                   description: 'Must not be greater than 255 characters.'
-                  example: g
+                  example: j
                 team_members:
                   example:
                     -
-                      user_id: architecto
-                      role: architecto
+                      user_id: 16
+                      role: 'n'
                   type: array
                   description: ''
                   items:
@@ -13345,13 +13727,13 @@ paths:
                     nullable: true
                     properties:
                       user_id:
-                        type: string
+                        type: integer
                         description: 'Must match an existing stored value.'
-                        example: architecto
+                        example: 16
                       role:
                         type: string
-                        description: ''
-                        example: architecto
+                        description: 'Must not be greater than 255 characters.'
+                        example: 'n'
                         nullable: true
                     required:
                       - user_id
@@ -13724,6 +14106,80 @@ paths:
               required:
                 - from
                 - to
+      security:
+        -
+          default: []
+    parameters:
+      -
+        in: path
+        name: case
+        description: 'The case.'
+        example: '564'
+        required: true
+        schema:
+          type: string
+  '/api/cases/{case}/restore':
+    post:
+      summary: "POST /api/cases/{case}/restore\nReturn an archived case to the active list. Reserved to its creator or an administrator."
+      operationId: postCasesCaseRestore
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: 'Case restored.'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    example: true
+                    type: boolean
+                  message:
+                    type: string
+                  data: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        422:
+          description: 'Only an archived case can be restored.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Cases
       security:
         -
           default: []
@@ -14147,6 +14603,25 @@ paths:
                   description: 'Must match an existing stored value.'
                   example: 16
                   nullable: true
+                domain:
+                  example: condition
+                  type: string
+                  description: ''
+                  enum:
+                    - condition
+                    - medication
+                    - procedure
+                    - measurement
+                    - observation
+                    - genomic
+                    - imaging
+                    - general
+                  nullable: true
+                record_ref:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
               required:
                 - content
       security:
@@ -14158,6 +14633,157 @@ paths:
         name: case
         description: 'The case.'
         example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/discussions/{discussion}/attachments':
+    post:
+      summary: 'Attach a file (10 MB at most) to your own comment.'
+      operationId: postDiscussionsDiscussionAttachments
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: 'File attached.'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - message
+                  - data
+                properties:
+                  success:
+                    example: true
+                    type: boolean
+                  message:
+                    type: string
+                  data: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action. Attach files to your own comment.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        422:
+          description: 'Validation failed. File type not allowed.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        503:
+          description: 'Could not store the attachment. Please retry.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Discussions
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: 'Must be a file. Must not be greater than 10240 kilobytes.'
+              required:
+                - file
+      security:
+        -
+          default: []
+    parameters:
+      -
+        in: path
+        name: discussion
+        description: 'The discussion.'
+        example: '564'
+        required: true
+        schema:
+          type: string
+  '/api/discussion-attachments/{attachment}/download':
+    get:
+      summary: "Always an attachment, so an uploaded file never runs in the app's origin."
+      operationId: getDiscussionAttachmentsAttachmentDownload
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: OK.
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found. The stored file is missing.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Discussion-attachments
+      security:
+        -
+          default: []
+    parameters:
+      -
+        in: path
+        name: attachment
+        description: ''
+        example: '564'
         required: true
         schema:
           type: string
@@ -14505,6 +15131,64 @@ paths:
         required: true
         schema:
           type: string
+  '/api/documents/{document}/download':
+    get:
+      summary: "GET /api/documents/{document}/download\nAlways an attachment, so an uploaded HTML or SVG file never runs in the app's origin."
+      operationId: getDocumentsDocumentDownload
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: OK.
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found. The stored file is missing.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Documents
+      security:
+        -
+          default: []
+    parameters:
+      -
+        in: path
+        name: document
+        description: 'The document.'
+        example: '564'
+        required: true
+        schema:
+          type: string
   '/api/documents/{document}':
     delete:
       summary: "DELETE /api/documents/{document}\nDelete a document."
@@ -14538,7 +15222,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         403:
-          description: 'The user may not perform this action.'
+          description: 'The user may not perform this action. Only the uploader, the case owner or an administrator can delete this document.'
           content:
             application/json:
               schema:
@@ -15845,13 +16529,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         403:
-          description: 'The user may not perform this action.'
+          description: 'The user may not perform this action. Observers cannot edit a decision.'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         404:
           description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        409:
+          description: 'This decision is final. Propose a new decision to change it.'
           content:
             application/json:
               schema:
@@ -16256,7 +16946,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         403:
-          description: 'The user may not perform this action. AI drafting is disabled for the synthetic beta.'
+          description: 'The user may not perform this action. Observers cannot propose a decision. AI drafting is disabled for the synthetic beta.'
           content:
             application/json:
               schema:
@@ -16542,13 +17232,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         403:
-          description: 'The user may not perform this action.'
+          description: 'The user may not perform this action. Observers cannot vote on a decision.'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         404:
           description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        409:
+          description: 'This decision is final. Propose a new decision to change it.'
           content:
             application/json:
               schema:
@@ -16638,13 +17334,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         403:
-          description: 'The user may not perform this action.'
+          description: 'The user may not perform this action. Observers cannot finalize a decision.'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         404:
           description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        409:
+          description: 'This decision is final. Propose a new decision to change it.'
           content:
             application/json:
               schema:
@@ -16910,10 +17612,20 @@ paths:
           default: []
   /api/commons/channels:
     get:
-      summary: 'Channel: index'
+      summary: 'List the channels the user can read. With `archived=1`, list the archived ones instead.'
       operationId: getCommonsChannels
       description: ''
-      parameters: []
+      parameters:
+        -
+          example: true
+          in: query
+          name: archived
+          description: ''
+          required: false
+          schema:
+            example: true
+            type: boolean
+            description: ''
       responses:
         200:
           description: OK.
@@ -16927,6 +17639,12 @@ paths:
                   data: {  }
         401:
           description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        422:
+          description: 'Validation failed.'
           content:
             application/json:
               schema:
@@ -17213,6 +17931,67 @@ paths:
     post:
       summary: 'Channel: archive'
       operationId: postCommonsChannelsSlugArchive
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: OK.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'The user may not perform this action.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Commons
+      security:
+        -
+          default: []
+    parameters:
+      -
+        in: path
+        name: slug
+        description: 'The slug of the channel.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/commons/channels/{slug}/restore':
+    post:
+      summary: 'Put an archived channel, with its messages and members, back in the channel list.'
+      operationId: postCommonsChannelsSlugRestore
       description: ''
       parameters: []
       responses:
@@ -18481,9 +19260,9 @@ paths:
           default: []
   /api/commons/objects/search:
     get:
-      summary: 'Search platform objects for the reference picker.'
+      summary: 'Search the cases and patients a message can link to.'
       operationId: getCommonsObjectsSearch
-      description: 'Returns matching objects across available types.'
+      description: ''
       parameters:
         -
           in: query
@@ -18496,15 +19275,18 @@ paths:
             description: 'Must be at least 2 characters. Must not be greater than 100 characters.'
             example: b
         -
+          example: case
           in: query
           name: type
-          description: 'Must not be greater than 50 characters.'
-          example: 'n'
+          description: ''
           required: false
           schema:
+            example: case
             type: string
-            description: 'Must not be greater than 50 characters.'
-            example: 'n'
+            description: ''
+            enum:
+              - case
+              - patient
       responses:
         200:
           description: OK.
@@ -18515,9 +19297,7 @@ paths:
                 required:
                   - data
                 properties:
-                  data:
-                    type: array
-                    items: {  }
+                  data: {  }
         401:
           description: 'Missing or invalid credentials.'
           content:
@@ -20513,6 +21293,96 @@ paths:
                 $ref: '#/components/schemas/Error'
       tags:
         - Admin
+      security:
+        -
+          default: []
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/admin/users/{user_id}/active':
+    put:
+      summary: "Switch an account on or off. An inactive account keeps its records but\ncannot sign in, and its open sessions end at once."
+      operationId: putAdminUsersUserActive
+      description: 'Requires role: admin or super-admin.'
+      parameters: []
+      responses:
+        200:
+          description: OK.
+          content:
+            application/json:
+              schema: {  }
+        401:
+          description: 'Missing or invalid credentials.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        403:
+          description: 'Only a super-admin can manage super-admin accounts.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        404:
+          description: 'Resource not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        422:
+          description: 'Validation failed.'
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  -
+                    $ref: '#/components/schemas/Error'
+                  -
+                    type: object
+                    required:
+                      - message
+                    properties:
+                      message: {  }
+                  -
+                    type: object
+                    required:
+                      - message
+                    properties:
+                      message:
+                        type: string
+        429:
+          description: 'Too many requests.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: 'Any other error.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      tags:
+        - Admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_active:
+                  example: true
+                  type: boolean
+                  description: ''
+              required:
+                - is_active
       security:
         -
           default: []

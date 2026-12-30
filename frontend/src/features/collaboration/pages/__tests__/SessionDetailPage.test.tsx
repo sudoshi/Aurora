@@ -50,7 +50,7 @@ function renderSession() {
 }
 
 describe("SessionDetailPage creator/admin gating & case fallback", () => {
-  it("disables Edit, Start Session, and agenda mutations for non-creator non-admin users and preserves Case #ID fallback", async () => {
+  it("hides management from other clinicians, lets them add their own case, and keeps the Case #ID fallback", async () => {
     server.use(
       http.get("/api/sessions/10", () =>
         HttpResponse.json({ success: true, message: "Session retrieved", data: MOCK_SESSION }),
@@ -87,11 +87,13 @@ describe("SessionDetailPage creator/admin gating & case fallback", () => {
       "href",
       "/cases/99",
     );
-    expect(screen.getByRole("button", { name: /edit/i })).toBeDisabled();
-    expect(screen.getByRole("button", { name: /start session/i })).toBeDisabled();
-    expect(screen.getByRole("combobox", { name: /select case to attach to agenda/i })).toBeDisabled();
-    expect(screen.getByRole("button", { name: /add case/i })).toBeDisabled();
-    expect(screen.getByRole("button", { name: /remove case #99 from agenda/i })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: /edit session/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /start session/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /invite/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Join" })).toBeEnabled();
+    // The API accepts a case from any clinician who can open it, and withdrawal only of such a case.
+    expect(screen.getByRole("combobox", { name: /select case to attach to agenda/i })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: /remove case #99 from agenda/i })).not.toBeInTheDocument();
   });
 
   it("enables Edit, Start Session, and agenda attachment for the session creator", async () => {
@@ -127,7 +129,7 @@ describe("SessionDetailPage creator/admin gating & case fallback", () => {
       expect(screen.getByText("Weekly Thoracic Tumor Board")).toBeInTheDocument(),
     );
 
-    expect(screen.getByRole("button", { name: /edit/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /edit session/i })).toBeEnabled();
     expect(screen.getByRole("button", { name: /start session/i })).toBeEnabled();
     expect(screen.getByRole("combobox", { name: /select case to attach to agenda/i })).toBeEnabled();
     expect(screen.getByRole("button", { name: /remove case #99 from agenda/i })).toBeEnabled();

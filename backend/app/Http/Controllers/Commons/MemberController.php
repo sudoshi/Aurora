@@ -110,6 +110,7 @@ class MemberController extends Controller
         $counts = [];
         foreach ($members as $member) {
             $query = Message::where('channel_id', $member->channel_id)
+                ->where('user_id', '!=', $user->id)
                 ->whereNull('deleted_at');
 
             if ($member->last_read_at) {

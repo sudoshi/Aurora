@@ -1,105 +1,73 @@
-import { ScanLine, Layers, Brain, Loader2 } from "lucide-react";
-import { usePopulationAnalytics } from "../hooks/useImaging";
+import { useMemo, useState } from "react";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { humanize } from "@/lib/dates";
+import { useImagingStats, usePopulationAnalytics } from "../hooks/useImaging";
+import { FEATURE_TYPE_NAMES, bodyPartName, modalityName, modalityOptions } from "../lib/labels";
+
+interface Rank { name: string; value: number; extra?: string }
+const FIRST_SHOWN = 12;
+
+/** Adds up rows the records spell in different ways. */
+function merge<T>(rows: T[], name: (row: T) => string, value: (row: T) => number): Rank[] {
+  const totals = new Map<string, number>();
+  rows.forEach((row) => totals.set(name(row), (totals.get(name(row)) ?? 0) + value(row)));
+  return [...totals].map(([key, total]) => ({ name: key, value: total })).sort((a, b) => b.value - a.value);
+}
+
+function Ranked({ title, rows, first, unit, extra }: { title: string; rows: Rank[]; first: string; unit: string; extra?: string }) {
+  const [all, setAll] = useState(false);
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  const shown = all ? rows : rows.slice(0, FIRST_SHOWN);
+  return (
+    <section className="panel" aria-label={title}>
+      <div className="section-head"><h2 className="section-title">{title}</h2></div>
+      <table className="ranked">
+        <thead><tr><th scope="col">{first}</th><th scope="col"><span className="sr-only">Share</span></th><th scope="col" className="num">{unit}</th>{extra && <th scope="col" className="num">{extra}</th>}</tr></thead>
+        <tbody>
+          {shown.map((r) => (
+            <tr key={r.name} title={`${r.name}: ${r.value.toLocaleString()} ${unit.toLowerCase()}`}><th scope="row">{r.name}</th><td><span className="ranked-bar" style={{ width: `${(r.value / max) * 100}%` }} /></td><td className="num">{r.value.toLocaleString()}</td>{extra && <td className="num">{r.extra}</td>}</tr>
+          ))}
+        </tbody>
+      </table>
+      {rows.length > shown.length && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAll(true)}>Show {rows.length - shown.length} more</button>}
+    </section>
+  );
+}
 
 export function ImagingAnalyticsTab() {
-  const { data, isLoading } = usePopulationAnalytics();
+  const [modality, setModality] = useState("");
+  const stats = useImagingStats();
+  const { data, isLoading, isError, isFetching, refetch } = usePopulationAnalytics(modality || undefined);
 
-  const maxModalityN = data ? Math.max(...data.by_modality.map((m) => m.n), 1) : 1;
-  const maxBodyN = data ? Math.max(...data.by_body_part.map((b) => b.n), 1) : 1;
+  const modalities = useMemo(() => {
+    const rows = data?.by_modality ?? [];
+    return merge(rows, (r) => modalityName(r.modality), (r) => r.n).map((rank) => {
+      // Patients cannot be added across codes: one person may have both.
+      const codes = rows.filter((r) => modalityName(r.modality) === rank.name);
+      return { ...rank, extra: codes.length === 1 ? codes[0].unique_persons.toLocaleString() : `${Math.max(...codes.map((c) => c.unique_persons))} or more` };
+    });
+  }, [data]);
+  const bodyParts = useMemo(() => merge(data?.by_body_part ?? [], (r) => bodyPartName(r.body_part_examined) || "Not recorded", (r) => r.n), [data]);
+  const features = (data?.top_features ?? []).map((f) => ({ name: `${f.feature_name} (${(FEATURE_TYPE_NAMES[f.feature_type] ?? humanize(f.feature_type)).toLowerCase()})`, value: f.n }));
 
   return (
-    <div className="space-y-6">
-      {isLoading && (
-        <div className="flex items-center gap-2 text-[var(--text-muted)]">
-          <Loader2 size={14} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
-          <span className="text-sm">Loading analytics...</span>
-        </div>
-      )}
-
-      {!isLoading && !data && (
-        <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-10 text-center text-sm text-[var(--text-muted)]">
-          No imaging analytics data available yet.
-        </div>
-      )}
-
-      {data && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* By Modality */}
-          <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
-            <h2 className="text-sm font-semibold text-[#E8ECF4] mb-4 flex items-center gap-2">
-              <ScanLine size={14} className="text-[#60A5FA]" aria-hidden="true" />
-              Studies by Modality
-            </h2>
-            <div className="space-y-2.5">
-              {data.by_modality.map((row) => (
-                <div key={row.modality}>
-                  <div className="flex justify-between text-xs mb-1">
-                    <span className="font-mono font-semibold text-[#B4BAC8]">{row.modality}</span>
-                    <span className="text-[var(--text-muted)]">
-                      {row.n?.toLocaleString() ?? "0"} ({row.unique_persons?.toLocaleString() ?? "0"} persons)
-                    </span>
-                  </div>
-                  <div className="h-1.5 bg-[#0A0A18] rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${(row.n / maxModalityN) * 100}%`,
-                        backgroundColor: "#2DD4BF",
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+    <div className="stack">
+      <div className="toolbar">
+        <select className="form-input form-select" aria-label="Modality" value={modality} onChange={(e) => setModality(e.target.value)}>
+          <option value="">All modalities</option>
+          {modalityOptions(stats.data?.modality_counts ?? {}).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
+      </div>
+      {isLoading && <div role="status" className="skeleton" style={{ height: 260 }} aria-label="Loading population figures" />}
+      {isError && <QueryErrorState message="Unable to load the population figures." onRetry={() => refetch()} isRetrying={isFetching} />}
+      {data && modalities.length === 0 && <div className="empty-state"><h2 className="empty-title">Nothing to count yet</h2><p className="empty-message">Figures appear when studies are recorded.</p></div>}
+      {data && modalities.length > 0 && (
+        <div className="halves">
+          <div className="stack">
+            <Ranked title="Studies by modality" first="Modality" unit="Studies" extra="Patients" rows={modalities} />
+            {features.length > 0 ? <Ranked title="Most frequent AI features" first="Feature" unit="Times found" rows={features} /> : <section className="panel"><h2 className="section-title">Most frequent AI features</h2><p className="section-note" style={{ marginTop: 6 }}>No feature has been extracted yet.</p></section>}
           </div>
-
-          {/* By Body Part */}
-          <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4">
-            <h2 className="text-sm font-semibold text-[#E8ECF4] mb-4 flex items-center gap-2">
-              <Layers size={14} className="text-[#60A5FA]" aria-hidden="true" />
-              Studies by Body Part
-            </h2>
-            <div className="space-y-2.5">
-              {data.by_body_part.map((row) => (
-                <div key={row.body_part_examined}>
-                  <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#B4BAC8]">{row.body_part_examined}</span>
-                    <span className="text-[var(--text-muted)]">{row.n?.toLocaleString() ?? "0"}</span>
-                  </div>
-                  <div className="h-1.5 bg-[#0A0A18] rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${(row.n / maxBodyN) * 100}%`,
-                        backgroundColor: "#60A5FA",
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Top Features */}
-          {data.top_features.length > 0 && (
-            <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4 lg:col-span-2">
-              <h2 className="text-sm font-semibold text-[#E8ECF4] mb-4 flex items-center gap-2">
-                <Brain size={14} className="text-[#A78BFA]" aria-hidden="true" />
-                Top AI / NLP Features
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {data.top_features.map((f, i) => (
-                  <div key={`${f.feature_name}-${i}`} className="rounded-lg bg-[#0A0A18] border border-[#1C1C48] p-3">
-                    <p className="font-medium text-sm text-[#E8ECF4] truncate">{f.feature_name}</p>
-                    <p className="text-xs text-[var(--text-muted)] mt-0.5">{f.feature_type}</p>
-                    <p className="text-lg font-semibold font-['IBM_Plex_Mono',monospace] text-[#A78BFA] mt-1">
-                      {f.n?.toLocaleString() ?? "0"}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          <Ranked title="Studies by body part" first="Body part" unit="Studies" rows={bodyParts} />
         </div>
       )}
     </div>

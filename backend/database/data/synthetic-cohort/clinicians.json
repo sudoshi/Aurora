@@ -1,0 +1,10 @@
+{
+    "medicine": ["Elian Veylor", "Hospital medicine", "Complex care", "department_head"],
+    "renal": ["Nara Astorel", "Nephrology", "Kidney and transplant", "attending"],
+    "surgery": ["Tavian Pellin", "Reconstructive surgeon", "Surgical planning", "attending"],
+    "cardiac": ["Roya Fenwicke", "Structural cardiologist", "Cardiovascular medicine", "attending"],
+    "genes": ["Inez Sorevin", "Clinical geneticist", "Genomic medicine", "attending"],
+    "imaging": ["Miko Alvren", "Diagnostic radiologist", "Imaging", "attending"],
+    "oncology": ["Liora Caspen", "Medical oncologist", "Solid tumors", "attending"],
+    "nurse": ["Sela Wynmere", "Care navigator", "Multidisciplinary clinics", "nurse_coordinator"]
+}

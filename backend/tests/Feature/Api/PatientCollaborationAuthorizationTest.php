@@ -7,6 +7,7 @@ use App\Models\Clinical\ClinicalPatient;
 use App\Models\ClinicalCase;
 use App\Models\Decision;
 use App\Models\FollowUp;
+use App\Models\PatientFlag;
 use App\Models\User;
 use App\Models\UserAuditLog;
 use Illuminate\Routing\Middleware\SubstituteBindings;
@@ -113,4 +114,20 @@ it('audits model-bound routes by key without copying record content', function (
 
     expect((string) $log->metadata['route_params']['clinicalCase'])->toBe((string) $this->case->id);
     expect(json_encode($log->metadata))->not->toContain('Restricted');
+});
+
+it('returns every open flag, so an old critical flag is not hidden by newer ones', function () {
+    PatientFlag::create(['patient_id' => $this->patient->id, 'flagged_by' => $this->owner->id, 'domain' => 'general',
+        'record_ref' => 'patient:1', 'severity' => 'critical', 'title' => 'Oldest critical flag'])
+        ->forceFill(['created_at' => now()->subYear()])->save();
+    foreach (range(1, 12) as $n) {
+        PatientFlag::create(['patient_id' => $this->patient->id, 'flagged_by' => $this->owner->id, 'domain' => 'general',
+            'record_ref' => "patient:{$n}", 'severity' => 'informational', 'title' => "Newer flag {$n}"]);
+    }
+
+    $flags = $this->actingAs($this->owner, 'sanctum')
+        ->getJson("/api/patients/{$this->patient->id}/collaboration")
+        ->assertOk()
+        ->json('data.flags');
+    expect($flags)->toHaveCount(13)->and(array_column($flags, 'title'))->toContain('Oldest critical flag');
 });

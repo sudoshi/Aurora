@@ -39,3 +39,14 @@ it('merges a gene-specific override and AF thresholds', function () {
     expect($spec['af_threshold_pm2'])->toBe(0.00004);
     expect($spec['overrides']['PP2']['applicable'])->toBeFalse();
 });
+
+it('uses the newest version by number, not by text order', function () {
+    foreach (['9.0.0' => 0.009, '10.0.0' => 0.01] as $version => $threshold) {
+        AcmgGeneSpecification::create([
+            'gene_symbol' => 'ACMGVERSIONGENE', 'vcep' => 'Test VCEP', 'spec_id' => 'TST002',
+            'spec_version' => $version, 'criteria_overrides' => ['BA1' => ['af_threshold' => $threshold]],
+        ]);
+    }
+
+    expect($this->resolver->resolve('ACMGVERSIONGENE')['spec_version'])->toBe('10.0.0');
+});

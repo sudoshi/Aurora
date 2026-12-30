@@ -21,7 +21,7 @@ class AttachmentController extends Controller
     /** Private disk: attachments are only served through the authorized download route. */
     private const DISK = 'local';
 
-    private const ALLOWED_MIMES = [
+    public const ALLOWED_MIMES = [
         'image/jpeg', 'image/png', 'image/gif', 'image/webp',
         'application/pdf',
         'text/plain', 'text/csv',

@@ -1,0 +1,4620 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-UD-001",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-DF93565D",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "cb1371afe42ac75d83deb5c657274f31d6dd168fd7e02bf4abe3bf4a29a0b2c5",
+        "set": {
+          "measured_at": "2023-06-15 09:15:00",
+          "unit": "mm/h",
+          "measurement_name": "Erythrocyte sedimentation rate"
+        },
+        "earlier": {
+          "c57336c71d7aa0270923117b10037a82395d3b3a33e66c2e2f6924582d3c8077": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "ddad72064a03bff446d5b011481035943c27cd45efaadfac38d2c136e64d154a",
+        "set": {
+          "measured_at": "2023-06-15 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-2": {
+        "sha256": "9c7888ee670653d9b2c9a94e7a9b74425d3cb3e1a4d25d0e9a4e754a85115253",
+        "set": {
+          "measured_at": "2023-06-15 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-3": {
+        "sha256": "a06d62bb83eeb7209585512eb2654fa6d3110fbcdd197459de23d856870aab1c",
+        "set": {
+          "measured_at": "2023-06-15 09:15:00",
+          "unit": "ng/mL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-4": {
+        "sha256": "b0452391611eb2e1927300572f212a525d6db21c8706332342e0c5508cf50e83",
+        "set": {
+          "measured_at": "2023-06-15 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-5": {
+        "sha256": "3567a0d91074ada5892d7cb8f74b1b0fb71c44ef3c26a1f93f677f5dfc3cf6d2",
+        "set": {
+          "measured_at": "2023-06-15 09:15:00",
+          "unit": "g/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-6": {
+        "sha256": "79f232749a37e5cbc7cea3c189011beeba28a59b5f70dd15534a5f932ff12fd8",
+        "set": {
+          "measured_at": "2023-06-15 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-7": {
+        "sha256": "53fddcbfd0691a4c2bbc829c97db4a23fc204dcf5994805049e52af8cb65540b",
+        "set": {
+          "measured_at": "2023-10-15 09:15:00",
+          "unit": "mm/h",
+          "measurement_name": "Erythrocyte sedimentation rate"
+        },
+        "earlier": {
+          "b2b03fdb9e275c60750ae4d2e254435013cbb37d01b2905c7151fe6afaf60487": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "e6e5f62dc8120afe085489d884b1b6430d2a7ae74f00209d36798350fb6f1c87",
+        "set": {
+          "measured_at": "2023-10-15 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-9": {
+        "sha256": "ba8fb57257c77a15d1a7996771a63b7cee02e94194140e046fd5465081965182",
+        "set": {
+          "measured_at": "2023-10-15 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-10": {
+        "sha256": "0ca22c2287c5f6e28981b026353c8843860a58fcb726472e5ff799845fc295cd",
+        "set": {
+          "concept_code": "45323-3",
+          "measured_at": "2023-10-15 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-11": {
+        "sha256": "5530e6ddfb3aa0da947a4ffb08154b7fdfb2595e5ba2800b9fc34a9f4d35c37e",
+        "set": {
+          "concept_code": "30202-6",
+          "measured_at": "2023-10-15 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-12": {
+        "sha256": "0e5ce7098f9bd75ef156b4d8ee34544ae9a125ebb9ad724bd20cdbffed6a4984",
+        "set": {
+          "measured_at": "2024-02-01 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-13": {
+        "sha256": "9972cb1b55ea601281372a3b9d39ce0fe55a5d434853b46cfd9fdbea767fc248",
+        "set": {
+          "concept_code": "31348-6",
+          "measured_at": "2024-02-01 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-14": {
+        "sha256": "85271ca058e319c1988d3733fe730c6e75c601f9707d7cea16aa76b209648328",
+        "set": {
+          "measured_at": "2024-02-01 09:15:00",
+          "unit": "[IU]/mL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-15": {
+        "sha256": "70647251f69ffcea0b03df1ea7ce3373d58ae8617a07c027c3e2872538675b56",
+        "set": {
+          "measured_at": "2024-02-01 09:15:00",
+          "unit": "U/mL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-16": {
+        "sha256": "5b0b73ae8739926d7ecaec7de8d11d11c13882a5ab4157dcc73ab9f7e1102d32",
+        "set": {
+          "measured_at": "2024-02-01 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-17": {
+        "sha256": "bbf631a87327c0c60d615892a9b7ba04e0fda4c06d5b184296c33e4484b4c8c6",
+        "set": {
+          "measured_at": "2024-02-01 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-18": {
+        "sha256": "de43baba4ea54403c7c2f858bbe7ca76c9b205dd124c88e2c9e3ee60c522a7b6",
+        "set": {
+          "concept_code": "2469-5",
+          "measured_at": "2024-02-01 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-19": {
+        "sha256": "857caab527d5d311959f809412ef953983bed912a59fd3edda81c8c422838d9a",
+        "set": {
+          "concept_code": "17351-8",
+          "measured_at": "2024-02-01 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-20": {
+        "sha256": "ccd8d6fd11b042b243a13c9550d2b4e983eab90968b1348a6bcab43b18f6b7d2",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "mmol/L"
+        }
+      },
+      "base-21": {
+        "sha256": "0f1eedf927f1e41b9a0ac62873afc44719f562fcd87f2eb298902407151e764e",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "mosm/kg"
+        }
+      },
+      "base-22": {
+        "sha256": "135980ec9230e1d4894eb0796bb3ff8aae752614bcb18022df58872403ca3589",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-23": {
+        "sha256": "d6c07d08029929b92a839d20f3d1b2c10dbf3e45709df395b27e82c204b3c478",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "mIU/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-24": {
+        "sha256": "92efbd7429ffee15d8024e25a477279be5c3ff0dbc9e0290929175e63adfba55",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "ng/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-25": {
+        "sha256": "22196d15b6beb81bd6a42bfad3bb736984b3489f1a16d8d2352be588e7e4a9a5",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "ug/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-26": {
+        "sha256": "e754a6589d500fcbf09e77b434a421715252077e2bd17223cebda9e8aef18f9a",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "ng/dL"
+        }
+      },
+      "base-27": {
+        "sha256": "4423c30c130789bfb1b916c2e68f0775b846d6d002b74a71302675636272d17e",
+        "set": {
+          "measured_at": "2024-02-15 09:15:00",
+          "unit": "mIU/mL"
+        }
+      },
+      "base-28": {
+        "sha256": "a1a11b9ca70b0bc9f407b5a3e67a9a44eabbf333346f9fff7511cc5145ceaafe",
+        "set": {
+          "measured_at": "2024-08-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-29": {
+        "sha256": "67ab9ec9cb7dfcd271bd0158c10a4c6a7851314d2eaa640a2c7c612592f7615c",
+        "set": {
+          "measured_at": "2024-08-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-30": {
+        "sha256": "b9f9df8c1fe26c3b2387e5bdc091f04083b7fdb48fc41122a6ec987d4d818538",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2024-08-15 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "value_numeric": 44,
+          "abnormal_flag": "L"
+        },
+        "earlier": {
+          "a757bd1354dcb54d5b0027acbcd2d03ef4a84364fd63b793f4e4629fec7b5ac7": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-31": {
+        "sha256": "d3ccab636d03d42bf6511c4fecca12764131336f5439fe9cf5ec31d94c8c1405",
+        "set": {
+          "measured_at": "2025-02-15 09:15:00",
+          "unit": "pg/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-32": {
+        "sha256": "989febd1b5ddd2171d846d45f78f800c22fe72030af925bf787ed1be95136a22",
+        "set": {
+          "measured_at": "2025-02-15 09:15:00",
+          "unit": "ng/mL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-33": {
+        "sha256": "a556d7fa4df66e6f4786963303c4ab381c5427a8133d99eb21406998d65d0f0d",
+        "set": {
+          "concept_code": "53844-7",
+          "measured_at": "2025-04-19 09:15:00",
+          "abnormal_flag": "A"
+        },
+        "earlier": {
+          "902040629305818c927b1329b32615548def9069d9833c31d9850335fc51d808": [
+            "measured_at"
+          ]
+        }
+      },
+      "esr-2023-06-15": {
+        "sha256": "108b62e6e99820a117bc37e78ad8e6532128c8a6a3766685ac3841d71e7111a2",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "esr-2023-10-15": {
+        "sha256": "8c6b27473ab919c39dead0a8cffa6d83d825d9d99d2690c247d01526205d8b53",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "crpdl-2023-06-15": {
+        "sha256": "84bd4c4de79051a425533d6b54d9eadb19e755de7e6731ff3b58346114d2fa06",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "crpdl-2023-10-15": {
+        "sha256": "ef7d4b0cbdc274d872077bdeba51cdb1f7b1768ebf2c612828964ff922eb0ae4",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "na-2023-06-15": {
+        "sha256": "ebec1958c2b1cc3caddcf92287ce40eeeb358a14e6dd9e0af2dbf905a325c984",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2023-10-15": {
+        "sha256": "5502c4f7bd0c63ac685340709b6c1ef2e807a204330ecb5189b4b94bd1dc1602",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2024-08-15": {
+        "sha256": "1bb044b6b4af8e176cf46dfb007574bec00168f088c95b005cc26e7e80d6c9be",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2024-12-15": {
+        "sha256": "21b9a8e87da8480d86a20fafcdd4a9f42eb1450eb2990a19213a32e6b8a9ca9f",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2025-02-15": {
+        "sha256": "55cd5a994cc4fe0a884313bf212a4e8d56956875243584daac7b12b8ccd45290",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2025-04-15": {
+        "sha256": "0d587d18937e89cd2180d34ac436976d21e3ff097c83ffcf1f3cc6e1e121106f",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2025-12-15": {
+        "sha256": "9df9bc5606330b928cf2371c9ec91d06618c21d80f14fa17f9cb839bd594f865",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2026-03-09": {
+        "sha256": "cc8d5e58700bb5a29be0345df6020cefb39b185663d8ecdffd7ae438219cd0be",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2026-05-05": {
+        "sha256": "7610ee562266e46f65ccf51bd7ca8ba5321198e8d795928ef382a162344466b9",
+        "fill": [
+          "measurement_name"
+        ]
+      },
+      "na-2026-12-03": {
+        "sha256": "22cb248b9c14317ae4e4476b3f090e57b9866ac02f9277713bf516f6b2abf5e6",
+        "fill": [
+          "measurement_name"
+        ]
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "fee2f47bb80961f12a808a2ff3569e705659a703fc4cb15db049d2a0bd57c9c9",
+        "set": {
+          "observed_at": "2023-06-15 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "3ef92136a823b1a2d96296a7560418eed7e2edc489dcda713d32d6dc99767a8e",
+        "set": {
+          "observed_at": "2024-02-01 10:15:00"
+        }
+      },
+      "base-2": {
+        "sha256": "0b0ccb868f366dfa691655165904f148b05e718cc0fcb397238eb2098ad34726",
+        "set": {
+          "observed_at": "2025-02-15 10:15:00"
+        }
+      },
+      "base-3": {
+        "sha256": "3430332b6afcc075c0c03a0454407fa6b90351c4916d91b519d0324f52ced7b3",
+        "set": {
+          "observed_at": "2023-06-15 10:15:00"
+        }
+      },
+      "base-4": {
+        "sha256": "160456e54b726d5fe89349229880f0e76110a4d4bdbecb7436703474999b79ef",
+        "set": {
+          "observed_at": "2023-09-20 10:15:00"
+        }
+      },
+      "base-5": {
+        "sha256": "ea57f4ec8955e917559f44a533404e72c2010f1bbfa98d3f027ec6806e963cea",
+        "set": {
+          "observed_at": "2024-02-01 10:15:00"
+        }
+      },
+      "base-6": {
+        "sha256": "3603ef80f3f36c9e666042899132e9afffd1dd2b4d1e63ff381086f2cfb69215",
+        "set": {
+          "observed_at": "2024-09-01 10:15:00"
+        }
+      },
+      "base-7": {
+        "sha256": "f1523adece997ff73022a332b5e018b402c5dcf341b90f3f297bd98af526bd85",
+        "set": {
+          "observed_at": "2025-02-15 10:15:00"
+        }
+      },
+      "base-8": {
+        "sha256": "194cf52728d45c2021ab7f32e94c50df13f9d885792927a64b38ae02de96995b",
+        "set": {
+          "observed_at": "2025-04-25 16:30:00"
+        }
+      },
+      "drug-prior-1": {
+        "sha256": "ddcd58cad6d22e059fdfcfdad25143056979ee593ff6180c3a0c16848dc0382a",
+        "fill": [
+          "observed_at"
+        ]
+      },
+      "genomic-1": {
+        "sha256": "03fc1de4cfd042353db949ba83f6dba4e7d8639022dced77a145e397d6831b34",
+        "fill": [
+          "observed_at"
+        ]
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "30d83ed4f817743c8a0bcf8c75b486b4ce57715e2259c1731db456154b351a62",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "c6465f27e4245d9a3e647cb061421c316d75f8e0b801e4177274db49b4c52334",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "9baaa1fec1638c7d6525e6c5d1c639b2c774e5c22e37ce39e22f9e7af6e0f3e7",
+        "set": {
+          "admission_date": "2023-06-15 07:30:00",
+          "discharge_date": "2023-06-15 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-1": {
+        "sha256": "c5a74dd3b54c9a093ebb5448d9a13069ea1ed95f5bfe0db7ac1b7f256e0789f5",
+        "set": {
+          "admission_date": "2023-07-15 07:30:00",
+          "discharge_date": "2023-07-15 18:30:00",
+          "attending_provider": "Taviel Jorlen, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "8a8707d7e78f9433ea8641e5fdca49536b055cfd1a440cf574fe6fd1f11cfcb2": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "98ad676fc4ec3e1beaa539cccc6a522514422617b61def7f720cd1cbe48c345b",
+        "set": {
+          "visit_type": "outpatient_procedure",
+          "admission_date": "2023-09-15 07:30:00",
+          "discharge_date": "2023-09-15 18:30:00",
+          "attending_provider": "Taviel Jorlen, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "9ca1de78c19d0b4ef1b3d8793ff6b7ed757a6d13c0bf4df180cab4de78f37d52": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "6c1bff133e9655353a2ebee871d7ee34ee1999801d16368ed2d9ca30c43c389a",
+        "set": {
+          "admission_date": "2023-10-15 07:30:00",
+          "discharge_date": "2023-10-15 18:30:00",
+          "attending_provider": "Aldis Quenroe, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-4": {
+        "sha256": "db52ee1c0ea917da82a2df987f0095c03322c2af8c98dcbbb2f748090991dec2",
+        "set": {
+          "admission_date": "2024-02-01 07:30:00",
+          "discharge_date": "2024-02-01 18:30:00",
+          "attending_provider": "Sieva Ardel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "9ae5aa1586ee05cef33058b17b4611f915e18d008604e86efaa88522d9c8e596",
+        "set": {
+          "admission_date": "2024-02-15 07:30:00",
+          "discharge_date": "2024-02-15 18:30:00",
+          "attending_provider": "Meya Ternall, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-6": {
+        "sha256": "9c0e527c955a884b1768858a751ef7131a78e7a4bce06d6a196a1649f2c5e533",
+        "set": {
+          "admission_date": "2024-06-15 07:30:00",
+          "discharge_date": "2024-06-15 18:30:00",
+          "attending_provider": "Aslen Vorne, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-7": {
+        "sha256": "2f4f1a8d079f5fd6318478bff97af8a4ce6f0e1ca83ad19599451d3036ed9ccc",
+        "set": {
+          "admission_date": "2024-08-15 07:30:00",
+          "discharge_date": "2024-08-15 18:30:00",
+          "attending_provider": "Nara Astorel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-8": {
+        "sha256": "1b5f446756aa6610eb86d7bf74f684bf537f75b5d379fcb73425dcf0824f07a3",
+        "set": {
+          "admission_date": "2024-09-01 07:30:00",
+          "discharge_date": "2024-09-03 18:30:00",
+          "attending_provider": "Zeran Ollen, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "057c75a1bbd27b8ca0d48dc30d817ab091ece7c7f00afcb09601af326cdb474c": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-9": {
+        "sha256": "cb1ee3957c1fa38efec7256c4ede96718759474a393297b4186466876f23919b",
+        "set": {
+          "admission_date": "2025-02-15 07:30:00",
+          "discharge_date": "2025-02-15 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-10": {
+        "sha256": "9900cb164efe3a3360a02da9d153979d800cbc59b84cabdb9a3f78585e99b0f2",
+        "set": {
+          "admission_date": "2025-02-20 07:30:00",
+          "discharge_date": "2025-02-20 18:30:00",
+          "attending_provider": "Miko Alvren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-11": {
+        "sha256": "ecb97fa4bf5778704505a7a35858da4d24ef18f0cb40f1b5bae400bf77dc0452",
+        "set": {
+          "admission_date": "2025-04-15 07:30:00",
+          "discharge_date": "2025-04-17 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "48640f6cd204c1d98045e1c2e2927892cc37ebe7f49ff22c4d8245efa2a53056": []
+        }
+      },
+      "base-12": {
+        "sha256": "eaca806a5f0bf3c3805253e84c9dbd936e85c87e5e460b4879b2617f3fba96f2",
+        "set": {
+          "admission_date": "2025-04-20 07:30:00",
+          "discharge_date": "2025-04-20 18:30:00",
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-13": {
+        "sha256": "b69307b2032ad8001db0cd7cff2f621afd1fa58647fa8ebc196a3e72f9de1bd1",
+        "set": {
+          "admission_date": "2025-04-25 07:30:00",
+          "discharge_date": "2025-04-25 18:30:00",
+          "attending_provider": "Miko Alvren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-14": {
+        "sha256": "aafc415bd570a24496c5fa1781d2d7e00587ae21993b0f615bd4db0763603210",
+        "set": {
+          "admission_date": "2025-12-15 07:30:00",
+          "discharge_date": "2025-12-15 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-15": {
+        "sha256": "5e5676698fbc2b113927c387eeeeec6fd8e8f4f67f96bf87ce5a5163dd7062c1",
+        "set": {
+          "admission_date": "2025-12-20 07:30:00",
+          "discharge_date": "2025-12-20 18:30:00",
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "28aed09b794c0fe8ace18098995504df3f458e36828498afc3f863309a6e3702": []
+        }
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "a3e6b670de5a259fd6795987e87c8d7ae94583fc0a4053766f0445208041d0ff",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Taviel Jorlen, MD",
+          "concept_code": "20225",
+          "procedure_name": "Percutaneous right femoral core biopsy",
+          "laterality": "right"
+        },
+        "earlier": {
+          "fd006e919cf5bbfa6dd31ddda00fc7f001dc9c6365a314e77495e8043fc5b735": [
+            "performer"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "35e86d25f1caaec01f048c6af0a9a41458d35ac2b2d0f78dd2ad2b8276ca4542",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Zeran Ollen, MD",
+          "concept_code": "52332",
+          "notes": "Retrograde bilateral stents across extrinsic proximal ureteral narrowing."
+        },
+        "earlier": {
+          "2e623655247967a5b223a25aef7e2b5c3c4e502b1cc1fbce855fc532140fb1ca": [
+            "performer"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "cd89edc9d111c1225f3568ff901b2cdcb695f092fd549e34882fe23fd2eec203",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Roya Fenwicke, MD",
+          "concept_code": "33016",
+          "procedure_name": "Image-guided drainage of symptomatic pericardial fluid",
+          "notes": "Echo-guided drainage of 460 mL of serous fluid through an apical approach."
+        },
+        "earlier": {
+          "519c41a24d570f5e44869f92053bd4b7c886501d42c002f073c508d312c87aef": [
+            "notes"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "fd488923c5a766be3e8931e46bbaefb0c011f7ca2ab177924e5aaf5abd37ad34",
+        "set": {
+          "vocabulary": "SNOMED",
+          "performer": "Meya Ternall, MD",
+          "concept_code": "252274000",
+          "procedure_name": "Supervised concentration study with desmopressin response",
+          "notes": "Fluid restriction stopped at sodium 148. Urine osmolality increased from 180 to 450 mOsm/kg with desmopressin."
+        }
+      },
+      "2025-02-27-52332": {
+        "sha256": "4915dc14686fedad318a0c5864e1b35c947ff3c2e526fee78ad5c0a3f509e433",
+        "fill": [
+          "performer"
+        ]
+      },
+      "2025-08-25-52332": {
+        "sha256": "a4d1a2ecf8f52ef60ed99c08c39a17d392f22cbc88ddeec9d207c630eabc6550",
+        "fill": [
+          "performer"
+        ]
+      },
+      "2026-02-23-52332": {
+        "sha256": "2e66e5fa23a8f167987f0aa75c452f42e90f451c9e406e2fb19a5d006c03422d",
+        "fill": [
+          "performer"
+        ]
+      },
+      "2026-08-21-52332": {
+        "sha256": "cdd593606ff3fc53cc38ade0bd728cb16c93cc768a6b026f683dba469b7f7f99",
+        "fill": [
+          "performer"
+        ]
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "a646caba8922dc7744aa0aec487b4d7ce14bf9203454cb3c307452afeefcd0ec",
+        "set": {
+          "title": "Residual ureteric encasement after metabolic response in Erdheim-Chester disease",
+          "clinical_question": "Can one ureteral stent be removed under surveillance, or is the residual perinephric cuff still causing clinically important obstruction?",
+          "summary": "He is 56. Symmetric long-bone sclerosis, central diabetes insipidus, perinephric infiltration and pericardial involvement led to a review of the original femoral cores. The BRAF V600E result was confirmed in tissue. Metabolic activity and cardiac findings have improved on vemurafenib.",
+          "scheduled_at": "2026-12-29 12:00:00",
+          "urgency": "routine",
+          "created_at": "2026-12-16 12:06:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "70cbe417a46c3f334e96297c95818d05182b3ecce12b4fe3b449f0a884f75140": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "ae5108760ffa11a346c15a63e268e4f79a1b658f45af13b7a5dd11e8d3ef596e",
+        "set": {
+          "concept_code": "699537002",
+          "vocabulary": "SNOMED",
+          "onset_date": "2025-04-25"
+        }
+      },
+      "base-1": {
+        "sha256": "f1ce825e75dcc4b52092ee57051ef33e7daa3341182a22fbbe64c06337a56809",
+        "set": {
+          "onset_date": "2024-02-15"
+        }
+      },
+      "base-2": {
+        "sha256": "2ca2143bd9573f348145f4a618aef9c55d431148ada8f5720bfa1ca4e6f2fe58",
+        "set": {
+          "concept_name": "Retroperitoneal fibrosis encasing both ureters",
+          "concept_code": "49120005",
+          "vocabulary": "SNOMED",
+          "onset_date": "2024-08-10"
+        }
+      },
+      "base-3": {
+        "sha256": "660dab3ac9b143b965af086d7fb9721f1e5e47515c824c510837e344242ba3de",
+        "set": {
+          "concept_code": "I31.39",
+          "status": "resolved",
+          "onset_date": "2025-02-10",
+          "resolution_date": "2026-03-09"
+        }
+      },
+      "base-4": {
+        "sha256": "907990700fbd1b65b15c8e629d28a41d822d99ad318482d1ee5740b960f1be57",
+        "set": {
+          "concept_code": "49347007",
+          "vocabulary": "SNOMED",
+          "onset_date": "2023-06-20"
+        }
+      },
+      "base-5": {
+        "sha256": "df87f694b92c98c5603755eb85736d2b2fbadc78aaf2599d5f9be28952c5b3d5",
+        "set": {
+          "concept_code": "33927004",
+          "vocabulary": "SNOMED",
+          "onset_date": "2024-02-15"
+        }
+      },
+      "base-6": {
+        "sha256": "c2f441d4491d10129d7cb2ede843282bd3d885fffd11e997d033ba0f650b050d",
+        "set": {
+          "onset_date": "2024-02-15"
+        }
+      },
+      "base-7": {
+        "sha256": "628a66b1b5bcf4530153a6d9031df142eb4a9577efa9eaae55941b5e3e070a23",
+        "set": {
+          "concept_name": "Stage 3b phase of obstructive chronic kidney disease",
+          "status": "resolved",
+          "onset_date": "2024-12-15",
+          "resolution_date": "2026-05-05"
+        }
+      },
+      "base-8": {
+        "sha256": "979b5691bf1897c443f278ff10f141244574869b0f18854ec11bd3c79d6199e7",
+        "set": {
+          "onset_date": "2024-06-15"
+        }
+      },
+      "base-9": {
+        "sha256": "b1e24e090e28a0671094fe53b9d6c6909399c1905f62d20c50b612ee2d1fd545",
+        "set": {}
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "15e67cde01971de8e621869f721862b6cff50ddc0d04259bef56b6694b483486",
+        "set": {
+          "dose_value": 480,
+          "route": "oral",
+          "frequency": "twice daily",
+          "prescriber": "Annika Dorven, MD",
+          "start_date": "2025-05-02"
+        }
+      },
+      "base-1": {
+        "sha256": "1caf83be4aab78a0abd971dfde9130a502cfc7414b4ce3eabd9b2ff3cd0feab8",
+        "set": {
+          "concept_code": "3251",
+          "route": "oral",
+          "frequency": "twice daily",
+          "prescriber": "Meya Ternall, MD",
+          "start_date": "2024-02-15"
+        }
+      },
+      "base-2": {
+        "sha256": "d0a697fb21d3dffca65ce9ed1f993c0759b023c70329a906832f692e3c5d71c0",
+        "set": {
+          "concept_code": "835827",
+          "route": "intramuscular",
+          "prescriber": "Meya Ternall, MD"
+        }
+      },
+      "base-3": {
+        "sha256": "1e5aeb36eef4edee2d67896fd12aec6e7e7313d7786041062c7deb3a829f28af",
+        "set": {
+          "route": "oral",
+          "prescriber": "Nara Astorel, MD",
+          "end_date": "2024-09-10",
+          "status": "completed"
+        }
+      },
+      "base-4": {
+        "sha256": "188527a432fd6997ef2f55c011cefa1512e933b69a8832026adf3f6d96884d3e",
+        "set": {
+          "route": "oral",
+          "prescriber": "Ferran Lestrel, MD"
+        }
+      },
+      "base-5": {
+        "sha256": "75842bfe6c68ddd6bf725a174bf65696d1890566235efc659c7ee96ba429c935",
+        "set": {
+          "route": "oral",
+          "prescriber": "Aldis Quenroe, MD"
+        }
+      },
+      "base-6": {
+        "sha256": "9455883e744390a97e816f38daa3a58590bb545abd5ca35e072787de82778120",
+        "set": {
+          "route": "intravenous",
+          "prescriber": "Aldis Quenroe, MD"
+        }
+      }
+    },
+    "drug_eras": {
+      "base-2": {
+        "sha256": "43ee9a18985321c4805469dc09c96d0dab95a67db6cdc2b749ef7d1fede934ac",
+        "set": {
+          "era_start": "2025-05-02"
+        }
+      },
+      "base-1": {
+        "sha256": "aa75f5498417823994b19cdd8d02b6435a983f9716bd641af93f15ee96e7444e",
+        "set": {
+          "era_start": "2024-02-15"
+        }
+      },
+      "base-0": {
+        "sha256": "8e83ecaa9bb561b9c10645902c7e086c9fd24c4f1e7aee63a34d961333187d8f",
+        "set": {
+          "drug_name": "Ciprofloxacin",
+          "era_end": "2023-10-21"
+        }
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "6e750e0603326650888bbe580f06d0b6f2fff1dfea9f299e2d7383dcde961327",
+        "set": {
+          "concept_name": "Bilateral osteosclerosis of femurs and tibiae",
+          "era_start": "2023-06-20"
+        }
+      },
+      "base-1": {
+        "sha256": "9f1f1af5c289c8d5b657e9ed08a18f3e05c0462615bf0c4d2372327efb91a436",
+        "set": {
+          "concept_name": "Central diabetes insipidus",
+          "era_start": "2024-02-15"
+        }
+      },
+      "base-2": {
+        "sha256": "fb55dc0109519b57987cde99b3f2cb42426f5d692d60ec9089ac39bfd36a2a7a",
+        "set": {
+          "concept_name": "Retroperitoneal fibrosis encasing both ureters",
+          "era_start": "2024-08-10"
+        }
+      },
+      "base-3": {
+        "sha256": "5a283332b4ced4030f596d51b92e36c10a351b369cc108675ef16e57c2be03d3",
+        "set": {
+          "concept_name": "Pericardial effusion",
+          "era_start": "2025-02-10",
+          "era_end": "2026-03-09"
+        }
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "2f5a9e63e1b5e03900950c500f9ca9440f6a13d7422c7604acb1c189b9302de1",
+        "set": {
+          "author": "Elian Veylor, MD",
+          "authored_at": "2023-06-15 14:20:00",
+          "visit_key": "base-0",
+          "title": "Weight-bearing pain in both legs",
+          "content": "Interval history and examination\nThree months of deep bilateral aching centered on the distal thighs and proximal shins. He is 52 and has lost 15 lb over six months. No fever, drenching sweats or palpable nodes. Pain is worst after prolonged standing. ESR 68 mm/h, CRP 3.8 mg/dL and alkaline phosphatase 185 U/L. PSA is 1.2 and hemoglobin 13.5.\n\nAssessment and plan\nObtain dedicated films and ask orthopedic oncology to review the distribution. Consider metastatic disease, a metabolic bone disorder or marrow pathology. There is no single tender joint or injury to explain the symmetry."
+        }
+      },
+      "base-1": {
+        "sha256": "5dfed3ab724532f5be957ddb14d28060a17c2f3f3f90abd0e2259dbfc341b34d",
+        "set": {
+          "author": "Ilyan Marreth, MD",
+          "authored_at": "2023-09-20 14:20:00",
+          "visit_key": "2023-09-20",
+          "note_type": "pathology_report",
+          "title": "Right femoral cores with foamy histiocytes",
+          "content": "Microscopy\nTwo cores of sclerotic right femoral shaft contain dense fibrosis with scattered sheets of foamy histiocytes and occasional Touton-type giant cells. No metastatic epithelial malignancy, granulomas or suppurative focus is seen. Organism stains are negative. Tissue is limited and the histiocytic cells have not been fully characterized.\n\nDiagnosis and comment\nXanthogranulomatous infiltrate of uncertain cause. Correlate with the symmetric imaging pattern and systemic findings. Preserve the remaining tissue for additional immunophenotyping if a focal infection is not established."
+        }
+      },
+      "base-2": {
+        "sha256": "adca9ad7f13ee8d170ced8f181c57d357c2719cb893ac1ccdab2380f67b89e87",
+        "set": {
+          "author": "Aldis Quenroe, MD",
+          "authored_at": "2023-11-25 14:20:00",
+          "visit_key": "2023-11-25",
+          "title": "Reassessment after two empiric antibiotic courses",
+          "content": "Clinical findings\nThe referring service tried oral ciprofloxacin 500 mg twice daily from October 1 through 21 followed by monitored intravenous vancomycin through November 22. Pain has not improved. Blood cultures, tuberculosis testing and Brucella serology are negative. The biopsy lacks suppurative change. He has had no fever or draining lesion.\n\nOpinion and recommendations\nThe bilateral distribution and lack of response argue against chronic osteomyelitis. No further empiric treatment. Request a review of the histiocytic infiltrate and ask rheumatology to assess systemic inflammation."
+        }
+      },
+      "base-3": {
+        "sha256": "d814d199971616c918fc5ac319012c7764dcbc7f99fc964c0857576846f34f1e",
+        "set": {
+          "author": "Sieva Ardel, MD",
+          "authored_at": "2024-02-01 14:20:00",
+          "visit_key": "base-4",
+          "content": "Clinical findings\nYellow plaques are evident around both eyelids and he now describes constant thirst with large volumes of pale urine. Long-bone pain persists. ANA, double-stranded DNA antibodies and ANCA testing are negative. Rheumatoid factor is 8, anti-CCP 15, IgG4 42 mg/dL and both complements are preserved.\n\nOpinion and recommendations\nThe serology offers little support for a conventional connective tissue disorder. Reconsider a systemic histiocytic process in light of the bone specimen. Arrange paired blood and urine concentration studies and evaluation of pituitary function."
+        }
+      },
+      "base-4": {
+        "sha256": "6de56cbfbcf90554eb7641a3d7390c00b8d6965a5ec913dbdfb9878c45d838e7",
+        "set": {
+          "author": "Meya Ternall, MD",
+          "authored_at": "2024-02-15 14:20:00",
+          "visit_key": "base-5",
+          "content": "Clinical findings\nPolyuria with serum osmolality 298 mOsm/kg and sodium reaching 148 mmol/L during a supervised study. Further fluid restriction was stopped. Urine osmolality rose from 180 to 450 mOsm/kg after desmopressin. Prolactin 42 ng/mL, testosterone 180 ng/dL and LH 1.2 mIU/mL suggest additional axis involvement.\n\nOpinion and recommendations\nCentral diabetes insipidus with probable stalk disease. Begin oral desmopressin 0.1 mg twice daily with early sodium review and instructions about thirst and fluid balance. Obtain dedicated sellar imaging and confirm gonadal status before replacement."
+        }
+      },
+      "base-5": {
+        "sha256": "2138f4c5475677c5ba39866030d37877a87549a8b301f8dc5b83b2b3b61de868",
+        "set": {
+          "author": "Nara Astorel, MD",
+          "authored_at": "2024-08-15 14:20:00",
+          "visit_key": "base-7",
+          "content": "Clinical findings\nCreatinine has doubled from 0.9 to 1.8 mg/dL. The reported filtration estimate is 44 mL/min/1.73 m², which is less reliable while creatinine is changing. CT shows bilateral perinephric infiltration extending along the proximal ureters with hydronephrosis and periaortic cuffing. He is passing urine and has no fever. Serum sodium remains 141 on desmopressin.\n\nOpinion and recommendations\nSeek expedited urologic decompression and repeat renal chemistry closely. The apparent retroperitoneal fibrosis could be part of the process affecting his pituitary and long bones. Review desmopressin clearance as renal function changes. Return urgently for reduced output, pain or fever."
+        },
+        "earlier": {
+          "495a0b09dd940e8ed00aeaa8eb679bbe71a4f4983b03770bf27d2944baf22faa": [
+            "content"
+          ]
+        }
+      },
+      "base-6": {
+        "sha256": "7a54e72798ef38775833add5c20c720d15cfbb49a5a9c42ab9ba88cc9dd381f4",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2025-02-15 14:20:00",
+          "visit_key": "base-9",
+          "content": "Clinical findings\nEffort tolerance is declining and there is mild jugular venous elevation. The February 10 echo shows an 18 mm circumferential effusion and thickening near the right atrium without diastolic chamber collapse. BNP 380 pg/mL. The distribution of the earlier periaortic and renal findings raises concern for cardiac involvement in the same process.\n\nOpinion and recommendations\nObtain cardiac MRI to characterize the atrial wall and pericardium. Review the need for drainage if symptoms or the effusion increase. He and his partner will seek urgent assessment for rest breathlessness, presyncope or worsening chest discomfort."
+        }
+      },
+      "base-7": {
+        "sha256": "a5ff27de1352421ac7c4626ee51bfa43338a064137471c9d0eddf48c07718f08",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2025-04-20 14:20:00",
+          "visit_key": "base-12",
+          "title": "Integrated pathology review after a positive plasma BRAF result",
+          "content": "Clinical findings\nThe retained 2023 femoral specimen has strong CD68 and CD163 staining of the foamy cells. Factor XIIIa is positive. CD1a, langerin and S100 are negative. Plasma collected during the effusion admission shows BRAF p.Val600Glu at 2.8%. The symmetric bone distribution and perinephric, pituitary and cardiac findings now fit together.\n\nOpinion and recommendations\nErdheim-Chester disease is strongly favored. The immunophenotype alone is insufficiently specific. Confirm the BRAF result in tissue and obtain a whole-body metabolic study including the distal extremities before final review."
+        }
+      },
+      "base-8": {
+        "sha256": "008d3a0a5d0b6765b821cab74c07fc561ca60f34b216f936ec406f779476d3b0",
+        "set": {
+          "author": "Miko Alvren, MD",
+          "authored_at": "2025-04-25 14:20:00",
+          "visit_key": "base-13",
+          "note_type": "radiology_report",
+          "title": "Whole-body metabolic survey with long-bone uptake",
+          "content": "Findings\nSymmetric increased uptake in both distal femoral and proximal tibial shafts, SUVmax 4.2, with sparing of the epiphyses. Abnormal activity also surrounds the aorta, both kidneys and the pericardium, extending along the right atrial margin. There is mild activity at the thickened pituitary stalk without a discrete cerebral parenchymal focus.\n\nImpression\nMultisystem distribution characteristic of Erdheim-Chester disease in the setting of the concordant biopsy and tissue BRAF result. This study provides a metabolic baseline for treatment assessment."
+        }
+      },
+      "base-9": {
+        "sha256": "de1b99b323c44e98ef1546fc4acc80c8ecb813fdb19d63f2dffac79b3ec88990",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2025-12-15 14:20:00",
+          "visit_key": "base-14",
+          "note_type": "mdt_note",
+          "title": "Multisystem review after seven months of targeted treatment",
+          "content": "Conference review\nThe April tissue analysis confirmed BRAF V600E in the femoral sample and the metabolic distribution supported Erdheim-Chester disease. Since beginning vemurafenib in May he can stand longer and climbs the porch steps without stopping. ESR has fallen from 87 in April to 35. Creatinine is still 1.8 mg/dL with bilateral ureteral stents. Thirst recurs if he misses replacement.\n\nRecommendations and ownership\nContinue vemurafenib 480 mg twice daily with skin, rhythm and chemistry monitoring. Treat upper abdominal burning and review new medication interactions. Arrange repeat cardiac imaging and keep stent exchanges on schedule while assessing anatomic recovery."
+        }
+      },
+      "2024-09-03-discharge_summary": {
+        "sha256": "7ea4c0449716d7713a6ab950912683befa5a50aace38becba1cb60babda5ed9c",
+        "fill": [
+          "author",
+          "content"
+        ]
+      },
+      "2025-05-02-medication_review": {
+        "sha256": "240c84f784cf4dd25c0ff8d383ade5a0fe2a2d7539d472c87a36cd0f6d36bb18",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-09-progress_note": {
+        "sha256": "3ead45778424e94f7351307396d8100ea1318a968b54adf336e49f199fbd7caa",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "f3198d2ada8ac19061e3956013e4a346f1a16e732ffd1d0975fcd905f391c93d",
+        "set": {
+          "study_uid": "2.25.120014432357999991608552887579650584891",
+          "modality": "DX",
+          "body_part": "lower_extremity",
+          "laterality": "bilateral",
+          "description": "Bilateral femoral and tibial radiographs",
+          "accession_number": "AV076BF4D2"
+        }
+      },
+      "base-1": {
+        "sha256": "9b2b1a339eb2f93935d05a1dd894ce1f8db6a2a119a1b3c250f35deb7a62f94e",
+        "set": {
+          "study_uid": "2.25.7786394850275130079822351046463027116",
+          "body_part": "whole_body",
+          "description": "Scintigraphic assessment of symmetric leg pain",
+          "accession_number": "AVEA23B17B"
+        }
+      },
+      "base-2": {
+        "sha256": "b3421e0de3244bdf924dc811d5b7beda2002753e1a3bf7a5c62c99515e80835f",
+        "set": {
+          "study_uid": "2.25.61684188079327599828361244402497814940",
+          "modality": "MR",
+          "body_part": "brain",
+          "description": "Dedicated pituitary MRI after abnormal concentration testing",
+          "accession_number": "AV41727F4D"
+        }
+      },
+      "base-3": {
+        "sha256": "72a51f6e414d69a561fc7725da174fe598e4b56244bc6aceb5578fe2a3f7901f",
+        "set": {
+          "study_uid": "2.25.92499503476080682295173299990148210748",
+          "body_part": "chest",
+          "description": "Thin-section thoracic survey for exertional breathlessness",
+          "accession_number": "AV20D0A5F0"
+        }
+      },
+      "base-4": {
+        "sha256": "4d808a3f9edfbde7d263ac4dad0a480a7ca5e6c9afa8460eb826c30192b2351a",
+        "set": {
+          "study_uid": "2.25.290819409408578039988918212104659233648",
+          "body_part": "abdomen_pelvis",
+          "description": "Perinephric infiltration and bilateral collecting system dilatation",
+          "accession_number": "AVFD4C2B2E"
+        }
+      },
+      "base-5": {
+        "sha256": "3819bcc4e0ff35c8326517ad48ce965cda2c5e239d439daddb2c8dc003df7fe1",
+        "set": {
+          "study_uid": "2.25.72545051160831501993841010581649532211",
+          "body_part": "heart",
+          "description": "Circumferential pericardial fluid on echocardiography",
+          "accession_number": "AV9E3E2260"
+        }
+      },
+      "base-6": {
+        "sha256": "ef160270f34b1225d4ce671a37fd00a1f3d569a68d07461bb6106d968144fe4a",
+        "set": {
+          "study_uid": "2.25.147562602885626053808686426279183394074",
+          "modality": "MR",
+          "body_part": "heart",
+          "description": "MR characterization of right atrial thickening",
+          "accession_number": "AV44BFAF4F"
+        }
+      },
+      "base-7": {
+        "sha256": "ecdeda18dc4622e06cf84696e8d444dd915ab883f2e154128962b396709baae6",
+        "set": {
+          "study_uid": "2.25.125596454127515298831561478353317699566",
+          "study_date": "2025-04-25",
+          "modality": "PT",
+          "body_part": "whole_body",
+          "description": "Vertex-to-toes FDG staging at integrated diagnosis",
+          "accession_number": "AV2DA99E53"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "734d00d10d5f22e33259302d06839049ac249180b17b7755480ad1f549d323c3",
+        "set": {
+          "series_uid": "2.25.107514973345254863748045697507625188960",
+          "modality": "DX",
+          "description": "Long leg projections",
+          "num_instances": 4
+        }
+      },
+      "base-1": {
+        "sha256": "145fd46e4e2016ce6ad4b54daa9a674e6065b1c8ab9f30015e3a7f1942e26b1c",
+        "set": {
+          "series_uid": "2.25.111013464326817172182909232963858666715",
+          "description": "Planar whole-body and focused views",
+          "num_instances": 6
+        }
+      },
+      "base-2": {
+        "sha256": "f071cf2a275a66f66d901fd38883cb751213af928dc19004a265c7f596631c46",
+        "set": {
+          "series_uid": "2.25.8934714622615225701820824804415713524",
+          "modality": "MR",
+          "description": "Coronal T2",
+          "num_instances": 30
+        }
+      },
+      "base-3": {
+        "sha256": "53376f8a299e64edb7eed68951586bfbd5423a1ee59b9fab2df8e9cc482374f8",
+        "set": {
+          "series_uid": "2.25.67775674009337747298515999714664452884",
+          "description": "High-resolution lung",
+          "num_instances": 158
+        }
+      },
+      "base-4": {
+        "sha256": "6952994c6d3922cc85b18336624b26d3d815844bb1680c83196c9a0dccde921c",
+        "set": {
+          "series_uid": "2.25.36652350967455412866292589369379921296",
+          "description": "Axial nephrographic",
+          "num_instances": 210
+        }
+      },
+      "base-5": {
+        "sha256": "9b26f3f1786053a38e0af0396d3e446d8f91e4c5aa6898e729411ee64751717a",
+        "set": {
+          "series_uid": "2.25.102024338609956510050372262793638759041",
+          "description": "Parasternal and subcostal cine",
+          "num_instances": 48
+        }
+      },
+      "base-6": {
+        "sha256": "ab2e65a3bb4978e09ad119dc7c38b70b09c05cce540bd80f18a0dd1a47bda4d3",
+        "set": {
+          "series_uid": "2.25.63687646799816815878350839875397513683",
+          "modality": "MR",
+          "description": "Four chamber cine",
+          "num_instances": 30
+        }
+      },
+      "base-7": {
+        "sha256": "5f2916ab234d8b7779f358965ad47133aabc6821011bdc2712af69477fe11061",
+        "set": {
+          "series_uid": "2.25.256209413096861196307183887178727035055",
+          "modality": "PT",
+          "description": "Whole-body CT",
+          "num_instances": 250
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "d7c24113fab558de5c897b5d4b4866e7fdcfe34ca5886117084791f544f0abd3",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "7",
+          "variant": "NM_004333.6:c.1799T>A (p.Val600Glu)",
+          "position": 140753336,
+          "ref_allele": "A",
+          "alt_allele": "T",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Interpret BRAF status in the context of the biopsy site and histologic diagnosis.",
+          "clinvar_review_status": "criteria provided, conflicting classifications"
+        }
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Deep aching pain in both thighs and shins with weight loss",
+      "observed_at": "2023-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of the distribution of long-bone sclerosis",
+      "observed_at": "2023-07-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Diagnostic sampling of the right femoral shaft",
+      "observed_at": "2023-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Persistent bone pain despite initial empiric therapy",
+      "observed_at": "2023-10-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Periocular plaques, thirst and unexplained histiocytic inflammation",
+      "observed_at": "2024-02-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Evaluation of high-volume dilute urine",
+      "observed_at": "2024-02-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-6": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Shortness of breath and interstitial changes on chest CT",
+      "observed_at": "2024-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-7": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Worsening filtration with new bilateral collecting system dilatation",
+      "observed_at": "2024-08-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-8": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Relief of extrinsic obstruction of both proximal ureters",
+      "observed_at": "2024-09-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-9": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Effort intolerance and right atrial wall thickening",
+      "observed_at": "2025-02-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Tissue characterization of pericardial and atrial abnormalities",
+      "observed_at": "2025-02-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Symptomatic enlargement of the pericardial effusion",
+      "observed_at": "2025-04-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Correlation of molecular findings with archived femoral material",
+      "observed_at": "2025-04-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-13": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Vertex-to-toes metabolic disease survey",
+      "observed_at": "2025-04-25 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Joint review of histiocytic disease after targeted therapy",
+      "observed_at": "2025-12-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Skin review and laboratory follow-up on vemurafenib",
+      "observed_at": "2025-12-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Vemurafenib",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "BRAF V600E-positive histiocytosis with cardiac and retroperitoneal involvement",
+      "observed_at": "2025-05-02 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Desmopressin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Central diabetes insipidus with impaired urinary concentration, monitored against sodium and renal clearance",
+      "observed_at": "2024-02-15 14:35:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Testosterone cypionate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Symptomatic hypogonadotropic hypogonadism from pituitary stalk disease",
+      "observed_at": "2024-03-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Furosemide",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Short course after relief of obstruction for persistent edema with electrolyte surveillance",
+      "observed_at": "2024-09-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Omeprazole",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Upper abdominal burning during ongoing oral treatment",
+      "observed_at": "2025-12-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-5": {
+      "observation_name": "Medication indication · Ciprofloxacin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Outside empiric course for presumed osteomyelitis without symptomatic improvement",
+      "observed_at": "2023-10-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-6": {
+      "observation_name": "Medication indication · Vancomycin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Second monitored course for possible bone infection discontinued after negative review",
+      "observed_at": "2023-10-22 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No drug allergies. Mild photosensitivity on vemurafenib managed with protective clothing. No blistering rash or prior serious infusion reaction.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Older sister has primary hypothyroidism. No relatives with a similar long-bone disorder, pituitary disease or unexplained urinary obstruction.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Works at a library circulation desk and has moved from standing shifts to a stool. Quit cigarettes in his twenties. Lives with his partner, who helps track stent appointments.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 80. Able to take a short walk without a cane after prolonged limitation from bilateral shin pain. Still wakes to drink if a desmopressin dose is missed.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "value_text": "ECOG 1",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "functional_status"
+    },
+    "reason-2023-09-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Right femoral cores with foamy histiocytes",
+      "observed_at": "2023-09-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2023-11-25": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Reassessment after two empiric antibiotic courses",
+      "observed_at": "2023-11-25 08:00:00",
+      "category": "visit_reason"
+    },
+    "genomic-1": {
+      "observation_name": "BRAF interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_004333.6:c.1799T>A (p.Val600Glu) · oncogenic. Interpret BRAF status in the context of the biopsy site and histologic diagnosis. ClinVar 13961.",
+      "observed_at": "2025-04-19 10:20:00",
+      "category": "genomics"
+    },
+    "reason-2025-05-02": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Starting targeted treatment with cardiac involvement",
+      "observed_at": "2025-05-02 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-09": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Testing whether stent dependence has changed",
+      "observed_at": "2026-12-09 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2023-06-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Bilateral femoral and tibial radiographs",
+      "observed_at": "2023-06-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2024-02-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Dedicated pituitary MRI after abnormal concentration testing",
+      "observed_at": "2024-02-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2024-08-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Perinephric infiltration and bilateral collecting system dilatation",
+      "observed_at": "2024-08-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-02-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Circumferential pericardial fluid on echocardiography",
+      "observed_at": "2025-02-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-08-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Metabolic change during vemurafenib treatment",
+      "observed_at": "2025-08-11 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-09": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Cardiac follow-up after drainage and systemic treatment",
+      "observed_at": "2026-03-09 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-03": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Collecting systems with bilateral stents in place",
+      "observed_at": "2026-12-03 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2024-03-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Confirm pituitary hormone deficits after the dedicated MRI",
+      "observed_at": "2024-03-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-02-27": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First exchange following bilateral decompression",
+      "observed_at": "2025-02-27 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-08-25": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recheck of persistent narrowing after reduced metabolic uptake",
+      "observed_at": "2025-08-25 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-23": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Renew bilateral drainage with stable urine output",
+      "observed_at": "2026-02-23 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-08-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Reassess residual narrowing before a possible future trial without stents",
+      "observed_at": "2026-08-21 08:00:00",
+      "category": "visit_reason"
+    },
+    "qtc-2025-05-02": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "413 ms",
+      "value_numeric": 413,
+      "observed_at": "2025-05-02 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2025-05-17": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "427 ms",
+      "value_numeric": 427,
+      "observed_at": "2025-05-17 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2025-06-02": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "431 ms",
+      "value_numeric": 431,
+      "observed_at": "2025-06-02 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2025-07-02": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "428 ms",
+      "value_numeric": 428,
+      "observed_at": "2025-07-02 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2025-08-02": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "422 ms",
+      "value_numeric": 422,
+      "observed_at": "2025-08-02 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2025-11-03": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "426 ms",
+      "value_numeric": 426,
+      "observed_at": "2025-11-03 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2026-02-03": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "429 ms",
+      "value_numeric": 429,
+      "observed_at": "2026-02-03 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2026-05-05": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "424 ms",
+      "value_numeric": 424,
+      "observed_at": "2026-05-05 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2026-08-04": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "425 ms",
+      "value_numeric": 425,
+      "observed_at": "2026-08-04 10:05:00",
+      "category": "cardiac"
+    },
+    "qtc-2026-11-04": {
+      "observation_name": "QTc interval",
+      "concept_code": "8636-3",
+      "vocabulary": "LOINC",
+      "value_text": "421 ms",
+      "value_numeric": 421,
+      "observed_at": "2026-11-04 10:05:00",
+      "category": "cardiac"
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Erdheim-Chester disease",
+      "era_start": "2025-04-25",
+      "occurrence_count": 1
+    },
+    "history-5": {
+      "concept_name": "Secondary hypogonadism",
+      "era_start": "2024-02-15",
+      "occurrence_count": 1
+    },
+    "history-6": {
+      "concept_name": "Hyperprolactinemia",
+      "era_start": "2024-02-15",
+      "occurrence_count": 1
+    },
+    "history-7": {
+      "concept_name": "Stage 3b phase of obstructive chronic kidney disease",
+      "era_start": "2024-12-15",
+      "era_end": "2026-05-05",
+      "occurrence_count": 1
+    },
+    "history-8": {
+      "concept_name": "Interstitial lung disease",
+      "era_start": "2024-06-15",
+      "occurrence_count": 1
+    },
+    "history-9": {
+      "concept_name": "Periorbital xanthelasma",
+      "era_start": "2024-02-01",
+      "occurrence_count": 1
+    },
+    "N13.1": {
+      "concept_name": "Bilateral hydronephrosis from extrinsic ureteral narrowing",
+      "era_start": "2024-08-10",
+      "occurrence_count": 1
+    },
+    "N18.31": {
+      "concept_name": "Stage 3a chronic kidney disease after partial recovery",
+      "era_start": "2026-05-05",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "N13.1": {
+      "concept_name": "Bilateral hydronephrosis from extrinsic ureteral narrowing",
+      "concept_code": "N13.1",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2024-08-10",
+      "laterality": "bilateral"
+    },
+    "N18.31": {
+      "concept_name": "Stage 3a chronic kidney disease after partial recovery",
+      "concept_code": "N18.31",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-05-05"
+    }
+  },
+  "drug_eras": {
+    "prior-2": {
+      "drug_name": "Testosterone cypionate",
+      "era_start": "2024-03-15",
+      "gap_days": 0
+    },
+    "prior-3": {
+      "drug_name": "Furosemide",
+      "era_start": "2024-09-01",
+      "era_end": "2024-09-10",
+      "gap_days": 0
+    },
+    "prior-4": {
+      "drug_name": "Omeprazole",
+      "era_start": "2025-12-15",
+      "gap_days": 0
+    },
+    "prior-6": {
+      "drug_name": "Vancomycin",
+      "era_start": "2023-10-22",
+      "era_end": "2023-11-22",
+      "gap_days": 0
+    }
+  },
+  "procedures": {
+    "2025-04-20-88342": {
+      "procedure_name": "Immunohistochemistry on biopsy tissue",
+      "concept_code": "88342",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-04-20",
+      "performer": "Ilyan Marreth, MD",
+      "body_site": "Right femur",
+      "laterality": "right",
+      "notes": "Extended panel on retained material included diffuse CD68 staining."
+    },
+    "2025-04-24-81210": {
+      "procedure_name": "BRAF V600 analysis",
+      "concept_code": "81210",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-04-24",
+      "performer": "Ilyan Marreth, MD",
+      "body_site": "Right femur",
+      "laterality": "right",
+      "notes": "BRAF V600E confirmed in retained tissue."
+    },
+    "2025-02-27-52332": {
+      "procedure_name": "Cystoscopic placement of ureteral stents",
+      "concept_code": "52332",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-02-27",
+      "performer": "Zeran Ollen, MD",
+      "body_site": "Ureters",
+      "laterality": "bilateral",
+      "notes": "Planned bilateral exchange across persistent proximal narrowing."
+    },
+    "2025-08-25-52332": {
+      "procedure_name": "Cystoscopic placement of ureteral stents",
+      "concept_code": "52332",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-08-25",
+      "performer": "Zeran Ollen, MD",
+      "body_site": "Ureters",
+      "laterality": "bilateral",
+      "notes": "Planned bilateral exchange across persistent proximal narrowing."
+    },
+    "2026-02-23-52332": {
+      "procedure_name": "Cystoscopic placement of ureteral stents",
+      "concept_code": "52332",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-23",
+      "performer": "Zeran Ollen, MD",
+      "body_site": "Ureters",
+      "laterality": "bilateral",
+      "notes": "Planned bilateral exchange across persistent proximal narrowing."
+    },
+    "2026-08-21-52332": {
+      "procedure_name": "Cystoscopic placement of ureteral stents",
+      "concept_code": "52332",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-08-21",
+      "performer": "Zeran Ollen, MD",
+      "body_site": "Ureters",
+      "laterality": "bilateral",
+      "notes": "Planned bilateral exchange across persistent proximal narrowing."
+    },
+    "2025-02-20-75561": {
+      "procedure_name": "Contrast cardiac MRI with functional assessment",
+      "concept_code": "75561",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-02-20",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Infiltration of the right atrial wall and atrioventricular groove."
+    },
+    "2025-05-02-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-05-02",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 413 ms."
+    },
+    "2025-05-17-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-05-17",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 427 ms."
+    },
+    "2025-06-02-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-06-02",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 431 ms."
+    },
+    "2025-07-02-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-07-02",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 428 ms."
+    },
+    "2025-08-02-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-08-02",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 422 ms."
+    },
+    "2025-11-03-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-11-03",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 426 ms."
+    },
+    "2026-02-03-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-03",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 429 ms."
+    },
+    "2026-05-05-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-05-05",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 424 ms."
+    },
+    "2026-08-04-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-08-04",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 425 ms."
+    },
+    "2026-11-04-93000": {
+      "procedure_name": "Resting 12-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-04",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm. Corrected QT interval 421 ms."
+    }
+  },
+  "measurements": {
+    "sbp-2023-06-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 126.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-15 09:15:00"
+    },
+    "sbp-2023-10-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 133.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2023-10-15 09:15:00"
+    },
+    "sbp-2024-02-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 121.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "sbp-2024-08-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 146.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "sbp-2024-12-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "sbp-2025-02-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 119.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "sbp-2025-04-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 105.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "sbp-2025-12-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 126.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "sbp-2026-03-09": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "sbp-2026-05-05": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 121.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "sbp-2026-12-03": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "dbp-2023-06-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-15 09:15:00"
+    },
+    "dbp-2023-10-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2023-10-15 09:15:00"
+    },
+    "dbp-2024-02-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "dbp-2024-08-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "dbp-2024-12-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "dbp-2025-02-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "dbp-2025-04-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "dbp-2025-12-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "dbp-2026-03-09": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "dbp-2026-05-05": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "dbp-2026-12-03": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 73.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "pulse-2023-06-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-15 09:15:00"
+    },
+    "pulse-2023-10-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-10-15 09:15:00"
+    },
+    "pulse-2024-02-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "pulse-2024-08-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "pulse-2024-12-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 81.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "pulse-2025-02-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 100.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "pulse-2025-04-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 110.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "pulse-2025-12-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 83.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "pulse-2026-03-09": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "pulse-2026-05-05": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "pulse-2026-12-03": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "o2-2023-06-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-15 09:15:00"
+    },
+    "o2-2023-10-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-10-15 09:15:00"
+    },
+    "o2-2024-02-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "o2-2024-08-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "o2-2024-12-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "o2-2025-02-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "o2-2025-04-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 92.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "o2-2025-12-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "o2-2026-03-09": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "o2-2026-05-05": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "o2-2026-12-03": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "na-2023-06-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-15 09:15:00"
+    },
+    "na-2023-10-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 141.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2023-10-15 09:15:00"
+    },
+    "na-2024-08-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 141.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "na-2024-12-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "na-2025-02-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "na-2025-04-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "na-2025-12-15": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 141.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "na-2026-03-09": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "na-2026-05-05": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "na-2026-12-03": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 141.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "cr-2023-06-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-15 09:15:00"
+    },
+    "cr-2023-10-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2023-10-15 09:15:00"
+    },
+    "cr-2024-02-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "cr-2024-12-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "cr-2025-02-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "cr-2025-04-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "cr-2025-12-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "cr-2026-03-09": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "cr-2026-05-05": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.6,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "cr-2026-12-03": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.5,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "esr-2023-06-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 71,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2023-09-15 09:15:00"
+    },
+    "esr-2023-10-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 73,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2023-11-25 09:15:00"
+    },
+    "esr-2024-02-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "esr-2024-08-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "esr-2024-12-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "esr-2025-02-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 83.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "esr-2025-04-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "esr-2025-12-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 35.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "esr-2026-03-09": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 29.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "esr-2026-05-05": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 23.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "esr-2026-12-03": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 19.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "crpdl-2023-06-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2023-09-15 09:15:00"
+    },
+    "crpdl-2023-10-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2023-11-25 09:15:00"
+    },
+    "crpdl-2024-02-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "crpdl-2024-08-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.2,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "crpdl-2024-12-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "crpdl-2025-02-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.2,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "crpdl-2025-04-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "crpdl-2025-12-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "crpdl-2026-03-09": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "crpdl-2026-05-05": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.6,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "crpdl-2026-12-03": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.4,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "alp-2023-10-15": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 201.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2023-10-15 09:15:00"
+    },
+    "alp-2024-02-15": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 216.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2024-02-15 09:15:00"
+    },
+    "alp-2024-08-15": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 207.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-15 09:15:00"
+    },
+    "alp-2024-12-15": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 214.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "alp-2025-02-15": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 226.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "alp-2025-04-15": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 232.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "alp-2025-12-15": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 159.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "alp-2026-03-09": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 134.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "alp-2026-05-05": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 129.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "alp-2026-12-03": {
+      "measurement_name": "Alkaline phosphatase",
+      "concept_code": "6768-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 115.0,
+      "unit": "U/L",
+      "reference_range_low": 40,
+      "reference_range_high": 130,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "egfr-2024-12-15": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 41.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "egfr-2025-02-15": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 41.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "egfr-2025-04-15": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 41.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "egfr-2025-12-15": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 44.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "egfr-2026-03-09": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 47.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-09 09:15:00"
+    },
+    "egfr-2026-05-05": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 51.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "egfr-2026-12-03": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 54.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "wt-2023-06-15": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.3,
+      "unit": "kg",
+      "measured_at": "2023-06-15 09:15:00",
+      "reference_range_low": 84,
+      "reference_range_high": 94,
+      "abnormal_flag": "H"
+    },
+    "wt-2024-02-01": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.5,
+      "unit": "kg",
+      "measured_at": "2024-02-01 09:15:00",
+      "reference_range_low": 84,
+      "reference_range_high": 94,
+      "abnormal_flag": "N"
+    },
+    "wt-2025-02-15": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 83.9,
+      "unit": "kg",
+      "measured_at": "2025-02-15 09:15:00",
+      "reference_range_low": 84,
+      "reference_range_high": 94,
+      "abnormal_flag": "L"
+    },
+    "wt-2026-12-03": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.1,
+      "unit": "kg",
+      "measured_at": "2026-12-03 09:15:00",
+      "reference_range_low": 84,
+      "reference_range_high": 94,
+      "abnormal_flag": "N"
+    },
+    "urine-before": {
+      "measurement_name": "Urine osmolality before desmopressin",
+      "concept_code": "2695-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 180,
+      "unit": "mosm/kg",
+      "reference_range_low": 300,
+      "reference_range_high": 1200,
+      "abnormal_flag": "L",
+      "measured_at": "2024-02-15 10:30:00"
+    },
+    "urine-after": {
+      "measurement_name": "Urine osmolality after desmopressin",
+      "concept_code": "2695-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 450,
+      "unit": "mosm/kg",
+      "reference_range_low": 300,
+      "reference_range_high": 1200,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-15 13:20:00"
+    },
+    "ccr-2024-09-03": {
+      "measurement_name": "Measured 24-hour creatinine clearance",
+      "concept_code": "2164-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 58,
+      "unit": "mL/min",
+      "reference_range_low": 90,
+      "reference_range_high": 140,
+      "abnormal_flag": "L",
+      "measured_at": "2024-09-03 09:15:00"
+    },
+    "ccr-2024-12-15": {
+      "measurement_name": "Measured 24-hour creatinine clearance",
+      "concept_code": "2164-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 55,
+      "unit": "mL/min",
+      "reference_range_low": 90,
+      "reference_range_high": 140,
+      "abnormal_flag": "L",
+      "measured_at": "2024-12-15 09:15:00"
+    },
+    "ccr-2025-02-15": {
+      "measurement_name": "Measured 24-hour creatinine clearance",
+      "concept_code": "2164-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 53,
+      "unit": "mL/min",
+      "reference_range_low": 90,
+      "reference_range_high": 140,
+      "abnormal_flag": "L",
+      "measured_at": "2025-02-15 09:15:00"
+    },
+    "ccr-2025-04-15": {
+      "measurement_name": "Measured 24-hour creatinine clearance",
+      "concept_code": "2164-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 54,
+      "unit": "mL/min",
+      "reference_range_low": 90,
+      "reference_range_high": 140,
+      "abnormal_flag": "L",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "ccr-2025-12-15": {
+      "measurement_name": "Measured 24-hour creatinine clearance",
+      "concept_code": "2164-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 57,
+      "unit": "mL/min",
+      "reference_range_low": 90,
+      "reference_range_high": 140,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-15 09:15:00"
+    },
+    "ccr-2026-05-05": {
+      "measurement_name": "Measured 24-hour creatinine clearance",
+      "concept_code": "2164-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 62,
+      "unit": "mL/min",
+      "reference_range_low": 90,
+      "reference_range_high": 140,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "ccr-2026-12-03": {
+      "measurement_name": "Measured 24-hour creatinine clearance",
+      "concept_code": "2164-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 66,
+      "unit": "mL/min",
+      "reference_range_low": 90,
+      "reference_range_high": 140,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-03 09:15:00"
+    },
+    "na-2024-02-17": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 144,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-17 09:15:00"
+    },
+    "cr-2024-02-17": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-17 09:15:00"
+    },
+    "na-2024-02-22": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 142,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-22 09:15:00"
+    },
+    "cr-2024-02-22": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-22 09:15:00"
+    },
+    "na-2024-08-17": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-17 09:15:00"
+    },
+    "cr-2024-08-17": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-17 09:15:00"
+    },
+    "na-2024-08-23": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 141,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-23 09:15:00"
+    },
+    "cr-2024-08-23": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-23 09:15:00"
+    },
+    "na-2024-09-01": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 142,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-09-01 09:15:00"
+    },
+    "cr-2024-09-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-09-01 09:15:00"
+    },
+    "na-2024-09-03": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-09-03 09:15:00"
+    },
+    "cr-2024-09-03": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-09-03 09:15:00"
+    },
+    "na-2024-09-06": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 141,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-09-06 09:15:00"
+    },
+    "cr-2024-09-06": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-09-06 09:15:00"
+    },
+    "na-2024-09-10": {
+      "measurement_name": "Serum sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 142,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2024-09-10 09:15:00"
+    },
+    "cr-2024-09-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-09-10 09:15:00"
+    },
+    "test-2024-02-22": {
+      "measurement_name": "Testosterone total",
+      "concept_code": "2986-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 173,
+      "unit": "ng/dL",
+      "reference_range_low": 264,
+      "reference_range_high": 916,
+      "abnormal_flag": "L",
+      "measured_at": "2024-02-22 08:05:00"
+    },
+    "hct-2024-02-22": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 40,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2024-02-22 09:15:00"
+    },
+    "test-2024-06-15": {
+      "measurement_name": "Testosterone total",
+      "concept_code": "2986-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 458,
+      "unit": "ng/dL",
+      "reference_range_low": 264,
+      "reference_range_high": 916,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-15 08:05:00"
+    },
+    "hct-2024-06-15": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 44,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-15 09:15:00"
+    },
+    "test-2025-04-15": {
+      "measurement_name": "Testosterone total",
+      "concept_code": "2986-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 476,
+      "unit": "ng/dL",
+      "reference_range_low": 264,
+      "reference_range_high": 916,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 08:05:00"
+    },
+    "hct-2025-04-15": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 45,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "test-2026-05-05": {
+      "measurement_name": "Testosterone total",
+      "concept_code": "2986-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 503,
+      "unit": "ng/dL",
+      "reference_range_low": 264,
+      "reference_range_high": 916,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 08:05:00"
+    },
+    "hct-2026-05-05": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 46,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "k-2025-05-02": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-02 09:15:00"
+    },
+    "mag-2025-05-02": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-02 09:15:00"
+    },
+    "ca-2025-05-02": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-02 09:15:00"
+    },
+    "ast-2025-05-02": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 26,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-02 09:15:00"
+    },
+    "alt-2025-05-02": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 31,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-02 09:15:00"
+    },
+    "k-2025-05-17": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-17 09:15:00"
+    },
+    "mag-2025-05-17": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.1,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-17 09:15:00"
+    },
+    "ca-2025-05-17": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.4,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-17 09:15:00"
+    },
+    "ast-2025-05-17": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 28,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-17 09:15:00"
+    },
+    "alt-2025-05-17": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 35,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-17 09:15:00"
+    },
+    "k-2025-06-02": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-02 09:15:00"
+    },
+    "mag-2025-06-02": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-02 09:15:00"
+    },
+    "ca-2025-06-02": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-02 09:15:00"
+    },
+    "ast-2025-06-02": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 32,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-02 09:15:00"
+    },
+    "alt-2025-06-02": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 46,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-02 09:15:00"
+    },
+    "k-2025-07-02": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-02 09:15:00"
+    },
+    "mag-2025-07-02": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-02 09:15:00"
+    },
+    "ca-2025-07-02": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-02 09:15:00"
+    },
+    "ast-2025-07-02": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 36,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-02 09:15:00"
+    },
+    "alt-2025-07-02": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 48,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-02 09:15:00"
+    },
+    "k-2025-08-02": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.5,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-02 09:15:00"
+    },
+    "mag-2025-08-02": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-02 09:15:00"
+    },
+    "ca-2025-08-02": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-02 09:15:00"
+    },
+    "ast-2025-08-02": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 29,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-02 09:15:00"
+    },
+    "alt-2025-08-02": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 41,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-02 09:15:00"
+    },
+    "k-2025-11-03": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-03 09:15:00"
+    },
+    "mag-2025-11-03": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-03 09:15:00"
+    },
+    "ca-2025-11-03": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.4,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-03 09:15:00"
+    },
+    "ast-2025-11-03": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 27,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-03 09:15:00"
+    },
+    "alt-2025-11-03": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 38,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-03 09:15:00"
+    },
+    "k-2026-02-03": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-03 09:15:00"
+    },
+    "mag-2026-02-03": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-03 09:15:00"
+    },
+    "ca-2026-02-03": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-03 09:15:00"
+    },
+    "ast-2026-02-03": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 29,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-03 09:15:00"
+    },
+    "alt-2026-02-03": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 37,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-03 09:15:00"
+    },
+    "k-2026-05-05": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "mag-2026-05-05": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "ca-2026-05-05": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "ast-2026-05-05": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 30,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "alt-2026-05-05": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 35,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-05 09:15:00"
+    },
+    "k-2026-08-04": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-04 09:15:00"
+    },
+    "mag-2026-08-04": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-04 09:15:00"
+    },
+    "ca-2026-08-04": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.4,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-04 09:15:00"
+    },
+    "ast-2026-08-04": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 27,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-04 09:15:00"
+    },
+    "alt-2026-08-04": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 31,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-04 09:15:00"
+    },
+    "k-2026-11-04": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-04 09:15:00"
+    },
+    "mag-2026-11-04": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.1,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-04 09:15:00"
+    },
+    "ca-2026-11-04": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-04 09:15:00"
+    },
+    "ast-2026-11-04": {
+      "measurement_name": "AST",
+      "concept_code": "1920-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 28,
+      "unit": "U/L",
+      "reference_range_low": 10,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-04 09:15:00"
+    },
+    "alt-2026-11-04": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 32,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-04 09:15:00"
+    }
+  },
+  "visits": {
+    "2023-09-20": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2023-09-20 07:30:00",
+      "discharge_date": "2023-09-20 18:30:00",
+      "attending_provider": "Ilyan Marreth, MD",
+      "department": "Pathology"
+    },
+    "2023-11-25": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2023-11-25 07:30:00",
+      "discharge_date": "2023-11-25 18:30:00",
+      "attending_provider": "Aldis Quenroe, MD",
+      "department": "Specialist consultation"
+    },
+    "2025-05-02": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-05-02 07:30:00",
+      "discharge_date": "2025-05-02 18:30:00",
+      "attending_provider": "Annika Dorven, MD",
+      "department": "Histiocytosis clinic"
+    },
+    "2026-12-09": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-09 07:30:00",
+      "discharge_date": "2026-12-09 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Renal follow-up"
+    },
+    "2023-06-20": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2023-06-20 07:30:00",
+      "discharge_date": "2023-06-20 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2024-02-20": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2024-02-20 07:30:00",
+      "discharge_date": "2024-02-20 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2024-08-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2024-08-10 07:30:00",
+      "discharge_date": "2024-08-10 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2025-02-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-02-10 07:30:00",
+      "discharge_date": "2025-02-10 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Radiology"
+    },
+    "2025-08-11": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-08-11 07:30:00",
+      "discharge_date": "2025-08-11 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-03-09": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-09 07:30:00",
+      "discharge_date": "2026-03-09 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Radiology"
+    },
+    "2026-12-03": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-03 07:30:00",
+      "discharge_date": "2026-12-03 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2024-03-15": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2024-03-15 07:30:00",
+      "discharge_date": "2024-03-15 18:30:00",
+      "attending_provider": "Meya Ternall, MD",
+      "department": "Endocrinology"
+    },
+    "2025-02-27": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-02-27 07:30:00",
+      "discharge_date": "2025-02-27 18:30:00",
+      "attending_provider": "Zeran Ollen, MD",
+      "department": "Urology"
+    },
+    "2025-08-25": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-08-25 07:30:00",
+      "discharge_date": "2025-08-25 18:30:00",
+      "attending_provider": "Zeran Ollen, MD",
+      "department": "Urology"
+    },
+    "2026-02-23": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-23 07:30:00",
+      "discharge_date": "2026-02-23 18:30:00",
+      "attending_provider": "Zeran Ollen, MD",
+      "department": "Urology"
+    },
+    "2026-08-21": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-08-21 07:30:00",
+      "discharge_date": "2026-08-21 18:30:00",
+      "attending_provider": "Zeran Ollen, MD",
+      "department": "Urology"
+    }
+  },
+  "clinical_notes": {
+    "2024-09-03-discharge_summary": {
+      "visit_key": "base-8",
+      "note_type": "discharge_summary",
+      "title": "Bilateral drainage after an extrinsic ureteric stricture",
+      "author": "Zeran Ollen, MD",
+      "authored_at": "2024-09-03 14:10:00",
+      "content": "Hospital course\nOn September 1 retrograde imaging showed smooth proximal narrowing on both sides. Stents passed across each narrowed segment with return of urine. He had mild flank irritation overnight and no fever. Creatinine is stable at 1.8, measured creatinine clearance 58 mL/min, sodium 140. A short course of furosemide is being used for persistent edema with renal and endocrine monitoring.\n\nDischarge plan\nContinue measured fluid intake and output at home and repeat chemistry after discharge. Return for rigors, inability to pass urine or increasing pain. Urology will schedule bilateral exchange while the underlying retroperitoneal process is being investigated."
+    },
+    "2025-04-15-procedure_note": {
+      "visit_key": "base-11",
+      "note_type": "procedure_note",
+      "title": "Image-guided relief of an enlarging effusion",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2025-04-15 14:10:00",
+      "content": "Indication and technique\nHe now has breathlessness at rest, pulse 110 and pressure 105/70. Repeat bedside imaging confirms enlargement of the pericardial collection since February. A clear apical window was identified and 460 mL of serous fluid removed under echo guidance with prompt symptomatic improvement. No immediate arrhythmia.\n\nFindings and disposition\nOnly a small rim of fluid remains. Monitor overnight and send fluid for cytology and routine evaluation. A separate plasma sample was sent for molecular testing given the suspected multisystem histiocytic process."
+    },
+    "2025-05-02-medication_review": {
+      "visit_key": "2025-05-02",
+      "note_type": "medication_review",
+      "title": "Starting targeted treatment with cardiac involvement",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2025-05-02 14:10:00",
+      "content": "Medication reconciliation\nThe April 24 BRAF assay on archived femoral material confirms p.Val600Glu. We reviewed the bone, cardiac and retroperitoneal distribution on the April 25 PET study. He understands why this acquired finding in lesional tissue does not in itself indicate a familial syndrome. He wants pain relief but also hopes to avoid repeat pericardial drainage.\n\nClinical assessment\nStart vemurafenib 480 mg orally twice daily under the histiocytosis service. Reviewed photosensitivity, new skin lesions and medication interactions. No suspicious lesion on the initial skin examination. The pretreatment QTc is 413 ms. Arrange repeat ECG, renal and liver chemistry and metabolic reassessment. Continue surveillance of the separate endocrine deficits."
+    },
+    "2026-12-09-progress_note": {
+      "visit_key": "2026-12-09",
+      "note_type": "progress_note",
+      "title": "Testing whether stent dependence has changed",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-12-09 14:10:00",
+      "content": "Interval history and examination\nHis last two exchanges were February 23 and August 21. Creatinine has fallen to 1.5 mg/dL with estimated filtration 54, sodium 141 and CRP 0.4 mg/dL. Leg pain is now occasional. There is no dysuria. Measured clearance is 66 mL/min on a timed urine collection. The ultrasound shows no right dilatation and mild left fullness, with both stents in place.\n\nAssessment and plan\nRequest a functional drainage assessment with urology before contemplating removal on either side. Metabolic improvement may coexist with residual fibrous narrowing. Confirm ongoing renal clearance and sodium monitoring with endocrinology while he requires desmopressin."
+    },
+    "2023-06-20-radiology_report": {
+      "visit_key": "2023-06-20",
+      "note_type": "radiology_report",
+      "title": "Bilateral femoral and tibial radiographs",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2023-06-20 14:10:00",
+      "content": "Findings\nConfluent medullary sclerosis in both distal femora and proximal tibiae with relative preservation of the epiphyses. No destructive cortical lesion or pathologic fracture. Joint spaces largely preserved.\n\nImpression\nSymmetric long-bone abnormality. Recommend assessment of skeletal distribution before choosing a site for tissue sampling."
+    },
+    "2023-07-15-radiology_report": {
+      "visit_key": "base-1",
+      "note_type": "radiology_report",
+      "title": "Scintigraphic assessment of symmetric leg pain",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2023-07-15 14:10:00",
+      "content": "Findings\nMarked symmetric tracer accumulation in the distal femora and upper tibial shafts. The subarticular regions are spared. No dominant axial focus corresponding to the intensity in the legs.\n\nImpression\nThe distribution is unusual for routine metastatic disease. The right distal femoral shaft is an accessible active site for biopsy."
+    },
+    "2024-02-20-radiology_report": {
+      "visit_key": "2024-02-20",
+      "note_type": "radiology_report",
+      "title": "Dedicated pituitary MRI after abnormal concentration testing",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2024-02-20 14:10:00",
+      "content": "Findings\nThe enhancing pituitary stalk measures 4.2 mm and the normal posterior pituitary bright signal is absent. No discrete sellar mass, optic chiasm compression or enhancing brain parenchymal lesion.\n\nImpression\nInfundibular thickening concordant with central diabetes insipidus. Consider inflammatory or infiltrative disease given the skeletal history."
+    },
+    "2024-06-15-radiology_report": {
+      "visit_key": "base-6",
+      "note_type": "radiology_report",
+      "title": "Thin-section thoracic survey for exertional breathlessness",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2024-06-15 14:10:00",
+      "content": "Findings\nSmooth and nodular interlobular septal thickening with small dependent effusions. Soft tissue surrounds the descending thoracic aorta without focal luminal narrowing. No dominant lung mass or cavitation.\n\nImpression\nInterstitial and periaortic abnormalities may reflect a systemic infiltrative process. Evaluate the abdominal extent."
+    },
+    "2024-08-10-radiology_report": {
+      "visit_key": "2024-08-10",
+      "note_type": "radiology_report",
+      "title": "Perinephric infiltration and bilateral collecting system dilatation",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2024-08-10 14:10:00",
+      "content": "Findings\nIrregular symmetric soft tissue coats both kidneys and extends into the renal sinuses. A circumferential rind encases the abdominal aorta. The proximal ureters narrow within the infiltrate with bilateral hydronephrosis. No ureteric stone.\n\nImpression\nObstructive uropathy from retroperitoneal infiltration. The extensive perinephric component is atypical for isolated idiopathic fibrosis. Findings telephoned to the referring team."
+    },
+    "2025-02-10-radiology_report": {
+      "visit_key": "2025-02-10",
+      "note_type": "radiology_report",
+      "title": "Circumferential pericardial fluid on echocardiography",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2025-02-10 14:10:00",
+      "content": "Findings\nCircumferential pericardial fluid measures up to 18 mm. There is broad thickening along the right atrial wall. No diastolic chamber collapse or marked respiratory inflow variation. Left ventricular ejection fraction 55%.\n\nImpression\nModerate effusion without current tamponade physiology. MRI may help distinguish infiltrative tissue from adjacent fluid."
+    },
+    "2025-02-20-radiology_report": {
+      "visit_key": "base-10",
+      "note_type": "radiology_report",
+      "title": "MR characterization of right atrial thickening",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-02-20 14:10:00",
+      "content": "Findings\nInfiltrative tissue along the right atrial free wall and atrioventricular groove shows delayed enhancement. The pericardium enhances around a moderate effusion. Small bilateral pleural collections. No discrete intracavitary thrombus.\n\nImpression\nCardiac and pericardial infiltration in a patient with periaortic disease. Review with the bone histology and systemic staging."
+    },
+    "2025-08-11-radiology_report": {
+      "visit_key": "2025-08-11",
+      "note_type": "radiology_report",
+      "title": "Metabolic change during vemurafenib treatment",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-08-11 14:10:00",
+      "content": "Findings\nLong-bone activity has fallen with right femoral SUVmax now 2.5 versus 4.2. Substantially less activity around the aorta and right atrial margin. Persistent perinephric soft tissue with diminished tracer uptake.\n\nImpression\nFavorable metabolic response despite residual structural retroperitoneal abnormality. No new focus of disease."
+    },
+    "2026-03-09-radiology_report": {
+      "visit_key": "2026-03-09",
+      "note_type": "radiology_report",
+      "title": "Cardiac follow-up after drainage and systemic treatment",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-03-09 14:10:00",
+      "content": "Findings\nNo recurrent pericardial fluid. Prior thickening along the right atrial margin is less prominent and there is no inflow obstruction. Left ventricular ejection fraction 57%. Normal right ventricular contraction.\n\nImpression\nResolution of the effusion with preserved biventricular function."
+    },
+    "2026-12-03-radiology_report": {
+      "visit_key": "2026-12-03",
+      "note_type": "radiology_report",
+      "title": "Collecting systems with bilateral stents in place",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-03 14:10:00",
+      "content": "Findings\nBoth proximal stent coils are seen within the renal pelves and the distal ends lie in the bladder. No hydronephrosis on the right. Mild fullness persists on the left. Both kidneys retain a rind of hypoechoic perinephric tissue.\n\nImpression\nNear-complete decompression with stents in place. The adequacy of unstented drainage cannot be determined from this examination."
+    },
+    "2024-03-15-consult_note": {
+      "visit_key": "2024-03-15",
+      "note_type": "consult_note",
+      "title": "Low morning testosterone after the onset of polyuria",
+      "author": "Meya Ternall, MD",
+      "authored_at": "2024-03-15 14:35:00",
+      "content": "Follow-up testing\nHis thirst improved soon after desmopressin was started. Sodium was 144 on February 17 and 142 on February 22. The stalk is thickened on the dedicated examination. Loss of libido predates the fluid symptoms. Total testosterone on a second morning specimen was 173 ng/dL compared with 180 at the first assessment. LH was inappropriately low at 1.2.\n\nDiscussion\nHe and his partner have no plans for fertility and understand the effect of treatment on spermatogenesis. Hematocrit is 40%. He elected testosterone cypionate 200 mg every two weeks by intramuscular injection. Will follow symptoms, hematocrit, prostate assessment and interval testosterone alongside pituitary surveillance."
+    },
+    "2026-08-21-procedure_note": {
+      "visit_key": "2026-08-21",
+      "note_type": "procedure_note",
+      "title": "Persistent left narrowing at the fourth bilateral stent exchange",
+      "author": "Zeran Ollen, MD",
+      "authored_at": "2026-08-21 14:35:00",
+      "content": "Findings\nBoth distal coils are accessible and free of significant encrustation. Wire access was maintained during exchange on each side. The retrograde study shows less narrowing on the right than on the left. The left proximal ureter remains narrowed over a short segment. No purulent drainage or filling defect.\n\nDisposition\nReplaced both stents with the proximal loops in the renal pelves. The metabolic pattern has improved but we cannot infer the drainage rate with support withdrawn. Obtain interval ultrasound and discuss a functional study before electing to leave either side unstented."
+    },
+    "2025-04-15-radiology_report": {
+      "visit_key": "base-11",
+      "note_type": "radiology_report",
+      "title": "Increased fluid at the right ventricular and apical margins",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2025-04-15 13:42:00",
+      "content": "Findings\nThe largest fluid pocket now measures 26 mm compared with 18 mm in February. There is brief inward motion of the right atrial wall without sustained diastolic collapse of the right ventricle. Right atrial thickening remains visible. An apical route is available for drainage.\n\nImpression\nEnlarging symptomatic pericardial collection. Findings relayed directly to the intervention team. Additional views following drainage show only a thin residual rim."
+    },
+    "follow-up-15": {
+      "visit_key": "base-15",
+      "note_type": "progress_note",
+      "title": "Skin surveillance during ongoing BRAF inhibition",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-12-20 18:01:00",
+      "content": "Toxicity review\nHe notices redness over the backs of the hands after outdoor chores. No blistering or tender growing nodule. Examination of scalp, ears, trunk, palms and soles shows no lesion requiring biopsy today. The November QTc was 426 ms. Creatinine was 1.8 mg/dL at conference this week with both stents in place.\n\nPlan\nContinue vemurafenib 480 mg twice daily. Reviewed protective clothing for the drive and outdoor work. He will report persistent crusts or rapidly changing lesions between examinations. Repeat electrolytes, liver tests and ECG are arranged."
+    }
+  },
+  "imaging_series": {
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.106336884042403171271437206917227758076",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Sagittal native T1",
+      "num_instances": 30
+    },
+    "base-2-3": {
+      "study_key": "base-2",
+      "series_uid": "2.25.239984769980353620884162305528532603035",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Postcontrast T1",
+      "num_instances": 80
+    },
+    "base-2-4": {
+      "study_key": "base-2",
+      "series_uid": "2.25.4690223722724944421531918567260831119",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Brain FLAIR",
+      "num_instances": 40
+    },
+    "base-3-2": {
+      "study_key": "base-3",
+      "series_uid": "2.25.205352967345513041632376405543643859224",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Mediastinal series",
+      "num_instances": 92
+    },
+    "base-4-2": {
+      "study_key": "base-4",
+      "series_uid": "2.25.240571188005759022721144912468824523242",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Coronal retroperitoneum",
+      "num_instances": 96
+    },
+    "base-4-3": {
+      "study_key": "base-4",
+      "series_uid": "2.25.272016459029660784843507943872643932337",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Delayed urinary phase",
+      "num_instances": 94
+    },
+    "base-6-2": {
+      "study_key": "base-6",
+      "series_uid": "2.25.207875849056971421723240775540776104648",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Short axis cine",
+      "num_instances": 102
+    },
+    "base-6-3": {
+      "study_key": "base-6",
+      "series_uid": "2.25.285219536944278655310745918599446851034",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "T2",
+      "num_instances": 34
+    },
+    "base-6-4": {
+      "study_key": "base-6",
+      "series_uid": "2.25.65342880292475893510733711435728301106",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Precontrast T1",
+      "num_instances": 38
+    },
+    "base-6-5": {
+      "study_key": "base-6",
+      "series_uid": "2.25.228337966140363441957468122221130425108",
+      "series_number": 5,
+      "modality": "MR",
+      "description": "First pass",
+      "num_instances": 64
+    },
+    "base-6-6": {
+      "study_key": "base-6",
+      "series_uid": "2.25.306749760491232633190279807962703088982",
+      "series_number": 6,
+      "modality": "MR",
+      "description": "Late enhancement",
+      "num_instances": 52
+    },
+    "base-7-2": {
+      "study_key": "base-7",
+      "series_uid": "2.25.336535181773764873219721324488827438256",
+      "series_number": 2,
+      "modality": "PT",
+      "description": "PET emission",
+      "num_instances": 250
+    },
+    "2025-08-11-PT-1": {
+      "study_key": "2025-08-11-PT",
+      "series_uid": "2.25.28270995388862817219038087542687601659",
+      "series_number": 1,
+      "modality": "PT",
+      "description": "Attenuation CT",
+      "num_instances": 291
+    },
+    "2025-08-11-PT-2": {
+      "study_key": "2025-08-11-PT",
+      "series_uid": "2.25.125918364961333248723092638299259774843",
+      "series_number": 2,
+      "modality": "PT",
+      "description": "FDG emission",
+      "num_instances": 291
+    },
+    "2025-08-11-PT-3": {
+      "study_key": "2025-08-11-PT",
+      "series_uid": "2.25.84695650173020835003202511404948334012",
+      "series_number": 3,
+      "modality": "PT",
+      "description": "Projection images",
+      "num_instances": 26
+    },
+    "2026-03-09-US-1": {
+      "study_key": "2026-03-09-US",
+      "series_uid": "2.25.15151353951083929636071624420146013318",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Apical and parasternal cine",
+      "num_instances": 32
+    },
+    "2026-03-09-US-2": {
+      "study_key": "2026-03-09-US",
+      "series_uid": "2.25.41339007875555426126090528769792259321",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Outflow and valve Doppler",
+      "num_instances": 23
+    },
+    "2026-12-03-US-1": {
+      "study_key": "2026-12-03-US",
+      "series_uid": "2.25.138830987883671450215272736492105571622",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Gray scale renal survey",
+      "num_instances": 29
+    },
+    "2026-12-03-US-2": {
+      "study_key": "2026-12-03-US",
+      "series_uid": "2.25.292259660007236346598064159225285940309",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Bladder and ureteric jets",
+      "num_instances": 12
+    },
+    "2025-04-15-US1": {
+      "study_key": "2025-04-15-US",
+      "series_uid": "2.25.283042294134898229069855341648311254851",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Parasternal effusion measurements",
+      "num_instances": 14
+    },
+    "2025-04-15-US2": {
+      "study_key": "2025-04-15-US",
+      "series_uid": "2.25.247405430965645412948130608831209666603",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Apical access and post-drainage views",
+      "num_instances": 25
+    }
+  },
+  "imaging_measurements": {
+    "base-2-0": {
+      "study_key": "base-2",
+      "measurement_name": "Pituitary stalk caliber",
+      "measurement_type": "diameter",
+      "target_lesion": false,
+      "body_site": "Pituitary stalk",
+      "value_numeric": 4.2,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2024-02-20 12:15:00",
+      "source": "clinician",
+      "series_key": "base-2-3"
+    },
+    "base-5-0": {
+      "study_key": "base-5",
+      "measurement_name": "Largest pericardial fluid space",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Pericardium",
+      "value_numeric": 18,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2025-02-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-5"
+    },
+    "base-5-1": {
+      "study_key": "base-5",
+      "measurement_name": "Left ventricular ejection fraction",
+      "measurement_type": "ejection_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 55,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2025-02-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-5"
+    },
+    "base-7-0": {
+      "study_key": "base-7",
+      "measurement_name": "Peak long-bone uptake",
+      "measurement_type": "suvmax",
+      "target_lesion": false,
+      "body_site": "Distal femur",
+      "laterality": "right",
+      "value_numeric": 4.2,
+      "unit": "{SUV}",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-04-25 12:15:00",
+      "source": "clinician",
+      "series_key": "base-7-2"
+    },
+    "2025-08-11-PT-0": {
+      "study_key": "2025-08-11-PT",
+      "measurement_name": "Peak long-bone uptake",
+      "measurement_type": "suvmax",
+      "target_lesion": false,
+      "body_site": "Distal femur",
+      "laterality": "right",
+      "value_numeric": 2.5,
+      "unit": "{SUV}",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-08-11 12:15:00",
+      "source": "clinician",
+      "series_key": "2025-08-11-PT-2"
+    },
+    "2026-03-09-US-0": {
+      "study_key": "2026-03-09-US",
+      "measurement_name": "Left ventricular ejection fraction",
+      "measurement_type": "ejection_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 57,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-03-09 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-03-09-US-1"
+    },
+    "fluid-2025": {
+      "study_key": "2025-04-15-US",
+      "series_key": "2025-04-15-US1",
+      "measurement_name": "Largest pericardial fluid space",
+      "measurement_type": "length",
+      "body_site": "Pericardium",
+      "value_numeric": 26,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2025-04-15 10:20:00",
+      "source": "clinician",
+      "target_lesion": false
+    }
+  },
+  "imaging_studies": {
+    "2025-08-11-PT": {
+      "study_uid": "2.25.159961035332459507126212842093874255621",
+      "study_date": "2025-08-11",
+      "modality": "PT",
+      "body_part": "whole_body",
+      "description": "Metabolic change during vemurafenib treatment",
+      "accession_number": "AVAB2416CC",
+      "num_series": 3,
+      "num_instances": 608
+    },
+    "2026-03-09-US": {
+      "study_uid": "2.25.274684816577733095122538913361448108023",
+      "study_date": "2026-03-09",
+      "modality": "US",
+      "body_part": "heart",
+      "description": "Cardiac follow-up after drainage and systemic treatment",
+      "accession_number": "AVD6DB4963",
+      "num_series": 2,
+      "num_instances": 55
+    },
+    "2026-12-03-US": {
+      "study_uid": "2.25.220387989082660804915727908911203571533",
+      "study_date": "2026-12-03",
+      "modality": "US",
+      "body_part": "kidneys",
+      "description": "Collecting systems with bilateral stents in place",
+      "laterality": "bilateral",
+      "accession_number": "AVBE9DA4F4",
+      "num_series": 2,
+      "num_instances": 41
+    },
+    "2025-04-15-US": {
+      "study_uid": "2.25.34706914600357484693465111000334399125",
+      "modality": "US",
+      "study_date": "2025-04-15",
+      "description": "Symptomatic pericardial effusion before drainage",
+      "body_part": "heart",
+      "accession_number": "AVD1615EDE",
+      "num_series": 2,
+      "num_instances": 39
+    }
+  }
+}

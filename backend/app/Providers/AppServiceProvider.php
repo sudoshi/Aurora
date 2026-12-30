@@ -11,6 +11,7 @@ use App\Services\Auth\Oidc\OidcHandshakeStore;
 use App\Services\Auth\Oidc\OidcProviderConfig;
 use App\Services\Auth\Oidc\OidcReconciliationService;
 use App\Services\Auth\Oidc\OidcTokenValidator;
+use App\Services\Commons\ActivityRecorder;
 use App\Services\RequestMetrics;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Event;
@@ -51,6 +52,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Channel::class, ChannelPolicy::class);
         Gate::policy(ClinicalCase::class, CasePolicy::class);
         Event::listen(JobFailed::class, fn () => app(RequestMetrics::class)->failedJob());
+        ActivityRecorder::register();
         $this->verifyRequiredSecrets();
     }
 

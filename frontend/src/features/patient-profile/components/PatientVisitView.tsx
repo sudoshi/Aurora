@@ -1,245 +1,71 @@
-import { useState, useMemo } from "react";
-import { ChevronDown, ChevronRight, Hospital } from "lucide-react";
-import type { ClinicalEvent, ClinicalDomain } from "../types/profile";
+import { useMemo, useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { LANE_META } from "@/config/lanes";
+import { humanize } from "@/lib/dates";
+import type { ClinicalDomain, ClinicalEvent } from "../types/profile";
+import { dateMs, eventDates, eventValue, refDomain } from "../utils/events";
+import { groupEventsByVisit } from "../utils/visitGrouping";
 import { InlineActionMenu } from "./InlineActionMenu";
-import { groupEventsByVisit, type VisitGroup } from "../utils/visitGrouping";
+import { RangeNote } from "./record/RecordList";
 
-const DOMAIN_CONFIG: Record<
-  ClinicalDomain,
-  { label: string; color: string; plural: string }
-> = {
-  condition:   { label: "Condition",   plural: "Conditions",   color: "#00D68F" },
-  medication:  { label: "Medication",  plural: "Medications",  color: "#60A5FA" },
-  procedure:   { label: "Procedure",   plural: "Procedures",   color: "#F472B6" },
-  measurement: { label: "Measurement", plural: "Measurements", color: "#2DD4BF" },
-  observation: { label: "Observation", plural: "Observations", color: "#A78BFA" },
-  visit:       { label: "Visit",       plural: "Visits",       color: "#9D75F8" },
-};
+const ORDER: ClinicalDomain[] = ["condition", "procedure", "medication", "measurement", "observation"];
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+function stay(visit: ClinicalEvent): string | null {
+  if (!visit.end_date) return null;
+  const days = Math.round((dateMs(visit.end_date) - dateMs(visit.start_date)) / 86_400_000);
+  return days > 0 ? `${days} ${days === 1 ? "day" : "days"}` : null;
 }
 
-function daysBetween(start: string, end: string): number {
-  return Math.max(0, Math.round(
-    (new Date(end).getTime() - new Date(start).getTime()) / (1000 * 60 * 60 * 24),
-  ));
-}
-
-function DomainTag({ domain, count }: { domain: ClinicalDomain; count: number }) {
-  const cfg = DOMAIN_CONFIG[domain];
+function EventGroups({ events, patientId }: { events: ClinicalEvent[]; patientId: number }) {
   return (
-    <span
-      className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium shrink-0"
-      style={{
-        backgroundColor: `${cfg.color}15`,
-        color: cfg.color,
-        border: `1px solid ${cfg.color}30`,
-      }}
-    >
-      {cfg.plural} ({count})
-    </span>
-  );
-}
-
-function EventRow({ event }: { event: ClinicalEvent }) {
-  const cfg = DOMAIN_CONFIG[event.domain];
-  const showValue = event.value_numeric != null || (event.value_as_string && event.value_as_string !== "");
-
-  return (
-    <div className="flex items-start gap-3 py-1.5 border-t border-[var(--surface-overlay)]">
-      <span
-        className="mt-0.5 shrink-0 w-1.5 h-1.5 rounded-full"
-        style={{ backgroundColor: cfg.color, marginTop: 5 }}
-      />
-      <div className="flex-1 min-w-0">
-        <span className="text-xs text-[var(--text-primary)]">{event.concept_name}</span>
-        {showValue && (
-          <span className="ml-2 text-[10px] text-[var(--warning)]">
-            {event.value_numeric != null ? String(event.value_numeric) : ""}
-            {event.unit ? ` ${event.unit}` : ""}
-            {event.value_as_string && event.value_as_string !== ""
-              ? ` (${event.value_as_string})`
-              : ""}
-          </span>
-        )}
-        {event.route && (
-          <span className="ml-2 text-[10px] text-[var(--text-ghost)]">via {event.route}</span>
-        )}
-      </div>
-      <div className="text-[10px] text-[var(--text-ghost)] shrink-0">
-        <span
-          className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px]"
-          style={{ backgroundColor: `${cfg.color}10`, color: cfg.color }}
-        >
-          {cfg.label}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function VisitCard({ visitGroup, patientId }: { visitGroup: VisitGroup; patientId: number }) {
-  const [expanded, setExpanded] = useState(false);
-  const { visit, events } = visitGroup;
-
-  const durationDays = visit.end_date ? daysBetween(visit.start_date, visit.end_date) : 0;
-
-  const byDomain = useMemo(() => {
-    const map = new Map<ClinicalDomain, ClinicalEvent[]>();
-    for (const e of events) {
-      if (!map.has(e.domain)) map.set(e.domain, []);
-      map.get(e.domain)!.push(e);
-    }
-    return map;
-  }, [events]);
-
-  const domainOrder: ClinicalDomain[] = ["condition", "procedure", "medication", "measurement", "observation"];
-
-  return (
-    <div className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-raised)] overflow-hidden">
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={() => setExpanded((p) => !p)}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setExpanded((p) => !p); } }}
-        className="w-full flex items-start gap-3 p-4 hover:bg-[var(--surface-overlay)] transition-colors text-left cursor-pointer"
-      >
-        <div className="flex items-center justify-center w-8 h-8 rounded-md shrink-0" style={{ backgroundColor: "#9D75F818" }}>
-          <Hospital size={15} className="text-[var(--domain-visit)]" />
-        </div>
-
-        <div className="flex-1 min-w-0">
-          <div className="flex items-start justify-between gap-2">
-            <p className="text-sm font-semibold text-[var(--text-primary)]">{visit.concept_name}</p>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs text-[var(--text-muted)]">
-                {formatDate(visit.start_date)}
-                {visit.end_date && visit.end_date !== visit.start_date
-                  ? ` \u2013 ${formatDate(visit.end_date)}`
-                  : ""}
-                {durationDays > 0 && (
-                  <span className="ml-1 text-[10px] text-[var(--text-ghost)]">({durationDays}d)</span>
-                )}
-              </span>
-              <span
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => e.stopPropagation()}
-              >
-                <InlineActionMenu
-                  recordRef={`general:${visit.id}`}
-                  domain="general"
-                  patientId={patientId}
-                  onDiscuss={() => {}}
-                />
-              </span>
-            </div>
-          </div>
-
-          {events.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5 mt-2">
-              {domainOrder.filter((d) => byDomain.has(d)).map((d) => (
-                <DomainTag key={d} domain={d} count={byDomain.get(d)!.length} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-[11px] text-[var(--text-ghost)] mt-1">No associated events</p>
-          )}
-        </div>
-
-        {events.length > 0 && (
-          <span className="text-[var(--text-ghost)] shrink-0 mt-1">
-            {expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-          </span>
-        )}
-      </div>
-
-      {expanded && events.length > 0 && (
-        <div className="px-4 pb-3 border-t border-[var(--border-default)]">
-          {domainOrder.filter((d) => byDomain.has(d)).map((d) => {
-            const cfg = DOMAIN_CONFIG[d];
-            const domEvents = byDomain.get(d)!;
-            return (
-              <div key={d} className="mt-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wider mb-1" style={{ color: cfg.color }}>
-                  {cfg.plural}
-                </p>
-                {domEvents.map((e, i) => (
-                  <EventRow key={i} event={e} />
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
-
-interface PatientVisitViewProps {
-  events: ClinicalEvent[];
-  patientId: number;
-}
-
-export function PatientVisitView({ events, patientId }: PatientVisitViewProps) {
-  const [showUnassociated, setShowUnassociated] = useState(false);
-
-  const { visitGroups, unassociated } = useMemo(
-    () => groupEventsByVisit(events),
-    [events],
-  );
-
-  if (visitGroups.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[var(--border-default)] bg-[var(--surface-raised)] py-16">
-        <Hospital size={24} className="text-[var(--text-ghost)] mb-3" />
-        <p className="text-sm text-[var(--text-muted)]">No visit data available</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between px-1">
-        <span className="text-xs text-[var(--text-muted)]">
-          {visitGroups.length} visits &middot;{" "}
-          {visitGroups.reduce((s, g) => s + g.events.length, 0)} associated events
-          {unassociated.length > 0 && ` \u00B7 ${unassociated.length} unassociated`}
-        </span>
-      </div>
-
-      {visitGroups.map((group, i) => (
-        <VisitCard key={i} visitGroup={group} patientId={patientId} />
+    <div className="visit-groups">
+      {ORDER.map((domain) => ({ domain, rows: events.filter((e) => e.domain === domain) })).filter((g) => g.rows.length > 0).map(({ domain, rows }) => (
+        <section key={domain} aria-label={LANE_META[domain].label}>
+          <h3 className={`lane-key lane-${domain}`}>{LANE_META[domain].label}</h3>
+          <ul className="rows">{rows.map((e) => (
+            <li key={e.id} className="row"><span className="row-main row-title">{e.concept_name}</span><span className="value-cell">{eventValue(e)}<RangeNote event={e} /></span>
+              <InlineActionMenu recordRef={`${e.domain}:${e.id}`} domain={refDomain(e.domain)} patientId={patientId} label={e.concept_name} /></li>
+          ))}</ul>
+        </section>
       ))}
+    </div>
+  );
+}
 
+/** Each visit with the records dated within it. */
+export function PatientVisitView({ events, patientId }: { events: ClinicalEvent[]; patientId: number }) {
+  const { visitGroups, unassociated } = useMemo(() => groupEventsByVisit(events), [events]);
+  const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
+  const toggle = (id: number) => setOpen((prev) => {
+    const next = new Set(prev);
+    if (!next.delete(id)) next.add(id);
+    return next;
+  });
+
+  if (visitGroups.length === 0) return <p className="empty-state">No visits are recorded.</p>;
+
+  return (
+    <div className="stack">
+      <div className="toolbar">
+        <span className="section-note">{visitGroups.length} visits, newest first. A record belongs to a visit when its date falls within it.</span>
+        <button type="button" className="btn btn-ghost btn-sm toolbar-end" onClick={() => setOpen(open.size ? new Set() : new Set(visitGroups.map((g) => g.visit.id)))}>{open.size ? "Collapse all" : "Expand all"}</button>
+      </div>
+      <ul className="rows panel panel-flush">
+        {visitGroups.map(({ visit, events: inside }) => (
+          <li key={visit.id}>
+            <button type="button" className="row" aria-expanded={open.has(visit.id)} disabled={inside.length === 0} onClick={() => toggle(visit.id)}>
+              {inside.length === 0 ? <span className="visit-spacer" /> : open.has(visit.id) ? <ChevronDown size={16} aria-hidden="true" /> : <ChevronRight size={16} aria-hidden="true" />}
+              <span className="row-main"><span className="row-title"><strong>{humanize(visit.concept_name)}</strong></span>
+                <span className="row-meta">{[eventDates(visit), stay(visit), visit.type_name && visit.type_name !== visit.concept_name ? humanize(visit.type_name) : null].filter(Boolean).join(", ")}</span></span>
+              <span className="lane-legend">{ORDER.map((d) => ({ d, n: inside.filter((e) => e.domain === d).length })).filter((x) => x.n > 0).map(({ d, n }) => <span key={d} className={`lane-key lane-${d}`}>{n} {LANE_META[d].label.toLowerCase()}</span>)}
+                {inside.length === 0 && <span className="row-meta">No records in this period</span>}</span>
+            </button>
+            {open.has(visit.id) && <EventGroups events={inside} patientId={patientId} />}
+          </li>
+        ))}
+      </ul>
       {unassociated.length > 0 && (
-        <div className="rounded-lg border border-dashed border-[var(--border-default)] bg-[var(--surface-raised)] overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setShowUnassociated((p) => !p)}
-            className="w-full flex items-center justify-between px-4 py-3 hover:bg-[var(--surface-overlay)] transition-colors"
-          >
-            <span className="text-xs text-[var(--text-muted)]">
-              {unassociated.length} events not associated with any visit
-            </span>
-            {showUnassociated ? (
-              <ChevronDown size={14} className="text-[var(--text-ghost)]" />
-            ) : (
-              <ChevronRight size={14} className="text-[var(--text-ghost)]" />
-            )}
-          </button>
-          {showUnassociated && (
-            <div className="px-4 pb-3 border-t border-[var(--border-default)]">
-              {unassociated.map((e, i) => (
-                <EventRow key={i} event={e} />
-              ))}
-            </div>
-          )}
-        </div>
+        <details className="panel"><summary className="section-title">Outside any visit ({unassociated.length})</summary><EventGroups events={unassociated} patientId={patientId} /></details>
       )}
     </div>
   );

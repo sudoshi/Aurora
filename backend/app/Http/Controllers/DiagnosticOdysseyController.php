@@ -6,6 +6,7 @@ use App\Http\Helpers\ApiResponse;
 use App\Http\Requests\StoreOdysseyRequest;
 use App\Http\Requests\TransitionOdysseyRequest;
 use App\Models\Clinical\ClinicalPatient;
+use App\Models\ClinicalCase;
 use App\Models\DiagnosticOdyssey;
 use App\Services\RareDisease\InvalidOdysseyTransitionException;
 use App\Services\RareDisease\InvalidPhenopacketException;
@@ -15,6 +16,7 @@ use App\Services\RareDisease\PhenopacketExporter;
 use App\Services\RareDisease\PhenopacketImporter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class DiagnosticOdysseyController extends Controller
 {
@@ -40,6 +42,15 @@ class DiagnosticOdysseyController extends Controller
     public function store(StoreOdysseyRequest $request, int $patient): JsonResponse
     {
         $patientModel = ClinicalPatient::findOrFail($patient);
+
+        // An odyssey may only point at a case about this patient that the author can open.
+        if ($caseId = $request->validated()['case_id'] ?? null) {
+            $case = ClinicalCase::findOrFail($caseId);
+            Gate::authorize('view', $case);
+            if ((int) $case->patient_id !== $patientModel->id) {
+                return ApiResponse::error('The case belongs to another patient.', 422);
+            }
+        }
 
         $odyssey = $this->service->create([
             ...$request->validated(),
