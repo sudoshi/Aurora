@@ -3,6 +3,7 @@
 use App\Http\Middleware\AuthenticateMmePeer;
 use App\Http\Middleware\LogPhiAccess;
 use App\Http\Middleware\RecordRequestMetrics;
+use App\Http\Middleware\RecordUserActivity;
 use App\Http\Middleware\RequestId;
 use App\Http\Middleware\RequireAssignedAccount;
 use App\Http\Middleware\SecurityHeaders;
@@ -36,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prepend(RequestId::class);
         $middleware->append(RecordRequestMetrics::class);
         $middleware->append(SecurityHeaders::class);
+        $middleware->appendToGroup('api', RecordUserActivity::class);
 
         $middleware->alias([
             'role' => RoleMiddleware::class,

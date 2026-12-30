@@ -12,15 +12,8 @@
  */
 
 import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
-import {
-  Loader2,
-  ExternalLink,
-  AlertCircle,
-  Save,
-  CheckCircle2,
-  MonitorOff,
-  RefreshCw,
-} from "lucide-react";
+import { AlertCircle, ExternalLink } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { imagingApi } from "../api/imagingApi";
 import {
   validateOhifMeasurement,
@@ -254,56 +247,34 @@ export default function OhifViewer({
 
   if (sessionState === "checking") {
     return (
-      <div
-        ref={containerRef}
-        className={`flex items-center justify-center rounded-lg border border-[var(--border-default)] bg-[var(--surface-base)] py-24 ${className}`}
-      >
-        <div className="flex flex-col items-center gap-3 text-[var(--text-muted)]">
-          <Loader2 size={28} className="animate-spin text-[var(--primary)]" aria-hidden="true" />
-          <p className="text-sm">Connecting to imaging viewer...</p>
-        </div>
+      <div ref={containerRef} className={cn("viewer-frame", className)}>
+        <p className="panel-empty" style={{ padding: 24 }} role="status">Connecting to the imaging viewer</p>
       </div>
     );
   }
 
   if (sessionState === "not_connected") {
     return (
-      <div
-        ref={containerRef}
-        role="status"
-        className={`flex flex-col items-center justify-center gap-2 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] px-6 py-16 text-center ${className}`}
-      >
-        <MonitorOff size={28} className="text-[var(--warning-light)]" aria-hidden="true" />
-        <p className="text-sm font-semibold text-[var(--warning-light)]">
-          Imaging viewer is not connected
-        </p>
-        <p className="max-w-md text-xs text-[var(--text-secondary)]">
-          Study metadata, measurements, and longitudinal timelines remain available in the other tabs.
-        </p>
+      <div ref={containerRef} role="status" className={cn("empty-state", className)}>
+        <p className="empty-title">Imaging viewer is not connected</p>
+        <p className="empty-message">The study details, measurements and patient history remain available.</p>
       </div>
     );
   }
 
   if (sessionState === "error") {
     return (
-      <div
-        ref={containerRef}
-        role="alert"
-        className={`flex flex-col items-center justify-center gap-3 rounded-lg border border-[var(--critical-border)] bg-[var(--critical-bg)] px-6 py-16 text-center ${className}`}
-      >
-        <AlertCircle size={28} className="text-[var(--critical-light)]" aria-hidden="true" />
-        <p className="text-sm font-semibold text-[var(--critical-light)]">
-          Unable to authorize imaging viewer session
-        </p>
+      <div ref={containerRef} role="alert" className={cn("empty-state", className)}>
+        <p className="empty-title">Unable to open an imaging viewer session</p>
         <button
           type="button"
+          className="btn btn-secondary btn-sm"
           onClick={() => {
             setSessionState("checking");
             void imagingApi.createViewerSession().then(setSessionState);
           }}
-          className="btn btn-secondary btn-sm"
         >
-          Retry Connection
+          Retry connection
         </button>
       </div>
     );
@@ -312,45 +283,16 @@ export default function OhifViewer({
   const unreachable = iframeError || iframeTimedOut;
 
   return (
-    <div ref={containerRef} className={`relative rounded-lg border border-[#16163A] overflow-hidden ${className}`}>
-      {loading && !unreachable && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#0A0A18]">
-          <div className="flex flex-col items-center gap-3 text-[var(--text-muted)]">
-            <Loader2 size={28} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
-            <p className="text-sm">Loading OHIF Viewer...</p>
-          </div>
-        </div>
-      )}
+    <div ref={containerRef} className={cn("viewer-frame", className)}>
+      {loading && !unreachable && <div className="viewer-cover"><p className="section-note">Loading OHIF viewer</p></div>}
 
       {unreachable && (
-        <div
-          role="alert"
-          className="absolute inset-0 z-10 flex items-center justify-center bg-[#0A0A18] px-6 text-center"
-        >
-          <div className="flex flex-col items-center gap-3 text-[#F0607A] max-w-md">
-            <AlertCircle size={28} aria-hidden="true" />
-            <p className="text-sm font-medium">
-              {iframeTimedOut
-                ? "OHIF Viewer is unreachable or timed out while loading."
-                : "Failed to load OHIF Viewer."}
-            </p>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handleRetryViewer}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2A60] bg-[#10102A] px-3 py-1.5 text-xs font-medium text-[#E8ECF4] hover:border-[#2DD4BF]"
-              >
-                <RefreshCw size={12} aria-hidden="true" />
-                Retry Viewer
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleOpenNewWindow()}
-                disabled={openingTab}
-                className="inline-flex items-center gap-1.5 text-xs text-[#2DD4BF] hover:underline disabled:opacity-50"
-              >
-                Open in new tab <ExternalLink size={12} aria-hidden="true" />
-              </button>
+        <div role="alert" className="viewer-cover">
+          <div className="empty-state">
+            <p className="empty-title">{iframeTimedOut ? "The OHIF viewer is unreachable or timed out while loading." : "The OHIF viewer failed to load."}</p>
+            <div className="toolbar">
+              <button type="button" className="btn btn-secondary btn-sm" onClick={handleRetryViewer}>Retry viewer</button>
+              <button type="button" className="btn btn-ghost btn-sm" disabled={openingTab} onClick={() => void handleOpenNewWindow()}>Open in a new tab</button>
             </div>
           </div>
         </div>
@@ -361,7 +303,7 @@ export default function OhifViewer({
         ref={iframeRef}
         src={ohifUrl}
         title="OHIF DICOM Viewer"
-        style={{ width: "100%", height, border: "none" }}
+        style={{ height }}
         onLoad={() => {
           setLoading(false);
           setIframeTimedOut(false);
@@ -387,73 +329,24 @@ export default function OhifViewer({
         allow="fullscreen"
       />
 
-      {/* Measurement status banners */}
       {(saveError || rejectedNotice) && (
-        <div className="absolute bottom-2 left-2 right-2 z-10 flex flex-col gap-1.5">
-          {saveError && (
-            <div
-              role="alert"
-              className="flex items-center gap-2 rounded-md border border-[#F0607A]/40 bg-[#0A0A18]/95 px-3 py-2 text-xs text-[#F0607A] backdrop-blur-sm"
-            >
-              <AlertCircle size={13} className="shrink-0" aria-hidden="true" />
-              <span>{saveError}</span>
-            </div>
-          )}
-          {rejectedNotice && (
-            <div
-              role="status"
-              className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-[#0A0A18]/95 px-3 py-2 text-xs text-amber-200 backdrop-blur-sm"
-            >
-              <AlertCircle size={13} className="shrink-0 text-amber-400" aria-hidden="true" />
-              <span>{rejectedNotice}</span>
-            </div>
-          )}
+        <div className="viewer-messages">
+          {saveError && <p role="alert" className="notice notice-critical"><AlertCircle size={16} aria-hidden="true" /><span>{saveError}</span></p>}
+          {rejectedNotice && <p role="status" className="notice notice-warning"><AlertCircle size={16} aria-hidden="true" /><span>{rejectedNotice}</span></p>}
         </div>
       )}
 
-      {/* Top-right controls */}
-      <div className="absolute top-2 right-2 z-10 flex items-center gap-2">
+      <div className="viewer-tools">
         {pending.length > 0 && studyId && (
-          <button
-            type="button"
-            onClick={() => void saveAllPending()}
-            disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#2DD4BF] px-3 py-1.5 text-xs font-semibold text-[#0A0A18] hover:bg-[#26B8A5] disabled:opacity-50 transition-colors shadow-lg"
-          >
-            {saving ? (
-              <Loader2 size={11} className="animate-spin" aria-hidden="true" />
-            ) : (
-              <Save size={11} aria-hidden="true" />
-            )}
-            {saveError ? "Retry Save" : "Save"} {pending.length} measurement
-            {pending.length > 1 ? "s" : ""}
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => void saveAllPending()} disabled={saving}>
+            {saveError ? "Retry Save" : "Save"} {pending.length} measurement{pending.length > 1 ? "s" : ""}
           </button>
         )}
-
-        {savedCount > 0 && pending.length === 0 && (
-          <div className="inline-flex items-center gap-1 rounded-md bg-[#0A0A18]/80 px-2 py-1 text-xs text-[#2DD4BF] backdrop-blur-sm">
-            <CheckCircle2 size={10} aria-hidden="true" />
-            {savedCount} saved
-          </div>
-        )}
-
-        {bridgeReady && !loading && !unreachable && (
-          <div className="inline-flex items-center gap-1 rounded-md bg-[#0A0A18]/80 px-2 py-1 text-xs text-[#2DD4BF]/80 backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
-            Bridge
-          </div>
-        )}
-
+        {savedCount > 0 && pending.length === 0 && <span className="badge badge-success">{savedCount} saved</span>}
+        {bridgeReady && !loading && !unreachable && <span className="badge badge-primary" title="Measurements drawn in the viewer can be saved to this study.">Measurements linked</span>}
         {!loading && !unreachable && (
-          <button
-            type="button"
-            onClick={() => void handleOpenNewWindow()}
-            disabled={openingTab}
-            className="inline-flex items-center gap-1 rounded-md bg-[#0A0A18]/80 px-2 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors backdrop-blur-sm disabled:opacity-50"
-            title="Open OHIF in new tab"
-          >
-            <ExternalLink size={12} aria-hidden="true" />
-            Expand
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => void handleOpenNewWindow()} disabled={openingTab}>
+            <ExternalLink size={14} aria-hidden="true" />Open in a new tab
           </button>
         )}
       </div>

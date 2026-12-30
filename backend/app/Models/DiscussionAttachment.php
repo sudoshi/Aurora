@@ -20,6 +20,9 @@ class DiscussionAttachment extends Model
         'size',
     ];
 
+    /** The storage path is internal. */
+    protected $hidden = ['filepath'];
+
     public function discussion(): BelongsTo
     {
         return $this->belongsTo(CaseDiscussion::class, 'discussion_id');

@@ -19,6 +19,11 @@ import type {
   GenomicMatchResult,
   GenomicImportResult,
   GenomicClinVarAnnotationResult,
+  VariantDrugCorrelation,
+  ReferenceDrugInteraction,
+  FhirReport,
+  VariantCanonicalId,
+  StagedVariant,
 } from "../types";
 
 const BASE = "/genomics";
@@ -77,6 +82,12 @@ export async function uploadVariantFile(payload: {
 export async function getUpload(id: number): Promise<GenomicUpload> {
   const { data } = await apiClient.get(`${BASE}/uploads/${id}`);
   return data.data;
+}
+
+/** Rows of an uploaded file that are not yet in a patient record. */
+export async function listStagedVariants(id: number, params: { page: number; mapping_status?: string }): Promise<{ data: StagedVariant[]; total: number; last_page: number }> {
+  const { data } = await apiClient.get<{ data: StagedVariant[]; meta: { total: number; last_page: number } }>(`${BASE}/uploads/${id}/staged-variants`, { params });
+  return { data: data.data, total: data.meta.total, last_page: data.meta.last_page };
 }
 
 export async function deleteUpload(id: number): Promise<void> {
@@ -168,7 +179,7 @@ export async function updateCriterion(
     name: string;
     criteria_type: CriteriaType;
     criteria_definition: Record<string, unknown>;
-    description: string;
+    description: string | null;
     is_shared: boolean;
   }>
 ): Promise<GenomicCohortCriterion> {
@@ -239,7 +250,7 @@ export async function annotateClinVar(uploadId: number): Promise<{
 // --- Gene-Drug Interactions ---
 
 export async function getInteractions(
-  params: { gene?: string; evidence_level?: string; relationship?: string } = {},
+  params: { gene?: string; evidence_level?: string; relationship?: string; limit?: number } = {},
 ): Promise<GeneDrugInteraction[]> {
   const { data } = await apiClient.get("/genomics/interactions", { params });
   return data.data ?? data;
@@ -247,11 +258,53 @@ export async function getInteractions(
 
 // --- Radiogenomics Panel (absorbed from features/radiogenomics) ---
 
+type RawCorrelation = Partial<VariantDrugCorrelation> & {
+  patient_received_drug?: boolean;
+  drug_start?: string | null;
+  drug_end?: string | null;
+};
+
+/** The panel names a patient's exposure `patient_received_drug`; the rest of the app reads `patient_exposed`. */
+function toCorrelation(raw: RawCorrelation): VariantDrugCorrelation {
+  return {
+    ...(raw as VariantDrugCorrelation),
+    mechanism: raw.mechanism ?? null,
+    source: raw.source ?? null,
+    last_verified_at: raw.last_verified_at ?? null,
+    patient_exposed: raw.patient_exposed ?? raw.patient_received_drug ?? false,
+    exposure_start: raw.exposure_start ?? raw.drug_start ?? null,
+    exposure_end: raw.exposure_end ?? raw.drug_end ?? null,
+  };
+}
+
 export async function getRadiogenomicsPanel(
   patientId: number,
 ): Promise<RadiogenomicsPanel> {
   const { data } = await apiClient.get(`/radiogenomics/patients/${patientId}`);
-  return data.data ?? data;
+  const panel = data.data ?? data;
+  return {
+    imaging: { studies: panel.imaging?.studies ?? [] },
+    drug_exposures: panel.drug_exposures ?? [],
+    correlations: (panel.correlations ?? []).map(toCorrelation),
+    recommendations: panel.recommendations ?? [],
+  };
+}
+
+export async function getReferenceDrugInteractions(): Promise<ReferenceDrugInteraction[]> {
+  const { data } = await apiClient.get("/radiogenomics/variant-drug-interactions");
+  return data.data ?? [];
+}
+
+// --- FHIR report and canonical identifiers ---
+
+export async function getFhirReport(patientId: number): Promise<FhirReport> {
+  const { data } = await apiClient.get(`${BASE}/patients/${patientId}/fhir-report`);
+  return { bundle: data.data, meta: data.meta ?? {} };
+}
+
+export async function canonicalizeVariant(variantId: number): Promise<VariantCanonicalId> {
+  const { data } = await apiClient.post(`/genomic-variants/${variantId}/canonicalize`);
+  return data.data;
 }
 
 // --- AI Genomic Briefing ---

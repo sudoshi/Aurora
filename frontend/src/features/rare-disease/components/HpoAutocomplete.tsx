@@ -22,7 +22,7 @@ function findMatchingSynonym(term: HpoTerm, query: string): string | null {
 
 export function HpoAutocomplete({
   onSelect,
-  placeholder = "Search HPO terms…",
+  placeholder = "Search for a finding, such as seizure or ataxia",
 }: HpoAutocompleteProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -167,7 +167,7 @@ export function HpoAutocomplete({
             setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          className="w-full rounded-md border border-[var(--surface-elevated)] bg-[var(--surface-raised)] px-3 py-2 pr-8 text-[var(--text-primary)]"
+          className="form-input"
         />
         {showDropdown && (
           <button
@@ -179,7 +179,7 @@ export function HpoAutocomplete({
               closeDropdown();
               inputRef.current?.focus();
             }}
-            className="absolute right-2 rounded p-1 text-[var(--text-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]"
+            className="btn btn-ghost btn-icon btn-sm absolute right-1"
           >
             <X size={14} aria-hidden="true" />
           </button>
@@ -187,11 +187,11 @@ export function HpoAutocomplete({
       </div>
 
       {syntheticBeta && (
-        <div id={hintId} className="mt-1 space-y-0.5 text-xs text-[var(--text-muted)]">
+        <div id={hintId} className="form-helper">
           <p>
             Synthetic beta uses a small offline example HPO set (try{" "}
-            <span className="font-mono text-[var(--text-secondary)]">HP:0001250</span> or{" "}
-            <span className="text-[var(--text-secondary)]">Seizure</span>).
+            <span className="mono">HP:0001250</span> or{" "}
+            <span>Seizure</span>).
           </p>
           <p>
             This service is using the Human Phenotype Ontology (release 2026-12-09). Find out more at{" "}
@@ -199,7 +199,7 @@ export function HpoAutocomplete({
               href="http://www.human-phenotype-ontology.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--teal)] underline hover:text-[var(--text-primary)]"
+              className="link"
             >
               http://www.human-phenotype-ontology.org
             </a>
@@ -209,28 +209,28 @@ export function HpoAutocomplete({
       )}
 
       {showDropdown && (
-        <div className="absolute z-10 mt-1 max-h-64 w-full overflow-auto rounded-md border border-[var(--surface-elevated)] bg-[var(--surface-raised)] shadow-lg">
+        <div className="suggestions">
           {isFetching && (
             <p
               role="status"
               aria-live="polite"
-              className="px-3 py-2 text-sm text-[var(--text-muted)]"
+              className="row-meta px-3 py-2"
             >
-              Searching…
+              Searching
             </p>
           )}
 
           {!isFetching && isError && (
             <div
               role="alert"
-              className="flex items-center justify-between gap-2 px-3 py-2 text-sm text-[var(--critical)]"
+              className="flex items-center justify-between gap-2 px-3 py-2"
             >
               <span>Unable to search HPO terms right now.</span>
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => void refetch()}
-                className="rounded border border-[var(--critical)]/40 px-2 py-0.5 text-xs font-medium hover:bg-[var(--critical)]/10"
+                className="btn btn-ghost btn-sm"
               >
                 Retry
               </button>
@@ -241,7 +241,7 @@ export function HpoAutocomplete({
             <p
               role="status"
               aria-live="polite"
-              className="px-3 py-2 text-sm text-[var(--text-muted)]"
+              className="row-meta px-3 py-2"
             >
               {syntheticBeta
                 ? "No matches in the offline example set (try HP:0001250 or Seizure)."
@@ -263,21 +263,16 @@ export function HpoAutocomplete({
                     onMouseDown={(e) => e.preventDefault()}
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => choose(term)}
-                    className={
-                      "cursor-pointer px-3 py-2 text-left text-sm text-[var(--text-primary)] " +
-                      (isActive
-                        ? "bg-[var(--surface-elevated)]"
-                        : "hover:bg-[var(--surface-elevated)]")
-                    }
+                    className="suggestion"
                   >
                     <div>
-                      <span className="font-medium">{term.label}</span>{" "}
-                      <span className="font-mono text-xs text-[var(--text-muted)]">
+                      <span>{term.label}</span>{" "}
+                      <span className="mono row-meta">
                         {term.id}
                       </span>
                     </div>
                     {matchedSynonym && (
-                      <div className="mt-0.5 text-xs text-[var(--text-muted)]">
+                      <div className="row-meta">
                         Synonym: {matchedSynonym}
                       </div>
                     )}

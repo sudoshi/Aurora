@@ -31,9 +31,9 @@ export interface ImagingStudy {
   study_description: string | null;
   description: string | null;
   study_date: string | null;
-  num_series: number;
-  num_images: number;
-  num_instances: number;
+  num_series: number | null;
+  num_images: number | null;
+  num_instances: number | null;
   dicom_endpoint: string | null;
   orthanc_study_id: string | null;
   wadors_uri: string | null;
@@ -45,6 +45,16 @@ export interface ImagingStudy {
   created_at?: string | null;
   updated_at?: string | null;
   series?: ImagingSeries[];
+  segmentations?: ImagingSegmentation[];
+}
+
+export interface ImagingSegmentation {
+  id: number;
+  segmentation_uid: string | null;
+  algorithm: string | null;
+  label: string | null;
+  volume_mm3: number | string | null;
+  created_at: string | null;
 }
 
 export interface ImagingSeries {
@@ -59,7 +69,7 @@ export interface ImagingSeries {
   body_part_examined?: string | null;
   series_number: number | null;
   num_instances: number | null;
-  num_images: number;
+  num_images: number | null;
   slice_thickness_mm?: number | null;
   manufacturer?: string | null;
   manufacturer_model?: string | null;
@@ -73,7 +83,7 @@ export interface ImagingFeature {
   study_id: number;
   source_id: number;
   person_id: number | null;
-  feature_type: FeatureType;
+  feature_type: FeatureType | string;
   algorithm_name: string | null;
   feature_name: string;
   feature_source_value: string | null;
@@ -83,6 +93,7 @@ export interface ImagingFeature {
   unit_source_value: string | null;
   body_site: string | null;
   confidence: number | null;
+  requires_review?: boolean;
   created_at: string;
 }
 
@@ -260,7 +271,8 @@ export interface PatientTimeline {
 }
 
 export interface MeasurementTrend {
-  date: string;
+  measurement_id: number;
+  date: string | null;
   value: number;
   unit: string;
   study_id: number;
@@ -271,11 +283,28 @@ export interface MeasurementTrend {
 
 export interface PatientWithImaging {
   person_id: number;
+  first_name: string | null;
+  last_name: string | null;
+  date_of_birth: string | null;
+  gender: string | null;
   study_count: number;
-  modality_count: number;
-  modalities: string[];
-  first_study_date: string | null;
-  last_study_date: string | null;
+}
+
+export interface ResponsePreview {
+  response_category: ResponseCategory;
+  criteria_type: string;
+  rationale: string | null;
+  baseline_value: number | null;
+  nadir_value: number | null;
+  current_value: number | null;
+  percent_change_from_baseline: number | null;
+  percent_change_from_nadir: number | null;
+}
+
+export interface SuggestedTemplate {
+  template: string;
+  rationale?: string;
+  fields: Array<{ type: string; name: string; unit: string }>;
 }
 
 // ── Imaging Criteria Types (for cohort builder integration) ─────────────

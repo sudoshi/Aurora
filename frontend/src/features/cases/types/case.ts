@@ -23,9 +23,14 @@ export interface ClinicalCase {
   state?: string | null;
   structured_data?: Record<string, string | number | boolean | null> | null;
   can_update?: boolean;
+  /** Set on archived cases only. */
+  can_restore?: boolean;
   allowed_transitions?: string[];
   agenda_sessions?: CaseAgendaSession[];
   annotations?: CaseAnnotation[];
+  discussions?: { id: number }[];
+  documents?: { id: number }[];
+  decisions?: { id: number }[];
   clinical_question: string | null;
   summary: string | null;
   created_by: number;
@@ -34,7 +39,9 @@ export interface ClinicalCase {
   created_at: string;
   updated_at: string;
   creator?: { id: number; name: string; email: string };
+  patient?: { id: number; mrn: string; first_name: string | null; last_name: string | null } | null;
   team_members?: CaseTeamMember[];
+  team_members_count?: number;
   annotations_count?: number;
   discussions_count?: number;
   documents_count?: number;
@@ -77,6 +84,7 @@ export interface CaseDiscussion {
   created_at: string;
   user?: { id: number; name: string; avatar: string | null };
   replies?: CaseDiscussion[];
+  attachments?: { id: number; filename: string; size: number }[];
 }
 
 export interface CaseDocument {
@@ -88,6 +96,7 @@ export interface CaseDocument {
   size: number;
   document_type: string;
   description: string | null;
+  uploaded_by?: number;
   created_at: string;
   uploader?: { id: number; name: string };
 }
@@ -114,8 +123,8 @@ export interface CreateCaseData {
   specialty: CaseSpecialty;
   case_type: CaseType;
   urgency: CaseUrgency;
-  clinical_question?: string;
-  summary?: string;
+  clinical_question?: string | null;
+  summary?: string | null;
   patient_id?: number | null;
   template_id?: number;
   structured_data?: Record<string, unknown>;
@@ -135,12 +144,16 @@ export interface CaseTemplate {
   name: string;
   specialty: string;
   case_type: string;
-  description: string;
+  description: string | null;
+  clinical_question_prompt?: string | null;
+  recommended_tabs?: string[] | null;
+  guideline_sets?: string[] | null;
+  default_team_roles?: string[] | null;
   time_model: "episodic" | "episode_of_care" | "longitudinal" | "diagnostic_odyssey";
-  data_schema: BoardTemplateField[];
+  data_schema: BoardTemplateField[] | null;
   candidacy_rubric: { key: string; label: string; required: boolean }[] | null;
-  decision_types: string[];
-  agenda: string[];
+  decision_types: string[] | null;
+  agenda: string[] | null;
   state_machine: {
     initial: string;
     states: string[];

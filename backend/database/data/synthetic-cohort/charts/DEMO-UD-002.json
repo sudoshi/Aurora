@@ -1,0 +1,3776 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-UD-002",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-23A080EB",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "694f40636382edc67bd05873b1c37e165f1a10a6344b7d823227fc458c6ea95d",
+        "set": {
+          "measured_at": "2023-07-01 09:15:00",
+          "unit": "mm/h",
+          "measurement_name": "Erythrocyte sedimentation rate"
+        },
+        "earlier": {
+          "f103c1517f09b1632cfc75aed7049c3993ef6d48f7c230300e8b74b4bb392e17": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "92f60a0fbdc9957270debf072e7a8e05cf7e1d67accdfd2c3b4aa377897bf1f0",
+        "set": {
+          "measured_at": "2023-07-01 09:15:00",
+          "unit": "mg/dL",
+          "reference_range_low": 0
+        }
+      },
+      "base-2": {
+        "sha256": "a997cdd6bbe88c9e7fe86228b38477c1c32e77430ff37731612551c74099fa64",
+        "set": {
+          "measured_at": "2023-07-01 09:15:00",
+          "unit": "10*3/uL"
+        }
+      },
+      "base-3": {
+        "sha256": "5979482e324f70becc7231900499287ff277c2c55fb8baf56b33c6b7e3eba20f",
+        "set": {
+          "measured_at": "2023-07-01 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-4": {
+        "sha256": "dd7821928df7143d2028d42f4708782fb169f190c2e13181b239874be8d1caaf",
+        "set": {
+          "measured_at": "2023-07-01 09:15:00",
+          "unit": "fL"
+        }
+      },
+      "base-5": {
+        "sha256": "12317156b462e2b63214595d2055980b565d677b32895f98a5c7f44ce6d01c9f",
+        "set": {
+          "measured_at": "2023-07-01 09:15:00",
+          "unit": "10*3/uL"
+        }
+      },
+      "base-6": {
+        "sha256": "4fe5b92f245d20dfbba81d6522347e65daa36733667e67be0570c77e517331dd",
+        "set": {
+          "concept_code": "29953-7",
+          "measured_at": "2023-08-01 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "base-7": {
+        "sha256": "b13fb01fd27ffaea4f8d71619b204f940d1475938240984fcf3bfcc10d0eb21f",
+        "set": {
+          "measured_at": "2023-08-01 09:15:00",
+          "unit": "[IU]/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-8": {
+        "sha256": "8186810661f4aa709e2a8f3425726d4da8e725be1ba42b90e547ec612acef80c",
+        "set": {
+          "measured_at": "2023-08-01 09:15:00",
+          "unit": "U/mL",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-9": {
+        "sha256": "e568a044d5d444ededeaf589962d256acb383f08ca167263fd3ca662e93b8ab2",
+        "set": {
+          "measured_at": "2023-08-01 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-10": {
+        "sha256": "3055743b971bfbf14e1578665bc175d8c1fb561d6673cf34969ead050595187b",
+        "set": {
+          "measured_at": "2023-08-01 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-11": {
+        "sha256": "b9c85116f910cecc3a49575e01ece649963fc1d61aa12627e7fc6d7df309afe6",
+        "set": {
+          "measured_at": "2023-08-01 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-12": {
+        "sha256": "fa47912bd53a30f12db9e590093a91342e31f6be1adb8f32f843262ce1168608",
+        "set": {
+          "measured_at": "2023-08-01 09:15:00",
+          "unit": "pg/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-13": {
+        "sha256": "906f0dab4890ece08898c92bc23f7db7d0aad3ef299023fd787b0d5b93e72044",
+        "set": {
+          "concept_code": "17316-1",
+          "measured_at": "2023-08-01 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-14": {
+        "sha256": "0c7b54bd64108504b8c8347075e1f8301b1fb9fd274abcc1a01ba6f4bde716fd",
+        "set": {
+          "concept_code": "63310-7",
+          "measured_at": "2023-08-01 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-15": {
+        "sha256": "abe3f54ebf99884c3ff7e3872e1e0e835cf161669792a378770dec4c4dd52b42",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "10*3/uL"
+        }
+      },
+      "base-16": {
+        "sha256": "e43ea7c3363cb1402993c75e8f9ddf054a10b3c2f5f42e1ce9d6025915e645cc",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-17": {
+        "sha256": "a35710cf9e5feb417a7d26582fcbea78161d316164ef5de28414f8679c4ebc2f",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "fL"
+        }
+      },
+      "base-18": {
+        "sha256": "6b3815d7eb12eaf0f1a6aeebd1142339bfb42ff70e49c220fd282121feea563d",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "10*3/uL"
+        }
+      },
+      "base-19": {
+        "sha256": "5b00e4ce2b8e97865e453f3e13ffb41d60644036e56027eb814352cc88e4a107",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "%",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-20": {
+        "sha256": "1c23602bc6cdcecb3e6bf17cbf7ccff29da667fe2e34c80a2d4dd9833c3c5843",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "pg/mL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-21": {
+        "sha256": "054aaff57b235063caee4812582b7320f7e02b052deb85a1ad044483c3c9e700",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "ng/mL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-22": {
+        "sha256": "68127d28447324032883915ca82b0553874da9f47144bef98c9bcaf886e389fa",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-23": {
+        "sha256": "121189031901ff343ba3f7fdd58165a2eefb45ff1ca3bfd35f4b8658a088275b",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-24": {
+        "sha256": "f38a6fe12049ec56fdec1b768b32a6c72372519964e32d9a5fefba11e4953b31",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-25": {
+        "sha256": "ab38006659d2b932db8547684dcbbfe2db88db33177b4b087dac0802528ea632",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "ug/dL"
+        }
+      },
+      "base-26": {
+        "sha256": "0047e613882894f33d3b604df6a72a853a15e6b7acfa0319059cc8e11d0aba00",
+        "set": {
+          "measured_at": "2024-01-15 09:15:00",
+          "unit": "ug/dL"
+        }
+      },
+      "base-27": {
+        "sha256": "776765bfcd21922fa5ea8e3e9546d8c9945f6affa774cbdfcdb7126e51c67bf8",
+        "set": {
+          "measured_at": "2024-08-18 08:55:00",
+          "unit": "mg/L DDU",
+          "reference_range_low": 0,
+          "reference_range_high": 0.23
+        },
+        "earlier": {
+          "5980a26ec60433a5f1746f931fdde5af14677546d2163dbc154f09f0378a5edb": [
+            "measured_at",
+            "reference_range_high"
+          ]
+        }
+      },
+      "base-28": {
+        "sha256": "25b75eaa948e1e86691bee10a5f568701fc824b66270eb6134ecd008db2479d7",
+        "set": {
+          "concept_code": "91712-0",
+          "measured_at": "2024-08-20 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-29": {
+        "sha256": "2082b3e6f34b8a084cb2abee22858357536a7c7d48ecfacfdbb29f7307563884",
+        "set": {
+          "measured_at": "2024-08-20 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-30": {
+        "sha256": "d419fb2ba7cd8ad7789b6d8a3148c10e76f1828c3052c550dea625e26382cd78",
+        "set": {
+          "measured_at": "2024-08-20 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-31": {
+        "sha256": "e7b5288cd3ffe417c84731b92fb1d133f28cd356fadbdd0da2fd8442c135263a",
+        "set": {
+          "measured_at": "2024-08-20 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-32": {
+        "sha256": "25dd4f1ec591b8c1ee38bd670881aceaafbf7c7c014026594b77b9a1a359e509",
+        "set": {
+          "measured_at": "2024-08-20 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-33": {
+        "sha256": "b7889e147bcd790223a05054622a93e59b5a6c02dfe68dd88220bbf95cef897a",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "252332007",
+          "measured_at": "2024-08-20 09:15:00",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-34": {
+        "sha256": "555082423d764802ecae9cb52be955ddcb435045d2a10dadd021c1e08323f21a",
+        "set": {
+          "concept_code": "104268-8",
+          "measured_at": "2026-06-01 09:15:00",
+          "abnormal_flag": "A"
+        }
+      },
+      "mcv-2023-07-01": {
+        "sha256": "9a8ff0324b8b6f931b544adf5e4a6ec06acc394a4aad78e1683f14a04166fccc",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "mcv-2024-01-15": {
+        "sha256": "6767ab5bfde20b38f04e8d401570b45d6e0d92c4980da705d40543dcd85f1b5f",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "18cab06b9d0191682de4f3680888614d74a42b4aa53e782c5df8ba3da547d015",
+        "set": {
+          "observed_at": "2023-08-01 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "1045bd28f23c19bbebea048cb6131eeea75de31a4cf433094c8eaf669e41e42a",
+        "set": {
+          "observed_at": "2023-10-15 10:15:00"
+        }
+      },
+      "base-2": {
+        "sha256": "985f9c723f97ec719ba6c37ff1d1600639753e12a5d8e51f9742b4f92dd24987",
+        "set": {
+          "observed_at": "2024-01-20 10:15:00",
+          "value_text": "Early MDS considered because of cytopenias and mild dysplasia, independent clonal disorder unproven"
+        }
+      },
+      "base-3": {
+        "sha256": "cbd04026638cbdbf6e4412d91a9b796de9545873278763af48f40236c5d85da0",
+        "set": {
+          "observed_at": "2024-04-20 10:15:00"
+        }
+      },
+      "base-4": {
+        "sha256": "d213e7566adb0ba8a869513ab0a9d99d5406f7ee9b064aff292ccf836917e641",
+        "set": {
+          "observed_at": "2026-06-01 10:15:00"
+        }
+      },
+      "base-5": {
+        "sha256": "f836a74767968cdb9e1258da228dfdfaf5955221776b45fd404dc5f855a5b971",
+        "set": {
+          "concept_code": "19872-1",
+          "observed_at": "2025-06-15 10:15:00"
+        }
+      },
+      "base-6": {
+        "sha256": "988d6570b04c68ee36df0363b0a8c86b71a3a9cf78df1c5f4fd44d813983384b",
+        "set": {
+          "concept_code": "98130-8",
+          "observed_at": "2025-06-15 10:15:00"
+        }
+      },
+      "base-7": {
+        "sha256": "ebc668d2aaf48dc638380e50dbe8944d5ac085014e9269d2b05cfb0fc559a041",
+        "set": {
+          "observed_at": "2023-07-01 10:15:00"
+        }
+      },
+      "base-8": {
+        "sha256": "e9073b0afd8910c4320db7c46e3f3316c6ea15b25230407ce0bcfbb8e3e79757",
+        "set": {
+          "concept_code": "51969-4",
+          "observed_at": "2026-06-01 10:15:00",
+          "value_text": "No additional pathogenic finding in the tested myeloid genes including ASXL1, TET2, DNMT3A and SF3B1. UBA1 was assessed separately."
+        }
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "12bde88f1b6c35e69ed1b5bc55dcadbdb39389dff12ca309a7abe3f82b746087",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "9d1531f81dcf29fb33df362bfd9b5ed305951cbfbf59d0458056c310ae29d924",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "b1f0d62954876496ba7916d2082ad61de88a1fcd54041c67ff2db33791685a3f",
+        "set": {
+          "admission_date": "2023-07-01 07:30:00",
+          "discharge_date": "2023-07-01 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-1": {
+        "sha256": "743f7c181bc378009298dde0ea6c37acbda4cbaba5d84792c620e2923e6e0e5c",
+        "set": {
+          "admission_date": "2023-08-01 07:30:00",
+          "discharge_date": "2023-08-01 18:30:00",
+          "attending_provider": "Sieva Ardel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-2": {
+        "sha256": "19538973a54590a220848203fd9f8a2f23dbefcfa743c3d75a8bd863e143bb7b",
+        "set": {
+          "admission_date": "2023-10-10 07:30:00",
+          "discharge_date": "2023-10-10 18:30:00",
+          "attending_provider": "Vern Tirrell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-3": {
+        "sha256": "6260b9d1759145765a4bd9f3e6ef0ffbe54a02e8965f92734fdf65b7e7bb7f1e",
+        "set": {
+          "admission_date": "2023-10-15 07:30:00",
+          "discharge_date": "2023-10-15 18:30:00",
+          "attending_provider": "Vern Tirrell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-4": {
+        "sha256": "1c3dca1cc5d019f11514163a2df2a8b41027796c3b3ac6ebbb7a5b00faa50e87",
+        "set": {
+          "admission_date": "2024-01-15 07:30:00",
+          "discharge_date": "2024-01-15 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "d88a5135ab375b286f36dcaf9f3841bf3c147a7bb0f0bc706dc1f1dab36021cc",
+        "set": {
+          "department": "Hematopathology conference",
+          "admission_date": "2024-01-20 07:30:00",
+          "discharge_date": "2024-01-20 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-6": {
+        "sha256": "b5e46e74b84bbbd69a1db24a765e5e9cd2da8b438f13d82b68b8c7e0269a03f0",
+        "set": {
+          "admission_date": "2024-04-15 07:30:00",
+          "discharge_date": "2024-04-15 18:30:00",
+          "attending_provider": "Sieva Ardel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-7": {
+        "sha256": "adb84e1d516e2f757be8a0d5d948746d764b37ed99baae58206bfbbfc67c4b1d",
+        "set": {
+          "admission_date": "2024-04-20 07:30:00",
+          "discharge_date": "2024-04-20 18:30:00",
+          "attending_provider": "Merven Astre, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "6b236334dc5b23d194057c04fb2e983bb04ca60c37488b4869959ed7ac56ce83": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "0e1280018cc0d9f1e74d36cc604f673a282b949bb867014cc8aafa46c5fc9cb2",
+        "set": {
+          "admission_date": "2024-08-18 07:30:00",
+          "discharge_date": "2024-08-22 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-9": {
+        "sha256": "9b6516a6c82b8955bd99e8122d3e4d72cb228daa3055052ecea957a59b1c3a38",
+        "set": {
+          "admission_date": "2025-02-10 07:30:00",
+          "discharge_date": "2025-02-10 18:30:00",
+          "attending_provider": "Marna Olven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-10": {
+        "sha256": "2d44b9aa14ab34174a9b6a0bef7545a0819831f7477dfdb3bd2b15d60fa70145",
+        "set": {
+          "admission_date": "2025-06-10 07:30:00",
+          "discharge_date": "2025-06-10 18:30:00",
+          "attending_provider": "Aslen Vorne, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-11": {
+        "sha256": "b81a2ca1dbe3fe35c6a9a3d736840c80db62f695b9d78dad9f390eb80f89ee6f",
+        "set": {
+          "admission_date": "2025-06-15 07:30:00",
+          "discharge_date": "2025-06-15 18:30:00",
+          "attending_provider": "Aslen Vorne, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-12": {
+        "sha256": "10f8b0fa2e4011dcd707b774a69a2abea1c60445c6dbdb53ff93665a48760f62",
+        "set": {
+          "department": "Hematology second opinion",
+          "admission_date": "2026-05-15 07:30:00",
+          "discharge_date": "2026-05-15 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-13": {
+        "sha256": "7ce1e81cc4376d9d2cd6c9727c054a3667a8c161ba940e306bb5d95235a6e0fe",
+        "set": {
+          "department": "Hematologic genomics",
+          "admission_date": "2026-06-01 07:30:00",
+          "discharge_date": "2026-06-01 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "6f34553b7a0d786c0df6876a474a07e93f240656666bdf3d8a4f5b090dd5cb2d",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Vern Tirrell, MD",
+          "concept_code": "11104",
+          "procedure_name": "Punch biopsy of a truncal nodule",
+          "notes": "Tender papule from the left posterior trunk, punch specimen sent for dermatopathology."
+        },
+        "earlier": {
+          "f13d56e4a28368aafc1e1b5b5da7be3e4ca73b30d411df2036bade0f89d78cdd": [
+            "notes"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "4e0876ef124c7716359743a224a9bfedef480d7d6f108e9365e9f9cf9c0fea04",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Annika Dorven, MD",
+          "concept_code": "38222",
+          "procedure_name": "Posterior iliac crest marrow biopsy and aspiration",
+          "notes": "Aspirate particles and core obtained from the right posterior crest for morphology and cytogenetics.",
+          "laterality": "right"
+        },
+        "earlier": {
+          "8121c4adac550e931d192fa3ca9dd8f1cbacbc05764b65fb54d20e55f428225d": [
+            "notes",
+            "laterality"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "b15f527e5aff867ecfc7e0933cc8438c7f48660f39288202c7cedf8024e443d8",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Merven Astre, MD",
+          "body_site": "Both ears",
+          "notes": "Bilateral high-frequency sensorineural loss with preserved speech discrimination in quiet."
+        },
+        "earlier": {
+          "077c28974605814409b14c0d09c026b82a06a4af0dd7168ad04f026c1c5aa2b7": [
+            "body_site",
+            "notes"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "3c8d778e0414f88537dbf5544a8b9d551aa7359ac399f747ad032ca56a56568a",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Aslen Vorne, MD"
+        }
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "b0d4ebf55be319e97d7a1e69edada5145a16715e9e62ea4d76921b648c8294b9",
+        "set": {
+          "title": "Worsening macrocytic anemia with acquired UBA1-associated inflammation",
+          "clinical_question": "Do the new transfusion needs warrant another marrow examination before selecting steroid-sparing therapy, and how should the lung disease and prior thrombosis influence that discussion?",
+          "summary": "This 67-year-old has steroid-responsive chondritis, neutrophilic dermatosis, macrocytosis, ocular inflammation and lung infiltrates. Blood testing in June showed UBA1 p.Met41Thr at 62%. Two red cell transfusions were needed this autumn.",
+          "scheduled_at": "2026-12-29 12:00:00",
+          "created_at": "2026-12-16 12:12:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "84dfd98e7ee8106e12a4e59b3be0e98e36e03e79d621da91f2c3d23d2fc03e0f": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "b4109ed2bafba7c8592b9d6b987bde5e638eadfb1586468199fbf1d5aa53c3a9",
+        "set": {
+          "concept_code": "1290093003",
+          "vocabulary": "SNOMED"
+        }
+      },
+      "base-1": {
+        "sha256": "7ceab236d068d0a586e36a4e0512997cf73c32840f459dbbaaec9eeafc3f4469",
+        "set": {
+          "concept_name": "Provisional polymyalgia rheumatica diagnosis, subsequently superseded",
+          "onset_date": "2023-08-01"
+        }
+      },
+      "base-2": {
+        "sha256": "5bfce808f30efcc8b5fff869f58609d320e805140c2a2d14c34b0d2f2983fbf3",
+        "set": {
+          "onset_date": "2023-10-15"
+        }
+      },
+      "base-3": {
+        "sha256": "2d37861912eaee1752646e86fc3e1fa1dde93291e506310e137cd6edcf88d235",
+        "set": {
+          "concept_name": "Provisional myelodysplastic syndrome label, withdrawn after review",
+          "onset_date": "2024-01-20"
+        }
+      },
+      "base-4": {
+        "sha256": "ad4dcfee8560ad9c202125ffbad6b3d6255aaef1693679b643b71beae23868f5",
+        "set": {
+          "onset_date": "2024-04-15"
+        }
+      },
+      "base-5": {
+        "sha256": "80ee3ce545acfdc6d5adf79a168e2e4912e76c4298fd64a4f212fffd9d77716c",
+        "set": {
+          "concept_name": "Acute left popliteal vein thrombosis",
+          "concept_code": "I82.432",
+          "status": "resolved",
+          "onset_date": "2024-08-18",
+          "resolution_date": "2025-02-18",
+          "laterality": "left"
+        }
+      },
+      "base-6": {
+        "sha256": "43b59761df3508f87b1b16638ea998d489203daf53eb3362a42a80b1a6eaf300",
+        "set": {
+          "concept_code": "H15.103",
+          "status": "resolved",
+          "onset_date": "2025-02-10",
+          "resolution_date": "2025-03-12"
+        }
+      },
+      "base-7": {
+        "sha256": "213a1c7aaf30bbdeaaf73609df7312c5e932cb681d0211f784a7964c50743e5a",
+        "set": {
+          "concept_code": "4927003",
+          "vocabulary": "SNOMED",
+          "status": "resolved",
+          "onset_date": "2025-02-10",
+          "resolution_date": "2025-03-12"
+        }
+      },
+      "base-8": {
+        "sha256": "f1014455c591995130b4b606654e21ff0fe61d6ddd42b5dde1f75657ce27833c",
+        "set": {
+          "onset_date": "2025-06-10"
+        }
+      },
+      "base-9": {
+        "sha256": "7d4c68fef42d9c2fea5ed535447cebf281750d4ac581974f93891fb9aa342d20",
+        "set": {
+          "onset_date": "2024-04-20"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "d353ee1c6603c9b8c2e50faeb7c527379779e19086d7d90c57a65bbde43ce424",
+        "set": {
+          "route": "oral",
+          "prescriber": "Sieva Ardel, MD",
+          "end_date": "2023-09-30",
+          "status": "completed"
+        }
+      },
+      "base-1": {
+        "sha256": "172af3d14a15a2ee0f9bf818a1b58ac5a79e2c9dc791320bee40fc47951e3ca6",
+        "set": {
+          "route": "oral",
+          "prescriber": "Sieva Ardel, MD",
+          "end_date": "2024-07-01",
+          "status": "completed",
+          "frequency": "weekly on Mondays, July 1 dose canceled"
+        },
+        "earlier": {
+          "db4e48ef3ebbced7599f023130438371259f67d9be4f7e1d6b74e94abd70c13c": [
+            "frequency"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "2f63dc748433028be391bfd65249b97d091535403bb305acefd53dc0d1062b9c",
+        "set": {
+          "route": "oral",
+          "frequency": "twice daily",
+          "prescriber": "Vern Tirrell, MD",
+          "end_date": "2023-11-17"
+        }
+      },
+      "base-3": {
+        "sha256": "73472a559d653522125f49b65b8c0af61889e1a635ac15dfcb4be8586c6c72c5",
+        "set": {
+          "route": "oral",
+          "frequency": "daily with food, held for bronchoscopy",
+          "prescriber": "Annika Dorven, MD",
+          "start_date": "2024-09-08"
+        },
+        "earlier": {
+          "31179cd9b8592443e0dd9874e0ea048c54695dcd152b6f985da15d7e3b90f361": [
+            "frequency"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "53fbcd9519fc0d157fb9b7456b3774dac88ee5eccff15fe747c7b7d9ec21c881",
+        "set": {
+          "route": "oral",
+          "prescriber": "Sieva Ardel, MD",
+          "end_date": "2024-07-08",
+          "status": "completed"
+        }
+      }
+    },
+    "drug_eras": {
+      "base-0": {
+        "sha256": "a51787b9a6c9b81792380863dfdf9e3b20c7ae9925fe738a0c7da7f745fb79c6",
+        "set": {
+          "era_end": "2023-09-30"
+        }
+      },
+      "base-1": {
+        "sha256": "d99cd9b3ab23339a8ef2a3155068ad1af13bbfffb7cf6c3a23e3d4582607e7bc",
+        "set": {
+          "era_end": "2024-07-01"
+        }
+      },
+      "base-2": {
+        "sha256": "9b45aa7d43c35f65cc01daddc767e97eb666b380a3df655259a3b0e28352fbc6",
+        "set": {
+          "era_start": "2024-09-08",
+          "gap_days": 2
+        },
+        "earlier": {
+          "5aa92f345a9f0614a26d84bb4841f0cdee7d76b8272b88b21232018461ce2bcc": [
+            "gap_days"
+          ]
+        }
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "74424ca70d5bbd90aecddb30276d9db06efe21679e9b0986155e243a0eb64c0c",
+        "set": {
+          "concept_name": "Provisional polymyalgia rheumatica diagnosis, subsequently superseded",
+          "era_start": "2023-08-01",
+          "era_end": "2026-06-01"
+        }
+      },
+      "base-1": {
+        "sha256": "b1a392a1f8f028dbb9415c50e876bdcb3a47c5f74a07dc277186208fb14e4817",
+        "set": {
+          "concept_name": "Macrocytic anemia with vacuolated marrow precursors"
+        }
+      },
+      "base-2": {
+        "sha256": "4d228e0996caf48877c87cc283cb9c516fb58678d447b905eceb2e4e94f4a4fe",
+        "set": {
+          "concept_name": "Relapsing polychondritis",
+          "era_start": "2024-04-15"
+        }
+      },
+      "base-3": {
+        "sha256": "86d10b2e75240bb3eccdf03e955dd50ea2611aff24e4f35d101249dcf1a45dff",
+        "set": {
+          "concept_name": "Acute left popliteal vein thrombosis",
+          "era_start": "2024-08-18",
+          "era_end": "2025-02-18"
+        }
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "3e608bd55a93b4f823002db46755925427b18c718b50dbc81dfa9bf9092d2d42",
+        "set": {
+          "author": "Elian Veylor, MD",
+          "authored_at": "2023-07-01 14:20:00",
+          "visit_key": "base-0",
+          "content": "Interval history and examination\nTwo weeks of fever to 101.5 °F, tender red nodules across the trunk and arms, painful swollen pinnae and aching shoulders and hips. No new medicines or recent travel. He has tenderness across the proximal girdles without frank synovitis. WBC 3.8, hemoglobin 10.2 with MCV 104 and platelets 118. ESR 92 mm/h and CRP 8.4 mg/dL.\n\nAssessment and plan\nSystemic inflammation with macrocytic cytopenias. Arrange prompt rheumatology and hematology review. The skin lesions offer an accessible site for diagnostic sampling if they persist."
+        }
+      },
+      "base-1": {
+        "sha256": "a805d1d84153473126c6f094392471685b5cacb01e26e435f1e69ad0ada7c908",
+        "set": {
+          "author": "Sieva Ardel, MD",
+          "authored_at": "2023-08-01 14:20:00",
+          "visit_key": "base-1",
+          "content": "Clinical findings\nMorning stiffness lasting over an hour has improved substantially on prednisone begun July 15 at 40 mg daily. The cartilaginous parts of both ears are still tender. ANA 1:80 speckled, rheumatoid factor 18, anti-CCP 15 and ferritin 680. MPO and PR3 antibodies are negative. There is no focal motor deficit.\n\nOpinion and recommendations\nThe proximal syndrome resembles polymyalgia rheumatica but chondritis, skin nodules and low counts remain unexplained. Taper steroids with close observation and obtain dermatology input during an active eruption. Repeat the blood count and proceed with hematology assessment."
+        }
+      },
+      "base-2": {
+        "sha256": "1a2d2f4434c2a20669859ab6ef9f3dc8b6b7e1bbeadd982700c8a14af235c2b2",
+        "set": {
+          "author": "Ilyan Marreth, MD",
+          "authored_at": "2023-10-15 14:20:00",
+          "visit_key": "base-3",
+          "note_type": "pathology_report",
+          "title": "Truncal punch with neutrophilic dermatosis",
+          "content": "Microscopy\nA 4 mm punch of a tender truncal papule shows papillary dermal edema and dense neutrophilic infiltration with scattered nuclear debris. The vessel walls remain intact without fibrinoid necrosis. No granulomas or organisms identified on the examined sections.\n\nDiagnosis and comment\nAcute febrile neutrophilic dermatosis, consistent with Sweet syndrome. Associated hematologic disease should be investigated given his persistent macrocytic anemia and thrombocytopenia. Reviewed with the referring rheumatologist."
+        },
+        "earlier": {
+          "1123fbf1d2e7d1b4961d9f49931e9559b191ea918222e51cfd0245b8290b0007": [
+            "author"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "1220df5bc14284c0ac208f33cd45b97fdc88ce5821f0a34286f17d5b7ba94629",
+        "set": {
+          "author": "Ilyan Marreth, MD",
+          "authored_at": "2024-01-20 14:20:00",
+          "visit_key": "base-5",
+          "note_type": "pathology_report",
+          "title": "Marrow vacuoles in two precursor lineages",
+          "content": "Microscopy\nRight posterior iliac marrow is about 70% cellular with mild erythroid atypia and conspicuous cytoplasmic vacuoles in both myeloid and erythroid precursors. Blasts 2% by flow with no aberrant population. Ring sideroblasts 8%. Karyotype 46,XY and the targeted cytogenetic panel is unrevealing. B12 and folate are adequate.\n\nDiagnosis and comment\nDysplasia is limited. An early myelodysplastic process is considered but unproven. Compare the vacuoles with the clinical inflammatory syndrome and review metabolic and drug exposures. Retain slides for reassessment if new features emerge."
+        },
+        "earlier": {
+          "cd81d87dcdf8710b5a652d256eb846e376fe8fe4813ecaee9cd36b6f97ef06ce": [
+            "content"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "babfe063c609a8df48ca52e48e0c4fc535e667e8eaff465e70fb890e3aedce39",
+        "set": {
+          "author": "Sieva Ardel, MD",
+          "authored_at": "2024-04-15 14:20:00",
+          "visit_key": "base-6",
+          "content": "Clinical findings\nRecurrent auricular pain has left thickening of both pinnae. The nasal bridge is tender and beginning to flatten. He reports new difficulty hearing voices in a crowded room. Fever and painful nodules recur below 20 mg prednisone. Macrocytosis clearly predates any new steroid-sparing drug. MCV remains 107 despite normal thyroid and vitamin studies. Counts have improved to WBC 4.7 and platelets 166. Hematology has reviewed the marrow and will track counts closely during the proposed short trial.\n\nOpinion and recommendations\nClinical relapsing polychondritis with associated skin and marrow abnormalities. Arrange audiometry. After review with hematology, trial methotrexate 15 mg once weekly with folic acid and close counts. Reconsider immediately if counts deteriorate or respiratory symptoms develop."
+        },
+        "earlier": {
+          "abf10c72bcad065acfc3b08b54330a88f32a51e92011329dc23ed4b5fea60e44": [
+            "content"
+          ]
+        }
+      },
+      "base-5": {
+        "sha256": "fab42f911eb3f4f7e8956235ac210e65f7c95fc623a39a4882963278cafdc991",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2024-08-20 14:20:00",
+          "visit_key": "base-8",
+          "content": "Interval history and examination\nAdmitted August 18 for pain behind the left knee. Duplex confirms popliteal thrombosis and pulmonary angiography shows no embolism. There are subtle bibasal ground-glass changes. Admission D-dimer 4.2 mg/L DDU. The available inherited and antibody studies are unrevealing. Interpretation of functional assays around acute thrombosis and anticoagulation is limited. Platelets are 108 today.\n\nAssessment and plan\nContinue rivaroxaban 15 mg twice daily with meals for the first 21 days and transition to 20 mg daily with food September 8. Follow the platelet count and watch for bleeding. Persistent inflammatory disease may contribute to thrombotic risk.",
+          "title": "Left popliteal thrombosis in the setting of ongoing inflammation"
+        },
+        "earlier": {
+          "0624fbf4fbb855adddeab6235450f22bd8c52154520272a0fa80d0553d7fc935": [
+            "content",
+            "title"
+          ]
+        }
+      },
+      "base-6": {
+        "sha256": "4e5173ba5293fe8b32cc6dc22ea49700c526e9f5f108eb72b88b295817963baf",
+        "set": {
+          "author": "Aslen Vorne, MD",
+          "authored_at": "2025-06-15 14:20:00",
+          "visit_key": "base-11",
+          "content": "Indication and technique\nProgressive exertional breathlessness with FVC 72% predicted and DLCO 58% predicted. The June 10 CT shows more extensive ground-glass change. Bronchoscopy today revealed no obstructing endobronchial lesion. Lavage differential includes 62% neutrophils, 28% macrophages, 8% lymphocytes and 2% eosinophils. No progressively bloody return. Hematology arranged a brief interruption of rivaroxaban for bronchoscopy.\n\nFindings and disposition\nNeutrophil-predominant inflammation is nonspecific. Review final cultures and cytology before attributing this to his systemic syndrome. Methotrexate was stopped last July. Bring prior imaging to the pulmonary and rheumatology review."
+        },
+        "earlier": {
+          "293cb5f84b656619a97d8a174dcef1e74d8a67bb93d37ef2034d69458dd79102": [
+            "content"
+          ]
+        }
+      },
+      "base-7": {
+        "sha256": "5c6994edab4fb8bce8583da950f3bf8c172786077635a3744652f56b8b4566bf",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2026-05-15 14:20:00",
+          "visit_key": "base-12",
+          "title": "Second opinion on inflammation with vacuolated marrow",
+          "content": "Clinical findings\nHe is 67 with nearly three years of steroid-dependent inflammation. Recurring ear and nasal chondritis, Sweet-pattern skin disease, ocular inflammation, lung infiltrates and thrombosis accompany macrocytosis. Review of the 2024 aspirate confirms vacuoles in early myeloid and erythroid cells. The marrow abnormality predated methotrexate. Vitamin studies were unrevealing. Copper was 108 micrograms/dL and TSH 1.7 on the January marrow workup.\n\nOpinion and recommendations\nThe combination strongly suggests VEXAS. Vacuoles alone are nonspecific. Send peripheral blood for UBA1 sequencing and a separate myeloid panel. The prior provisional MDS designation warrants review against current morphology and molecular results."
+        },
+        "earlier": {
+          "ea825433faac9e2f5b79d6cb59b3523f631620ca033d5f96d13ae65adb108376": [
+            "content"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "42bdc15b1104068a3593cfb794e5fa78744d1078a407a185b1c06ace479b92dd",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2026-06-01 14:20:00",
+          "visit_key": "base-13",
+          "note_type": "genetic_report",
+          "title": "Somatic UBA1 result following marrow review",
+          "content": "Result and interpretation\nPeripheral blood shows UBA1 NM_003334.4:c.122T>C (p.Met41Thr) in 62% of reads. The separate panel did not report an additional pathogenic change in the tested myeloid genes. In this man the UBA1 result represents a somatic blood clone, concordant with the acquired inflammatory and hematologic phenotype.\n\nCounseling\nVEXAS syndrome confirmed. Retire the working polymyalgia label. Review does not currently establish a second myeloid neoplasm, so the previous provisional MDS entry has also been closed. Continue surveillance for evolving cytopenias and discuss steroid-sparing options with rheumatology."
+        }
+      },
+      "2024-07-01-medication_review": {
+        "sha256": "039e4ddff826b02241aefe03e60f48a30be22f2ae98f5a48532e02c1f018689b",
+        "fill": [
+          "content"
+        ]
+      },
+      "2024-08-18-radiology_report": {
+        "sha256": "1040134f06dbd797f9f870d14628f0454090c06523862041f7ac07836377ee22",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2024-08-22-discharge_summary": {
+        "sha256": "671871f3063f9cb6f33ff4dd8fd4ba8b335dfa6c9de42ee9bf714b01e1377b57",
+        "fill": [
+          "content"
+        ]
+      },
+      "2025-08-05-progress_note": {
+        "sha256": "17a5be728b1d132da69034f1b54a29d91bdde9d6c6915202b00ad38b1673d2ac",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-02-procedure_note": {
+        "sha256": "a73e6a882d56c6a7f55ae945d535f1342e1156d917f91fda704bcd5bd20b07c1",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "8d76b61eb10d2fd7e06da83b8ea700860356fca762321729f477b1febbd5ad84",
+        "set": {
+          "study_uid": "2.25.153133389455011018091506190416072487484",
+          "body_part": "lower_extremity",
+          "laterality": "left",
+          "description": "Duplex of the swollen left leg",
+          "accession_number": "AVC857B2C4"
+        }
+      },
+      "base-1": {
+        "sha256": "64aac9ee599c6f1b4f9c65b7390adab89e9e6d74df64ff55e70a977ceb14e4d9",
+        "set": {
+          "study_uid": "2.25.28485855066413053720353214045830942669",
+          "body_part": "chest",
+          "description": "Chest angiography during the venous thrombosis admission",
+          "accession_number": "AV44DBAC94"
+        }
+      },
+      "base-2": {
+        "sha256": "3f0c02cf05a7f9f57ffef5df416ec3508fdc2cf96c9dfe957695a6886de5238d",
+        "set": {
+          "study_uid": "2.25.270876171497710752663188914521769645386",
+          "body_part": "sinuses",
+          "description": "Facial CT for recurrent nasal bridge pain",
+          "accession_number": "AVB5EA71B8"
+        }
+      },
+      "base-3": {
+        "sha256": "9742db9685f0a8153c9982fc84178949843c34a88fa9d7b8e1ecb6b7eabc0576",
+        "set": {
+          "study_uid": "2.25.42132236710421148830004775208184953974",
+          "body_part": "chest",
+          "description": "Change in lower lung opacities during breathlessness",
+          "accession_number": "AV75312EB2"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "7c40927e15f9407e58af8238d1ed79449759cb0c1367204003e9fdce79cdb965",
+        "set": {
+          "series_uid": "2.25.56687884292079307245736255110278343833",
+          "description": "Compression cine and Doppler",
+          "num_instances": 24
+        }
+      },
+      "base-1": {
+        "sha256": "6a039d7c973f59cb03b47c3eda847f75872c4da0963ebc951637c33ef272b791",
+        "set": {
+          "series_uid": "2.25.46803902143814409413986151252344653986",
+          "description": "Pulmonary arterial phase",
+          "num_instances": 211
+        }
+      },
+      "base-2": {
+        "sha256": "dc5ea8e1e6dd84ac23ee27d466b7494092894fa6433ee936cc12ba1d59e0823c",
+        "set": {
+          "series_uid": "2.25.60158952745868756542853306176747454657",
+          "description": "Coronal and axial bone windows",
+          "num_instances": 80
+        }
+      },
+      "base-3": {
+        "sha256": "d00c332cd19ed5fa4b2b64c5dc396b7967c3b48b15fffb02dc44c8f44f97a8c2",
+        "set": {
+          "series_uid": "2.25.179685852452315566433597828858305256719",
+          "description": "Inspiratory thin sections",
+          "num_instances": 218
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "066185283522fab1081975434c05e8897fec01c54a8dd92fa9d460f94823f3ff",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "X",
+          "variant": "NM_003334.4:c.122T>C (p.Met41Thr)",
+          "position": 47199052,
+          "ref_allele": "T",
+          "alt_allele": "C",
+          "actionability": "Acquired blood clone concordant with the inflammatory and marrow findings.",
+          "clinvar_review_status": "criteria provided, conflicting classifications",
+          "zygosity": "hemizygous, somatic mosaic"
+        },
+        "earlier": {
+          "f37fea6f96c9d7295ce607ab300e722e543333382d289f7fd3a87849a319bf6f": [
+            "zygosity"
+          ]
+        }
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recurrent fever, shoulder stiffness and tender papules",
+      "observed_at": "2023-07-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Disproportionate cytopenias despite a brisk steroid response",
+      "observed_at": "2023-08-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Sampling of a new tender truncal nodule",
+      "observed_at": "2023-10-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Neutrophilic skin inflammation and possible systemic association",
+      "observed_at": "2023-10-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Aspirate and core for persistent macrocytic cytopenias",
+      "observed_at": "2024-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Interpretation of dysplasia and vacuoles on the index marrow",
+      "observed_at": "2024-01-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-6": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recurrent painful pinnae with new nasal tenderness",
+      "observed_at": "2024-04-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-7": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Evaluation of bilateral hearing difficulty",
+      "observed_at": "2024-04-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-8": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Pain and swelling behind the left knee",
+      "observed_at": "2024-08-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-9": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Red eyes with photophobia during a systemic flare",
+      "observed_at": "2025-02-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Progressive breathlessness and bilateral ground-glass change",
+      "observed_at": "2025-06-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Bronchoscopy to evaluate the inflammatory lung pattern",
+      "observed_at": "2025-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Integrated reassessment of late-onset inflammation and marrow findings",
+      "observed_at": "2026-05-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-13": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Disclosure of an acquired UBA1 change and discussion of the prior diagnostic labels",
+      "observed_at": "2026-06-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Prednisone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Severe systemic inflammatory syndrome with chondritis and proximal stiffness, tapered to a maintenance dose",
+      "observed_at": "2023-07-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Methotrexate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Unsuccessful steroid-sparing trial for relapsing cartilage inflammation, stopped after further cytopenia",
+      "observed_at": "2024-04-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Doxycycline",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Short dermatology trial for recurrent inflammatory papules, stopped for lack of sustained effect",
+      "observed_at": "2023-10-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Rivaroxaban",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Extended prevention after proximal left leg thrombosis in persistent systemic inflammation",
+      "observed_at": "2024-09-08 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Folic acid",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Folate support during methotrexate exposure",
+      "observed_at": "2024-04-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-8640-2023-10-01": {
+      "observation_name": "Medication indication · Prednisone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Recurrent fever and chondritis during taper below this maintenance dose",
+      "observed_at": "2023-10-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-60212-2024-04-15": {
+      "observation_name": "Medication indication · Atovaquone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Pneumocystis prophylaxis during prolonged immunosuppression with cytopenias",
+      "observed_at": "2024-04-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-1114195-2024-08-18": {
+      "observation_name": "Medication indication · Rivaroxaban",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Initial 21-day phase for acute left popliteal thrombosis",
+      "observed_at": "2024-08-18 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-34372-2025-02-10": {
+      "observation_name": "Medication indication · Prednisolone acetate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Bilateral ocular inflammation with anterior chamber cells",
+      "observed_at": "2025-02-10 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No known immediate drug hypersensitivity. Methotrexate stopped for marrow intolerance and persistent inflammation.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "No known inherited periodic fever syndrome or marrow failure in the family. His adult daughter is well and has asked about the meaning of the blood result.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Retired bus dispatcher. Stopped smoking fifteen years ago. Drinks rarely. His daughter helps arrange rides on transfusion days. Uses bilateral hearing aids.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 70. Walks independently indoors but stops for breath on stairs. Transfusion improves his ability to shop for about two weeks.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "value_text": "ECOG 2",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "UBA1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_003334.4:c.122T>C (p.Met41Thr) · pathogenic. Acquired blood clone concordant with the inflammatory and marrow findings. ClinVar 965290.",
+      "observed_at": "2026-06-01 10:20:00",
+      "category": "genomics"
+    },
+    "reason-2024-07-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "New leukopenia during the methotrexate trial",
+      "observed_at": "2024-07-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-08-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of the completed lavage workup",
+      "observed_at": "2025-08-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-10-08": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First red cell support for exertional fatigue",
+      "observed_at": "2026-10-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-02": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recurrent symptomatic anemia after temporary improvement",
+      "observed_at": "2026-12-02 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Reconciling transfusion needs and the provisional marrow label",
+      "observed_at": "2026-12-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2024-04-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Facial CT for recurrent nasal bridge pain",
+      "observed_at": "2024-04-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Interval thin-section CT in UBA1-associated inflammation",
+      "observed_at": "2026-11-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Repeat testing after partial clearing of the basal changes and recurrent anemia",
+      "observed_at": "2026-11-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "followup-FVC": {
+      "observation_name": "FVC",
+      "concept_code": "19872-1",
+      "vocabulary": "LOINC",
+      "value_text": "77% predicted",
+      "value_numeric": 77,
+      "observed_at": "2026-11-16 10:15:00",
+      "category": "pulmonary_function"
+    },
+    "followup-DLCO": {
+      "observation_name": "DLCO",
+      "concept_code": "98130-8",
+      "vocabulary": "LOINC",
+      "value_text": "61% predicted",
+      "value_numeric": 61,
+      "observed_at": "2026-11-16 10:15:00",
+      "category": "pulmonary_function"
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "VEXAS syndrome",
+      "era_start": "2026-06-01",
+      "occurrence_count": 1
+    },
+    "history-2": {
+      "concept_name": "Sweet syndrome (acute febrile neutrophilic dermatosis)",
+      "era_start": "2023-10-15",
+      "occurrence_count": 1
+    },
+    "history-3": {
+      "concept_name": "Provisional myelodysplastic syndrome label, withdrawn after review",
+      "era_start": "2024-01-20",
+      "era_end": "2026-06-01",
+      "occurrence_count": 1
+    },
+    "history-6": {
+      "concept_name": "Bilateral episcleritis",
+      "era_start": "2025-02-10",
+      "era_end": "2025-03-12",
+      "occurrence_count": 1
+    },
+    "history-7": {
+      "concept_name": "Anterior uveitis",
+      "era_start": "2025-02-10",
+      "era_end": "2025-03-12",
+      "occurrence_count": 1
+    },
+    "history-8": {
+      "concept_name": "Progressive interstitial lung disease",
+      "era_start": "2025-06-10",
+      "occurrence_count": 1
+    },
+    "history-9": {
+      "concept_name": "Sensorineural hearing loss bilateral",
+      "era_start": "2024-04-20",
+      "occurrence_count": 1
+    },
+    "D69.6": {
+      "concept_name": "Thrombocytopenia accompanying acquired marrow inflammation",
+      "era_start": "2023-07-01",
+      "occurrence_count": 1
+    },
+    "D72.819": {
+      "concept_name": "Recurrent leukopenia predating steroid-sparing medication",
+      "era_start": "2023-07-01",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "83414005": {
+      "concept_name": "Macrocytic anemia with vacuolated marrow precursors",
+      "concept_code": "83414005",
+      "vocabulary": "SNOMED",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2023-07-01"
+    },
+    "D69.6": {
+      "concept_name": "Thrombocytopenia accompanying acquired marrow inflammation",
+      "concept_code": "D69.6",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2023-07-01"
+    },
+    "D72.819": {
+      "concept_name": "Recurrent leukopenia predating steroid-sparing medication",
+      "concept_code": "D72.819",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2023-07-01"
+    }
+  },
+  "drug_eras": {
+    "prior-2": {
+      "drug_name": "Doxycycline",
+      "era_start": "2023-10-20",
+      "era_end": "2023-11-17",
+      "gap_days": 0
+    },
+    "prior-4": {
+      "drug_name": "Folic acid",
+      "era_start": "2024-04-15",
+      "era_end": "2024-07-08",
+      "gap_days": 0
+    },
+    "8640-2023-10-01": {
+      "drug_name": "Prednisone",
+      "era_start": "2023-10-01",
+      "gap_days": 0
+    },
+    "60212-2024-04-15": {
+      "drug_name": "Atovaquone",
+      "era_start": "2024-04-15",
+      "gap_days": 0
+    },
+    "1114195-2024-08-18": {
+      "drug_name": "Rivaroxaban",
+      "era_start": "2024-08-18",
+      "era_end": "2024-09-07",
+      "gap_days": 0
+    },
+    "34372-2025-02-10": {
+      "drug_name": "Prednisolone acetate",
+      "era_start": "2025-02-10",
+      "era_end": "2025-03-12",
+      "gap_days": 0
+    }
+  },
+  "medications": {
+    "8640-2023-10-01": {
+      "drug_name": "Prednisone",
+      "concept_code": "8640",
+      "vocabulary": "RxNorm",
+      "dose_value": 20,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "each morning",
+      "start_date": "2023-10-01",
+      "status": "active",
+      "prescriber": "Sieva Ardel, MD"
+    },
+    "60212-2024-04-15": {
+      "drug_name": "Atovaquone",
+      "concept_code": "60212",
+      "vocabulary": "RxNorm",
+      "dose_value": 1500,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily with food",
+      "start_date": "2024-04-15",
+      "status": "active",
+      "prescriber": "Sieva Ardel, MD"
+    },
+    "1114195-2024-08-18": {
+      "drug_name": "Rivaroxaban",
+      "concept_code": "1114195",
+      "vocabulary": "RxNorm",
+      "dose_value": 15,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily with food",
+      "start_date": "2024-08-18",
+      "end_date": "2024-09-07",
+      "status": "completed",
+      "prescriber": "Annika Dorven, MD"
+    },
+    "34372-2025-02-10": {
+      "drug_name": "Prednisolone acetate",
+      "concept_code": "34372",
+      "vocabulary": "RxNorm",
+      "dose_value": 1,
+      "dose_unit": "drop",
+      "route": "ophthalmic",
+      "frequency": "each eye four times daily, then taper",
+      "start_date": "2025-02-10",
+      "end_date": "2025-03-12",
+      "status": "completed",
+      "prescriber": "Marna Olven, MD"
+    }
+  },
+  "procedures": {
+    "2025-06-15-94010": {
+      "procedure_name": "Office spirometry",
+      "concept_code": "94010",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-06-15",
+      "performer": "Aslen Vorne, MD",
+      "body_site": "Lungs",
+      "notes": "FVC 72% predicted."
+    },
+    "2025-06-15-94729": {
+      "procedure_name": "Measurement of pulmonary diffusion capacity",
+      "concept_code": "94729",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-06-15",
+      "performer": "Aslen Vorne, MD",
+      "body_site": "Lungs",
+      "notes": "DLCO 58% predicted."
+    },
+    "2026-06-01-81479": {
+      "procedure_name": "Unlisted molecular pathology service for single-gene testing",
+      "concept_code": "81479",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-06-01",
+      "performer": "Ilyan Marreth, MD",
+      "body_site": "Peripheral blood",
+      "notes": "UBA1 c.122T>C identified at 62% allele fraction."
+    },
+    "2026-10-08-36430": {
+      "procedure_name": "Red blood cell transfusion",
+      "concept_code": "36430",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-08",
+      "performer": "Annika Dorven, MD",
+      "body_site": "Venous access",
+      "notes": "One red cell unit for symptomatic anemia at 7.6 g/dL."
+    },
+    "2026-12-02-36430": {
+      "procedure_name": "Red blood cell transfusion",
+      "concept_code": "36430",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-02",
+      "performer": "Annika Dorven, MD",
+      "body_site": "Venous access",
+      "notes": "One unit for exertional symptoms and hemoglobin 7.4 g/dL."
+    },
+    "2026-11-16-94010": {
+      "procedure_name": "Office spirometry",
+      "concept_code": "94010",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-16",
+      "performer": "Aslen Vorne, MD",
+      "body_site": "Lungs",
+      "notes": "FVC 77% predicted."
+    },
+    "2026-11-16-94729": {
+      "procedure_name": "Measurement of pulmonary diffusion capacity",
+      "concept_code": "94729",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-16",
+      "performer": "Aslen Vorne, MD",
+      "body_site": "Lungs",
+      "notes": "DLCO 61% predicted."
+    }
+  },
+  "measurements": {
+    "sbp-2023-07-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 128.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2023-07-01 09:15:00"
+    },
+    "sbp-2024-01-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 135.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "sbp-2024-07-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 130.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "sbp-2024-08-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 129.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "sbp-2025-06-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "sbp-2026-05-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 136.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "sbp-2026-06-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 130.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "sbp-2026-10-08": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "sbp-2026-10-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 128.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "sbp-2026-12-02": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "sbp-2026-12-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 127.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "dbp-2023-07-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2023-07-01 09:15:00"
+    },
+    "dbp-2024-01-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "dbp-2024-07-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "dbp-2024-08-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "dbp-2025-06-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "dbp-2026-05-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 81.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "dbp-2026-06-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "dbp-2026-10-08": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "dbp-2026-10-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "dbp-2026-12-02": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 66.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "dbp-2026-12-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "pulse-2023-07-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2023-07-01 09:15:00"
+    },
+    "pulse-2024-01-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "pulse-2024-07-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "pulse-2024-08-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "pulse-2025-06-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 92.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "pulse-2026-05-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 89.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "pulse-2026-06-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "pulse-2026-10-08": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 105.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "pulse-2026-10-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "pulse-2026-12-02": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "pulse-2026-12-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "o2-2023-07-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-07-01 09:15:00"
+    },
+    "o2-2024-01-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "o2-2024-07-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "o2-2024-08-20": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "o2-2025-06-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "o2-2026-05-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "o2-2026-06-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "o2-2026-10-08": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "o2-2026-10-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "o2-2026-12-02": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "o2-2026-12-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "hb-2024-07-01": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.0,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "hb-2024-08-20": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "hb-2025-06-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.0,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "hb-2026-05-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "hb-2026-06-01": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.6,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "hb-2026-10-08": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.6,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "hb-2026-10-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.6,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "hb-2026-12-02": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.4,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "hb-2026-12-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.3,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "wbc-2024-07-01": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "wbc-2024-08-20": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "wbc-2025-06-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "wbc-2026-05-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "wbc-2026-06-01": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "wbc-2026-10-08": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "wbc-2026-10-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "wbc-2026-12-02": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "wbc-2026-12-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "mcv-2023-07-01": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 105,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2023-10-10 09:15:00"
+    },
+    "mcv-2024-01-15": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 107,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "mcv-2024-07-01": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "mcv-2024-08-20": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 107.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "mcv-2025-06-15": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "mcv-2026-05-15": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 111.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "mcv-2026-06-01": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 111.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "mcv-2026-10-08": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 112.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "mcv-2026-10-10": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "mcv-2026-12-02": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 113.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "mcv-2026-12-10": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "plt-2024-07-01": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "plt-2024-08-20": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "plt-2025-06-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 104.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "plt-2026-05-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "plt-2026-06-01": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "plt-2026-10-08": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "plt-2026-10-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "plt-2026-12-02": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "plt-2026-12-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "crpdl-2024-01-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "crpdl-2024-07-01": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.2,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "crpdl-2024-08-20": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "crpdl-2025-06-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "crpdl-2026-05-15": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "crpdl-2026-06-01": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.4,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "crpdl-2026-10-08": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "crpdl-2026-10-10": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "crpdl-2026-12-02": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "crpdl-2026-12-10": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0,
+      "reference_range_high": 0.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "esr-2024-01-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "esr-2024-07-01": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "esr-2024-08-20": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-20 09:15:00"
+    },
+    "esr-2025-06-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "esr-2026-05-15": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-15 09:15:00"
+    },
+    "esr-2026-06-01": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "esr-2026-10-08": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "esr-2026-10-10": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-10 09:15:00"
+    },
+    "esr-2026-12-02": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-02 09:15:00"
+    },
+    "esr-2026-12-10": {
+      "measurement_name": "Erythrocyte sedimentation rate",
+      "concept_code": "30341-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 89.0,
+      "unit": "mm/h",
+      "reference_range_low": 0,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "temp-2023-07-01": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 38.6,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2023-07-01 09:15:00"
+    },
+    "temp-2024-01-15": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.6,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "temp-2025-06-15": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.8,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "temp-2026-06-01": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.9,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "temp-2026-12-10": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.4,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "cr-2023-07-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2023-07-01 09:15:00"
+    },
+    "cr-2024-01-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "cr-2025-06-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "cr-2026-06-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-01 09:15:00"
+    },
+    "cr-2026-12-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "copper-2024-01-15": {
+      "measurement_name": "Serum copper",
+      "concept_code": "5631-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 108,
+      "unit": "ug/dL",
+      "reference_range_low": 73,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "tsh-2024-01-15": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4,
+      "abnormal_flag": "N",
+      "measured_at": "2024-01-15 09:15:00"
+    },
+    "wbc-2024-04-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "hb-2024-04-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "plt-2024-04-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 166,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "anc-2024-04-15": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "alt-2024-04-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 19,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "cr-2024-04-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-15 09:15:00"
+    },
+    "wbc-2024-04-29": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-29 09:15:00"
+    },
+    "hb-2024-04-29": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-04-29 09:15:00"
+    },
+    "plt-2024-04-29": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 164,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-29 09:15:00"
+    },
+    "mcv-2024-04-29": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 106,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-04-29 09:15:00"
+    },
+    "anc-2024-04-29": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-29 09:15:00"
+    },
+    "alt-2024-04-29": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 22,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-29 09:15:00"
+    },
+    "cr-2024-04-29": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-04-29 09:15:00"
+    },
+    "wbc-2024-05-13": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-13 09:15:00"
+    },
+    "hb-2024-05-13": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-05-13 09:15:00"
+    },
+    "plt-2024-05-13": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 161,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-13 09:15:00"
+    },
+    "mcv-2024-05-13": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 106,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-05-13 09:15:00"
+    },
+    "anc-2024-05-13": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-13 09:15:00"
+    },
+    "alt-2024-05-13": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 23,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-13 09:15:00"
+    },
+    "cr-2024-05-13": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-13 09:15:00"
+    },
+    "wbc-2024-05-27": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-27 09:15:00"
+    },
+    "hb-2024-05-27": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-05-27 09:15:00"
+    },
+    "plt-2024-05-27": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 160,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-27 09:15:00"
+    },
+    "mcv-2024-05-27": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 105,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-05-27 09:15:00"
+    },
+    "anc-2024-05-27": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-27 09:15:00"
+    },
+    "alt-2024-05-27": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 23,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-27 09:15:00"
+    },
+    "cr-2024-05-27": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-27 09:15:00"
+    },
+    "wbc-2024-06-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-10 09:15:00"
+    },
+    "hb-2024-06-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-06-10 09:15:00"
+    },
+    "plt-2024-06-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 160,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-10 09:15:00"
+    },
+    "mcv-2024-06-10": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 106,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-06-10 09:15:00"
+    },
+    "anc-2024-06-10": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-10 09:15:00"
+    },
+    "alt-2024-06-10": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 26,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-10 09:15:00"
+    },
+    "cr-2024-06-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-10 09:15:00"
+    },
+    "wbc-2024-06-24": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-24 09:15:00"
+    },
+    "hb-2024-06-24": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-06-24 09:15:00"
+    },
+    "plt-2024-06-24": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 157,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-24 09:15:00"
+    },
+    "mcv-2024-06-24": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 106,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-06-24 09:15:00"
+    },
+    "anc-2024-06-24": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-24 09:15:00"
+    },
+    "alt-2024-06-24": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 28,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-24 09:15:00"
+    },
+    "cr-2024-06-24": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-06-24 09:15:00"
+    },
+    "anc-2024-07-01": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "alt-2024-07-01": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 29,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "cr-2024-07-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-01 09:15:00"
+    },
+    "wbc-2024-07-05": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-05 09:15:00"
+    },
+    "hb-2024-07-05": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-05 09:15:00"
+    },
+    "plt-2024-07-05": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 94,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-05 09:15:00"
+    },
+    "mcv-2024-07-05": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 108,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-07-05 09:15:00"
+    },
+    "anc-2024-07-05": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-05 09:15:00"
+    },
+    "alt-2024-07-05": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 25,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-05 09:15:00"
+    },
+    "cr-2024-07-05": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-05 09:15:00"
+    },
+    "wbc-2024-07-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "hb-2024-07-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "plt-2024-07-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 104,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "mcv-2024-07-15": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 107,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "anc-2024-07-15": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "alt-2024-07-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 22,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "cr-2024-07-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-07-15 09:15:00"
+    },
+    "wbc-2024-08-18": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2024-08-18 09:15:00"
+    },
+    "hb-2024-08-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-08-18 09:15:00"
+    },
+    "plt-2024-08-18": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 110,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2024-08-18 09:15:00"
+    },
+    "mcv-2024-08-18": {
+      "measurement_name": "MCV",
+      "concept_code": "787-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 107,
+      "unit": "fL",
+      "reference_range_low": 80,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2024-08-18 09:15:00"
+    },
+    "anc-2024-08-18": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-18 09:15:00"
+    },
+    "alt-2024-08-18": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 24,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 56,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-18 09:15:00"
+    },
+    "cr-2024-08-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2024-08-18 09:15:00"
+    }
+  },
+  "visits": {
+    "2024-07-01": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2024-07-01 07:30:00",
+      "discharge_date": "2024-07-01 18:30:00",
+      "attending_provider": "Annika Dorven, MD",
+      "department": "Hematology"
+    },
+    "2025-08-05": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-08-05 07:30:00",
+      "discharge_date": "2025-08-05 18:30:00",
+      "attending_provider": "Aslen Vorne, MD",
+      "department": "Pulmonology"
+    },
+    "2026-10-08": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-10-08 07:30:00",
+      "discharge_date": "2026-10-08 18:30:00",
+      "attending_provider": "Annika Dorven, MD",
+      "department": "Hematology day unit"
+    },
+    "2026-12-02": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-02 07:30:00",
+      "discharge_date": "2026-12-02 18:30:00",
+      "attending_provider": "Annika Dorven, MD",
+      "department": "Hematology day unit"
+    },
+    "2026-12-10": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-10 07:30:00",
+      "discharge_date": "2026-12-10 18:30:00",
+      "attending_provider": "Annika Dorven, MD",
+      "department": "Combined inflammatory clinic"
+    },
+    "2024-04-18": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2024-04-18 07:30:00",
+      "discharge_date": "2024-04-18 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-11-12": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-12 07:30:00",
+      "discharge_date": "2026-11-12 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-11-16": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-16 07:30:00",
+      "discharge_date": "2026-11-16 18:30:00",
+      "attending_provider": "Aslen Vorne, MD",
+      "department": "Pulmonary function"
+    }
+  },
+  "clinical_notes": {
+    "2024-07-01-medication_review": {
+      "visit_key": "2024-07-01",
+      "note_type": "medication_review",
+      "title": "New leukopenia during the methotrexate trial",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2024-07-01 14:10:00",
+      "content": "Medication reconciliation\nWBC has fallen from 4.5 last week to 2.9 with neutrophils 1.3, hemoglobin 9.0 and platelets 86 despite folate. He has not taken the scheduled dose today. The ear pain recurs each time prednisone is reduced. He reports no mouth ulcers or signs of infection today. Review of the earlier counts confirms that macrocytosis preceded the new medication.\n\nClinical assessment\nStop weekly methotrexate now and finish the short remaining folate supply. Continue prednisone 20 mg with infection prophylaxis. He understands the need for urgent review if febrile. Recheck counts this week off therapy and pursue a shared explanation for the marrow and skin changes."
+    },
+    "2024-08-22-discharge_summary": {
+      "visit_key": "base-8",
+      "note_type": "discharge_summary",
+      "title": "Home after treatment of left popliteal thrombosis",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2024-08-22 14:10:00",
+      "content": "Hospital course\nLeft calf pain and swelling have eased since anticoagulation began August 18. No bleeding during the admission. The chest CT was negative for embolus and the minor basal opacities have been flagged for interval assessment. He is comfortable at rest and on short walks around the ward.\n\nDischarge plan\nHe and his daughter demonstrated the switch from twice-daily rivaroxaban through September 7 to the 20 mg evening tablet September 8. Continue platelet surveillance. Contact the service for bleeding, new shortness of breath or increasing leg pain."
+    },
+    "2025-02-10-consult_note": {
+      "visit_key": "base-9",
+      "note_type": "consult_note",
+      "title": "Photophobia during a flare of cartilage inflammation",
+      "author": "Marna Olven, MD",
+      "authored_at": "2025-02-10 14:10:00",
+      "content": "Clinical findings\nBoth eyes are injected with tender superficial vessels and low-grade anterior chamber cells. The corneas are clear and no posterior inflammation is seen. The ear cartilage is again painful. He remains on prednisone for systemic symptoms and anticoagulation for the prior leg clot.\n\nOpinion and recommendations\nConcurrent episcleritis and anterior uveitis. Start prednisolone acetate one drop in each eye four times daily with taper guided by slit lamp findings. Arrange repeat pressure check and ask him to return promptly for any loss of acuity."
+    },
+    "2025-08-05-progress_note": {
+      "visit_key": "2025-08-05",
+      "note_type": "progress_note",
+      "title": "Review of the completed lavage workup",
+      "author": "Aslen Vorne, MD",
+      "authored_at": "2025-08-05 14:10:00",
+      "content": "Interval history and examination\nFinal respiratory cultures have not yielded an infectious explanation and cytology is negative for malignancy. He remains breathless climbing the stairs. The current radiographic pattern arose after methotrexate had already been stopped. He missed the June 14 and 15 anticoagulant doses as planned, resuming on June 16 without hemoptysis. The eye inflammation settled in March after the topical taper.\n\nAssessment and plan\nReview serial diffusion capacity with the inflammatory disease service. No isolated pulmonary diagnosis accounts for the accompanying marrow changes and chondritis. Request a combined hematology opinion and bring the original skin and marrow slides."
+    },
+    "2026-10-08-procedure_note": {
+      "visit_key": "2026-10-08",
+      "note_type": "procedure_note",
+      "title": "First red cell support for exertional fatigue",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2026-10-08 14:10:00",
+      "content": "Indication and technique\nHe has difficulty completing a grocery trip and must sit on the way back to the car. Hemoglobin 7.6 g/dL with MCV 112, WBC 3.1 and platelets 91. No reported melena, hematuria or increase in bruising on anticoagulation. Current inflammation and marrow reserve were reviewed with him.\n\nFindings and disposition\nAfter consent, one red cell unit was given with close observation. No new breathlessness or rash. Repeat blood count in two days and record whether symptom relief persists alongside the degree of macrocytosis."
+    },
+    "2026-12-02-procedure_note": {
+      "visit_key": "2026-12-02",
+      "note_type": "procedure_note",
+      "title": "Recurrent symptomatic anemia after temporary improvement",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2026-12-02 14:10:00",
+      "content": "Indication and technique\nOctober transfusion increased hemoglobin from 7.6 to 8.6 g/dL. He felt better for about two weeks. Fatigue has returned and the current value is 7.4 with MCV 113 and platelets 84. He has had no overt blood loss. Both pinnae are mildly tender today.\n\nFindings and disposition\nOne red cell unit administered without an acute reaction. Follow up next week. The brief functional benefit and persistent thrombocytopenia warrant another look at the marrow before escalating systemic treatment."
+    },
+    "2026-12-10-mdt_note": {
+      "visit_key": "2026-12-10",
+      "note_type": "mdt_note",
+      "title": "Reconciling transfusion needs and the provisional marrow label",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2026-12-10 14:10:00",
+      "content": "Conference review\nHemoglobin is 8.3 after the December transfusion with platelets 85. He remains on prednisone 20 mg and rivaroxaban. Resting oxygen saturation is 94%. He reports no new bleeding and no rest dyspnea. He has not received a hypomethylating drug or a JAK inhibitor. He is concerned about losing independence if a treatment requires frequent admissions.\n\nRecommendations and ownership\nBring both transfusion records and the index aspirate to conference. Propose repeat marrow assessment to look for a superimposed clonal process. Include pulmonary function and thrombosis history when discussing the next attempt to reduce steroid exposure."
+    },
+    "2024-08-18-radiology_report": {
+      "visit_key": "base-8",
+      "note_type": "radiology_report",
+      "title": "Duplex of the swollen left leg",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2024-08-18 09:40:00",
+      "content": "Findings\nThe left popliteal vein is distended by intraluminal material and fails to compress. Preserved flow through the femoral and visible calf veins. No large fluid collection in the popliteal fossa.\n\nImpression\nAcute left popliteal deep venous thrombosis. Hematology was notified during the admission."
+    },
+    "2024-08-18-radiology_report-2": {
+      "visit_key": "base-8",
+      "note_type": "radiology_report",
+      "title": "Chest angiography during the venous thrombosis admission",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2024-08-18 14:10:00",
+      "content": "Findings\nNo contrast filling defect through the segmental pulmonary arteries. Subtle patchy ground-glass attenuation in both dependent lower lobes. No pleural effusion, mediastinal adenopathy or right ventricular enlargement.\n\nImpression\nNo pulmonary embolus. Minor bilateral basal airspace changes warrant correlation with respiratory symptoms."
+    },
+    "2024-04-18-radiology_report": {
+      "visit_key": "2024-04-18",
+      "note_type": "radiology_report",
+      "title": "Facial CT for recurrent nasal bridge pain",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2024-04-18 14:10:00",
+      "content": "Findings\nThere is flattening of the nasal bridge with thinning of the anterior septal support. Mild mucosal thickening in the maxillary sinuses. No destructive bony mass, septal collection or orbital extension.\n\nImpression\nEarly saddle configuration in the setting of clinical chondritis. No acute destructive sinus process."
+    },
+    "2025-06-10-radiology_report": {
+      "visit_key": "base-10",
+      "note_type": "radiology_report",
+      "title": "Change in lower lung opacities during breathlessness",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-06-10 14:10:00",
+      "content": "Findings\nBilateral lower lung ground-glass opacities have increased compared with the prior angiogram and persist on prone sections. Small pleural effusions are new. No focal airway obstruction, honeycombing or enlarged nodes.\n\nImpression\nProgressive inflammatory or infectious parenchymal process. Consider bronchoscopy in the context of ongoing immunosuppression."
+    },
+    "2026-11-12-radiology_report": {
+      "visit_key": "2026-11-12",
+      "note_type": "radiology_report",
+      "title": "Interval thin-section CT in UBA1-associated inflammation",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-11-12 14:10:00",
+      "content": "Findings\nPatchy lower lobe opacity persists but several peripheral areas have cleared since June of last year. Effusions are no longer visible. There is mild residual reticulation without honeycombing or new consolidation.\n\nImpression\nSome improvement in inflammatory lung findings. The extent of the remaining changes appears insufficient to explain all of the recent decline in exertional tolerance."
+    },
+    "2026-11-16-consult_note": {
+      "visit_key": "2026-11-16",
+      "note_type": "consult_note",
+      "title": "Functional comparison after the interval chest CT",
+      "author": "Aslen Vorne, MD",
+      "authored_at": "2026-11-16 14:35:00",
+      "content": "Symptoms and physiology\nHe had a brief improvement in walking after the October transfusion. He now stops halfway up his front steps. No new cough or pleuritic pain. Forced vital capacity is 77% predicted compared with 72% last June. Diffusion capacity is 61% predicted compared with 58%. Neither report includes adjustment for hemoglobin.\n\nInterpretation\nThere is less opacity at the lung bases and the small effusions have cleared. The modest changes on testing are difficult to interpret with variable anemia. I have requested a blood count at the next physiology visit and sent both reports to hematology."
+    }
+  },
+  "imaging_series": {
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.184194867944239846719390903783528563480",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Lung reformats",
+      "num_instances": 89
+    },
+    "base-3-2": {
+      "study_key": "base-3",
+      "series_uid": "2.25.39036876563785906996409597051661920297",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Prone lower lobe series",
+      "num_instances": 62
+    },
+    "2026-11-12-CT-1": {
+      "study_key": "2026-11-12-CT",
+      "series_uid": "2.25.11563190723627075879773173051895051990",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Inspiratory lung",
+      "num_instances": 204
+    },
+    "2026-11-12-CT-2": {
+      "study_key": "2026-11-12-CT",
+      "series_uid": "2.25.20611336748097868254823203417984456770",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Soft tissue reconstructions",
+      "num_instances": 78
+    }
+  },
+  "imaging_studies": {
+    "2026-11-12-CT": {
+      "study_uid": "2.25.151759926164979903392617643506979363698",
+      "study_date": "2026-11-12",
+      "modality": "CT",
+      "body_part": "chest",
+      "description": "Interval thin-section CT in UBA1-associated inflammation",
+      "accession_number": "AVFD8FD349",
+      "num_series": 2,
+      "num_instances": 282
+    }
+  }
+}

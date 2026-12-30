@@ -45,6 +45,16 @@ class Settings(BaseSettings):
     claude_max_tokens: int = 4096
     claude_timeout: int = 60
 
+    # Google Gemini. Its free tier may use what it receives to improve Google's
+    # products, so a key is accepted only where every record is synthetic.
+    gemini_api_key: SecretStr = SecretStr("")
+    gemini_model: str = "gemini-4-hydrogen"
+    gemini_timeout: int = 60
+    gemini_max_output_tokens: int = 8192
+    gemini_daily_requests: int = 500
+    gemini_daily_tokens: int = 2_000_000
+    synthetic_data_only: bool = False
+
     # PHI sanitization (data governance)
     phi_detection_enabled: bool = True
     phi_block_on_detection: bool = True
@@ -83,7 +93,7 @@ class Settings(BaseSettings):
     institutional_staleness_days: int = 180
     institutional_max_suggestions: int = 3
 
-    @field_validator("ollama_model", "claude_model")
+    @field_validator("ollama_model", "claude_model", "gemini_model")
     @classmethod
     def require_explicit_version(cls, value: str) -> str:
         value = value.strip()
@@ -105,9 +115,21 @@ class Settings(BaseSettings):
             raise ValueError("Ollama fingerprints require an explicit host and model.")
         if self.claude_api_key and not self.claude_model:
             raise ValueError("CLAUDE_MODEL is required for a configured provider.")
+        if self.gemini_api_key.get_secret_value():
+            if not self.synthetic_data_only:
+                raise ValueError("GEMINI_API_KEY requires SYNTHETIC_DATA_ONLY=true.")
+            if not self.gemini_model:
+                raise ValueError("GEMINI_MODEL is required for a configured provider.")
         return self
 
     model_config = SettingsConfigDict(env_file=".env")
 
 
 settings = Settings()
+
+
+def active_model() -> str:
+    """The model that answers, for attribution next to its output."""
+    if settings.gemini_api_key.get_secret_value():
+        return settings.gemini_model
+    return settings.ollama_model

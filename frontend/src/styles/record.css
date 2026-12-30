@@ -1,0 +1,48 @@
+/* The record spectrum: one lane per record type, one column per period. */
+.spectrum { display: block; width: 100%; }
+.spectrum rect { fill: var(--lane); }
+.lane-condition { --lane: var(--domain-condition); } .lane-medication { --lane: var(--domain-medication); }
+.lane-procedure { --lane: var(--domain-procedure); } .lane-measurement { --lane: var(--domain-measurement); }
+.lane-observation { --lane: var(--domain-observation); } .lane-visit { --lane: var(--domain-visit); }
+.lane-note { --lane: var(--domain-note); } .lane-imaging { --lane: var(--domain-imaging); }
+.lane-genomic { --lane: var(--domain-genomic); }
+.lane-key { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text-muted); }
+.lane-key::before { content: ''; width: 9px; height: 9px; border-radius: 2px; background: var(--lane); }
+
+.definition { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 18px; margin: 0; font-size: var(--text-sm); }
+.definition dt { color: var(--text-muted); } .definition dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+
+.split { display: grid; gap: 20px 24px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1160px) { .split { grid-template-columns: minmax(0, 1fr) 372px; } }
+.halves { display: grid; gap: 20px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+.spectrum-strip { height: 36px; min-width: 150px; }
+.spectrum .spectrum-track { fill: var(--surface-overlay); opacity: 0.6; }
+.spectrum .spectrum-cursor { fill: var(--text-primary); opacity: 0.14; }
+.spectrum-block { min-width: 0; }
+.spectrum-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spectrum-grid { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 0 16px; }
+.spectrum-lanes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.spectrum-lanes li { display: flex; align-items: center; line-height: 1; }
+.spectrum-lanes li > * { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-xs); line-height: 1; }
+.spectrum-lanes button { cursor: pointer; }
+.spectrum-lanes button .lane-key, .spectrum-lanes .lane-key { font-size: var(--text-xs); color: var(--text-secondary); }
+.spectrum-lanes button:hover .lane-key { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.spectrum-plot { position: relative; min-width: 0; }
+.spectrum-axis { position: relative; height: 20px; margin-top: 6px; font-size: var(--text-xs); color: var(--text-muted); }
+.spectrum-axis span { position: absolute; padding-left: 5px; border-left: 1px solid var(--border-hover); line-height: 1.1; }
+.spectrum-tip { position: absolute; top: 8px; z-index: 5; margin-left: 12px; padding: 9px 12px; min-width: 150px; display: grid; gap: 3px; pointer-events: none; background: var(--surface-elevated); border: 1px solid var(--border-hover); border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--text-secondary); box-shadow: var(--shadow-lg); white-space: nowrap; }
+.spectrum-tip.is-left { transform: translateX(calc(-100% - 24px)); }
+.spectrum-tip strong, .spectrum-tip b { color: var(--text-primary); }
+.spectrum-tip > span { display: grid; grid-template-columns: 26px 1fr; align-items: center; }
+.spectrum-tip .lane-key::before { width: 12px; height: 3px; border-radius: 1px; }
+.spectrum-table { max-height: 320px; overflow: auto; }
+@media (max-width: 640px) { .spectrum-axis .is-minor { color: transparent; padding: 0; width: 0; overflow: hidden; } .spectrum-grid { grid-template-columns: 138px minmax(0, 1fr); gap: 0 10px; } .spectrum-lanes .lane-key { white-space: nowrap; letter-spacing: -0.01em; } .spectrum-lanes li > * { font-size: 12px; } }
+@media (forced-colors: active) { .spectrum rect { fill: CanvasText; } .spectrum .spectrum-track { fill: Canvas; } }
+.lane-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 0; padding: 0; }
+.roster-name { font-weight: 600; text-decoration: none; }
+.roster-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.roster-problem { min-width: 200px; max-width: 340px; }
+.roster-strip { width: 34%; min-width: 220px; }
+.roster-flags { display: inline-flex; align-items: center; gap: 4px; justify-content: flex-end; width: 100%; color: var(--warning); }

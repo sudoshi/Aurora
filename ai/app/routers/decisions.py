@@ -22,6 +22,7 @@ from sqlalchemy import text
 from app.config import settings
 from app.db import get_session
 from app.routing.claude_client import ClaudeClient
+from app.services import gemini
 from app.services.biomcp_service import BioMcpService
 
 logger = logging.getLogger(__name__)
@@ -218,22 +219,32 @@ async def draft_decision(req: DraftDecisionRequest) -> dict:
 
     message = _deidentified_context(snapshot, genes, evidence, req.clinical_question)
 
-    if not settings.claude_api_key:
-        raise HTTPException(
-            status_code=502, detail="Claude is not configured (CLAUDE_API_KEY)."
-        )
+    if not gemini.enabled() and not settings.claude_api_key:
+        raise HTTPException(status_code=502, detail="No AI provider is configured.")
     try:
-        resp = ClaudeClient(api_key=settings.claude_api_key).chat(
-            system_prompt=_SYSTEM_PROMPT, message=message
-        )
-        draft = _extract_json(resp.reply)
+        if gemini.enabled():
+            model = settings.gemini_model
+            reply = await gemini.generate(
+                [{"role": "user", "content": message}],
+                system=_SYSTEM_PROMPT,
+                json_mode=True,
+            )
+        else:
+            model = settings.claude_model
+            reply = (
+                ClaudeClient(api_key=settings.claude_api_key)
+                .chat(system_prompt=_SYSTEM_PROMPT, message=message)
+                .reply
+            )
+        draft = _extract_json(reply)
+        if not str(draft.get("recommendation") or "").strip():
+            raise ValueError("The draft has no recommendation.")
+        confidence = min(1.0, max(0.0, float(draft.get("confidence") or 0.0)))
     except HTTPException:
         raise
     except Exception as exc:  # noqa: BLE001
-        logger.exception("draft-decision generation failed")
-        raise HTTPException(
-            status_code=502, detail=f"Decision draft failed: {exc}"
-        ) from exc
+        logger.error("Decision draft failed (%s)", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="Decision draft failed.") from exc
 
     return {
         "decision_type": req.decision_type
@@ -241,10 +252,13 @@ async def draft_decision(req: DraftDecisionRequest) -> dict:
         or "treatment_recommendation",
         "recommendation": draft.get("recommendation") or "",
         "rationale": draft.get("rationale") or "",
-        "confidence": float(draft.get("confidence") or 0.0),
-        "guideline_references": draft.get("guideline_references") or [],
+        "confidence": confidence,
+        # Without retrieved evidence a named guideline is only the model's memory.
+        "guideline_references": (draft.get("guideline_references") or [])
+        if sources
+        else [],
         "sources": sources,
-        "model": settings.claude_model,
+        "model": model,
         "evidence_counts": {
             k: len(evidence.get(k, [])) for k in ("articles", "trials", "variants")
         },

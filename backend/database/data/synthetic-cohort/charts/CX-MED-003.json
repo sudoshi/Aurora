@@ -1,0 +1,2007 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "CX-MED-003",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-E1941506",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "conditions": {
+    "Z94.0": {
+      "concept_name": "Kidney transplant recipient",
+      "concept_code": "Z94.0",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-11-04"
+    },
+    "D84.821": {
+      "concept_name": "Immunodeficiency from transplant medication",
+      "concept_code": "D84.821",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-11-04"
+    },
+    "I10": {
+      "concept_name": "Hypertension",
+      "concept_code": "I10",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2016-03-09"
+    },
+    "B25.8": {
+      "concept_name": "Cytomegalovirus colitis",
+      "concept_code": "B25.8",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-11-18"
+    },
+    "E86.0": {
+      "concept_name": "Volume depletion from gastrointestinal losses",
+      "concept_code": "E86.0",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-11-18",
+      "resolution_date": "2026-11-22"
+    },
+    "N17.9": {
+      "concept_name": "Acute kidney injury in the graft",
+      "concept_code": "N17.9",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-11-18",
+      "resolution_date": "2026-12-12"
+    },
+    "D72.819": {
+      "concept_name": "Leukopenia",
+      "concept_code": "D72.819",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-11-18"
+    }
+  },
+  "condition_eras": {
+    "Z94.0": {
+      "concept_name": "Kidney transplant recipient",
+      "era_start": "2025-11-04",
+      "occurrence_count": 1
+    },
+    "D84.821": {
+      "concept_name": "Immunodeficiency from transplant medication",
+      "era_start": "2025-11-04",
+      "occurrence_count": 1
+    },
+    "I10": {
+      "concept_name": "Hypertension",
+      "era_start": "2016-03-09",
+      "occurrence_count": 1
+    },
+    "B25.8": {
+      "concept_name": "Cytomegalovirus colitis",
+      "era_start": "2026-11-18",
+      "occurrence_count": 1
+    },
+    "E86.0": {
+      "concept_name": "Volume depletion from gastrointestinal losses",
+      "era_start": "2026-11-18",
+      "era_end": "2026-11-22",
+      "occurrence_count": 1
+    },
+    "N17.9": {
+      "concept_name": "Acute kidney injury in the graft",
+      "era_start": "2026-11-18",
+      "era_end": "2026-12-12",
+      "occurrence_count": 1
+    },
+    "D72.819": {
+      "concept_name": "Leukopenia",
+      "era_start": "2026-11-18",
+      "occurrence_count": 1
+    }
+  },
+  "medications": {
+    "42316-2025-11-04": {
+      "drug_name": "Tacrolimus",
+      "concept_code": "42316",
+      "vocabulary": "RxNorm",
+      "dose_value": 2,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 12 hours",
+      "start_date": "2025-11-04",
+      "end_date": "2026-11-18",
+      "status": "completed",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "42316-2026-11-19": {
+      "drug_name": "Tacrolimus",
+      "concept_code": "42316",
+      "vocabulary": "RxNorm",
+      "dose_value": 1,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 12 hours",
+      "start_date": "2026-11-19",
+      "status": "active",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "68149-2025-11-04": {
+      "drug_name": "Mycophenolate mofetil",
+      "concept_code": "68149",
+      "vocabulary": "RxNorm",
+      "dose_value": 750,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "start_date": "2025-11-04",
+      "end_date": "2026-11-17",
+      "status": "completed",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "8640-2026-02-01": {
+      "drug_name": "Prednisone",
+      "concept_code": "8640",
+      "vocabulary": "RxNorm",
+      "dose_value": 5,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2026-02-01",
+      "status": "active",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "4678-2026-11-21": {
+      "drug_name": "Ganciclovir",
+      "concept_code": "4678",
+      "vocabulary": "RxNorm",
+      "dose_value": 180,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "every 24 hours",
+      "start_date": "2026-11-21",
+      "end_date": "2026-11-23",
+      "status": "completed",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "275891-2026-11-27": {
+      "drug_name": "Valganciclovir",
+      "concept_code": "275891",
+      "vocabulary": "RxNorm",
+      "dose_value": 450,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-04",
+      "status": "completed",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "275891-2026-12-05": {
+      "drug_name": "Valganciclovir",
+      "concept_code": "275891",
+      "vocabulary": "RxNorm",
+      "dose_value": 900,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "start_date": "2026-12-05",
+      "status": "active",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "17767-2026-12-12": {
+      "drug_name": "Amlodipine",
+      "concept_code": "17767",
+      "vocabulary": "RxNorm",
+      "dose_value": 5,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "each morning",
+      "start_date": "2026-12-12",
+      "status": "active",
+      "prescriber": "Nara Astorel, MD"
+    },
+    "4678-2026-11-24": {
+      "drug_name": "Ganciclovir",
+      "concept_code": "4678",
+      "vocabulary": "RxNorm",
+      "dose_value": 180,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "every 12 hours",
+      "start_date": "2026-11-24",
+      "end_date": "2026-11-26",
+      "status": "completed",
+      "prescriber": "Nara Astorel, MD"
+    }
+  },
+  "drug_eras": {
+    "42316-2025-11-04": {
+      "drug_name": "Tacrolimus",
+      "era_start": "2025-11-04",
+      "era_end": "2026-11-18",
+      "gap_days": 0
+    },
+    "42316-2026-11-19": {
+      "drug_name": "Tacrolimus",
+      "era_start": "2026-11-19",
+      "gap_days": 0
+    },
+    "68149-2025-11-04": {
+      "drug_name": "Mycophenolate mofetil",
+      "era_start": "2025-11-04",
+      "era_end": "2026-11-17",
+      "gap_days": 0
+    },
+    "8640-2026-02-01": {
+      "drug_name": "Prednisone",
+      "era_start": "2026-02-01",
+      "gap_days": 0
+    },
+    "4678-2026-11-21": {
+      "drug_name": "Ganciclovir",
+      "era_start": "2026-11-21",
+      "era_end": "2026-11-23",
+      "gap_days": 0
+    },
+    "275891-2026-11-27": {
+      "drug_name": "Valganciclovir",
+      "era_start": "2026-11-27",
+      "era_end": "2026-12-04",
+      "gap_days": 0
+    },
+    "275891-2026-12-05": {
+      "drug_name": "Valganciclovir",
+      "era_start": "2026-12-05",
+      "gap_days": 0
+    },
+    "17767-2026-12-12": {
+      "drug_name": "Amlodipine",
+      "era_start": "2026-12-12",
+      "gap_days": 0
+    },
+    "4678-2026-11-24": {
+      "drug_name": "Ganciclovir",
+      "era_start": "2026-11-24",
+      "era_end": "2026-11-26",
+      "gap_days": 0
+    }
+  },
+  "observations": {
+    "drug-42316-2025-11-04": {
+      "observation_name": "Medication indication · Tacrolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Maintenance immunosuppression before diarrhea",
+      "observed_at": "2025-11-04 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-42316-2026-11-19": {
+      "observation_name": "Medication indication · Tacrolimus",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Adjusted after a high trough during enteritis",
+      "observed_at": "2026-11-19 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-68149-2025-11-04": {
+      "observation_name": "Medication indication · Mycophenolate mofetil",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Held during colitis with worsening leukopenia",
+      "observed_at": "2025-11-04 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-8640-2026-02-01": {
+      "observation_name": "Medication indication · Prednisone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Maintenance transplant regimen",
+      "observed_at": "2026-02-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-4678-2026-11-21": {
+      "observation_name": "Medication indication · Ganciclovir",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Renal-adjusted inpatient treatment of tissue-confirmed colitis",
+      "observed_at": "2026-11-21 15:05:00",
+      "category": "medication_history"
+    },
+    "drug-275891-2026-11-27": {
+      "observation_name": "Medication indication · Valganciclovir",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Oral transition during recovery of graft function",
+      "observed_at": "2026-11-27 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-275891-2026-12-05": {
+      "observation_name": "Medication indication · Valganciclovir",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Treatment exposure reassessed after filtration improved",
+      "observed_at": "2026-12-05 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-17767-2026-12-12": {
+      "observation_name": "Medication indication · Amlodipine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Hypertension after volume recovery",
+      "observed_at": "2026-12-12 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Amoxicillin caused delayed hives. No prior reaction to antivirals.",
+      "observed_at": "2026-12-12 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Father required treatment for hypertension. Sister donated a kidney and remains well. No family history of bowel disease.",
+      "observed_at": "2026-12-12 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Works from home as a technical editor. Partner organizes early laboratory visits. No tobacco or recreational drugs.",
+      "observed_at": "2026-12-12 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 80/100. Walks independently. Prefers morning appointments because fatigue limits afternoon work.",
+      "observed_at": "2026-12-12 11:15:00",
+      "category": "functional_status"
+    },
+    "reason-2026-10-06": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Approaching the first anniversary of transplantation",
+      "observed_at": "2026-10-06 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Diarrhea with a fall in urine output",
+      "observed_at": "2026-11-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-19": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Allograft dysfunction during an inflammatory bowel illness",
+      "observed_at": "2026-11-19 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Dose reconciliation as filtration returns",
+      "observed_at": "2026-12-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recovered filtration with incomplete marrow recovery",
+      "observed_at": "2026-12-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Virologic response and outpatient ownership",
+      "observed_at": "2026-12-21 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Preconference summary for the transition round",
+      "observed_at": "2026-12-28 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First contact after discharge",
+      "observed_at": "2026-12-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-4678-2026-11-24": {
+      "observation_name": "Medication indication · Ganciclovir",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Revised dosing interval for CMV colitis after recovery of allograft filtration",
+      "observed_at": "2026-11-24 10:30:00",
+      "category": "medication_history"
+    }
+  },
+  "measurements": {
+    "cr-2026-10-06": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.22,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "cr-2026-11-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.34,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "cr-2026-11-21": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.82,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "cr-2026-11-27": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.51,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "cr-2026-12-05": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.29,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "cr-2026-12-12": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.24,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "cr-2026-12-21": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.25,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "cr-2026-12-28": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.21,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "wbc-2026-10-06": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "wbc-2026-11-18": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "wbc-2026-11-21": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "wbc-2026-11-27": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "wbc-2026-12-05": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "wbc-2026-12-12": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "wbc-2026-12-21": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "wbc-2026-12-28": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "anc-2026-10-06": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "anc-2026-11-18": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "anc-2026-11-21": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "anc-2026-11-27": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "anc-2026-12-05": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "anc-2026-12-12": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "anc-2026-12-21": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.6,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "anc-2026-12-28": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "hb-2026-10-06": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.5,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "hb-2026-11-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.6,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "hb-2026-11-21": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "hb-2026-11-27": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "hb-2026-12-05": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.9,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "hb-2026-12-12": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "hb-2026-12-21": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.4,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "hb-2026-12-28": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.7,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "alb-2026-10-06": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "alb-2026-11-18": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "alb-2026-11-21": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.9,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "alb-2026-11-27": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "alb-2026-12-05": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.4,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "alb-2026-12-12": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "alb-2026-12-21": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.7,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "alb-2026-12-28": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.9,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "tac-2026-10-06": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.2,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "tac-2026-11-18": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.7,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "tac-2026-11-21": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.9,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "tac-2026-11-27": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.1,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "tac-2026-12-05": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.6,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "tac-2026-12-12": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.8,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "tac-2026-12-21": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.3,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "tac-2026-12-28": {
+      "measurement_name": "Tacrolimus trough",
+      "concept_code": "11253-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.1,
+      "unit": "ng/mL",
+      "reference_range_low": 5,
+      "reference_range_high": 8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "k-2026-10-06": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "k-2026-11-18": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "k-2026-11-21": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.7,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "k-2026-11-27": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "k-2026-12-05": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "k-2026-12-12": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "k-2026-12-21": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "k-2026-12-28": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "sbp-2026-10-06": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 125,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "sbp-2026-11-18": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 98,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "sbp-2026-11-21": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 111,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "sbp-2026-11-27": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "sbp-2026-12-05": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 131,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "sbp-2026-12-12": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 148,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "sbp-2026-12-21": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 136,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "sbp-2026-12-28": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 130,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "dbp-2026-10-06": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "dbp-2026-11-18": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 60,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "dbp-2026-11-21": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "dbp-2026-11-27": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "dbp-2026-12-05": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "dbp-2026-12-12": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "dbp-2026-12-21": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 79,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "dbp-2026-12-28": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "wt-2026-10-06": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 76,
+      "unit": "kg",
+      "measured_at": "2026-10-06 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-11-18": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.5,
+      "unit": "kg",
+      "measured_at": "2026-11-18 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "L"
+    },
+    "wt-2026-11-21": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 72,
+      "unit": "kg",
+      "measured_at": "2026-11-21 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "L"
+    },
+    "wt-2026-11-27": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.8,
+      "unit": "kg",
+      "measured_at": "2026-11-27 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "L"
+    },
+    "wt-2026-12-05": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 73.1,
+      "unit": "kg",
+      "measured_at": "2026-12-05 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-12": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 73.8,
+      "unit": "kg",
+      "measured_at": "2026-12-12 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-21": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.4,
+      "unit": "kg",
+      "measured_at": "2026-12-21 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-28": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 75,
+      "unit": "kg",
+      "measured_at": "2026-12-28 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "N"
+    },
+    "pulse-2026-10-06": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-06 09:15:00"
+    },
+    "pulse-2026-11-18": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 105,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "pulse-2026-11-21": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 88,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-21 09:15:00"
+    },
+    "pulse-2026-11-27": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 83,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "pulse-2026-12-05": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 79,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "pulse-2026-12-12": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "pulse-2026-12-21": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 73,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "pulse-2026-12-28": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "cmv-2026-11-18": {
+      "measurement_name": "CMV DNA",
+      "concept_code": "105880-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 38400,
+      "unit": "IU/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 0,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-18 09:15:00"
+    },
+    "cmv-2026-11-27": {
+      "measurement_name": "CMV DNA",
+      "concept_code": "105880-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 11600,
+      "unit": "IU/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 0,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-27 09:15:00"
+    },
+    "cmv-2026-12-05": {
+      "measurement_name": "CMV DNA",
+      "concept_code": "105880-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2890,
+      "unit": "IU/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 0,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-05 09:15:00"
+    },
+    "cmv-2026-12-12": {
+      "measurement_name": "CMV DNA",
+      "concept_code": "105880-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 650,
+      "unit": "IU/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 0,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-12 09:15:00"
+    },
+    "cmv-2026-12-21": {
+      "measurement_name": "CMV DNA",
+      "concept_code": "105880-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 182,
+      "unit": "IU/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 0,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-21 09:15:00"
+    },
+    "cmv-2026-12-28": {
+      "measurement_name": "CMV DNA",
+      "concept_code": "105880-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 61,
+      "unit": "IU/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 0,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-28 09:15:00"
+    },
+    "cr-2026-11-24": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.61,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "wt-2026-11-24": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.3,
+      "unit": "kg",
+      "measured_at": "2026-11-24 09:15:00",
+      "reference_range_low": 73,
+      "reference_range_high": 79,
+      "abnormal_flag": "L"
+    },
+    "wbc-2026-11-24": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "anc-2026-11-24": {
+      "measurement_name": "Absolute neutrophil count",
+      "concept_code": "751-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 1.5,
+      "reference_range_high": 7.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    }
+  },
+  "procedures": {
+    "2026-11-18-76776": {
+      "procedure_name": "Renal allograft duplex ultrasound",
+      "concept_code": "76776",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-18",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Right iliac fossa",
+      "laterality": "Right",
+      "notes": "Patent allograft vessels and no collecting system dilatation."
+    },
+    "2026-11-20-45380": {
+      "procedure_name": "Colonoscopy with mucosal biopsies",
+      "concept_code": "45380",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-20",
+      "performer": "Ferran Lestrel, MD",
+      "body_site": "Colon",
+      "notes": "Scattered shallow ulcers in the ascending and transverse colon sampled separately."
+    },
+    "2026-11-21-88305": {
+      "procedure_name": "Microscopic examination of biopsy tissue",
+      "concept_code": "88305",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-21",
+      "performer": "Linden Arvey, MD",
+      "body_site": "Colon",
+      "notes": "Viral inclusions confirmed by CMV immunostaining on colonic tissue."
+    }
+  },
+  "imaging_studies": {
+    "2026-11-18-US": {
+      "study_uid": "2.25.142044013209357092833718808995186720532",
+      "modality": "US",
+      "study_date": "2026-11-18",
+      "description": "Transplant duplex with preserved arterial and venous flow",
+      "body_part": "renal_allograft",
+      "laterality": "Right",
+      "accession_number": "AVF0BB73B7",
+      "num_series": 2,
+      "num_instances": 44
+    }
+  },
+  "imaging_series": {
+    "2026-11-18-US1": {
+      "study_key": "2026-11-18-US",
+      "series_uid": "2.25.171533756431288810498870785461059104530",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Long and short axis of graft",
+      "num_instances": 28
+    },
+    "2026-11-18-US2": {
+      "study_key": "2026-11-18-US",
+      "series_uid": "2.25.41805107767362651389836576032674160070",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Spectral Doppler at hilum and poles",
+      "num_instances": 16
+    }
+  },
+  "imaging_measurements": {
+    "2026-11-18-US-0": {
+      "study_key": "2026-11-18-US",
+      "series_key": "2026-11-18-US1",
+      "measurement_type": "longest_diameter",
+      "measurement_name": "Graft length",
+      "body_site": "Renal allograft",
+      "laterality": "Right",
+      "value_numeric": 11.6,
+      "unit": "cm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-11-18 12:20:00",
+      "source": "clinician"
+    }
+  },
+  "visits": {
+    "2026-10-06": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-10-06 07:30:00",
+      "discharge_date": "2026-10-06 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Transplant clinic"
+    },
+    "2026-11-18": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-18 07:30:00",
+      "discharge_date": "2026-11-18 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Emergency medicine"
+    },
+    "2026-11-19": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-19 07:30:00",
+      "discharge_date": "2026-11-27 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Transplant nephrology"
+    },
+    "2026-12-05": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-05 07:30:00",
+      "discharge_date": "2026-12-05 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Transplant pharmacy"
+    },
+    "2026-12-12": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-12 07:30:00",
+      "discharge_date": "2026-12-12 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Transplant clinic"
+    },
+    "2026-12-21": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-21 07:30:00",
+      "discharge_date": "2026-12-21 18:30:00",
+      "attending_provider": "Aldis Quenroe, MD",
+      "department": "Infectious diseases"
+    },
+    "2026-12-28": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-28 07:30:00",
+      "discharge_date": "2026-12-28 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Transplant nephrology"
+    },
+    "2026-12-01": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-01 07:30:00",
+      "discharge_date": "2026-12-01 18:30:00",
+      "attending_provider": "Sela Wynmere, RN",
+      "department": "Transitions clinic"
+    }
+  },
+  "clinical_notes": {
+    "2026-10-06-progress_note": {
+      "visit_key": "2026-10-06",
+      "note_type": "progress_note",
+      "title": "Approaching the first anniversary of transplantation",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-10-06 14:10:00",
+      "content": "Interval history and examination\nKelan has returned to a full editing schedule and no longer plans his day around a midday nap. Urine output has been stable. There is no pain over the right lower quadrant graft. Weight is 76 kg and pressure 125/76. Creatinine remains near 1.2, and the pre-dose tacrolimus level is 6.2 ng/mL.\n\nAssessment and plan\nThe transplant list contains tacrolimus, mycophenolate and low-dose prednisone. His partner has a system for keeping the morning tablets separate until blood is drawn. We reviewed how continued diarrhea or poor intake can alter exposure even when the tablet count is unchanged. He has a direct number for the graft service."
+    },
+    "2026-11-18-emergency": {
+      "visit_key": "2026-11-18",
+      "note_type": "emergency",
+      "title": "Diarrhea with a fall in urine output",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-11-18 14:10:00",
+      "content": "Presentation and examination\nHe reports nine days of increasing stool frequency, including several overnight trips to the bathroom. He has lost more than four kilograms. This morning he felt faint while walking to the scale. Pressure 98/60, pulse 105. Oral mucosa is dry, with diffuse mild abdominal tenderness and no guarding or focal graft tenderness.\n\nEmergency course and disposition\nCreatinine is 2.34 mg/dL and potassium 3.4. The pre-dose tacrolimus level is 11.7. A graft duplex shows a patent vascular supply and no obstruction. Volume loss and altered drug exposure could both contribute to the change in filtration. We contacted the transplant service, arranged hospital observation and documented the last antimetabolite dose as yesterday evening."
+    },
+    "2026-11-19-history_and_physical": {
+      "visit_key": "2026-11-19",
+      "note_type": "history_and_physical",
+      "title": "Allograft dysfunction during an inflammatory bowel illness",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-11-19 14:10:00",
+      "content": "History and examination\nThe patient received a living-related kidney last November. There has been no treated rejection. Overnight fluid replacement improved orthostatic symptoms but the stool frequency remains high. The initial blood CMV result is 38,400 IU/mL. The lower white count makes increasing immunosuppression particularly unattractive. He has no focal pain over the transplant or respiratory complaints.\n\nInvestigations and plan\nMycophenolate remains withheld. The reduced tacrolimus entry is 1 mg every twelve hours with repeat trough monitoring. Prednisone remains at the prior maintenance dose. Blood testing alone does not establish the cause of the mucosal symptoms. Gastroenterology will assess for tissue disease and competing medication toxicity. We reviewed the plan with his partner at bedside."
+    },
+    "2026-11-20-procedure_note": {
+      "visit_key": "2026-11-19",
+      "note_type": "procedure_note",
+      "title": "Colonoscopy for persistent diarrhea in a transplant recipient",
+      "author": "Ferran Lestrel, MD",
+      "authored_at": "2026-11-20 14:10:00",
+      "content": "Indication and technique\nSeveral small discrete ulcers with erythematous edges are present in the ascending colon, with two additional areas in the transverse colon. The intervening mucosa is relatively preserved. The distal colon has mild nonspecific edema without confluent ulceration. There is no active bleeding or tight narrowing. Samples from abnormal and intervening areas were submitted with site labels.\n\nFindings and disposition\nThe appearance is compatible with infection but cannot distinguish it reliably from a drug-related process. The referral included the current viral result and the duration of mycophenolate exposure. The patient returned to the transplant ward awake, without new pain or distension. A preliminary pathology discussion was requested before discharge planning."
+    },
+    "2026-11-21-pathology_report": {
+      "visit_key": "2026-11-19",
+      "note_type": "pathology_report",
+      "title": "Colonic biopsies with CMV-associated cytopathic change",
+      "author": "Linden Arvey, MD",
+      "authored_at": "2026-11-21 14:10:00",
+      "content": "Microscopy\nThe ascending and transverse colon samples show ulcer bed granulation tissue, active crypt injury and scattered enlarged stromal cells with prominent intranuclear inclusions. CMV immunostaining highlights the abnormal cells. The intervening mucosa has less marked injury and no established pattern of chronic inflammatory bowel disease. No dysplasia is present in the submitted material.\n\nDiagnosis and comment\nIn this immunosuppressed recipient the findings support tissue-invasive CMV colitis. A superimposed contribution from medication cannot be excluded on these samples. Results were telephoned to transplant nephrology and read back with both anatomic sites confirmed. The clinical team documented initiation of renal-adjusted intravenous antiviral treatment after review of current filtration."
+    },
+    "2026-11-27-discharge_summary": {
+      "visit_key": "2026-11-19",
+      "note_type": "discharge_summary",
+      "title": "Oral transition after improvement in colitis",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-11-27 14:10:00",
+      "content": "Hospital course\nHe has eaten three solid meals without urgency and stools are now formed twice daily. Weight is 72.8 kg. Creatinine has improved to 1.51, circulating CMV DNA to 11,600 IU/mL and the tacrolimus trough to 6.1. White count is 2.6 with an absolute neutrophil count of 1.4. No fever or oral ulceration.\n\nDischarge plan\nIntravenous ganciclovir ended yesterday. The discharge list contains valganciclovir 450 mg twice daily at an estimated creatinine clearance of 57 mL/min. Mycophenolate remains off. Pharmacy and the coordinator will review subsequent results together because both changing renal clearance and marrow suppression affect the transition. He demonstrated the pre-dose blood draw routine before leaving."
+    },
+    "2026-12-05-medication_review": {
+      "visit_key": "2026-12-05",
+      "note_type": "medication_review",
+      "title": "Dose reconciliation as filtration returns",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-12-05 14:10:00",
+      "content": "Medication reconciliation\nDiarrhea has resolved. The outside blood draw preceded the morning tacrolimus dose and the result is 5.6. Weight 73.1 kg, creatinine 1.29 and CMV DNA 2,890 IU/mL. The pharmacist recalculated creatinine clearance at about 67 mL/min and discussed the new dispensing directions with nephrology. The white count is 2.4 and neutrophils 1.2.\n\nClinical assessment\nThe oral antiviral entry changed to 900 mg twice daily today. The old entry was marked complete and both bottles were reconciled with his partner. Mycophenolate is still absent from the active organizer. He knows that fever or new mucosal symptoms should trigger a call rather than waiting for the next routine draw."
+    },
+    "2026-12-12-progress_note": {
+      "visit_key": "2026-12-12",
+      "note_type": "progress_note",
+      "title": "Recovered filtration with incomplete marrow recovery",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-12-12 14:10:00",
+      "content": "Interval history and examination\nThe graft is nontender and creatinine is back to baseline at 1.24. The viral measurement is down to 650 IU/mL. White count 2.8, neutrophils 1.4. He has gained back part of the lost weight and no longer needs to plan outings around bathroom access. Blood pressure has risen to 148/86 with similar home readings.\n\nAssessment and plan\nAmlodipine 5 mg daily was introduced for the higher pressures. The team kept the antimetabolite on hold pending recovery of the count and viral reassessment. The outside laboratory cannot transmit the trough collection time electronically. His partner will write it on the requisition and the coordinator will confirm it by phone."
+    },
+    "2026-12-21-consult_note": {
+      "visit_key": "2026-12-21",
+      "note_type": "consult_note",
+      "title": "Virologic response and outpatient ownership",
+      "author": "Aldis Quenroe, MD",
+      "authored_at": "2026-12-21 14:10:00",
+      "content": "Clinical findings\nHe is again eating normally and has had no abdominal pain, fever or new diarrhea. The current CMV measurement is 182 IU/mL. Neutrophils have risen to 1.6, though the total white count of 3.1 remains below the laboratory range. The kidney results and medication history have been reviewed with the transplant pharmacist.\n\nOpinion and recommendations\nSymptoms resolved well before the viral result reached its present level. We discussed the difference between symptomatic recovery and completion of the treatment assessment. An additional paired count and viral study is arranged. Decisions about restoring mycophenolate will stay with the graft team and will be documented separately from the antiviral review."
+    },
+    "2026-12-28-mdt_note": {
+      "visit_key": "2026-12-28",
+      "note_type": "mdt_note",
+      "title": "Preconference summary for the transition round",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-12-28 14:10:00",
+      "content": "Conference review\nAt this visit Kelan reports normal stools and has resumed half days at work. Weight is 75 kg and pressure 130/76. The trough is 6.1, creatinine 1.21, white count 3.6 and neutrophils 1.9. The latest CMV result remains quantifiable at 61 IU/mL. There is no clinical indication of acute rejection.\n\nRecommendations and ownership\nThe question for tomorrow is who will own each result after the next outside draw. The coordinator has requested collection times and a named recipient for the complete panel. No restart date for the antimetabolite has been assigned. He and his partner understand that the two medication decisions remain separate."
+    },
+    "2026-12-01-telephone_follow_up": {
+      "visit_key": "2026-12-01",
+      "note_type": "telephone_follow_up",
+      "title": "First contact after discharge",
+      "author": "Sela Wynmere, RN",
+      "authored_at": "2026-12-01 14:10:00",
+      "content": "Telephone history\nKelan answered from home with his partner and both medication lists at hand. There have been no missed oral doses since Friday. He is taking fluids without nausea and the stool frequency remains well below the admission pattern. No fever or new graft discomfort. He has made a separate space for the medicines that were held in hospital.\n\nAgreed next steps\nThe local collection site initially offered an afternoon appointment. We moved it to the morning so that the trough can be obtained before dosing. The transplant pharmacist will call when the renal results are available and will reconcile any new directions with the label now on the bottle."
+    },
+    "2026-11-18-radiology_report": {
+      "visit_key": "2026-11-18",
+      "note_type": "radiology_report",
+      "title": "Duplex assessment during allograft dysfunction",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-11-18 14:10:00",
+      "content": "Findings\nThe transplant kidney measures 11.6 cm along its long axis and maintains corticomedullary distinction. There is no calyceal distension or collection adjacent to the graft. Color and spectral sampling show preserved arterial upstrokes and continuous venous flow. Diastolic flow is present in upper, middle and lower pole branches. No focal velocity acceleration is apparent at the anastomosis.\n\nImpression\nThe arterial and venous supply is patent. There is no obstructive explanation for the creatinine change. These findings cannot distinguish volume depletion from medication effect or parenchymal injury."
+    },
+    "2026-11-24-medication_review": {
+      "visit_key": "2026-11-19",
+      "note_type": "medication_review",
+      "title": "Review of intravenous antiviral exposure during graft recovery",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-11-24 12:05:00",
+      "content": "Filtration and counts\nOn November 21 the weight of 72 kg and creatinine of 1.82 gave an estimated creatinine clearance of about 47 mL/min by Cockcroft–Gault. He received ganciclovir 180 mg IV every 24 hours. Today he weighs 72.3 kg, creatinine is 1.61 and the corresponding estimate is 53 mL/min. White count 2.7 with neutrophils 1.5.\n\nPharmacy review\nThe estimate is approximate during recovery. With sustained urine output and improving filtration we changed the interval to 180 mg every 12 hours. Keep reviewing kidney function and the differential during treatment. He still has occasional loose stools and we have deferred the oral transition."
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "wt-2026-10-06": {
+        "sha256": "51f6c5a40a6574b101b53e0b05a4ebb5a9443b6587e56048927f2687081dce7a",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-11-18": {
+        "sha256": "0b126dbdaac2a3281e49c6bdf53a5c9a16ad8e4bc583dd7ae9e4017a3ea64dc8",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-11-21": {
+        "sha256": "9ee9a46491bc9a1c4fe326d7fccf76cc45e7de1c98c1ff39c959afa317c60033",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-11-27": {
+        "sha256": "bceda04bb566b2d083e84fa471cd2311bb05865ec12f5ed452338a334df601d7",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-12-05": {
+        "sha256": "1312fc303c2d93f675488ca5ecc641d003efc5ccc697033742adf11ce57ffc9a",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-12-12": {
+        "sha256": "01b889b1742d3785cbb7f3f46b12355962d1f6333243b989b6142ff21417a6d7",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-12-21": {
+        "sha256": "109bae182e9b4a852a077744cd867f6fe96e34cff58f2d42dcc9cffc7c9ecc92",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-12-28": {
+        "sha256": "8dd1cbc05cf2169757236734688b888dbe5c26ec87204f37a1d301aa0687b441",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "2026-11-18-US": {
+        "sha256": "b03e70699fd318f8ffb968e1ef4ab8bc278f21eb5500c4bc5c0d8ffe457aa575",
+        "fill": [
+          "body_part"
+        ]
+      }
+    },
+    "imaging_measurements": {
+      "2026-11-18-US-0": {
+        "sha256": "c6cf489c7f31d20ba767b3c477cc88f33d627280be1bdc7b6aa81676f49a8bd5",
+        "fill": [
+          "measurement_type"
+        ]
+      }
+    },
+    "clinical_notes": {
+      "2026-10-06-progress_note": {
+        "sha256": "d8c32e3b02c81a064146d6f304287e5b70536662513ba034f038138b5d09766b",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-18-emergency": {
+        "sha256": "2112371fca07ec8dd115c3913577ff5a3838adde4a367d0898fbe63081040980",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-19-history_and_physical": {
+        "sha256": "476087f5250f86cdaeb52c578563d9a341925b6a0463958625e240bc825e365e",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-20-procedure_note": {
+        "sha256": "9866093114df9616bae0d383660920122bf43bd3da1cf043909a9821e85df81e",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "909de2dc8d67b3ebea90ce71d25eada6eb79a5fe13164e4d3847933e01758fca": [
+            "author"
+          ]
+        }
+      },
+      "2026-11-21-pathology_report": {
+        "sha256": "be1d1a2c9380bc52fc91701cc3bc18622893b836cb892996f0760d592ff95b95",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-27-discharge_summary": {
+        "sha256": "1b76780cee36246e4ab266de7146aa8f4fbf682c0b5fa7514982e34e883da530",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "b9a14771951019eb0c9b783a8320df092ad535e716a81630d1acbdd88b0986fb": [
+            "content"
+          ]
+        }
+      },
+      "2026-12-05-medication_review": {
+        "sha256": "3a466d9e82f0d1945e3cf18d46a0d1e99cd3393f0efdecd0216db8fac9eb1ff0",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "19a7bdab6e32b5e84d8b3bdbe419d132ca9774b4bc936f4478fbc4b203c54907": [
+            "content"
+          ]
+        }
+      },
+      "2026-12-12-progress_note": {
+        "sha256": "c826262215df84be7b8f6ceed66f91c037a75421bcfdb3099fbda16875a54493",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "4fb157c8305c6a8aaa02bae31207a9a1f08963d9679a5567dfbe3c174d55bfde": [
+            "content"
+          ]
+        }
+      },
+      "2026-12-21-consult_note": {
+        "sha256": "fa0406abf7caf5c6c2dbae0a246365aa203c74a136c6a491004ac25f9b85b109",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "a3d8a0fba993e82232d07dc009d0b00fb09932550c948770c4e62a9ce2eee0ec": [
+            "author"
+          ]
+        }
+      },
+      "2026-12-28-mdt_note": {
+        "sha256": "2e67d9f9f7812e8fe833183de9a6eff1785ef81b2780d350042c559ea8d47ff9",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-01-telephone_follow_up": {
+        "sha256": "3aa0e8ba92028be564218eb9558d077ab53cb9837357ebe1b38de67a1cb55b76",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "drug_eras": {
+      "4678-2026-11-21": {
+        "sha256": "0c4f542ebcbc085deba4d8ca1cf65249072f798e289ffb6d6b3cff17977891aa",
+        "fill": [
+          "era_end"
+        ]
+      }
+    },
+    "medications": {
+      "4678-2026-11-21": {
+        "sha256": "aa16e43bdf073b8419ecb7692780c2c6e91788416fedac8f47d1ab4e5051e6f8",
+        "fill": [
+          "frequency",
+          "end_date"
+        ]
+      }
+    },
+    "observations": {
+      "drug-4678-2026-11-21": {
+        "sha256": "522e0846a26b72b00eba3bd950dba871518c2e73ef1211abffb85075d970a01f",
+        "fill": [
+          "observed_at"
+        ]
+      }
+    },
+    "procedures": {
+      "2026-11-20-45380": {
+        "sha256": "6f29e6b2c21b46a88efc83600353935b88b158ff23d69cd84a0f5546940b928d",
+        "fill": [
+          "performer"
+        ]
+      }
+    },
+    "visits": {
+      "2026-12-21": {
+        "sha256": "c7d78e2f77ccfe8be56ebefd313c0c8fed92ea3480f84f55196b0811e1dea2b2",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    }
+  }
+}

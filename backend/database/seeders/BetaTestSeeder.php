@@ -44,6 +44,11 @@ class BetaTestSeeder extends Seeder
                 ['channel_id' => $general->id, 'user_id' => $reviewer->id],
                 ['role' => 'member', 'joined_at' => now()]
             );
+            // Only the complete first-install path has a demo roster. Keep the
+            // standalone reviewer fixture usable in an empty test database.
+            if ($reviewer->wasRecentlyCreated && DB::table('clinical.patients')->exists()) {
+                $this->call(SyntheticCohortSeeder::class);
+            }
         });
     }
 }

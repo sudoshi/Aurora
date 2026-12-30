@@ -8,7 +8,8 @@ import { ReanalysisAlertsPanel } from "../ReanalysisAlertsPanel";
 afterEach(() => resetStores());
 
 describe("ReanalysisAlertsPanel", () => {
-  it("lists alerts with the transition and lets a clinician dismiss one", async () => {
+  it("lists alerts with the transition and dismisses one with a note", async () => {
+    let sent: unknown;
     server.use(
       http.get("/api/patients/5/kb-alerts", () =>
         HttpResponse.json({ success: true, data: [
@@ -18,9 +19,10 @@ describe("ReanalysisAlertsPanel", () => {
             acknowledged_by: null, acknowledged_at: null, resolution_note: null, created_at: "2026-06-15T00:00:00Z" },
         ] }),
       ),
-      http.post("/api/kb-alerts/9/acknowledge", () =>
-        HttpResponse.json({ success: true, data: { id: 9, status: "dismissed" } }),
-      ),
+      http.post("/api/kb-alerts/9/acknowledge", async ({ request }) => {
+        sent = await request.json();
+        return HttpResponse.json({ success: true, data: { id: 9, status: "dismissed" } });
+      }),
     );
 
     renderWithProviders(<ReanalysisAlertsPanel patientId={5} />);
@@ -29,8 +31,11 @@ describe("ReanalysisAlertsPanel", () => {
     expect(screen.getByText(/Pathogenic/)).toBeInTheDocument();
     expect(screen.getByText(/BRCA1/)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /dismiss/i }));
-    await waitFor(() => expect(screen.queryByRole("button", { name: /dismiss/i })).toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    fireEvent.change(screen.getByLabelText(/note/i), { target: { value: "Carrier status only" } });
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss alert" }));
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Dismiss" })).toBeNull());
+    expect(sent).toEqual({ status: "dismissed", resolution_note: "Carrier status only" });
   });
 
   it("shows an empty state when there are no alerts", async () => {

@@ -36,7 +36,7 @@ class AcmgGeneSpecificationSeeder extends Seeder
         ];
 
         foreach ($specs as $spec) {
-            AcmgGeneSpecification::updateOrCreate(
+            AcmgGeneSpecification::firstOrCreate(
                 ['gene_symbol' => $spec['gene_symbol'], 'spec_id' => $spec['spec_id'], 'spec_version' => $spec['spec_version']],
                 $spec,
             );

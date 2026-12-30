@@ -1,9 +1,13 @@
 import type { GenomicVariant } from "../types";
 
+/** Disease-causing labels: germline terms, then the somatic terms for the same finding in a tumor. */
 export const PATHOGENIC_NORMALIZED = new Set<string>([
   "pathogenic",
   "likely_pathogenic",
   "pathogenic/likely_pathogenic",
+  "oncogenic",
+  "likely_oncogenic",
+  "oncogenic/likely_oncogenic",
 ]);
 
 export const UNCERTAIN_NORMALIZED = new Set<string>([
@@ -69,6 +73,9 @@ const EXACT_BADGE_MAP: Record<string, { label: string; tone: SignificanceTone }>
     label: "Pathogenic / Likely pathogenic",
     tone: "pathogenic_likely_pathogenic",
   },
+  oncogenic: { label: "Oncogenic", tone: "pathogenic" },
+  likely_oncogenic: { label: "Likely oncogenic", tone: "likely_pathogenic" },
+  "oncogenic/likely_oncogenic": { label: "Oncogenic / Likely oncogenic", tone: "pathogenic_likely_pathogenic" },
   vus: { label: "VUS", tone: "uncertain" },
   uncertain_significance: { label: "Uncertain significance", tone: "uncertain" },
   likely_benign: { label: "Likely benign", tone: "likely_benign" },
@@ -130,4 +137,25 @@ export function getVariantIdentifierForAi(v: {
   const alteration = formatVariantAlteration(v);
   if (alteration !== "—") return alteration;
   return v.variant_type?.trim() ?? "";
+}
+
+/** Protein change in a form the ACMG evidence check reads, when the record holds one. */
+export function proteinChangeOf(v: { variant?: string | null; hgvs_p?: string | null }): string | undefined {
+  if (v.hgvs_p?.trim()) return v.hgvs_p.trim();
+  const text = v.variant?.trim() ?? "";
+  const written = /p\.\(?[A-Za-z]+\d+[A-Za-z*=]+/.exec(text);
+  if (written) return written[0].replace("(", "");
+  return /^[A-Z]\d+[A-Z*]$/.test(text) ? `p.${text}` : undefined;
+}
+
+/** "chr17:7578263 A→G", from whichever parts are recorded. */
+export function formatLocus(v: Pick<GenomicVariant, "chromosome" | "position" | "reference_allele" | "alternate_allele">): string {
+  const chromosome = v.chromosome ? `chr${v.chromosome.replace(/^chr/i, "")}` : null;
+  const place = chromosome && v.position != null ? `${chromosome}:${v.position}` : chromosome;
+  const change = v.reference_allele || v.alternate_allele ? `${v.reference_allele ?? "?"}→${v.alternate_allele ?? "?"}` : null;
+  return [place, change].filter(Boolean).join(" ") || "Not recorded";
+}
+
+export function formatFraction(value: number | string | null | undefined): string {
+  return value == null ? "Not recorded" : `${(Number(value) * 100).toFixed(1)}%`;
 }

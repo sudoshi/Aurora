@@ -43,12 +43,15 @@ export function PatientAutocomplete({
   const isNumericId = allowNumericId && /^\d+$/.test(trimmed);
   const searchTerm = trimmed.length >= 2 && !isNumericId ? trimmed : "";
   const {
-    data: results = [],
+    data,
+    isStale,
     isLoading,
     isFetching,
     isError,
     refetch,
   } = usePatientSearch(searchTerm);
+  // Never offer or choose a patient found by an earlier search.
+  const results = isStale || !data ? [] : data;
 
   const clampedHighlight =
     results.length > 0 ? Math.min(highlightIndex, results.length - 1) : -1;
@@ -124,7 +127,7 @@ export function PatientAutocomplete({
     }
   };
 
-  const searching = isLoading || isFetching;
+  const searching = isStale || isLoading || isFetching;
 
   return (
     <div
@@ -198,14 +201,14 @@ export function PatientAutocomplete({
             ) : isError ? (
               <div
                 role="alert"
-                className="flex items-center justify-between gap-2 px-3 py-3 text-xs text-[#F0607A]"
+                className="flex items-center justify-between gap-2 px-3 py-3 text-xs text-[var(--critical)]"
               >
                 <span>Unable to search patients right now.</span>
                 <button
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => void refetch()}
-                  className="rounded border border-[#F0607A]/40 px-2 py-0.5 text-xs font-medium hover:bg-[#F0607A]/10"
+                  className="rounded border border-[var(--critical)]/40 px-2 py-0.5 text-xs font-medium hover:bg-[var(--critical)]/10"
                 >
                   Retry
                 </button>

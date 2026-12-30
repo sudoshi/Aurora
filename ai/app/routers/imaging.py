@@ -12,8 +12,8 @@ from pydantic import BaseModel, Field
 
 import httpx
 
-from app.config import settings
 from app.db import get_engine
+from app.services.llm_utils import call_ollama
 from app.services.segmentation_service import run_segmentation
 from app.services.volumetric_service import compute_volume
 from app.services.response_assessment import assess_response
@@ -393,29 +393,17 @@ async def extract_features(request: FeatureRequest) -> FeatureResponse:
             study_id=request.study_id,
             measurements=json.dumps(measurements[-20:]),
         )
-        async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
-            response = await client.post(
-                f"{settings.ollama_base_url}/api/generate",
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": prompt,
-                    "stream": False,
-                    "format": "json",
-                },
-            )
-            response.raise_for_status()
-            result = response.json()
-            parsed = json.loads(result.get("response", "{}"))
+        parsed = json.loads(await call_ollama(prompt))
 
-            for f in parsed.get("features", []):
-                features.append(
-                    ExtractedFeature(
-                        feature_name=f.get("feature_name") or "",
-                        category=f.get("category", "other"),
-                        value=f.get("value", ""),
-                        confidence=float(f.get("confidence", 0.0)),
-                    )
+        for f in parsed.get("features", []):
+            features.append(
+                ExtractedFeature(
+                    feature_name=f.get("feature_name") or "",
+                    category=f.get("category", "other"),
+                    value=f.get("value", ""),
+                    confidence=float(f.get("confidence", 0.0)),
                 )
+            )
     except (httpx.HTTPError, TypeError, ValueError, AttributeError) as exc:
         raise HTTPException(503, "Feature extraction is unavailable.") from exc
 

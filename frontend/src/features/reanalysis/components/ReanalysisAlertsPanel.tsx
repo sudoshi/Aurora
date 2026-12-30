@@ -1,65 +1,41 @@
-import { KbAlertSeverityBadge } from "./KbAlertSeverityBadge";
-import { usePatientKbAlerts, useAcknowledgeKbAlert } from "../hooks/useReanalysis";
-import { BUCKET_LABEL } from "../types";
+import { useState } from "react";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { StateBadge } from "@/components/ui/StateBadge";
+import { usePatientKbAlerts } from "../hooks/useReanalysis";
+import { alertGene, type KbAlertResolution, type KbChangeAlert } from "../types";
+import { AlertBasis, AlertChange } from "./AlertChange";
+import { ResolveAlertDialog } from "./ResolveAlertDialog";
 
+/** Open reanalysis alerts of one patient. */
 export function ReanalysisAlertsPanel({ patientId }: { patientId: number }) {
-  const { data: alerts, isLoading } = usePatientKbAlerts(patientId);
-  const ack = useAcknowledgeKbAlert(patientId);
+  const { data: alerts, isLoading, isError, isFetching, refetch } = usePatientKbAlerts(patientId);
+  const [resolving, setResolving] = useState<{ alert: KbChangeAlert; resolution: KbAlertResolution } | null>(null);
 
-  if (isLoading) return <p className="text-sm text-[var(--text-muted)]">Loading reanalysis alerts…</p>;
+  if (isLoading) return <div className="skeleton skeleton-text" role="status" aria-label="Loading reanalysis alerts" />;
+  if (isError) return <QueryErrorState compact message="Unable to load reanalysis alerts." onRetry={() => void refetch()} isRetrying={isFetching} />;
 
   const open = (alerts ?? []).filter((a) => a.status === "new");
-  if (open.length === 0) {
-    return <p className="text-sm text-[var(--text-muted)]">No reanalysis alerts.</p>;
-  }
+  const closed = (alerts?.length ?? 0) - open.length;
 
   return (
-    <section className="space-y-2">
-      {open.map((a) => (
-        <div key={a.id} className="rounded-lg border border-[var(--surface-elevated)] bg-[var(--surface-raised)] p-3">
-          {(() => {
-            const isGdv = a.source === "clingen_gdv";
-            return (
-              <>
-                <div className="flex items-center gap-2">
-                  <KbAlertSeverityBadge severity={a.severity} />
-                  <span className="text-sm text-[var(--text-primary)]">
-                    {a.evidence?.gene ?? "Variant"}: {BUCKET_LABEL[a.from_bucket] ?? a.from_bucket} → <span className="text-[var(--accent)]">{BUCKET_LABEL[a.to_bucket] ?? a.to_bucket}</span>
-                  </span>
-                  {isGdv
-                    ? a.evidence?.report_url && (
-                        <a href={a.evidence.report_url} target="_blank" rel="noreferrer" className="text-xs text-[var(--teal)] hover:underline">
-                          ClinGen report
-                        </a>
-                      )
-                    : a.clinvar_variation_id && a.evidence?.variation_url && (
-                        <a href={a.evidence.variation_url} target="_blank" rel="noreferrer" className="text-xs text-[var(--teal)] hover:underline">
-                          ClinVar {a.clinvar_variation_id}
-                        </a>
-                      )}
-                </div>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  {isGdv
-                    ? `ClinGen reclassified the gene–disease validity${a.evidence?.disease ? ` for ${a.evidence.disease}` : ""} since last review.`
-                    : `ClinVar reclassified (${a.from_stars}→${a.to_stars}★) since last review. ${a.evidence?.review_status ?? ""}`}
-                </p>
-              </>
-            );
-          })()}
-          <div className="mt-2 flex justify-end gap-2">
-            <button type="button" disabled={ack.isPending}
-              onClick={() => ack.mutate({ alertId: a.id, status: "acknowledged" })}
-              className="rounded-md border border-[var(--surface-elevated)] px-2 py-0.5 text-xs text-[var(--text-secondary)] disabled:opacity-50">
-              Acknowledge
-            </button>
-            <button type="button" disabled={ack.isPending}
-              onClick={() => ack.mutate({ alertId: a.id, status: "dismissed", resolution_note: "Dismissed" })}
-              className="rounded-md border border-[var(--surface-elevated)] px-2 py-0.5 text-xs text-[var(--text-secondary)] disabled:opacity-50">
-              Dismiss
-            </button>
-          </div>
-        </div>
-      ))}
-    </section>
+    <>
+      {open.length === 0 ? (
+        <p className="row-meta">No reanalysis alerts{closed > 0 ? ` are open. ${closed} ${closed === 1 ? "was" : "were"} resolved earlier` : " for this patient"}.</p>
+      ) : (
+        <ul className="rows">
+          {open.map((a) => (
+            <li key={a.id} className="row flex-wrap">
+              <span className="row-main">
+                <span className="call-change"><span className="gene">{alertGene(a)}</span><AlertChange alert={a} /><StateBadge value={a.severity} label={a.severity === "high" ? "High priority" : "Medium priority"} /></span>
+                <AlertBasis alert={a} />
+              </span>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setResolving({ alert: a, resolution: "acknowledged" })}>Acknowledge</button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setResolving({ alert: a, resolution: "dismissed" })}>Dismiss</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {resolving && <ResolveAlertDialog {...resolving} onClose={() => setResolving(null)} />}
+    </>
   );
 }

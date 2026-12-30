@@ -9,6 +9,8 @@ import type {
   SessionParticipant,
   AddSessionCaseData,
   AddParticipantData,
+  ParticipantRole,
+  UpdateSessionCaseData,
 } from "../types/session";
 
 function unwrap<T>(raw: unknown): T {
@@ -78,6 +80,11 @@ export const addSessionCase = (sessionId: number, data: AddSessionCaseData) =>
     .post<unknown>(`/sessions/${sessionId}/cases`, data)
     .then((r) => unwrap<SessionCase>(r.data));
 
+export const updateSessionCase = (sessionId: number, sessionCaseId: number, data: UpdateSessionCaseData) =>
+  apiClient
+    .patch<unknown>(`/sessions/${sessionId}/cases/${sessionCaseId}`, data)
+    .then((r) => unwrap<SessionCase>(r.data));
+
 export const removeSessionCase = (sessionId: number, sessionCaseId: number) =>
   apiClient.delete(`/sessions/${sessionId}/cases/${sessionCaseId}`);
 
@@ -98,3 +105,11 @@ export const addParticipant = (sessionId: number, data: AddParticipantData) =>
 
 export const removeParticipant = (sessionId: number, userId: number) =>
   apiClient.delete(`/sessions/${sessionId}/participants/${userId}`);
+
+export const joinSession = (sessionId: number, role?: ParticipantRole) =>
+  apiClient
+    .post<unknown>(`/sessions/${sessionId}/join`, role ? { role } : {})
+    .then((r) => unwrap<SessionParticipant>(r.data));
+
+export const leaveSession = (sessionId: number) =>
+  apiClient.post(`/sessions/${sessionId}/leave`);

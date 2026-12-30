@@ -26,7 +26,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         RateLimiter::for('api', function (Request $request) {
             return $request->user()
-                ? Limit::perMinute(300)->by('user:'.$request->user()->id)
+                ? Limit::perMinute(config('beta.api_rate_limit'))->by('user:'.$request->user()->id)
                 : Limit::perMinute(60)->by('ip:'.$request->ip());
         });
 

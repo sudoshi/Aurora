@@ -14,11 +14,18 @@ async function fetchMembers(slug: string): Promise<ChannelMember[]> {
   return data.data;
 }
 
-async function joinChannel(slug: string): Promise<ChannelMember> {
+/** Joins a public channel, or adds a person to a private one. */
+async function addMember(slug: string, userId?: number): Promise<ChannelMember> {
   const { data } = await apiClient.post<{ data: ChannelMember }>(
     `/commons/channels/${slug}/members`,
+    userId ? { user_id: userId } : {},
   );
   return data.data;
+}
+
+/** Leaves a channel, or removes someone else when the caller manages it. */
+async function removeMember(slug: string, memberId: number): Promise<void> {
+  await apiClient.delete(`/commons/channels/${slug}/members/${memberId}`);
 }
 
 async function updateNotificationPreference(
@@ -45,11 +52,25 @@ export function useMembers(slug: string) {
   });
 }
 
-export function useJoinChannel() {
+export function useAddMember() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: joinChannel,
-    onSuccess: () => void qc.invalidateQueries({ queryKey: [CHANNELS_KEY] }),
+    mutationFn: ({ slug, userId }: { slug: string; userId?: number }) => addMember(slug, userId),
+    onSuccess: (_data, { slug }) => {
+      void qc.invalidateQueries({ queryKey: [CHANNELS_KEY] });
+      void qc.invalidateQueries({ queryKey: [MEMBERS_KEY, slug] });
+    },
+  });
+}
+
+export function useRemoveMember() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ slug, memberId }: { slug: string; memberId: number }) => removeMember(slug, memberId),
+    onSuccess: (_data, { slug }) => {
+      void qc.invalidateQueries({ queryKey: [CHANNELS_KEY] });
+      void qc.invalidateQueries({ queryKey: [MEMBERS_KEY, slug] });
+    },
   });
 }
 

@@ -85,101 +85,26 @@ export default function ChangePasswordModal() {
     }
   };
 
-  const inputStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "var(--space-3)",
-    background: "var(--surface-overlay)",
-    border: "1px solid var(--border-default)",
-    borderRadius: "var(--radius-sm)",
-    color: "var(--text-primary)",
-    fontSize: "var(--text-base)",
-    outline: "none",
-    boxSizing: "border-box" as const,
-  };
-
-  const labelStyle: React.CSSProperties = {
-    display: "block",
-    fontSize: "var(--text-sm)",
-    color: "var(--text-secondary)",
-    marginBottom: "var(--space-1)",
-  };
-
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: "var(--z-modal-backdrop)" as unknown as number,
-        background: "rgba(0, 0, 0, 0.80)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "var(--space-4)",
-      }}
-    >
+    <div className="modal-backdrop auth-lock">
       <div
         ref={dialogRef}
+        className="modal modal-sm"
         role="dialog"
         aria-modal="true"
         aria-labelledby="change-password-title"
         aria-describedby="change-password-description"
         tabIndex={-1}
-        style={{
-          width: "100%",
-          maxWidth: 420,
-          background: "var(--surface-raised)",
-          borderRadius: "var(--radius-lg)",
-          border: "1px solid var(--border-default)",
-          padding: "var(--space-8)",
-          boxShadow: "var(--shadow-xl)",
-        }}
       >
-        <h2
-          id="change-password-title"
-          style={{
-            fontSize: "var(--text-xl)",
-            fontWeight: 600,
-            color: "var(--text-primary)",
-            textAlign: "center",
-            marginBottom: "var(--space-2)",
-          }}
-        >
-          Change Your Password
-        </h2>
-        <p
-          id="change-password-description"
-          style={{
-            color: "var(--text-muted)",
-            textAlign: "center",
-            marginBottom: "var(--space-6)",
-            fontSize: "var(--text-sm)",
-          }}
-        >
-          You must change your temporary password before continuing.
-        </p>
+        <form className="modal-body" onSubmit={handleSubmit}>
+          <h2 id="change-password-title" className="page-title">Change your password</h2>
+          <p id="change-password-description" className="page-subtitle auth-intro">
+            You must change your temporary password before continuing.
+          </p>
+          {error && <p role="alert" className="notice notice-critical">{error}</p>}
 
-        <form onSubmit={handleSubmit}>
-          {error && (
-            <div
-              role="alert"
-              style={{
-                background: "var(--critical-bg)",
-                border: "1px solid var(--critical-border)",
-                borderRadius: "var(--radius-sm)",
-                padding: "var(--space-3)",
-                marginBottom: "var(--space-4)",
-                color: "var(--critical-light)",
-                fontSize: "var(--text-sm)",
-              }}
-            >
-              {error}
-            </div>
-          )}
-
-          <div style={{ marginBottom: "var(--space-4)" }}>
-            <label htmlFor="current-password" style={labelStyle}>
-              Current Password
-            </label>
+          <div className="form-group">
+            <label htmlFor="current-password" className="form-label">Current Password</label>
             <input
               ref={currentPasswordRef}
               id="current-password"
@@ -188,14 +113,12 @@ export default function ChangePasswordModal() {
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               autoComplete="current-password"
-              style={inputStyle}
+              className="form-input"
             />
           </div>
 
-          <div style={{ marginBottom: "var(--space-4)" }}>
-            <label htmlFor="new-password" style={labelStyle}>
-              New Password
-            </label>
+          <div className="form-group">
+            <label htmlFor="new-password" className="form-label">New Password</label>
             <input
               id="new-password"
               type="password"
@@ -204,14 +127,14 @@ export default function ChangePasswordModal() {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               autoComplete="new-password"
-              style={inputStyle}
+              aria-describedby="new-password-help"
+              className="form-input"
             />
+            <p id="new-password-help" className="form-helper">At least 8 characters.</p>
           </div>
 
-          <div style={{ marginBottom: "var(--space-6)" }}>
-            <label htmlFor="confirm-password" style={labelStyle}>
-              Confirm New Password
-            </label>
+          <div className="form-group">
+            <label htmlFor="confirm-password" className="form-label">Confirm New Password</label>
             <input
               id="confirm-password"
               type="password"
@@ -220,29 +143,12 @@ export default function ChangePasswordModal() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               autoComplete="new-password"
-              style={inputStyle}
+              className="form-input"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: "100%",
-              padding: "var(--space-3)",
-              background: loading
-                ? "var(--accent-muted)"
-                : "var(--accent)",
-              color: "var(--surface-darkest)",
-              border: "none",
-              borderRadius: "var(--radius-sm)",
-              fontSize: "var(--text-base)",
-              fontWeight: 600,
-              cursor: loading ? "not-allowed" : "pointer",
-              transition: "background var(--duration-fast) var(--ease-out)",
-            }}
-          >
-            {loading ? "Changing Password..." : "Change Password"}
+          <button type="submit" disabled={loading} className="btn btn-primary btn-lg auth-wide">
+            {loading ? "Changing password" : "Change password"}
           </button>
         </form>
       </div>

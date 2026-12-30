@@ -1,35 +1,35 @@
 import { Trash2 } from "lucide-react";
-import type { ClassificationCriterion } from "../types";
+import { humanize } from "@/lib/dates";
+import type { AcmgCatalog, ClassificationCriterion } from "../types";
 
 interface ClassificationCriteriaListProps {
   criteria: ClassificationCriterion[];
+  catalog?: AcmgCatalog;
   onRemove?: (criterionId: number) => void;
   removing?: boolean;
 }
 
-export function ClassificationCriteriaList({ criteria, onRemove, removing }: ClassificationCriteriaListProps) {
+export function ClassificationCriteriaList({ criteria, catalog, onRemove, removing }: ClassificationCriteriaListProps) {
   if (criteria.length === 0) {
-    return <p className="text-sm text-[var(--text-muted)]">No criteria applied yet.</p>;
+    return <p className="row-meta">No criteria are applied, so the variant stays of uncertain significance.</p>;
   }
 
   return (
-    <ul className="divide-y divide-[var(--surface-elevated)]">
+    <ul className="rows">
       {criteria.map((c) => (
-        <li key={c.id} className="flex items-center gap-2 py-2 text-sm">
-          <span className="font-mono font-semibold text-[var(--text-primary)]">{c.code}</span>
-          <span className="text-xs text-[var(--text-secondary)]">{c.applied_strength.replace("_", " ")}</span>
-          <span className="font-mono text-xs text-[var(--text-muted)]">{c.points > 0 ? `+${c.points}` : c.points}</span>
-          {c.evidence_value && <span className="text-xs text-[var(--text-muted)]">· {c.evidence_value}</span>}
-          <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">{c.set_by}</span>
+        <li key={c.id} className="criterion">
+          <span className="criterion-code">{c.code}</span>
+          <div>
+            {catalog?.[c.code] && <span className="row-title">{catalog[c.code].description}</span>}
+            <span className="row-meta">
+              {humanize(c.applied_strength)}, {c.points > 0 ? `+${c.points}` : `${c.points}`.replace("-", "−")} {Math.abs(c.points) === 1 ? "point" : "points"}, {c.set_by === "auto" ? "set from evidence" : "added by a reviewer"}
+            </span>
+            {c.evidence_value && <span className="row-meta">Evidence: {c.evidence_value}</span>}
+            {c.rationale && <span className="row-meta">Rationale: {c.rationale}</span>}
+          </div>
           {onRemove && (
-            <button
-              type="button"
-              aria-label={`Remove ${c.code}`}
-              disabled={removing}
-              onClick={() => onRemove(c.id)}
-              className="ml-auto text-[var(--text-muted)] hover:text-[var(--primary)] disabled:opacity-50"
-            >
-              <Trash2 size={15} />
+            <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Remove ${c.code}`} disabled={removing} onClick={() => onRemove(c.id)}>
+              <Trash2 size={15} aria-hidden="true" />
             </button>
           )}
         </li>

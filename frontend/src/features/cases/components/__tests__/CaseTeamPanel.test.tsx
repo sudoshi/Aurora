@@ -113,7 +113,7 @@ describe("CaseTeamPanel name-based teammate search and invite/remove flows", () 
 
     // Empty state
     fireEvent.change(searchInput, { target: { value: "nobody" } });
-    expect(await screen.findByText(/no matching teammates found/i)).toBeInTheDocument();
+    expect(await screen.findByText(/no one matches/i)).toBeInTheDocument();
 
     // Valid search -> keyboard ArrowDown x2 + Enter selects Dr. Marcus Lee
     fireEvent.change(searchInput, { target: { value: "ma" } });

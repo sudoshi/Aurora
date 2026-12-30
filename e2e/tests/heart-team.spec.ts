@@ -28,21 +28,21 @@ if (process.env.AURORA_BETA_CARDIAC === "1") {
       expect(data.state).toBe("referred");
       expect(data.structured_data).toMatchObject({ lvef_percent: "54", nyha_class: "II" });
       await page.goto("/cases/" + data.id);
-      await page.getByRole("button", { name: "Edit Inputs" }).click();
+      await page.getByRole("button", { name: "Edit inputs" }).click();
       await page.getByLabel(/LVEF/).fill("55");
       const saved = page.waitForResponse(r => r.request().method() === "PUT" && r.url().endsWith("/api/cases/" + data.id));
-      await page.getByRole("button", { name: "Save Inputs" }).click();
+      await page.getByRole("button", { name: "Save inputs" }).click();
       const update = await saved;
       expect(update.ok()).toBeTruthy();
       expect((await update.json()).data.structured_data).toMatchObject({ lvef_percent: "55", nyha_class: "II" });
       await expect(page.getByText("Board inputs saved.")).toBeVisible();
       await page.getByRole("combobox", { name: "Next stage" }).selectOption("workup");
       const stage = page.waitForResponse(r => r.url().endsWith("/cases/" + data.id + "/transition"));
-      await page.getByRole("button", { name: "Change Stage" }).click();
+      await page.getByRole("button", { name: "Change stage" }).click();
       expect((await (await stage).json()).data.state).toBe("workup");
       await page.reload();
       await expect(page.getByText("Stage: Workup", { exact: true })).toBeVisible();
-      await page.getByRole("button", { name: "Edit Inputs" }).click();
+      await page.getByRole("button", { name: "Edit inputs" }).click();
       await expect(page.getByLabel(/LVEF/)).toHaveValue("55");
     });
 

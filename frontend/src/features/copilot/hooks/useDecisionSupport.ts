@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import {
   matchTrials,
+  matchRareDiseases,
   checkGuidelines,
   checkDrugInteractions,
   interpretVariant,
@@ -8,7 +9,7 @@ import {
 } from "../api/decisionSupportApi";
 import type { PatientContext } from "../types/decision-support";
 
-// All five decision-support tools run on explicit clinician action so selecting
+// All six decision-support tools run on explicit clinician action so selecting
 // a patient or switching tabs never fires an unsolicited LLM request.
 
 export function useTrialMatch() {
@@ -67,5 +68,11 @@ export function usePrognosticScores() {
   return useMutation({
     mutationFn: (patientData: PatientContext) =>
       calculatePrognosticScores(patientData),
+  });
+}
+
+export function useRareDiseaseMatch() {
+  return useMutation({
+    mutationFn: ({ symptoms, patientContext }: { symptoms: string[]; patientContext: PatientContext }) => matchRareDiseases(symptoms, patientContext),
   });
 }

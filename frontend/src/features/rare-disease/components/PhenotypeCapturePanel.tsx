@@ -1,162 +1,103 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Trash2 } from "lucide-react";
-import { HpoAutocomplete } from "./HpoAutocomplete";
-import { useAddPhenotype, useDeletePhenotype, usePhenotypes } from "../hooks/useRareDisease";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
-import type { HpoTerm } from "../types";
+import { apiErrorMessage } from "@/lib/api-error";
+import { useAddPhenotype, useDeletePhenotype, usePhenotypes } from "../hooks/useRareDisease";
+import { HPO_FREQUENCY, HPO_ONSET, HPO_SEVERITY, type HpoTerm, type PhenotypeFeature } from "../types";
+import { HpoAutocomplete } from "./HpoAutocomplete";
 
-interface PhenotypeCapturePanelProps {
-  odysseyId: number;
+const MODIFIERS = [
+  { key: "severity_hpo_id", label: "Severity", choices: HPO_SEVERITY },
+  { key: "onset_hpo_id", label: "Onset", choices: HPO_ONSET },
+  { key: "frequency_hpo_id", label: "Frequency", choices: HPO_FREQUENCY },
+] as const;
+type Modifiers = Partial<Record<(typeof MODIFIERS)[number]["key"], string>>;
+
+function describeModifiers(feature: PhenotypeFeature): string {
+  return [
+    ...MODIFIERS.flatMap(({ key, label, choices }) => {
+      const value = feature[key];
+      return value ? [`${label}: ${(choices.find((c) => c.id === value)?.label ?? value).toLowerCase()}`] : [];
+    }),
+    ...(feature.evidence ? [`Evidence: ${feature.evidence}`] : []),
+  ].join(". ");
 }
 
-function extractSafeErrorMessage(error: unknown, fallback: string): string {
-  const err = error as {
-    response?: { status?: number; data?: { message?: string } };
-  };
-  const status = err?.response?.status;
-  const serverMsg = err?.response?.data?.message;
-  if (
-    typeof serverMsg === "string" &&
-    serverMsg.trim().length > 0 &&
-    (status === 403 || status === 409 || status === 422)
-  ) {
-    return serverMsg.trim();
-  }
-  return fallback;
-}
-
-export function PhenotypeCapturePanel({ odysseyId }: PhenotypeCapturePanelProps) {
-  const {
-    data: features,
-    isLoading,
-    isError: listError,
-    isFetching,
-    refetch,
-  } = usePhenotypes(odysseyId);
+/** Details of the chosen term, saved with it. */
+function NewPhenotype({ term, odysseyId, onDone }: { term: HpoTerm; odysseyId: number; onDone: () => void }) {
+  const id = useId();
   const add = useAddPhenotype(odysseyId);
-  const remove = useDeletePhenotype(odysseyId);
-
-  const [selected, setSelected] = useState<HpoTerm | null>(null);
   const [excluded, setExcluded] = useState(false);
-  const [actionError, setActionError] = useState<string | null>(null);
+  const [modifiers, setModifiers] = useState<Modifiers>({});
+  const [evidence, setEvidence] = useState("");
 
-  function submit() {
-    if (!selected) return;
-    setActionError(null);
-    add.mutate(
-      { hpo_id: selected.id, hpo_label: selected.label, excluded },
-      {
-        onSuccess: () => {
-          setSelected(null);
-          setExcluded(false);
-          setActionError(null);
-        },
-        onError: (err) => {
-          setActionError(
-            extractSafeErrorMessage(
-              err,
-              "Unable to add phenotype. Please try again.",
-            ),
-          );
-        },
-      },
-    );
-  }
-
-  function handleRemove(phenotypeId: number) {
-    setActionError(null);
-    remove.mutate(phenotypeId, {
-      onError: (err) => {
-        setActionError(
-          extractSafeErrorMessage(
-            err,
-            "Unable to remove phenotype. Please try again.",
-          ),
-        );
-      },
-    });
-  }
+  const submit = () => add.mutate(
+    { hpo_id: term.id, hpo_label: term.label, excluded, ...(excluded ? {} : modifiers), ...(evidence.trim() ? { evidence: evidence.trim() } : {}) },
+    { onSuccess: onDone },
+  );
 
   return (
-    <section className="rounded-lg border border-[var(--surface-elevated)] bg-[var(--surface-raised)] p-4">
-      <h3 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">Phenotype (HPO)</h3>
-
-      <div className="mb-2">
-        <HpoAutocomplete
-          onSelect={(term) => {
-            setSelected(term);
-            setActionError(null);
-          }}
-        />
+    <div className="panel panel-inset">
+      <p className="mb-3"><strong>{term.label}</strong> <span className="mono">{term.id}</span></p>
+      <label className="form-check"><input type="checkbox" checked={excluded} onChange={(e) => setExcluded(e.target.checked)} /> Looked for and not present</label>
+      <div className="form-grid">
+        {!excluded && MODIFIERS.map(({ key, label, choices }) => (
+          <div key={key} className="form-group">
+            <label className="form-label" htmlFor={`${id}-${key}`}>{label}</label>
+            <select id={`${id}-${key}`} className="form-input form-select" value={modifiers[key] ?? ""} onChange={(e) => setModifiers((m) => ({ ...m, [key]: e.target.value || undefined }))}>
+              <option value="">Not recorded</option>
+              {choices.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+            </select>
+          </div>
+        ))}
+        <div className="form-group">
+          <label className="form-label" htmlFor={`${id}-evidence`}>Evidence (optional)</label>
+          <input id={`${id}-evidence`} className="form-input" maxLength={255} placeholder="EEG, 12 March" value={evidence} onChange={(e) => setEvidence(e.target.value)} />
+        </div>
       </div>
+      {add.isError && <p className="form-error" role="alert">{apiErrorMessage(add.error, "Unable to add phenotype. Please try again.")}</p>}
+      <div className="page-actions">
+        <button type="button" className="btn btn-primary btn-sm" disabled={add.isPending} onClick={submit}>{add.isPending ? "Adding" : "Add phenotype"}</button>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onDone}>Cancel</button>
+      </div>
+    </div>
+  );
+}
 
-      {selected && (
-        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-md bg-[var(--surface-elevated)] px-3 py-2">
-          <span className="text-sm text-[var(--text-primary)]">
-            {selected.label} <span className="font-mono text-xs text-[var(--text-muted)]">{selected.id}</span>
-          </span>
-          <label className="flex items-center gap-1 text-xs text-[var(--text-secondary)]">
-            <input type="checkbox" checked={excluded} onChange={(e) => setExcluded(e.target.checked)} />
-            Explicitly absent
-          </label>
-          <button
-            type="button"
-            onClick={submit}
-            disabled={add.isPending}
-            className="ml-auto rounded-md bg-[var(--accent)] px-3 py-1 text-sm text-black disabled:opacity-50"
-          >
-            {add.isPending ? "Adding…" : "Add phenotype"}
-          </button>
-        </div>
-      )}
+export function PhenotypeCapturePanel({ odysseyId }: { odysseyId: number }) {
+  const { data: features, isLoading, isError, isFetching, refetch } = usePhenotypes(odysseyId);
+  const remove = useDeletePhenotype(odysseyId);
+  const [selected, setSelected] = useState<HpoTerm | null>(null);
 
-      {actionError && (
-        <div
-          role="alert"
-          className="mb-3 rounded-md border border-[var(--critical)]/35 bg-[var(--critical)]/10 px-3 py-2 text-xs text-[var(--critical)]"
-        >
-          {actionError}
-        </div>
-      )}
-
-      {isLoading && <p className="text-sm text-[var(--text-muted)]">Loading…</p>}
-      {!isLoading && listError && (
-        <QueryErrorState
-          compact
-          message="Unable to load recorded phenotypes."
-          onRetry={() => void refetch()}
-          isRetrying={isFetching}
-        />
-      )}
-      {!isLoading && !listError && (features?.length ?? 0) === 0 && (
-        <p className="text-sm text-[var(--text-muted)]">No phenotypes recorded yet.</p>
-      )}
-
-      {!listError && (
-        <ul className="divide-y divide-[var(--surface-elevated)]">
-          {features?.map((f) => (
-            <li key={f.id} className="flex items-center gap-2 py-2">
-              <span className="text-sm text-[var(--text-primary)]">{f.hpo_label}</span>
-              <span className="font-mono text-xs text-[var(--text-muted)]">{f.hpo_id}</span>
-              {f.excluded && (
-                <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 text-xs text-[var(--accent)]">Absent</span>
-              )}
-              {f.severity_hpo_id && (
-                <span className="font-mono text-xs text-[var(--text-muted)]">sev:{f.severity_hpo_id}</span>
-              )}
-              <button
-                type="button"
-                aria-label={`Remove ${f.hpo_label}`}
-                disabled={remove.isPending}
-                onClick={() => handleRemove(f.id)}
-                className="ml-auto text-[var(--text-muted)] hover:text-[var(--primary)] disabled:opacity-50"
-              >
-                <Trash2 size={16} aria-hidden="true" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+  return (
+    <section>
+      <div className="section-head">
+        <h2 className="section-title">Phenotype</h2>
+        <span className="section-note">Findings in Human Phenotype Ontology (HPO) terms.</span>
+      </div>
+      <div className="stack">
+        <HpoAutocomplete onSelect={setSelected} />
+        {selected && <NewPhenotype key={selected.id} term={selected} odysseyId={odysseyId} onDone={() => setSelected(null)} />}
+        {remove.isError && <p className="form-error" role="alert">{apiErrorMessage(remove.error, "Unable to remove phenotype. Please try again.")}</p>}
+        {isLoading ? <div className="skeleton skeleton-text" role="status" aria-label="Loading phenotypes" />
+          : isError ? <QueryErrorState compact message="Unable to load recorded phenotypes." onRetry={() => void refetch()} isRetrying={isFetching} />
+          : !features?.length ? <p className="row-meta">No phenotypes recorded yet.</p>
+          : (
+            <ul className="rows">
+              {features.map((f) => (
+                <li key={f.id} className="row">
+                  <span className="row-main">
+                    <span className="row-title">{f.hpo_label}</span>
+                    <span className="row-meta mono">{f.hpo_id}</span>
+                    {describeModifiers(f) && <span className="row-meta">{describeModifiers(f)}</span>}
+                  </span>
+                  {f.excluded && <span className="badge">Absent</span>}
+                  <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Remove ${f.hpo_label}`} disabled={remove.isPending} onClick={() => remove.mutate(f.id)}><Trash2 size={15} aria-hidden="true" /></button>
+                </li>
+              ))}
+            </ul>
+          )}
+      </div>
     </section>
   );
 }

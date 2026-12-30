@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { fixturePassword } from "./helpers";
+import { fixturePassword, submitSignIn } from "./helpers";
 
 function watchDelivery(page: Page) {
   const frames: Array<{ event: string; body: string }> = [];
@@ -32,8 +32,8 @@ test("two users see presence, a new message, a reply and its notification over R
     await reader.goto("/login");
     await reader.getByLabel(/email/i).fill("reviewer@aurora.example");
     await reader.getByLabel(/password/i).fill(fixturePassword("reviewer"));
-    await reader.getByRole("button", { name: /^sign in$/i }).click();
-    await expect(reader.getByRole("heading", { name: /dashboard/i })).toBeVisible();
+    await submitSignIn(reader);
+    await expect(reader.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await reader.goto("/commons/general");
 
     // Wait on membership and the actual channel data, never a fixed setup delay.
@@ -50,15 +50,15 @@ test("two users see presence, a new message, a reply and its notification over R
 
     // Open the thread on the specific posted message, even in a nonempty channel.
     await received.hover();
-    await reader.locator("div.group").filter({ has: received }).getByTitle("Reply", { exact: true }).last().click();
+    await reader.locator("article, li, .message").filter({ has: received }).getByRole("button", { name: "Reply in thread" }).last().click();
     const reply = "Review received " + Date.now();
-    const input = reader.getByPlaceholder("Reply...", { exact: true });
+    const input = reader.getByRole("textbox", { name: "Reply to thread" });
     await input.fill(reply);
     await input.press("Enter");
     await expect.poll(() => senderFrames.some((frame) =>
       frame.event === "NotificationSent" && frame.body === reply
     ), { timeout: 6000 }).toBeTruthy();
-    await sender.getByRole("button", { name: "Notifications", exact: true }).first().click();
+    await sender.getByRole("button", { name: /^Notifications/ }).first().click();
     await expect(sender.getByRole("dialog", { name: "Notifications" }).getByText(reply, { exact: true })).toBeVisible();
     await other.close();
     await expect(sender.getByTitle("Message Aurora Reviewer")).toBeHidden();

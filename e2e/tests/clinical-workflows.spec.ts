@@ -5,7 +5,7 @@ test.describe("Synthetic case search and genomic analysis", () => {
 
   test("Ctrl+K searches the roster and opens the selected profile with Enter", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /dashboard/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await page.keyboard.press("Control+k");
     const picker = page.getByRole("dialog", { name: "Command palette" });
     const input = picker.getByRole("textbox");
@@ -32,14 +32,14 @@ test.describe("Synthetic case search and genomic analysis", () => {
     const survival = await initial;
     expect(survival.status()).toBe(200);
     expect((await survival.json()).data.gene).toBe("TP53");
-    const tabs = page.getByRole("tablist", {name:"Genomic analysis views"});
-    const first = tabs.getByRole("tab", { name: "Mutation-Survival" });
+    const tabs = page.getByRole("tablist");
+    const first = tabs.getByRole("tab", { name: "Survival by variant" });
     await expect(first).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("tabpanel")).toContainText(/no matching record/i);
     await first.focus();
     for (const [path, tab] of [
-      ["treatment-matrix", "Treatment-Variant Matrix"],
-      ["characterization", "Genomic Characterization"],
+      ["treatment-matrix", "Treatment-variant matrix"],
+      ["characterization", "Genomic characterization"],
     ]) {
       const completed = analysis(path);
       await page.keyboard.press("ArrowRight");
@@ -64,6 +64,6 @@ test.describe("Synthetic case search and genomic analysis", () => {
     const loaded = page.waitForResponse(res => /\/api\/genomics\/tumor-board\/\d+$/.test(new URL(res.url()).pathname));
     await patient.press("Enter");
     expect((await loaded).status()).toBe(200);
-    await expect(page.getByRole("heading", {name:"Evidence Summary"})).toBeVisible();
+    await expect(page.getByRole("heading", {name:"Recorded variants"})).toBeVisible();
   });
 });

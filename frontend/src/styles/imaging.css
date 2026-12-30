@@ -1,0 +1,79 @@
+/* Imaging course: one lane per modality or treatment on a shared time axis. */
+.course { position: relative; display: grid; grid-template-columns: minmax(96px, 168px) minmax(0, 1fr); gap: 0 14px; font-size: var(--text-sm); }
+.course-group { grid-column: 1 / -1; padding: 10px 0 2px; font-size: var(--text-xs); color: var(--text-muted); }
+.course-group:first-child { padding-top: 0; }
+.course-name { display: flex; align-items: center; min-height: 24px; line-height: 1.15; color: var(--text-secondary); overflow-wrap: anywhere; }
+.course-lane { position: relative; min-height: 24px; background: linear-gradient(var(--border-subtle), var(--border-subtle)) center / 100% 1px no-repeat; }
+.course-mark { position: absolute; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; }
+.course-mark::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--domain-imaging); box-shadow: 0 0 0 2px var(--surface-raised); }
+.course-mark:hover::before { inset: 5px; }
+.course-bar { position: absolute; top: 50%; height: 8px; margin-top: -4px; min-width: 4px; border-radius: 3px; background: var(--domain-medication); }
+.course-bar.is-earlier { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.course-bar.is-ongoing { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.course-axis { position: relative; grid-column: 2; height: 20px; margin-top: 4px; font-size: var(--text-xs); color: var(--text-muted); }
+.course-axis span { position: absolute; padding-left: 5px; border-left: 1px solid var(--border-hover); line-height: 1.2; white-space: nowrap; }
+.course-tip { position: absolute; z-index: 5; bottom: calc(100% + 4px); width: max-content; max-width: min(300px, 60vw); padding: 7px 11px; pointer-events: none; background: var(--surface-elevated); border: 1px solid var(--border-hover); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); color: var(--text-secondary); font-size: var(--text-sm); }
+.course-tip strong { display: block; color: var(--text-primary); }
+.course-tip.is-left { transform: translateX(-100%); }
+
+/* Lesion trends: one small chart per lesion on shared axes. */
+.trend-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.trend { margin: 0; min-width: 0; padding: 11px 12px 6px; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.trend figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; font-size: var(--text-sm); }
+.trend figcaption strong { color: var(--text-primary); overflow-wrap: anywhere; }
+.trend figcaption span { color: var(--text-muted); white-space: nowrap; }
+.trend .recharts-surface:focus, .trend .recharts-wrapper:focus { outline: none; }
+.trend .recharts-surface:focus-visible { outline: 2px solid var(--focus); }
+.trend-tip { padding: 6px 10px; background: var(--surface-elevated); border: 1px solid var(--border-hover); border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--text-secondary); }
+.trend-tip strong { display: block; color: var(--text-primary); }
+
+/* Ranked bars: the row is also the table. */
+.ranked { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.ranked th, .ranked td { padding: 5px 0; text-align: left; font-weight: 400; vertical-align: middle; }
+.ranked thead th { color: var(--text-muted); font-weight: 600; padding-bottom: 7px; }
+.ranked tbody th { width: 34%; padding-right: 12px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ranked .num { width: 1%; padding-left: 14px; text-align: right; white-space: nowrap; color: var(--text-primary); }
+.ranked thead .num { color: var(--text-muted); }
+.ranked-bar { display: block; height: 12px; min-width: 2px; border-radius: 0 3px 3px 0; background: var(--domain-imaging); }
+
+/* Similarity dimensions wear the colour of the record type they come from. */
+.dimension-genomic { --lane: var(--domain-genomic); } .dimension-volumetric { --lane: var(--domain-imaging); } .dimension-clinical { --lane: var(--domain-condition); }
+.dimension { display: grid; grid-template-columns: 78px minmax(0, 1fr) 56px; align-items: center; gap: 10px; min-height: 22px; font-size: var(--text-sm); color: var(--text-secondary); }
+.dimension > :last-child { text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.dimension.is-missing > :last-child { color: var(--text-muted); }
+.dimension-track { height: 8px; border-radius: 3px; background: var(--surface-elevated); overflow: hidden; }
+.dimension-track span { display: block; height: 100%; border-radius: 0 3px 3px 0; background: var(--lane); }
+.dimension.is-missing .dimension-track { background: repeating-linear-gradient(90deg, var(--border-hover) 0 3px, transparent 3px 7px) center / 100% 1px no-repeat; }
+.dimension input[type='range'] { width: 100%; accent-color: var(--lane); min-height: 24px; }
+.match { display: grid; gap: 12px 24px; grid-template-columns: minmax(0, 1fr); padding: 15px 16px; }
+.match-score { font-family: var(--font-display); font-size: 1.625rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.match-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.match-head > :last-child { text-align: right; flex-shrink: 0; }
+@media (min-width: 760px) { .match { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr); } .match > .match-wide { grid-column: 1 / -1; } }
+.outcome-bar { display: flex; gap: 2px; height: 14px; }
+.outcome-bar span { border-radius: 2px; min-width: 4px; }
+.outcome-key { display: flex; align-items: center; gap: 8px; }
+.outcome-key::before { content: ''; width: 9px; height: 9px; border-radius: 2px; background: var(--tone, var(--text-muted)); flex-shrink: 0; }
+.outcome-excellent, .outcome-good { --tone: var(--success); } .outcome-mixed { --tone: var(--warning); } .outcome-poor { --tone: var(--serious); } .outcome-failure { --tone: var(--critical); }
+.outcome-bar span { background: var(--tone); } .outcome-good { --tone: color-mix(in srgb, var(--success) 62%, var(--surface-raised)); }
+
+/* Viewer frame */
+.viewer-frame { position: relative; overflow: hidden; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-base); }
+.viewer-frame iframe { display: block; width: 100%; border: 0; }
+.viewer-cover { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--surface-base); }
+.viewer-tools { position: absolute; top: 8px; right: 8px; z-index: 3; display: flex; align-items: center; gap: 8px; }
+.viewer-messages { position: absolute; inset: auto 8px 8px; z-index: 3; display: grid; gap: 6px; }
+.choice-list { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.choice { padding: 9px 12px; border: 1px solid var(--border-default); border-radius: var(--radius-md); text-align: left; font-size: var(--text-sm); color: var(--text-muted); }
+.choice strong { display: block; color: var(--text-primary); font-weight: 600; }
+.choice:hover { border-color: var(--border-hover); }
+.choice[aria-pressed='true'] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.study-cell { min-width: 230px; }
+
+@media (max-width: 640px) {
+  .course { grid-template-columns: minmax(0, 1fr); }
+  .course-name { min-height: 0; padding-top: 5px; }
+  .course-axis { grid-column: 1; }
+  .ranked tbody th { width: 46%; }
+  .ranked:has(thead th:nth-child(4)) tbody th { width: 30%; }
+}

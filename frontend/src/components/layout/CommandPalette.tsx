@@ -5,32 +5,16 @@ import { useUiStore } from "@/stores/uiStore";
 import { useAbbyStore } from "@/stores/abbyStore";
 import { useAuthStore } from "@/stores/authStore";
 import apiClient from "@/lib/api-client";
-import {
-  LayoutDashboard,
-  Users,
-  MessageSquare,
-  Shield,
-  Settings,
-  Sparkles,
-  Search,
-  FileText,
-  HeartPulse,
-  Briefcase,
-  Calendar,
-  CheckCircle2,
-  ScanLine,
-  Dna,
-  Microscope,
-  BellRing,
-  Cpu,
-  type LucideIcon,
-} from "lucide-react";
+import { BookOpen, FileText, HeartPulse, Search, Sparkles, Sun, Users, type LucideIcon } from "lucide-react";
+import { navGroups, settingsItem } from "@/config/navigation";
+import type { HandbookPage } from "@/features/handbook/content";
 import { cn } from "@/lib/utils";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
 
 interface CommandItem {
   id: string;
   label: string;
+  hint?: string;
   group: string;
   icon: LucideIcon;
   action: () => void;
@@ -43,6 +27,8 @@ export function CommandPalette() {
   const { commandPaletteOpen, setCommandPaletteOpen } = useUiStore();
   const toggleAbbyPanel = useAbbyStore((s) => s.togglePanel);
   const isAdmin = useAuthStore((s) => s.isAdmin);
+  const isSuperAdmin = useAuthStore((s) => s.isSuperAdmin);
+  const toggleTheme = useUiStore((s) => s.toggleTheme);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -51,8 +37,11 @@ export function CommandPalette() {
   const [searchError, setSearchError] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  const latestSearch = useRef("");
+
   const fetchSearchResults = useCallback(
     async (q: string) => {
+      latestSearch.current = q;
       if (q.length < 2) {
         setSearchResults([]);
         setSearchError(false);
@@ -75,7 +64,7 @@ export function CommandPalette() {
         const items: CommandItem[] = (res.data.data?.results ?? []).map((r) => ({
           id: `search-${r.type}-${r.id}`,
           label: r.title,
-          group: "Search Results",
+          group: "Records",
           icon:
             r.type === "patient"
               ? Users
@@ -83,47 +72,50 @@ export function CommandPalette() {
                 ? HeartPulse
                 : FileText,
           action: () => navigate(r.url),
-          keywords: r.subtitle,
+          hint: r.subtitle,
         }));
-        setSearchResults(items);
+        if (latestSearch.current === q) setSearchResults(items);
       } catch {
+        if (latestSearch.current !== q) return;
         setSearchResults([]);
         setSearchError(true);
       } finally {
-        setSearching(false);
+        if (latestSearch.current === q) setSearching(false);
       }
     },
     [navigate],
   );
 
+  // The handbook text is large, so it loads with the first opening of the palette.
+  const [handbookPages, setHandbookPages] = useState<HandbookPage[]>([]);
+  useEffect(() => {
+    if (!commandPaletteOpen) return;
+    let current = true;
+    import("@/features/handbook/content").then((m) => { if (current) setHandbookPages(m.handbookPages); }, () => undefined);
+    return () => { current = false; };
+  }, [commandPaletteOpen]);
+
   const commands = useMemo<CommandItem[]>(() => {
-    const base: CommandItem[] = [
-      { id: "dashboard", label: "Dashboard", group: "Navigation", icon: LayoutDashboard, action: () => navigate("/"), keywords: "home overview" },
-      { id: "cases", label: "Cases", group: "Navigation", icon: Briefcase, action: () => navigate("/cases"), keywords: "case tumor board surgical review clinical" },
-      { id: "sessions", label: "Sessions", group: "Navigation", icon: Calendar, action: () => navigate("/sessions"), keywords: "session meeting tumor board mdc" },
-      { id: "profiles", label: "Patient Profiles", group: "Navigation", icon: Users, action: () => navigate("/profiles"), keywords: "patient person timeline clinical" },
-      { id: "rare-disease", label: "Rare Disease Odysseys", group: "Navigation", icon: Microscope, action: () => navigate("/rare-disease"), keywords: "odyssey hpo phenotype phenopacket" },
-      { id: "kb-alerts", label: "Reanalysis Alerts", group: "Navigation", icon: BellRing, action: () => navigate("/kb-alerts"), keywords: "clinvar clingen variant alert" },
-      { id: "decisions", label: "Decisions", group: "Navigation", icon: CheckCircle2, action: () => navigate("/decisions"), keywords: "decision vote recommendation follow-up" },
-      { id: "imaging", label: "Imaging", group: "Navigation", icon: ScanLine, action: () => navigate("/imaging"), keywords: "dicom ohif ct mr scan radiomics" },
-      { id: "genomics", label: "Genomics", group: "Navigation", icon: Dna, action: () => navigate("/genomics"), keywords: "vcf maf variant clinvar tumor board" },
-      { id: "copilot", label: "AI Copilot", group: "Navigation", icon: Cpu, action: () => navigate("/copilot"), keywords: "trials guidelines drug interactions prognosis" },
-      { id: "commons", label: "Commons", group: "Navigation", icon: MessageSquare, action: () => navigate("/commons"), keywords: "discussion chat channels wiki announcements" },
-      { id: "settings", label: "Settings", group: "Navigation", icon: Settings, action: () => navigate("/settings"), keywords: "preferences profile notifications security" },
-      { id: "ai", label: "Open AI Assistant", group: "Actions", icon: Sparkles, action: () => toggleAbbyPanel(), shortcut: "Ctrl+Shift+A", keywords: "abby chat ai assistant" },
+    const destinations = navGroups
+      .filter((group) => !group.adminOnly || isAdmin())
+      .flatMap((group) => group.items
+        .filter((item) => !item.superAdminOnly || isSuperAdmin())
+        .map((item): CommandItem => ({
+          id: item.path, label: item.label, hint: item.hint, group: group.label, icon: item.icon,
+          action: () => navigate(item.path), keywords: `${item.hint} ${item.keywords ?? ""}`,
+        })));
+    const pages = handbookPages.map((page): CommandItem => ({
+      id: `handbook-${page.id}`, label: page.title, hint: page.summary, group: "Handbook", icon: BookOpen,
+      action: () => navigate(`/handbook/${page.id}`), keywords: page.summary,
+    }));
+    return [
+      ...destinations,
+      { id: "settings", label: settingsItem.label, hint: settingsItem.hint, group: "Actions", icon: settingsItem.icon, action: () => navigate("/settings"), keywords: settingsItem.keywords },
+      { id: "theme", label: "Switch between Night and Day", group: "Actions", icon: Sun, action: toggleTheme, keywords: "theme dark light" },
+      { id: "ai", label: "Ask Abby", group: "Actions", icon: Sparkles, action: () => toggleAbbyPanel(), shortcut: "Ctrl+Shift+A", keywords: "abby chat ai assistant" },
+      ...pages,
     ];
-    if (isAdmin()) {
-      base.splice(base.length - 1, 0, {
-        id: "admin",
-        label: "Admin",
-        group: "Navigation",
-        icon: Shield,
-        action: () => navigate("/admin"),
-        keywords: "users roles settings administration health audit",
-      });
-    }
-    return base;
-  }, [navigate, toggleAbbyPanel, isAdmin]);
+  }, [navigate, toggleAbbyPanel, toggleTheme, isAdmin, isSuperAdmin, handbookPages]);
 
   // Debounced search
   useEffect(() => {
@@ -131,6 +123,8 @@ export function CommandPalette() {
     if (query.trim().length >= 2) {
       debounceRef.current = setTimeout(() => void fetchSearchResults(query.trim()), 300);
     } else {
+      latestSearch.current = "";
+      setSearching(false);
       setSearchResults([]);
       setSearchError(false);
     }
@@ -148,8 +142,8 @@ export function CommandPalette() {
             c.keywords?.toLowerCase().includes(q) ||
             c.group.toLowerCase().includes(q),
         )
-      : commands;
-    return [...navItems, ...searchResults];
+      : commands.filter((c) => c.group !== "Handbook");
+    return [...searchResults, ...navItems];
   }, [commands, query, searchResults]);
 
   // Group filtered results
@@ -217,14 +211,13 @@ export function CommandPalette() {
           <input
             ref={inputRef}
             className="command-palette-input"
-            placeholder="Type a command or search..."
+            placeholder="Find a patient, case, session, page or method"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             style={{ borderBottom: "none", paddingLeft: "var(--space-3)" }}
           />
         </div>
-        <div style={{ borderTop: "1px solid var(--border-default)" }} />
         <div className="command-palette-list" role="listbox" aria-label="Commands and search results">
           {searchError && query.trim().length >= 2 && (
             <div className="p-2">
@@ -266,13 +259,9 @@ export function CommandPalette() {
                     onMouseEnter={() => setSelectedIndex(idx)}
                   >
                     <item.icon size={16} />
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    <div className="min-w-0 flex-1 truncate">
                       <span>{item.label}</span>
-                      {item.group === "Search Results" && item.keywords && (
-                        <span style={{ marginLeft: 8, color: "var(--text-ghost)", fontSize: "var(--text-xs)" }}>
-                          {item.keywords}
-                        </span>
-                      )}
+                      {item.hint && <span className="ml-2 text-sm text-[var(--text-muted)]">{item.hint}</span>}
                     </div>
                     {item.shortcut && (
                       <span className="command-shortcut">{item.shortcut}</span>

@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
@@ -10,6 +10,14 @@ import { Routes, Route } from "react-router-dom";
 import { SimilarPatientsTab } from "../SimilarPatientsTab";
 import { OutcomeAssessmentModal } from "../OutcomeAssessmentModal";
 import PatientProfilePage from "@/features/patient-profile/pages/PatientProfilePage";
+
+beforeEach(() => {
+  server.use(
+    http.get("/api/fingerprint/patients/:id/outcome", ({ params }) =>
+      HttpResponse.json({ success: true, data: { patient_id: Number(params.id), has_outcome: false } }),
+    ),
+  );
+});
 
 afterEach(() => {
   resetStores();
@@ -55,7 +63,7 @@ describe("SimilarPatientsTab & FingerprintBanner contract", () => {
           data: {
             patient_id: 12,
             has_fingerprint: true,
-            encoder_version: "structured-v2",
+            encoder_version: "structured-v3",
             dimensions: { genomic: true, volumetric: false, clinical: true },
             confidence: { genomic: 0.8, volumetric: null, clinical: 0.9 },
             encoded_at: {
@@ -74,7 +82,7 @@ describe("SimilarPatientsTab & FingerprintBanner contract", () => {
           data: {
             patient_id: 12,
             has_fingerprint: true,
-            encoder_version: "structured-v2",
+            encoder_version: "structured-v3",
             dimensions: { genomic: true, volumetric: false, clinical: true },
             confidence: { genomic: 0.8, volumetric: null, clinical: 0.9 },
             encoded_at: {
@@ -137,9 +145,9 @@ describe("SimilarPatientsTab & FingerprintBanner contract", () => {
 
     await user.click(screen.getByRole("button", { name: /^encode$/i }));
 
-    // Full envelope updates banner with structured-v2 badge and search results render
+    // Full envelope updates banner with structured-v3 badge and search results render
     expect(await screen.findByTestId("fingerprint-encoder-version")).toHaveTextContent(
-      /structured record features \(structured-v2\)/i,
+      /structured record features \(structured-v3\)/i,
     );
     expect(await screen.findByText("Morgan, Alex")).toBeInTheDocument();
     expect(screen.getByText("84%")).toBeInTheDocument();
@@ -162,7 +170,7 @@ describe("SimilarPatientsTab & FingerprintBanner contract", () => {
           data: {
             patient_id: 15,
             has_fingerprint: true,
-            encoder_version: "structured-v2",
+            encoder_version: "structured-v3",
             dimensions: { genomic: false, volumetric: false, clinical: false },
             confidence: { genomic: null, volumetric: null, clinical: null },
             encoded_at: { genomic: null, volumetric: null, clinical: null },
@@ -224,6 +232,9 @@ describe("SimilarPatientsTab & FingerprintBanner contract", () => {
             dimensions: { genomic: false, volumetric: false, clinical: false },
           },
         }),
+      ),
+      http.get("/api/fingerprint/patients/19/outcome", () =>
+        HttpResponse.json({ success: true, data: { patient_id: 19, has_outcome: false } }),
       ),
       http.post("/api/fingerprint/patients/19/encode", () => {
         attempt += 1;

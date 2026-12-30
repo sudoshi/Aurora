@@ -61,7 +61,7 @@ describe("W6 Genomics upload UI, review status, and 403 delete handling", () => 
     expect(screen.getByText(".json, .json.gz")).toBeInTheDocument();
 
     // Genome build defaults to Unknown ("") with GRCh37 and GRCh38 options
-    const buildSelect = screen.getByLabelText("Genome Build") as HTMLSelectElement;
+    const buildSelect = screen.getByLabelText("Genome build") as HTMLSelectElement;
     expect(buildSelect.value).toBe("");
     const optionValues = Array.from(buildSelect.options).map((o) => o.value);
     expect(optionValues).toEqual(["", "GRCh37", "GRCh38"]);
@@ -104,7 +104,7 @@ describe("W6 Genomics upload UI, review status, and 403 delete handling", () => 
 
     const fileInput = screen.getByLabelText("Variant file");
     await user.upload(fileInput, new File(["{}"], "bundle.json", { type: "application/json" }));
-    await user.selectOptions(screen.getByLabelText("Genome Build"), "GRCh37");
+    await user.selectOptions(screen.getByLabelText("Genome build"), "GRCh37");
     await user.click(screen.getByRole("button", { name: /upload & parse/i }));
 
     await waitFor(() => {
@@ -154,7 +154,7 @@ describe("W6 Genomics upload UI, review status, and 403 delete handling", () => 
       createMockUser({ id: 5, roles: ["clinician"] }),
     );
 
-    renderWithProviders(<GenomicsPage />);
+    renderWithProviders(<GenomicsPage />, { initialRoute: "/genomics?tab=uploads" });
 
     const otherDeleteBtn = await screen.findByRole("button", {
       name: /delete other-user\.json\.gz/i,
@@ -162,7 +162,7 @@ describe("W6 Genomics upload UI, review status, and 403 delete handling", () => 
     expect(otherDeleteBtn).toBeDisabled();
 
     // Renders review status badge and Unknown genome build
-    expect(screen.getAllByText("review").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Review").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("Unknown").length).toBeGreaterThanOrEqual(1);
 
     // Triggering a 403 delete displays a clear alert and closes the modal
@@ -281,7 +281,7 @@ describe("W6 Genomics upload UI, review status, and 403 delete handling", () => 
       ),
     );
 
-    renderWithProviders(<GenomicsPage />);
+    renderWithProviders(<GenomicsPage />, { initialRoute: "/genomics?tab=uploads" });
     expect(await screen.findByText(/2 skipped, 2 parse errors/i)).toBeInTheDocument();
   });
 
@@ -319,7 +319,7 @@ describe("W6 Genomics upload UI, review status, and 403 delete handling", () => 
       ),
     );
 
-    const { container } = renderWithProviders(<GenomicsPage />);
+    const { container } = renderWithProviders(<GenomicsPage />, { initialRoute: "/genomics?tab=uploads" });
     expect(await screen.findByText("report.fhir.json.gz")).toBeInTheDocument();
     expect((await axe(container)).violations).toEqual([]);
 
@@ -369,16 +369,16 @@ describe("W6 Genomics upload UI, review status, and 403 delete handling", () => 
         }),
       );
 
-      renderWithProviders(<GenomicsPage />);
+      renderWithProviders(<GenomicsPage />, { initialRoute: "/genomics?tab=uploads" });
 
-      expect(await screen.findByText("parsing")).toBeInTheDocument();
+      expect(await screen.findByText("Parsing")).toBeInTheDocument();
       expect(fetchCount).toBe(1);
 
       // Advance past 3s active poll interval -> status transitions to review
       await act(async () => {
         await vi.advanceTimersByTimeAsync(3100);
       });
-      expect(await screen.findByText("review")).toBeInTheDocument();
+      expect(await screen.findByText("Review")).toBeInTheDocument();
       const settledCount = fetchCount;
 
       // Advance another 10s -> zero idle fetches once settled

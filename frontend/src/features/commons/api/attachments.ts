@@ -23,6 +23,10 @@ async function uploadAttachment(
   return data.data;
 }
 
+async function deleteAttachment(id: number): Promise<void> {
+  await apiClient.delete(`/commons/attachments/${id}`);
+}
+
 // ---------------------------------------------------------------------------
 // TanStack Query hooks
 // ---------------------------------------------------------------------------
@@ -42,5 +46,13 @@ export function useUploadAttachment() {
     onSuccess: (_data, variables) => {
       void qc.invalidateQueries({ queryKey: [MESSAGES_KEY, variables.slug] });
     },
+  });
+}
+
+export function useDeleteAttachment() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: deleteAttachment,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: [MESSAGES_KEY] }),
   });
 }

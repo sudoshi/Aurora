@@ -76,8 +76,8 @@ export interface GenomicClinVarAnnotationResult {
 
 export interface GenomicVariant {
   id: number;
-  upload_id: number;
-  source_id: number;
+  upload_id: number | null;
+  source_id: number | null;
   person_id: number | null;
   sample_id: string | null;
   chromosome: string | null;
@@ -136,6 +136,8 @@ export interface GenomicCohortCriterion {
 export interface GenomicsStats {
   total_uploads: number;
   total_variants: number;
+  pathogenic_count?: number;
+  vus_count?: number;
   mapped_variants: number;
   review_required: number;
   uploads_by_status: Record<string, number>;
@@ -156,6 +158,8 @@ export interface ClinVarVariant {
   id: number;
   variation_id: string | null;
   rs_id: string | null;
+  /** ClinVar title with the transcript and protein change. */
+  name?: string | null;
   chromosome: string | null;
   position: number | null;
   reference_allele: string | null;
@@ -193,6 +197,8 @@ export interface ClinVarStatus {
   last_sync_build: string | null;
   last_sync_papu: boolean | null;
   sync_status?: ClinVarSyncStatus;
+  /** False where the operator has not connected this site to NCBI. */
+  sync_available?: boolean;
   sync_error?: string | null;
   syncs: ClinVarSyncLogEntry[];
 }
@@ -289,22 +295,78 @@ export interface PrecisionRecommendation {
   rationale: string;
 }
 
+export interface PanelImagingStudy {
+  id: number;
+  modality: string | null;
+  study_date: string | null;
+  description: string | null;
+  body_part: string | null;
+  measurement_count: number;
+}
+
 export interface RadiogenomicsPanel {
-  patient: {
-    person_id: number;
-    gender: string | null;
-    year_of_birth: number | null;
-    race: string | null;
-    ethnicity: string | null;
-  };
-  variants: {
-    all: number;
-    actionable: number;
-    vus: number;
-    other: number;
-    details: GenomicVariant[];
-  };
+  imaging: { studies: PanelImagingStudy[] };
   drug_exposures: DrugExposure[];
   correlations: VariantDrugCorrelation[];
   recommendations: PrecisionRecommendation[];
+}
+
+/** Entry of the built-in gene and drug list behind the radiogenomics panel. */
+export interface ReferenceDrugInteraction {
+  gene_symbol: string;
+  drug_name: string;
+  relationship: string;
+  mechanism: string;
+  evidence_level: string;
+  evidence_summary: string;
+}
+
+// --- FHIR report ---
+
+export interface FhirReportMeta {
+  standard?: string;
+  implementation_guide?: string;
+  profile?: string;
+  variant_count?: number;
+  scope?: string;
+}
+
+export interface FhirResource extends Record<string, unknown> {
+  resourceType: string;
+  id?: string;
+}
+
+export interface FhirReport {
+  bundle: { resourceType: string; id?: string; entry?: { resource: FhirResource }[] } & Record<string, unknown>;
+  meta: FhirReportMeta;
+}
+
+// --- Canonical identifiers ---
+
+export interface VariantCanonicalId {
+  id: number;
+  genomic_variant_id: number;
+  caid: string | null;
+  clinvar_variation_id: string | null;
+  dbsnp_rs: string | null;
+  vrs_id: string | null;
+  assembly: string | null;
+  baseline_significance: string | null;
+  baseline_review_status: string | null;
+  baselined_at: string | null;
+}
+
+/** One row of an uploaded file before import. */
+export interface StagedVariant {
+  id: number;
+  sample_id: string | null;
+  mapping_status: string;
+  mapping_message: string | null;
+  chromosome: string;
+  position: number;
+  reference_allele: string;
+  alternate_allele: string;
+  gene_symbol: string | null;
+  variant: string | null;
+  patient: { id: number; first_name: string | null; last_name: string | null; mrn: string } | null;
 }

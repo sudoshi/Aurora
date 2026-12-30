@@ -3,8 +3,6 @@ import type {
   AbbyQueryRequest,
   AbbyQueryResponse,
   AbbyFeedbackRequest,
-  AbbyConversationSummary,
-  AbbyConversationMessage,
 } from "../types/abby";
 
 export async function queryAbby(
@@ -55,11 +53,6 @@ export async function queryAbby(
       payload?.message_id != null ? String(payload.message_id) : undefined,
     content: payload?.reply ?? payload?.message ?? "",
     suggestions: payload?.suggestions ?? [],
-    sources: [],
-    object_references: [],
-    collections_searched: [],
-    retrieval_time_ms: 0,
-    generation_time_ms: 0,
     conversation_id:
       typeof payload?.conversation_id === "number"
         ? payload.conversation_id
@@ -74,46 +67,4 @@ export async function submitFeedback(
   feedback: AbbyFeedbackRequest
 ): Promise<void> {
   await apiClient.post("/commons/abby/feedback", feedback);
-}
-
-export async function listAbbyConversations(): Promise<AbbyConversationSummary[]> {
-  const { data } = await apiClient.get<{
-    data?: AbbyConversationSummary[] | { data?: AbbyConversationSummary[] };
-  }>("/abby/conversations?per_page=20");
-
-  if (Array.isArray(data?.data)) return data.data;
-  if (data?.data && typeof data.data === "object" && Array.isArray(data.data.data)) {
-    return data.data.data;
-  }
-  return [];
-}
-
-export async function fetchAbbyConversation(
-  conversationId: number,
-): Promise<{
-  id: number;
-  title: string | null;
-  page_context: string;
-  messages: AbbyConversationMessage[];
-}> {
-  const { data } = await apiClient.get<{
-    data?: {
-      id: number;
-      title: string | null;
-      page_context: string;
-      messages: AbbyConversationMessage[];
-    };
-    id?: number;
-    title?: string | null;
-    page_context?: string;
-    messages?: AbbyConversationMessage[];
-  }>(`/abby/conversations/${conversationId}`);
-
-  if (data?.data) return data.data;
-  return {
-    id: data.id ?? conversationId,
-    title: data.title ?? null,
-    page_context: data.page_context ?? "general",
-    messages: data.messages ?? [],
-  };
 }

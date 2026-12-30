@@ -1,57 +1,76 @@
-import type { ChannelMember } from "../../types";
-import { avatarColor } from "../../utils/avatarColor";
+import { useState } from "react";
+import { MessageCircle, UserMinus } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { toast } from "@/components/ui/Toast";
+import { apiErrorMessage } from "@/lib/api-error";
+import { humanize } from "@/lib/dates";
+import { PersonPicker, type Person } from "@/features/cases/components/PersonPicker";
+import { usePeopleSearch } from "@/features/collaboration/hooks/usePeopleSearch";
+import type { Channel, ChannelMember, PresenceUser } from "../../types";
+import { useAddMember, useRemoveMember } from "../../api";
+import { useOpenDirectMessage } from "../../hooks/useOpenDirectMessage";
+import { Initials } from "../Initials";
+
+const ROLE_ORDER = { owner: 0, admin: 1, member: 2 };
 
 interface MemberListProps {
+  channel: Channel;
   members: ChannelMember[];
+  currentMember?: ChannelMember;
+  onlineUsers: PresenceUser[];
 }
 
-export function MemberList({ members }: MemberListProps) {
-  if (members.length === 0) {
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
-        <p className="text-[13px] font-medium text-muted-foreground">No members</p>
-      </div>
-    );
+export function MemberList({ channel, members, currentMember, onlineUsers }: MemberListProps) {
+  const openDirectMessage = useOpenDirectMessage();
+  const remove = useRemoveMember();
+  const manages = currentMember !== undefined && currentMember.role !== "member";
+  const online = new Set(onlineUsers.map((user) => user.id));
+  const sorted = [...members].sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || a.user.name.localeCompare(b.user.name));
+
+  function removeMember(member: ChannelMember) {
+    remove.mutate({ slug: channel.slug, memberId: member.id }, {
+      onSuccess: () => toast.success(`${member.user.name} was removed from #${channel.slug}`),
+      onError: (error) => toast.error(apiErrorMessage(error, "The person could not be removed.")),
+    });
   }
 
-  const sorted = [...members].sort((a, b) => {
-    const roleOrder = { owner: 0, admin: 1, member: 2 };
-    return (roleOrder[a.role] ?? 2) - (roleOrder[b.role] ?? 2);
-  });
+  return (
+    <>
+      {manages && channel.visibility === "private" && channel.type !== "dm" && <AddPerson channel={channel} members={members} />}
+      <ul className="rows">
+        {sorted.map((member) => {
+          const isSelf = member.id === currentMember?.id;
+          return (
+            <li key={member.id} className="row">
+              <Initials name={member.user.name} />
+              <span className="row-main">
+                <span className="row-title">{member.user.name}{isSelf ? " (you)" : ""}</span>
+                <span className="row-meta">{[member.role !== "member" && humanize(member.role), online.has(member.user_id) && "online"].filter(Boolean).join(", ") || "Member"}</span>
+              </span>
+              {!isSelf && <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Write to ${member.user.name}`} onClick={() => openDirectMessage(member.user_id)}><MessageCircle size={15} aria-hidden="true" /></button>}
+              {!isSelf && manages && member.role !== "owner" && <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label={`Remove ${member.user.name}`} title="Remove from channel" disabled={remove.isPending} onClick={() => removeMember(member)}><UserMinus size={15} aria-hidden="true" /></button>}
+            </li>
+          );
+        })}
+      </ul>
+      {members.length === 0 && <p className="section-note">Nobody has joined yet.</p>}
+    </>
+  );
+}
+
+function AddPerson({ channel, members }: { channel: Channel; members: ChannelMember[] }) {
+  const add = useAddMember();
+  const [query, setQuery] = useState("");
+  const [person, setPerson] = useState<Person | null>(null);
+  const search = usePeopleSearch(query);
+  const present = new Set(members.map((member) => member.user_id));
+  const results = { ...search, data: search.data?.filter(({ id }) => !present.has(id)) };
 
   return (
-    <div className="flex-1 overflow-y-auto">
-      <div className="px-3 py-2">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-          {members.length} {members.length === 1 ? "member" : "members"}
-        </p>
-      </div>
-      {sorted.map((member) => (
-        <div
-          key={member.id}
-          className="flex items-center gap-2.5 px-3 py-2 hover:bg-muted/30"
-        >
-          <div
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white"
-            style={{ backgroundColor: avatarColor(member.user_id) }}
-          >
-            {member.user.name
-              .split(" ")
-              .map((p) => p[0])
-              .join("")
-              .toUpperCase()
-              .slice(0, 2)}
-          </div>
-          <div className="min-w-0 flex-1">
-            <span className="text-xs font-medium text-foreground">{member.user.name}</span>
-          </div>
-          {member.role !== "member" && (
-            <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
-              {member.role}
-            </span>
-          )}
-        </div>
-      ))}
+    <div className="form-group">
+      <PersonPicker id="add-person" label="Add a person" selected={person} onSelect={setPerson} query={query} onQuery={setQuery} results={results} />
+      <Button disabled={!person || add.isPending} onClick={() => { if (person) add.mutate({ slug: channel.slug, userId: person.id }, { onSuccess: () => setPerson(null) }); }}>Add</Button>
+      {add.isError && <p role="alert" className="form-error">{apiErrorMessage(add.error, "The person could not be added.")}</p>}
     </div>
   );
 }

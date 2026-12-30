@@ -37,7 +37,7 @@ class PhenotypeFeatureController extends Controller
     {
         $feature = PhenotypeFeature::findOrFail($phenotype);
 
-        if ($feature->recorded_by !== $request->user()->id && ! $request->user()->hasRole('admin')) {
+        if ($feature->recorded_by !== $request->user()->id && ! $request->user()->hasRole(['admin', 'super-admin'])) {
             return ApiResponse::error('Unauthorized', 403);
         }
 

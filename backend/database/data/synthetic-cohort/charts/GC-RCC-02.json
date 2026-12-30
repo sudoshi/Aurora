@@ -1,0 +1,2255 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "GC-RCC-02",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-E5803634",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "cd23e16c41b7e783db55cf27646d9c75b9ba662302d7cb11274a38de26c09c55",
+        "set": {
+          "concept_code": "2160-0",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-1": {
+        "sha256": "d512398f691c3f3ea206fe1ba18d93cb750597602fac2952d98db65cf48d99da",
+        "set": {
+          "concept_code": "2160-0",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-2": {
+        "sha256": "1012c8424bc4f610573603fe7b751dedb4f104b5df024852292c4de96febb36f",
+        "set": {
+          "concept_code": "2532-0",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-3": {
+        "sha256": "cbd58c1bfcc363b196bfb5bf76f8a3fb3ad83c2a841f429aee4fe0cf5c047e55",
+        "set": {
+          "concept_code": "2532-0",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-4": {
+        "sha256": "6adc7bd1c4a0580bad03d32ea57d78ccd6174d5df5d3d8b0cc8e452e132ba8cd",
+        "set": {
+          "concept_code": "2532-0",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-5": {
+        "sha256": "5d0e8e23d235f6730310023a9381474fca059a25072d49a0d0990cf2ef972a39",
+        "set": {
+          "concept_code": "718-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-6": {
+        "sha256": "effd76dabd746c1b31105630af6aad71c64e96007364dc01f5c63d1061ed34a3",
+        "set": {
+          "concept_code": "718-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-7": {
+        "sha256": "5bdfb525f9afb36aa9fb6aab02891f572589117a0fa06d3ad550beecca3679c5",
+        "set": {
+          "concept_code": "3016-3",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-8": {
+        "sha256": "5b0f2184fe116aeea82cbe0c138a7e7859e855e64a2c8d45d33f7e5f40939e71",
+        "set": {
+          "concept_code": "3016-3",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-9": {
+        "sha256": "2826e0847b336898bcd6e38834dc253f063a9aafc0393b4c8048400fdabf05e8",
+        "set": {
+          "concept_code": "17861-6",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "19f66deca4a32f328cd1c7eac90a60b15a71f15fae9f3e4baccca849c626ab7e",
+        "set": {
+          "concept_code": "C64.1",
+          "vocabulary": "ICD10CM"
+        }
+      },
+      "base-1": {
+        "sha256": "51508d82d4d6777a0e9f4cd08c628468b5ce7b6a3daa5c5aca137d6d8748a1d5",
+        "set": {
+          "onset_date": "2025-03-05",
+          "body_site": "Both lungs"
+        }
+      },
+      "base-2": {
+        "sha256": "008b9095343404e9de1d48678cb114215e8f977d14972eacd17ff3660688afe6",
+        "set": {
+          "onset_date": "2024-01-10"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "8b73fa4e6e9db8cf9f11ca6ab58a14b0215cf3204c4647bf62a304c12aa59c11",
+        "set": {
+          "concept_code": "1547545",
+          "vocabulary": "RxNorm",
+          "prescriber": "Liora Caspen, MD"
+        }
+      },
+      "base-1": {
+        "sha256": "83e02b3a8b7fc4f176f559df59965a220e0b785f269c286847e49e1ef851a63d",
+        "set": {
+          "concept_code": "1242999",
+          "vocabulary": "RxNorm",
+          "prescriber": "Liora Caspen, MD"
+        }
+      },
+      "base-2": {
+        "sha256": "ec98d3828aafa0bb6bc3bba84043eccebbf9733ef39b8d3fa3b491f866c23d86",
+        "set": {
+          "concept_code": "36437",
+          "vocabulary": "RxNorm",
+          "prescriber": "Elian Veylor, MD"
+        }
+      }
+    },
+    "drug_eras": {
+      "base-0": {
+        "sha256": "5d1b5fa715e68f8a8264a4f90e0c18fc10314a2466b8f70a04aaee051a5ac90f",
+        "set": {}
+      },
+      "base-1": {
+        "sha256": "f1f5a4186ad8c33c77ecf43c1c52df08495af2aa21e1f166ed6817962f8f6f62",
+        "set": {}
+      },
+      "base-2": {
+        "sha256": "7f8c62a6534e7d105305af6f472d02e05f025fd7db9cc8d84c8d36d24d1f676f",
+        "set": {}
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "173f03562fd85abbf58f1efbb855c4be044ff0041f8da78e2954a7507f2bfe37",
+        "set": {
+          "study_uid": "2.25.286712678122968773315455369097320674011",
+          "body_part": "chest_abdomen_pelvis",
+          "num_series": 3,
+          "num_instances": 627,
+          "description": "Staging of the right renal tumor with bilateral nodules",
+          "accession_number": "AV4EC86D1A"
+        }
+      },
+      "base-1": {
+        "sha256": "19c8d835289ee8041efb830f5ec78aa3e2603bc52d0857fd37fca6e49e068914",
+        "set": {
+          "study_uid": "2.25.93600942694197725964579703932295895621",
+          "body_part": "chest_abdomen_pelvis",
+          "num_series": 3,
+          "num_instances": 627,
+          "description": "Different rates of response in the chest and kidney",
+          "accession_number": "AV04F4BA85"
+        }
+      },
+      "base-2": {
+        "sha256": "d62fee70d00af4b644667f50d770c10450eac0107a0794c0040e4a94e05b62ce",
+        "set": {
+          "study_uid": "2.25.215655111235615036780117934035284364153",
+          "body_part": "chest_abdomen_pelvis",
+          "num_series": 3,
+          "num_instances": 627,
+          "description": "Renal regression with disappearance of the left nodule",
+          "accession_number": "AVF2D2AE53"
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0": {
+        "sha256": "750275fb57f904b33da62bef547b8a0ae6e1d2a4ab1ba260866685b263763caa",
+        "set": {
+          "measurement_name": "Upper pole renal tumor",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right kidney",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-03-05 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-1"
+        }
+      },
+      "base-1": {
+        "sha256": "bda1fa4bc0ec1fc649467703e2f87bfccdd7a1a66b950a691e1c603028d52f26",
+        "set": {
+          "measurement_name": "Lateral basal nodule",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right lower lobe",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-03-05 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      },
+      "base-2": {
+        "sha256": "97e76423c781c764d71dd3cf673b44a251090ffd656fbc4e2750d2daecf725d4",
+        "set": {
+          "measurement_name": "Anterior nodule",
+          "measurement_type": "longest_diameter",
+          "body_site": "Left upper lobe",
+          "laterality": "left",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-03-05 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      },
+      "base-3": {
+        "sha256": "58ecb83024dd30873246e73453ba8c6add76b870bb2ce2e697ba9ba33e2644a9",
+        "set": {
+          "measurement_name": "Upper pole renal tumor",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right kidney",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-07-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-1-1"
+        }
+      },
+      "base-4": {
+        "sha256": "c21e40751e257ea07f381acef4dcc206f2c339dde89368c185ba466b019164fc",
+        "set": {
+          "measurement_name": "Lateral basal nodule",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right lower lobe",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-07-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-1-2"
+        }
+      },
+      "base-5": {
+        "sha256": "2226686927739fe7c3b11b02ac17fd9883a7ef5ccb3192dc8f5f18d261fe8c68",
+        "set": {
+          "measurement_name": "Anterior nodule",
+          "measurement_type": "longest_diameter",
+          "body_site": "Left upper lobe",
+          "laterality": "left",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-07-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-1-2"
+        }
+      },
+      "base-6": {
+        "sha256": "207111788c01fe72ffe13df7beb60908c289e6ce68abf353a3bdf8a79464a59b",
+        "set": {
+          "measurement_name": "Upper pole renal tumor",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right kidney",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-11-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-1"
+        }
+      },
+      "base-7": {
+        "sha256": "9011a734070546ec882ec17fd73bf2759048346f7c4221ab037cde4b9ad5fd9a",
+        "set": {
+          "measurement_name": "Lateral basal nodule",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right lower lobe",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-11-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-2"
+        }
+      }
+    },
+    "outcome_trajectories": {
+      "base-0": {
+        "sha256": "f318b9df87c1a7f9a763bb89649149a53ecee9af168cc2b9767af696563de4d2",
+        "set": {
+          "clinician_factors": "Delayed renal shrinkage with earlier regression of bilateral pulmonary deposits. Thyroid function recovered on replacement while cancer therapy continued.",
+          "hindsight_note": "The left nodule disappeared. The small right basal focus and measurable renal tumor support partial response.",
+          "assessed_at": "2026-12-28 16:30:00",
+          "computed_at": "2026-12-28 16:30:00",
+          "decision_tags": [
+            "immunotherapy-TKI-combo",
+            "partial-response",
+            "VHL-BAP1",
+            "treatment-associated-hypothyroidism"
+          ]
+        },
+        "earlier": {
+          "e827803974f7ad657f0d0ed630d3516770499a2fbd50f84575a6b1418dad9f45": [
+            "computed_at",
+            "decision_tags"
+          ]
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "50467d60be4dc1ab67cd989a75fe03ccac9f9ae72c65a30cab334fcbcca7542f",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000551.4:c.266T>C (p.Leu89Pro)",
+          "position": 10142113,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-2": {
+        "sha256": "6b3854a8c8cc0f91f6e336403767dcee8ab771cf9485de83a88d6ec76484a9a6",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_004656.4:c.2050C>T (p.Gln684Ter)",
+          "position": 52402608,
+          "ref_allele": "G",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-3": {
+        "sha256": "9d47eabcde039ae286d76da3763fb388c90d2808c556caab9a58ba1513f7e686",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_001405607.1:c.3168G>T (p.Lys1056Asn)",
+          "position": 52587353,
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned."
+        }
+      },
+      "allele-4": {
+        "sha256": "c97fae2354852f34993a93ae4d95d87bd89614766708a655d781788b86a93d38",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_014159.7:c.4492C>T (p.Gln1498Ter)",
+          "position": 47116717,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, single submitter"
+        }
+      },
+      "allele-5": {
+        "sha256": "623bcf26b25a3420179dda2fbe5cd37dfe86a6fd1b8779ab07c668a7a80d7709",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_004187.5:c.2785_2787delinsTGG (p.Arg929Trp)",
+          "variant_type": "MNV",
+          "position": 53196880,
+          "ref_allele": "CGA",
+          "alt_allele": "TGG",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "VUS",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned."
+        }
+      },
+      "allele-6": {
+        "sha256": "15b5677bd4e9dd76806c185ee9716e7a0d58a9be4d2e4fcb2f953d25c4a53995",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_004958.4:c.6625C>G (p.Leu2209Val)",
+          "position": 11124535,
+          "ref_allele": "G",
+          "alt_allele": "C",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined."
+        }
+      },
+      "allele-7": {
+        "sha256": "2d0cae6147f0e6097572045e8a9dbb6dd700b9816f1fcb9177b02ae1b27c70f7",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_198253.3:c.-146C>T",
+          "position": 1295135,
+          "ref_allele": "G",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "no assertion criteria provided"
+        }
+      },
+      "allele-8": {
+        "sha256": "b6b9f1d861448e70a769e0bb92003fcb685f473a6b711c567b058ba60d0c00b7",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000546.6:c.733G>A (p.Gly245Ser)",
+          "position": 7674230,
+          "ref_allele": "C",
+          "alt_allele": "T",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "reviewed by expert panel"
+        }
+      },
+      "allele-9": {
+        "sha256": "0a6a9a2e0681873817f4d7c3704bb6e4ffbd9a78f779f0f5dba9acea200c99bf",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "CDKN2A single-copy loss",
+          "position": null,
+          "clinical_significance": "VUS",
+          "actionability": "Gene-level copy call with no sequenced breakpoints. MANE interval 9:21967752–21974857."
+        }
+      },
+      "allele-10": {
+        "sha256": "fb4d67c4e85a7b458dc2cc545b11ea97f417065524e41c16783adc271ee7d312",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000268.4:c.970C>T (p.Gln324Ter)",
+          "position": 29668417,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, single submitter"
+        }
+      },
+      "allele-11": {
+        "sha256": "b63fc96a1d7c10dc55ebdac5bc302899e37cd3188084e388633982207a1a77b4",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_003073.5:c.602G>A (p.Arg201Gln)",
+          "position": 23803396,
+          "ref_allele": "G",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned.",
+          "clinvar_review_status": "no assertion criteria provided"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "5b81051c62f0b6944b43cdda482ddadf923ee0edf70f2c1b8d9ae93e344344c2",
+        "set": {
+          "attending_provider": "Zeran Ollen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-03-05 07:30:00",
+          "discharge_date": "2025-03-05 18:30:00"
+        },
+        "earlier": {
+          "0f8abe387b542a5806b5ec0aea05c3ef974ea8b86216b2b3c290418e1cb7ba1f": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "ed49dacede8d8115f0827919a53bbe365f3c339285f6b4f1d8679034bc5bd632",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-04-15 07:30:00",
+          "discharge_date": "2025-04-15 18:30:00"
+        }
+      },
+      "base-2": {
+        "sha256": "98f68d5283a1a89edac1ef42becffc853e7835c05e4f7b428506587466478b6b",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-07-20 07:30:00",
+          "discharge_date": "2025-07-20 18:30:00"
+        },
+        "earlier": {
+          "094db6661d1cc0444f4eb465f2c3a465227a3b91d89a475c4814dba06543bc18": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "c198a35880b9a1567e472c1be831e9b38513436fb47b14013c2cb6a9d7ea6a3c",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-11-15 07:30:00",
+          "discharge_date": "2025-11-15 18:30:00"
+        },
+        "earlier": {
+          "c849cdf0e2da00363b7f5b179c077fb7043c9c5e164f64941858d59f1a1f9ef3": [
+            "attending_provider"
+          ]
+        }
+      },
+      "2025-08-12": {
+        "sha256": "1647b1f51644de5028c5ff2d1f19c5866bd16afb7901a40fee9ca38014bf8f7d",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-05-21": {
+        "sha256": "a6a1082988cebd151f0fa9916634bfd53ebd6ce83ad9786fd2b41419c4c1a101",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    },
+    "imaging_segmentations": {
+      "base-0": {
+        "sha256": "75adcd578863f4112e2032299cead18fd20b94350fa8cb6d20dc50c2c7571619",
+        "set": {
+          "segmentation_uid": "2.25.36691033296053864535195845073595573532",
+          "algorithm": "synthetic",
+          "label": "Upper pole renal tumor",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-0"
+        }
+      },
+      "base-1": {
+        "sha256": "b7ad29968ebee643b3da494637da9f373c5c11ae80387d7a325de6d1eadb3fe5",
+        "set": {
+          "segmentation_uid": "2.25.327706484552974008861092808301396312403",
+          "algorithm": "synthetic",
+          "label": "Lateral basal nodule",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-1",
+          "volume_mm3": 2210
+        }
+      },
+      "base-2": {
+        "sha256": "13e89f137b8feed5381b78d87f8526a4ae05e405a9a96e9bb6648d6aa2587136",
+        "set": {
+          "segmentation_uid": "2.25.247692450948861883062638867597143479483",
+          "algorithm": "synthetic",
+          "label": "Anterior nodule",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-2",
+          "volume_mm3": 710
+        }
+      },
+      "base-3": {
+        "sha256": "5071a6805db3d3a2c0c3c674bd8ebac35c34f5a767aed6b4155d4f783eec3850",
+        "set": {
+          "segmentation_uid": "2.25.154133373947592397476296266588915409825",
+          "algorithm": "synthetic",
+          "label": "Upper pole renal tumor",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-3"
+        }
+      },
+      "base-4": {
+        "sha256": "98cb9c5d50069182c082f6e73a2b2f373644619a53101b30afa78e297e212cce",
+        "set": {
+          "segmentation_uid": "2.25.279728657004652606948646151367181771486",
+          "algorithm": "synthetic",
+          "label": "Lateral basal nodule",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-4",
+          "volume_mm3": 388
+        }
+      },
+      "base-5": {
+        "sha256": "03b81090a4b0a3a9572207cbd949c52a0d12578272bb6a771988dbb5866062af",
+        "set": {
+          "segmentation_uid": "2.25.145874201146820234047617532772060172456",
+          "algorithm": "synthetic",
+          "label": "Anterior nodule",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-5",
+          "volume_mm3": 134
+        }
+      },
+      "base-6": {
+        "sha256": "240a1618c6c14cadd42ce6eff51e4b1bc3e70057f0a8f02697ad9d8dc8221124",
+        "set": {
+          "segmentation_uid": "2.25.120013091234649003634922958939302010697",
+          "algorithm": "synthetic",
+          "label": "Upper pole renal tumor",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-6"
+        }
+      },
+      "base-7": {
+        "sha256": "31c574b563a56ccccb9695cd934bf345e2ec36a392bf49c42505b5e522499136",
+        "set": {
+          "segmentation_uid": "2.25.225487474029112665507741863394984326428",
+          "algorithm": "synthetic",
+          "label": "Lateral basal nodule",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-RCC-02:imaging_segmentations:base-7",
+          "volume_mm3": 88
+        }
+      }
+    },
+    "clinical_notes": {
+      "2025-08-12-consult_note": {
+        "sha256": "95699fef1ec3d0794f09cbd00c0dce50309e283a81575608cf7a96c36b300eb9",
+        "fill": [
+          "author"
+        ]
+      },
+      "2026-05-21-progress_note": {
+        "sha256": "1bd44df8e6298380076bffbe8c7eb45a4bee9fdcb729fdc23a1c515f7871054c",
+        "fill": [
+          "author"
+        ]
+      }
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Renal cell carcinoma, clear cell type",
+      "era_start": "2025-02-05",
+      "occurrence_count": 1
+    },
+    "history-1": {
+      "concept_name": "Pulmonary metastases",
+      "era_start": "2025-03-05",
+      "occurrence_count": 1
+    },
+    "history-2": {
+      "concept_name": "Depression",
+      "era_start": "2024-01-10",
+      "occurrence_count": 1
+    },
+    "E03.2": {
+      "concept_name": "Treatment-associated primary hypothyroidism",
+      "era_start": "2025-08-12",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "E03.2": {
+      "concept_name": "Treatment-associated primary hypothyroidism",
+      "concept_code": "E03.2",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-08-12"
+    }
+  },
+  "observations": {
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Pembrolizumab",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "First-line immune checkpoint treatment of metastatic clear cell carcinoma",
+      "observed_at": "2025-04-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Axitinib",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "VEGF receptor inhibition in combination with pembrolizumab",
+      "observed_at": "2025-04-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Sertraline",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Relapse prevention following an episode of depression",
+      "observed_at": "2024-01-10 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-10582-2025-08-12": {
+      "observation_name": "Medication indication · Levothyroxine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Symptomatic hypothyroidism during systemic therapy",
+      "observed_at": "2025-08-12 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Immediate urticaria following trimethoprim-sulfamethoxazole. Tolerated contrast on each restaging examination.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Her mother had autoimmune thyroid disease. A paternal aunt received treatment for depression. No known familial renal tumors.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Manages a plant nursery and lives with her sister. Never smoked. Organizes infusion visits around weekly deliveries and runs a walking group.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "ECOG 1. Avoids lifting heavy bags of soil but walks a mile most days. PHQ-9 score 3 with no self-harm thoughts.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "value_text": "ECOG 1",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "VHL interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000551.4:c.266T>C (p.Leu89Pro) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 182979.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-2": {
+      "observation_name": "BAP1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_004656.4:c.2050C>T (p.Gln684Ter) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 30302.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-3": {
+      "observation_name": "PBRM1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_001405607.1:c.3168G>T (p.Lys1056Asn) · VUS. Tumor panel. No stand-alone treatment implication assigned. ClinVar 4298835.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-4": {
+      "observation_name": "SETD2 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_014159.7:c.4492C>T (p.Gln1498Ter) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 4873609.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-5": {
+      "observation_name": "KDM5C interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_004187.5:c.2785_2787delinsTGG (p.Arg929Trp) · VUS. Tumor panel. No stand-alone treatment implication assigned. Ensembl VEP.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-6": {
+      "observation_name": "MTOR interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_004958.4:c.6625C>G (p.Leu2209Val) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 3390892.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-7": {
+      "observation_name": "TERT interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_198253.3:c.-146C>T · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 2443072.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-8": {
+      "observation_name": "TP53 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000546.6:c.733G>A (p.Gly245Ser) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 12365.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-9": {
+      "observation_name": "CDKN2A interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "CDKN2A single-copy loss. Gene-level copy call with no sequenced breakpoints. MANE interval 9:21967752–21974857.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-10": {
+      "observation_name": "NF2 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000268.4:c.970C>T (p.Gln324Ter) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 2587693.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-11": {
+      "observation_name": "SMARCB1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_003073.5:c.602G>A (p.Arg201Gln) · VUS. Tumor panel. No stand-alone treatment implication assigned. ClinVar 438304.",
+      "observed_at": "2025-03-19 10:20:00",
+      "category": "genomics"
+    },
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Staging of the right renal tumor with bilateral nodules",
+      "observed_at": "2025-03-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First treatment with the primary in place",
+      "observed_at": "2025-04-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Different rates of response in the chest and kidney",
+      "observed_at": "2025-07-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Renal regression with disappearance of the left nodule",
+      "observed_at": "2025-11-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-02-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Right upper pole core material",
+      "observed_at": "2025-02-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-03-19": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Right basal nodule compared with the renal sample",
+      "observed_at": "2025-03-19 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-08-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Slower morning routine and sensitivity to cold",
+      "observed_at": "2025-08-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Discussion of delayed nephrectomy",
+      "observed_at": "2026-05-21 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-07": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Persistent but smaller right renal primary",
+      "observed_at": "2026-12-07 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Continued systemic treatment with a small pulmonary residual",
+      "observed_at": "2026-12-28 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-09-23": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Reassess stamina six weeks after starting thyroid hormone",
+      "observed_at": "2025-09-23 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "medications": {
+    "10582-2025-08-12": {
+      "drug_name": "Levothyroxine",
+      "concept_code": "10582",
+      "vocabulary": "RxNorm",
+      "dose_value": 50,
+      "dose_unit": "mcg",
+      "route": "oral",
+      "frequency": "each morning",
+      "start_date": "2025-08-12",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    }
+  },
+  "drug_eras": {
+    "10582-2025-08-12": {
+      "drug_name": "Levothyroxine",
+      "era_start": "2025-08-12",
+      "gap_days": 0
+    }
+  },
+  "measurements": {
+    "cr-2025-04-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.92,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "cr-2025-08-12": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "cr-2025-11-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.98,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "cr-2026-05-21": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.03,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "cr-2026-12-07": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.01,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "ldh-2025-04-15": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 275.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "ldh-2025-08-12": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 200.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "ldh-2026-05-21": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 181.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "ldh-2026-12-07": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 177.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "hb-2025-04-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "hb-2025-07-20": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.5,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "hb-2025-08-12": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "hb-2026-05-21": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "hb-2026-12-07": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.7,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "cal-2025-04-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.1,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "cal-2025-07-20": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.8,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "cal-2025-08-12": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.6,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "cal-2025-11-15": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.7,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "cal-2026-05-21": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.6,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "cal-2026-12-07": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.7,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "wbc-2025-03-05": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "wbc-2025-04-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "wbc-2025-07-20": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "wbc-2025-08-12": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "wbc-2025-11-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "wbc-2026-05-21": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "wbc-2026-12-07": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "tsh-2025-03-05": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.4,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "tsh-2025-08-12": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 14.1,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "tsh-2025-11-15": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.7,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "tsh-2026-05-21": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.2,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "tsh-2026-12-07": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.6,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "ft4-2025-03-05": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "ft4-2025-04-15": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "ft4-2025-07-20": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.88,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "ft4-2025-08-12": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.58,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "L",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "ft4-2025-11-15": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "ft4-2026-05-21": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "ft4-2026-12-07": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "alt-2025-03-05": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 28.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "alt-2025-04-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 29.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "alt-2025-07-20": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 36.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "alt-2025-08-12": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 32.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "alt-2025-11-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "alt-2026-05-21": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 30.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "alt-2026-12-07": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 28.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "upcr-2025-03-05": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "upcr-2025-04-15": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 81.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "upcr-2025-07-20": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 159.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 150,
+      "abnormal_flag": "H",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "upcr-2025-08-12": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 144.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "upcr-2025-11-15": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 135.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "upcr-2026-05-21": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 115.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "upcr-2026-12-07": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "sbp-2025-03-05": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 121.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "sbp-2025-04-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 122.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "sbp-2025-07-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "sbp-2025-08-12": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "sbp-2025-11-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 129.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "sbp-2026-05-21": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 128.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "sbp-2026-12-07": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 125.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "dbp-2025-03-05": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "dbp-2025-04-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "dbp-2025-07-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "dbp-2025-08-12": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "dbp-2025-11-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "dbp-2026-05-21": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "dbp-2026-12-07": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "pulse-2025-03-05": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "pulse-2025-04-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "pulse-2025-07-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "pulse-2025-08-12": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 56.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "pulse-2025-11-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 73.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "pulse-2026-05-21": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "pulse-2026-12-07": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "o2-2025-03-05": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-05 09:15:00"
+    },
+    "o2-2025-04-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-15 09:15:00"
+    },
+    "o2-2025-07-20": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-07-20 09:15:00"
+    },
+    "o2-2025-08-12": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-08-12 09:15:00"
+    },
+    "o2-2025-11-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-15 09:15:00"
+    },
+    "o2-2026-05-21": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-21 09:15:00"
+    },
+    "o2-2026-12-07": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "tsh-2025-09-23": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.1,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-23 09:15:00"
+    },
+    "ft4-2025-09-23": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.02,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-23 09:15:00"
+    },
+    "pulse-2025-09-23": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 66,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-23 09:15:00"
+    }
+  },
+  "procedures": {
+    "2025-02-05-50200": {
+      "procedure_name": "Percutaneous renal mass biopsy",
+      "concept_code": "50200",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-02-05",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Upper pole renal mass",
+      "laterality": "Right",
+      "notes": "Biopsy of the right renal primary."
+    },
+    "2025-03-19-32408": {
+      "procedure_name": "Image-guided percutaneous lung biopsy",
+      "concept_code": "32408",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-03-19",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Right lower lobe",
+      "laterality": "Right",
+      "notes": "CT-guided biopsy of a peripheral nodule for staging."
+    },
+    "2025-04-15-96413": {
+      "procedure_name": "Intravenous antineoplastic infusion",
+      "concept_code": "96413",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-04-15",
+      "performer": "Liora Caspen, MD",
+      "body_site": "Peripheral vein",
+      "notes": "Pembrolizumab infusion at start of axitinib."
+    },
+    "2025-11-15-71260": {
+      "procedure_name": "Contrast-enhanced CT of the chest",
+      "concept_code": "71260",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-11-15",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Chest",
+      "notes": "Pulmonary target comparison after thyroid replacement."
+    },
+    "2025-11-15-74177": {
+      "procedure_name": "Contrast CT of the abdomen and pelvis",
+      "concept_code": "74177",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-11-15",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Abdomen and pelvis",
+      "notes": "Upper pole primary now 55 mm without obstruction."
+    },
+    "2026-12-07-74177": {
+      "procedure_name": "Contrast CT of the abdomen and pelvis",
+      "concept_code": "74177",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-07",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Abdomen and pelvis",
+      "notes": "Primary down to 44 mm, with a patent right renal vein."
+    },
+    "2026-12-07-71260": {
+      "procedure_name": "Contrast-enhanced CT of the chest",
+      "concept_code": "71260",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-07",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Thorax",
+      "notes": "Thin sections demonstrate a 4 mm residual on the right and no recurrent left nodule."
+    }
+  },
+  "visits": {
+    "2025-02-05": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-02-05 07:30:00",
+      "discharge_date": "2025-02-05 18:30:00",
+      "attending_provider": "Ilyan Marreth, MD",
+      "department": "Renal pathology"
+    },
+    "2025-03-19": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-19 07:30:00",
+      "discharge_date": "2025-03-19 18:30:00",
+      "attending_provider": "Ilyan Marreth, MD",
+      "department": "Pulmonary pathology"
+    },
+    "2025-08-12": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-08-12 07:30:00",
+      "discharge_date": "2025-08-12 18:30:00",
+      "attending_provider": "Meya Ternall, MD",
+      "department": "Endocrine clinic"
+    },
+    "2026-05-21": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-21 07:30:00",
+      "discharge_date": "2026-05-21 18:30:00",
+      "attending_provider": "Zeran Ollen, MD",
+      "department": "Urology"
+    },
+    "2026-12-07": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-07 07:30:00",
+      "discharge_date": "2026-12-07 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-12-28": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-28 07:30:00",
+      "discharge_date": "2026-12-28 18:30:00",
+      "attending_provider": "Liora Caspen, MD",
+      "department": "Renal conference"
+    },
+    "2025-09-23": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-09-23 07:30:00",
+      "discharge_date": "2025-09-23 18:30:00",
+      "attending_provider": "Meya Ternall, MD",
+      "department": "Endocrine clinic"
+    }
+  },
+  "clinical_notes": {
+    "2025-02-05-pathology_report": {
+      "visit_key": "2025-02-05",
+      "note_type": "pathology_report",
+      "title": "Right upper pole core material",
+      "author": "Ilyan Marreth, MD",
+      "authored_at": "2025-02-05 14:10:00",
+      "content": "Microscopy\nSeveral cores contain sheets of clear cells with fine branching vessels and focal hemorrhage. The viable tissue expresses PAX8 and CAIX. CK7 is limited to entrapped tubules. There is no convincing papillary architecture. Grading on this small sample is limited by heterogeneity of the lesion.\n\nDiagnosis and comment\nFindings support clear cell renal cell carcinoma. The outside abdominal examination did not include the full chest. We have requested staging information and preserved a block with high tumor content for molecular analysis. Suspected metastatic disease will require correlation with the thoracic findings."
+    },
+    "2025-03-05-radiology_report": {
+      "visit_key": "base-0",
+      "note_type": "radiology_report",
+      "title": "Staging of the right renal tumor with bilateral nodules",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-03-05 14:10:00",
+      "content": "Findings\nA 72 mm enhancing right upper pole mass deforms the renal contour. The renal vein is patent and the collecting system is not obstructed. A peripheral 18 mm right lower lobe nodule and a 12 mm anterior left upper lobe nodule have similar enhancement. No nodal or osseous disease is identified.\n\nImpression\nBilateral lung nodules suspicious for spread from the renal primary. The right lower lobe focus offers a peripheral biopsy route. All three sites are suitable for measurement with a baseline sum of 102 mm. There is no local complication requiring immediate intervention."
+    },
+    "2025-03-19-pathology_report": {
+      "visit_key": "2025-03-19",
+      "note_type": "pathology_report",
+      "title": "Right basal nodule compared with the renal sample",
+      "author": "Ilyan Marreth, MD",
+      "authored_at": "2025-03-19 14:10:00",
+      "content": "Microscopy\nThe nodule contains clear cells arranged around a vascular network without a lepidic component. Tumor nuclei stain for PAX8 and are negative for TTF-1. The morphology matches the renal core. The renal panel shows VHL p.Leu89Pro and a truncating BAP1 variant. Constitutional origin cannot be determined in tumor tissue.\n\nDiagnosis and comment\nMetastatic clear cell renal carcinoma is confirmed in the right lung. The left nodule was not sampled but has a similar radiographic appearance. We have informed urology so that systemic treatment and the timing of any nephrectomy can be considered together."
+    },
+    "2025-04-15-consult_note": {
+      "visit_key": "base-1",
+      "note_type": "consult_note",
+      "title": "First treatment with the primary in place",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-04-15 14:10:00",
+      "content": "Clinical findings\nShe is working full time and has no hematuria or flank pain. Mood has been stable for over a year on sertraline 50 mg daily. Blood pressure is 122/74, TSH 2.5, creatinine 0.92 and urine protein to creatinine ratio 81 mg/g. She prefers initial systemic treatment while the renal primary is asymptomatic.\n\nOpinion and recommendations\nPembrolizumab 200 mg every three weeks began today with axitinib 5 mg by mouth twice daily. She will record home pressures and call about diarrhea, new headache or a sudden change in energy. Urology will review the response with us before scheduling any operation."
+    },
+    "2025-07-20-radiology_report": {
+      "visit_key": "base-2",
+      "note_type": "radiology_report",
+      "title": "Different rates of response in the chest and kidney",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-07-20 14:10:00",
+      "content": "Findings\nThe right upper pole mass is unchanged in maximum diameter at 72 mm with a larger central low-attenuation area. The right basal nodule is 10 mm and the left upper lobe lesion 7 mm. No new pulmonary or hepatic focus. There is no renal vein thrombus or hydronephrosis.\n\nImpression\nThe sum has decreased from 102 to 89 mm and remains in the stable range. Both pulmonary targets have decreased substantially while the renal diameter is unchanged. The decreased enhancement of the primary is recorded separately from its size."
+    },
+    "2025-08-12-consult_note": {
+      "visit_key": "2025-08-12",
+      "note_type": "consult_note",
+      "title": "Slower morning routine and sensitivity to cold",
+      "author": "Meya Ternall, MD",
+      "authored_at": "2025-08-12 14:10:00",
+      "content": "Clinical findings\nShe began wearing a coat in the greenhouse and has had trouble opening the shop on time. She still enjoys meeting customers and has no persistent sadness or loss of interest. Pulse 56, blood pressure 132/76. TSH increased from 8.2 on July 20 to 14.1 with free T4 0.58. Baseline thyroid testing was normal.\n\nOpinion and recommendations\nThe pattern supports primary hypothyroidism arising during combined therapy. We started levothyroxine 50 micrograms in the morning and arranged repeat testing. Sertraline will remain unchanged. She and her sister will let us know if mood or sleep deteriorate independently of the thyroid symptoms."
+    },
+    "2025-11-15-radiology_report": {
+      "visit_key": "base-3",
+      "note_type": "radiology_report",
+      "title": "Renal regression with disappearance of the left nodule",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-11-15 14:10:00",
+      "content": "Findings\nThe upper pole primary now measures 55 mm on the same oblique axial plane. Residual enhancing tissue is visible laterally. A 6 mm right basal nodule persists. The former left upper lobe nodule cannot be identified on thin sections and is recorded as zero. No additional nodules or enlarged nodes.\n\nImpression\nThe target sum is 61 mm compared with a pretreatment 102 mm. This is a partial response involving both renal and pulmonary sites. There is still viable-appearing tissue in the right kidney without local obstruction."
+    },
+    "2026-05-21-progress_note": {
+      "visit_key": "2026-05-21",
+      "note_type": "progress_note",
+      "title": "Discussion of delayed nephrectomy",
+      "author": "Zeran Ollen, MD",
+      "authored_at": "2026-05-21 14:10:00",
+      "content": "Interval history and examination\nShe reports improved stamina on thyroid replacement and is managing a full delivery schedule at the nursery. There has been no gross hematuria, right flank tenderness or febrile episode. Creatinine is 1.03, hemoglobin 12.3 and TSH 3.2. Blood pressure remains controlled without an additional agent.\n\nAssessment and plan\nWe reviewed how an operation could interrupt systemic therapy and reduce renal reserve. She prefers to wait while the primary remains asymptomatic and the chest continues to improve. The next study will be reviewed for residual enhancing tumor, renal vein involvement and any new disease outside the kidney."
+    },
+    "2026-12-07-radiology_report": {
+      "visit_key": "2026-12-07",
+      "note_type": "radiology_report",
+      "title": "Persistent but smaller right renal primary",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-07 14:10:00",
+      "content": "Findings\nA 44 mm mixed solid and cystic mass remains in the upper right kidney. The lateral enhancing component is smaller and the vein is clear. A sharply defined 4 mm right lower lobe focus remains measurable on thin sections. The left upper lobe lesion is still absent. There is no new visceral or skeletal lesion.\n\nImpression\nThe sum of 48 mm is consistent with continued partial response. The renal primary accounts for most of the residual target burden. There is no collecting system or vascular finding to suggest an urgent local complication."
+    },
+    "2026-12-28-mdt_note": {
+      "visit_key": "2026-12-28",
+      "note_type": "mdt_note",
+      "title": "Continued systemic treatment with a small pulmonary residual",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2026-12-28 14:10:00",
+      "content": "Conference review\nThe board reviewed the paired lung windows showing disappearance of the left target and persistence of the tiny right basal focus. The renal lesion has declined from 72 to 44 mm. TSH and free T4 have normalized on replacement. She walks regularly and reports no current mood symptoms requiring a medication change.\n\nRecommendations and ownership\nWe favored continued therapy with another combined review before deciding on deferred surgery. She will contact urology earlier for bleeding or pain. The team will review urine protein, blood pressure, thyroid indices and mood at follow-up. Her preference for maintaining independent work remains central to timing."
+    },
+    "2025-09-23-progress_note": {
+      "visit_key": "2025-09-23",
+      "note_type": "progress_note",
+      "title": "Thyroid recovery and residual fatigue on delivery days",
+      "author": "Meya Ternall, MD",
+      "authored_at": "2025-09-23 14:35:00",
+      "content": "Response to replacement\nShe can open the nursery on time again but still naps after unloading the morning delivery. She no longer wears a coat in the greenhouse. Her sister confirms that Karen wants to see customers and has been planning the fall display. There has been no change in interest or sleep initiation.\n\nFollow-up\nPulse has risen to 66, free T4 to 1.02 and TSH has fallen to 5.1. We agreed to keep the 50 microgram morning dose and check the next set with oncology in November. She describes taking the tablet before eating. We left the antidepressant prescription unchanged."
+    }
+  },
+  "imaging_series": {
+    "base-0-1": {
+      "study_key": "base-0",
+      "series_uid": "2.25.134246888464405969101662491214055273124",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial venous phase",
+      "num_instances": 225
+    },
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.34744272691735642180635982902468566893",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 304
+    },
+    "base-0-3": {
+      "study_key": "base-0",
+      "series_uid": "2.25.73437368008506266487641995043497015558",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal soft tissue reconstructions",
+      "num_instances": 98
+    },
+    "base-1-1": {
+      "study_key": "base-1",
+      "series_uid": "2.25.207924769624053046059755780813867637290",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial venous phase",
+      "num_instances": 225
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.175519548998852966215329640937400537024",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 304
+    },
+    "base-1-3": {
+      "study_key": "base-1",
+      "series_uid": "2.25.131476588813870977039980319001894200024",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal soft tissue reconstructions",
+      "num_instances": 98
+    },
+    "base-2-1": {
+      "study_key": "base-2",
+      "series_uid": "2.25.28318780765813317248319317416555453150",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial venous phase",
+      "num_instances": 225
+    },
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.291757364006850567141827413909501625389",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 304
+    },
+    "base-2-3": {
+      "study_key": "base-2",
+      "series_uid": "2.25.68308685739255159565869137292222935225",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal soft tissue reconstructions",
+      "num_instances": 98
+    },
+    "2026-12-07-CT-1": {
+      "study_key": "2026-12-07-CT",
+      "series_uid": "2.25.19721545072204595945394859431994177792",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial venous phase",
+      "num_instances": 225
+    },
+    "2026-12-07-CT-2": {
+      "study_key": "2026-12-07-CT",
+      "series_uid": "2.25.83437616158239978296415073385109233464",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 304
+    },
+    "2026-12-07-CT-3": {
+      "study_key": "2026-12-07-CT",
+      "series_uid": "2.25.169587490451229009219090135523005111602",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal soft tissue reconstructions",
+      "num_instances": 98
+    }
+  },
+  "imaging_measurements": {
+    "base-2-2": {
+      "study_key": "base-2",
+      "measurement_name": "Anterior nodule",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 3,
+      "body_site": "Left upper lobe",
+      "laterality": "left",
+      "value_numeric": 0,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-11-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-2-2"
+    },
+    "2026-12-07-CT-0": {
+      "study_key": "2026-12-07-CT",
+      "measurement_name": "Upper pole renal tumor",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 1,
+      "body_site": "Right kidney",
+      "laterality": "right",
+      "value_numeric": 44,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-07 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-07-CT-1"
+    },
+    "2026-12-07-CT-1": {
+      "study_key": "2026-12-07-CT",
+      "measurement_name": "Lateral basal nodule",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 2,
+      "body_site": "Right lower lobe",
+      "laterality": "right",
+      "value_numeric": 4,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-07 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-07-CT-2"
+    },
+    "2026-12-07-CT-2": {
+      "study_key": "2026-12-07-CT",
+      "measurement_name": "Anterior nodule",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 3,
+      "body_site": "Left upper lobe",
+      "laterality": "left",
+      "value_numeric": 0,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-07 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-07-CT-2"
+    }
+  },
+  "imaging_studies": {
+    "2026-12-07-CT": {
+      "study_uid": "2.25.226741288049706066916035600732219134694",
+      "study_date": "2026-12-07",
+      "modality": "CT",
+      "body_part": "chest_abdomen_pelvis",
+      "description": "Persistent but smaller right renal primary",
+      "accession_number": "AV6548FC63",
+      "num_series": 3,
+      "num_instances": 627
+    }
+  }
+}

@@ -329,7 +329,7 @@ class SystemHealthController extends Controller
         }
 
         try {
-            $response = Http::timeout(3)->get("{$url}/health");
+            $response = Http::timeout(3)->get("{$url}/federation/health");
 
             if ($response->successful()) {
                 return [

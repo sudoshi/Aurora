@@ -1,5 +1,5 @@
 import apiClient from "@/lib/api-client";
-import type { KbAlertPage, KbAlertSeverity, KbAlertStatus, KbChangeAlert } from "../types";
+import type { KbAlertFilters, KbAlertPage, KbAlertStatus, KbChangeAlert } from "../types";
 
 export async function getPatientKbAlerts(patientId: number, status?: KbAlertStatus): Promise<KbChangeAlert[]> {
   const { data } = await apiClient.get(`/patients/${patientId}/kb-alerts`, { params: status ? { status } : {} });
@@ -7,7 +7,7 @@ export async function getPatientKbAlerts(patientId: number, status?: KbAlertStat
 }
 
 export async function getKbAlertWorklist(
-  params?: { status?: KbAlertStatus; severity?: KbAlertSeverity },
+  params?: KbAlertFilters,
 ): Promise<KbAlertPage> {
   const { data } = await apiClient.get("/kb-alerts", { params });
   return data;

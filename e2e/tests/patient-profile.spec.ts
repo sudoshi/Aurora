@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { openRecordView, recordView } from "./helpers";
 
 interface PatientListRow {
   id: number;
@@ -68,12 +69,10 @@ async function openResolvablePatientProfile(page: Page): Promise<void> {
     .first();
 
   await expect(row).toBeVisible({ timeout: 10_000 });
-  await row.click();
+  await row.getByRole("link").first().click();
 
-  await expect(
-    page.getByRole("heading", { name: /patient profile/i })
-  ).toBeVisible({ timeout: 10_000 });
-  await expect(page.getByText(`Patient #${patient!.id}`)).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/profiles/${patient!.id}$`));
+  await expect(page.locator("main").getByText(patient!.mrn, { exact: true })).toBeVisible({ timeout: 10_000 });
 }
 
 test.describe("Patient profile navigation", () => {
@@ -82,7 +81,7 @@ test.describe("Patient profile navigation", () => {
 
     // Heading visible
     await expect(
-      page.getByRole("heading", { name: /patient profiles/i })
+      page.getByRole("heading", { name: "Patients", exact: true })
     ).toBeVisible();
 
     // The table renders either patient rows or an explicit empty state.
@@ -94,28 +93,19 @@ test.describe("Patient profile navigation", () => {
   test("navigate to patient profile and view tabs", async ({ page }) => {
     await openResolvablePatientProfile(page);
 
-    // View mode buttons are visible
-    await expect(
-      page.getByRole("button", { name: /timeline/i })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: /labs/i })
-    ).toBeVisible();
+    for (const view of ["Summary", "Timeline", "All records", "Labs and vitals", "Visits", "Notes", "Imaging", "Genomics", "Similar patients"]) {
+      await expect(recordView(page, view)).toBeVisible();
+    }
   });
 
   test("can switch between view modes", async ({ page }) => {
     await openResolvablePatientProfile(page);
 
-    // Click Timeline button and assert content appears
-    await page.getByRole("button", { name: /timeline/i }).click();
-    await expect(
-      page.locator("main").getByText(/timeline|visit|event|date/i).first()
-    ).toBeVisible({ timeout: 10_000 });
-
-    // Click Labs button and assert content appears
-    await page.getByRole("button", { name: /labs/i }).click();
-    await expect(
-      page.locator("main").getByText(/labs|results|test|value/i).first()
-    ).toBeVisible({ timeout: 10_000 });
+    await openRecordView(page, "Timeline");
+    await expect(page).toHaveURL(/view=timeline/);
+    await openRecordView(page, "Labs and vitals");
+    await expect(page).toHaveURL(/view=labs/);
+    await page.reload();
+    await expect(recordView(page, "Labs and vitals")).toHaveAttribute("aria-current", "page");
   });
 });

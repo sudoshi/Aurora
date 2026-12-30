@@ -1,128 +1,64 @@
 import { useState, type FormEvent } from "react";
-import { useCreateChannel } from "../../api";
 import { useNavigate } from "react-router-dom";
 import { Modal } from "@/components/ui/Modal";
+import { Button } from "@/components/ui/Button";
+import { apiErrorMessage } from "@/lib/api-error";
+import { useCreateChannel } from "../../api";
 
-interface CreateChannelModalProps {
-  onClose: () => void;
+function toSlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/[\s-]+/g, "-").slice(0, 100);
 }
 
-export function CreateChannelModal({ onClose }: CreateChannelModalProps) {
+export function CreateChannelModal({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
-  const createChannel = useCreateChannel();
+  const create = useCreateChannel();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [type, setType] = useState<"topic" | "custom">("topic");
   const [visibility, setVisibility] = useState<"public" | "private">("public");
-  const [error, setError] = useState<string | null>(null);
+  const slug = toSlug(name);
 
-  const slug = name
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .slice(0, 100);
-
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
+  function submit(event: FormEvent) {
+    event.preventDefault();
     if (!slug) return;
-    setError(null);
-
-    createChannel.mutate(
-      { name, slug, description: description || undefined, type, visibility },
-      {
-        onSuccess: (channel) => {
-          navigate(`/commons/${channel.slug}`);
-          onClose();
-        },
-        onError: (err: unknown) => {
-          const message =
-            err instanceof Error ? err.message : "Failed to create channel";
-          setError(message);
-        },
+    create.mutate({ name: name.trim(), slug, description: description.trim() || undefined, visibility }, {
+      onSuccess: (channel) => {
+        navigate(`/commons/${channel.slug}`);
+        onClose();
       },
-    );
+    });
   }
 
   return (
     <Modal
       open
       onClose={onClose}
-      title="Create Channel"
+      title="New channel"
       size="sm"
       footer={
         <>
-          <button type="button" className="btn btn-ghost" onClick={onClose}>
-            Cancel
-          </button>
-          <button
-            type="submit"
-            form="create-channel-form"
-            className="btn btn-primary"
-            disabled={!slug || createChannel.isPending}
-          >
-            {createChannel.isPending ? "Creating..." : "Create Channel"}
-          </button>
+          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button type="submit" form="create-channel-form" variant="primary" disabled={!slug || create.isPending}>{create.isPending ? "Creating" : "Create channel"}</Button>
         </>
       }
     >
-      <form id="create-channel-form" onSubmit={handleSubmit}>
+      <form id="create-channel-form" onSubmit={submit}>
         <div className="form-group">
-          <label className="form-label">Channel Name</label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. data-quality"
-            autoFocus
-            className="form-input"
-          />
-          {slug && (
-            <p className="form-helper">
-              Slug: <span className="font-mono">#{slug}</span>
-            </p>
-          )}
+          <label className="form-label" htmlFor="channel-name">Name</label>
+          <input id="channel-name" autoFocus maxLength={100} className="form-input" value={name} onChange={(event) => setName(event.target.value)} placeholder="data-quality" />
+          {slug && <p className="form-helper">People will see it as #{slug}.</p>}
         </div>
-
         <div className="form-group">
-          <label className="form-label">
-            Description <span style={{ color: "var(--text-ghost)" }}>(optional)</span>
-          </label>
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="What is this channel about?"
-            rows={2}
-            className="form-input form-textarea"
-          />
+          <label className="form-label" htmlFor="channel-description">What it is for</label>
+          <textarea id="channel-description" className="form-input form-textarea" rows={2} value={description} onChange={(event) => setDescription(event.target.value)} />
         </div>
-
-        <div style={{ display: "flex", gap: "var(--space-4)" }}>
-          <div className="form-group" style={{ flex: 1 }}>
-            <label className="form-label">Type</label>
-            <select
-              value={type}
-              onChange={(e) => setType(e.target.value as "topic" | "custom")}
-              className="form-input form-select"
-            >
-              <option value="topic">Topic</option>
-              <option value="custom">Custom</option>
-            </select>
-          </div>
-          <div className="form-group" style={{ flex: 1 }}>
-            <label className="form-label">Visibility</label>
-            <select
-              value={visibility}
-              onChange={(e) => setVisibility(e.target.value as "public" | "private")}
-              className="form-input form-select"
-            >
-              <option value="public">Public</option>
-              <option value="private">Private</option>
-            </select>
-          </div>
+        <div className="form-group">
+          <label className="form-label" htmlFor="channel-visibility">Who can read it</label>
+          <select id="channel-visibility" className="form-input form-select" value={visibility} onChange={(event) => setVisibility(event.target.value === "private" ? "private" : "public")}>
+            <option value="public">Everyone in the workspace</option>
+            <option value="private">Only people you add</option>
+          </select>
         </div>
-
-        {error && <p className="form-error">{error}</p>}
+        {create.isError && <p role="alert" className="form-error">{apiErrorMessage(create.error, "The channel could not be created. Try again.")}</p>}
       </form>
     </Modal>
   );

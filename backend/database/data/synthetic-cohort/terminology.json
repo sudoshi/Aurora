@@ -1,0 +1,2896 @@
+{
+  "CPT4": {
+    "10021": [
+      2101870
+    ],
+    "11104": [
+      927076
+    ],
+    "19083": [
+      44816376
+    ],
+    "19302": [
+      2102721
+    ],
+    "19307": [
+      2102736
+    ],
+    "20225": [
+      2102853
+    ],
+    "26951": [
+      2104720
+    ],
+    "31231": [
+      2106389
+    ],
+    "31500": [
+      2106469
+    ],
+    "31624": [
+      2106586
+    ],
+    "31625": [
+      2106587
+    ],
+    "32408": [
+      759642
+    ],
+    "32555": [
+      43527915
+    ],
+    "32609": [
+      42742286
+    ],
+    "33016": [
+      709961
+    ],
+    "33249": [
+      2107049
+    ],
+    "33361": [
+      43527919
+    ],
+    "33511": [
+      2107217
+    ],
+    "36415": [
+      2108115
+    ],
+    "36430": [
+      2108119
+    ],
+    "36514": [
+      2108163
+    ],
+    "36561": [
+      2108204
+    ],
+    "37242": [
+      44816402
+    ],
+    "38222": [
+      724971
+    ],
+    "38505": [
+      2108466
+    ],
+    "38525": [
+      2108469
+    ],
+    "43242": [
+      2108890
+    ],
+    "43274": [
+      44816420
+    ],
+    "44160": [
+      2109056
+    ],
+    "45378": [
+      2109194
+    ],
+    "45380": [
+      2109196
+    ],
+    "47000": [
+      2109309
+    ],
+    "48153": [
+      2109408
+    ],
+    "49083": [
+      42742540
+    ],
+    "49180": [
+      2109441
+    ],
+    "49321": [
+      2109452
+    ],
+    "49418": [
+      40756844
+    ],
+    "50200": [
+      2109566
+    ],
+    "50230": [
+      2109571
+    ],
+    "50545": [
+      2109616
+    ],
+    "52332": [
+      2109800
+    ],
+    "59510": [
+      2110315
+    ],
+    "59514": [
+      2110316
+    ],
+    "59820": [
+      2110326
+    ],
+    "59821": [
+      2110327
+    ],
+    "61210": [
+      2110413
+    ],
+    "61518": [
+      2110449
+    ],
+    "61519": [
+      2110450
+    ],
+    "61760": [
+      2110543
+    ],
+    "64568": [
+      40757131
+    ],
+    "64721": [
+      2110823
+    ],
+    "67210": [
+      2111048
+    ],
+    "70355": [
+      2211320
+    ],
+    "70450": [
+      2211327
+    ],
+    "70551": [
+      2211351
+    ],
+    "70553": [
+      2211353
+    ],
+    "71046": [
+      725069
+    ],
+    "71250": [
+      2211378
+    ],
+    "71260": [
+      2211379
+    ],
+    "71275": [
+      2211381
+    ],
+    "72157": [
+      2211417
+    ],
+    "72158": [
+      2211418
+    ],
+    "74177": [
+      40756910
+    ],
+    "74183": [
+      2211516
+    ],
+    "75561": [
+      2211577
+    ],
+    "75572": [
+      40757120
+    ],
+    "75743": [
+      2211605
+    ],
+    "76705": [
+      2211741
+    ],
+    "76770": [
+      2211742
+    ],
+    "76775": [
+      2211743
+    ],
+    "76776": [
+      2211744
+    ],
+    "76817": [
+      2211757
+    ],
+    "76882": [
+      40756968
+    ],
+    "77049": [
+      927106
+    ],
+    "77372": [
+      2211855
+    ],
+    "77427": [
+      2211876
+    ],
+    "78815": [
+      2212057
+    ],
+    "80400": [
+      2212138
+    ],
+    "81210": [
+      42742564
+    ],
+    "81479": [
+      43527955
+    ],
+    "88305": [
+      2213283
+    ],
+    "88309": [
+      2213285
+    ],
+    "88342": [
+      2213300
+    ],
+    "88360": [
+      2213308
+    ],
+    "89337": [
+      46257712
+    ],
+    "90935": [
+      2213572
+    ],
+    "92004": [
+      2313634
+    ],
+    "92012": [
+      2313635
+    ],
+    "92083": [
+      2313647
+    ],
+    "92250": [
+      2313659
+    ],
+    "92273": [
+      927159
+    ],
+    "92526": [
+      2313709
+    ],
+    "92557": [
+      2313727
+    ],
+    "92611": [
+      2313773
+    ],
+    "92928": [
+      43527998
+    ],
+    "93000": [
+      2313814
+    ],
+    "93005": [
+      2313815
+    ],
+    "93242": [
+      759706
+    ],
+    "93244": [
+      759708
+    ],
+    "93303": [
+      2313867
+    ],
+    "93304": [
+      2313868
+    ],
+    "93306": [
+      2313869
+    ],
+    "93308": [
+      2313871
+    ],
+    "93312": [
+      2313872
+    ],
+    "93451": [
+      40756947
+    ],
+    "93454": [
+      40756852
+    ],
+    "93455": [
+      40756911
+    ],
+    "93505": [
+      2313887
+    ],
+    "93970": [
+      2313990
+    ],
+    "93971": [
+      2313991
+    ],
+    "94002": [
+      2314000
+    ],
+    "94010": [
+      2314004
+    ],
+    "94729": [
+      42742498
+    ],
+    "95700": [
+      710019
+    ],
+    "95726": [
+      710041
+    ],
+    "95816": [
+      2314103
+    ],
+    "95886": [
+      42742393
+    ],
+    "95910": [
+      43528019
+    ],
+    "95911": [
+      43528020
+    ],
+    "95976": [
+      927163
+    ],
+    "96372": [
+      2314213
+    ],
+    "96402": [
+      2314221
+    ],
+    "96413": [
+      2314229
+    ],
+    "96416": [
+      2314232
+    ],
+    "97110": [
+      2314284
+    ],
+    "97116": [
+      2314287
+    ],
+    "97750": [
+      2314309
+    ],
+    "99215": [
+      2514399
+    ],
+    "99232": [
+      2514408
+    ],
+    "99285": [
+      2514437
+    ]
+  },
+  "HPO": {
+    "HP:0000093": [
+      37420686,
+      "Proteinuria"
+    ],
+    "HP:0000121": [
+      37420706,
+      "Nephrocalcinosis"
+    ],
+    "HP:0000126": [
+      37420711,
+      "Hydronephrosis"
+    ],
+    "HP:0000238": [
+      37420803,
+      "Hydrocephalus"
+    ],
+    "HP:0000365": [
+      37420891,
+      "Hearing impairment"
+    ],
+    "HP:0000556": [
+      37421031,
+      "Retinal dystrophy"
+    ],
+    "HP:0000639": [
+      37421100,
+      "Nystagmus"
+    ],
+    "HP:0000829": [
+      37421247,
+      "Hypoparathyroidism"
+    ],
+    "HP:0000846": [
+      37421261,
+      "Adrenal insufficiency"
+    ],
+    "HP:0000863": [
+      37421274,
+      "Central diabetes insipidus"
+    ],
+    "HP:0001250": [
+      37421547,
+      "Seizure"
+    ],
+    "HP:0001251": [
+      37421548,
+      "Ataxia"
+    ],
+    "HP:0001260": [
+      37421555,
+      "Dysarthria"
+    ],
+    "HP:0001271": [
+      37421564,
+      "Polyneuropathy"
+    ],
+    "HP:0001278": [
+      37421569,
+      "Orthostatic hypotension"
+    ],
+    "HP:0001698": [
+      37421833,
+      "Pericardial effusion"
+    ],
+    "HP:0001712": [
+      37421846,
+      "Left ventricular hypertrophy"
+    ],
+    "HP:0001723": [
+      37421854,
+      "Restrictive cardiomyopathy"
+    ],
+    "HP:0001873": [
+      37421953,
+      "Thrombocytopenia"
+    ],
+    "HP:0001901": [
+      37421979,
+      "Polycythemia"
+    ],
+    "HP:0001919": [
+      37421992,
+      "Acute kidney injury"
+    ],
+    "HP:0001954": [
+      37422020,
+      "Recurrent fever"
+    ],
+    "HP:0001962": [
+      37422028,
+      "Palpitations"
+    ],
+    "HP:0001972": [
+      37422037,
+      "Macrocytic anemia"
+    ],
+    "HP:0002027": [
+      37422083,
+      "Abdominal pain"
+    ],
+    "HP:0002204": [
+      37422219,
+      "Pulmonary embolism"
+    ],
+    "HP:0002408": [
+      37422353,
+      "Cerebral arteriovenous malformation"
+    ],
+    "HP:0002653": [
+      37422513,
+      "Bone pain"
+    ],
+    "HP:0002728": [
+      37422565,
+      "Chronic mucocutaneous candidiasis"
+    ],
+    "HP:0002829": [
+      37422629,
+      "Arthralgia"
+    ],
+    "HP:0002875": [
+      37422665,
+      "Exertional dyspnea"
+    ],
+    "HP:0003584": [
+      37423160,
+      "Late onset"
+    ],
+    "HP:0003596": [
+      37423163,
+      "Middle age onset"
+    ],
+    "HP:0003623": [
+      37423173,
+      "Neonatal onset"
+    ],
+    "HP:0004756": [
+      37423842,
+      "Ventricular tachycardia"
+    ],
+    "HP:0005200": [
+      37424105,
+      "Retroperitoneal fibrosis"
+    ],
+    "HP:0006297": [
+      37424704,
+      "Enamel hypoplasia"
+    ],
+    "HP:0006548": [
+      37424860,
+      "Pulmonary arteriovenous malformation"
+    ],
+    "HP:0006880": [
+      37425052,
+      "Cerebellar hemangioblastoma"
+    ],
+    "HP:0009717": [
+      37426782,
+      "Cortical tubers"
+    ],
+    "HP:0009729": [
+      37426794,
+      "Cardiac rhabdomyoma"
+    ],
+    "HP:0011462": [
+      37428424,
+      "Young adult onset"
+    ],
+    "HP:0011463": [
+      37428425,
+      "Childhood onset"
+    ],
+    "HP:0012122": [
+      37429076,
+      "Anterior uveitis"
+    ],
+    "HP:0012418": [
+      37429363,
+      "Hypoxemia"
+    ],
+    "HP:0012825": [
+      37429767,
+      "Mild"
+    ],
+    "HP:0012826": [
+      37429768,
+      "Moderate"
+    ],
+    "HP:0012828": [
+      37429770,
+      "Severe"
+    ],
+    "HP:0025722": [
+      37430832,
+      "Cerebral infarct"
+    ],
+    "HP:0030674": [
+      37431590,
+      "Antenatal onset"
+    ],
+    "HP:0033415": [
+      37434194,
+      "Cardiac tamponade"
+    ],
+    "HP:0033505": [
+      37434281,
+      "Livedo reticularis"
+    ],
+    "HP:0200047": [
+      37437269,
+      "Chondritis of pinna"
+    ]
+  },
+  "ICD10CM": {
+    "B25.8": [
+      35205780,
+      "Other cytomegaloviral diseases"
+    ],
+    "C18.2": [
+      35206132,
+      "Malignant neoplasm of ascending colon"
+    ],
+    "C25.0": [
+      35206158,
+      "Malignant neoplasm of head of pancreas"
+    ],
+    "C25.1": [
+      35206159,
+      "Malignant neoplasm of body of pancreas"
+    ],
+    "C25.2": [
+      35206160,
+      "Malignant neoplasm of tail of pancreas"
+    ],
+    "C34.11": [
+      45561794,
+      "Malignant neoplasm of upper lobe, right bronchus or lung"
+    ],
+    "C34.12": [
+      45571494,
+      "Malignant neoplasm of upper lobe, left bronchus or lung"
+    ],
+    "C34.32": [
+      45556973,
+      "Malignant neoplasm of lower lobe, left bronchus or lung"
+    ],
+    "C50.212": [
+      45561813,
+      "Malignant neoplasm of upper-inner quadrant of left female breast"
+    ],
+    "C50.912": [
+      45556996,
+      "Malignant neoplasm of unspecified site of left female breast"
+    ],
+    "C64.1": [
+      45600517,
+      "Malignant neoplasm of right kidney, except renal pelvis"
+    ],
+    "C64.2": [
+      45586019,
+      "Malignant neoplasm of left kidney, except renal pelvis"
+    ],
+    "C77.1": [
+      35206320,
+      "Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes"
+    ],
+    "C77.2": [
+      35206321,
+      "Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes"
+    ],
+    "C77.3": [
+      35206322,
+      "Secondary and unspecified malignant neoplasm of axilla and upper limb lymph nodes"
+    ],
+    "C78.01": [
+      45537840,
+      "Secondary malignant neoplasm of right lung"
+    ],
+    "C78.02": [
+      45552281,
+      "Secondary malignant neoplasm of left lung"
+    ],
+    "C78.2": [
+      35206328,
+      "Secondary malignant neoplasm of pleura"
+    ],
+    "C78.6": [
+      35206331,
+      "Secondary malignant neoplasm of retroperitoneum and peritoneum"
+    ],
+    "C78.7": [
+      35206332,
+      "Secondary malignant neoplasm of liver and intrahepatic bile duct"
+    ],
+    "C79.31": [
+      45557016,
+      "Secondary malignant neoplasm of brain"
+    ],
+    "C79.71": [
+      45576343,
+      "Secondary malignant neoplasm of right adrenal gland"
+    ],
+    "C79.72": [
+      45605289,
+      "Secondary malignant neoplasm of left adrenal gland"
+    ],
+    "D15.1": [
+      35206532,
+      "Benign neoplasm of heart"
+    ],
+    "D17.71": [
+      45561900,
+      "Benign lipomatous neoplasm of kidney"
+    ],
+    "D23.39": [
+      45542690,
+      "Other benign neoplasm of skin of other parts of face"
+    ],
+    "D31.21": [
+      45547590,
+      "Benign neoplasm of right retina"
+    ],
+    "D31.22": [
+      45600590,
+      "Benign neoplasm of left retina"
+    ],
+    "D32.0": [
+      35206598,
+      "Benign neoplasm of cerebral meninges"
+    ],
+    "D33.0": [
+      35206601,
+      "Benign neoplasm of brain, supratentorial"
+    ],
+    "D33.1": [
+      35206602,
+      "Benign neoplasm of brain, infratentorial"
+    ],
+    "D37.3": [
+      35206623,
+      "Neoplasm of uncertain behavior of appendix"
+    ],
+    "D46.9": [
+      35206675,
+      "Myelodysplastic syndrome, unspecified"
+    ],
+    "D50.9": [
+      35206695,
+      "Iron deficiency anemia, unspecified"
+    ],
+    "D64.81": [
+      45600609,
+      "Anemia due to antineoplastic chemotherapy"
+    ],
+    "D64.9": [
+      35206757,
+      "Anemia, unspecified"
+    ],
+    "D68.61": [
+      45552361,
+      "Antiphospholipid syndrome"
+    ],
+    "D69.59": [
+      45576412,
+      "Other secondary thrombocytopenia"
+    ],
+    "D69.6": [
+      35206772,
+      "Thrombocytopenia, unspecified"
+    ],
+    "D70.1": [
+      45537931,
+      "Agranulocytosis secondary to cancer chemotherapy"
+    ],
+    "D72.819": [
+      45566711,
+      "Decreased white blood cell count, unspecified"
+    ],
+    "D75.1": [
+      35206790,
+      "Secondary polycythemia"
+    ],
+    "D84.821": [
+      725254,
+      "Immunodeficiency due to drugs"
+    ],
+    "E03.2": [
+      35206854,
+      "Hypothyroidism due to medicaments and other exogenous substances"
+    ],
+    "E03.9": [
+      35206859,
+      "Hypothyroidism, unspecified"
+    ],
+    "E06.4": [
+      35206869,
+      "Drug-induced thyroiditis"
+    ],
+    "E11.319": [
+      45581353,
+      "Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema"
+    ],
+    "E11.65": [
+      45605405,
+      "Type 2 diabetes mellitus with hyperglycemia"
+    ],
+    "E11.9": [
+      35206882,
+      "Type 2 diabetes mellitus without complications"
+    ],
+    "E22.1": [
+      35206905,
+      "Hyperprolactinemia"
+    ],
+    "E23.2": [
+      35206911,
+      "Diabetes insipidus"
+    ],
+    "E27.1": [
+      35206928,
+      "Primary adrenocortical insufficiency"
+    ],
+    "E31.0": [
+      35206947,
+      "Autoimmune polyglandular failure"
+    ],
+    "E44.0": [
+      35206968,
+      "Moderate protein-calorie malnutrition"
+    ],
+    "E55.9": [
+      35206992,
+      "Vitamin D deficiency, unspecified"
+    ],
+    "E61.1": [
+      35207001,
+      "Iron deficiency"
+    ],
+    "E66.811": [
+      1102639,
+      "Obesity, class 1"
+    ],
+    "E66.9": [
+      35207024,
+      "Obesity, unspecified"
+    ],
+    "E75.21": [
+      45537984,
+      "Fabry (-Anderson) disease"
+    ],
+    "E78.00": [
+      37200312,
+      "Pure hypercholesterolemia, unspecified"
+    ],
+    "E78.2": [
+      35207062,
+      "Mixed hyperlipidemia"
+    ],
+    "E78.5": [
+      35207065,
+      "Hyperlipidemia, unspecified"
+    ],
+    "E83.51": [
+      45561991,
+      "Hypocalcemia"
+    ],
+    "E83.52": [
+      45571694,
+      "Hypercalcemia"
+    ],
+    "E85.1": [
+      35207086,
+      "Neuropathic heredofamilial amyloidosis"
+    ],
+    "E86.0": [
+      45557144,
+      "Dehydration"
+    ],
+    "F33.1": [
+      35207157,
+      "Major depressive disorder, recurrent, moderate"
+    ],
+    "F70": [
+      35207238,
+      "Mild intellectual disabilities"
+    ],
+    "F84.0": [
+      35207254,
+      "Autistic disorder"
+    ],
+    "G40.119": [
+      45557228,
+      "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, intractable, without status epilepticus"
+    ],
+    "G40.822": [
+      45552524,
+      "Epileptic spasms, not intractable, without status epilepticus"
+    ],
+    "G45.9": [
+      35207399,
+      "Transient cerebral ischemic attack, unspecified"
+    ],
+    "G56.03": [
+      37200332,
+      "Carpal tunnel syndrome, bilateral upper limbs"
+    ],
+    "G62.0": [
+      35207455,
+      "Drug-induced polyneuropathy"
+    ],
+    "G62.81": [
+      45581511,
+      "Critical illness polyneuropathy"
+    ],
+    "G63": [
+      35207459,
+      "Polyneuropathy in diseases classified elsewhere"
+    ],
+    "G89.18": [
+      45538143,
+      "Other acute postprocedural pain"
+    ],
+    "G89.3": [
+      45591201,
+      "Neoplasm related pain (acute) (chronic)"
+    ],
+    "G91.1": [
+      35207496,
+      "Obstructive hydrocephalus"
+    ],
+    "G93.6": [
+      35207507,
+      "Cerebral edema"
+    ],
+    "G99.0": [
+      35207522,
+      "Autonomic neuropathy in diseases classified elsewhere"
+    ],
+    "H02.60": [
+      45552567,
+      "Xanthelasma of unspecified eye, unspecified eyelid"
+    ],
+    "H15.103": [
+      45576665,
+      "Unspecified episcleritis, bilateral"
+    ],
+    "H16.223": [
+      45562167,
+      "Keratoconjunctivitis sicca, not specified as Sjogren's, bilateral"
+    ],
+    "H35.50": [
+      45557408,
+      "Unspecified hereditary retinal dystrophy"
+    ],
+    "H49.22": [
+      45581694,
+      "Sixth [abducent] nerve palsy, left eye"
+    ],
+    "H53.2": [
+      35207570,
+      "Diplopia"
+    ],
+    "H53.60": [
+      45538320,
+      "Unspecified night blindness"
+    ],
+    "H55.09": [
+      45543089,
+      "Other forms of nystagmus"
+    ],
+    "H90.3": [
+      35207618,
+      "Sensorineural hearing loss, bilateral"
+    ],
+    "I10": [
+      35207668,
+      "Essential (primary) hypertension"
+    ],
+    "I13.0": [
+      35207673,
+      "Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease"
+    ],
+    "I15.8": [
+      35207678,
+      "Other secondary hypertension"
+    ],
+    "I25.10": [
+      45586572,
+      "Atherosclerotic heart disease of native coronary artery without angina pectoris"
+    ],
+    "I25.118": [
+      45576866,
+      "Atherosclerotic heart disease of native coronary artery with other forms of angina pectoris"
+    ],
+    "I26.99": [
+      45572084,
+      "Other pulmonary embolism without acute cor pulmonale"
+    ],
+    "I31.39": [
+      37402500,
+      "Other pericardial effusion (noninflammatory)"
+    ],
+    "I34.0": [
+      35207728,
+      "Nonrheumatic mitral (valve) insufficiency"
+    ],
+    "I35.0": [
+      35207733,
+      "Nonrheumatic aortic (valve) stenosis"
+    ],
+    "I43": [
+      35207765,
+      "Cardiomyopathy in diseases classified elsewhere"
+    ],
+    "I47.20": [
+      37402490,
+      "Ventricular tachycardia, unspecified"
+    ],
+    "I48.20": [
+      1553753,
+      "Chronic atrial fibrillation, unspecified"
+    ],
+    "I50.22": [
+      45576878,
+      "Chronic systolic (congestive) heart failure"
+    ],
+    "I50.32": [
+      45533456,
+      "Chronic diastolic (congestive) heart failure"
+    ],
+    "I51.7": [
+      35207800,
+      "Cardiomegaly"
+    ],
+    "I71.21": [
+      37402515,
+      "Aneurysm of the ascending aorta, without rupture"
+    ],
+    "I78.0": [
+      35207877,
+      "Hereditary hemorrhagic telangiectasia"
+    ],
+    "I82.402": [
+      45538453,
+      "Acute embolism and thrombosis of unspecified deep veins of left lower extremity"
+    ],
+    "I82.411": [
+      45581820,
+      "Acute embolism and thrombosis of right femoral vein"
+    ],
+    "I82.412": [
+      45586635,
+      "Acute embolism and thrombosis of left femoral vein"
+    ],
+    "I82.413": [
+      45533508,
+      "Acute embolism and thrombosis of femoral vein, bilateral"
+    ],
+    "I82.432": [
+      45552851,
+      "Acute embolism and thrombosis of left popliteal vein"
+    ],
+    "I82.433": [
+      45596251,
+      "Acute embolism and thrombosis of popliteal vein, bilateral"
+    ],
+    "I82.B11": [
+      45567243,
+      "Acute embolism and thrombosis of right subclavian vein"
+    ],
+    "I89.0": [
+      35207911,
+      "Lymphedema, not elsewhere classified"
+    ],
+    "I96": [
+      45605873,
+      "Gangrene, not elsewhere classified"
+    ],
+    "J18.9": [
+      35207956,
+      "Pneumonia, unspecified organism"
+    ],
+    "J44.9": [
+      35208025,
+      "Chronic obstructive pulmonary disease, unspecified"
+    ],
+    "J80": [
+      35208069,
+      "Acute respiratory distress syndrome"
+    ],
+    "J84.9": [
+      35208074,
+      "Interstitial pulmonary disease, unspecified"
+    ],
+    "J91.0": [
+      45543278,
+      "Malignant pleural effusion"
+    ],
+    "J96.01": [
+      45567283,
+      "Acute respiratory failure with hypoxia"
+    ],
+    "K00.4": [
+      35208115,
+      "Disturbances in tooth formation"
+    ],
+    "K12.1": [
+      35208169,
+      "Other forms of stomatitis"
+    ],
+    "K12.31": [
+      45591578,
+      "Oral mucositis (ulcerative) due to antineoplastic therapy"
+    ],
+    "K43.2": [
+      1569600,
+      "Incisional hernia without obstruction or gangrene"
+    ],
+    "K52.1": [
+      35208271,
+      "Toxic gastroenteritis and colitis"
+    ],
+    "K56.690": [
+      1326626,
+      "Other partial intestinal obstruction"
+    ],
+    "K59.00": [
+      45601182,
+      "Constipation, unspecified"
+    ],
+    "K70.31": [
+      45538545,
+      "Alcoholic cirrhosis of liver with ascites"
+    ],
+    "K74.60": [
+      45601187,
+      "Unspecified cirrhosis of liver"
+    ],
+    "K75.4": [
+      35208356,
+      "Autoimmune hepatitis"
+    ],
+    "K75.81": [
+      45533616,
+      "Nonalcoholic steatohepatitis (NASH)"
+    ],
+    "K76.3": [
+      35208362,
+      "Infarction of liver"
+    ],
+    "K76.6": [
+      35208365,
+      "Portal hypertension"
+    ],
+    "K83.1": [
+      35208381,
+      "Obstruction of bile duct"
+    ],
+    "K86.81": [
+      37200671,
+      "Exocrine pancreatic insufficiency"
+    ],
+    "L27.1": [
+      35208484,
+      "Localized skin eruption due to drugs and medicaments taken internally"
+    ],
+    "L29.9": [
+      35208496,
+      "Pruritus, unspecified"
+    ],
+    "L60.3": [
+      35208585,
+      "Nail dystrophy"
+    ],
+    "L63.9": [
+      35208595,
+      "Alopecia areata, unspecified"
+    ],
+    "L81.5": [
+      35208661,
+      "Leukoderma, not elsewhere classified"
+    ],
+    "L98.2": [
+      35208717,
+      "Febrile neutrophilic dermatosis [Sweet]"
+    ],
+    "M08.40": [
+      45586853,
+      "Pauciarticular juvenile rheumatoid arthritis, unspecified site"
+    ],
+    "M17.0": [
+      35208772,
+      "Bilateral primary osteoarthritis of knee"
+    ],
+    "M25.571": [
+      45538740,
+      "Pain in right ankle and joints of right foot"
+    ],
+    "M31.19": [
+      766393,
+      "Other thrombotic microangiopathy"
+    ],
+    "M32.14": [
+      45562709,
+      "Glomerular disease in systemic lupus erythematosus"
+    ],
+    "M35.3": [
+      35208834,
+      "Polymyalgia rheumatica"
+    ],
+    "M62.08": [
+      45567605,
+      "Separation of muscle (nontraumatic), other site"
+    ],
+    "M62.81": [
+      45587018,
+      "Muscle weakness (generalized)"
+    ],
+    "M79.602": [
+      45562837,
+      "Pain in left arm"
+    ],
+    "M94.1": [
+      35209130,
+      "Relapsing polychondritis"
+    ],
+    "N13.1": [
+      35209252,
+      "Hydronephrosis with ureteral stricture, not elsewhere classified"
+    ],
+    "N17.9": [
+      35209273,
+      "Acute kidney failure, unspecified"
+    ],
+    "N18.2": [
+      35209275,
+      "Chronic kidney disease, stage 2 (mild)"
+    ],
+    "N18.31": [
+      725441,
+      "Chronic kidney disease, stage 3a"
+    ],
+    "N18.32": [
+      725442,
+      "Chronic kidney disease, stage 3b"
+    ],
+    "N18.4": [
+      35209277,
+      "Chronic kidney disease, stage 4 (severe)"
+    ],
+    "N28.0": [
+      35209297,
+      "Ischemia and infarction of kidney"
+    ],
+    "N96": [
+      35209496,
+      "Recurrent pregnancy loss"
+    ],
+    "O44.03": [
+      45601867,
+      "Complete placenta previa NOS or without hemorrhage, third trimester"
+    ],
+    "Q25.72": [
+      45539268,
+      "Congenital pulmonary arteriovenous malformation"
+    ],
+    "Q85.1": [
+      35211181,
+      "Tuberous sclerosis"
+    ],
+    "Q85.83": [
+      37402972,
+      "Von Hippel-Lindau syndrome"
+    ],
+    "R00.2": [
+      35211263,
+      "Palpitations"
+    ],
+    "R04.0": [
+      35211270,
+      "Epistaxis"
+    ],
+    "R06.09": [
+      45548944,
+      "Other forms of dyspnea"
+    ],
+    "R09.02": [
+      45573007,
+      "Hypoxemia"
+    ],
+    "R10.84": [
+      45558455,
+      "Generalized abdominal pain"
+    ],
+    "R10.9": [
+      45568114,
+      "Unspecified abdominal pain"
+    ],
+    "R11.0": [
+      45534429,
+      "Nausea"
+    ],
+    "R13.12": [
+      45534431,
+      "Dysphagia, oropharyngeal phase"
+    ],
+    "R18.0": [
+      45539323,
+      "Malignant ascites"
+    ],
+    "R18.8": [
+      45587499,
+      "Other ascites"
+    ],
+    "R19.7": [
+      45534435,
+      "Diarrhea, unspecified"
+    ],
+    "R26.0": [
+      35211325,
+      "Ataxic gait"
+    ],
+    "R31.0": [
+      45553727,
+      "Gross hematuria"
+    ],
+    "R47.1": [
+      35211377,
+      "Dysarthria and anarthria"
+    ],
+    "R50.81": [
+      45606818,
+      "Fever presenting with conditions classified elsewhere"
+    ],
+    "R50.9": [
+      35211387,
+      "Fever, unspecified"
+    ],
+    "R51.9": [
+      725459,
+      "Headache, unspecified"
+    ],
+    "R56.9": [
+      45558476,
+      "Unspecified convulsions"
+    ],
+    "R74.01": [
+      725460,
+      "Elevation of levels of liver transaminase levels"
+    ],
+    "R80.9": [
+      45606824,
+      "Proteinuria, unspecified"
+    ],
+    "S50.01XA": [
+      45563941,
+      "Contusion of right elbow, initial encounter"
+    ],
+    "Z15.01": [
+      45600308,
+      "Genetic susceptibility to malignant neoplasm of breast"
+    ],
+    "Z17.411": [
+      1102839,
+      "Hormone receptor positive with human epidermal growth factor receptor 2 negative status"
+    ],
+    "Z51.5": [
+      35225155,
+      "Encounter for palliative care"
+    ],
+    "Z79.4": [
+      45576185,
+      "Long term (current) use of insulin"
+    ],
+    "Z85.07": [
+      45552119,
+      "Personal history of malignant neoplasm of pancreas"
+    ],
+    "Z85.528": [
+      45595550,
+      "Personal history of other malignant neoplasm of kidney"
+    ],
+    "Z89.021": [
+      45576204,
+      "Acquired absence of right finger(s)"
+    ],
+    "Z90.12": [
+      45609993,
+      "Acquired absence of left breast and nipple"
+    ],
+    "Z90.411": [
+      45576213,
+      "Acquired partial absence of pancreas"
+    ],
+    "Z90.5": [
+      35225378,
+      "Acquired absence of kidney"
+    ],
+    "Z94.0": [
+      35225404,
+      "Kidney transplant status"
+    ],
+    "Z95.1": [
+      35225414,
+      "Presence of aortocoronary bypass graft"
+    ],
+    "Z95.3": [
+      35225416,
+      "Presence of xenogenic heart valve"
+    ],
+    "Z95.5": [
+      35225418,
+      "Presence of coronary angioplasty implant and graft"
+    ],
+    "Z95.810": [
+      45576217,
+      "Presence of automatic (implantable) cardiac defibrillator"
+    ]
+  },
+  "LOINC": {
+    "10155-0": [
+      3013237,
+      "History of allergies, reported"
+    ],
+    "10157-6": [
+      3014343,
+      "History of family member diseases Narrative"
+    ],
+    "10160-0": [
+      3027619,
+      "History of Medication use Narrative"
+    ],
+    "101819-1": [
+      3964995,
+      "Nutritional assessment for malnutrition status"
+    ],
+    "10334-1": [
+      3037551,
+      "Cancer Ag 125 [Units/volume] in Serum or Plasma"
+    ],
+    "104268-8": [
+      1260001,
+      "UBA1 gene mutation in Specimen by Molecular genetics method"
+    ],
+    "104544-2": [
+      1091621,
+      "Kappa light chains.free [Mass/volume] in Serum or Plasma"
+    ],
+    "10501-5": [
+      3009214,
+      "Lutropin [Units/volume] in Serum or Plasma"
+    ],
+    "105880-9": [
+      1092053,
+      "Cytomegalovirus DNA [Units/volume] in Serum or Plasma"
+    ],
+    "11253-2": [
+      3026250,
+      "Tacrolimus [Mass/volume] in Blood"
+    ],
+    "11572-5": [
+      3021614,
+      "Rheumatoid factor [Units/volume] in Serum or Plasma"
+    ],
+    "11580-8": [
+      3019170,
+      "Thyrotropin [Units/volume] in Serum or Plasma by Detection limit <= 0.005 mIU/L"
+    ],
+    "14135-8": [
+      3001405,
+      "CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood"
+    ],
+    "14338-8": [
+      3013742,
+      "Prealbumin [Mass/volume] in Serum or Plasma"
+    ],
+    "14959-1": [
+      3001802,
+      "Microalbumin/Creatinine [Mass Ratio] in Urine"
+    ],
+    "15061-5": [
+      3024172,
+      "Erythropoietin (EPO) [Units/volume] in Serum or Plasma"
+    ],
+    "1558-6": [
+      3037110,
+      "Fasting glucose [Mass/volume] in Serum or Plasma"
+    ],
+    "16362-6": [
+      3011958,
+      "Ammonia [Moles/volume] in Plasma"
+    ],
+    "17316-1": [
+      3016080,
+      "Myeloperoxidase Ab [Presence] in Serum"
+    ],
+    "17351-8": [
+      3009628,
+      "Neutrophil cytoplasmic Ab [Presence] in Serum"
+    ],
+    "1742-6": [
+      3006923,
+      "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    ],
+    "1749-1": [
+      3026692,
+      "Albumin [Mass/volume] in Peritoneal fluid"
+    ],
+    "1751-7": [
+      3024561,
+      "Albumin [Mass/volume] in Serum or Plasma"
+    ],
+    "1763-2": [
+      3011337,
+      "Aldosterone [Mass/volume] in Serum or Plasma"
+    ],
+    "17861-6": [
+      3006906,
+      "Calcium [Mass/volume] in Serum or Plasma"
+    ],
+    "17863-2": [
+      3027694,
+      "Calcium.ionized [Mass/volume] in Serum or Plasma"
+    ],
+    "19123-9": [
+      3001420,
+      "Magnesium [Mass/volume] in Serum or Plasma"
+    ],
+    "1920-8": [
+      3013721,
+      "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    ],
+    "1975-2": [
+      3024128,
+      "Bilirubin.total [Mass/volume] in Serum or Plasma"
+    ],
+    "19868-9": [
+      3003197,
+      "Forced vital capacity [Volume] Respiratory system by Spirometry"
+    ],
+    "19872-1": [
+      3005600,
+      "FVC measured/predicted"
+    ],
+    "1988-5": [
+      3020460,
+      "C reactive protein [Mass/volume] in Serum or Plasma"
+    ],
+    "1989-3": [
+      3020149,
+      "25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma"
+    ],
+    "19926-5": [
+      3011505,
+      "FEV1/FVC"
+    ],
+    "19991-9": [
+      3007913,
+      "Alveolar-arterial oxygen Partial pressure difference"
+    ],
+    "20150-9": [
+      3024653,
+      "FEV1"
+    ],
+    "2019-8": [
+      3027946,
+      "Carbon dioxide [Partial pressure] in Arterial blood"
+    ],
+    "2039-6": [
+      3003785,
+      "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma"
+    ],
+    "20454-5": [
+      3014051,
+      "Protein [Presence] in Urine by Test strip"
+    ],
+    "2093-3": [
+      3027114,
+      "Cholesterol [Mass/volume] in Serum or Plasma"
+    ],
+    "2132-9": [
+      3000593,
+      "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma"
+    ],
+    "2141-0": [
+      3035637,
+      "Corticotropin [Mass/volume] in Plasma"
+    ],
+    "2143-6": [
+      3009682,
+      "Cortisol [Mass/volume] in Serum or Plasma"
+    ],
+    "2160-0": [
+      3016723,
+      "Creatinine [Mass/volume] in Serum or Plasma"
+    ],
+    "2164-2": [
+      3005770,
+      "Creatinine renal clearance in 24 hour Urine and Serum or Plasma"
+    ],
+    "2243-4": [
+      3025285,
+      "Estradiol (E2) [Mass/volume] in Serum or Plasma"
+    ],
+    "2276-4": [
+      3001122,
+      "Ferritin [Mass/volume] in Serum or Plasma"
+    ],
+    "2284-8": [
+      3036987,
+      "Folate [Mass/volume] in Serum or Plasma"
+    ],
+    "2324-2": [
+      3026910,
+      "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    ],
+    "2345-7": [
+      3004501,
+      "Glucose [Mass/volume] in Serum or Plasma"
+    ],
+    "24049-9": [
+      3036348,
+      "Alpha galactosidase A [Enzymatic activity/mass] in Leukocytes"
+    ],
+    "24108-3": [
+      3022914,
+      "Cancer Ag 19-9 [Units/volume] in Serum or Plasma"
+    ],
+    "24467-3": [
+      3028167,
+      "CD3+CD4+ (T4 helper) cells [#/volume] in Blood"
+    ],
+    "24475-6": [
+      3025008,
+      "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal"
+    ],
+    "2458-8": [
+      3007164,
+      "IgA [Mass/volume] in Serum or Plasma"
+    ],
+    "2465-3": [
+      3005719,
+      "IgG [Mass/volume] in Serum or Plasma"
+    ],
+    "2469-5": [
+      3024980,
+      "IgG subclass 4 [Mass/volume] in Serum"
+    ],
+    "2472-9": [
+      3028026,
+      "IgM [Mass/volume] in Serum or Plasma"
+    ],
+    "2498-4": [
+      3002400,
+      "Iron [Mass/volume] in Serum or Plasma"
+    ],
+    "2500-7": [
+      3021044,
+      "Iron binding capacity [Mass/volume] in Serum or Plasma"
+    ],
+    "2502-3": [
+      3000185,
+      "Iron saturation [Mass Fraction] in Serum or Plasma"
+    ],
+    "2532-0": [
+      3016436,
+      "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma"
+    ],
+    "2571-8": [
+      3022192,
+      "Triglyceride [Mass/volume] in Serum or Plasma"
+    ],
+    "2609-6": [
+      3006636,
+      "Metanephrines [Mass/time] in 24 hour Urine"
+    ],
+    "26502-5": [
+      3012720,
+      "Neutrophils [#/volume] in Peritoneal fluid"
+    ],
+    "26528-0": [
+      3028305,
+      "Cortisol [Mass/volume] in Serum or Plasma --1 hour post dose corticotropin"
+    ],
+    "26881-3": [
+      3023091,
+      "Interleukin 6 [Mass/volume] in Serum or Plasma"
+    ],
+    "2692-2": [
+      3008295,
+      "Osmolality of Serum or Plasma"
+    ],
+    "2695-5": [
+      3026782,
+      "Osmolality of Urine"
+    ],
+    "2703-7": [
+      3027801,
+      "Oxygen [Partial pressure] in Arterial blood"
+    ],
+    "2708-6": [
+      3016502,
+      "Oxygen saturation in Arterial blood"
+    ],
+    "2731-8": [
+      3000067,
+      "Parathyrin.intact [Mass/volume] in Serum or Plasma"
+    ],
+    "2744-1": [
+      3019977,
+      "pH of Arterial blood"
+    ],
+    "2777-1": [
+      3011904,
+      "Phosphate [Mass/volume] in Serum or Plasma"
+    ],
+    "27820-0": [
+      3002022,
+      "Protein C Ag actual/normal in Platelet poor plasma by Immunoassay"
+    ],
+    "27821-8": [
+      3020629,
+      "Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay"
+    ],
+    "2823-3": [
+      3023103,
+      "Potassium [Moles/volume] in Serum or Plasma"
+    ],
+    "2842-3": [
+      3004722,
+      "Prolactin [Mass/volume] in Serum or Plasma"
+    ],
+    "2857-1": [
+      3013603,
+      "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    ],
+    "2890-2": [
+      3001582,
+      "Protein/Creatinine [Mass Ratio] in Urine"
+    ],
+    "29003-1": [
+      3025758,
+      "Right eye Tear secretion 1 Schirmer test"
+    ],
+    "29004-9": [
+      3025415,
+      "Left eye Tear secretion 1 Schirmer test"
+    ],
+    "2915-7": [
+      3007808,
+      "Renin [Enzymatic activity/volume] in Plasma"
+    ],
+    "29299-5": [
+      3026052,
+      "Reason for visit Narrative"
+    ],
+    "29308-4": [
+      3027027,
+      "Diagnosis"
+    ],
+    "29463-7": [
+      3025315,
+      "Body weight"
+    ],
+    "2951-2": [
+      3019550,
+      "Sodium [Moles/volume] in Serum or Plasma"
+    ],
+    "29762-2": [
+      3023908,
+      "Social history Narrative"
+    ],
+    "2986-8": [
+      3008893,
+      "Testosterone [Mass/volume] in Serum or Plasma"
+    ],
+    "29953-7": [
+      3037522,
+      "Nuclear Ab [Titer] in Serum"
+    ],
+    "30152-3": [
+      3021997,
+      "Mannose-binding protein [Mass/volume] in Serum"
+    ],
+    "3016-3": [
+      3009201,
+      "Thyrotropin [Units/volume] in Serum or Plasma"
+    ],
+    "30202-6": [
+      3025276,
+      "Brucella sp Ab [Presence] in Serum"
+    ],
+    "3024-7": [
+      3008598,
+      "Thyroxine (T4) free [Mass/volume] in Serum or Plasma"
+    ],
+    "30341-2": [
+      3015183,
+      "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells"
+    ],
+    "30535-9": [
+      3002708,
+      "Liver kidney microsomal 1 Ab [Presence] in Serum"
+    ],
+    "30903-9": [
+      3022198,
+      "Neutrophil oxidative burst [Presence] in Blood by Flow cytometry (FC)"
+    ],
+    "30934-4": [
+      3011960,
+      "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    ],
+    "3094-0": [
+      3013682,
+      "Urea nitrogen [Mass/volume] in Serum or Plasma"
+    ],
+    "3122-9": [
+      3025591,
+      "Vanillylmandelate [Mass/time] in 24 hour Urine"
+    ],
+    "31348-6": [
+      3012718,
+      "DNA double strand Ab [Presence] in Serum"
+    ],
+    "3150-0": [
+      3020716,
+      "Inhaled oxygen concentration"
+    ],
+    "3173-2": [
+      3013466,
+      "aPTT in Blood by Coagulation assay"
+    ],
+    "3174-0": [
+      3018676,
+      "Antithrombin [Units/volume] in Platelet poor plasma by Chromogenic method"
+    ],
+    "3181-5": [
+      3009041,
+      "Cardiolipin IgG Ab [Units/volume] in Serum by Immunoassay"
+    ],
+    "3255-7": [
+      3016407,
+      "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay"
+    ],
+    "3274-8": [
+      3025684,
+      "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method"
+    ],
+    "3281-3": [
+      3027184,
+      "Lupus anticoagulant [Interpretation] in Platelet poor plasma"
+    ],
+    "33728-7": [
+      3046581,
+      "Size.maximum dimension in Tumor"
+    ],
+    "33762-6": [
+      3029187,
+      "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    ],
+    "33863-2": [
+      3030366,
+      "Cystatin C [Mass/volume] in Serum or Plasma"
+    ],
+    "33944-0": [
+      3047169,
+      "Lambda light chains.free [Mass/volume] in Serum or Plasma"
+    ],
+    "40851-8": [
+      3042027,
+      "Normetanephrine Free [Moles/volume] in Serum or Plasma"
+    ],
+    "44448-9": [
+      3044355,
+      "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay"
+    ],
+    "44760-7": [
+      3046142,
+      "Model for end-stage liver disease score"
+    ],
+    "4485-9": [
+      3000620,
+      "Complement C3 [Mass/volume] in Serum or Plasma"
+    ],
+    "4498-2": [
+      3017766,
+      "Complement C4 [Mass/volume] in Serum or Plasma"
+    ],
+    "45323-3": [
+      3046425,
+      "Mycobacterium tuberculosis tuberculin stimulated gamma interferon [Presence] in Blood"
+    ],
+    "4542-7": [
+      3012336,
+      "Haptoglobin [Mass/volume] in Serum or Plasma"
+    ],
+    "4544-3": [
+      3023314,
+      "Hematocrit [Volume Fraction] of Blood by Automated count"
+    ],
+    "4548-4": [
+      3004410,
+      "Hemoglobin A1c/Hemoglobin.total in Blood"
+    ],
+    "4679-7": [
+      3027945,
+      "Reticulocytes/Erythrocytes in Blood"
+    ],
+    "48065-7": [
+      3051714,
+      "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma"
+    ],
+    "48066-5": [
+      3048530,
+      "Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma"
+    ],
+    "4821-5": [
+      3008898,
+      "HLA-B27 [Presence]"
+    ],
+    "49563-0": [
+      3032971,
+      "Troponin I.cardiac [Mass/volume] in Serum or Plasma by Detection limit <= 0.01 ng/mL"
+    ],
+    "49700-8": [
+      3032155,
+      "Metanephrine Free [Moles/volume] in Serum or Plasma"
+    ],
+    "50384-7": [
+      3030104,
+      "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M"
+    ],
+    "50544-6": [
+      3030703,
+      "Everolimus [Mass/volume] in Blood"
+    ],
+    "50984-4": [
+      3029943,
+      "Horowitz index in Arterial blood"
+    ],
+    "51969-4": [
+      3040246,
+      "Genetic analysis report"
+    ],
+    "53027-9": [
+      3041942,
+      "Cyclic citrullinated peptide Ab [Units/volume] in Serum"
+    ],
+    "53037-8": [
+      3039641,
+      "Genetic variation clinical significance [Imp]"
+    ],
+    "53844-7": [
+      3039156,
+      "BRAF gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    ],
+    "54218-3": [
+      40757349,
+      "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood"
+    ],
+    "54522-8": [
+      40757653,
+      "Functional status"
+    ],
+    "5631-7": [
+      3027126,
+      "Copper [Mass/volume] in Serum or Plasma"
+    ],
+    "57298-2": [
+      40760417,
+      "HLA-DRB1 [Type]"
+    ],
+    "5804-0": [
+      3005897,
+      "Protein [Mass/volume] in Urine by Test strip"
+    ],
+    "5902-2": [
+      3034426,
+      "Prothrombin time (PT)"
+    ],
+    "59408-5": [
+      40762499,
+      "Oxygen saturation in Arterial blood by Pulse oximetry"
+    ],
+    "600-7": [
+      3023368,
+      "Bacteria identified in Blood by Culture"
+    ],
+    "62292-8": [
+      40765040,
+      "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"
+    ],
+    "6301-6": [
+      3022217,
+      "INR in Platelet poor plasma by Coagulation assay"
+    ],
+    "63310-7": [
+      40766042,
+      "Proteinase 3 Ab [Presence] in Serum by Immunoassay"
+    ],
+    "63549-0": [
+      40766275,
+      "Albumin in serum - albumin in peritoneal fluid [Mass concentration difference]"
+    ],
+    "64098-7": [
+      40766814,
+      "Six minute walk test"
+    ],
+    "6598-7": [
+      3019800,
+      "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    ],
+    "6690-2": [
+      3000905,
+      "Leukocytes [#/volume] in Blood by Automated count"
+    ],
+    "67213-9": [
+      40769844,
+      "Disease stage"
+    ],
+    "6768-6": [
+      3035995,
+      "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    ],
+    "6875-9": [
+      3006588,
+      "Cancer Ag 15-3 [Units/volume] in Serum or Plasma"
+    ],
+    "68961-2": [
+      40771495,
+      "HIV 1 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+    ],
+    "718-7": [
+      3000963,
+      "Hemoglobin [Mass/volume] in Blood"
+    ],
+    "731-0": [
+      3004327,
+      "Lymphocytes [#/volume] in Blood by Automated count"
+    ],
+    "751-8": [
+      3013650,
+      "Neutrophils [#/volume] in Blood by Automated count"
+    ],
+    "75859-9": [
+      46235672,
+      "Modified rankin scale"
+    ],
+    "777-3": [
+      3024929,
+      "Platelets [#/volume] in Blood by Automated count"
+    ],
+    "78688-9": [
+      21491244,
+      "Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood"
+    ],
+    "787-2": [
+      3023599,
+      "MCV [Entitic mean volume] in Red Blood Cells by Automated count"
+    ],
+    "800-3": [
+      3019880,
+      "Schistocytes [Presence] in Blood by Light microscopy"
+    ],
+    "8061-4": [
+      3004616,
+      "Nuclear Ab [Presence] in Serum"
+    ],
+    "8095-2": [
+      3007566,
+      "Smooth muscle Ab [Titer] in Serum"
+    ],
+    "8302-2": [
+      3036277,
+      "Body height"
+    ],
+    "8310-5": [
+      3020891,
+      "Body temperature"
+    ],
+    "8462-4": [
+      3012888,
+      "Diastolic blood pressure"
+    ],
+    "8480-6": [
+      3004249,
+      "Systolic blood pressure"
+    ],
+    "85363-0": [
+      36203194,
+      "21-Hydroxylase Ab [Presence] in Serum"
+    ],
+    "8636-3": [
+      3026258,
+      "Q-T interval corrected"
+    ],
+    "88020-3": [
+      36305765,
+      "Functional capacity NYHA"
+    ],
+    "88040-1": [
+      36305408,
+      "Response to cancer treatment"
+    ],
+    "8867-4": [
+      3027018,
+      "Heart rate"
+    ],
+    "89243-0": [
+      36303287,
+      "Karnofsky Performance Status score"
+    ],
+    "89247-1": [
+      36305384,
+      "ECOG Performance Status score"
+    ],
+    "89579-7": [
+      36306105,
+      "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    ],
+    "91712-0": [
+      37019707,
+      "F5 gene c.1691G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal"
+    ],
+    "9279-1": [
+      3024171,
+      "Respiratory rate"
+    ],
+    "93016-4": [
+      37021190,
+      "Scale for the Assessment and Rating of Ataxia [SARA]"
+    ],
+    "96790-1": [
+      1616852,
+      "SOFA Total Score"
+    ],
+    "97816-3": [
+      1617285,
+      "American society of anesthesiologists morbidity state"
+    ],
+    "98130-8": [
+      1617299,
+      "Diffusion capacity.carbon monoxide/Predicted"
+    ],
+    "98152-2": [
+      1616532,
+      "Total score [Child-Pugh]"
+    ],
+    "98979-8": [
+      1619025,
+      "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+    ],
+    "99312-1": [
+      1988613,
+      "Seizure frequency"
+    ]
+  },
+  "RxNorm": {
+    "10582": [
+      1501700,
+      "levothyroxine"
+    ],
+    "10691": [
+      1303425,
+      "tranexamic acid"
+    ],
+    "11124": [
+      1707687,
+      "vancomycin"
+    ],
+    "1114195": [
+      40241331,
+      "rivaroxaban"
+    ],
+    "11248": [
+      1308738,
+      "vitamin B12"
+    ],
+    "11289": [
+      1310149,
+      "warfarin"
+    ],
+    "114477": [
+      711584,
+      "levetiracetam"
+    ],
+    "1147220": [
+      40241937,
+      "vemurafenib"
+    ],
+    "1191": [
+      1112807,
+      "aspirin"
+    ],
+    "121191": [
+      1314273,
+      "rituximab"
+    ],
+    "1242999": [
+      42709322,
+      "axitinib"
+    ],
+    "1256": [
+      19014878,
+      "azathioprine"
+    ],
+    "12574": [
+      1314924,
+      "gemcitabine"
+    ],
+    "1298944": [
+      42801287,
+      "pertuzumab"
+    ],
+    "1363268": [
+      43012292,
+      "cabozantinib"
+    ],
+    "1364430": [
+      43013024,
+      "apixaban"
+    ],
+    "1373325": [
+      43525972,
+      "amylase 180000 UNT / lipase 36000 UNT / protease 114000 UNT Delayed Release Oral Capsule"
+    ],
+    "141704": [
+      19011440,
+      "everolimus"
+    ],
+    "1424911": [
+      43532299,
+      "dabrafenib"
+    ],
+    "1425099": [
+      43532497,
+      "trametinib"
+    ],
+    "14851": [
+      19020002,
+      "vigabatrin"
+    ],
+    "1545063": [
+      45774701,
+      "tafamidis"
+    ],
+    "1545653": [
+      45774751,
+      "empagliflozin"
+    ],
+    "1547545": [
+      45775965,
+      "pembrolizumab"
+    ],
+    "1597582": [
+      45892579,
+      "olaparib"
+    ],
+    "1597876": [
+      45892628,
+      "nivolumab"
+    ],
+    "1601374": [
+      45892075,
+      "palbociclib"
+    ],
+    "161": [
+      1125315,
+      "acetaminophen"
+    ],
+    "1721560": [
+      35605522,
+      "osimertinib"
+    ],
+    "17767": [
+      1332418,
+      "amlodipine"
+    ],
+    "18631": [
+      1734104,
+      "azithromycin"
+    ],
+    "1894": [
+      19035631,
+      "calcitriol"
+    ],
+    "1897": [
+      19035704,
+      "calcium carbonate"
+    ],
+    "1908": [
+      19037038,
+      "calcium gluconate"
+    ],
+    "194000": [
+      1337620,
+      "capecitabine"
+    ],
+    "20352": [
+      1346823,
+      "carvedilol"
+    ],
+    "2045371": [
+      1510417,
+      "cannabidiol"
+    ],
+    "20481": [
+      1748975,
+      "cefepime"
+    ],
+    "2049106": [
+      1559914,
+      "encorafenib"
+    ],
+    "20610": [
+      1149196,
+      "cetirizine"
+    ],
+    "2193": [
+      1777806,
+      "ceftriaxone"
+    ],
+    "221124": [
+      19052462,
+      "metoprolol succinate"
+    ],
+    "221147": [
+      986417,
+      "polyethylene glycol 3350"
+    ],
+    "224905": [
+      1387104,
+      "trastuzumab"
+    ],
+    "2267582": [
+      37498192,
+      "trastuzumab deruxtecan"
+    ],
+    "235483": [
+      19055140,
+      "hydrocortisone sodium succinate"
+    ],
+    "2360232": [
+      1145485,
+      "sacituzumab govitecan"
+    ],
+    "2418": [
+      19095164,
+      "cholecalciferol"
+    ],
+    "24947": [
+      1396131,
+      "ferrous sulfate"
+    ],
+    "253337": [
+      1397141,
+      "bevacizumab"
+    ],
+    "25480": [
+      797399,
+      "gabapentin"
+    ],
+    "2549199": [
+      1536935,
+      "amivantamab"
+    ],
+    "2550714": [
+      1536963,
+      "sotorasib"
+    ],
+    "2551": [
+      1797513,
+      "ciprofloxacin"
+    ],
+    "26225": [
+      1000560,
+      "ondansetron"
+    ],
+    "2683": [
+      1101554,
+      "colchicine"
+    ],
+    "2691150": [
+      1735080,
+      "lazertinib"
+    ],
+    "2703033": [
+      1465264,
+      "datopotamab deruxtecan"
+    ],
+    "274783": [
+      1502905,
+      "insulin glargine"
+    ],
+    "275891": [
+      1703063,
+      "valganciclovir"
+    ],
+    "282357": [
+      1304044,
+      "fulvestrant"
+    ],
+    "29046": [
+      1308216,
+      "lisinopril"
+    ],
+    "29561": [
+      1709170,
+      "meropenem"
+    ],
+    "3002": [
+      1310317,
+      "cyclophosphamide"
+    ],
+    "301542": [
+      1510813,
+      "rosuvastatin"
+    ],
+    "318341": [
+      1315411,
+      "cetuximab"
+    ],
+    "3251": [
+      1517070,
+      "desmopressin"
+    ],
+    "32592": [
+      1318011,
+      "oxaliplatin"
+    ],
+    "32624": [
+      718122,
+      "oxcarbazepine"
+    ],
+    "3264": [
+      1518254,
+      "dexamethasone"
+    ],
+    "32968": [
+      1322184,
+      "clopidogrel"
+    ],
+    "338036": [
+      1325608,
+      "pegfilgrastim"
+    ],
+    "3393": [
+      1126128,
+      "diflunisal"
+    ],
+    "3423": [
+      1126658,
+      "hydromorphone"
+    ],
+    "34372": [
+      19095638,
+      "prednisolone acetate"
+    ],
+    "35302": [
+      19034726,
+      "sirolimus"
+    ],
+    "35619": [
+      1735947,
+      "rifaximin"
+    ],
+    "357977": [
+      1336539,
+      "sunitinib"
+    ],
+    "3639": [
+      1338512,
+      "doxorubicin"
+    ],
+    "3640": [
+      1738521,
+      "doxycycline"
+    ],
+    "36437": [
+      739138,
+      "sertraline"
+    ],
+    "38413": [
+      942350,
+      "torsemide"
+    ],
+    "40048": [
+      1344905,
+      "carboplatin"
+    ],
+    "40790": [
+      948078,
+      "pantoprazole"
+    ],
+    "42316": [
+      950637,
+      "tacrolimus"
+    ],
+    "42386": [
+      551749,
+      "immunoglobulins, intravenous"
+    ],
+    "435": [
+      1154343,
+      "albuterol"
+    ],
+    "4450": [
+      1754994,
+      "fluconazole"
+    ],
+    "4452": [
+      1555120,
+      "fludrocortisone"
+    ],
+    "4492": [
+      955632,
+      "fluorouracil"
+    ],
+    "4511": [
+      19111620,
+      "folic acid"
+    ],
+    "4603": [
+      956874,
+      "furosemide"
+    ],
+    "46041": [
+      1557272,
+      "alendronate"
+    ],
+    "4678": [
+      1757803,
+      "ganciclovir"
+    ],
+    "486610": [
+      19112933,
+      "paclitaxel protein-bound"
+    ],
+    "491498": [
+      19112992,
+      "carboxymethylcellulose sodium"
+    ],
+    "51499": [
+      1367268,
+      "irinotecan"
+    ],
+    "52175": [
+      1367500,
+      "losartan"
+    ],
+    "5224": [
+      1367571,
+      "heparin"
+    ],
+    "5492": [
+      975125,
+      "hydrocortisone"
+    ],
+    "5521": [
+      1777087,
+      "hydroxychloroquine"
+    ],
+    "5640": [
+      1177480,
+      "ibuprofen"
+    ],
+    "56946": [
+      1378382,
+      "paclitaxel"
+    ],
+    "60212": [
+      1781733,
+      "atovaquone"
+    ],
+    "6218": [
+      987245,
+      "lactulose"
+    ],
+    "6313": [
+      1388796,
+      "leucovorin"
+    ],
+    "631657": [
+      1588986,
+      "insulin human, rDNA origin"
+    ],
+    "6468": [
+      991876,
+      "loperamide"
+    ],
+    "67108": [
+      1301025,
+      "enoxaparin"
+    ],
+    "6711": [
+      1301152,
+      "melatonin"
+    ],
+    "6809": [
+      1503297,
+      "metformin"
+    ],
+    "68149": [
+      19003999,
+      "mycophenolate mofetil"
+    ],
+    "68442": [
+      1304850,
+      "filgrastim"
+    ],
+    "68446": [
+      1304919,
+      "pemetrexed"
+    ],
+    "6851": [
+      1305058,
+      "methotrexate"
+    ],
+    "6902": [
+      1506270,
+      "methylprednisolone"
+    ],
+    "69120": [
+      1106776,
+      "tiotropium"
+    ],
+    "6918": [
+      1307046,
+      "metoprolol"
+    ],
+    "6963": [
+      1308368,
+      "midodrine"
+    ],
+    "7052": [
+      1110410,
+      "morphine"
+    ],
+    "7258": [
+      1115008,
+      "naproxen"
+    ],
+    "72965": [
+      1315946,
+      "letrozole"
+    ],
+    "74169": [
+      36030773,
+      "piperacillin / tazobactam"
+    ],
+    "7597": [
+      922570,
+      "nystatin"
+    ],
+    "7617": [
+      1522957,
+      "octreotide"
+    ],
+    "7646": [
+      923645,
+      "omeprazole"
+    ],
+    "7804": [
+      1124957,
+      "oxycodone"
+    ],
+    "83367": [
+      1545958,
+      "atorvastatin"
+    ],
+    "835827": [
+      19134066,
+      "testosterone cypionate"
+    ],
+    "86009": [
+      1550023,
+      "insulin lispro"
+    ],
+    "8638": [
+      1550557,
+      "prednisolone"
+    ],
+    "8640": [
+      1551099,
+      "prednisone"
+    ],
+    "9863": [
+      967823,
+      "sodium chloride"
+    ],
+    "993449": [
+      40222444,
+      "denosumab"
+    ],
+    "9997": [
+      970250,
+      "spironolactone"
+    ]
+  },
+  "SNOMED": {
+    "1007661000000106": [
+      37392717,
+      "Autoantibody level"
+    ],
+    "12579009": [
+      193445,
+      "Familial Mediterranean fever"
+    ],
+    "128053003": [
+      4133004,
+      "Deep venous thrombosis"
+    ],
+    "1290093003": [
+      1244592,
+      "VEXAS syndrome"
+    ],
+    "13645005": [
+      255573,
+      "Chronic obstructive pulmonary disease"
+    ],
+    "225338004": [
+      4024612,
+      "Risk assessment"
+    ],
+    "234568006": [
+      4120634,
+      "Chronic mucocutaneous candidiasis"
+    ],
+    "235595009": [
+      318800,
+      "Gastroesophageal reflux disease"
+    ],
+    "238108007": [
+      134765,
+      "Cachexia"
+    ],
+    "238772004": [
+      4081096,
+      "Livedo reticularis"
+    ],
+    "246116008": [
+      4084390,
+      "Lesion size"
+    ],
+    "250974001": [
+      4354063,
+      "Prosthetic aortic valve regurgitation"
+    ],
+    "252274000": [
+      4091596,
+      "Sequential water deprivation DDAVP test"
+    ],
+    "252332007": [
+      4098484,
+      "Autoantibody serology"
+    ],
+    "254244007": [
+      4114857,
+      "Shagreen patch"
+    ],
+    "313510008": [
+      4197612,
+      "Parathyroid antibody measurement"
+    ],
+    "33927004": [
+      4144964,
+      "Hypogonadotropic hypogonadism"
+    ],
+    "35350000": [
+      4149490,
+      "Implantation of aortic valve prosthesis or synthetic device"
+    ],
+    "35489007": [
+      440383,
+      "Depressive disorder"
+    ],
+    "363443007": [
+      4181351,
+      "Malignant neoplasm of ovary"
+    ],
+    "373453009": [
+      4190196,
+      "Nutritional supplement"
+    ],
+    "38341003": [
+      316866,
+      "Hypertensive disorder"
+    ],
+    "396275006": [
+      80180,
+      "Osteoarthritis"
+    ],
+    "40930008": [
+      140673,
+      "Hypothyroidism"
+    ],
+    "412734009": [
+      4135410,
+      "BRCA1 gene mutation detected"
+    ],
+    "427685000": [
+      4142116,
+      "HER2-positive carcinoma of breast"
+    ],
+    "433144002": [
+      443597,
+      "Chronic kidney disease stage 3"
+    ],
+    "44054006": [
+      201826,
+      "Type 2 diabetes mellitus"
+    ],
+    "448236008": [
+      40488922,
+      "Revised cardiac risk index"
+    ],
+    "49120005": [
+      4176725,
+      "Retroperitoneal fibrosis"
+    ],
+    "4927003": [
+      4176864,
+      "Acute anterior uveitis"
+    ],
+    "49347007": [
+      4174195,
+      "Osteosclerosis"
+    ],
+    "49436004": [
+      313217,
+      "Atrial fibrillation"
+    ],
+    "53741008": [
+      317576,
+      "Coronary arteriosclerosis"
+    ],
+    "609329007": [
+      43530808,
+      "Catastrophic antiphospholipid syndrome"
+    ],
+    "64859006": [
+      80502,
+      "Osteoporosis"
+    ],
+    "699537002": [
+      44783444,
+      "Erdheim-Chester disease"
+    ],
+    "706970001": [
+      45768522,
+      "Triple-negative breast cancer"
+    ],
+    "716318002": [
+      37396489,
+      "Lynch syndrome"
+    ],
+    "718384003": [
+      37397673,
+      "Bayley Scales of Infant Development score"
+    ],
+    "735259005": [
+      42536433,
+      "CHA2DS2-VASc (congestive heart failure, hypertension, age 2, diabetes mellitus, stroke 2, vascular disease, age, sex category) stroke risk score"
+    ],
+    "735385007": [
+      42536486,
+      "Microsatellite instability-high solid malignant tumor"
+    ],
+    "75316000": [
+      4326738,
+      "Autoimmune hypoparathyroidism"
+    ],
+    "75367002": [
+      4326744,
+      "Blood pressure"
+    ],
+    "83414005": [
+      4308125,
+      "Macrocytic anemia"
+    ],
+    "84150000": [
+      4224145,
+      "Arteriovenous malformation of liver"
+    ],
+    "84757009": [
+      380378,
+      "Epilepsy"
+    ],
+    "94222008": [
+      78097,
+      "Metastatic malignant neoplasm to bone"
+    ],
+    "94225005": [
+      4246451,
+      "Metastatic malignant neoplasm to brain"
+    ],
+    "94391008": [
+      254591,
+      "Metastatic malignant neoplasm to lung"
+    ]
+  }
+}

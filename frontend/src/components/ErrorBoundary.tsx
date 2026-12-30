@@ -39,23 +39,23 @@ export class ErrorBoundary extends Component<Props, State> {
     }
 
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0A0A18] p-8">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--surface-base)] p-8">
         <div className="max-w-md space-y-4 text-center">
-          <AlertTriangle className="mx-auto h-12 w-12 text-[#2DD4BF]" />
-          <h1 className="text-xl font-semibold text-[#E8ECF4]">
+          <AlertTriangle className="mx-auto h-12 w-12 text-[var(--primary)]" />
+          <h1 className="text-xl font-semibold text-[var(--text-primary)]">
             Something went wrong
           </h1>
-          <p className="text-sm text-[#7A8298]">
+          <p className="text-sm text-[var(--text-muted)]">
             An unexpected error occurred. Try reloading the page.
           </p>
           {this.state.error && (
-            <pre className="mt-2 max-h-32 overflow-auto rounded-lg border border-[#1C1C48] bg-[#10102A] p-3 text-left text-xs text-[#00D68F]">
+            <pre className="mt-2 max-h-32 overflow-auto rounded-lg border border-[var(--border-default)] bg-[var(--surface-raised)] p-3 text-left text-xs text-[var(--primary)]">
               {this.state.error.message}
             </pre>
           )}
           <button
             onClick={this.handleReload}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#2DD4BF] px-4 py-2 text-sm font-medium text-[#0A0A18] transition-colors hover:bg-[#2DD4BF]/90"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--on-primary)] transition-colors hover:bg-[var(--primary)]/90"
           >
             <RefreshCw size={14} />
             Reload page

@@ -6,6 +6,7 @@ use App\Models\CaseTeamMember;
 use App\Models\ClinicalCase;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class CaseService
 {
@@ -29,7 +30,7 @@ class CaseService
             'accepted_at' => Carbon::now(),
         ]);
 
-        return $case->load(['creator', 'teamMembers.user']);
+        return $case->load(['creator:id,name', 'teamMembers.user:id,name,email']);
     }
 
     /**
@@ -55,6 +56,19 @@ class CaseService
         ]);
 
         return $case->fresh();
+    }
+
+    /**
+     * Bring an archived case back as an active one, with everything filed in it.
+     */
+    public function restoreCase(ClinicalCase $case): ClinicalCase
+    {
+        return DB::transaction(function () use ($case) {
+            $case->restore();
+            $case->update(['status' => 'active', 'closed_at' => null]);
+
+            return $case->fresh();
+        });
     }
 
     /**
@@ -105,11 +119,12 @@ class CaseService
     {
         $query = ClinicalCase::forUser($userId)
             // The patient's category is derived from conditions; loading them here avoids a query per case.
-            ->with(['creator', 'patient.conditions:id,patient_id,concept_name'])
+            ->with(['creator:id,name', 'patient.conditions:id,patient_id,concept_name'])
             ->withCount(['teamMembers', 'discussions', 'annotations', 'documents', 'decisions']);
 
         if (! empty($filters['status'])) {
-            $query->byStatus($filters['status']);
+            // Archiving also soft-deletes, so archived cases are listed only when asked for.
+            $query->when($filters['status'] === 'archived', fn ($q) => $q->withTrashed())->byStatus($filters['status']);
         }
 
         if (! empty($filters['specialty'])) {

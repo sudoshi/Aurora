@@ -1,377 +1,120 @@
-import { useState } from "react";
-import {
-  LogIn, LogOut, KeyRound, Activity, Shield,
-  ChevronLeft, ChevronRight, Search, X, Loader2, ScrollText,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useSearchParams } from "react-router-dom";
+import { Button } from "@/components/ui/Button";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { formatDateTime } from "@/lib/dates";
+import type { AuditFilters } from "../api/adminApi";
+import { AUDIT_ACTIONS, actionLabel, featureLabel } from "../auditLabels";
+import { Pager } from "../components/Pager";
+import { useUsers } from "../hooks/useAdminUsers";
 import { useAuditLog, useAuditSummary } from "../hooks/useUserAudit";
-import type { UserAuditEntry, AuditFilters } from "../api/adminApi";
 
-// ── Design tokens ────────────────────────────────────────────────────────────
-type LucideIcon = React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }>;
-const ACTION_CONFIG: Record<string, { color: string; icon: LucideIcon; label: string }> = {
-  login:            { color: "#2DD4BF", icon: LogIn,     label: "Login" },
-  logout:           { color: "#9AA3BA", icon: LogOut,    label: "Logout" },
-  password_changed: { color: "#F59E0B", icon: KeyRound,  label: "Password Changed" },
-  password_reset:   { color: "#F0607A", icon: Shield,    label: "Password Reset" },
-  api_access:       { color: "#60A5FA", icon: Activity,  label: "Feature Access" },
-};
-
-// ── Sub-components ───────────────────────────────────────────────────────────
-
-function StatCard({
-  label, value, color = "#B4BAC8", icon: Icon,
-}: {
-  label: string;
-  value: number | string;
-  color?: string;
-  icon: LucideIcon;
-}) {
-  return (
-    <div className="flex items-center gap-3 rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3">
-      <div
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md"
-        style={{ backgroundColor: `${color}12` }}
-      >
-        <Icon size={16} style={{ color }} />
-      </div>
-      <div>
-        <p
-          className="text-lg font-semibold font-['IBM_Plex_Mono',monospace]"
-          style={{ color }}
-        >
-          {value}
-        </p>
-        <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">{label}</p>
-      </div>
-    </div>
-  );
-}
-
-function ActionBadge({ action }: { action: string }) {
-  const cfg = ACTION_CONFIG[action] ?? { color: "#9AA3BA", icon: Activity, label: action };
-  const Icon = cfg.icon;
-  return (
-    <span
-      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
-      style={{ backgroundColor: `${cfg.color}15`, color: cfg.color }}
-    >
-      <Icon size={10} />
-      {cfg.label}
-    </span>
-  );
-}
-
-function EmptyState({ filtered }: { filtered: boolean }) {
-  return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-16">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#16163A]">
-        <ScrollText size={24} className="text-[#7A8298]" />
-      </div>
-      <h3 className="text-lg font-semibold text-[#E8ECF4]">
-        {filtered ? "No matching events" : "No audit events yet"}
-      </h3>
-      <p className="mt-2 max-w-md text-center text-sm text-[#7A8298]">
-        {filtered
-          ? "Try adjusting your filters or date range."
-          : "Audit events are recorded as users log in and access platform features."}
-      </p>
-    </div>
-  );
-}
-
-// ── Main page ────────────────────────────────────────────────────────────────
+const PER_PAGE = 50;
+const FILTER_KEYS = ["user", "action", "feature", "from", "to"] as const;
 
 export default function UserAuditPage() {
-  const [filters, setFilters] = useState<AuditFilters>({ page: 1, per_page: 50 });
-  const [search, setSearch] = useState("");
-
-  const { data, isLoading } = useAuditLog(filters);
+  const [params, setParams] = useSearchParams();
+  const value = (key: string) => params.get(key) ?? "";
+  const page = Number(params.get("page")) || 1;
+  const filters: AuditFilters = {
+    user_id: Number(value("user")) || undefined,
+    action: value("action") || undefined,
+    feature: value("feature") || undefined,
+    date_from: value("from") || undefined,
+    date_to: value("to") || undefined,
+    page,
+    per_page: PER_PAGE,
+  };
+  const { data, isLoading, isError, isFetching, refetch } = useAuditLog(filters);
   const { data: summary } = useAuditSummary();
+  const { data: people } = useUsers({ per_page: 100, sort_by: "name", sort_dir: "asc" });
+  const filtered = FILTER_KEYS.some((key) => params.has(key));
+  const entries = data?.data ?? [];
 
-  const entries: UserAuditEntry[] = data?.data ?? [];
-
-  const filtered = search
-    ? entries.filter(
-        (e) =>
-          e.user_name?.toLowerCase().includes(search.toLowerCase()) ||
-          e.user_email?.toLowerCase().includes(search.toLowerCase()) ||
-          (e.feature ?? "").includes(search.toLowerCase()) ||
-          (e.ip_address ?? "").includes(search),
-      )
-    : entries;
-
-  const isFiltered = !!(
-    search || filters.action || filters.feature || filters.date_from || filters.date_to
-  );
+  function set(key: string, next: string) {
+    const updated = new URLSearchParams(params);
+    if (next) updated.set(key, next);
+    else updated.delete(key);
+    if (key !== "page") updated.delete("page");
+    setParams(updated, { replace: key !== "page" });
+  }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-[#E8ECF4]">User Audit Log</h1>
-        <p className="mt-1 text-sm text-[#7A8298]">
-          Track login events, feature access, and security actions across all users.
-        </p>
-      </div>
-
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatCard
-          label="Logins Today"
-          value={summary?.logins_today ?? "--"}
-          color="#2DD4BF"
-          icon={LogIn}
-        />
-        <StatCard
-          label="Active Users (7d)"
-          value={summary?.active_users_week ?? "--"}
-          color="#60A5FA"
-          icon={Activity}
-        />
-        <StatCard
-          label="Total Events"
-          value={data?.meta.total ?? "--"}
-          color="#B4BAC8"
-          icon={ScrollText}
-        />
-        <StatCard
-          label="Top Feature"
-          value={summary?.top_features[0]?.feature ?? "--"}
-          color="#F59E0B"
-          icon={Shield}
-        />
-      </div>
-
-      {/* Top features bar */}
-      {summary?.top_features && summary.top_features.length > 0 && (
-        <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3">
-          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-            Most Accessed Features -- Last 7 Days
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {summary.top_features.map((f) => (
-              <button
-                key={f.feature}
-                type="button"
-                onClick={() => setFilters((prev) => ({ ...prev, feature: f.feature, page: 1 }))}
-                className="inline-flex items-center gap-1.5 rounded border border-[#222256] bg-[#16163A] px-2.5 py-1 text-xs text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8]"
-              >
-                <span className="font-['IBM_Plex_Mono',monospace]">{f.feature}</span>
-                <span className="text-[10px] text-[var(--text-muted)]">x{f.count}</span>
-              </button>
-            ))}
-          </div>
+    <div className="page">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">Audit log</h1>
+          <p className="page-subtitle">Sign-ins, password changes and every request that reads or changes a patient record.</p>
         </div>
-      )}
+      </header>
 
-      {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3">
-        {/* Search */}
-        <div className="relative max-w-xs flex-1">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search user, feature, IP..."
-            className="w-full rounded-lg border border-[#1C1C48] bg-[#10102A] py-2 pl-9 pr-8 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:border-[#2DD4BF] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/40 transition-colors"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[#7A8298]"
-            >
-              <X size={12} />
-            </button>
+      <div className="split">
+        <div className="stack">
+          <div className="toolbar">
+            <select aria-label="Person" className="form-input form-select filter-select" value={value("user")} onChange={(event) => set("user", event.target.value)}>
+              <option value="">Everyone</option>
+              {people?.data.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+            </select>
+            <select aria-label="Action" className="form-input form-select filter-select" value={value("action")} onChange={(event) => set("action", event.target.value)}>
+              <option value="">All actions</option>
+              {Object.entries(AUDIT_ACTIONS).map(([action, label]) => <option key={action} value={action}>{label}</option>)}
+            </select>
+            <label className="date-filter">From<input type="date" className="form-input" value={value("from")} onChange={(event) => set("from", event.target.value)} /></label>
+            <label className="date-filter">To<input type="date" className="form-input" value={value("to")} onChange={(event) => set("to", event.target.value)} /></label>
+            {filters.feature && <button type="button" className="filter-chip" aria-pressed="true" onClick={() => set("feature", "")}>{featureLabel(filters.feature)}</button>}
+            {filtered && <Button variant="ghost" size="sm" onClick={() => setParams({})}>Clear filters</Button>}
+          </div>
+
+          {isError ? <QueryErrorState message="The audit log did not load." onRetry={() => void refetch()} isRetrying={isFetching} /> : (
+            <div className="panel panel-flush">
+              <div className="table-wrap" tabIndex={0} role="region" aria-label="Audit log">
+                <table className="data-table">
+                  <thead><tr><th>Time</th><th>Person</th><th>Action</th><th>Area</th><th>Address</th></tr></thead>
+                  <tbody>
+                    {isLoading && <tr><td colSpan={5}><div className="skeleton skeleton-text" /></td></tr>}
+                    {data && entries.length === 0 && <tr><td colSpan={5} className="table-empty">{filtered ? "No event matches these filters." : "Nothing has been recorded yet."}</td></tr>}
+                    {entries.map((entry) => (
+                      <tr key={entry.id}>
+                        <td className="nowrap">{formatDateTime(entry.occurred_at)}</td>
+                        <td className="nowrap">{entry.user_id ? <button type="button" className="link" onClick={() => set("user", String(entry.user_id))}>{entry.user_name ?? "Deleted account"}</button> : "Not signed in"}</td>
+                        <td>{actionLabel(entry.action)}{entry.metadata?.path && <span className="row-meta mono audit-path" title={entry.metadata.path}>{entry.metadata.method} {entry.metadata.path}</span>}</td>
+                        <td>{entry.feature && <button type="button" className="link" onClick={() => set("feature", entry.feature ?? "")}>{featureLabel(entry.feature)}</button>}</td>
+                        <td className="mono">{entry.ip_address}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {data && <Pager page={data.meta.current_page} lastPage={data.meta.last_page} total={data.meta.total} noun="events" onChange={(next) => set("page", String(next))} />}
+            </div>
           )}
         </div>
 
-        {/* Action filter */}
-        <select
-          aria-label="Filter audit log by action"
-          value={filters.action ?? ""}
-          onChange={(e) =>
-            setFilters((f) => ({ ...f, action: e.target.value || undefined, page: 1 }))
-          }
-          className="rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#B4BAC8] focus:border-[#2DD4BF] focus:outline-none transition-colors"
-        >
-          <option value="">All actions</option>
-          <option value="login">Login</option>
-          <option value="logout">Logout</option>
-          <option value="password_changed">Password Changed</option>
-          <option value="password_reset">Password Reset</option>
-          <option value="api_access">Feature Access</option>
-        </select>
-
-        {/* Date from */}
-        <input
-          type="date"
-          aria-label="Filter from date"
-          value={filters.date_from ?? ""}
-          onChange={(e) =>
-            setFilters((f) => ({ ...f, date_from: e.target.value || undefined, page: 1 }))
-          }
-          className="rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#B4BAC8] focus:border-[#2DD4BF] focus:outline-none transition-colors"
-        />
-
-        {/* Date to */}
-        <input
-          type="date"
-          aria-label="Filter to date"
-          value={filters.date_to ?? ""}
-          onChange={(e) =>
-            setFilters((f) => ({ ...f, date_to: e.target.value || undefined, page: 1 }))
-          }
-          className="rounded-lg border border-[#1C1C48] bg-[#10102A] px-3 py-2 text-sm text-[#B4BAC8] focus:border-[#2DD4BF] focus:outline-none transition-colors"
-        />
-
-        {/* Clear all */}
-        {isFiltered && (
-          <button
-            type="button"
-            onClick={() => {
-              setSearch("");
-              setFilters({ page: 1, per_page: 50 });
-            }}
-            className="text-sm text-[var(--text-muted)] transition-colors hover:text-[#7A8298]"
-          >
-            Clear all
-          </button>
-        )}
-      </div>
-
-      {/* Table */}
-      {isLoading ? (
-        <div className="flex h-64 items-center justify-center">
-          <Loader2 size={24} className="animate-spin text-[#7A8298]" />
-        </div>
-      ) : filtered.length === 0 ? (
-        <EmptyState filtered={isFiltered} />
-      ) : (
-        <div className="overflow-hidden rounded-lg border border-[#1C1C48] bg-[#10102A]">
-          <table className="w-full">
-            <thead>
-              <tr className="bg-[#16163A]">
-                {["Time", "User", "Action", "Feature", "IP Address"].map((h) => (
-                  <th
-                    key={h}
-                    className="px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7A8298]"
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((entry, i) => (
-                <tr
-                  key={entry.id}
-                  className={cn(
-                    "border-t border-[#16163A] transition-colors",
-                    i % 2 === 0 ? "bg-[#10102A]" : "bg-[#16163A]",
-                  )}
-                >
-                  {/* Time */}
-                  <td className="px-4 py-3">
-                    <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
-                      {new Date(entry.occurred_at).toLocaleString("en-US", {
-                        month: "short", day: "numeric",
-                        hour: "2-digit", minute: "2-digit", second: "2-digit",
-                      })}
-                    </span>
-                  </td>
-
-                  {/* User */}
-                  <td className="px-4 py-3">
-                    {entry.user_name ? (
-                      <div>
-                        <p className="text-sm font-medium text-[#B4BAC8]">{entry.user_name}</p>
-                        <p className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
-                          {entry.user_email}
-                        </p>
-                      </div>
-                    ) : (
-                      <span className="text-xs text-[var(--text-muted)]">--</span>
-                    )}
-                  </td>
-
-                  {/* Action */}
-                  <td className="px-4 py-3">
-                    <ActionBadge action={entry.action} />
-                  </td>
-
-                  {/* Feature */}
-                  <td className="px-4 py-3">
-                    {entry.feature ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setFilters((f) => ({ ...f, feature: entry.feature ?? undefined, page: 1 }))
-                        }
-                        className="font-['IBM_Plex_Mono',monospace] text-xs text-[#7A8298] transition-colors hover:text-[#2DD4BF]"
-                      >
-                        {entry.feature}
-                      </button>
-                    ) : (
-                      <span className="text-xs text-[var(--text-muted)]">--</span>
-                    )}
-                  </td>
-
-                  {/* IP */}
-                  <td className="px-4 py-3">
-                    <span className="font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
-                      {entry.ip_address ?? "--"}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {/* Pagination */}
-      {data && data.meta.last_page > 1 && (
-        <div className="flex items-center justify-between text-sm text-[var(--text-muted)]">
-          <span>
-            Page{" "}
-            <span className="font-['IBM_Plex_Mono',monospace] text-[#7A8298]">
-              {data.meta.current_page}
-            </span>{" "}
-            of{" "}
-            <span className="font-['IBM_Plex_Mono',monospace] text-[#7A8298]">
-              {data.meta.last_page}
-            </span>
-            {" "}&middot;{" "}
-            <span className="font-['IBM_Plex_Mono',monospace] text-[#B4BAC8]">
-              {(data.meta.total ?? 0).toLocaleString()}
-            </span>{" "}
-            events
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Previous audit log page"
-              disabled={data.meta.current_page === 1}
-              onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) - 1 }))}
-              className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <ChevronLeft size={16} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next audit log page"
-              disabled={data.meta.current_page === data.meta.last_page}
-              onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) + 1 }))}
-              className="inline-flex items-center justify-center rounded-lg border border-[#222256] bg-[#10102A] p-1.5 text-[#7A8298] transition-colors hover:border-[#2A2A60] hover:text-[#B4BAC8] disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
+        <aside className="stack">
+          <div className="figures">
+            <div className="figure"><span className="figure-value">{summary?.logins_today ?? "–"}</span><span className="figure-label">Sign-ins today</span></div>
+            <div className="figure"><span className="figure-value">{summary?.active_users_week ?? "–"}</span><span className="figure-label">People active this week</span></div>
           </div>
-        </div>
-      )}
+          <section className="panel">
+            <h2 className="section-title">Most used features</h2>
+            <p className="section-note">Last 7 days, counted once per person per hour</p>
+            {summary?.top_features.length === 0 && <p className="section-note" style={{ marginTop: 10 }}>No use recorded yet.</p>}
+            <ul className="rows">
+              {summary?.top_features.map(({ feature, count }) => (
+                <li key={feature} className="row"><button type="button" className="link row-main" onClick={() => set("feature", feature)}>{featureLabel(feature)}</button><span className="num">{count}</span></li>
+              ))}
+            </ul>
+          </section>
+          <section className="panel">
+            <h2 className="section-title">Latest sign-ins</h2>
+            {summary?.recent_logins.length === 0 && <p className="section-note">No sign-ins recorded.</p>}
+            <ul className="rows">
+              {summary?.recent_logins.map(({ id, user_name, occurred_at }) => (
+                <li key={id} className="row"><span className="row-main">{user_name ?? "Deleted account"}<span className="row-meta">{formatDateTime(occurred_at)}</span></span></li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

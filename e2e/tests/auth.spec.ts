@@ -8,13 +8,13 @@ test.describe("Login flow", () => {
     await page.getByLabel(/password/i).fill(fixturePassword("admin"));
     await page.getByRole("button", { name: /sign in/i }).click();
 
-    // Dashboard heading visible (auto-waits for navigation + render)
+    // The landing page heading is visible (auto-waits for navigation + render)
     await expect(
-      page.getByRole("heading", { name: /dashboard/i })
+      page.getByRole("heading", { name: "Today", exact: true })
     ).toBeVisible({ timeout: 15_000 });
 
-    // Total Patients metric visible
-    await expect(page.getByText(/total patients/i)).toBeVisible();
+    // Its totals link to the patient list
+    await expect(page.getByRole("navigation", { name: "Workspace totals" }).getByRole("link", { name: /patients/i })).toBeVisible();
   });
 
   test("invalid credentials show error", async ({ page }) => {

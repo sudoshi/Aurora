@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   addPhenotype,
   createOdyssey,
@@ -11,7 +11,7 @@ import {
   searchHpo,
   transitionOdyssey,
 } from "../api/rareDiseaseApi";
-import { useDebounce } from "./useDebounce";
+import { useDebounce } from "@/hooks/useDebounce";
 import type { CreateOdysseyInput, CreatePhenotypeInput, OdysseyStatus } from "../types";
 
 const KEY = "rare-disease";
@@ -20,6 +20,7 @@ export function useOdysseyWorklist(params?: { status?: OdysseyStatus; per_page?:
   return useQuery({
     queryKey: [KEY, "worklist", params],
     queryFn: () => getOdysseyWorklist(params),
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -35,7 +36,11 @@ export function useCreateOdyssey() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (input: CreateOdysseyInput) => createOdyssey(input),
-    onSuccess: () => qc.invalidateQueries({ queryKey: [KEY, "worklist"] }),
+    onSuccess: (_, { patient_id }) => {
+      qc.invalidateQueries({ queryKey: [KEY, "worklist"] });
+      qc.invalidateQueries({ queryKey: [KEY, "patient", patient_id] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
+    },
   });
 }
 
@@ -47,6 +52,8 @@ export function useTransitionOdyssey(id: number) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [KEY, "odyssey", id] });
       qc.invalidateQueries({ queryKey: [KEY, "worklist"] });
+      qc.invalidateQueries({ queryKey: [KEY, "patient"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 }

@@ -104,6 +104,11 @@ return [
         'k_anonymity' => (int) env('BEACON_K_ANONYMITY', 5),
     ],
 
+    'clinvar' => [
+        // A site can give the import its own worker, so the long run holds up nothing else.
+        'queue' => env('CLINVAR_QUEUE', 'genomics'),
+    ],
+
     'clingen_gdv' => [
         'csv_url' => env('CLINGEN_GDV_CSV_URL', 'https://search.clinicalgenome.org/kb/gene-validity/download'),
     ],

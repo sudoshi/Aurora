@@ -83,3 +83,17 @@ export interface PatientContext {
   age?: number;
   sex?: string;
 }
+
+export interface RareDiseaseMatch {
+  disease_name: string;
+  omim_id: string | null;
+  confidence: "high" | "medium" | "low";
+  matching_features: string[];
+  distinguishing_features: string[];
+  recommended_workup: string[];
+  genetic_testing: string[];
+}
+
+export interface RareDiseaseMatchResponse extends AdvisoryEnvelope {
+  matches: RareDiseaseMatch[];
+}

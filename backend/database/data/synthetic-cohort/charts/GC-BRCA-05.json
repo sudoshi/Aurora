@@ -1,0 +1,2940 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "GC-BRCA-05",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-365D8254",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "6714f53806f6fb960c17ed84643033d6b299cd4a57fcaf22437b7b1ec9b825c4",
+        "set": {
+          "concept_code": "6875-9",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-1": {
+        "sha256": "79dc16b9dfbf39919443e10051c226d22b4ea7473e063390b815eb760beee77c",
+        "set": {
+          "concept_code": "6875-9",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-2": {
+        "sha256": "6b542250be1466508567f64ad1cb348623f19c65fbd632c749280c20bcd4dcfa",
+        "set": {
+          "concept_code": "6875-9",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-3": {
+        "sha256": "90aa42587ac6c787b1bc8b73c89004bcfbb1f94ba7f31c8f95a71c2d713ccb58",
+        "set": {
+          "concept_code": "2532-0",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-4": {
+        "sha256": "085e9d80336b04d80198336eec3007d87667570a1a0263d44b0385fcbec43d82",
+        "set": {
+          "concept_code": "2532-0",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-5": {
+        "sha256": "4a4a0b64b18d55631e10783bc5e8f9ec28fa50bf35a74a714cb2e133ab85b761",
+        "set": {
+          "concept_code": "6690-2",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N",
+          "unit": "10*3/uL"
+        },
+        "earlier": {
+          "847ca969a4c299f75a5fbc800cb03d42a070764a4f639ce8de1cf83d4e19b875": [
+            "unit"
+          ]
+        }
+      },
+      "base-6": {
+        "sha256": "5de2aa2e6ae1d3dc347c157eec2a4335ccce94bd05d6e851adabaebd913066de",
+        "set": {
+          "concept_code": "718-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-7": {
+        "sha256": "d9b097648baa6187e6bde617d2478faa468948a04a23a315bedba9d5fb1eb60c",
+        "set": {
+          "concept_code": "718-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-8": {
+        "sha256": "bfadb2a047b8b7f91f8ab9e6f365f2799cd72463cef8c815587fed510690cb01",
+        "set": {
+          "concept_code": "1751-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-9": {
+        "sha256": "57952d96a475ac248625ee7435de8aebbe920647a5c8f620d8520946158e0604",
+        "set": {
+          "concept_code": "1751-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "L"
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "5c84de2217586e65294e8b6b78ae69ef95873e99046b9ef6dcc84c9571db1838",
+        "set": {}
+      },
+      "base-1": {
+        "sha256": "adb68391699149fa555d89a6c0475a265b9340e3ebf5d4d614722454aafc0c3f",
+        "set": {
+          "onset_date": "2025-03-15",
+          "body_site": "Cerebral hemispheres"
+        }
+      },
+      "base-2": {
+        "sha256": "67e778e2ec4fad51bfb583c7a4f794aa23edf7bed6b9608dddd870e80e1965b8",
+        "set": {
+          "onset_date": "2025-03-15"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "bf2e5a9ac9752a6f1f1db2109c654e58c0170349098227b7f426e8e60b5b9e3b",
+        "set": {
+          "concept_code": "224905",
+          "vocabulary": "RxNorm",
+          "prescriber": "Liora Caspen, MD",
+          "end_date": "2025-06-15",
+          "status": "completed",
+          "start_date": "2025-02-12"
+        },
+        "earlier": {
+          "f679376827577a7c495437b7d0b72f61f14083ab38d537106457438ba848d829": [
+            "start_date"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "3957da5e7f4f85d152fe59203b2c2cf2fd9512e1ec399038b772babc97ae4da0",
+        "set": {
+          "concept_code": "1298944",
+          "vocabulary": "RxNorm",
+          "prescriber": "Liora Caspen, MD",
+          "start_date": "2025-02-12"
+        },
+        "earlier": {
+          "3df0217f86372816b023759aa2b6bf2e7af51874d33adb7ed5fb6edbc7bde3df": [
+            "start_date"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "030d8efa62bbdf1fdf28d7bce8d5657c0442542a7fb2f18269cbaf94a7b25e93",
+        "set": {
+          "concept_code": "114477",
+          "vocabulary": "RxNorm",
+          "prescriber": "Elian Veylor, MD",
+          "end_date": "2026-03-11",
+          "status": "completed"
+        }
+      },
+      "base-3": {
+        "sha256": "a62fcb2be2be617f8e573d91922e8980a2fdd205b51926ecfa416260c90d9b53",
+        "set": {
+          "concept_code": "3264",
+          "vocabulary": "RxNorm",
+          "prescriber": "Elian Veylor, MD",
+          "end_date": "2025-03-27",
+          "status": "completed"
+        }
+      },
+      "2267582-2025-07-03": {
+        "sha256": "8230a9d46f90cbdb8be2d4e4149ffd30721d64927d97610b7e7fcdfeab4ddda5",
+        "fill": [
+          "frequency",
+          "end_date"
+        ]
+      }
+    },
+    "drug_eras": {
+      "base-0": {
+        "sha256": "ad2000f98c6905355eedbdbc40b220ea8d967abc5bb2f7563a848a51b1afdb5b",
+        "set": {
+          "era_end": "2025-06-15",
+          "era_start": "2025-02-12"
+        },
+        "earlier": {
+          "1d7413cf46d2bea7ec883b5b41e19de1ee9ab52c0cf1cd798a51215ec658abc7": [
+            "era_start"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "e9444709457f8557950b63e54235224fcfe3124022debd55d632bda757c59353",
+        "set": {
+          "era_start": "2025-02-12"
+        }
+      },
+      "base-2": {
+        "sha256": "6e282344376a23c12d86207ad69722591c2883095d0181be4fdb849be5942d13",
+        "set": {
+          "era_end": "2026-03-11"
+        }
+      },
+      "base-3": {
+        "sha256": "2d9f9f4ab6ca494fb2955e9def1f90d58a54423573918a85c677229b5919f71d",
+        "set": {
+          "era_end": "2025-03-27"
+        }
+      },
+      "2267582-2025-07-03": {
+        "sha256": "89bd94142a2f9ddfeacaaa96abd3b16fcc2672ad1b03bf4f9796a59213e7d6d5",
+        "fill": [
+          "era_end"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "255152a2048cbd77dceed1151ddd2591ecde7b6006a8ad6052bd556e526f2ad7",
+        "set": {
+          "study_uid": "2.25.202887934607867383273356816562055114718",
+          "body_part": "chest_abdomen_pelvis",
+          "num_series": 3,
+          "num_instances": 627,
+          "description": "Right breast primary and a measurable segment VII focus",
+          "accession_number": "AV866B2BC3"
+        }
+      },
+      "base-1": {
+        "sha256": "f6694353c211ddb0484679237f2b93b0c09eb9bc9e2b9236b128915d68628191",
+        "set": {
+          "study_uid": "2.25.31819242153623396301664834435609218424",
+          "modality": "MR",
+          "num_series": 3,
+          "num_instances": 301,
+          "description": "Two enhancing cerebral metastases after a focal seizure",
+          "accession_number": "AV7FAE4445"
+        }
+      },
+      "base-2": {
+        "sha256": "8d637a3221804e72f898b8bcd44dc597cc4f1af5956afb614334b6aa182c001a",
+        "set": {
+          "study_uid": "2.25.84578546526481073323731674700314981801",
+          "body_part": "chest_abdomen_pelvis",
+          "num_series": 3,
+          "num_instances": 627,
+          "description": "Progression on the dual antibody course",
+          "accession_number": "AV6D81BE11"
+        }
+      },
+      "base-3": {
+        "sha256": "82d20259c6f3d25a3dff354eaf33ba8f3559991df6c48d4c0bfa79b5740c6c40",
+        "set": {
+          "study_uid": "2.25.29310304564949025251155402075967934230",
+          "modality": "MR",
+          "num_series": 3,
+          "num_instances": 301,
+          "description": "Interval enlargement at both treated sites",
+          "accession_number": "AV39856630"
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0": {
+        "sha256": "1863af09efa8e21c42c06ad393032b9e35d4458302055555290d08694c0a2e31",
+        "set": {
+          "measurement_name": "Right lateral breast mass",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right breast",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-01-10 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-1"
+        }
+      },
+      "base-1": {
+        "sha256": "01413bd463ccf21d9c0aebd1d59913c9e22b381c2e6b990861fcdbee9d2877ab",
+        "set": {
+          "measurement_name": "Hepatic segment VII deposit",
+          "measurement_type": "longest_diameter",
+          "body_site": "Liver segment VII",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-01-10 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-3"
+        }
+      },
+      "base-2": {
+        "sha256": "aa1671c3318e95f4562a529b841a2a466029639791008e95feac123d72833888",
+        "set": {
+          "measurement_name": "Left frontal lesion",
+          "measurement_type": "longest_diameter",
+          "body_site": "Frontal lobe",
+          "laterality": "left",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-03-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-1-2"
+        }
+      },
+      "base-3": {
+        "sha256": "897626263ef3196cb09237548025d40deb81c613bcd3a5ce6facb134353aad42",
+        "set": {
+          "measurement_name": "Right parietal lesion",
+          "measurement_type": "longest_diameter",
+          "body_site": "Parietal lobe",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-03-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-1-2"
+        }
+      },
+      "base-4": {
+        "sha256": "d6af3102b9dce33236bb30382c6802141fe2de85f0d21d007774f8bd05a2a094",
+        "set": {
+          "measurement_name": "Right lateral breast mass",
+          "measurement_type": "longest_diameter",
+          "body_site": "Right breast",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-06-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-1"
+        }
+      },
+      "base-5": {
+        "sha256": "2e36fb1471e6378ece64d41c137fce7e6225cf1fcbdf5adb5ff0e8192c94e6b0",
+        "set": {
+          "measurement_name": "Hepatic segment VII deposit",
+          "measurement_type": "longest_diameter",
+          "body_site": "Liver segment VII",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-06-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-3"
+        }
+      },
+      "base-6": {
+        "sha256": "742cc5d9097815c91a2f04eee792726f41245f3cb9ba353232500b57f987e126",
+        "set": {
+          "measurement_name": "Left frontal lesion",
+          "measurement_type": "longest_diameter",
+          "body_site": "Frontal lobe",
+          "laterality": "left",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-06-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-3-2"
+        }
+      },
+      "base-7": {
+        "sha256": "116a2f38797028825297563d14ae342ea2fe99319304e25c18c29b6ae4de5994",
+        "set": {
+          "measurement_name": "Right parietal lesion",
+          "measurement_type": "longest_diameter",
+          "body_site": "Parietal lobe",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-06-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-3-2"
+        }
+      }
+    },
+    "outcome_trajectories": {
+      "base-0": {
+        "sha256": "af894345d0421f5a8b541999010692bc9d132727b8af330f5b65e2a2800a3767",
+        "set": {
+          "clinician_factors": "Progression of the breast and hepatic targets on dual antibodies. Subsequent multifocal intracranial and liver disease limited the benefit of further therapy.",
+          "hindsight_note": "The first post-radiation brain scan alone could not distinguish treatment effect. New untreated sites confirmed progression. Sandra chose hospice.",
+          "assessed_at": "2026-03-05 16:30:00",
+          "computed_at": "2026-03-05 16:30:00"
+        }
+      }
+    },
+    "patients": {
+      "base-0": {
+        "sha256": "c1aa0cc6319091321516ea37599df5ce77d08b8e487dc0f2f99266f950545722",
+        "set": {
+          "deceased_at": "2026-03-14 18:30:00"
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "8dc98eb780c37208d50bebe4232c182413a98c3080197499325bf0957518a889",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "ERBB2 high-level amplification",
+          "position": null,
+          "clinical_significance": "oncogenic",
+          "actionability": "Concordant HER2 overexpression by immunohistochemistry. MANE interval 17:39700064–39728658."
+        }
+      },
+      "allele-2": {
+        "sha256": "379ceab0808eb7557b521a0d6cb38fbb419f1f62025153f4545ed6b323190347",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000546.6:c.733G>A (p.Gly245Ser)",
+          "position": 7674230,
+          "ref_allele": "C",
+          "alt_allele": "T",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "reviewed by expert panel"
+        }
+      },
+      "allele-3": {
+        "sha256": "9e7b5399290370d005054e862397692cd74e49649a4d062f96a50133261da4bc",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_004360.5:c.2259T>A (p.Tyr753Ter)",
+          "position": 68828268,
+          "ref_allele": "T",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, single submitter"
+        }
+      },
+      "allele-4": {
+        "sha256": "85a09d0d1a6c67cbb77d07a1e3f4fe700f8e56afa23cd267a0f362e0ef84b484",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_001002295.2:c.1223_1224insT (p.Pro409fs)",
+          "position": 8073911,
+          "ref_allele": "C",
+          "alt_allele": "CT",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "VUS",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned."
+        }
+      },
+      "allele-5": {
+        "sha256": "d087d2e1d8cc48d5bcd7bf9ecefcc82ab673d1a8524a8b974aba241c77c9d2d7",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "MYC high-level amplification",
+          "position": null,
+          "clinical_significance": "VUS",
+          "actionability": "Gene-level copy call with no sequenced breakpoints. MANE interval 8:127736231–127742951."
+        }
+      },
+      "allele-6": {
+        "sha256": "471a5a137442efe9062e39c9a2f8977de3c1e0c6d6f93183ffc81016680bbfb0",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "CCND1 amplification",
+          "position": null,
+          "actionability": "Gene-level copy call with no sequenced breakpoints. MANE interval 11:69641156–69654474."
+        }
+      },
+      "allele-7": {
+        "sha256": "016759f357c753b1a396e48dacbaa329cdf4b0af16fc05327d0e4ed54818202d",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "RB1 single-copy loss",
+          "position": null,
+          "clinical_significance": "VUS",
+          "actionability": "Gene-level copy call with no sequenced breakpoints. MANE interval 13:48303751–48481890."
+        }
+      },
+      "allele-8": {
+        "sha256": "3067aff35d16bf725191e1c776e72a8783bb38d415316e56d786f3b24b8489b8",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000314.8:c.697C>T (p.Arg233Ter)",
+          "position": 87957915,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-9": {
+        "sha256": "9a90971644f86a408f7dbc518fa0f949333bb4a53ffd90313d60763f17b96cea",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_001042492.3:c.2446C>T (p.Arg816Ter)",
+          "position": 31229061,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "c86cb490ede6492e4b19cf0d3b4e934fba2f58e4a5cfe1ffc53a2ecebb8517ab",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-01-10 07:30:00",
+          "discharge_date": "2025-01-10 18:30:00"
+        },
+        "earlier": {
+          "86c3ebcbcddb009e9687862f967383bc28815d7cfb0913c7cf458c79c4d1443c": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "81b4f6f8a7f5673724c8c8669e7576346950f49059e22bb913f0a3a5d08791a1",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-02-01 07:30:00",
+          "discharge_date": "2025-02-01 18:30:00"
+        }
+      },
+      "base-2": {
+        "sha256": "7f258c318c8deba78bf2b44117b6f5c3c99e1a5f387f63a905eb1e253f17aea9",
+        "set": {
+          "attending_provider": "Lissen Waverell, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-03-15 07:30:00",
+          "discharge_date": "2025-03-18 18:30:00"
+        },
+        "earlier": {
+          "56c3b8e617dd542fa81a3edb5f899f78f6ce770a5e737d7f5234be8ef2601117": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "18dcb453046d48bfa43310f0d6a088a00f29dfba3060eb925ea66e6dd290a580",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-06-15 07:30:00",
+          "discharge_date": "2025-06-15 18:30:00"
+        },
+        "earlier": {
+          "0d1ad5cc600d3cd8c91d80a62972e1bf6857d5b4b0fdbd89b84bc2165ae3f1b8": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "2666cada4d1b29488434cde9ede45df3094b5cce07423e478a56002136759b37",
+        "set": {
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-09-20 07:30:00",
+          "discharge_date": "2025-09-28 18:30:00"
+        }
+      },
+      "2024-12-05": {
+        "sha256": "4be29b189bfcf90d130b5c935a27fbdeed0230d552d822c27e490521736b97c2",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2025-03-19": {
+        "sha256": "ad6bed37d347d9f38e4898c5efa1c7044656625ec371f60489d09e51a135e026",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-03-06": {
+        "sha256": "9fcdb5c55e509b0c8728dc745bf6086d0e91391375e2e061e929574932d1d2e1",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    },
+    "imaging_segmentations": {
+      "base-0": {
+        "sha256": "3aa26963956cdd57743dbcb24abfa10d84aaacdb0dae5bf74b09fb4e7b706047",
+        "set": {
+          "segmentation_uid": "2.25.320802487267334162898724275903961758076",
+          "algorithm": "synthetic",
+          "label": "Right lateral breast mass",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-0"
+        }
+      },
+      "base-1": {
+        "sha256": "1b2922e0c69bf41e32c0c3df19bc95f05a97c142c5048a8dd0296fe9981a6754",
+        "set": {
+          "segmentation_uid": "2.25.154657475296642289058180340618861696745",
+          "algorithm": "synthetic",
+          "label": "Hepatic segment VII deposit",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-1",
+          "volume_mm3": 3410
+        }
+      },
+      "base-2": {
+        "sha256": "20a0d90d0882dc585a328c8dfa05fcd0ca0066d9b7d3d73076349f926b09a356",
+        "set": {
+          "segmentation_uid": "2.25.93732871516524931326717610458756066527",
+          "algorithm": "synthetic",
+          "label": "Left frontal lesion",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-2",
+          "volume_mm3": 2360
+        }
+      },
+      "base-3": {
+        "sha256": "f795e8f4e2e0584152939af3a834c6cc9b4c318b826c79ea407e7fd906e15b56",
+        "set": {
+          "segmentation_uid": "2.25.260773438740314003018005247460193320002",
+          "algorithm": "synthetic",
+          "label": "Right parietal lesion",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-3",
+          "volume_mm3": 630
+        }
+      },
+      "base-4": {
+        "sha256": "f47d71679800253097c4c1e2a12543b76f80fdf90b698882b1cef8ac4a5f0c18",
+        "set": {
+          "segmentation_uid": "2.25.333540322705902976255565452152260293880",
+          "algorithm": "synthetic",
+          "label": "Right lateral breast mass",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-4"
+        }
+      },
+      "base-5": {
+        "sha256": "a23c2cac1a85b48463d80439b9ac817c09f114af7732bd90efdf2cc6925612a5",
+        "set": {
+          "segmentation_uid": "2.25.154859274406914956688807244876531233978",
+          "algorithm": "synthetic",
+          "label": "Hepatic segment VII deposit",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-5"
+        }
+      },
+      "base-6": {
+        "sha256": "21291ad4b834df1ceb0e43e61be179bec59d0a40ac3d6f0e2aa7533532242575",
+        "set": {
+          "segmentation_uid": "2.25.166437520434371361557258536863210651568",
+          "algorithm": "synthetic",
+          "label": "Left frontal lesion",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-6"
+        }
+      },
+      "base-7": {
+        "sha256": "ffa901c61ae9ed7877df600fcaacd0032e7b719592f9b437188b9db43e89a7f8",
+        "set": {
+          "segmentation_uid": "2.25.266868171571210444502094756182835411433",
+          "algorithm": "synthetic",
+          "label": "Right parietal lesion",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-BRCA-05:imaging_segmentations:base-7",
+          "volume_mm3": 2460
+        }
+      }
+    },
+    "clinical_notes": {
+      "2024-12-05-history_and_physical": {
+        "sha256": "ca791ea85e95390db83884d864342167fb28cf3d6e472a71b9b1ac018b4335f6",
+        "fill": [
+          "author"
+        ]
+      },
+      "2025-01-15-pathology_report": {
+        "sha256": "c2850b6639baf1fa3c7c35e89af87f9744f97866044ff27031c5c85d658465e0",
+        "fill": [
+          "content"
+        ]
+      },
+      "2025-02-01-progress_note": {
+        "sha256": "9b56d5accdecd32d8b004f5fbcf6eacc54ace7f38257012628fdee66ce299569",
+        "fill": [
+          "content"
+        ]
+      },
+      "2025-03-15-emergency": {
+        "sha256": "286a359735761ad2b715f7d6e1187f1b10497462c6f04fb33e5b94581003e998",
+        "fill": [
+          "author"
+        ]
+      },
+      "2025-03-15-radiology_report": {
+        "sha256": "24234cd681b34f3f78f176becfbfc36c86985511665160ce81a3bfcafa1252ee",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2025-03-19-discharge_summary": {
+        "sha256": "c0525a35b73f0a5ab7289e5c043b84297b71cf54e246421901ffc014eca5dd6d",
+        "fill": [
+          "author"
+        ]
+      },
+      "2025-09-20-history_and_physical": {
+        "sha256": "e94b7d33cf77129ea02f04af8bcea2c05a6eefbfae265ca660c42541a6b9b145",
+        "fill": [
+          "author",
+          "content"
+        ]
+      },
+      "2025-12-11-progress_note": {
+        "sha256": "31ce956e44bbbcfdc919a7cc12f8a4f3a720e45a7045578f03a4b6f802d3493e",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-03-06-history_and_physical": {
+        "sha256": "2fd7b3d10424bd2148718ca7ff0efa37bce825c17909ddfc0cf55e9679d98cac",
+        "fill": [
+          "author"
+        ]
+      },
+      "2026-03-12-progress_note": {
+        "sha256": "5448e1d4308133fe5f09dc616cf0c2d670acf1b1ef721b54eda465f88bb13f6d",
+        "fill": [
+          "author"
+        ]
+      },
+      "2026-03-14-death_note": {
+        "sha256": "f23d111eb399926fd712b9d080d59d30b51de5e7c559a66492d8af631829a8ef",
+        "fill": [
+          "author"
+        ]
+      }
+    },
+    "observations": {
+      "drug-prior-0": {
+        "sha256": "d24026d453b989f55cd7f6a9deb0b84b024749d64bc2f1d7fabbf8f9cda19bb9",
+        "fill": [
+          "observed_at"
+        ]
+      },
+      "drug-prior-1": {
+        "sha256": "076706afd3f5dcdef982e65c259c535d62d9c345c9bc043fbccb81f947663016",
+        "fill": [
+          "observed_at"
+        ]
+      }
+    },
+    "procedures": {
+      "2025-02-01-96413": {
+        "sha256": "7a0d864b2ac48917c62802b2c691b58256ad889d340e002cbbc69f7e21f71fb4",
+        "fill": [
+          "performed_date"
+        ]
+      }
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "HER2-positive breast cancer",
+      "era_start": "2024-12-05",
+      "occurrence_count": 1,
+      "era_end": "2026-03-14"
+    },
+    "history-1": {
+      "concept_name": "Brain metastases",
+      "era_start": "2025-03-15",
+      "occurrence_count": 1,
+      "era_end": "2026-03-14"
+    },
+    "history-2": {
+      "concept_name": "Seizure disorder",
+      "era_start": "2025-03-15",
+      "occurrence_count": 1,
+      "era_end": "2026-03-14"
+    },
+    "C78.7": {
+      "concept_name": "Metastatic breast cancer in the liver",
+      "era_start": "2025-01-10",
+      "occurrence_count": 1,
+      "era_end": "2026-03-14"
+    },
+    "G93.6": {
+      "concept_name": "Vasogenic edema adjacent to brain lesions",
+      "era_start": "2025-03-15",
+      "era_end": "2025-04-12",
+      "occurrence_count": 1
+    },
+    "Z51.5": {
+      "concept_name": "Inpatient palliative care",
+      "era_start": "2026-03-06",
+      "occurrence_count": 1,
+      "era_end": "2026-03-14"
+    },
+    "recurrent-edema": {
+      "concept_name": "Recurrent vasogenic edema",
+      "era_start": "2026-02-21",
+      "occurrence_count": 1,
+      "era_end": "2026-03-14"
+    }
+  },
+  "conditions": {
+    "C78.7": {
+      "concept_name": "Metastatic breast cancer in the liver",
+      "concept_code": "C78.7",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-01-10",
+      "laterality": "right",
+      "body_site": "Liver"
+    },
+    "G93.6": {
+      "concept_name": "Vasogenic edema adjacent to brain lesions",
+      "concept_code": "G93.6",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2025-03-15",
+      "resolution_date": "2025-04-12"
+    },
+    "Z51.5": {
+      "concept_name": "Inpatient palliative care",
+      "concept_code": "Z51.5",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-03-06"
+    },
+    "recurrent-edema": {
+      "concept_name": "Recurrent vasogenic edema",
+      "concept_code": "G93.6",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-02-21"
+    }
+  },
+  "observations": {
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Trastuzumab",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "HER2-directed therapy with pertuzumab after taxane intolerance",
+      "observed_at": "2025-02-12 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Pertuzumab",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Second anti-HER2 antibody in the first metastatic regimen",
+      "observed_at": "2025-02-12 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Levetiracetam",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Prevention of recurrent focal seizures after the brain metastasis presentation",
+      "observed_at": "2025-03-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Symptomatic edema at the left frontal metastasis after transition from intravenous dosing",
+      "observed_at": "2025-03-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-3264-2025-03-15": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Cerebral edema during evaluation and initial treatment",
+      "observed_at": "2025-03-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-114477-2025-03-15": {
+      "observation_name": "Medication indication · Levetiracetam",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Focal seizures while oral intake was unreliable",
+      "observed_at": "2025-03-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-3264-2025-03-28": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "First step of corticosteroid taper after radiosurgery",
+      "observed_at": "2025-03-28 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-3264-2025-04-04": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Completion of post-radiation taper",
+      "observed_at": "2025-04-04 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-2267582-2025-07-03": {
+      "observation_name": "Medication indication · Trastuzumab deruxtecan",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Second-line treatment after systemic progression on dual antibodies",
+      "observed_at": "2025-07-03 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-3264-2026-02-21": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Headache and recurrent edema on the final MRI",
+      "observed_at": "2026-02-21 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-114477-2026-03-12": {
+      "observation_name": "Medication indication · Levetiracetam",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Continue symptom prevention when tablets could no longer be swallowed",
+      "observed_at": "2026-03-12 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-7052-2026-03-12": {
+      "observation_name": "Medication indication · Morphine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Comfort care for pain or air hunger on the hospice unit",
+      "observed_at": "2026-03-12 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Immediate wheezing during a previous docetaxel exposure. No documented gadolinium allergy.",
+      "observed_at": "2026-03-05 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "A paternal cousin had colorectal cancer. Both daughters are healthy adults. No known hereditary breast or ovarian cancer result.",
+      "observed_at": "2026-03-05 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Previously taught piano. Daughters alternate overnight but neither can manage a transfer alone. Prefers music at low volume and a quiet room. Remote light tobacco use.",
+      "observed_at": "2026-03-05 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 40/100, ECOG 3. Needs assistance with all transfers and most self-care. Remains able to describe care preferences.",
+      "observed_at": "2026-03-05 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 3,
+      "value_text": "ECOG 3",
+      "observed_at": "2026-03-05 11:15:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "ERBB2 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "ERBB2 high-level amplification. Concordant HER2 overexpression by immunohistochemistry. MANE interval 17:39700064–39728658.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-2": {
+      "observation_name": "TP53 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000546.6:c.733G>A (p.Gly245Ser) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 12365.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-3": {
+      "observation_name": "CDH1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_004360.5:c.2259T>A (p.Tyr753Ter) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 4825316.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-4": {
+      "observation_name": "GATA3 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_001002295.2:c.1223_1224insT (p.Pro409fs) · VUS. Tumor panel. No stand-alone treatment implication assigned. ClinVar 4539662.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-5": {
+      "observation_name": "MYC interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "MYC high-level amplification. Gene-level copy call with no sequenced breakpoints. MANE interval 8:127736231–127742951.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-6": {
+      "observation_name": "CCND1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "CCND1 amplification. Gene-level copy call with no sequenced breakpoints. MANE interval 11:69641156–69654474.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-7": {
+      "observation_name": "RB1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "RB1 single-copy loss. Gene-level copy call with no sequenced breakpoints. MANE interval 13:48303751–48481890.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-8": {
+      "observation_name": "PTEN interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000314.8:c.697C>T (p.Arg233Ter) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 7813.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-9": {
+      "observation_name": "NF1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_001042492.3:c.2446C>T (p.Arg816Ter) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 280055.",
+      "observed_at": "2025-01-22 10:20:00",
+      "category": "genomics"
+    },
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Right breast primary and a measurable segment VII focus",
+      "observed_at": "2025-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Continuation of the two antibodies without docetaxel",
+      "observed_at": "2025-02-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Focal motor events with transient right arm weakness",
+      "observed_at": "2025-03-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Progression on the dual antibody course",
+      "observed_at": "2025-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Poor intake and dizziness after recent treatment",
+      "observed_at": "2025-09-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2024-12-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "New right breast mass with loss of appetite",
+      "observed_at": "2024-12-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-01-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Segment VII biopsy compared with right breast tissue",
+      "observed_at": "2025-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-03-19": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Home with seizure precautions before stereotactic treatment",
+      "observed_at": "2025-03-19 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-03-25": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Focal treatment of two cerebral metastases",
+      "observed_at": "2025-03-25 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-06-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Interval enlargement at both treated sites",
+      "observed_at": "2025-06-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-07-03": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Change of systemic treatment after confirmed hepatic growth",
+      "observed_at": "2025-07-03 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-12-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "A period of improved intake after the treatment break",
+      "observed_at": "2025-12-11 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "New multifocal hepatic disease despite second-line treatment",
+      "observed_at": "2026-02-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Multifocal intracranial progression with renewed edema",
+      "observed_at": "2026-02-21 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Goals after loss of intracranial and hepatic control",
+      "observed_at": "2026-03-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-06": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Admission for headache, weakness and family support",
+      "observed_at": "2026-03-06 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-02-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First maintenance antibodies after taxane reaction",
+      "observed_at": "2025-02-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-2267582-2025-10-02": {
+      "observation_name": "Medication indication · Trastuzumab deruxtecan",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Resumed treatment for symptomatic metastatic HER2-positive disease after the September admission",
+      "observed_at": "2025-10-02 10:30:00",
+      "category": "medication_history"
+    }
+  },
+  "medications": {
+    "3264-2025-03-15": {
+      "drug_name": "Dexamethasone",
+      "concept_code": "3264",
+      "vocabulary": "RxNorm",
+      "dose_value": 4,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "twice daily",
+      "start_date": "2025-03-15",
+      "end_date": "2025-03-19",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "114477-2025-03-15": {
+      "drug_name": "Levetiracetam",
+      "concept_code": "114477",
+      "vocabulary": "RxNorm",
+      "dose_value": 500,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "every 12 hours",
+      "start_date": "2025-03-15",
+      "end_date": "2025-03-19",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "3264-2025-03-28": {
+      "drug_name": "Dexamethasone",
+      "concept_code": "3264",
+      "vocabulary": "RxNorm",
+      "dose_value": 2,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "start_date": "2025-03-28",
+      "end_date": "2025-04-03",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "3264-2025-04-04": {
+      "drug_name": "Dexamethasone",
+      "concept_code": "3264",
+      "vocabulary": "RxNorm",
+      "dose_value": 2,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2025-04-04",
+      "end_date": "2025-04-12",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "2267582-2025-07-03": {
+      "drug_name": "Trastuzumab deruxtecan",
+      "concept_code": "2267582",
+      "vocabulary": "RxNorm",
+      "dose_value": 5.4,
+      "dose_unit": "mg/kg",
+      "route": "IV",
+      "frequency": "every three weeks",
+      "start_date": "2025-07-03",
+      "end_date": "2025-09-04",
+      "status": "completed",
+      "prescriber": "Liora Caspen, MD"
+    },
+    "3264-2026-02-21": {
+      "drug_name": "Dexamethasone",
+      "concept_code": "3264",
+      "vocabulary": "RxNorm",
+      "dose_value": 4,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "start_date": "2026-02-21",
+      "end_date": "2026-03-11",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "114477-2026-03-12": {
+      "drug_name": "Levetiracetam",
+      "concept_code": "114477",
+      "vocabulary": "RxNorm",
+      "dose_value": 500,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "every 12 hours",
+      "start_date": "2026-03-12",
+      "end_date": "2026-03-14",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "7052-2026-03-12": {
+      "drug_name": "Morphine",
+      "concept_code": "7052",
+      "vocabulary": "RxNorm",
+      "dose_value": 1,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "every hour as needed",
+      "start_date": "2026-03-12",
+      "end_date": "2026-03-14",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "2267582-2025-10-02": {
+      "drug_name": "Trastuzumab deruxtecan",
+      "concept_code": "2267582",
+      "vocabulary": "RxNorm",
+      "dose_value": 5.4,
+      "dose_unit": "mg/kg",
+      "route": "IV",
+      "frequency": "every three weeks",
+      "start_date": "2025-10-02",
+      "end_date": "2026-02-05",
+      "status": "completed",
+      "prescriber": "Liora Caspen, MD"
+    }
+  },
+  "drug_eras": {
+    "3264-2025-03-15": {
+      "drug_name": "Dexamethasone",
+      "era_start": "2025-03-15",
+      "era_end": "2025-03-19",
+      "gap_days": 0
+    },
+    "114477-2025-03-15": {
+      "drug_name": "Levetiracetam",
+      "era_start": "2025-03-15",
+      "era_end": "2025-03-19",
+      "gap_days": 0
+    },
+    "3264-2025-03-28": {
+      "drug_name": "Dexamethasone",
+      "era_start": "2025-03-28",
+      "era_end": "2025-04-03",
+      "gap_days": 0
+    },
+    "3264-2025-04-04": {
+      "drug_name": "Dexamethasone",
+      "era_start": "2025-04-04",
+      "era_end": "2025-04-12",
+      "gap_days": 0
+    },
+    "2267582-2025-07-03": {
+      "drug_name": "Trastuzumab deruxtecan",
+      "era_start": "2025-07-03",
+      "era_end": "2025-09-04",
+      "gap_days": 0
+    },
+    "3264-2026-02-21": {
+      "drug_name": "Dexamethasone",
+      "era_start": "2026-02-21",
+      "era_end": "2026-03-11",
+      "gap_days": 0
+    },
+    "114477-2026-03-12": {
+      "drug_name": "Levetiracetam",
+      "era_start": "2026-03-12",
+      "era_end": "2026-03-14",
+      "gap_days": 0
+    },
+    "7052-2026-03-12": {
+      "drug_name": "Morphine",
+      "era_start": "2026-03-12",
+      "era_end": "2026-03-14",
+      "gap_days": 0
+    },
+    "2267582-2025-10-02": {
+      "drug_name": "Trastuzumab deruxtecan",
+      "era_start": "2025-10-02",
+      "era_end": "2026-02-05",
+      "gap_days": 0
+    }
+  },
+  "measurements": {
+    "ca15-2025-02-01": {
+      "measurement_name": "CA 15-3",
+      "concept_code": "6875-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 30,
+      "abnormal_flag": "H",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "ca15-2025-03-15": {
+      "measurement_name": "CA 15-3",
+      "concept_code": "6875-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 79.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 30,
+      "abnormal_flag": "H",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "ca15-2025-12-11": {
+      "measurement_name": "CA 15-3",
+      "concept_code": "6875-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 30,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "ca15-2026-02-21": {
+      "measurement_name": "CA 15-3",
+      "concept_code": "6875-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 162.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 30,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "ca15-2026-03-05": {
+      "measurement_name": "CA 15-3",
+      "concept_code": "6875-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 198.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 30,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "ldh-2025-02-01": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 351.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "ldh-2025-03-15": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 368.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "ldh-2025-09-20": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 455.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "ldh-2025-09-28": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 430.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "ldh-2025-12-11": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 366.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "ldh-2026-02-21": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 701.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "ldh-2026-03-05": {
+      "measurement_name": "LDH",
+      "concept_code": "2532-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 817.0,
+      "unit": "U/L",
+      "reference_range_low": 120,
+      "reference_range_high": 250,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "alb-2025-02-01": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.1,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "alb-2025-03-15": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.0,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "alb-2025-09-20": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "alb-2025-09-28": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.8,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "alb-2025-12-11": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.0,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "alb-2026-02-21": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.5,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "alb-2026-03-05": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.3,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "bili-2025-01-10": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-01-10 09:15:00"
+    },
+    "bili-2025-02-01": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "bili-2025-03-15": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "bili-2025-06-15": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "bili-2025-09-20": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "bili-2025-09-28": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "bili-2025-12-11": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "bili-2026-02-21": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.6,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "bili-2026-03-05": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "hb-2025-01-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-01-10 09:15:00"
+    },
+    "hb-2025-03-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.8,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "hb-2025-09-20": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "hb-2025-09-28": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "hb-2025-12-11": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "hb-2026-02-21": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.5,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "hb-2026-03-05": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.9,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "wbc-2025-01-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-01-10 09:15:00"
+    },
+    "wbc-2025-03-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 8.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "wbc-2025-06-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "wbc-2025-09-20": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "L",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "wbc-2025-09-28": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "wbc-2025-12-11": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "wbc-2026-02-21": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "wbc-2026-03-05": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "cr-2025-01-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-01-10 09:15:00"
+    },
+    "cr-2025-02-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.82,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "cr-2025-03-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.84,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "cr-2025-06-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.82,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "cr-2025-09-20": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "cr-2025-09-28": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "cr-2025-12-11": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.88,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "cr-2026-02-21": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "cr-2026-03-05": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.12,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "pulse-2025-01-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 83.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-01-10 09:15:00"
+    },
+    "pulse-2025-02-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "pulse-2025-03-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 106.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "pulse-2025-06-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "pulse-2025-09-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "pulse-2025-09-28": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "pulse-2025-12-11": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 82.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "pulse-2026-02-21": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "pulse-2026-03-05": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 103.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "sbp-2025-01-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 122.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-01-10 09:15:00"
+    },
+    "sbp-2025-02-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "sbp-2025-03-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 145.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "sbp-2025-06-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "sbp-2025-09-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "sbp-2025-09-28": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 111.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "sbp-2025-12-11": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 117.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "sbp-2026-02-21": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 112.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "sbp-2026-03-05": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 104.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "dbp-2025-01-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-01-10 09:15:00"
+    },
+    "dbp-2025-02-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-01 09:15:00"
+    },
+    "dbp-2025-03-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "H",
+      "measured_at": "2025-03-15 09:15:00"
+    },
+    "dbp-2025-06-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "dbp-2025-09-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-20 09:15:00"
+    },
+    "dbp-2025-09-28": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 66.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-28 09:15:00"
+    },
+    "dbp-2025-12-11": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-11 09:15:00"
+    },
+    "dbp-2026-02-21": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-21 09:15:00"
+    },
+    "dbp-2026-03-05": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-05 09:15:00"
+    },
+    "wt-2025-01-10": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 59.7,
+      "unit": "kg",
+      "measured_at": "2025-01-10 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "N"
+    },
+    "wt-2025-02-01": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 59.2,
+      "unit": "kg",
+      "measured_at": "2025-02-01 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "N"
+    },
+    "wt-2025-03-15": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 58.1,
+      "unit": "kg",
+      "measured_at": "2025-03-15 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "N"
+    },
+    "wt-2025-06-15": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 56.5,
+      "unit": "kg",
+      "measured_at": "2025-06-15 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "N"
+    },
+    "wt-2025-09-20": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 53.0,
+      "unit": "kg",
+      "measured_at": "2025-09-20 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "L"
+    },
+    "wt-2025-09-28": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 54.0,
+      "unit": "kg",
+      "measured_at": "2025-09-28 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "L"
+    },
+    "wt-2025-12-11": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 54.5,
+      "unit": "kg",
+      "measured_at": "2025-12-11 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "L"
+    },
+    "wt-2026-02-21": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 50.4,
+      "unit": "kg",
+      "measured_at": "2026-02-21 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "L"
+    },
+    "wt-2026-03-05": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 48.8,
+      "unit": "kg",
+      "measured_at": "2026-03-05 09:15:00",
+      "reference_range_low": 55,
+      "reference_range_high": 62,
+      "abnormal_flag": "L"
+    }
+  },
+  "procedures": {
+    "2024-12-05-19083": {
+      "procedure_name": "Ultrasound-guided core biopsy of a breast lesion with clip placement",
+      "concept_code": "19083",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2024-12-05",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Right breast",
+      "laterality": "Right",
+      "notes": "Ultrasound-guided sampling of a firm lateral tumor."
+    },
+    "2025-01-15-47000": {
+      "procedure_name": "Percutaneous liver core biopsy",
+      "concept_code": "47000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-01-15",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Liver",
+      "notes": "Core from the segment VII focus confirmed HER2-positive breast carcinoma."
+    },
+    "2025-02-01-96413": {
+      "procedure_name": "Intravenous antineoplastic infusion",
+      "concept_code": "96413",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-02-12",
+      "performer": "Liora Caspen, MD",
+      "body_site": "Port",
+      "notes": "First maintenance doses of the two antibodies after loading."
+    },
+    "2025-03-15-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-03-15",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Brain",
+      "notes": "Left frontal and right parietal metastases."
+    },
+    "2025-03-25-77372": {
+      "procedure_name": "Linear accelerator stereotactic cranial radiosurgery",
+      "concept_code": "77372",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-03-25",
+      "performer": "Selva Leydin, MD",
+      "body_site": "Brain",
+      "notes": "Single-session stereotactic treatment to the two identified lesions."
+    },
+    "2025-07-03-96413": {
+      "procedure_name": "Intravenous antineoplastic infusion",
+      "concept_code": "96413",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-07-03",
+      "performer": "Liora Caspen, MD",
+      "body_site": "Port",
+      "notes": "First antibody-drug conjugate infusion."
+    },
+    "2026-02-21-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-21",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Brain",
+      "notes": "Multifocal progression with surrounding edema."
+    },
+    "2025-06-20-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-06-20",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Brain",
+      "notes": "First comparison after stereotactic treatment of the two cerebral deposits."
+    },
+    "2026-02-20-74177": {
+      "procedure_name": "Contrast CT of the abdomen and pelvis",
+      "concept_code": "74177",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-20",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Abdomen and pelvis",
+      "notes": "New multifocal hepatic involvement, ascites and a 46 mm segment VII lesion."
+    }
+  },
+  "visits": {
+    "2024-12-05": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2024-12-05 07:30:00",
+      "discharge_date": "2024-12-05 18:30:00",
+      "attending_provider": "Mariel Ostel, MD",
+      "department": "Breast clinic"
+    },
+    "2025-01-15": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-01-15 07:30:00",
+      "discharge_date": "2025-01-15 18:30:00",
+      "attending_provider": "Delara Torven, MD",
+      "department": "Surgical pathology"
+    },
+    "2025-03-19": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-19 07:30:00",
+      "discharge_date": "2025-03-19 18:30:00",
+      "attending_provider": "Lissen Waverell, MD",
+      "department": "Neurology"
+    },
+    "2025-03-25": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-25 07:30:00",
+      "discharge_date": "2025-03-25 18:30:00",
+      "attending_provider": "Selva Leydin, MD",
+      "department": "Radiation oncology"
+    },
+    "2025-06-20": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-06-20 07:30:00",
+      "discharge_date": "2025-06-20 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2025-07-03": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-07-03 07:30:00",
+      "discharge_date": "2025-07-03 18:30:00",
+      "attending_provider": "Liora Caspen, MD",
+      "department": "Infusion oncology"
+    },
+    "2025-12-11": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-12-11 07:30:00",
+      "discharge_date": "2025-12-11 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Supportive oncology"
+    },
+    "2026-02-20": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-20 07:30:00",
+      "discharge_date": "2026-02-20 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-02-21": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-21 07:30:00",
+      "discharge_date": "2026-02-21 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-03-05": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-05 07:30:00",
+      "discharge_date": "2026-03-05 18:30:00",
+      "attending_provider": "Liora Caspen, MD",
+      "department": "Joint neuro-oncology conference"
+    },
+    "2026-03-06": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-06 07:30:00",
+      "discharge_date": "2026-03-14 18:30:00",
+      "attending_provider": "Ester Tarlowe, MD",
+      "department": "Inpatient hospice"
+    },
+    "2025-02-12": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-02-12 07:30:00",
+      "discharge_date": "2025-02-12 18:30:00",
+      "attending_provider": "Liora Caspen, MD",
+      "department": "Infusion oncology"
+    }
+  },
+  "clinical_notes": {
+    "2024-12-05-history_and_physical": {
+      "visit_key": "2024-12-05",
+      "note_type": "history_and_physical",
+      "title": "New right breast mass with loss of appetite",
+      "author": "Mariel Ostel, MD",
+      "authored_at": "2024-12-05 14:10:00",
+      "content": "History and examination\nSandra has felt a firm area in the outer right breast for two months. She has been cutting meals short because of early fullness. Examination shows a hard mobile mass laterally without skin breakdown. There is mild fullness below the right costal margin. She has no headache, seizure history or focal motor symptom. Her daughter accompanied her.\n\nInvestigations and plan\nUltrasound-guided samples were obtained and the lesion marked. We discussed receptor testing and systemic assessment before any operative commitment. She is concerned about losing the ability to continue teaching piano and asked that the number of separate hospital trips be minimized."
+    },
+    "2025-01-10-radiology_report": {
+      "visit_key": "base-0",
+      "note_type": "radiology_report",
+      "title": "Right breast primary and a measurable segment VII focus",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-01-10 14:10:00",
+      "content": "Findings\nA lateral right breast mass containing a biopsy marker measures 40 mm. A discrete low attenuation lesion in the posterior right hepatic lobe measures 20 mm on the portal venous series. There are two smaller indeterminate hepatic hypodensities. There is no ascites or obvious bone involvement. No suspicious lung nodule is seen.\n\nImpression\nA combined baseline of 60 mm is recorded for the breast mass and segment VII lesion. Liver involvement is suspected, and a core of the dominant hepatic focus is feasible. The smaller abnormalities will be followed without adding them to the target sum."
+    },
+    "2025-01-15-pathology_report": {
+      "visit_key": "2025-01-15",
+      "note_type": "pathology_report",
+      "title": "Segment VII biopsy compared with right breast tissue",
+      "author": "Delara Torven, MD",
+      "authored_at": "2025-01-15 14:10:00",
+      "content": "Microscopy\nThe liver fragments contain poorly differentiated adenocarcinoma with solid growth and conspicuous nucleoli. Morphology matches the previous right breast core. GATA3 is positive, both hormone receptors are absent and HER2 staining is intense and circumferential. The membrane staining is scored 3+. Profiling is pending.\n\nDiagnosis and comment\nMetastatic HER2-positive breast carcinoma in the liver. The cellular sample is adequate for testing. No evidence of a separate hepatobiliary primary is identified. Results were communicated to the oncology service before initial treatment planning. The patient requested that both daughters be included in the discussion."
+    },
+    "2025-02-01-progress_note": {
+      "visit_key": "base-1",
+      "note_type": "progress_note",
+      "title": "Continuation of the two antibodies without docetaxel",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-02-01 14:10:00",
+      "content": "Interval history and examination\nOn January 22 at the referring unit she received loading antibodies and developed wheezing during docetaxel. She is reluctant to undergo a further taxane challenge. Resting cardiac function is preserved, albumin 3.1 and hemoglobin 11. She has lost little weight since staging and still teaches several afternoons each week.\n\nAssessment and plan\nShe elected to continue trastuzumab 6 mg/kg and pertuzumab 420 mg intravenously every three weeks after the loading treatment. We discussed the limitations of this modified regimen and the importance of restaging. The tumor panel now confirms ERBB2 amplification. We booked her first maintenance infusions for February 12. Both daughters have instructions to call for a marked change in exercise tolerance or neurologic symptoms."
+    },
+    "2025-03-15-emergency": {
+      "visit_key": "base-2",
+      "note_type": "emergency",
+      "title": "Focal motor events with transient right arm weakness",
+      "author": "Lissen Waverell, MD",
+      "authored_at": "2025-03-15 14:10:00",
+      "content": "Presentation and examination\nHer daughter saw rhythmic movement of the right hand spreading up the forearm while Sandra remained aware. A second spell occurred on arrival. Right grip was temporarily weak afterwards. Pulse 106, pressure 145/87 and creatinine 0.84. There is no prior epilepsy history. She had developed a dull morning headache over the preceding week.\n\nEmergency course and disposition\nUrgent contrast MRI identifies two enhancing lesions with edema, greatest around the left frontal focus. Intravenous levetiracetam and dexamethasone were started and neurology and radiation oncology were consulted. She was admitted for monitoring and assistance with transfers while the weakness was reassessed."
+    },
+    "2025-03-15-radiology_report": {
+      "visit_key": "base-2",
+      "note_type": "radiology_report",
+      "title": "Two enhancing cerebral metastases after a focal seizure",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-03-15 13:02:00",
+      "content": "Findings\nPostcontrast imaging shows an 18 mm enhancing lesion in the left frontal lobe near the precentral gyrus and a separate 12 mm focus in the right parietal lobe. There is substantially more surrounding FLAIR signal on the left. No acute hemorrhage, midline shift or hydrocephalus is present.\n\nImpression\nThe distribution is consistent with two cerebral metastases. The left frontal lesion and adjacent edema correlate with the right arm symptoms. These are new intracranial sites and are tracked as a separate pair from the initial breast and liver measurements."
+    },
+    "2025-03-19-discharge_summary": {
+      "visit_key": "2025-03-19",
+      "note_type": "discharge_summary",
+      "title": "Home with seizure precautions before stereotactic treatment",
+      "author": "Lissen Waverell, MD",
+      "authored_at": "2025-03-19 14:10:00",
+      "content": "Hospital course\nNo further event was observed after initiation of levetiracetam. Right grip is now symmetric and she walks with supervision. MRI was reviewed with the treating radiation team. She favors focal treatment and understands that subsequent scans may show early inflammatory change. Her daughters can stay with her and provide transport.\n\nDischarge plan\nThe intravenous course ends today. Oral levetiracetam 500 mg twice daily and dexamethasone 4 mg twice daily begin tomorrow. A written taper after stereotactic therapy and seizure safety instructions were reviewed, including avoiding driving. The daughters can describe when to call emergency services for recurrent or prolonged events."
+    },
+    "2025-03-25-procedure_note": {
+      "visit_key": "2025-03-25",
+      "note_type": "procedure_note",
+      "title": "Focal treatment of two cerebral metastases",
+      "author": "Selva Leydin, MD",
+      "authored_at": "2025-03-25 14:10:00",
+      "content": "Indication and technique\nThe contrast planning study was fused with the immobilized CT. The left frontal and right parietal volumes were independently verified against the diagnostic scan. Both lesions were treated during a single linear accelerator stereotactic session. Position checks were satisfactory before each field. There was no new motor complaint during observation.\n\nFindings and disposition\nShe left with her daughter and will continue the seizure medication. The steroid taper steps down to 2 mg twice daily on March 28 and then 2 mg daily on April 4 if symptoms remain controlled. We discussed the possibility of delayed edema and booked interval brain imaging."
+    },
+    "2025-06-15-radiology_report": {
+      "visit_key": "base-3",
+      "note_type": "radiology_report",
+      "title": "Progression on the dual antibody course",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-06-15 14:10:00",
+      "content": "Findings\nThe outer right breast mass has increased from 40 to 50 mm. The right hepatic segment VII deposit now measures 28 mm compared with 20 mm. The smaller liver foci are also more conspicuous. There is no new skeletal collapse or pleural fluid. Pulmonary windows show no diffuse infiltrate.\n\nImpression\nThe target sum has risen from 60 to 78 mm, an increase of 30% and 18 mm. This meets the criteria for progressive target disease. Albumin has fallen to 2.9 and CA 15-3 has risen to 85. Oncology was contacted to review the systemic regimen and the planned intracranial comparison."
+    },
+    "2025-06-20-radiology_report": {
+      "visit_key": "2025-06-20",
+      "note_type": "radiology_report",
+      "title": "Interval enlargement at both treated sites",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-06-20 14:10:00",
+      "content": "Findings\nThe left frontal enhancing focus now measures 25 mm compared with 18 mm and the right parietal lesion 18 mm compared with 12 mm. Both show peripheral enhancement after stereotactic treatment. Adjacent edema has decreased from the acute presentation. No additional enhancing focus or acute blood product is evident.\n\nImpression\nInterval enlargement is concerning in the setting of extracranial progression, although post-treatment change can contribute. The measured intracranial sum is 43 mm compared with 30 mm before radiation. The images will be reviewed in the radiation clinic before assuming that both sites contain progressing viable tumor."
+    },
+    "2025-07-03-consult_note": {
+      "visit_key": "2025-07-03",
+      "note_type": "consult_note",
+      "title": "Change of systemic treatment after confirmed hepatic growth",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-07-03 14:10:00",
+      "content": "Clinical findings\nWe reviewed the systemic progression and the uncertainty around enhancement at the irradiated sites. The two antibodies ended on June 15. She has had no further witnessed seizure and remains on levetiracetam. She would like a further trial of treatment if she can remain at home between infusions.\n\nOpinion and recommendations\nTrastuzumab deruxtecan was started today at 5.4 mg/kg intravenously every three weeks. We discussed the risk of nausea, low counts and lung inflammation. Her daughter will track intake over the first week. Radiation oncology will continue separate review of the two intracranial targets."
+    },
+    "2025-09-20-history_and_physical": {
+      "visit_key": "base-4",
+      "note_type": "history_and_physical",
+      "title": "Poor intake and dizziness after recent treatment",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-09-20 14:10:00",
+      "content": "History and examination\nDuring the past week she has been able to take only small amounts of soup. Her daughter found her unsteady on standing. Blood pressure 96/60, pulse 108 and weight 53 kg. Creatinine has risen to 1.3 from 0.82 in June. Albumin 2.6 and CA 15-3 110. She has no new focal deficit, cough or oxygen requirement.\n\nInvestigations and plan\nHer last infusion was on September 4. We will hold the September 25 dose during supervised hydration and symptom assessment. Her oral seizure medication was retained with assistance. The dietitian will assess what she tolerates at home. She asked to avoid feeding tubes and wants the next treatment decision revisited after she regains strength."
+    },
+    "2025-09-28-discharge_summary": {
+      "visit_key": "base-4",
+      "note_type": "discharge_summary",
+      "title": "Return home after hydration and nutrition support",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-09-28 14:10:00",
+      "content": "Hospital course\nShe has resumed small meals, is drinking without prompting and can walk to the bathroom with a cane. Creatinine is back to 0.9 and weight is 54 kg. No new seizure occurred during the admission. Her daughters have arranged daily visits and will record intake and postural symptoms.\n\nDischarge plan\nWe deferred the next infusion until outpatient reassessment. She would consider continuing if she can remain at home and teach occasionally. The discharge list retains levetiracetam 500 mg twice daily. We agreed to revisit the balance of benefit and burden at each visit and requested supportive care involvement alongside oncology."
+    },
+    "2025-12-11-progress_note": {
+      "visit_key": "2025-12-11",
+      "note_type": "progress_note",
+      "title": "A period of improved intake after the treatment break",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2025-12-11 14:10:00",
+      "content": "Interval history and examination\nShe resumed the antibody-drug conjugate on October 2 after a one-week delay. Weight has steadied at 54.5 kg, albumin is 3.0 and CA 15-3 has fallen to 88. She has been playing the piano for short periods and is able to take her tablets without help. Her family reports no recurrence of rhythmic hand movements.\n\nAssessment and plan\nThe improvement has allowed more time at home. Sandra explained that preserving conversation and avoiding an intensive care admission matter more to her than completing a particular number of infusions. We recorded her daughters as the people she wants consulted if she loses the ability to speak for herself."
+    },
+    "2026-02-20-radiology_report": {
+      "visit_key": "2026-02-20",
+      "note_type": "radiology_report",
+      "title": "New multifocal hepatic disease despite second-line treatment",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-20 14:10:00",
+      "content": "Findings\nThe right breast abnormality has increased to 61 mm and the segment VII target to 46 mm. Numerous new deposits occupy both hepatic lobes. Small volume ascites and mild capsular nodularity are present. The extrahepatic bile duct is not enlarged. No focal lesion suitable for biliary decompression is evident.\n\nImpression\nThe paired sum is now 107 mm with extensive additional hepatic disease. Findings establish further progression despite the interval improvement in symptoms. There is no radiographic obstruction to explain the emerging jaundice. The last systemic dose recorded by the referring service was February 5."
+    },
+    "2026-02-21-radiology_report": {
+      "visit_key": "2026-02-21",
+      "note_type": "radiology_report",
+      "title": "Multifocal intracranial progression with renewed edema",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-21 14:10:00",
+      "content": "Findings\nThere is irregular enhancement at the treated left frontal and right parietal sites measuring 31 and 21 mm respectively. The surrounding left-sided edema has increased. A new 13 mm enhancing focus is present in the right cerebellar hemisphere with several smaller untreated cerebral nodules. The fourth ventricle remains patent.\n\nImpression\nThe new distant intracranial foci establish progression beyond the irradiated volumes. Recurrent left frontal edema may contribute to the headaches and loss of dexterity. The team was notified directly and arranged same-day symptom review with the patient and both daughters."
+    },
+    "2026-03-05-mdt_note": {
+      "visit_key": "2026-03-05",
+      "note_type": "mdt_note",
+      "title": "Goals after loss of intracranial and hepatic control",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2026-03-05 14:10:00",
+      "content": "Conference review\nSandra arrived in a wheelchair, awake and able to describe her preferences. She requires two people for most transfers. Dexamethasone has eased the headache but swallowing is beginning to fluctuate. Bilirubin has risen to 4.1, albumin is 2.3 and weight 48.8 kg. Her daughters cannot provide overnight care and assisted transfers together.\n\nRecommendations and ownership\nShe declines additional antitumor treatment or intensive care and requests comfort-focused care in one place. We agreed on inpatient hospice transfer tomorrow with a seizure plan and no further staging. Both daughters heard her preferences for no resuscitation or transfer back for laboratory changes. Nursing will forward the medication history."
+    },
+    "2026-03-06-history_and_physical": {
+      "visit_key": "2026-03-06",
+      "note_type": "history_and_physical",
+      "title": "Admission for headache, weakness and family support",
+      "author": "Ester Tarlowe, MD",
+      "authored_at": "2026-03-06 14:10:00",
+      "content": "History and examination\nShe requested a room where her daughters could stay overnight and brought recordings of her students. She is jaundiced, fatigued and intermittently drowsy but answers direct questions. Headache is manageable on dexamethasone and no recent convulsion has been witnessed. She can still take small tablets in soft food. The family understands that oral intake is likely to diminish.\n\nInvestigations and plan\nWe confirmed the documented focus on comfort and her decision against further cancer treatment. Seizure medication will be maintained while the team reviews the safest route each day. Symptom observation and family support will guide care. Routine blood draws have been discontinued."
+    },
+    "2026-03-12-progress_note": {
+      "visit_key": "2026-03-06",
+      "note_type": "progress_note",
+      "title": "Loss of the oral route",
+      "author": "Ester Tarlowe, MD",
+      "authored_at": "2026-03-12 14:10:00",
+      "content": "Interval history and examination\nOvernight she stopped swallowing the small volumes offered and slept for most of the morning. Her face relaxed when repositioned on the left side. There was intermittent labored breathing without observed convulsion. Both daughters were present and recognized the change in alertness. They reiterated her wish to avoid transfer.\n\nAssessment and plan\nThe oral medication record was closed after yesterday's last tolerated doses. Intravenous levetiracetam replaced the tablets for seizure prevention. Small as-needed doses of morphine were made available for apparent pain or air hunger. Nursing will continue mouth care and position changes with attention to comfort. We offered private time and support to the family."
+    },
+    "2026-03-14-death_note": {
+      "visit_key": "2026-03-06",
+      "note_type": "death_note",
+      "title": "Expected death during inpatient comfort care",
+      "author": "Ester Tarlowe, MD",
+      "authored_at": "2026-03-14 18:30:00",
+      "content": "Clinical review\nHer daughters remained at the bedside through a gradual decrease in responsiveness. Breathing became irregular and then ceased. When called to the room I found no spontaneous respiratory movement, central pulse or cardiac sounds. There was no response to voice or touch and the pupils were fixed. Death was pronounced at 18:30 on March 14 in accordance with the documented plan of care.\n\nPlan\nThe clinical course was consistent with progressive metastatic breast carcinoma involving liver and brain. No resuscitation was attempted. The remaining medication orders were closed. Both daughters were informed in person and offered bereavement support. The oncology case was closed with the hospice disposition recorded."
+    },
+    "2025-02-12-procedure_note": {
+      "visit_key": "2025-02-12",
+      "note_type": "procedure_note",
+      "title": "Maintenance therapy and observation for recurrent wheeze",
+      "author": "Sela Wynmere, RN",
+      "authored_at": "2025-02-12 14:35:00",
+      "content": "Before the infusion\nWe checked the January 22 transfer sheet with her daughter. Both loading doses were completed before the wheezing began on docetaxel. She has no chest tightness now. The port aspirated freely and both lungs were clear. No taxane was prepared.\n\nCourse\nPertuzumab 420 mg and trastuzumab 6 mg/kg were given sequentially. No wheezing or rash during observation. Sandra was able to walk the length of the unit with her daughter before leaving. They have the oncology number and are aware to seek emergency help for breathing difficulty."
+    }
+  },
+  "imaging_series": {
+    "base-0-1": {
+      "study_key": "base-0",
+      "series_uid": "2.25.210218121582035967766146267012513069733",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial venous phase",
+      "num_instances": 225
+    },
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.26817815937629057473700605362199533297",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 304
+    },
+    "base-0-3": {
+      "study_key": "base-0",
+      "series_uid": "2.25.95632127493899919673773198776466246326",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal soft tissue reconstructions",
+      "num_instances": 98
+    },
+    "base-1-1": {
+      "study_key": "base-1",
+      "series_uid": "2.25.266084075280934491102242306241319245124",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 64
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.101446498938256787005405539669814536950",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast isotropic T1",
+      "num_instances": 172
+    },
+    "base-1-3": {
+      "study_key": "base-1",
+      "series_uid": "2.25.248354198965376143378801589630295932813",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Susceptibility series",
+      "num_instances": 65
+    },
+    "base-2-1": {
+      "study_key": "base-2",
+      "series_uid": "2.25.85146029187524296756571249896984277464",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial venous phase",
+      "num_instances": 225
+    },
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.86795550511888709211184880016110163604",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 304
+    },
+    "base-2-3": {
+      "study_key": "base-2",
+      "series_uid": "2.25.265876641897082092409442183813666092349",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal soft tissue reconstructions",
+      "num_instances": 98
+    },
+    "base-3-1": {
+      "study_key": "base-3",
+      "series_uid": "2.25.215300971601413595943998002739682152815",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 64
+    },
+    "base-3-2": {
+      "study_key": "base-3",
+      "series_uid": "2.25.262788509121277649023232188316525340259",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast isotropic T1",
+      "num_instances": 172
+    },
+    "base-3-3": {
+      "study_key": "base-3",
+      "series_uid": "2.25.247983157521912282569255360436750563005",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Susceptibility series",
+      "num_instances": 65
+    },
+    "2026-02-20-CT-1": {
+      "study_key": "2026-02-20-CT",
+      "series_uid": "2.25.300303404847135432939384553187406495745",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial venous phase",
+      "num_instances": 225
+    },
+    "2026-02-20-CT-2": {
+      "study_key": "2026-02-20-CT",
+      "series_uid": "2.25.46944037878651324902905633026828348282",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 304
+    },
+    "2026-02-20-CT-3": {
+      "study_key": "2026-02-20-CT",
+      "series_uid": "2.25.10018931962211649711880802341160605053",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal soft tissue reconstructions",
+      "num_instances": 98
+    },
+    "2026-02-21-MR-1": {
+      "study_key": "2026-02-21-MR",
+      "series_uid": "2.25.296287175990920494069238479053922107940",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 64
+    },
+    "2026-02-21-MR-2": {
+      "study_key": "2026-02-21-MR",
+      "series_uid": "2.25.276070699050107366622170444420108350063",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast isotropic T1",
+      "num_instances": 172
+    },
+    "2026-02-21-MR-3": {
+      "study_key": "2026-02-21-MR",
+      "series_uid": "2.25.32392766740968089527534409584960705286",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Susceptibility series",
+      "num_instances": 65
+    }
+  },
+  "imaging_studies": {
+    "2026-02-20-CT": {
+      "study_uid": "2.25.125389592611553437526275900926957424025",
+      "study_date": "2026-02-20",
+      "modality": "CT",
+      "body_part": "chest_abdomen_pelvis",
+      "description": "New multifocal hepatic disease despite second-line treatment",
+      "accession_number": "AVCCBEC5ED",
+      "num_series": 3,
+      "num_instances": 627
+    },
+    "2026-02-21-MR": {
+      "study_uid": "2.25.213222137473272410396597166925652309897",
+      "study_date": "2026-02-21",
+      "modality": "MR",
+      "body_part": "brain",
+      "description": "Multifocal intracranial progression with renewed edema",
+      "accession_number": "AVEFC84A86",
+      "num_series": 3,
+      "num_instances": 301
+    }
+  },
+  "imaging_measurements": {
+    "2026-02-20-CT-0": {
+      "study_key": "2026-02-20-CT",
+      "measurement_name": "Right lateral breast mass",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 1,
+      "body_site": "Right breast",
+      "laterality": "right",
+      "value_numeric": 61,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-20 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-02-20-CT-1"
+    },
+    "2026-02-20-CT-1": {
+      "study_key": "2026-02-20-CT",
+      "measurement_name": "Hepatic segment VII deposit",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 2,
+      "body_site": "Liver segment VII",
+      "laterality": "right",
+      "value_numeric": 46,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-20 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-02-20-CT-3"
+    },
+    "2026-02-21-MR-0": {
+      "study_key": "2026-02-21-MR",
+      "measurement_name": "Left frontal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 3,
+      "body_site": "Frontal lobe",
+      "laterality": "left",
+      "value_numeric": 31,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-21 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-02-21-MR-2"
+    },
+    "2026-02-21-MR-1": {
+      "study_key": "2026-02-21-MR",
+      "measurement_name": "Right parietal lesion",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 4,
+      "body_site": "Parietal lobe",
+      "laterality": "right",
+      "value_numeric": 21,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-21 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-02-21-MR-2"
+    },
+    "2026-02-21-MR-2": {
+      "study_key": "2026-02-21-MR",
+      "measurement_name": "New right cerebellar focus",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Cerebellar hemisphere",
+      "laterality": "right",
+      "value_numeric": 13,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-21 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-02-21-MR-2"
+    }
+  }
+}

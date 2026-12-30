@@ -1,468 +1,111 @@
 import { useState } from "react";
-import { Ruler, Plus, Trash2, Loader2, Target, Sparkles, Cpu, UserRound, HelpCircle } from "lucide-react";
-import { useStudyMeasurements, useCreateMeasurement, useDeleteMeasurement, useAiExtractMeasurements } from "../hooks/useImaging";
-import type { ImagingMeasurement, MeasurementType, MeasurementSource } from "../types";
+import { Badge } from "@/components/ui/Badge";
+import { Modal } from "@/components/ui/Modal";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { toast } from "@/components/ui/Toast";
+import { apiErrorMessage } from "@/lib/api-error";
+import { formatDate } from "@/lib/dates";
+import { useAiExtractMeasurements, useDeleteMeasurement, useStudyMeasurements, useSuggestTemplate } from "../hooks/useImaging";
+import type { ImagingMeasurement } from "../types";
+import { bodyPartName, formatValue, measurementTypeName, plural } from "../lib/labels";
+import { MEASUREMENT_TEMPLATES, type TemplateField } from "../lib/templates";
+import { MeasurementForm } from "./MeasurementForm";
 
-// Provenance badge: computed (AI/algorithm) is styled as experimental/muted to
-// match the Research-Use-Only posture; clinician-entered reads as authoritative;
-// null/unattributed measurements are labeled Unspecified rather than assumed clinician.
-// Never color-only — each badge carries an icon and an explicit text label.
-function MeasurementSourceBadge({
-  source,
-  algorithmName,
-}: {
-  source: MeasurementSource | null;
-  algorithmName?: string | null;
-}) {
-  const isComputed = source === "computed" || (source == null && Boolean(algorithmName));
-  const isClinician = source === "clinician";
-
-  if (isComputed) {
-    return (
-      <span
-        title="AI- or algorithm-computed measurement (research use only — verify before clinical use)"
-        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium border border-dashed border-[#A78BFA]/40 bg-[#A78BFA]/10 text-[#A78BFA]"
-      >
-        <Cpu size={10} aria-hidden="true" />
-        AI / computed
-      </span>
-    );
+/** Says who made a value. An unattributed one is not assumed to be a clinician's. */
+function SourceBadge({ measurement }: { measurement: ImagingMeasurement }) {
+  if (measurement.source === "computed" || (measurement.source === null && measurement.algorithm_name)) {
+    return <Badge variant="accent" title="Made by software. Check it before any clinical use.">AI / computed</Badge>;
   }
+  return measurement.source === "clinician" ? <Badge>Clinician</Badge> : <Badge variant="inactive" title="The source was not recorded.">Unspecified</Badge>;
+}
 
-  if (isClinician) {
-    return (
-      <span
-        title="Clinician-entered measurement"
-        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 text-[#2DD4BF]"
-      >
-        <UserRound size={10} aria-hidden="true" />
-        Clinician
-      </span>
-    );
-  }
+const SUGGESTED = -1;
 
+function Templates({ studyId, onPick }: { studyId: number; onPick: (field: TemplateField) => void }) {
+  const suggestion = useSuggestTemplate(studyId);
+  const [chosen, setChosen] = useState(SUGGESTED);
+  const suggested = suggestion.data;
+  const fields: TemplateField[] = chosen === SUGGESTED
+    ? (suggested?.fields ?? []).map((f) => ({ ...f, isTarget: f.type === "longest_diameter" && suggested?.template.includes("recist") }))
+    : MEASUREMENT_TEMPLATES[chosen].fields;
   return (
-    <span
-      title="Measurement source was not recorded"
-      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium border border-[#2A2A60] bg-[#1C1C48] text-[var(--text-muted)]"
-    >
-      <HelpCircle size={10} aria-hidden="true" />
-      Unspecified
-    </span>
+    <section className="panel" aria-labelledby="templates-title">
+      <div className="section-head"><h2 className="section-title" id="templates-title">Start from a template</h2><span className="section-note">Choose a set, then the value to enter.</span></div>
+      <div className="choice-list">
+        <button type="button" className="choice" aria-pressed={chosen === SUGGESTED} onClick={() => setChosen(SUGGESTED)}><strong>Suggested for this study</strong>{suggestion.isError ? "Not available right now" : "From its modality and body part"}</button>
+        {MEASUREMENT_TEMPLATES.map((t, i) => <button key={t.label} type="button" className="choice" aria-pressed={chosen === i} onClick={() => setChosen(i)}><strong>{t.label}</strong>{t.description}</button>)}
+      </div>
+      <div className="toolbar" style={{ marginTop: 12 }}>
+        {fields.map((f) => <button key={f.name} type="button" className="filter-chip" onClick={() => onPick(f)}>{f.name} ({f.unit})</button>)}
+      </div>
+    </section>
   );
 }
 
-const MEASUREMENT_PRESETS: Array<{
-  label: string;
-  description: string;
-  fields: Array<{ type: MeasurementType; name: string; unit: string; isTarget?: boolean }>;
-}> = [
-  {
-    label: "RECIST -- Solid Tumor",
-    description: "Target lesion longest diameter measurements for RECIST 1.1 assessment",
-    fields: [
-      { type: "longest_diameter", name: "Target Lesion 1", unit: "mm", isTarget: true },
-      { type: "longest_diameter", name: "Target Lesion 2", unit: "mm", isTarget: true },
-      { type: "perpendicular_diameter", name: "Target Lesion 1 (perp)", unit: "mm" },
-    ],
-  },
-  {
-    label: "COVID Lung CT",
-    description: "CT severity scoring for COVID-19 pneumonia assessment",
-    fields: [
-      { type: "ct_severity_score", name: "CT Severity Index (0-25)", unit: "score" },
-      { type: "ground_glass_extent", name: "Ground Glass Opacity", unit: "%" },
-      { type: "consolidation_extent", name: "Consolidation", unit: "%" },
-      { type: "opacity_score", name: "Total Opacity Score", unit: "%" },
-    ],
-  },
-  {
-    label: "PET Response (Lugano)",
-    description: "SUVmax and metabolic measurements for lymphoma/PET response",
-    fields: [
-      { type: "suvmax", name: "SUVmax", unit: "SUV" },
-      { type: "metabolic_tumor_volume", name: "Metabolic Tumor Volume", unit: "cm3" },
-      { type: "total_lesion_glycolysis", name: "Total Lesion Glycolysis", unit: "g" },
-    ],
-  },
-  {
-    label: "Tumor Volumetrics",
-    description: "3D tumor volume and density measurements",
-    fields: [
-      { type: "tumor_volume", name: "Tumor Volume", unit: "cm3" },
-      { type: "longest_diameter", name: "Longest Diameter", unit: "mm" },
-      { type: "density_hu", name: "Mean Density", unit: "HU" },
-      { type: "lesion_count", name: "Lesion Count", unit: "count" },
-    ],
-  },
-];
-
-const BODY_SITES = [
-  "CHEST", "LUNG", "ABDOMEN", "PELVIS", "HEAD", "BRAIN", "NECK",
-  "LIVER", "KIDNEY", "SPINE", "EXTREMITY", "BREAST", "BONE", "COLON",
-  "PANCREAS", "LYMPH_NODE", "WHOLEBODY",
-];
-
-interface MeasurementPanelProps {
-  studyId: number;
-  personId: number | null;
-}
-
-export default function MeasurementPanel({ studyId, personId }: MeasurementPanelProps) {
-  const {
-    data: measurements,
-    isLoading,
-    isError,
-    isFetching,
-    refetch,
-  } = useStudyMeasurements(studyId);
-  const createMutation = useCreateMeasurement();
-  const deleteMutation = useDeleteMeasurement();
-  const aiExtractMutation = useAiExtractMeasurements();
-
-  const [showForm, setShowForm] = useState(false);
-  const [selectedPreset, setSelectedPreset] = useState<number | null>(null);
-
-  // Form state
-  const [formType, setFormType] = useState("");
-  const [formName, setFormName] = useState("");
-  const [formValue, setFormValue] = useState("");
-  const [formUnit, setFormUnit] = useState("");
-  const [formBodySite, setFormBodySite] = useState("");
-  const [formLaterality, setFormLaterality] = useState("");
-  const [formIsTarget, setFormIsTarget] = useState(false);
-  const [formTargetNum, setFormTargetNum] = useState("");
-
-  const resetForm = () => {
-    setFormType("");
-    setFormName("");
-    setFormValue("");
-    setFormUnit("");
-    setFormBodySite("");
-    setFormLaterality("");
-    setFormIsTarget(false);
-    setFormTargetNum("");
-  };
-
-  const applyPresetField = (field: (typeof MEASUREMENT_PRESETS)[number]["fields"][number]) => {
-    setFormType(field.type);
-    setFormName(field.name);
-    setFormUnit(field.unit);
-    setFormIsTarget(field.isTarget ?? false);
-    setShowForm(true);
-  };
-
-  const handleSubmit = () => {
-    const value = parseFloat(formValue);
-    if (isNaN(value) || !formType || !formName || !formUnit) return;
-
-    createMutation.mutate({
-      studyId,
-      measurement_type: formType,
-      measurement_name: formName,
-      value_as_number: value,
-      unit: formUnit,
-      body_site: formBodySite || undefined,
-      laterality: formLaterality as "LEFT" | "RIGHT" | "BILATERAL" | undefined || undefined,
-      is_target_lesion: formIsTarget,
-      target_lesion_number: formTargetNum ? parseInt(formTargetNum) : undefined,
-    }, {
-      onSuccess: () => {
-        resetForm();
-        setShowForm(false);
-      },
-    });
-  };
+/** The measurements of one study: read, add, correct, remove, or gather by software. */
+export default function MeasurementPanel({ studyId }: { studyId: number }) {
+  const { data, isLoading, isError, isFetching, refetch } = useStudyMeasurements(studyId);
+  const remove = useDeleteMeasurement();
+  const extract = useAiExtractMeasurements();
+  const [volume, setVolume] = useState<"tumor_volume" | "organ_volume">("tumor_volume");
+  const [editor, setEditor] = useState<{ field?: TemplateField; measurement?: ImagingMeasurement } | null>(null);
+  const [removing, setRemoving] = useState<ImagingMeasurement | null>(null);
 
   return (
-    <div className="space-y-4">
-      {/* AI Extraction */}
-      <div className="rounded-lg border border-[#A78BFA]/30 bg-[#A78BFA]/5 p-4 space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles size={14} className="text-[#A78BFA]" />
-            <h3 className="text-sm font-semibold text-[#E8ECF4]">AI Measurement Extraction</h3>
-          </div>
-          <button
-            type="button"
-            onClick={() => aiExtractMutation.mutate(studyId)}
-            disabled={aiExtractMutation.isPending}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#2A2256] bg-[#10102A] px-4 py-2 text-sm font-medium text-[#7A8298] hover:text-[#B4BAC8] hover:border-[#3A2A70] disabled:opacity-50 transition-colors"
-          >
-            {aiExtractMutation.isPending ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-            Auto-Extract
-          </button>
+    <div className="stack">
+      <section aria-labelledby="values-title">
+        <div className="section-head">
+          <h2 className="section-title" id="values-title">Recorded values</h2>
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => setEditor({})}>Add measurement</button>
         </div>
-        {aiExtractMutation.isSuccess && (
-          <div className="rounded-lg border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-4 py-3 text-xs text-[#2DD4BF]">
-            Extracted {aiExtractMutation.data.extracted} measurements.
-          </div>
-        )}
-        {aiExtractMutation.isError && (
-          <div className="rounded-lg border border-[#F0607A]/30 bg-[#F0607A]/10 px-4 py-3 text-xs text-[#F0607A]">
-            {(aiExtractMutation.error as Error).message}
-          </div>
-        )}
-      </div>
-
-      {/* Measurement presets */}
-      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A] p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-[#E8ECF4] flex items-center gap-2">
-          <Target size={14} className="text-[#9D75F8]" />
-          Measurement Templates
-        </h3>
-        <div className="grid grid-cols-2 gap-2">
-          {MEASUREMENT_PRESETS.map((preset, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setSelectedPreset(selectedPreset === i ? null : i)}
-              className={`text-left rounded-lg border p-3 transition-colors ${
-                selectedPreset === i
-                  ? "border-[#2DD4BF]/50 bg-[#2DD4BF]/5"
-                  : "border-[#1C1C48] hover:border-[#2A2A60]"
-              }`}
-            >
-              <p className="text-xs font-medium text-[#E8ECF4]">{preset.label}</p>
-              <p className="text-[10px] text-[var(--text-muted)] mt-0.5">{preset.description}</p>
-            </button>
-          ))}
-        </div>
-
-        {selectedPreset !== null && (
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#1C1C48]">
-            {MEASUREMENT_PRESETS[selectedPreset].fields.map((field, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => applyPresetField(field)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#222256] bg-[#0A0A18] px-3 py-1.5 text-xs text-[#B4BAC8] hover:border-[#2DD4BF] hover:text-[#2DD4BF] transition-colors"
-              >
-                <Plus size={10} />
-                {field.name} ({field.unit})
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Manual entry form */}
-      {showForm && (
-        <div className="rounded-lg border border-[#2DD4BF]/30 bg-[#10102A] p-4 space-y-3">
-          <h3 className="text-sm font-semibold text-[#E8ECF4]">Record Measurement</h3>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-            <div>
-              <label className="block text-xs text-[#7A8298] mb-1">Type</label>
-              <input
-                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-                value={formType}
-                onChange={(e) => setFormType(e.target.value)}
-                placeholder="e.g. tumor_volume"
-              />
-            </div>
-            <div>
-              <label className="block text-xs text-[#7A8298] mb-1">Name</label>
-              <input
-                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-                value={formName}
-                onChange={(e) => setFormName(e.target.value)}
-                placeholder="e.g. Right upper lobe lesion"
-              />
-            </div>
-            <div>
-              <label className="block text-xs text-[#7A8298] mb-1">Value</label>
-              <div className="flex gap-2">
-                <input
-                  type="number"
-                  step="any"
-                  className="flex-1 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors font-mono"
-                  value={formValue}
-                  onChange={(e) => setFormValue(e.target.value)}
-                  placeholder="0.0"
-                />
-                <input
-                  className="w-16 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-2 text-sm text-[#E8ECF4] placeholder:text-[var(--text-ghost)] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-                  value={formUnit}
-                  onChange={(e) => setFormUnit(e.target.value)}
-                  placeholder="mm"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs text-[#7A8298] mb-1">Body Site</label>
-              <select
-                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-                value={formBodySite}
-                onChange={(e) => setFormBodySite(e.target.value)}
-              >
-                <option value="">-- Optional --</option>
-                {BODY_SITES.map(s => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs text-[#7A8298] mb-1">Laterality</label>
-              <select
-                className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-                value={formLaterality}
-                onChange={(e) => setFormLaterality(e.target.value)}
-              >
-                <option value="">-- N/A --</option>
-                <option value="LEFT">Left</option>
-                <option value="RIGHT">Right</option>
-                <option value="BILATERAL">Bilateral</option>
-              </select>
-            </div>
-            <div className="flex items-end gap-3">
-              <label className="flex items-center gap-2 text-xs text-[#7A8298] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={formIsTarget}
-                  onChange={(e) => setFormIsTarget(e.target.checked)}
-                  className="rounded"
-                />
-                RECIST target
-              </label>
-              {formIsTarget && (
-                <input
-                  type="number"
-                  min="1"
-                  max="10"
-                  className="w-14 rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-2 py-1 text-sm text-[#E8ECF4] focus:outline-none focus:border-[#2DD4BF] transition-colors"
-                  value={formTargetNum}
-                  onChange={(e) => setFormTargetNum(e.target.value)}
-                  placeholder="#"
-                />
-              )}
-            </div>
-          </div>
-          <div className="flex gap-2 pt-2">
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={createMutation.isPending || !formType || !formName || !formValue || !formUnit}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2DD4BF] px-4 py-2 text-sm font-medium text-[#0A0A18] hover:bg-[#26B8A5] disabled:opacity-50 transition-colors"
-            >
-              {createMutation.isPending ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
-              Save Measurement
-            </button>
-            <button
-              type="button"
-              onClick={() => { resetForm(); setShowForm(false); }}
-              className="rounded-lg border border-[#222256] px-4 py-2 text-sm text-[#7A8298] hover:text-[#B4BAC8] transition-colors"
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      )}
-
-      {!showForm && (
-        <button
-          type="button"
-          onClick={() => setShowForm(true)}
-          className="inline-flex items-center gap-2 rounded-lg border border-dashed border-[#222256] px-4 py-2 text-sm text-[#7A8298] hover:text-[#2DD4BF] hover:border-[#2DD4BF] transition-colors w-full justify-center"
-        >
-          <Plus size={14} />
-          Add Measurement
-        </button>
-      )}
-
-      {/* Existing measurements table */}
-      {isLoading && (
-        <div className="flex items-center gap-2 py-6 justify-center text-xs text-[var(--text-muted)]">
-          <Loader2 size={16} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
-          <span>Loading measurements...</span>
-        </div>
-      )}
-
-      {!isLoading && isError && (
-        <QueryErrorState
-          message="Unable to load study measurements. Please try again."
-          onRetry={() => void refetch()}
-          isRetrying={isFetching}
-        />
-      )}
-
-      {!isLoading && !isError && measurements && measurements.length === 0 && (
-        <div className="rounded-lg border border-dashed border-[#2A2A60] bg-[#10102A] py-8 text-center text-xs text-[var(--text-muted)]">
-          No measurements recorded for this study yet.
-        </div>
-      )}
-
-      {!isLoading && !isError && measurements && measurements.length > 0 && (
-        <div className="rounded-lg border border-[#1C1C48] bg-[#10102A]">
-          <div className="px-4 py-3 border-b border-[#1C1C48]">
-            <h3 className="text-sm font-semibold text-[#E8ECF4] flex items-center gap-2">
-              <Ruler size={14} className="text-[#2DD4BF]" />
-              Measurements ({measurements.length})
-            </h3>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-[#1C1C48]">
-                  {["Type", "Name", "Source", "Value", "Body Site", "Target", "Date", ""].map(h => (
-                    <th key={h} className="px-4 py-2.5 text-left text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#16163A]">
-                {measurements.map((m: ImagingMeasurement) => (
-                  <tr key={m.id} className="hover:bg-[#16163A] transition-colors">
-                    <td className="px-4 py-3">
-                      <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-medium bg-[#1C1C48] text-[var(--text-muted)]">
-                        {m.measurement_type}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-[#E8ECF4] text-xs font-medium">{m.measurement_name}</td>
-                    <td className="px-4 py-3">
-                      <MeasurementSourceBadge source={m.source} algorithmName={m.algorithm_name} />
-                    </td>
-                    <td className="px-4 py-3 text-[#B4BAC8] text-xs font-mono">
-                      {m.value_as_number != null ? m.value_as_number.toFixed(2) : "--"} {m.unit}
-                    </td>
-                    <td className="px-4 py-3 text-[#7A8298] text-xs">
-                      {[m.body_site, m.laterality].filter(Boolean).join(" · ") || "--"}
-                    </td>
-                    <td className="px-4 py-3 text-xs">
-                      {m.is_target_lesion ? (
-                        <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-medium bg-[#9D75F8]/15 text-[#9D75F8]">
-                          T{m.target_lesion_number ?? ""}
-                        </span>
-                      ) : (
-                        <span className="text-[var(--text-muted)]">--</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-[#7A8298] text-xs">
-                      {m.measured_at ? new Date(m.measured_at).toLocaleDateString() : "--"}
-                    </td>
-                    <td className="px-4 py-3">
-                      <button
-                        type="button"
-                        onClick={() => deleteMutation.mutate(m.id)}
-                        disabled={deleteMutation.isPending}
-                        className="p-1.5 rounded text-[var(--text-muted)] hover:text-[#F0607A] hover:bg-[#F0607A]/10 disabled:opacity-40 transition-colors"
-                        title="Delete measurement"
-                      >
-                        <Trash2 size={13} />
-                      </button>
+        {isLoading && <div role="status" className="skeleton skeleton-card" aria-label="Loading measurements" />}
+        {isError && <QueryErrorState message="Unable to load the measurements." onRetry={() => refetch()} isRetrying={isFetching} />}
+        {data?.length === 0 && <div className="empty-state"><h3 className="empty-title">No measurement yet</h3><p className="empty-message">Add a value, or start from a template below.</p></div>}
+        {data && data.length > 0 && (
+          <div className="panel panel-flush table-wrap" tabIndex={0} role="region" aria-label="Measurements">
+            <table className="data-table">
+              <thead><tr><th scope="col">Measurement</th><th scope="col" className="right">Value</th><th scope="col">Site</th><th scope="col">Target</th><th scope="col">Source</th><th scope="col">Date</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                {data.map((m) => (
+                  <tr key={m.id}>
+                    <td className="strong">{measurementTypeName(m.measurement_name)}{m.measurement_type !== m.measurement_name && <span className="row-meta">{measurementTypeName(m.measurement_type)}</span>}</td>
+                    <td className="num right" style={{ whiteSpace: "nowrap" }}>{formatValue(m.value_as_number)} {m.unit}</td>
+                    <td>{[bodyPartName(m.body_site), m.laterality?.toLowerCase()].filter(Boolean).join(", ")}</td>
+                    <td>{m.is_target_lesion ? `Lesion${m.target_lesion_number ? ` ${m.target_lesion_number}` : ""}` : "No"}</td>
+                    <td><SourceBadge measurement={m} />{m.confidence !== null && <span className="row-meta">{Math.round(m.confidence * 100)}% confidence</span>}</td>
+                    <td className="num" style={{ whiteSpace: "nowrap" }}>{formatDate(m.measured_at)}</td>
+                    <td className="right" style={{ whiteSpace: "nowrap" }}>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditor({ measurement: m })} aria-label={`Edit ${m.measurement_name}`}>Edit</button>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRemoving(m)} aria-label={`Remove ${m.measurement_name}`}>Remove</button>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
-      )}
+        )}
+      </section>
 
-      {!personId && (
-        <div className="rounded-lg border border-[#9D75F8]/30 bg-[#9D75F8]/5 px-4 py-3 text-sm text-[#9D75F8]">
-          This study is not linked to an OMOP patient. Measurements will be saved but won't appear in patient timelines until a person_id is linked.
+      <Templates studyId={studyId} onPick={(field) => setEditor({ field })} />
+
+      <section className="panel" aria-labelledby="extract-title">
+        <div className="section-head"><h2 className="section-title" id="extract-title">Work out a volume</h2><Badge variant="accent">AI service</Badge></div>
+        <p className="section-note" style={{ marginBottom: 10 }}>Combines the values already recorded for this study. The images are not read. The result is saved as computed and needs review.</p>
+        <div className="toolbar">
+          <select className="form-input form-select" aria-label="Volume to work out" value={volume} onChange={(e) => setVolume(e.target.value === "organ_volume" ? "organ_volume" : "tumor_volume")}><option value="tumor_volume">Tumor volume</option><option value="organ_volume">Organ volume</option></select>
+          <button type="button" className="btn btn-secondary" disabled={extract.isPending} onClick={() => extract.mutate({ studyId, measurementType: volume })}>{extract.isPending ? "Working" : "Extract measurements"}</button>
         </div>
-      )}
+        {extract.isSuccess && <p role="status" className="notice" style={{ marginTop: 10 }}>{plural(extract.data.extracted, "measurement")} added.</p>}
+        {extract.isError && <p role="alert" className="notice notice-warning" style={{ marginTop: 10 }}>{apiErrorMessage(extract.error, "Measurement extraction is unavailable. Recorded values are unchanged.")}</p>}
+      </section>
+
+      {editor && <MeasurementForm studyId={studyId} {...editor} onClose={() => setEditor(null)} />}
+      <Modal open={removing !== null} onClose={() => setRemoving(null)} title="Remove this measurement?" size="sm" footer={<>
+        <button type="button" className="btn btn-ghost" onClick={() => setRemoving(null)}>Keep it</button>
+        <button type="button" className="btn btn-danger" disabled={remove.isPending} onClick={() => removing && remove.mutate(removing.id, { onSuccess: () => { toast.success("Measurement removed."); setRemoving(null); }, onError: (e) => toast.error(apiErrorMessage(e, "Unable to remove the measurement.")) })}>Remove measurement</button>
+      </>}>
+        {removing && <p>{measurementTypeName(removing.measurement_name)}, {formatValue(removing.value_as_number)} {removing.unit}. Trends and response will no longer use it.</p>}
+      </Modal>
     </div>
   );
 }

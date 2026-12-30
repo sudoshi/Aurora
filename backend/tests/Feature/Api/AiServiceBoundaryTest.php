@@ -51,6 +51,20 @@ it('leaves manual decisions usable while disabling external workflows in the syn
     Queue::assertNothingPushed();
 });
 
+it('drafts in the synthetic profile once a model is connected, and still needs a reviewer to record it', function () {
+    config(['beta.synthetic' => true, 'beta.ai_connected' => true, 'services.ai.base_url' => 'http://drafts.test']);
+    Http::fake(['http://drafts.test/*' => Http::response([
+        'decision_type' => 'other', 'recommendation' => 'Synthetic draft', 'rationale' => 'Example', 'confidence' => 0.4,
+        'guideline_references' => [], 'sources' => [], 'model' => 'gemini-test', 'evidence_counts' => [],
+    ])]);
+    $case = ClinicalCase::factory()->create(['created_by' => $this->actor->id]);
+    $draft = $this->postJson("/api/cases/{$case->id}/decisions/draft")->assertOk()->json('data');
+    $record = ['decision_type' => 'other', 'recommendation' => 'Synthetic draft', 'ai_generated' => true, 'draft_id' => $draft['draft_id']];
+    $this->postJson("/api/cases/{$case->id}/decisions", $record)->assertUnprocessable();
+    $this->postJson("/api/cases/{$case->id}/decisions", $record + ['ai_review' => ['evidence_reviewed' => true, 'accepted_source_indices' => []]])
+        ->assertCreated()->assertJsonPath('data.ai_model', 'gemini-test');
+});
+
 it('keeps the internal fingerprint service private and the synthetic briefing offline', function () {
     config(['beta.synthetic' => true]);
     $this->postJson('/api/ai/fingerprint/outcome/compute', ['patient_id' => 1])->assertNotFound();

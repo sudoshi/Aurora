@@ -41,6 +41,9 @@ init_beta() {
             echo "BETA_HOST=127.0.0.1"
             echo "BETA_SCHEME=http"
             echo "BETA_BROWSER_PORT=$port"
+            # The browser suite drives one account faster than a person can.
+            # A hosted install keeps the default of 300 requests a minute.
+            echo "BETA_API_RATE_LIMIT=3000"
         fi
         printf 'BETA_APP_KEY=base64:%s\n' "$(openssl rand -base64 32)"
         printf 'BETA_DATABASE_PASSWORD=%s\n' "$(openssl rand -hex 32)"
@@ -89,7 +92,11 @@ fi
 # the repository's deployment .env out of the beta build.
 unset BETA_SECURE_COOKIE BETA_PORT BETA_URL BETA_HOST BETA_SCHEME BETA_BROWSER_PORT BETA_APP_KEY \
     BETA_DATABASE_PASSWORD BETA_AI_TOKEN BETA_REALTIME_KEY BETA_REALTIME_SECRET \
-    BETA_ADMIN_PASSWORD BETA_REVIEWER_PASSWORD BETA_METRICS_TOKEN BETA_WORKER_TRIES BETA_WORKER_TIMEOUT COMPOSE_PROFILES
+    BETA_ADMIN_PASSWORD BETA_REVIEWER_PASSWORD BETA_METRICS_TOKEN BETA_API_RATE_LIMIT BETA_WORKER_TRIES BETA_WORKER_TIMEOUT BETA_GEMINI_API_KEY BETA_CLINVAR_ENABLED COMPOSE_PROFILES
+clinvar=$(setting BETA_CLINVAR_ENABLED)
+[[ ${clinvar:-false} == true || ${clinvar:-false} == false ]] || { echo "BETA_CLINVAR_ENABLED is true or false." >&2; exit 2; }
+# Stop and status must see the worker even after the setting is turned off.
+[[ ${clinvar:-false} == false && $action != stop && $action != status ]] || export COMPOSE_PROFILES=clinvar
 tries=$(setting BETA_WORKER_TRIES)
 timeout=$(setting BETA_WORKER_TIMEOUT)
 [[ ${tries:-3} =~ ^([1-9]|10)$ && ${timeout:-300} =~ ^[1-9][0-9]{0,3}$ ]] && (( ${timeout:-300} <= 3600 )) || {

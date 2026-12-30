@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { server } from "@/test/mocks/server";
 import { renderWithProviders, resetStores } from "@/test/utils";
@@ -13,8 +12,6 @@ afterEach(() => {
 
 describe("ResponseAssessmentPanel RECIST-only compute, server rationale, and confirmation labels", () => {
   it("offers only Auto and RECIST in computed form, surfaces server rationale, keeps manual rows intact, and distinguishes clinician-confirmed, unconfirmed manual, and computed rows", async () => {
-    const user = userEvent.setup();
-
     server.use(
       http.get("/api/imaging/patients/10/response-assessments", () =>
         HttpResponse.json({
@@ -97,10 +94,10 @@ describe("ResponseAssessmentPanel RECIST-only compute, server rationale, and con
 
     // Limited research-only baseline target comparison description
     expect(
-      screen.getByText(/limited research-only baseline target lesion comparison/i),
+      screen.getByText(/limited research-only comparison of RECIST 1\.1 target lesion sums/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/nadir, non-target lesions, and new lesions are not evaluated/i),
+      screen.getByText(/non-target lesions and new lesions are not evaluated/i),
     ).toBeInTheDocument();
 
     // Server rationale shown directly for NE and manual rows
@@ -116,11 +113,9 @@ describe("ResponseAssessmentPanel RECIST-only compute, server rationale, and con
     // Manual Deauville criteria label preserved intact in history
     expect(screen.getByText("Deauville/Lugano")).toBeInTheDocument();
 
-    // Expanding NE row shows missing metrics explanation and never renders 0.0
-    await user.click(screen.getByRole("button", { name: /not evaluable/i }));
-    expect(
-      screen.getByText(/quantitative measurement values not available/i),
-    ).toBeInTheDocument();
+    // A missing value reads as missing, never as zero.
+    const notEvaluable = screen.getByText(/do not list the same target lesions/i).closest("tr")!;
+    expect(within(notEvaluable).getByText("Values not available")).toBeInTheDocument();
     expect(screen.queryByText("0.0")).not.toBeInTheDocument();
   });
 });

@@ -9,6 +9,20 @@ export const ODYSSEY_STATES: readonly OdysseyStatus[] = [
   "mdt_review", "matchmaking", "diagnosed", "reanalysis", "closed",
 ];
 
+export const ODYSSEY_LABELS: Record<OdysseyStatus, string> = {
+  referral: "Referral",
+  phenotyping: "Phenotyping",
+  testing: "Testing",
+  prioritization: "Prioritization",
+  mdt_review: "MDT review",
+  matchmaking: "Matchmaking",
+  diagnosed: "Diagnosed",
+  reanalysis: "Reanalysis",
+  closed: "Closed",
+};
+
+export const PROGRESS_LABELS: Record<ProgressStatus, string> = { in_progress: "In progress", solved: "Solved", unsolved: "Unsolved" };
+
 export interface OdysseyTransition {
   id: number;
   from_status: string | null;
@@ -87,11 +101,31 @@ export interface CreatePhenotypeInput {
   severity_hpo_id?: string;
   onset_hpo_id?: string;
   frequency_hpo_id?: string;
+  evidence?: string;
 }
+
+interface HpoChoice {
+  id: string;
+  label: string;
+}
+
+/** Terms of the HPO clinical modifier branches a phenotype can carry. */
+export const HPO_SEVERITY: HpoChoice[] = [
+  { id: "HP:0012827", label: "Borderline" }, { id: "HP:0012825", label: "Mild" }, { id: "HP:0012826", label: "Moderate" },
+  { id: "HP:0012828", label: "Severe" }, { id: "HP:0012829", label: "Profound" },
+];
+export const HPO_ONSET: HpoChoice[] = [
+  { id: "HP:0030674", label: "Antenatal" }, { id: "HP:0003577", label: "Congenital" }, { id: "HP:0003623", label: "Neonatal" },
+  { id: "HP:0003593", label: "Infantile" }, { id: "HP:0011463", label: "Childhood" }, { id: "HP:0003621", label: "Juvenile" }, { id: "HP:0003581", label: "Adult" },
+];
+export const HPO_FREQUENCY: HpoChoice[] = [
+  { id: "HP:0040280", label: "Always present" }, { id: "HP:0040281", label: "Very frequent" }, { id: "HP:0040282", label: "Frequent" },
+  { id: "HP:0040283", label: "Occasional" }, { id: "HP:0040284", label: "Very rare" },
+];
 
 /** Display helper: "First Last" (falls back to MRN, then id). */
 export function odysseyPatientName(p?: OdysseyPatient): string {
-  if (!p) return "—";
+  if (!p) return "Unknown patient";
   const full = [p.first_name, p.last_name].filter(Boolean).join(" ").trim();
   return full || p.mrn || `#${p.id}`;
 }

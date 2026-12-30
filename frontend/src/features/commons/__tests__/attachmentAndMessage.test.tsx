@@ -175,7 +175,7 @@ describe("ThreadView load-more pagination & attachments", () => {
     } as unknown as Message;
 
     renderWithProviders(
-      <ThreadView parentMessage={parent} slug="general" currentUserId={1} />,
+      <ThreadView parentMessage={parent} slug="general" />,
     );
 
     expect(await screen.findByText("Latest reply body")).toBeInTheDocument();

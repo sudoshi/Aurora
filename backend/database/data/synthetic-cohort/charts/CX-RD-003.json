@@ -1,0 +1,1564 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "CX-RD-003",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-60E66B9C",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "conditions": {
+    "H53.60": {
+      "concept_name": "Progressive night blindness",
+      "concept_code": "H53.60",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2020-11-03"
+    },
+    "R26.0": {
+      "concept_name": "Progressive ataxic gait",
+      "concept_code": "R26.0",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2023-06-22"
+    },
+    "R47.1": {
+      "concept_name": "Cerebellar dysarthria",
+      "concept_code": "R47.1",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-10-19"
+    },
+    "H55.09": {
+      "concept_name": "Gaze-evoked nystagmus",
+      "concept_code": "H55.09",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-01-12"
+    },
+    "E55.9": {
+      "concept_name": "Vitamin D deficiency",
+      "concept_code": "E55.9",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-01-12",
+      "resolution_date": "2026-08-18"
+    },
+    "H35.50": {
+      "concept_name": "Retinal dystrophy, genetic subtype unresolved",
+      "concept_code": "H35.50",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-03-19",
+      "laterality": "Bilateral",
+      "body_site": "Retina"
+    },
+    "S50.01XA": {
+      "concept_name": "Contusion of right elbow after a fall",
+      "concept_code": "S50.01XA",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-06-09",
+      "resolution_date": "2026-06-18",
+      "laterality": "Right",
+      "body_site": "Elbow"
+    }
+  },
+  "condition_eras": {
+    "H53.60": {
+      "concept_name": "Progressive night blindness",
+      "era_start": "2020-11-03",
+      "occurrence_count": 1
+    },
+    "R26.0": {
+      "concept_name": "Progressive ataxic gait",
+      "era_start": "2023-06-22",
+      "occurrence_count": 1
+    },
+    "R47.1": {
+      "concept_name": "Cerebellar dysarthria",
+      "era_start": "2025-10-19",
+      "occurrence_count": 1
+    },
+    "H55.09": {
+      "concept_name": "Gaze-evoked nystagmus",
+      "era_start": "2026-01-12",
+      "occurrence_count": 1
+    },
+    "E55.9": {
+      "concept_name": "Vitamin D deficiency",
+      "era_start": "2026-01-12",
+      "era_end": "2026-08-18",
+      "occurrence_count": 1
+    },
+    "H35.50": {
+      "concept_name": "Retinal dystrophy, genetic subtype unresolved",
+      "era_start": "2026-03-19",
+      "occurrence_count": 1
+    },
+    "S50.01XA": {
+      "concept_name": "Contusion of right elbow after a fall",
+      "era_start": "2026-06-09",
+      "era_end": "2026-06-18",
+      "occurrence_count": 1
+    }
+  },
+  "medications": {
+    "2418-2026-01-13": {
+      "drug_name": "Cholecalciferol",
+      "concept_code": "2418",
+      "vocabulary": "RxNorm",
+      "dose_value": 2000,
+      "dose_unit": "IU",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2026-01-13",
+      "end_date": "2026-08-18",
+      "status": "completed",
+      "prescriber": "Talven Morlac, MD"
+    },
+    "2418-2026-08-19": {
+      "drug_name": "Cholecalciferol",
+      "concept_code": "2418",
+      "vocabulary": "RxNorm",
+      "dose_value": 800,
+      "dose_unit": "IU",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2026-08-19",
+      "status": "active",
+      "prescriber": "Inez Sorevin, MD"
+    },
+    "161-2026-06-09": {
+      "drug_name": "Acetaminophen",
+      "concept_code": "161",
+      "vocabulary": "RxNorm",
+      "dose_value": 500,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 8 hours as needed",
+      "start_date": "2026-06-09",
+      "end_date": "2026-06-12",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    }
+  },
+  "drug_eras": {
+    "2418-2026-01-13": {
+      "drug_name": "Cholecalciferol",
+      "era_start": "2026-01-13",
+      "era_end": "2026-08-18",
+      "gap_days": 0
+    },
+    "2418-2026-08-19": {
+      "drug_name": "Cholecalciferol",
+      "era_start": "2026-08-19",
+      "gap_days": 0
+    },
+    "161-2026-06-09": {
+      "drug_name": "Acetaminophen",
+      "era_start": "2026-06-09",
+      "era_end": "2026-06-12",
+      "gap_days": 0
+    }
+  },
+  "observations": {
+    "drug-2418-2026-01-13": {
+      "observation_name": "Medication indication · Cholecalciferol",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Replace low 25-hydroxyvitamin D in the setting of limited outdoor activity",
+      "observed_at": "2026-01-13 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-2418-2026-08-19": {
+      "observation_name": "Medication indication · Cholecalciferol",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Maintenance after repletion given restricted mobility outdoors",
+      "observed_at": "2026-08-19 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-161-2026-06-09": {
+      "observation_name": "Medication indication · Acetaminophen",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Right elbow contusion",
+      "observed_at": "2026-06-09 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No known medication allergy. Skin irritation from prolonged adhesive bandage contact.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Father died after a road collision in his thirties. Paternal family history incomplete. Mother and sister report normal walking and night vision.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Transcribes oral histories. Uses a large screen with spoken prompts, travels in daylight with a cane and shares a flat with her sister. Does not drink alcohol or use tobacco.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "SARA 11/40 at the October evaluation. Independent with handrails and cane. Requires assistance with unfamiliar routes after dusk. Barthel Index 95/100.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "functional_status"
+    },
+    "reason-2026-01-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Low-light visual difficulty preceding imbalance",
+      "observed_at": "2026-01-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Posterior fossa assessment in progressive ataxia",
+      "observed_at": "2026-02-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-19": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Peripheral field constriction with preserved central fixation",
+      "observed_at": "2026-03-19 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-04-24": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Reconstructing the order of visual and gait symptoms",
+      "observed_at": "2026-04-24 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-06-09": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Fall at an unlit stair landing",
+      "observed_at": "2026-06-09 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-06-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Cane use and stair negotiation",
+      "observed_at": "2026-06-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-08-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "No explanatory finding on the submitted panel",
+      "observed_at": "2026-08-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-10-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Greater difficulty with turns and rapid speech",
+      "observed_at": "2026-10-14 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Generalized photoreceptor dysfunction on full-field testing",
+      "observed_at": "2026-11-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Preparing a second review of an unsolved syndrome",
+      "observed_at": "2026-12-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-29": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Open review of panel limitations and repeat testing",
+      "observed_at": "2026-12-29 08:00:00",
+      "category": "visit_reason"
+    },
+    "sara-2026-01-12": {
+      "observation_name": "Scale for the Assessment and Rating of Ataxia",
+      "concept_code": "93016-4",
+      "vocabulary": "LOINC",
+      "value_text": "8/40",
+      "observed_at": "2026-01-12 12:00:00",
+      "category": "functional_status"
+    },
+    "sara-2026-10-14": {
+      "observation_name": "Scale for the Assessment and Rating of Ataxia",
+      "concept_code": "93016-4",
+      "vocabulary": "LOINC",
+      "value_text": "11/40",
+      "observed_at": "2026-10-14 12:00:00",
+      "category": "functional_status"
+    }
+  },
+  "measurements": {
+    "hb-2026-01-12": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "hb-2026-02-16": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.2,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "hb-2026-03-19": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.1,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "hb-2026-06-09": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "hb-2026-08-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.1,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "hb-2026-10-14": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.2,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "hb-2026-12-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.0,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "cr-2026-01-12": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.68,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "cr-2026-02-16": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "cr-2026-03-19": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.72,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "cr-2026-06-09": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.69,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "cr-2026-08-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.71,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "cr-2026-10-14": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.68,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "cr-2026-12-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.72,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "cal-2026-01-12": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.1,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "cal-2026-02-16": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.2,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "cal-2026-03-19": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "cal-2026-06-09": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.4,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "cal-2026-08-18": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "cal-2026-10-14": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.4,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "cal-2026-12-10": {
+      "measurement_name": "Calcium",
+      "concept_code": "17861-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.3,
+      "unit": "mg/dL",
+      "reference_range_low": 8.6,
+      "reference_range_high": 10.2,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "glu-2026-01-12": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "glu-2026-02-16": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "glu-2026-03-19": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 92.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "glu-2026-06-09": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 112.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "glu-2026-08-18": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "glu-2026-10-14": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "glu-2026-12-10": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "sbp-2026-01-12": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 111.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "sbp-2026-02-16": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "sbp-2026-03-19": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 113.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "sbp-2026-06-09": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 129.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "sbp-2026-08-18": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "sbp-2026-10-14": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 112.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "sbp-2026-12-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "dbp-2026-01-12": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "dbp-2026-02-16": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 69.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "dbp-2026-03-19": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "dbp-2026-06-09": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 79.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "dbp-2026-08-18": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 66.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "dbp-2026-10-14": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "dbp-2026-12-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 67.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "pulse-2026-01-12": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "pulse-2026-02-16": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 73.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "pulse-2026-03-19": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 69.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "pulse-2026-06-09": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "pulse-2026-08-18": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "pulse-2026-10-14": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "pulse-2026-12-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "wt-2026-01-12": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.8,
+      "unit": "kg",
+      "measured_at": "2026-01-12 09:15:00",
+      "reference_range_low": 60,
+      "reference_range_high": 66,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-02-16": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.9,
+      "unit": "kg",
+      "measured_at": "2026-02-16 09:15:00",
+      "reference_range_low": 60,
+      "reference_range_high": 66,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-03-19": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.0,
+      "unit": "kg",
+      "measured_at": "2026-03-19 09:15:00",
+      "reference_range_low": 60,
+      "reference_range_high": 66,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-06-09": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.2,
+      "unit": "kg",
+      "measured_at": "2026-06-09 09:15:00",
+      "reference_range_low": 60,
+      "reference_range_high": 66,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-08-18": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.0,
+      "unit": "kg",
+      "measured_at": "2026-08-18 09:15:00",
+      "reference_range_low": 60,
+      "reference_range_high": 66,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-10-14": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.7,
+      "unit": "kg",
+      "measured_at": "2026-10-14 09:15:00",
+      "reference_range_low": 60,
+      "reference_range_high": 66,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-10": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.9,
+      "unit": "kg",
+      "measured_at": "2026-12-10 09:15:00",
+      "reference_range_low": 60,
+      "reference_range_high": 66,
+      "abnormal_flag": "N"
+    },
+    "o2-2026-01-12": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "o2-2026-02-16": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-16 09:15:00"
+    },
+    "o2-2026-03-19": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "o2-2026-06-09": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "o2-2026-08-18": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "o2-2026-10-14": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-14 09:15:00"
+    },
+    "o2-2026-12-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "vitd-2026-01-12": {
+      "measurement_name": "25-hydroxyvitamin D",
+      "concept_code": "62292-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 13,
+      "unit": "ng/mL",
+      "reference_range_low": 20,
+      "reference_range_high": 50,
+      "abnormal_flag": "L",
+      "measured_at": "2026-01-12 09:15:00"
+    },
+    "vitd-2026-03-19": {
+      "measurement_name": "25-hydroxyvitamin D",
+      "concept_code": "62292-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 19,
+      "unit": "ng/mL",
+      "reference_range_low": 20,
+      "reference_range_high": 50,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "vitd-2026-08-18": {
+      "measurement_name": "25-hydroxyvitamin D",
+      "concept_code": "62292-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 31,
+      "unit": "ng/mL",
+      "reference_range_low": 20,
+      "reference_range_high": 50,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-18 09:15:00"
+    },
+    "vitd-2026-12-10": {
+      "measurement_name": "25-hydroxyvitamin D",
+      "concept_code": "62292-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 29,
+      "unit": "ng/mL",
+      "reference_range_low": 20,
+      "reference_range_high": 50,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    }
+  },
+  "procedures": {
+    "2026-02-16-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-16",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Brain",
+      "notes": "Mild cerebellar volume loss. No enhancing lesion."
+    },
+    "2026-03-19-92250": {
+      "procedure_name": "Fundus photography",
+      "concept_code": "92250",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-03-19",
+      "performer": "Yenra Lorrin, MD",
+      "body_site": "Retina",
+      "laterality": "Bilateral",
+      "notes": "Bilateral attenuated retinal vessels with midperipheral pigment clumping."
+    },
+    "2026-03-19-92083": {
+      "procedure_name": "Automated threshold perimetry",
+      "concept_code": "92083",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-03-19",
+      "performer": "Yenra Lorrin, MD",
+      "body_site": "Visual pathways",
+      "laterality": "Bilateral",
+      "notes": "Constricted fields with central sparing in both eyes."
+    },
+    "2026-04-24-36415": {
+      "procedure_name": "Venous blood collection",
+      "concept_code": "36415",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-04-24",
+      "performer": "Sela Wynmere, RN",
+      "body_site": "Peripheral vein",
+      "notes": "Sample obtained after consent for a combined inherited retinal and ataxia panel."
+    },
+    "2026-06-18-97116": {
+      "procedure_name": "Therapist-directed gait training",
+      "concept_code": "97116",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-06-18",
+      "performer": "Talia Veyren, PT",
+      "body_site": "Lower limbs",
+      "notes": "Cane sequencing on a ramp and high-contrast stair practice."
+    },
+    "2026-11-12-92273": {
+      "procedure_name": "Full-field electroretinography",
+      "concept_code": "92273",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-12",
+      "performer": "Yenra Lorrin, MD",
+      "body_site": "Retina",
+      "laterality": "Bilateral",
+      "notes": "Dark-adapted responses markedly reduced in both eyes with less marked cone dysfunction."
+    }
+  },
+  "imaging_studies": {
+    "2026-02-16-MR": {
+      "study_uid": "2.25.229654847763781812115257602841954945432",
+      "modality": "MR",
+      "study_date": "2026-02-16",
+      "description": "Mild vermian and hemispheric cerebellar volume loss without enhancement",
+      "body_part": "brain",
+      "accession_number": "AV60819084",
+      "num_series": 3,
+      "num_instances": 377
+    },
+    "2026-03-19-OP": {
+      "study_uid": "2.25.246194335322303312878131629160284942078",
+      "modality": "OP",
+      "study_date": "2026-03-19",
+      "description": "Peripheral pigment alteration with narrowed retinal vessels in both eyes",
+      "body_part": "retina",
+      "laterality": "Bilateral",
+      "accession_number": "AVB7F1CF5A",
+      "num_series": 3,
+      "num_instances": 10
+    }
+  },
+  "imaging_series": {
+    "2026-02-16-MR1": {
+      "study_key": "2026-02-16-MR",
+      "series_uid": "2.25.301709353090964060774203655977067081798",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Sagittal T1",
+      "num_instances": 170
+    },
+    "2026-02-16-MR2": {
+      "study_key": "2026-02-16-MR",
+      "series_uid": "2.25.329734406605532371726216504075642539714",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 55
+    },
+    "2026-02-16-MR3": {
+      "study_key": "2026-02-16-MR",
+      "series_uid": "2.25.325449930477390726734279974278757916999",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Contrast T1",
+      "num_instances": 152
+    },
+    "2026-03-19-OP1": {
+      "study_key": "2026-03-19-OP",
+      "series_uid": "2.25.32546803915377651557557628701182534062",
+      "series_number": 1,
+      "modality": "OP",
+      "description": "Right posterior pole",
+      "num_instances": 4
+    },
+    "2026-03-19-OP2": {
+      "study_key": "2026-03-19-OP",
+      "series_uid": "2.25.210722116827887123665286815034075581868",
+      "series_number": 2,
+      "modality": "OP",
+      "description": "Left posterior pole",
+      "num_instances": 4
+    },
+    "2026-03-19-OP3": {
+      "study_key": "2026-03-19-OP",
+      "series_uid": "2.25.8991517092881022522034356425459199258",
+      "series_number": 3,
+      "modality": "OP",
+      "description": "Widefield comparison",
+      "num_instances": 2
+    }
+  },
+  "visits": {
+    "2026-01-12": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-01-12 07:30:00",
+      "discharge_date": "2026-01-12 18:30:00",
+      "attending_provider": "Talven Morlac, MD",
+      "department": "Movement disorders"
+    },
+    "2026-02-16": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-16 07:30:00",
+      "discharge_date": "2026-02-16 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Neuroradiology"
+    },
+    "2026-03-19": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-19 07:30:00",
+      "discharge_date": "2026-03-19 18:30:00",
+      "attending_provider": "Yenra Lorrin, MD",
+      "department": "Inherited retinal disease"
+    },
+    "2026-04-24": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-04-24 07:30:00",
+      "discharge_date": "2026-04-24 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Neurogenetics"
+    },
+    "2026-06-09": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-06-09 07:30:00",
+      "discharge_date": "2026-06-09 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Emergency medicine"
+    },
+    "2026-06-18": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-06-18 07:30:00",
+      "discharge_date": "2026-06-18 18:30:00",
+      "attending_provider": "Talia Veyren, PT",
+      "department": "Neurorehabilitation"
+    },
+    "2026-08-18": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-08-18 07:30:00",
+      "discharge_date": "2026-08-18 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Genomic medicine"
+    },
+    "2026-10-14": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-10-14 07:30:00",
+      "discharge_date": "2026-10-14 18:30:00",
+      "attending_provider": "Talven Morlac, MD",
+      "department": "Movement disorders"
+    },
+    "2026-11-12": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-12 07:30:00",
+      "discharge_date": "2026-11-12 18:30:00",
+      "attending_provider": "Yenra Lorrin, MD",
+      "department": "Retinal electrophysiology"
+    },
+    "2026-12-10": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-10 07:30:00",
+      "discharge_date": "2026-12-10 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Multisystem genetics"
+    },
+    "2026-12-29": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-29 07:30:00",
+      "discharge_date": "2026-12-29 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Undiagnosed disease service"
+    }
+  },
+  "clinical_notes": {
+    "2026-01-12-history_and_physical": {
+      "visit_key": "2026-01-12",
+      "note_type": "history_and_physical",
+      "title": "Low-light visual difficulty preceding imbalance",
+      "author": "Talven Morlac, MD",
+      "authored_at": "2026-01-12 14:10:00",
+      "content": "History and examination\nOrla stopped cycling after dusk six years ago because she could no longer distinguish the road edge. Three years later friends noticed that she veered when walking, even in daylight. Her speech has been less precise since last autumn. She reports no seizures, hearing change, toxin exposure or regular alcohol use. The paternal history is limited by her father's early death.\n\nInvestigations and plan\nThere is gaze-evoked nystagmus, mild scanning speech, heel to shin dysmetria and a broad-based turn. Reflexes and position sense are preserved. SARA score 8/40. Low vitamin D at 13 ng/mL warrants replacement for bone health. The ocular and motor findings merit parallel retinal and cerebellar assessment."
+    },
+    "2026-02-16-radiology_report": {
+      "visit_key": "2026-02-16",
+      "note_type": "radiology_report",
+      "title": "Posterior fossa assessment in progressive ataxia",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-16 14:10:00",
+      "content": "Findings\nThe superior vermian fissures are prominent and there is mild widening of the hemispheric cerebellar folia for age. Brainstem bulk and signal are maintained. No focal posterior fossa mass, diffusion restriction or pathologic enhancement. The supratentorial white matter is unremarkable. Ventricles are normal without a pattern of hydrocephalus.\n\nImpression\nThere is mild cerebellar volume loss with no local structural explanation for the progression. The optic pathways visible on this examination are normal in caliber. The acquisition is unsuitable for assessment of the photoreceptor layers. I advised correlation with the planned retinal examination and retention of these sagittal images for subsequent comparison."
+    },
+    "2026-03-19-ophthalmology_report": {
+      "visit_key": "2026-03-19",
+      "note_type": "ophthalmology_report",
+      "title": "Peripheral field constriction with preserved central fixation",
+      "author": "Yenra Lorrin, MD",
+      "authored_at": "2026-03-19 14:10:00",
+      "content": "Findings\nShe can still read enlarged text at her desk but often clips the open edge of a door. There is no relative afferent pupillary defect. Widefield photographs show attenuated arterioles and scattered midperipheral pigment clumps in both eyes with relative preservation of the maculae. Automated field testing demonstrates bilateral peripheral constriction with reproducible central fixation.\n\nImpression\nThe pattern is consistent with a retinal dystrophy. The history of poor dark adaptation predating the gait disorder raises a possible shared cause. I requested full-field electrophysiology to characterize rod and cone involvement, arranged a low-vision assessment and forwarded the dated photographs for her genetics visit."
+    },
+    "2026-04-24-genetics_consult": {
+      "visit_key": "2026-04-24",
+      "note_type": "genetics_consult",
+      "title": "Reconstructing the order of visual and gait symptoms",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2026-04-24 14:10:00",
+      "content": "Phenotype and pedigree\nHer sister brought old messages showing that Orla had changed her evening travel arrangements by late 2020. Daytime imbalance first appears in notes from mid 2023. No close maternal relative recalls either difficulty. Absence of an affected parent is difficult to interpret with very little paternal history. Hearing is subjectively normal and there is no history of seizures.\n\nCounseling and testing\nShe consented to a short-read panel covering selected inherited retinal and cerebellar disorders. We discussed limited coverage of difficult regions and the possibility that the assay would not capture every type of genetic change. Her priority is a better explanation of the course before making family decisions."
+    },
+    "2026-06-09-emergency": {
+      "visit_key": "2026-06-09",
+      "note_type": "emergency",
+      "title": "Fall at an unlit stair landing",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-06-09 14:10:00",
+      "content": "Presentation and examination\nShe missed the final step while returning from work and landed on her right elbow. A witness confirmed no loss of consciousness or head impact. Mild superficial bruising over the olecranon, with no bony tenderness, deformity or loss of active extension. Distal pulses, sensation and grip are intact. Speech and coordination match her documented baseline.\n\nEmergency course and disposition\nShe was able to use the handrail with the opposite arm and walk with her sister. We discussed a short course of acetaminophen for discomfort and the need for repeat evaluation if motion became restricted. The fall appears related to poor lighting combined with imbalance. I arranged a prompt mobility review."
+    },
+    "2026-06-18-therapy_note": {
+      "visit_key": "2026-06-18",
+      "note_type": "therapy_note",
+      "title": "Cane use and stair negotiation",
+      "author": "Talia Veyren, PT",
+      "authored_at": "2026-06-18 14:10:00",
+      "content": "Functional assessment\nThe right elbow is painless through its full range and the bruising has cleared. She demonstrated a broad base, irregular lateral foot placement and greater hesitation near a change in floor color. Alternating attention between a conversation and a stair edge increased the number of corrective steps. There was no presyncope.\n\nTreatment and goals\nWith a cane, consistent handrail use and high contrast markings she completed a flight without physical assistance. We rehearsed combining the cane sweep with a pause at landings. Her sister will help improve corridor lighting. The low-vision team will address route planning separately. She asked for daytime appointments until she is confident with the new equipment."
+    },
+    "2026-08-18-genetic_report": {
+      "visit_key": "2026-08-18",
+      "note_type": "genetic_report",
+      "title": "No explanatory finding on the submitted panel",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2026-08-18 14:10:00",
+      "content": "Result and interpretation\nThe laboratory did not identify a diagnostic variant in the covered coding regions. The report provides a gene list and summary of small variant analysis. It gives insufficient detail about repeat sizing and several technically difficult regions. I explained that this result leaves the combined retinal and cerebellar presentation unresolved. We have no candidate allele suitable for predictive testing in her sister.\n\nCounseling\nVitamin D has risen to 31 ng/mL and the gait difficulty persists. The replacement course ends today with maintenance cholecalciferol 800 IU daily from tomorrow. We requested the full laboratory methods and will review the phenotype after electrophysiology before selecting an additional assay."
+    },
+    "2026-10-14-progress_note": {
+      "visit_key": "2026-10-14",
+      "note_type": "progress_note",
+      "title": "Greater difficulty with turns and rapid speech",
+      "author": "Talven Morlac, MD",
+      "authored_at": "2026-10-14 14:10:00",
+      "content": "Interval history and examination\nShe has avoided further falls by traveling in daylight and using the cane. She needs the rail to turn on stairs and now pauses between longer phrases when dictating. Examination again shows horizontal gaze-evoked nystagmus, irregular rapid alternating movements and truncal sway with feet together. SARA is 11/40 compared with 8/40 in January. There is no new sensory level, focal weakness or reported swallowing difficulty.\n\nAssessment and plan\nWe discussed the distinction between preventing falls and reversing the underlying progression. Therapy has helped her travel more safely. A speech assessment and a combined review after the retinal recording are planned. We still do not have a molecular diagnosis."
+    },
+    "2026-11-12-procedure_note": {
+      "visit_key": "2026-11-12",
+      "note_type": "procedure_note",
+      "title": "Generalized photoreceptor dysfunction on full-field testing",
+      "author": "Yenra Lorrin, MD",
+      "authored_at": "2026-11-12 14:10:00",
+      "content": "Indication and technique\nRecordings were reproducible in both eyes after dark adaptation. Responses to the dim flash were severely attenuated, with markedly reduced combined responses. Light-adapted single-flash and flicker responses were reduced to a lesser degree. The pattern is bilateral without a meaningful interocular difference. Fixation was adequate for interpretation.\n\nFindings and disposition\nThese recordings support generalized retinal dysfunction with greater rod than cone involvement. That distribution agrees with the early difficulty seeing at night and the relative preservation of central reading. Electrophysiology cannot specify the gene or mechanism. The trace interpretation and fundus descriptions were sent to neurogenetics for integration with the cerebellar findings."
+    },
+    "2026-12-10-progress_note": {
+      "visit_key": "2026-12-10",
+      "note_type": "progress_note",
+      "title": "Preparing a second review of an unsolved syndrome",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2026-12-10 14:10:00",
+      "content": "Interval history and examination\nWe aligned the symptom calendar, photographs, electrophysiology and sagittal brain images with the genomic report. Night blindness preceded a progressive cerebellar syndrome by several years. Low vitamin D improved on replacement without corresponding improvement in coordination. She has no known seizures or hearing impairment. No unifying variant was returned.\n\nAssessment and plan\nOrla would consider additional testing if the group can explain which mechanisms were missed. The summary report contains no validated repeat expansion result. I asked for the methods appendix to determine coverage before seeking new consent. Her family history remains incomplete and she would like to keep any contact with paternal relatives voluntary."
+    },
+    "2026-12-29-mdt_note": {
+      "visit_key": "2026-12-29",
+      "note_type": "mdt_note",
+      "title": "Open review of panel limitations and repeat testing",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2026-12-29 13:25:00",
+      "content": "Preparation for the afternoon board\nThe retinal reader emphasized the rod-predominant physiology. Neurology confirmed progression in a well-lit examination room despite improved mobility at home. The combination warrants continued assessment of both inherited and acquired causes. The coding panel cannot be assumed to exclude repeat expansions. The group has asked the laboratory to confirm the exact scope in writing.\n\nRecommendations and ownership\nNo diagnosis has been established and no family test has been authorized. This afternoon’s discussion will address the value of a dedicated expansion assay after the coverage review and fresh consent. She will retain the same mobility and retinal contacts while the case remains open for reanalysis."
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "wt-2026-01-12": {
+        "sha256": "834902f3d69a2aecd1d31042b9585277112bcc7c7643f9c2fbf058c6743c6f55",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-02-16": {
+        "sha256": "5d8ab6a55e6a9e7ce84ae94119439ebb2d9812c723eefdb7fd2aece5023d976a",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-03-19": {
+        "sha256": "73a0b399f83a755e63964116b04bc89ff2cc099469322e5e37f458611637b4d4",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-06-09": {
+        "sha256": "4d0d5af555462749e810ac6d90bd52b244d0efcf6ffbfa2d70f4804d8547d1be",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-08-18": {
+        "sha256": "3b018ccc28f4cc506b9fb2ac75df1976cf3d6f6f562b4684376c797d35761636",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-10-14": {
+        "sha256": "e32883e5220d0d6a0b37b4e4b5139d237a806704c79f46fc746fa4bda2e9b22f",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-12-10": {
+        "sha256": "24cdefec0ad341810da42f35c795849bf7a468de156cc95b7a2aad67a691fad7",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "2026-02-16-MR": {
+        "sha256": "7ee5072b37930a8262d0232f8c7ae190320489e0e0c316b4eba8e9138d464bcc",
+        "fill": [
+          "body_part"
+        ]
+      },
+      "2026-03-19-OP": {
+        "sha256": "22bd9979567a15f49baf1f8eef1a0bfc3eac76761905b7ced6fb55d81dc19130",
+        "fill": [
+          "body_part"
+        ]
+      }
+    },
+    "clinical_notes": {
+      "2026-01-12-history_and_physical": {
+        "sha256": "ce929eec90e6ecb8a42d86496dce699a7cc27399ac8ecfb54301bb8ec844d58b",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-02-16-radiology_report": {
+        "sha256": "6289f8ef8de6896122352f5ef76f89fcc2a84b62c05bd22cbcbe3f3f80d9b552",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-03-19-ophthalmology_report": {
+        "sha256": "246c55362f33c33345cbe10e0610a5fd8b9f757e5b1f113ca81186c6a46ef6b6",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-04-24-genetics_consult": {
+        "sha256": "a15b3ac439cc53b815d344ce693f9515c36ba46340c6273c13cb50d679d54d2a",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-06-09-emergency": {
+        "sha256": "23b1abb1fdd88a724004cdcb7839b302c93c6a2ebceab033140c40ba7eec2c78",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-06-18-therapy_note": {
+        "sha256": "75fcdc3a1d5df7593a2bb3cb3b072a869c8dc238c5c735bcf674b7aa41d1b514",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-08-18-genetic_report": {
+        "sha256": "cff50afa4c464119d408cf3c2112e1a9cade9d0abb7b39ab30a792eec4b0af3f",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-10-14-progress_note": {
+        "sha256": "1d1d325f8bdc06fef4561279ca3314143f25cf73c760ebfa7c4d59b52a2ce06a",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-12-procedure_note": {
+        "sha256": "d04fcc86df83084003bb9146e4df13bcd09c1aba88e2ec4409bfd6c1260776f4",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-10-progress_note": {
+        "sha256": "450a5258d46a892fc744fcf15ecd9d0787930c97357d382b3e7bec5909929859",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-29-mdt_note": {
+        "sha256": "6af5451fcef536a9138bc516bedb078e6e2cca21d26a10349f79c7e94fddebfd",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "b116d8bdbd563546ee53362f48cb18c4b9c0d6874e6adf9589c81983064a4495": [
+            "authored_at",
+            "content"
+          ]
+        }
+      }
+    },
+    "medications": {
+      "161-2026-06-09": {
+        "sha256": "d180e0c23c8e9cc56c5afb427454c87c5beae0c24436e3c34f8e287824f97313",
+        "fill": [
+          "prescriber"
+        ]
+      },
+      "2418-2026-01-13": {
+        "sha256": "8598f67823b66dbb19925b8fec057846c575502d0eccfa3dcbf6aee378d6de15",
+        "fill": [
+          "prescriber"
+        ]
+      }
+    }
+  }
+}

@@ -36,6 +36,7 @@ export interface VariantClassification {
   override_reason: string | null;
   confirmed_by: number | null;
   confirmed_at: string | null;
+  created_at?: string;
   criteria?: ClassificationCriterion[];
 }
 
@@ -47,8 +48,19 @@ export interface CreateClassificationInput {
 
 export const CLASSIFICATION_LABEL: Record<AcmgClassification, string> = {
   pathogenic: "Pathogenic",
-  likely_pathogenic: "Likely Pathogenic",
+  likely_pathogenic: "Likely pathogenic",
   vus: "VUS",
-  likely_benign: "Likely Benign",
+  likely_benign: "Likely benign",
   benign: "Benign",
 };
+
+/** Mark class for a call; the colour itself lives in genomics.css. */
+export const CLASSIFICATION_TONE: Record<AcmgClassification, string> = {
+  pathogenic: "call-pathogenic",
+  likely_pathogenic: "call-likely_pathogenic",
+  vus: "call-uncertain",
+  likely_benign: "call-likely_benign",
+  benign: "call-benign",
+};
+
+export const STRENGTHS: AcmgStrength[] = ["very_strong", "strong", "moderate", "supporting"];

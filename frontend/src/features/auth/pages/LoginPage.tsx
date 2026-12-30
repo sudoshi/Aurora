@@ -78,17 +78,14 @@ export default function LoginPage() {
 
   return (
     <AuthLayout>
-      <div className="flex justify-center mb-6">
-        <img src="/image/aurora.svg" alt="Aurora" className="w-32 h-32" />
-      </div>
-      <h2>Sign In</h2>
-      <p className="auth-form-subtitle">Welcome back to Aurora</p>
+      <h1 className="page-title">Sign in</h1>
+      <p className="page-subtitle auth-intro">Use your Aurora account.</p>
 
       <form onSubmit={handleSubmit}>
-        {error && <div className="auth-form-error">{error}</div>}
+        {error && <p role="alert" className="notice notice-critical">{error}</p>}
 
-        <div className="auth-field">
-          <label htmlFor="email" className="auth-label">Email</label>
+        <div className="form-group">
+          <label htmlFor="email" className="form-label">Email</label>
           <input
             id="email"
             type="email"
@@ -96,13 +93,13 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
-            className="auth-input"
+            className="form-input"
             placeholder="you@example.com"
           />
         </div>
 
-        <div className="auth-field">
-          <label htmlFor="password" className="auth-label">Password</label>
+        <div className="form-group">
+          <label htmlFor="password" className="form-label">Password</label>
           <input
             id="password"
             type="password"
@@ -110,12 +107,12 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
-            className="auth-input"
+            className="form-input"
           />
         </div>
 
-        <button type="submit" disabled={loading} className="auth-submit">
-          {loading ? "Signing in..." : "Sign In"}
+        <button type="submit" disabled={loading} className="btn btn-primary btn-lg auth-wide">
+          {loading ? "Signing in" : "Sign in"}
         </button>
       </form>
 
@@ -123,7 +120,7 @@ export default function LoginPage() {
         <span>or</span>
       </div>
       <a
-        className={`auth-sso-button${authentikUnavailable ? " auth-sso-button--disabled" : ""}`}
+        className="btn btn-secondary btn-lg auth-wide"
         href={authentikRedirectPath}
         role="button"
         aria-disabled={authentikUnavailable}

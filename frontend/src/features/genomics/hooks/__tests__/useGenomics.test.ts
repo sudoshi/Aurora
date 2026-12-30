@@ -118,7 +118,7 @@ describe("useRadiogenomicsPanel", () => {
             patient: { person_id: 100 },
             variants: { all: 5 },
             drug_exposures: [],
-            correlations: [],
+            correlations: [{ gene_symbol: "TTR", drug_name: "Tafamidis", patient_received_drug: true, drug_start: "2022-06-20" }],
             recommendations: [],
           },
         }),
@@ -132,7 +132,8 @@ describe("useRadiogenomicsPanel", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     expect(result.current.data).toBeDefined();
-    expect(result.current.data).toHaveProperty("patient");
+    expect(result.current.data!.correlations[0]).toMatchObject({ patient_exposed: true, exposure_start: "2022-06-20", exposure_end: null });
+    expect(result.current.data!.imaging.studies).toEqual([]);
   });
 });
 

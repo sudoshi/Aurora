@@ -1,0 +1,2252 @@
+{
+  "assembly": "GRCh38",
+  "mane": "1.5",
+  "clinvar": "2026-12-28",
+  "transcripts": {
+    "ACVR1B": {
+      "accession": "NC_000012.12",
+      "chromosome": "12",
+      "transcript": "NM_004302.5",
+      "start": 51951699,
+      "end": 51997078,
+      "strand": "+"
+    },
+    "AIRE": {
+      "accession": "NC_000021.9",
+      "chromosome": "21",
+      "transcript": "NM_000383.4",
+      "start": 44285876,
+      "end": 44298648,
+      "strand": "+"
+    },
+    "APC": {
+      "accession": "NC_000005.10",
+      "chromosome": "5",
+      "transcript": "NM_000038.6",
+      "start": 112737885,
+      "end": 112846239,
+      "strand": "+"
+    },
+    "ARID1A": {
+      "accession": "NC_000001.11",
+      "chromosome": "1",
+      "transcript": "NM_006015.6",
+      "start": 26696015,
+      "end": 26782104,
+      "strand": "+"
+    },
+    "ATM": {
+      "accession": "NC_000011.10",
+      "chromosome": "11",
+      "transcript": "NM_000051.4",
+      "start": 108223067,
+      "end": 108369102,
+      "strand": "+"
+    },
+    "B2M": {
+      "accession": "NC_000015.10",
+      "chromosome": "15",
+      "transcript": "NM_004048.4",
+      "start": 44711517,
+      "end": 44718145,
+      "strand": "+"
+    },
+    "BAP1": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_004656.4",
+      "start": 52401008,
+      "end": 52410008,
+      "strand": "-"
+    },
+    "BRAF": {
+      "accession": "NC_000007.14",
+      "chromosome": "7",
+      "transcript": "NM_004333.6",
+      "start": 140730665,
+      "end": 140924929,
+      "strand": "-"
+    },
+    "BRCA1": {
+      "accession": "NC_000017.11",
+      "chromosome": "17",
+      "transcript": "NM_007294.4",
+      "start": 43044295,
+      "end": 43125364,
+      "strand": "-"
+    },
+    "BRCA2": {
+      "accession": "NC_000013.11",
+      "chromosome": "13",
+      "transcript": "NM_000059.4",
+      "start": 32315508,
+      "end": 32400268,
+      "strand": "+"
+    },
+    "CCND1": {
+      "accession": "NC_000011.10",
+      "chromosome": "11",
+      "transcript": "NM_053056.3",
+      "start": 69641156,
+      "end": 69654474,
+      "strand": "+"
+    },
+    "CDH1": {
+      "accession": "NC_000016.10",
+      "chromosome": "16",
+      "transcript": "NM_004360.5",
+      "start": 68737292,
+      "end": 68835537,
+      "strand": "+"
+    },
+    "CDKN2A": {
+      "accession": "NC_000009.12",
+      "chromosome": "9",
+      "transcript": "NM_000077.5",
+      "start": 21967752,
+      "end": 21974857,
+      "strand": "-"
+    },
+    "CFH": {
+      "accession": "NC_000001.11",
+      "chromosome": "1",
+      "transcript": "NM_000186.4",
+      "start": 196652043,
+      "end": 196747504,
+      "strand": "+"
+    },
+    "CTNNB1": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_001904.4",
+      "start": 41199505,
+      "end": 41240443,
+      "strand": "+"
+    },
+    "CYP2C9": {
+      "accession": "NC_000010.11",
+      "chromosome": "10",
+      "transcript": "NM_000771.4",
+      "start": 94938658,
+      "end": 94990091,
+      "strand": "+"
+    },
+    "EGFR": {
+      "accession": "NC_000007.14",
+      "chromosome": "7",
+      "transcript": "NM_005228.5",
+      "start": 55019017,
+      "end": 55211628,
+      "strand": "+"
+    },
+    "ENG": {
+      "accession": "NC_000009.12",
+      "chromosome": "9",
+      "transcript": "NM_001114753.3",
+      "start": 127815016,
+      "end": 127854658,
+      "strand": "-"
+    },
+    "ERBB2": {
+      "accession": "NC_000017.11",
+      "chromosome": "17",
+      "transcript": "NM_004448.4",
+      "start": 39700064,
+      "end": 39728658,
+      "strand": "+"
+    },
+    "ESR1": {
+      "accession": "NC_000006.12",
+      "chromosome": "6",
+      "transcript": "NM_000125.4",
+      "start": 151807682,
+      "end": 152103274,
+      "strand": "+"
+    },
+    "FGFR1": {
+      "accession": "NC_000008.11",
+      "chromosome": "8",
+      "transcript": "NM_023110.3",
+      "start": 38411143,
+      "end": 38468635,
+      "strand": "-"
+    },
+    "GATA3": {
+      "accession": "NC_000010.11",
+      "chromosome": "10",
+      "transcript": "NM_001002295.2",
+      "start": 8054688,
+      "end": 8075198,
+      "strand": "+"
+    },
+    "GLA": {
+      "accession": "NC_000023.11",
+      "chromosome": "X",
+      "transcript": "NM_000169.3",
+      "start": 101397803,
+      "end": 101407925,
+      "strand": "-"
+    },
+    "GNAS": {
+      "accession": "NC_000020.11",
+      "chromosome": "20",
+      "transcript": "NM_000516.7",
+      "start": 58891421,
+      "end": 58911192,
+      "strand": "+"
+    },
+    "HLA-DRB1": {
+      "accession": "NC_000006.12",
+      "chromosome": "6",
+      "transcript": "NM_002124.4",
+      "start": 32578775,
+      "end": 32589848,
+      "strand": "-"
+    },
+    "JAK1": {
+      "accession": "NC_000001.11",
+      "chromosome": "1",
+      "transcript": "NM_002227.4",
+      "start": 64833229,
+      "end": 64966549,
+      "strand": "-"
+    },
+    "KDM5C": {
+      "accession": "NC_000023.11",
+      "chromosome": "X",
+      "transcript": "NM_004187.5",
+      "start": 53192158,
+      "end": 53225207,
+      "strand": "-"
+    },
+    "KEAP1": {
+      "accession": "NC_000019.10",
+      "chromosome": "19",
+      "transcript": "NM_203500.2",
+      "start": 10486125,
+      "end": 10503356,
+      "strand": "-"
+    },
+    "KMT2C": {
+      "accession": "NC_000007.14",
+      "chromosome": "7",
+      "transcript": "NM_170606.3",
+      "start": 152134925,
+      "end": 152436003,
+      "strand": "-"
+    },
+    "KMT2D": {
+      "accession": "NC_000012.12",
+      "chromosome": "12",
+      "transcript": "NM_003482.4",
+      "start": 49018978,
+      "end": 49060794,
+      "strand": "-"
+    },
+    "KRAS": {
+      "accession": "NC_000012.12",
+      "chromosome": "12",
+      "transcript": "NM_004985.5",
+      "start": 25205246,
+      "end": 25250929,
+      "strand": "-"
+    },
+    "MAP2K1": {
+      "accession": "NC_000015.10",
+      "chromosome": "15",
+      "transcript": "NM_002755.4",
+      "start": 66386912,
+      "end": 66491544,
+      "strand": "+"
+    },
+    "MAP3K1": {
+      "accession": "NC_000005.10",
+      "chromosome": "5",
+      "transcript": "NM_005921.2",
+      "start": 56815549,
+      "end": 56896152,
+      "strand": "+"
+    },
+    "MEFV": {
+      "accession": "NC_000016.10",
+      "chromosome": "16",
+      "transcript": "NM_000243.3",
+      "start": 3242027,
+      "end": 3256633,
+      "strand": "-"
+    },
+    "MET": {
+      "accession": "NC_000007.14",
+      "chromosome": "7",
+      "transcript": "NM_000245.4",
+      "start": 116672196,
+      "end": 116798377,
+      "strand": "+"
+    },
+    "MLH1": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_000249.4",
+      "start": 36993518,
+      "end": 37050846,
+      "strand": "+"
+    },
+    "MSH6": {
+      "accession": "NC_000002.12",
+      "chromosome": "2",
+      "transcript": "NM_000179.3",
+      "start": 47783145,
+      "end": 47806953,
+      "strand": "+"
+    },
+    "MTOR": {
+      "accession": "NC_000001.11",
+      "chromosome": "1",
+      "transcript": "NM_004958.4",
+      "start": 11106535,
+      "end": 11262551,
+      "strand": "-"
+    },
+    "MYC": {
+      "accession": "NC_000008.11",
+      "chromosome": "8",
+      "transcript": "NM_002467.6",
+      "start": 127736231,
+      "end": 127742951,
+      "strand": "+"
+    },
+    "NF1": {
+      "accession": "NC_000017.11",
+      "chromosome": "17",
+      "transcript": "NM_001042492.3",
+      "start": 31094977,
+      "end": 31377675,
+      "strand": "+"
+    },
+    "NF2": {
+      "accession": "NC_000022.11",
+      "chromosome": "22",
+      "transcript": "NM_000268.4",
+      "start": 29603633,
+      "end": 29698598,
+      "strand": "+"
+    },
+    "NOTCH1": {
+      "accession": "NC_000009.12",
+      "chromosome": "9",
+      "transcript": "NM_017617.5",
+      "start": 136494433,
+      "end": 136546048,
+      "strand": "-"
+    },
+    "NOTCH2": {
+      "accession": "NC_000001.11",
+      "chromosome": "1",
+      "transcript": "NM_024408.4",
+      "start": 119911553,
+      "end": 120069662,
+      "strand": "-"
+    },
+    "PALB2": {
+      "accession": "NC_000016.10",
+      "chromosome": "16",
+      "transcript": "NM_024675.4",
+      "start": 23603165,
+      "end": 23641310,
+      "strand": "-"
+    },
+    "PBRM1": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_001405607.1",
+      "start": 52545367,
+      "end": 52685913,
+      "strand": "-"
+    },
+    "PIK3CA": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_006218.4",
+      "start": 179148357,
+      "end": 179240093,
+      "strand": "+"
+    },
+    "PTEN": {
+      "accession": "NC_000010.11",
+      "chromosome": "10",
+      "transcript": "NM_000314.8",
+      "start": 87863625,
+      "end": 87971930,
+      "strand": "+"
+    },
+    "RB1": {
+      "accession": "NC_000013.11",
+      "chromosome": "13",
+      "transcript": "NM_000321.3",
+      "start": 48303751,
+      "end": 48481890,
+      "strand": "+"
+    },
+    "RNF43": {
+      "accession": "NC_000017.11",
+      "chromosome": "17",
+      "transcript": "NM_017763.6",
+      "start": 58353676,
+      "end": 58417534,
+      "strand": "-"
+    },
+    "SETD2": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_014159.7",
+      "start": 47016436,
+      "end": 47164113,
+      "strand": "-"
+    },
+    "SMAD4": {
+      "accession": "NC_000018.10",
+      "chromosome": "18",
+      "transcript": "NM_005359.6",
+      "start": 51030213,
+      "end": 51085042,
+      "strand": "+"
+    },
+    "SMARCA4": {
+      "accession": "NC_000019.10",
+      "chromosome": "19",
+      "transcript": "NM_003072.5",
+      "start": 10961030,
+      "end": 11062273,
+      "strand": "+"
+    },
+    "SMARCB1": {
+      "accession": "NC_000022.11",
+      "chromosome": "22",
+      "transcript": "NM_003073.5",
+      "start": 23786966,
+      "end": 23838009,
+      "strand": "+"
+    },
+    "SOX2": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_003106.4",
+      "start": 181711925,
+      "end": 181714436,
+      "strand": "+"
+    },
+    "STK11": {
+      "accession": "NC_000019.10",
+      "chromosome": "19",
+      "transcript": "NM_000455.5",
+      "start": 1205778,
+      "end": 1228431,
+      "strand": "+"
+    },
+    "TERT": {
+      "accession": "NC_000005.10",
+      "chromosome": "5",
+      "transcript": "NM_198253.3",
+      "start": 1253167,
+      "end": 1295068,
+      "strand": "-"
+    },
+    "TGFBR2": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_003242.6",
+      "start": 30606601,
+      "end": 30694142,
+      "strand": "+"
+    },
+    "TP53": {
+      "accession": "NC_000017.11",
+      "chromosome": "17",
+      "transcript": "NM_000546.6",
+      "start": 7668421,
+      "end": 7687490,
+      "strand": "-"
+    },
+    "TSC2": {
+      "accession": "NC_000016.10",
+      "chromosome": "16",
+      "transcript": "NM_000548.5",
+      "start": 2047985,
+      "end": 2089491,
+      "strand": "+"
+    },
+    "TTR": {
+      "accession": "NC_000018.10",
+      "chromosome": "18",
+      "transcript": "NM_000371.4",
+      "start": 31591877,
+      "end": 31598821,
+      "strand": "+"
+    },
+    "UBA1": {
+      "accession": "NC_000023.11",
+      "chromosome": "X",
+      "transcript": "NM_003334.4",
+      "start": 47193829,
+      "end": 47215128,
+      "strand": "+"
+    },
+    "VHL": {
+      "accession": "NC_000003.12",
+      "chromosome": "3",
+      "transcript": "NM_000551.4",
+      "start": 10141778,
+      "end": 10153667,
+      "strand": "+"
+    },
+    "VKORC1": {
+      "accession": "NC_000016.10",
+      "chromosome": "16",
+      "transcript": "NM_024006.6",
+      "start": 31090854,
+      "end": 31094797,
+      "strand": "-"
+    }
+  },
+  "alleles": {
+    "NM_000038.6:c.3920T>A (p.Ile1307Lys)": {
+      "gene": "APC",
+      "chromosome": "5",
+      "position": 112839514,
+      "ref": "T",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 822,
+      "germline": "Conflicting classifications of pathogenicity; association; risk factor",
+      "review": "criteria provided, conflicting classifications"
+    },
+    "NM_000038.6:c.4348C>T (p.Arg1450Ter)": {
+      "gene": "APC",
+      "chromosome": "5",
+      "position": 112839942,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 194585,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000051.4:c.1009C>T (p.Arg337Cys)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108247071,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 127327,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications"
+    },
+    "NM_000051.4:c.5677T>A (p.Ser1893Thr)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108307899,
+      "ref": "T",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 181970,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000051.4:c.5932G>A (p.Glu1978Lys)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108312424,
+      "ref": "G",
+      "alt": "A",
+      "source": "Ensembl VEP"
+    },
+    "NM_000051.4:c.5932G>T (p.Glu1978Ter)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108312424,
+      "ref": "G",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 127414,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000051.4:c.7271T>G (p.Val2424Gly)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108329202,
+      "ref": "T",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 3023,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000051.4:c.8267del (p.Lys2756fs)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108335958,
+      "ref": "TA",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 1762681,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_000051.4:c.8494C>T (p.Arg2832Cys)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108345818,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 127459,
+      "germline": "Likely pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000051.4:c.9022C>T (p.Arg3008Cys)": {
+      "gene": "ATM",
+      "chromosome": "11",
+      "position": 108365359,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 142187,
+      "germline": "Likely pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000059.4:c.5946del (p.Ser1982ArgfsTer22)": {
+      "gene": "BRCA2",
+      "chromosome": "13",
+      "position": 32340300,
+      "ref": "GT",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 9325,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000059.4:c.9976A>T (p.Lys3326Ter)": {
+      "gene": "BRCA2",
+      "chromosome": "13",
+      "position": 32398489,
+      "ref": "A",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 38266,
+      "germline": "Benign",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000125.4:c.1610A>C (p.Tyr537Ser)": {
+      "gene": "ESR1",
+      "chromosome": "6",
+      "position": 152098788,
+      "ref": "A",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 3257895,
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_000169.3:c.644A>G (p.Asn215Ser)": {
+      "gene": "GLA",
+      "chromosome": "X",
+      "position": 101398942,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 10730,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000179.3:c.3261del (p.Phe1088fs)": {
+      "gene": "MSH6",
+      "chromosome": "2",
+      "position": 47803500,
+      "ref": "AC",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 89363,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000186.4:c.2850G>T (p.Gln950His)": {
+      "gene": "CFH",
+      "chromosome": "1",
+      "position": 196740686,
+      "ref": "G",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 294510,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications"
+    },
+    "NM_000243.3:c.2080A>G (p.Met694Val)": {
+      "gene": "MEFV",
+      "chromosome": "16",
+      "position": 3243407,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 2538,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000245.4:c.3008A>T (p.Tyr1003Phe)": {
+      "gene": "MET",
+      "chromosome": "7",
+      "position": 116771969,
+      "ref": "A",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_000268.4:c.169C>T (p.Arg57Ter)": {
+      "gene": "NF2",
+      "chromosome": "22",
+      "position": 29636805,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 3285,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000268.4:c.426_432del (p.Ser143fs)": {
+      "gene": "NF2",
+      "chromosome": "22",
+      "position": 29642262,
+      "ref": "GCTTCTTA",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 3897728,
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000268.4:c.970C>T (p.Gln324Ter)": {
+      "gene": "NF2",
+      "chromosome": "22",
+      "position": 29668417,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 2587693,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_000314.8:c.388C>G (p.Arg130Gly)": {
+      "gene": "PTEN",
+      "chromosome": "10",
+      "position": 87933147,
+      "ref": "C",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 375958,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000314.8:c.388C>T (p.Arg130Ter)": {
+      "gene": "PTEN",
+      "chromosome": "10",
+      "position": 87933147,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 7819,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000314.8:c.697C>T (p.Arg233Ter)": {
+      "gene": "PTEN",
+      "chromosome": "10",
+      "position": 87957915,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 7813,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000314.8:c.799A>G (p.Lys267Glu)": {
+      "gene": "PTEN",
+      "chromosome": "10",
+      "position": 87958017,
+      "ref": "A",
+      "alt": "G",
+      "source": "Ensembl VEP"
+    },
+    "NM_000314.8:c.800del (p.Lys267fs)": {
+      "gene": "PTEN",
+      "chromosome": "10",
+      "position": 87958012,
+      "ref": "TA",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 92828,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_000321.3:c.1234A>G (p.Lys412Glu)": {
+      "gene": "RB1",
+      "chromosome": "13",
+      "position": 48376936,
+      "ref": "A",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 2112067,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000321.3:c.1615G>T (p.Glu539Ter)": {
+      "gene": "RB1",
+      "chromosome": "13",
+      "position": 48381363,
+      "ref": "G",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_000321.3:c.1666C>T (p.Arg556Ter)": {
+      "gene": "RB1",
+      "chromosome": "13",
+      "position": 48381414,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 13090,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000321.3:c.2104C>T (p.Gln702Ter)": {
+      "gene": "RB1",
+      "chromosome": "13",
+      "position": 48459831,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 428683,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_000321.3:c.409G>T (p.Glu137Ter)": {
+      "gene": "RB1",
+      "chromosome": "13",
+      "position": 48345108,
+      "ref": "G",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 126810,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000321.3:c.970del (p.Ile324fs)": {
+      "gene": "RB1",
+      "chromosome": "13",
+      "position": 48367521,
+      "ref": "GA",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 5038412,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_000371.4:c.424G>A (p.Val142Ile)": {
+      "gene": "TTR",
+      "chromosome": "18",
+      "position": 31598655,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 13426,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000383.4:c.769C>T (p.Arg257Ter)": {
+      "gene": "AIRE",
+      "chromosome": "21",
+      "position": 44289773,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 3307,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000383.4:c.967_979del (p.Leu323fs)": {
+      "gene": "AIRE",
+      "chromosome": "21",
+      "position": 44291179,
+      "ref": "TGCCTGTCCCCTCC",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 3309,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000455.5:c.1062C>G (p.Phe354Leu)": {
+      "gene": "STK11",
+      "chromosome": "19",
+      "position": 1223126,
+      "ref": "C",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 7461,
+      "germline": "Benign/Likely benign",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000455.5:c.109C>T (p.Gln37Ter)": {
+      "gene": "STK11",
+      "chromosome": "19",
+      "position": 1207022,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 376334,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000455.5:c.488G>A (p.Gly163Asp)": {
+      "gene": "STK11",
+      "chromosome": "19",
+      "position": 1220396,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 7448,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_000455.5:c.580G>A (p.Asp194Asn)": {
+      "gene": "STK11",
+      "chromosome": "19",
+      "position": 1220488,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 188348,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000516.7:c.601C>T (p.Arg201Cys)": {
+      "gene": "GNAS",
+      "chromosome": "20",
+      "position": 58909365,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 15933,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000516.7:c.602G>A (p.Arg201His)": {
+      "gene": "GNAS",
+      "chromosome": "20",
+      "position": 58909366,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 15934,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.469G>T (p.Val157Phe)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7675143,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 12353,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.524G>A (p.Arg175His)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7675088,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 12374,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.527G>T (p.Cys176Phe)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7675085,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 376569,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.578A>G (p.His193Arg)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7674953,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 184979,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.586C>T (p.Arg196Ter)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7674945,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 43589,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.659A>G (p.Tyr220Cys)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7674872,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 127819,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.733G>A (p.Gly245Ser)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7674230,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 12365,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.742C>T (p.Arg248Trp)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7674221,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 12347,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.743G>A (p.Arg248Gln)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7674220,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 12356,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.814G>A (p.Val272Met)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7673806,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 185814,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.817C>T (p.Arg273Cys)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7673803,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 43594,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.818G>A (p.Arg273His)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7673802,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 12366,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.832C>T (p.Pro278Ser)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7673788,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 376642,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000546.6:c.844C>T (p.Arg282Trp)": {
+      "gene": "TP53",
+      "chromosome": "17",
+      "position": 7673776,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 12364,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_000548.5:c.5024C>T (p.Pro1675Leu)": {
+      "gene": "TSC2",
+      "chromosome": "16",
+      "position": 2087897,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 12393,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000551.4:c.194C>T (p.Ser65Leu)": {
+      "gene": "VHL",
+      "chromosome": "3",
+      "position": 10142041,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 182975,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000551.4:c.257C>T (p.Pro86Leu)": {
+      "gene": "VHL",
+      "chromosome": "3",
+      "position": 10142104,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 182977,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000551.4:c.266T>C (p.Leu89Pro)": {
+      "gene": "VHL",
+      "chromosome": "3",
+      "position": 10142113,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 182979,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000551.4:c.292T>C (p.Tyr98His)": {
+      "gene": "VHL",
+      "chromosome": "3",
+      "position": 10142139,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 2223,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000551.4:c.499C>T (p.Arg167Trp)": {
+      "gene": "VHL",
+      "chromosome": "3",
+      "position": 10149822,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 2218,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_000551.4:c.500G>A (p.Arg167Gln)": {
+      "gene": "VHL",
+      "chromosome": "3",
+      "position": 10149823,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 2216,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_000771.4:c.1075A>C (p.Ile359Leu)": {
+      "gene": "CYP2C9",
+      "chromosome": "10",
+      "position": 94981296,
+      "ref": "A",
+      "alt": "C",
+      "source": "Ensembl rs1057910",
+      "germline": "drug response"
+    },
+    "NM_001002295.2:c.1006dup (p.Asp336fs)": {
+      "gene": "GATA3",
+      "chromosome": "10",
+      "position": 8069550,
+      "ref": "T",
+      "alt": "TG",
+      "source": "ClinVar",
+      "variation_id": 3257930,
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_001002295.2:c.1223_1224insT (p.Pro409fs)": {
+      "gene": "GATA3",
+      "chromosome": "10",
+      "position": 8073911,
+      "ref": "C",
+      "alt": "CT",
+      "source": "ClinVar",
+      "variation_id": 4539662,
+      "oncogenicity": "Uncertain significance"
+    },
+    "NM_001042492.3:c.2446C>T (p.Arg816Ter)": {
+      "gene": "NF1",
+      "chromosome": "17",
+      "position": 31229061,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 280055,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_001042492.3:c.2531T>G (p.Leu844Arg)": {
+      "gene": "NF1",
+      "chromosome": "17",
+      "position": 31229146,
+      "ref": "T",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 373,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_001042492.3:c.3826C>T (p.Arg1276Ter)": {
+      "gene": "NF1",
+      "chromosome": "17",
+      "position": 31235728,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 237556,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_001042492.3:c.4331A>G (p.Lys1444Arg)": {
+      "gene": "NF1",
+      "chromosome": "17",
+      "position": 31258501,
+      "ref": "A",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 68344,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_001042492.3:c.4331del (p.Lys1444fs)": {
+      "gene": "NF1",
+      "chromosome": "17",
+      "position": 31258498,
+      "ref": "CA",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 5042050,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_001042492.3:c.4600C>T (p.Arg1534Ter)": {
+      "gene": "NF1",
+      "chromosome": "17",
+      "position": 31261733,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 220152,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_001114753.3:c.1088G>A (p.Cys363Tyr)": {
+      "gene": "ENG",
+      "chromosome": "9",
+      "position": 127824350,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 1788269,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_001405607.1:c.2677G>T (p.Glu893Ter)": {
+      "gene": "PBRM1",
+      "chromosome": "3",
+      "position": 52603668,
+      "ref": "G",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_001405607.1:c.2861G>T (p.Gly954Val)": {
+      "gene": "PBRM1",
+      "chromosome": "3",
+      "position": 52589219,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 135007,
+      "germline": "not provided",
+      "review": "no classification provided"
+    },
+    "NM_001405607.1:c.3168G>T (p.Lys1056Asn)": {
+      "gene": "PBRM1",
+      "chromosome": "3",
+      "position": 52587353,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 4298835
+    },
+    "NM_001405607.1:c.3199C>T (p.Arg1067Ter)": {
+      "gene": "PBRM1",
+      "chromosome": "3",
+      "position": 52586658,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 4539804,
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_001904.4:c.110C>G (p.Ser37Cys)": {
+      "gene": "CTNNB1",
+      "chromosome": "3",
+      "position": 41224622,
+      "ref": "C",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 17579,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "no assertion criteria provided"
+    },
+    "NM_002227.4:c.2108G>T (p.Ser703Ile)": {
+      "gene": "JAK1",
+      "chromosome": "1",
+      "position": 64845520,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 977461,
+      "germline": "Pathogenic",
+      "review": "no assertion criteria provided"
+    },
+    "NM_002755.4:c.171G>T (p.Lys57Asn)": {
+      "gene": "MAP2K1",
+      "chromosome": "15",
+      "position": 66435117,
+      "ref": "G",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 223140,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_003072.5:c.2729C>T (p.Thr910Met)": {
+      "gene": "SMARCA4",
+      "chromosome": "19",
+      "position": 11021837,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 438790,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_003073.5:c.602G>A (p.Arg201Gln)": {
+      "gene": "SMARCB1",
+      "chromosome": "22",
+      "position": 23803396,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 438304,
+      "germline": "Likely pathogenic",
+      "review": "no assertion criteria provided"
+    },
+    "NM_003073.5:c.952C>T (p.Gln318Ter)": {
+      "gene": "SMARCB1",
+      "chromosome": "22",
+      "position": 23825381,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 4759321,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_003242.6:c.1382_1384delinsACTGGGAAATGACATC (p.Cys461fs)": {
+      "gene": "TGFBR2",
+      "chromosome": "3",
+      "position": 30674232,
+      "ref": "GTA",
+      "alt": "ACTGGGAAATGACATC",
+      "source": "ClinVar",
+      "variation_id": 5047438,
+      "germline": "Likely pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_003242.6:c.1576G>C (p.Glu526Gln)": {
+      "gene": "TGFBR2",
+      "chromosome": "3",
+      "position": 30691471,
+      "ref": "G",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 12503,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_003242.6:c.1582C>T (p.Arg528Cys)": {
+      "gene": "TGFBR2",
+      "chromosome": "3",
+      "position": 30691477,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 12512,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_003242.6:c.1599T>A (p.Cys533Ter)": {
+      "gene": "TGFBR2",
+      "chromosome": "3",
+      "position": 30691494,
+      "ref": "T",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 1776068,
+      "germline": "Likely pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_003242.6:c.829A>T (p.Lys277Ter)": {
+      "gene": "TGFBR2",
+      "chromosome": "3",
+      "position": 30672012,
+      "ref": "A",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_003334.4:c.122T>C (p.Met41Thr)": {
+      "gene": "UBA1",
+      "chromosome": "X",
+      "position": 47199052,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 965290,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications"
+    },
+    "NM_003482.4:c.10841C>G (p.Ser3614Ter)": {
+      "gene": "KMT2D",
+      "chromosome": "12",
+      "position": 49033864,
+      "ref": "G",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 981751,
+      "germline": "Pathogenic",
+      "review": "no assertion criteria provided"
+    },
+    "NM_003482.4:c.11093dup (p.Phe3699fs)": {
+      "gene": "KMT2D",
+      "chromosome": "12",
+      "position": 49033611,
+      "ref": "G",
+      "alt": "GC",
+      "source": "ClinVar",
+      "variation_id": 488541,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_003482.4:c.15460C>T (p.Arg5154Trp)": {
+      "gene": "KMT2D",
+      "chromosome": "12",
+      "position": 49026506,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 2579159,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications"
+    },
+    "NM_003482.4:c.16294C>T (p.Arg5432Trp)": {
+      "gene": "KMT2D",
+      "chromosome": "12",
+      "position": 49022634,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 633524,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_003482.4:c.16498_16499delinsTA (p.Arg5500Ter)": {
+      "gene": "KMT2D",
+      "chromosome": "12",
+      "position": 49022065,
+      "ref": "CG",
+      "alt": "TA",
+      "source": "Ensembl VEP"
+    },
+    "NM_003482.4:c.9898G>T (p.Glu3300Ter)": {
+      "gene": "KMT2D",
+      "chromosome": "12",
+      "position": 49037458,
+      "ref": "G",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_004048.4:c.43_44del (p.Leu15fs)": {
+      "gene": "B2M",
+      "chromosome": "15",
+      "position": 44711582,
+      "ref": "ACT",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 3257997,
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_004187.5:c.1866G>A (p.Trp622Ter)": {
+      "gene": "KDM5C",
+      "chromosome": "X",
+      "position": 53201854,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 3237467,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_004187.5:c.2785_2787delinsTGG (p.Arg929Trp)": {
+      "gene": "KDM5C",
+      "chromosome": "X",
+      "position": 53196880,
+      "ref": "CGA",
+      "alt": "TGG",
+      "source": "Ensembl VEP"
+    },
+    "NM_004187.5:c.3713G>A (p.Trp1238Ter)": {
+      "gene": "KDM5C",
+      "chromosome": "X",
+      "position": 53194464,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 4851419,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_004302.5:c.568G>A (p.Gly190Arg)": {
+      "gene": "ACVR1B",
+      "chromosome": "12",
+      "position": 51976563,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 4385638
+    },
+    "NM_004333.6:c.1799T>A (p.Val600Glu)": {
+      "gene": "BRAF",
+      "chromosome": "7",
+      "position": 140753336,
+      "ref": "A",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 13961,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_004360.5:c.1849G>A (p.Ala617Thr)": {
+      "gene": "CDH1",
+      "chromosome": "16",
+      "position": 68822138,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 12232,
+      "germline": "Benign",
+      "review": "reviewed by expert panel"
+    },
+    "NM_004360.5:c.2259T>A (p.Tyr753Ter)": {
+      "gene": "CDH1",
+      "chromosome": "16",
+      "position": 68828268,
+      "ref": "T",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 4825316,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_004360.5:c.982G>A (p.Val328Met)": {
+      "gene": "CDH1",
+      "chromosome": "16",
+      "position": 68811833,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 186460,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_004656.4:c.2050C>T (p.Gln684Ter)": {
+      "gene": "BAP1",
+      "chromosome": "3",
+      "position": 52402608,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 30302,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_004656.4:c.283G>A (p.Ala95Thr)": {
+      "gene": "BAP1",
+      "chromosome": "3",
+      "position": 52408050,
+      "ref": "G",
+      "alt": "A",
+      "source": "Ensembl VEP"
+    },
+    "NM_004656.4:c.506A>G (p.His169Arg)": {
+      "gene": "BAP1",
+      "chromosome": "3",
+      "position": 52407248,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 1173083,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications"
+    },
+    "NM_004958.4:c.5395G>A (p.Glu1799Lys)": {
+      "gene": "MTOR",
+      "chromosome": "1",
+      "position": 11130747,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 217823,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_004958.4:c.6324C>G (p.Phe2108Leu)": {
+      "gene": "MTOR",
+      "chromosome": "1",
+      "position": 11127037,
+      "ref": "G",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 4799827,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_004958.4:c.6625C>G (p.Leu2209Val)": {
+      "gene": "MTOR",
+      "chromosome": "1",
+      "position": 11124535,
+      "ref": "G",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 3390892,
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_004958.4:c.6644C>A (p.Ser2215Tyr)": {
+      "gene": "MTOR",
+      "chromosome": "1",
+      "position": 11124516,
+      "ref": "G",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 376129,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_004985.5:c.34G>T (p.Gly12Cys)": {
+      "gene": "KRAS",
+      "chromosome": "12",
+      "position": 25245351,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 12578,
+      "germline": "Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_004985.5:c.35G>A (p.Gly12Asp)": {
+      "gene": "KRAS",
+      "chromosome": "12",
+      "position": 25245350,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 12582,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_004985.5:c.35G>T (p.Gly12Val)": {
+      "gene": "KRAS",
+      "chromosome": "12",
+      "position": 25245350,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 12583,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_005228.5:c.2369C>T (p.Thr790Met)": {
+      "gene": "EGFR",
+      "chromosome": "7",
+      "position": 55181378,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 16613,
+      "germline": "drug response",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_005228.5:c.2389T>A (p.Cys797Ser)": {
+      "gene": "EGFR",
+      "chromosome": "7",
+      "position": 55181398,
+      "ref": "T",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 376342,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_005228.5:c.2573T>G (p.Leu858Arg)": {
+      "gene": "EGFR",
+      "chromosome": "7",
+      "position": 55191822,
+      "ref": "T",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 16609,
+      "germline": "drug response",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_005359.6:c.1051G>A (p.Asp351Asn)": {
+      "gene": "SMAD4",
+      "chromosome": "18",
+      "position": 51065518,
+      "ref": "G",
+      "alt": "A",
+      "source": "Ensembl VEP"
+    },
+    "NM_005359.6:c.1051G>C (p.Asp351His)": {
+      "gene": "SMAD4",
+      "chromosome": "18",
+      "position": 51065518,
+      "ref": "G",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 375998,
+      "germline": "Likely pathogenic",
+      "review": "criteria provided, single submitter",
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_005359.6:c.1081C>T (p.Arg361Cys)": {
+      "gene": "SMAD4",
+      "chromosome": "18",
+      "position": 51065548,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 8543,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_005359.6:c.1082G>A (p.Arg361His)": {
+      "gene": "SMAD4",
+      "chromosome": "18",
+      "position": 51065549,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 24832,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_005359.6:c.1609G>T (p.Asp537Tyr)": {
+      "gene": "SMAD4",
+      "chromosome": "18",
+      "position": 51078417,
+      "ref": "G",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_005359.6:c.299G>C (p.Arg100Thr)": {
+      "gene": "SMAD4",
+      "chromosome": "18",
+      "position": 51048735,
+      "ref": "G",
+      "alt": "C",
+      "source": "Ensembl VEP"
+    },
+    "NM_005921.2:c.2111C>G (p.Ser704Ter)": {
+      "gene": "MAP3K1",
+      "chromosome": "5",
+      "position": 56880734,
+      "ref": "C",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 634720,
+      "germline": "Pathogenic",
+      "review": "no assertion criteria provided"
+    },
+    "NM_005921.2:c.2627_2642del (p.Thr876fs)": {
+      "gene": "MAP3K1",
+      "chromosome": "5",
+      "position": 56881823,
+      "ref": "GACACTTTGGATGGTCA",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 634713,
+      "germline": "Pathogenic",
+      "review": "no assertion criteria provided"
+    },
+    "NM_006015.6:c.1687C>T (p.Gln563Ter)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26731488,
+      "ref": "C",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_006015.6:c.3196C>T (p.Gln1066Ter)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26767997,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 986358,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_006015.6:c.4000C>T (p.Gln1334Ter)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26773713,
+      "ref": "C",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_006015.6:c.4550C>G (p.Ala1517Gly)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26774777,
+      "ref": "C",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 3708687,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_006015.6:c.4563del (p.Ala1522fs)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26774786,
+      "ref": "GC",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 2097717,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_006015.6:c.4839_4867del (p.Met1613fs)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26775064,
+      "ref": "ATGCAGAAGGCAGGTCCCCCAGTACCTGCC",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 3392476,
+      "germline": "Likely pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_006015.6:c.5058G>A (p.Trp1686Ter)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26775641,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 2582272,
+      "germline": "Pathogenic",
+      "review": "no assertion criteria provided"
+    },
+    "NM_006015.6:c.5164C>T (p.Arg1722Ter)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26779062,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 434343,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_006015.6:c.5965C>T (p.Arg1989Ter)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26779863,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 225842,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_006015.6:c.6259G>A (p.Gly2087Arg)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26780157,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 438750,
+      "germline": "other",
+      "review": "no assertion criteria provided"
+    },
+    "NM_006015.6:c.6275C>A (p.Ala2092Glu)": {
+      "gene": "ARID1A",
+      "chromosome": "1",
+      "position": 26780173,
+      "ref": "C",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 1319853,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_006218.4:c.1624G>A (p.Glu542Lys)": {
+      "gene": "PIK3CA",
+      "chromosome": "3",
+      "position": 179218294,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 31944,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_006218.4:c.1633G>A (p.Glu545Lys)": {
+      "gene": "PIK3CA",
+      "chromosome": "3",
+      "position": 179218303,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 13655,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_006218.4:c.3140A>G (p.His1047Arg)": {
+      "gene": "PIK3CA",
+      "chromosome": "3",
+      "position": 179234297,
+      "ref": "A",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 13652,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_006218.4:c.3140A>T (p.His1047Leu)": {
+      "gene": "PIK3CA",
+      "chromosome": "3",
+      "position": 179234297,
+      "ref": "A",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 13653,
+      "germline": "Pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_007294.4:c.5264_5266del (p.Ser1755Ter)": {
+      "gene": "BRCA1",
+      "chromosome": "17",
+      "position": 43057062,
+      "ref": "TGGG",
+      "alt": "T",
+      "source": "ClinGen Allele Registry"
+    },
+    "NM_007294.4:c.5266dup (p.Gln1756ProfsTer74)": {
+      "gene": "BRCA1",
+      "chromosome": "17",
+      "position": 43057062,
+      "ref": "T",
+      "alt": "TG",
+      "source": "ClinVar",
+      "variation_id": 17677,
+      "germline": "Pathogenic",
+      "review": "reviewed by expert panel"
+    },
+    "NM_014159.7:c.4492C>T (p.Gln1498Ter)": {
+      "gene": "SETD2",
+      "chromosome": "3",
+      "position": 47116717,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 4873609,
+      "germline": "Likely pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_014159.7:c.4546T>C (p.Cys1516Arg)": {
+      "gene": "SETD2",
+      "chromosome": "3",
+      "position": 47116663,
+      "ref": "A",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 3252389,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_014159.7:c.4874G>A (p.Arg1625His)": {
+      "gene": "SETD2",
+      "chromosome": "3",
+      "position": 47103389,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 4694666,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_014159.7:c.5218_5219delinsTA (p.Arg1740Ter)": {
+      "gene": "SETD2",
+      "chromosome": "3",
+      "position": 47088171,
+      "ref": "CG",
+      "alt": "TA",
+      "source": "Ensembl VEP"
+    },
+    "NM_014159.7:c.6069T>A (p.Tyr2023Ter)": {
+      "gene": "SETD2",
+      "chromosome": "3",
+      "position": 47067110,
+      "ref": "A",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 1074219,
+      "germline": "Pathogenic",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_017617.5:c.7541_7542del (p.Pro2514fs)": {
+      "gene": "NOTCH1",
+      "chromosome": "9",
+      "position": 136496196,
+      "ref": "CAG",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 581973,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_017763.6:c.1976del (p.Gly659fs)": {
+      "gene": "RNF43",
+      "chromosome": "17",
+      "position": 58357799,
+      "ref": "AC",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 1319731,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts",
+      "oncogenicity": "Uncertain significance"
+    },
+    "NM_017763.6:c.350del (p.Arg117fs)": {
+      "gene": "RNF43",
+      "chromosome": "17",
+      "position": 58370935,
+      "ref": "GC",
+      "alt": "G",
+      "source": "ClinVar",
+      "variation_id": 953771,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_017763.6:c.433C>T (p.Arg145Ter)": {
+      "gene": "RNF43",
+      "chromosome": "17",
+      "position": 58363543,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 2413396,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications",
+      "oncogenicity": "Likely oncogenic"
+    },
+    "NM_024006.4:c.-1639G>A": {
+      "gene": "VKORC1",
+      "chromosome": "16",
+      "position": 31096368,
+      "ref": "C",
+      "alt": "T",
+      "source": "ClinVar",
+      "variation_id": 2211,
+      "germline": "drug response",
+      "review": "reviewed by expert panel"
+    },
+    "NM_024408.4:c.6068A>G (p.Tyr2023Cys)": {
+      "gene": "NOTCH2",
+      "chromosome": "1",
+      "position": 119916654,
+      "ref": "T",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 3352922,
+      "germline": "Uncertain significance",
+      "review": "criteria provided, single submitter"
+    },
+    "NM_024675.4:c.2816T>G (p.Leu939Trp)": {
+      "gene": "PALB2",
+      "chromosome": "16",
+      "position": 23624027,
+      "ref": "A",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 126683,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications"
+    },
+    "NM_024675.4:c.3549C>G (p.Tyr1183Ter)": {
+      "gene": "PALB2",
+      "chromosome": "16",
+      "position": 23603471,
+      "ref": "G",
+      "alt": "C",
+      "source": "ClinVar",
+      "variation_id": 1245,
+      "germline": "Pathogenic/Likely pathogenic",
+      "review": "criteria provided, multiple submitters, no conflicts"
+    },
+    "NM_170606.3:c.10264C>T (p.Gln3422Ter)": {
+      "gene": "KMT2C",
+      "chromosome": "7",
+      "position": 152163313,
+      "ref": "C",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_198253.3:c.-124C>T": {
+      "gene": "TERT",
+      "chromosome": "5",
+      "position": 1295113,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 1299388,
+      "germline": "Conflicting classifications of pathogenicity",
+      "review": "criteria provided, conflicting classifications",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_198253.3:c.-146C>T": {
+      "gene": "TERT",
+      "chromosome": "5",
+      "position": 1295135,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 2443072,
+      "germline": "Pathogenic",
+      "review": "no assertion criteria provided",
+      "oncogenicity": "Oncogenic"
+    },
+    "NM_203500.2:c.1090G>T (p.Gly364Cys)": {
+      "gene": "KEAP1",
+      "chromosome": "19",
+      "position": 10491812,
+      "ref": "G",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    },
+    "NM_203500.2:c.1408C>T (p.Arg470Cys)": {
+      "gene": "KEAP1",
+      "chromosome": "19",
+      "position": 10489771,
+      "ref": "G",
+      "alt": "A",
+      "source": "ClinVar",
+      "variation_id": 4530516
+    },
+    "NM_203500.2:c.959G>A (p.Arg320Gln)": {
+      "gene": "KEAP1",
+      "chromosome": "19",
+      "position": 10491943,
+      "ref": "G",
+      "alt": "A",
+      "source": "Ensembl VEP"
+    },
+    "NM_203500.2:c.997G>T (p.Gly333Cys)": {
+      "gene": "KEAP1",
+      "chromosome": "19",
+      "position": 10491905,
+      "ref": "G",
+      "alt": "T",
+      "source": "Ensembl VEP"
+    }
+  }
+}

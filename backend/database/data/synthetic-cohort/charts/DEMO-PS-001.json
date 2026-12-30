@@ -1,0 +1,3333 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-PS-001",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-098D0850",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "27c60890cff15432030bbbb967e989a04f1baf07506b752798dc12f6ab4501c4",
+        "set": {
+          "measured_at": "2025-10-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-1": {
+        "sha256": "dad9cdb26e61ea9671ce80cba43812c6e24d967e2b9de92ef7d27805a880acbc",
+        "set": {
+          "measured_at": "2025-10-01 09:15:00",
+          "unit": "mg/dL",
+          "measurement_name": "Total bilirubin"
+        },
+        "earlier": {
+          "0cc74ba0c885a73af4700817c76c75abfb5a6110a65fcd39da9cdd9fc0226a70": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "dc24bfde4d7e4cd3e615bf823e213bc765f9248bfd988746ebe6efab8e5d7b4f",
+        "set": {
+          "measured_at": "2025-10-01 09:15:00",
+          "unit": "{ratio}"
+        }
+      },
+      "base-3": {
+        "sha256": "c5f0f0f31d40886f0c257449ffd6680a846eda88dcf420d0f3a7f11355e36e6c",
+        "set": {
+          "measured_at": "2025-12-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-4": {
+        "sha256": "de360a1107acaa4c1930968e67879b8580e49edb48df41c4c142f16559b100d2",
+        "set": {
+          "measured_at": "2025-12-01 09:15:00",
+          "unit": "mg/dL",
+          "measurement_name": "Total bilirubin"
+        },
+        "earlier": {
+          "d9c0438663d189fba4a75fc76a4884016f13d54bc66ad2d0564e42235a86e90b": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-5": {
+        "sha256": "0f74265837b59fde600de19440f9b04d86fd2cf0f35b45bcbb4c061955ea1330",
+        "set": {
+          "measured_at": "2025-12-01 09:15:00",
+          "unit": "{ratio}"
+        }
+      },
+      "base-6": {
+        "sha256": "e83253518252edc744a5fbb135c9b38495ea76238497cd3aa7d02c20082187d2",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-7": {
+        "sha256": "52a4cc941ca2d6f7a088e32032ef643b86fcf4fb36199e87bee46e0484fb9394",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "10*3/uL",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "e89d2297494fc26c60e845f8487bfee3d09e349b40e0bd091399dfd601c82bbd": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "a917a6b3c2805ae66274fbe4a9f16f0248f02dfa1ca27eca636bad72e685c363",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "{ratio}"
+        }
+      },
+      "base-9": {
+        "sha256": "51e46219fc7bc0b6d3ad68395f9ccd637ec860e8e2515e3d919ea53c5a228ce5",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "s"
+        }
+      },
+      "base-10": {
+        "sha256": "51d07c2645703a8f08fdf977f601ee2a566e66281523359650368a2f615799bc",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "s"
+        }
+      },
+      "base-11": {
+        "sha256": "ec4bc84bb0bb3278de4f0fe53f3a8aa290f4b0690f6be64b556f47b73f3ad840",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-12": {
+        "sha256": "101b983ac29b5e57df71907fefac46c8f122621694ba5659a02b99f42f5e772e",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-13": {
+        "sha256": "f0c85f341bd45aef9b89ca919a7175279009fd8f77a4d8fbfc1cdea5d7ef361d",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130
+        }
+      },
+      "base-14": {
+        "sha256": "9801b574e32bd42522507852b74e0becef51f138aed364c9b953cda13bf2fc53",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-15": {
+        "sha256": "da12af56c4883dd151806c8d0ec3b7cc7703040d6209dc207c88f9e9ee2d2a59",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mmol/L"
+        }
+      },
+      "base-16": {
+        "sha256": "9026b91dcaa604017bdfb4079045080cef3c7cebaf735b8d1ef8623ec8e17e70",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/L"
+        }
+      },
+      "base-17": {
+        "sha256": "a74032cf50ec6d12c57f5ef1756694e96a92fbde958aec90a86c5fd2492f94b9",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-18": {
+        "sha256": "68752767cdbf0ac746d29cff6e67335c74eb9d787f876b04c1aad760b89b1086",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL",
+          "measurement_name": "Total bilirubin"
+        },
+        "earlier": {
+          "b5b301311282129767c68aa5eecd334ead73e185ae81d12b4a0cb5defbfa8328": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-19": {
+        "sha256": "dcd4fd2d546e4b0c40ce9af214660056ff3c3060769cef35bcad32e1c3c07075",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "U/L"
+        }
+      },
+      "base-20": {
+        "sha256": "a7207ed662bd4fed50ce26e60b08de1384a69fbb00172315b0da5b0e798e094e",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-21": {
+        "sha256": "30e0124c4c31d433772997b5d044564f7fa5bbd1da3064e57e4125ffd5a184a1",
+        "set": {
+          "concept_code": "16362-6",
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "umol/L"
+        }
+      },
+      "base-22": {
+        "sha256": "3d628b0f656ba24fe333a700b40a16ae95b9eb96c56c6d1f8701427f62c94d89",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "pg/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-23": {
+        "sha256": "eb7269ce1fa410916fca65d3c6ed772ad6f206a9075f26a89eed0437ab20312d",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "ng/L",
+          "reference_range_low": 0
+        }
+      },
+      "base-24": {
+        "sha256": "a2bec98b6a346b917259874a127942c431d5180765d563e712364a27a72b16a0",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "%",
+          "reference_range_low": 4,
+          "reference_range_high": 5.6
+        },
+        "earlier": {
+          "03da8317d2dfa79f7d6f5eed124436f4e302d9dc11645e9a2a6eba0b88f16754": [
+            "reference_range_low",
+            "reference_range_high"
+          ]
+        }
+      },
+      "egfr-2026-03-18": {
+        "sha256": "8e33111e48074af3b5d7ff9445c66b18a12ac4606115cd9db1404b0e359bbef5",
+        "fill": [
+          "value_numeric"
+        ]
+      },
+      "egfr-2026-04-16": {
+        "sha256": "791a862cfdd00ea88fae29f8847c8bfc1a74c44edb43dd946c0edaa4f7785303",
+        "fill": [
+          "value_numeric"
+        ]
+      },
+      "egfr-2026-05-12": {
+        "sha256": "c28f0f3a73b82353418408bb23e2dbf9c4efed61c130ec399b423b1bf7346149",
+        "fill": [
+          "value_numeric"
+        ]
+      },
+      "egfr-2026-09-18": {
+        "sha256": "c2e9489e8390dad92adb06030257411e5610e90b2d63d8376dd154a8ec629198",
+        "fill": [
+          "value_numeric"
+        ]
+      },
+      "egfr-2026-12-10": {
+        "sha256": "b9c59da8e78e46d9d7ddce27ebfd09d3f7eb63f9274c1849ad8cbbda4221a72e",
+        "fill": [
+          "value_numeric"
+        ]
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "d18ef183926963a5ff6e9b52fb54a3a643a3ead773dffa92e8e44ccd966ef93f",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "97816-3",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "99e8eaf835f9ac2e27090b1cae7166e4a2a76c1a11c0fa926be2d33248f71429",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "225338004",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-2": {
+        "sha256": "a459e80e6981eb997b9ca418b09a0a1cc62f5b8be740399b66f7af48299d06f3",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "225338004",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-3": {
+        "sha256": "6ab8db81e8a1f8a7338850be980f586ec81665fc05f20d858cb27ada1a613d60",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "44760-7",
+          "observed_at": "2025-10-01 10:15:00",
+          "observation_name": "Classic MELD score",
+          "value_numeric": 17,
+          "value_text": "Historical formula. Interpretation limited by warfarin exposure."
+        }
+      },
+      "base-4": {
+        "sha256": "8f0e71d59d5bb43100e3292590f212f29a0dcaa05035176ab050e6d39577bd7b",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "44760-7",
+          "observed_at": "2025-12-01 10:15:00",
+          "observation_name": "Classic MELD score",
+          "value_numeric": 19,
+          "value_text": "Historical formula. Interpretation limited by warfarin exposure."
+        }
+      },
+      "base-5": {
+        "sha256": "e73893cf4344d3a2120fbe1e404c82d1beb47957cee3d5224396daf8662b135d",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "44760-7",
+          "observed_at": "2026-03-01 10:15:00",
+          "observation_name": "Classic MELD score",
+          "value_numeric": 21,
+          "value_text": "Historical formula. Interpretation limited by warfarin exposure."
+        }
+      },
+      "base-6": {
+        "sha256": "66b7a29bde085b5aa7b165179361cc190977e9a49c402b415f76d5c388cb003d",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "98152-2",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-7": {
+        "sha256": "9cd82eae0f4407bce1dff18233ecfc3b71b3ea2c98dfb1d2e835471d79af7b21",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "448236008",
+          "observed_at": "2026-03-01 10:15:00",
+          "value_numeric": 3,
+          "value_text": "Legacy noncardiac score recorded at intake. Not used to estimate open valve surgery risk."
+        }
+      },
+      "base-8": {
+        "sha256": "04299584031258f94714f00f9ca1116d64015e74b197f03de67051be7f16b225",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "735259005",
+          "observed_at": "2026-03-01 10:15:00",
+          "value_numeric": 4,
+          "value_text": "Heart failure, age 65–74, diabetes and coronary disease"
+        }
+      },
+      "base-9": {
+        "sha256": "e72d505188bc57fa7691d328b82efb535662b70066672698f415d8495af8a8c4",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "20150-9",
+          "observed_at": "2025-12-10 10:15:00"
+        }
+      },
+      "base-10": {
+        "sha256": "e8d93b8ec7acd92c9f83c40f501595ed5474d2d01c7211209a96eaab071b6d87",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "19868-9",
+          "observed_at": "2025-12-10 10:15:00"
+        }
+      },
+      "base-11": {
+        "sha256": "e5b8ec39082395d511f062c35231f9d736c7395daf6fb9ff494c7a7875ee0b0c",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "19926-5",
+          "observed_at": "2025-12-10 10:15:00"
+        }
+      },
+      "base-12": {
+        "sha256": "82b77068e95645297babe42e79fc0f0a0f49e98f635e6a8e6c108b27be6b4eda",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "98130-8",
+          "observed_at": "2025-12-10 10:15:00"
+        }
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "839811232c17678db2713bddb6cca62c5a89d85424a4b45120f77cf0afc43649",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "d2d5cf0cac1eb2b6329f83fff30b551073f953cf669a59684dd2d0b9b309741c",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "666ae0c99eb6db9efe8d40b1158059975bd43eb2d3305db6bae37816f092fed2",
+        "set": {
+          "admission_date": "2025-09-15 07:30:00",
+          "discharge_date": "2025-09-15 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-1": {
+        "sha256": "6fc0ddd91bf97c34dbfb1a7696e9343278ff67cadba831a089f98abc02452ff0",
+        "set": {
+          "admission_date": "2025-10-15 07:30:00",
+          "discharge_date": "2025-10-15 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-2": {
+        "sha256": "7868e80fc4aafa17b11ccaf1828978fe6d14cf395084c887ef904fe6ddbd63e0",
+        "set": {
+          "admission_date": "2025-11-05 07:30:00",
+          "discharge_date": "2025-11-05 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-3": {
+        "sha256": "61a9f3d135538386b9d7d4578962e79b658ade745339d0847956b36bdcb4d074",
+        "set": {
+          "admission_date": "2025-11-15 07:30:00",
+          "discharge_date": "2025-11-15 18:30:00",
+          "attending_provider": "Ferran Lestrel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-4": {
+        "sha256": "db28fc5070e0b0f6b7cb487565959c81aecb2528a3bfac8fbb7692840bf6a247",
+        "set": {
+          "admission_date": "2025-12-01 07:30:00",
+          "discharge_date": "2025-12-01 18:30:00",
+          "attending_provider": "Nara Astorel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "d7ae127dbd48b406f9206b3eb53208b4edf05f61d9edef5e0feecdb246fa17ff",
+        "set": {
+          "admission_date": "2025-12-10 07:30:00",
+          "discharge_date": "2025-12-10 18:30:00",
+          "attending_provider": "Aslen Vorne, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-6": {
+        "sha256": "fb548832d0ad290d93531ec514f85a17c9ef34f5a753a67c7d23e68d568ded6b",
+        "set": {
+          "admission_date": "2026-01-10 07:30:00",
+          "discharge_date": "2026-01-10 18:30:00",
+          "attending_provider": "Meya Ternall, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-7": {
+        "sha256": "f81aedc5778ef27772cb33d46b82338c445a33267a3e92dc13feee7a712d763e",
+        "set": {
+          "admission_date": "2026-01-20 07:30:00",
+          "discharge_date": "2026-01-20 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-8": {
+        "sha256": "b1ffa6146606e6423861cebf122f8213c7e1c34c2a2407bc9725078268286579",
+        "set": {
+          "admission_date": "2026-02-15 07:30:00",
+          "discharge_date": "2026-02-15 18:30:00",
+          "attending_provider": "Arlo Sennick, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-9": {
+        "sha256": "2753b2bb0ea72b0c558e226f50af1f90733644db2b6534de02fd5452b5a4b7ac",
+        "set": {
+          "admission_date": "2026-03-01 07:30:00",
+          "discharge_date": "2026-03-01 18:30:00",
+          "attending_provider": "Adrin Velland, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "ad5d2715f857d7ea149c379bce2c2ce425916d3199e954dff15a7a767f7b112f": [
+            "attending_provider"
+          ]
+        }
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "8c023936593ff62d18cb326577190c19d331d5d7c816e628e7631f42ce43b04f",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Adrin Velland, MD",
+          "concept_code": "33511",
+          "body_site": "Coronary arteries",
+          "notes": "Two vein conduits to the LAD and RCA. Left internal mammary artery unused."
+        },
+        "earlier": {
+          "f2e9de3eb2d3958ef29619acd931b1c277893f2e0f78663c425ed1607730a360": [
+            "performer"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "349971f3372b0c4e20d9fb27b84c8cc22f563713d31c455879b9438fdeec9a46",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Roya Fenwicke, MD",
+          "concept_code": "93455",
+          "procedure_name": "Selective coronary and bypass graft angiography",
+          "body_site": "Heart",
+          "notes": "Occluded LAD vein conduit. Patent right graft. The calcified valve was not crossed."
+        }
+      },
+      "base-2": {
+        "sha256": "6b8f0a4a9ca35d1129bc652b748497f33dff3236493d231e5f60b89f8291feb1",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Aslen Vorne, MD",
+          "procedure_name": "Carbon monoxide diffusion capacity",
+          "body_site": "Lungs",
+          "notes": "DLCO 52% predicted, paired with spirometry."
+        }
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "6da2407bf0bc9cc2e0e1eba985038a0f949510eedd788df678e6f90e5760b2a8",
+        "set": {
+          "title": "Recurrent effort angina after LAD intervention and valve replacement",
+          "clinical_question": "Should we document circumflex ischemia before another contrast study in a man with a functioning transcatheter valve, thrombocytopenia and stage 3b kidney disease?",
+          "summary": "At 68 he has two prior vein grafts. The LAD graft failed and the right graft remains patent. After native LAD stenting and transfemoral valve replacement his mean gradient fell from 48 to 11 mmHg. The untreated circumflex stenosis was estimated at 80%.",
+          "scheduled_at": "2026-12-31 09:00:00",
+          "created_at": "2026-12-16 11:30:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "d1bedf40a7574391a7d362ff209bfc31ce2044360546b374df9ddcad8e7c6cf6": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "3b9c49058e8c7cdbc5ba644e07ddd543672b34fa890973bbe9fbcbdb44531bb8",
+        "set": {
+          "status": "resolved",
+          "resolution_date": "2026-04-16"
+        }
+      },
+      "base-1": {
+        "sha256": "4077e65d44227719c7168c758754ac4ea77720ef2089ca9ea2ad26e34c6eab6a",
+        "set": {
+          "concept_name": "Three-vessel coronary disease with exertional angina",
+          "concept_code": "I25.118"
+        }
+      },
+      "base-2": {
+        "sha256": "ca70e582c5f901d7248cceb95d125c427adc760db498877bfa3e31060fb4c70a",
+        "set": {
+          "onset_date": "2015-03-20"
+        }
+      },
+      "base-3": {
+        "sha256": "4397bdfaf694dc47e39e994b781d8931ac01d7545855d5304c44864094df093c",
+        "set": {
+          "concept_name": "Alcohol-related cirrhosis with controlled ascites",
+          "concept_code": "K70.31"
+        }
+      },
+      "base-4": {
+        "sha256": "a2b3cf63baa3686e125b850206f8b9d44258ece8c9cf02169781536093c42d88",
+        "set": {
+          "concept_code": "N18.32"
+        }
+      },
+      "base-5": {
+        "sha256": "5228f50c21f6cb22ff4a720ecde68c040b3146f7a7d70eb9a110fa0e774bb2e2",
+        "set": {}
+      },
+      "base-6": {
+        "sha256": "8562fd24ef63717c6d6125f35c32a315818c05f08635fa6e74872a672dbdea17",
+        "set": {
+          "concept_name": "Class I obesity, BMI 32.4 kg/m²",
+          "concept_code": "E66.811"
+        }
+      },
+      "base-7": {
+        "sha256": "f86711def996cd284c0be1956772db180fb60f8e76fa3217f377107ff330aa43",
+        "set": {
+          "concept_code": "I48.20"
+        }
+      },
+      "base-8": {
+        "sha256": "337ffe43418c795e453adbbe8a34ba4a983baca6591943579d5f427e8d649c0c",
+        "set": {
+          "concept_name": "Moderate chronic obstructive pulmonary disease",
+          "concept_code": "J44.9"
+        }
+      },
+      "base-9": {
+        "sha256": "1d734feedb5779e18d524859246b0d28c4c3e03cda8fd90e04a859e88f65ca5d",
+        "set": {
+          "concept_name": "Deep vein thrombosis of the left lower limb",
+          "concept_code": "I82.402",
+          "laterality": "left"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "7e2bc98c96cb0df1976491aa7d1038e2156636c0b23bc45f2677a405375b7d5c",
+        "set": {
+          "drug_name": "Warfarin",
+          "concept_code": "11289",
+          "dose_value": 4,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "nightly per clinic with procedural holds",
+          "prescriber": "Roya Fenwicke, MD"
+        },
+        "earlier": {
+          "9db55fbea8e53e814ef3b0fe734e228fe4e292deda16cce04a9c8accc286b046": [
+            "frequency"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "dfcb51e859f0ca94f34218e088e1d80ee791cf2ed0ceed6dd6b099c80c430a8b",
+        "set": {
+          "drug_name": "Spironolactone",
+          "concept_code": "9997",
+          "dose_value": 50,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Ferran Lestrel, MD",
+          "end_date": "2026-03-01",
+          "status": "completed"
+        }
+      },
+      "base-2": {
+        "sha256": "8e885422d5bb4a09a22f5e724c2aab5356a83fe338c26e503a2b8fa7ec9a77ec",
+        "set": {
+          "drug_name": "Furosemide",
+          "concept_code": "4603",
+          "dose_value": 40,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "each morning",
+          "prescriber": "Ferran Lestrel, MD"
+        }
+      },
+      "base-3": {
+        "sha256": "cf21813bdbdefb6b3b4c732a04fb9c722fbeb3ac8bb12b48394c7997e80e663e",
+        "set": {
+          "drug_name": "Insulin glargine",
+          "concept_code": "274783",
+          "dose_value": 28,
+          "dose_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "at bedtime",
+          "prescriber": "Meya Ternall, MD"
+        }
+      },
+      "base-4": {
+        "sha256": "58da721c15b0ebc522156abe18cba346ee3b51917a4b0ed1f9da96b8dcdbbcb8",
+        "set": {
+          "drug_name": "Insulin lispro",
+          "dose_value": 2,
+          "dose_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "with meals as needed, per scale",
+          "prescriber": "Meya Ternall, MD"
+        }
+      },
+      "base-5": {
+        "sha256": "6b7ea3e4bccd85db70498c44bb89bcd3e74af8bb6835ef5fb499acd465e45c3a",
+        "set": {
+          "drug_name": "Metoprolol succinate",
+          "concept_code": "221124",
+          "dose_value": 100,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Roya Fenwicke, MD"
+        }
+      },
+      "base-6": {
+        "sha256": "0277d5f41d007514b2f8e72e1a1c23b7ee7c658e54ccd0b12752d18cb4bb1d8f",
+        "set": {
+          "drug_name": "Atorvastatin",
+          "concept_code": "83367",
+          "dose_value": 40,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "nightly",
+          "prescriber": "Roya Fenwicke, MD"
+        }
+      },
+      "base-7": {
+        "sha256": "fa3329f8c3cd1f2688ca9abfa2f36f1e3785e01fb46808f9fdb41b726a9fcf46",
+        "set": {
+          "drug_name": "Tiotropium",
+          "concept_code": "69120",
+          "dose_value": 18,
+          "dose_unit": "mcg",
+          "route": "inhaled",
+          "frequency": "daily",
+          "prescriber": "Aslen Vorne, MD"
+        }
+      },
+      "base-8": {
+        "sha256": "c2f21c33d8daa39259b947aec8f2a9675fb322913d08367aebb01a8487781475",
+        "set": {
+          "drug_name": "Albuterol",
+          "dose_value": 2,
+          "dose_unit": "puffs",
+          "route": "inhaled",
+          "frequency": "every six hours as needed",
+          "prescriber": "Aslen Vorne, MD"
+        }
+      },
+      "base-9": {
+        "sha256": "927daa95e1cbf3234eef3f1ed9d66621d25edd6983eb1f8cb6e92fbc463e9d00",
+        "set": {
+          "drug_name": "Lactulose",
+          "concept_code": "6218",
+          "dose_value": 30,
+          "dose_unit": "mL",
+          "route": "oral",
+          "frequency": "three times daily, titrated",
+          "prescriber": "Ferran Lestrel, MD"
+        }
+      },
+      "base-10": {
+        "sha256": "3b934a722640e6ab0bb80085fcec35e5e470a86bdd56128623dbdcf7c293a46e",
+        "set": {
+          "drug_name": "Rifaximin",
+          "concept_code": "35619",
+          "dose_value": 550,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "prescriber": "Ferran Lestrel, MD"
+        }
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "d6ab04029c1325f22d700d970e17ad38bfd4473e3ebb5d365a6e7bd1d686f046",
+        "set": {
+          "concept_name": "Three-vessel coronary disease with exertional angina"
+        }
+      },
+      "base-1": {
+        "sha256": "b7a611d1d916aed8f834c1c3dcdaa2878e5cefc33ef5da70af8d8b0416a1c6dd",
+        "set": {
+          "concept_name": "Alcohol-related cirrhosis with controlled ascites"
+        }
+      },
+      "base-2": {
+        "sha256": "2986e6c2ffe62c668ee5d0a2364cf5f96706b7a05f2d6a9dad5cffec96be2aef",
+        "set": {
+          "concept_name": "Chronic kidney disease stage 3b"
+        }
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "f3c3de32bcf4cbab0245a84578326f2aadee4abb13c6787d3ffb09304aeb5079",
+        "set": {
+          "author": "Adrin Velland, MD",
+          "authored_at": "2025-11-05 14:20:00",
+          "visit_key": "base-2",
+          "note_type": "mdt_note",
+          "title": "Heart Team review of re-entry anatomy and alternatives",
+          "content": "Conference review\nSevere symptomatic aortic stenosis with a valve area of 0.7 cm² and mean gradient of 48 mmHg. LVEF 40% with moderate mitral regurgitation. The 2015 operation used two vein grafts. The LAD graft is occluded, the right graft fills well and the circumflex is ungrafted. Ascending aortic calcium and the position of the right ventricle complicate re-entry.\n\nRecommendations and ownership\nDiscuss combined replacement and repeat bypass against native vessel intervention with transfemoral valve treatment. Obtain liver, renal, respiratory and hemostasis assessments before making a commitment. He would prefer one recovery period but places a higher priority on avoiding prolonged ventilation."
+        },
+        "earlier": {
+          "3dd5e51a3da3f3a5033afa5193f672a99367e4d129d9d543f42640698850a59b": [
+            "author"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "b68a529754e855ea9d9dca5cf3e15b9e115b65e645d8bc75273516d0eafff4c1",
+        "set": {
+          "author": "Ferran Lestrel, MD",
+          "authored_at": "2025-11-15 14:20:00",
+          "visit_key": "base-3",
+          "note_type": "consult_note",
+          "title": "Portal hypertension before possible repeat bypass",
+          "content": "Clinical findings\nPortal hypertension with splenic enlargement, small-volume ascites and prior encephalopathy, now lucid on lactulose 30 mL three times daily and rifaximin 550 mg twice daily. October bilirubin 1.8, creatinine 1.6 and INR 1.4 give a classic MELD of 17. Interpretation is limited by anticoagulation. He describes no recent bleeding.\n\nOpinion and recommendations\nPrior decompensation and low platelet reserve matter even when ascites is controlled. Review bowel frequency, renal function and potassium on the two diuretics. A single score cannot establish safety for prolonged bypass. Bring the CT distribution of aortic calcium to the next joint review."
+        }
+      },
+      "base-2": {
+        "sha256": "5f0408b0c56a0f0a0408e1f9842e81fae856e1398caa098b2ac3db645c933bf3",
+        "set": {
+          "author": "Nara Astorel, MD",
+          "authored_at": "2025-12-01 14:20:00",
+          "visit_key": "base-4",
+          "note_type": "consult_note",
+          "title": "Renal reserve and timing of contrast exposure",
+          "content": "Clinical findings\nChronic kidney disease with creatinine 1.7 mg/dL, eGFR 44, urea nitrogen 30 and potassium 4.9. The combination of diabetes, low forward flow and diuretic dependence limits his reserve. His weight has remained steady since angiography. No current indication for renal replacement therapy.\n\nOpinion and recommendations\nAvoid unnecessary repeat contrast and separate elective exposures if a catheter strategy is selected. Review congestion before prescribing fluid and check chemistry after each intervention. Discussed the possibility of dialysis after either route, particularly with sustained hypotension or bypass."
+        }
+      },
+      "base-3": {
+        "sha256": "b1fe945fcff5cafa22270cbc0d56fbb52c5fcc163d802c70b292f8882deb2bd6",
+        "set": {
+          "author": "Aslen Vorne, MD",
+          "authored_at": "2025-12-10 14:20:00",
+          "visit_key": "base-5",
+          "note_type": "consult_note",
+          "title": "Obstruction and limited diffusion capacity",
+          "content": "Clinical findings\nFormer smoker with no current increase in sputum or resting wheeze. FEV1 is 1.68 L, 58% predicted, and FVC 2.94 L, 74% predicted. The ratio is 0.57. Diffusion capacity is 52% predicted. The obstructive component is moderate. Anemia and elevated filling pressures may contribute to impaired diffusion.\n\nOpinion and recommendations\nContinue daily inhaled tiotropium and confirm rescue inhaler technique. Rehearsed breathing exercises today. If sternotomy proceeds, anticipate a slower respiratory recovery and arrange supervised early mobilization. The pulmonary numbers alone do not settle the choice of intervention."
+        }
+      },
+      "base-4": {
+        "sha256": "102378fa0122058db218f4463525d3f542337d4767a84532a58298d63a53d944",
+        "set": {
+          "author": "Arlo Sennick, MD",
+          "authored_at": "2026-02-15 14:20:00",
+          "visit_key": "base-8",
+          "note_type": "consult_note",
+          "title": "Anesthesia assessment for possible redo sternotomy",
+          "content": "Clinical findings\nMallampati II with full extension and BMI 32.4. The dominant concerns are fixed outflow obstruction, reduced systolic reserve and difficult re-entry with the right ventricle near the posterior sternal table. Prior encephalopathy is controlled. Moderate airflow obstruction and low diffusion capacity increase the chance of prolonged ventilatory support.\n\nOpinion and recommendations\nASA IV. Obtain current coagulation studies, renal chemistry and a platelet count before assigning an operating date. If open surgery remains feasible, review peripheral support before sternotomy, perfusion targets and access to blood products. Discussed the alternative of monitored transfemoral intervention."
+        }
+      },
+      "base-5": {
+        "sha256": "a111a36d241e8d719df21ebd428b142d4a133220d11561981f825601949f2668",
+        "set": {
+          "author": "Adrin Velland, MD",
+          "authored_at": "2026-03-01 14:20:00",
+          "visit_key": "base-9",
+          "note_type": "consult_note",
+          "title": "Operative consent followed by a pause for risk review",
+          "content": "Clinical findings\nHe has class III symptoms and initially signed consent for a tissue valve and repeat bypass, subject to joint clearance. The supplied surgical estimates are STS mortality 8.2% and EuroSCORE II 9.6%. They incompletely capture portal hypertension and the near-circumferential ascending aortic calcium. Platelets 78, albumin 2.8, creatinine 1.9, potassium 5.1. The historical MELD calculation is 21, confounded by warfarin.\n\nOpinion and recommendations\nThe operation is on hold pending review of the clamp site and a catheter alternative. Stop spironolactone and repeat chemistry. Contact the anticoagulation service today to reverse the planned procedural interruption until a new date is agreed. He and his daughter understand consent does not commit him to an operation."
+        },
+        "earlier": {
+          "40db394ccffd7b2c945ba03c5321107d6fa9c384d83ad4ee97aee85840f943f2": [
+            "author"
+          ]
+        }
+      },
+      "2026-04-16-operative_note": {
+        "sha256": "04a203c6eddf4a976c2c89415befd62d14d2383b2d89acea350fec414deeae21",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-01-20-consult_note": {
+        "sha256": "e6162fe55f18b402019aca77118b1510437a25b14f931da0dc74e154c067a036",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-03-06-mdt_note": {
+        "sha256": "02183f724aac7aa3bd9c488d3c299e2b10615ce3e036ad758c8ed237cf7898e8",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-10-radiology_report": {
+        "sha256": "c6f4cf5a35bbb3dc3175fafdbdd1ca93f30deb14a519bb4c7be8c0a784364414",
+        "fill": [
+          "authored_at"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "2b9a1342e1a7f8a5b6cde15c017d48f09160bead94fb9b624e1becff189ebb9c",
+        "set": {
+          "study_uid": "2.25.230822964309584014235961938850998864803",
+          "body_part": "heart",
+          "num_series": 2,
+          "num_instances": 55,
+          "description": "Baseline echo for exertional dyspnea",
+          "accession_number": "AV134D6655"
+        }
+      },
+      "base-1": {
+        "sha256": "ccec69d37be0380c9945740f954234e89860dd135a8e97b6fc60742326655307",
+        "set": {
+          "study_uid": "2.25.40532854681506455386992265958337176363",
+          "modality": "XA",
+          "body_part": "heart",
+          "num_series": 3,
+          "num_instances": 194,
+          "description": "Selective native and graft angiography",
+          "accession_number": "AV6193631B"
+        }
+      },
+      "base-2": {
+        "sha256": "f120322e2140315e969cd9ea11a6ec193e8a931df5330c2317b1564f222a1c5f",
+        "set": {
+          "study_uid": "2.25.142204169784453941815345034227171406699",
+          "body_part": "chest",
+          "num_series": 2,
+          "num_instances": 324,
+          "description": "Re-entry CT after two venous bypasses",
+          "accession_number": "AV6B461E4E"
+        }
+      },
+      "base-3": {
+        "sha256": "1bd8b0573ab70dde49d598f75e6016646d87845726d5a12b2beb8486ee295a2b",
+        "set": {
+          "study_uid": "2.25.119557419893637174040155438712754938685",
+          "body_part": "abdomen",
+          "num_series": 2,
+          "num_instances": 36,
+          "description": "Abdominal Doppler in portal hypertension",
+          "accession_number": "AV9AB0318A"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "3c5a02473e180b4dd040e4c1afd1608d160dc28c93d136b6b6fd81c73ee6de53",
+        "set": {
+          "series_uid": "2.25.276959728601589822100129689220727735097",
+          "description": "Apical and parasternal cine",
+          "num_instances": 32
+        }
+      },
+      "base-1": {
+        "sha256": "b66cb5e66d8f735a42be2aaa5d952f0ed8df0dcfa510aef6890cbd3a55da3483",
+        "set": {
+          "series_uid": "2.25.305904078295349283341401984405486820434",
+          "modality": "XA",
+          "description": "Left coronary runs",
+          "num_instances": 78
+        }
+      },
+      "base-2": {
+        "sha256": "49b4d9969df3141f64f603b59787156362f2f46e9546da609f0137d12a77a067",
+        "set": {
+          "series_uid": "2.25.13292688605361189681488937226323966183",
+          "description": "Thin mediastinal sections",
+          "num_instances": 241
+        }
+      },
+      "base-3": {
+        "sha256": "b6d3bc359281d12581b2762f2b71d50f372e057b6a10df9de0e7782e061d3457",
+        "set": {
+          "series_uid": "2.25.33477164602347471517374825450970907249",
+          "description": "Hepatic and splenic survey",
+          "num_instances": 24
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0": {
+        "sha256": "288bda79ed2bcdd6948a1df71e10afa2eefb4e1bac33f131d2f8db1c42aeec52",
+        "set": {
+          "measurement_name": "Aortic valve area",
+          "measurement_type": "area",
+          "body_site": "Aortic valve",
+          "unit": "cm2",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2025-09-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      },
+      "base-1": {
+        "sha256": "9444c6baf90a19d38ce57ffcc4e1f47e94c06d2d845e5d80cb2efb3e8a308b1f",
+        "set": {
+          "measurement_name": "Mean aortic gradient",
+          "measurement_type": "pressure",
+          "body_site": "Aortic valve",
+          "unit": "mm[Hg]",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2025-09-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      },
+      "base-2": {
+        "sha256": "60013ca42a9447f08441f604faaca5355b69c2aade25218cb7d25410266f3cb8",
+        "set": {
+          "measurement_name": "Left ventricular ejection fraction",
+          "measurement_type": "ejection_fraction",
+          "body_site": "Left ventricle",
+          "laterality": "left",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2025-09-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0"
+        }
+      },
+      "base-3": {
+        "sha256": "7f4f71f94d637ab4ca28a4e38cf281a89290652b9973894673c8bd45f94726a3",
+        "set": {
+          "measurement_name": "Estimated RV systolic pressure",
+          "measurement_type": "pressure",
+          "body_site": "Right ventricle",
+          "laterality": "right",
+          "unit": "mm[Hg]",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2025-09-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "New effort angina and slowly progressive breathlessness",
+      "observed_at": "2025-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Native coronary and bypass graft angiography",
+      "observed_at": "2025-10-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Feasibility of combined valve and repeat coronary surgery",
+      "observed_at": "2025-11-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Portal hypertension and a history of hepatic encephalopathy",
+      "observed_at": "2025-11-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Renal reserve before bypass or repeat contrast exposure",
+      "observed_at": "2025-12-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Airflow obstruction and capacity to recover from ventilation",
+      "observed_at": "2025-12-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-6": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Meal insulin use when appetite is unreliable",
+      "observed_at": "2026-01-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-7": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Low platelets and competing indications for anticoagulation",
+      "observed_at": "2026-01-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-8": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Airway, right ventricular proximity and bleeding risk at re-entry",
+      "observed_at": "2026-02-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-9": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Consent discussion and final reassessment before proposed sternotomy",
+      "observed_at": "2026-03-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Warfarin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Stroke prevention in chronic atrial fibrillation, with supervised procedural interruptions",
+      "observed_at": "2019-03-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Spironolactone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Ascites with portal hypertension, stopped when potassium reached 5.1 during preoperative testing",
+      "observed_at": "2020-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Furosemide",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Maintenance of dry weight in cirrhosis and heart failure",
+      "observed_at": "2020-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Insulin glargine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Basal glucose control in longstanding type 2 diabetes",
+      "observed_at": "2018-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Insulin lispro",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Starting increment on his written glucose correction scale with meals",
+      "observed_at": "2018-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-5": {
+      "observation_name": "Medication indication · Metoprolol succinate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Ventricular rate control and systolic dysfunction",
+      "observed_at": "2019-03-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-6": {
+      "observation_name": "Medication indication · Atorvastatin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Secondary prevention after surgical revascularization",
+      "observed_at": "2015-03-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-7": {
+      "observation_name": "Medication indication · Tiotropium",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Long-acting bronchodilation for obstructive lung disease",
+      "observed_at": "2018-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-8": {
+      "observation_name": "Medication indication · Albuterol",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Relief of episodic wheezing",
+      "observed_at": "2018-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-9": {
+      "observation_name": "Medication indication · Lactulose",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Prevention of recurrent hepatic encephalopathy",
+      "observed_at": "2021-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-10": {
+      "observation_name": "Medication indication · Rifaximin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Prior encephalopathy despite regular lactulose",
+      "observed_at": "2021-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-32968-2026-03-18": {
+      "observation_name": "Medication indication · Clopidogrel",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Elective native LAD stenting after review of platelet recovery",
+      "observed_at": "2026-03-18 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-32968-2026-03-19": {
+      "observation_name": "Medication indication · Clopidogrel",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Six-month antiplatelet course following native LAD stent",
+      "observed_at": "2026-03-19 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-1191-2026-03-18": {
+      "observation_name": "Medication indication · Aspirin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Brief procedural antiplatelet coverage at elective PCI",
+      "observed_at": "2026-03-18 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-9997-2026-05-12": {
+      "observation_name": "Medication indication · Spironolactone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Recurrent ankle edema after normalization of potassium",
+      "observed_at": "2026-05-12 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No drug allergies. He reports bruising on combined clopidogrel and warfarin but no gastrointestinal bleeding.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Brother had bypass at 61. His father had chronic bronchitis. No known familial valve syndrome or unexplained sudden death.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Stopped alcohol in 2020 and cigarettes the same year after about 36 pack-years. Retired machinist. His daughter organizes a weekly dispenser and takes him to the anticoagulation clinic.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Clinical Frailty Scale 4. Walks on level ground, does his own washing and dressing and pauses on the incline to his mailbox. NYHA II now, previously III.",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "value_text": "ECOG 1",
+      "observed_at": "2026-12-10 11:15:00",
+      "category": "functional_status"
+    },
+    "reason-2026-03-06": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Revised plan after review of ascending aortic calcium",
+      "observed_at": "2026-03-06 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Native LAD revascularization before valve intervention",
+      "observed_at": "2026-03-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-04-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Right transfemoral tissue valve implantation",
+      "observed_at": "2026-04-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Return of mild edema as filtration recovers",
+      "observed_at": "2026-05-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-09-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "End of the planned clopidogrel course",
+      "observed_at": "2026-09-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Chest pressure on the incline near home",
+      "observed_at": "2026-12-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-11-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Re-entry CT after two venous bypasses",
+      "observed_at": "2025-11-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-09": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Low-volume valve and access planning CT",
+      "observed_at": "2026-03-09 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "One-month Doppler and electrolyte review after lower-dose diuretic restart",
+      "observed_at": "2026-05-18 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Severe aortic stenosis",
+      "era_start": "2025-09-01",
+      "era_end": "2026-04-16",
+      "occurrence_count": 1
+    },
+    "history-2": {
+      "concept_name": "Status post coronary artery bypass graft",
+      "era_start": "2015-03-20",
+      "occurrence_count": 1
+    },
+    "history-5": {
+      "concept_name": "Type 2 diabetes mellitus with hyperglycemia, insulin-dependent",
+      "era_start": "2012-01-01",
+      "occurrence_count": 1
+    },
+    "history-6": {
+      "concept_name": "Class I obesity, BMI 32.4 kg/m²",
+      "era_start": "2010-01-01",
+      "occurrence_count": 1
+    },
+    "history-7": {
+      "concept_name": "Chronic atrial fibrillation",
+      "era_start": "2019-01-01",
+      "occurrence_count": 1
+    },
+    "history-8": {
+      "concept_name": "Moderate chronic obstructive pulmonary disease",
+      "era_start": "2018-01-01",
+      "occurrence_count": 1
+    },
+    "history-9": {
+      "concept_name": "Deep vein thrombosis of the left lower limb",
+      "era_start": "2023-01-01",
+      "era_end": "2023-07-01",
+      "occurrence_count": 1
+    },
+    "I50.22": {
+      "concept_name": "Chronic systolic heart failure",
+      "era_start": "2025-09-15",
+      "occurrence_count": 1
+    },
+    "I34.0": {
+      "concept_name": "Functional mitral regurgitation",
+      "era_start": "2025-09-15",
+      "occurrence_count": 1
+    },
+    "Z79.4": {
+      "concept_name": "Long-term insulin use",
+      "era_start": "2018-01-01",
+      "occurrence_count": 1
+    },
+    "Z95.5": {
+      "concept_name": "Stent in the native left anterior descending artery",
+      "era_start": "2026-03-18",
+      "occurrence_count": 1
+    },
+    "Z95.3": {
+      "concept_name": "Transcatheter aortic bioprosthesis in place",
+      "era_start": "2026-04-16",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "I50.22": {
+      "concept_name": "Chronic systolic heart failure",
+      "concept_code": "I50.22",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-09-15"
+    },
+    "I34.0": {
+      "concept_name": "Functional mitral regurgitation",
+      "concept_code": "I34.0",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-09-15"
+    },
+    "Z79.4": {
+      "concept_name": "Long-term insulin use",
+      "concept_code": "Z79.4",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2018-01-01"
+    },
+    "Z95.5": {
+      "concept_name": "Stent in the native left anterior descending artery",
+      "concept_code": "Z95.5",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-03-18"
+    },
+    "Z95.3": {
+      "concept_name": "Transcatheter aortic bioprosthesis in place",
+      "concept_code": "Z95.3",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-04-16"
+    }
+  },
+  "drug_eras": {
+    "prior-0": {
+      "drug_name": "Warfarin",
+      "era_start": "2019-03-01",
+      "gap_days": 0
+    },
+    "prior-1": {
+      "drug_name": "Spironolactone",
+      "era_start": "2020-06-01",
+      "era_end": "2026-03-01",
+      "gap_days": 0
+    },
+    "prior-2": {
+      "drug_name": "Furosemide",
+      "era_start": "2020-06-01",
+      "gap_days": 0
+    },
+    "prior-3": {
+      "drug_name": "Insulin glargine",
+      "era_start": "2018-01-01",
+      "gap_days": 0
+    },
+    "prior-4": {
+      "drug_name": "Insulin lispro",
+      "era_start": "2018-01-01",
+      "gap_days": 0
+    },
+    "prior-5": {
+      "drug_name": "Metoprolol succinate",
+      "era_start": "2019-03-01",
+      "gap_days": 0
+    },
+    "prior-6": {
+      "drug_name": "Atorvastatin",
+      "era_start": "2015-03-01",
+      "gap_days": 0
+    },
+    "prior-7": {
+      "drug_name": "Tiotropium",
+      "era_start": "2018-06-01",
+      "gap_days": 0
+    },
+    "prior-8": {
+      "drug_name": "Albuterol",
+      "era_start": "2018-06-01",
+      "gap_days": 0
+    },
+    "prior-9": {
+      "drug_name": "Lactulose",
+      "era_start": "2021-01-01",
+      "gap_days": 0
+    },
+    "prior-10": {
+      "drug_name": "Rifaximin",
+      "era_start": "2021-01-01",
+      "gap_days": 0
+    },
+    "32968-2026-03-18": {
+      "drug_name": "Clopidogrel",
+      "era_start": "2026-03-18",
+      "era_end": "2026-03-18",
+      "gap_days": 0
+    },
+    "32968-2026-03-19": {
+      "drug_name": "Clopidogrel",
+      "era_start": "2026-03-19",
+      "era_end": "2026-09-18",
+      "gap_days": 0
+    },
+    "1191-2026-03-18": {
+      "drug_name": "Aspirin",
+      "era_start": "2026-03-18",
+      "era_end": "2026-03-19",
+      "gap_days": 0
+    },
+    "9997-2026-05-12": {
+      "drug_name": "Spironolactone",
+      "era_start": "2026-05-12",
+      "gap_days": 0
+    }
+  },
+  "medications": {
+    "32968-2026-03-18": {
+      "drug_name": "Clopidogrel",
+      "concept_code": "32968",
+      "vocabulary": "RxNorm",
+      "dose_value": 300,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "once before PCI",
+      "start_date": "2026-03-18",
+      "end_date": "2026-03-18",
+      "status": "completed",
+      "prescriber": "Roya Fenwicke, MD"
+    },
+    "32968-2026-03-19": {
+      "drug_name": "Clopidogrel",
+      "concept_code": "32968",
+      "vocabulary": "RxNorm",
+      "dose_value": 75,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2026-03-19",
+      "end_date": "2026-09-18",
+      "status": "completed",
+      "prescriber": "Roya Fenwicke, MD"
+    },
+    "1191-2026-03-18": {
+      "drug_name": "Aspirin",
+      "concept_code": "1191",
+      "vocabulary": "RxNorm",
+      "dose_value": 81,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily while admitted",
+      "start_date": "2026-03-18",
+      "end_date": "2026-03-19",
+      "status": "completed",
+      "prescriber": "Roya Fenwicke, MD"
+    },
+    "9997-2026-05-12": {
+      "drug_name": "Spironolactone",
+      "concept_code": "9997",
+      "vocabulary": "RxNorm",
+      "dose_value": 25,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "daily",
+      "start_date": "2026-05-12",
+      "status": "active",
+      "prescriber": "Ferran Lestrel, MD"
+    }
+  },
+  "procedures": {
+    "2025-12-10-94010": {
+      "procedure_name": "Office spirometry",
+      "concept_code": "94010",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-12-10",
+      "performer": "Aslen Vorne, MD",
+      "body_site": "Lungs",
+      "notes": "Post-bronchodilator FEV1 1.68 L and FVC 2.94 L."
+    },
+    "2026-03-18-92928": {
+      "procedure_name": "Drug-eluting stent in a single coronary artery",
+      "concept_code": "92928",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-03-18",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Native proximal LAD",
+      "laterality": "left",
+      "notes": "Single drug-eluting stent, normal distal flow on completion."
+    },
+    "2026-04-16-33361": {
+      "procedure_name": "Percutaneous transfemoral aortic valve replacement",
+      "concept_code": "33361",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-04-16",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Aortic valve",
+      "notes": "Right transfemoral deployment of a 26 mm tissue valve."
+    },
+    "2026-12-10-93306": {
+      "procedure_name": "Complete transthoracic echo and Doppler",
+      "concept_code": "93306",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-10",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Stable prosthetic gradient during review of recurrent effort symptoms."
+    },
+    "2026-05-18-93306": {
+      "procedure_name": "Complete transthoracic echo and Doppler",
+      "concept_code": "93306",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-05-18",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Mean prosthetic gradient 10 mmHg at one month, no pericardial effusion."
+    }
+  },
+  "measurements": {
+    "sbp-2025-09-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 124.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "sbp-2025-12-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "sbp-2026-03-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "sbp-2026-03-18": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 126.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "sbp-2026-04-16": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 121.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "sbp-2026-04-18": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 117.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "sbp-2026-05-12": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 124.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "sbp-2026-09-18": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "sbp-2026-12-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 122.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "dbp-2025-09-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "dbp-2025-12-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 69.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "dbp-2026-03-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "dbp-2026-03-18": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "dbp-2026-04-16": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "dbp-2026-04-18": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 62.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "dbp-2026-05-12": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "dbp-2026-09-18": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "dbp-2026-12-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "pulse-2025-09-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "pulse-2025-12-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 79.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "pulse-2026-03-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "pulse-2026-03-18": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "pulse-2026-04-16": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "pulse-2026-04-18": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 83.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "pulse-2026-05-12": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "pulse-2026-09-18": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "pulse-2026-12-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "o2-2025-09-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "o2-2025-12-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "o2-2026-03-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "o2-2026-03-18": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "o2-2026-04-16": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "o2-2026-04-18": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "o2-2026-05-12": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "o2-2026-09-18": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "o2-2026-12-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "plt-2025-09-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "plt-2025-12-01": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 89.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "plt-2026-03-18": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 102.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "plt-2026-04-16": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 94.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "plt-2026-04-18": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "plt-2026-05-12": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "plt-2026-09-18": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "plt-2026-12-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 92.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "hb-2025-09-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.4,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "hb-2025-12-01": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.9,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "hb-2026-03-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.5,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "hb-2026-04-16": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.7,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "hb-2026-04-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "hb-2026-05-12": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "hb-2026-09-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.0,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "hb-2026-12-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "cr-2025-09-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "cr-2026-03-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "cr-2026-04-16": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "cr-2026-04-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "cr-2026-05-12": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "cr-2026-09-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "cr-2026-12-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "k-2025-09-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "k-2025-12-01": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.9,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "k-2026-03-18": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "k-2026-04-16": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "k-2026-04-18": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.5,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-18 09:15:00"
+    },
+    "k-2026-05-12": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "k-2026-09-18": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.7,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "k-2026-12-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "bnp-2025-09-15": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2180.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2025-09-15 09:15:00"
+    },
+    "bnp-2025-12-01": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2460.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "bnp-2026-03-18": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2680.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "bnp-2026-04-16": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2540.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "bnp-2026-05-12": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 1320.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "bnp-2026-09-18": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 980.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "bnp-2026-12-10": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 1020.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "bun-2025-12-01": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 30.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "bun-2026-03-18": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 31.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "bun-2026-04-16": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 34.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "bun-2026-05-12": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 28.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "bun-2026-09-18": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 31.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "bun-2026-12-10": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 32.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "egfr-2025-12-01": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 44.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2025-12-01 09:15:00"
+    },
+    "egfr-2026-03-18": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 43,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "egfr-2026-04-16": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 40,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "egfr-2026-05-12": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 43,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "egfr-2026-09-18": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 40,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "egfr-2026-12-10": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 40,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "bili-2026-03-18": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-18 09:15:00"
+    },
+    "bili-2026-04-16": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-16 09:15:00"
+    },
+    "bili-2026-05-12": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "bili-2026-09-18": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "bili-2026-12-10": {
+      "measurement_name": "Total bilirubin",
+      "concept_code": "1975-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.7,
+      "unit": "mg/dL",
+      "reference_range_low": 0.2,
+      "reference_range_high": 1.2,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "targetinr-2026-05-12": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.2,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-12 09:15:00"
+    },
+    "targetinr-2026-09-18": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.4,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-18 09:15:00"
+    },
+    "targetinr-2026-12-10": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.3,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-10 09:15:00"
+    },
+    "targetinr-2025-10-08": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.2,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-08 09:15:00"
+    },
+    "targetinr-2025-10-29": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.3,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-29 09:15:00"
+    },
+    "targetinr-2025-12-08": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.1,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-08 09:15:00"
+    },
+    "targetinr-2026-03-06": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.2,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-06 09:15:00"
+    },
+    "targetinr-2026-03-25": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.1,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-25 09:15:00"
+    },
+    "targetinr-2026-04-22": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-22 09:15:00"
+    },
+    "targetinr-2026-04-25": {
+      "measurement_name": "INR (anticoagulation range)",
+      "concept_code": "6301-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.2,
+      "unit": "{ratio}",
+      "reference_range_low": 2,
+      "reference_range_high": 3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-25 09:15:00"
+    },
+    "cr-2026-03-06": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-06 09:15:00"
+    },
+    "k-2026-03-06": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-06 09:15:00"
+    },
+    "cr-2026-03-19": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "k-2026-03-19": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-19 09:15:00"
+    },
+    "cr-2026-04-22": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-22 09:15:00"
+    },
+    "k-2026-04-22": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-22 09:15:00"
+    },
+    "cr-2026-05-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-18 09:15:00"
+    },
+    "k-2026-05-18": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-18 09:15:00"
+    }
+  },
+  "clinical_notes": {
+    "2026-01-10-medication_review": {
+      "visit_key": "base-6",
+      "note_type": "medication_review",
+      "title": "Insulin record before fasting procedures",
+      "author": "Meya Ternall, MD",
+      "authored_at": "2026-01-10 14:10:00",
+      "content": "Medication reconciliation\nHe takes 28 units of glargine each evening. The rapid acting prescription is a meal correction scale beginning with 2 units of lispro. He sometimes checks a glucose value and then decides against lunch because of early fullness. We reviewed this sequence with his daughter and compared both pens.\n\nClinical assessment\nArrange a separate fasting plan when a date is known. Keep the meal correction sheet with the glucose meter and the basal insulin entry on the evening log. The admission team will need both records."
+    },
+    "2026-01-20-consult_note": {
+      "visit_key": "base-7",
+      "note_type": "consult_note",
+      "title": "Separating anticoagulant effect from portal thrombocytopenia",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2026-01-20 14:10:00",
+      "content": "Clinical findings\nHis left leg DVT in 2023 occurred during an interruption for gastrointestinal bleeding evaluation and has resolved. The ongoing anticoagulation indication is chronic atrial fibrillation. Splenic enlargement and portal hypertension likely account for much of the low platelet count. His laboratory INRs of 1.4 in October and 1.5 in December were below the clinic goal. Within a week the corresponding clinic values were 2.2 and 2.1. No spontaneous mucosal bleeding today.\n\nOpinion and recommendations\nReconcile INR dates with procedural holds before interpreting the liver indices. Obtain a current count and fibrinogen near surgery. If coronary stenting is chosen we will need a documented endpoint for combination antithrombotic therapy."
+    },
+    "2026-03-06-mdt_note": {
+      "visit_key": "2026-03-06",
+      "note_type": "mdt_note",
+      "title": "Revised plan after review of ascending aortic calcium",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-03-06 14:10:00",
+      "content": "Conference review\nThe surgeons find no satisfactory routine clamp site. The original mammary conduit was never used, but that advantage is outweighed by the adherent right ventricle, calcified ascending aorta and limited hepatic reserve. The right vein graft is patent. The severe proximal native LAD lesion is amenable to focal intervention. The circumflex lesion supplies a smaller territory. Potassium is down to 4.6 and creatinine to 1.8 off spironolactone.\n\nRecommendations and ownership\nWith his agreement, defer sternotomy. Obtain a low-volume planning CT, treat the LAD first if the count recovers and reassess renal function before femoral valve replacement. Reserve further circumflex work for a demonstrable symptomatic burden."
+    },
+    "2026-03-18-procedure_note": {
+      "visit_key": "2026-03-18",
+      "note_type": "procedure_note",
+      "title": "Native LAD revascularization before valve intervention",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-03-18 14:10:00",
+      "content": "Indication and technique\nPlatelets improved to 102 and creatinine to 1.7 mg/dL. Through radial access the proximal LAD stenosis was crossed and treated with a single drug-eluting stent. Final views show full expansion with brisk distal flow and no edge dissection. The circumflex was left alone to limit contrast use.\n\nFindings and disposition\nObserve overnight for access bleeding and check renal chemistry. Aspirin is limited to the hospital stay. Continue clopidogrel with monitored warfarin after discharge, with the combination to be reviewed at six months. The valve team will confirm recovery before proceeding."
+    },
+    "2026-04-16-operative_note": {
+      "visit_key": "2026-04-16",
+      "note_type": "operative_note",
+      "title": "Right transfemoral tissue valve implantation",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-04-16 14:10:00",
+      "content": "Exposure and findings\nAfter the access review and separate consent, the right common femoral artery was entered under ultrasound guidance. A 26 mm balloon-expandable bioprosthesis was positioned across the calcified valve and deployed during rapid pacing. The coronary ostia remained patent. Aortography showed trace paravalvular regurgitation. No new high-grade block.\n\nProcedure and recovery\nPercutaneous closure was satisfactory with distal pulses intact. Observe rhythm, both groins and urine output in the monitored unit. Obtain a baseline Doppler examination before discharge and coordinate resumption of anticoagulation with the access team."
+    },
+    "2026-04-18-discharge_summary": {
+      "visit_key": "2026-04-16",
+      "note_type": "discharge_summary",
+      "title": "Recovery after transfemoral valve replacement",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-04-18 14:10:00",
+      "content": "Hospital course\nAmbulating without angina or presyncope. Both groins are soft and there was no sustained conduction disturbance. Echo shows a mean prosthetic gradient of 10 mmHg. Creatinine rose from 1.8 to 2.0 mg/dL. Hemoglobin is 9.8 and platelets 86 without overt bleeding.\n\nDischarge plan\nResume the clinic warfarin schedule with early INR check and continue clopidogrel for the March stent. No maintenance aspirin. Spironolactone remains withheld. Arrange renal review, rehabilitation and a one-month structural visit. Seek immediate care for bleeding, syncope or chest pressure at rest."
+    },
+    "2026-05-12-progress_note": {
+      "visit_key": "2026-05-12",
+      "note_type": "progress_note",
+      "title": "Return of mild edema as filtration recovers",
+      "author": "Ferran Lestrel, MD",
+      "authored_at": "2026-05-12 14:10:00",
+      "content": "Interval history and examination\nThe abdominal examination shows no tense fluid but there is symmetric ankle edema. He is alert, taking meals more regularly and has not missed lactulose. Creatinine is back to 1.7, potassium 4.2 and bilirubin 1.8. NT-proBNP has fallen to 1320 pg/mL.\n\nAssessment and plan\nResume spironolactone at the lower dose of 25 mg daily with early potassium and creatinine checks. Continue 40 mg furosemide. He and his daughter will keep a morning weight record and call for increasing distention or dizziness."
+    },
+    "2026-09-18-medication_review": {
+      "visit_key": "2026-09-18",
+      "note_type": "medication_review",
+      "title": "End of the planned clopidogrel course",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-09-18 14:10:00",
+      "content": "Medication reconciliation\nSix months since the LAD stent and five months since valve implantation. He walks farther without pressure. Scattered bruising on the forearms, no melena or fall in hemoglobin. Platelets 96 and INR 2.4. There has been no interval admission for coronary symptoms.\n\nClinical assessment\nThe interventional service confirmed the final daily clopidogrel tablet today. Continue warfarin through the anticoagulation clinic for atrial fibrillation. His daughter removed clopidogrel from the next dispenser and repeated the warning signs of bleeding."
+    },
+    "2026-12-10-progress_note": {
+      "visit_key": "2026-12-10",
+      "note_type": "progress_note",
+      "title": "Chest pressure on the incline near home",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-12-10 14:10:00",
+      "content": "Interval history and examination\nOver three weeks he has noticed pressure walking uphill to the mailbox. It settles within two minutes of stopping, without rest pain, sweats or syncope. Rate controlled atrial fibrillation, clear lung bases and no new murmur. Hemoglobin 10.8, platelets 92, creatinine 1.8 and INR 2.3. The prosthetic gradient remains low.\n\nAssessment and plan\nReview the untreated circumflex territory against the earlier angiogram. I favor defining inducible ischemia before repeat catheterization. Discussed urgent reassessment for any acceleration, prolonged pressure or symptoms at rest. Send his current medication list with the referral."
+    },
+    "2025-09-15-radiology_report": {
+      "visit_key": "base-0",
+      "note_type": "radiology_report",
+      "title": "Baseline echo for exertional dyspnea",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2025-09-15 14:10:00",
+      "content": "Findings\nCalcified trileaflet aortic valve with severely restricted opening. Continuity area 0.7 cm² and mean gradient 48 mmHg averaged over comparable cycles in atrial fibrillation. LVEF 40% and moderate functional mitral regurgitation. Estimated right ventricular systolic pressure 48 mmHg.\n\nImpression\nSevere high-gradient aortic stenosis with impaired left ventricular systolic function and secondary mitral regurgitation."
+    },
+    "2025-10-15-radiology_report": {
+      "visit_key": "base-1",
+      "note_type": "radiology_report",
+      "title": "Selective native and graft angiography",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2025-10-15 14:10:00",
+      "content": "Findings\nProximal native LAD 95% stenosis with occlusion of its vein graft at the origin. Circumflex 80% stenosis. Native RCA narrowed 90% with a patent saphenous graft supplying the distal bed. No mammary bypass was constructed. The valve was not crossed.\n\nImpression\nThree-vessel disease with failed vein graft to the LAD and preserved right graft flow. Review surgical and staged percutaneous options."
+    },
+    "2025-11-01-radiology_report": {
+      "visit_key": "2025-11-01",
+      "note_type": "radiology_report",
+      "title": "Re-entry CT after two venous bypasses",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-11-01 14:10:00",
+      "content": "Findings\nThere is nearly circumferential calcification of the ascending aorta extending to the proximal arch. The right ventricular free wall abuts the posterior sternum without a clear intervening fat plane. The patent right bypass lies near the lower sternotomy margin.\n\nImpression\nDifficult repeat entry and limited conventional clamp sites. Map peripheral access if operative support is required."
+    },
+    "2025-11-15-radiology_report": {
+      "visit_key": "base-3",
+      "note_type": "radiology_report",
+      "title": "Abdominal Doppler in portal hypertension",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-11-15 14:10:00",
+      "content": "Findings\nNodular liver contour, spleen length 160 mm and small-volume perihepatic ascites. The portal vein is patent with hepatopetal flow. No discrete hepatic mass or biliary dilatation.\n\nImpression\nCirrhotic morphology with portal hypertension and splenomegaly. No portal venous occlusion."
+    },
+    "2026-03-09-radiology_report": {
+      "visit_key": "2026-03-09",
+      "note_type": "radiology_report",
+      "title": "Low-volume valve and access planning CT",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-03-09 14:10:00",
+      "content": "Findings\nSystolic annular area 489 mm². Left and right coronary heights are 15 and 17 mm. Bulky leaflet calcium without a large protruding subannular nodule. Right iliofemoral minimum lumen 7.1 mm. The left side is more tortuous and circumferentially calcified.\n\nImpression\nRight access is favored for transfemoral treatment. Near-continuous ascending aortic calcium remains a concern for conventional clamping."
+    },
+    "2026-04-17-radiology_report": {
+      "visit_key": "2026-04-16",
+      "note_type": "radiology_report",
+      "title": "Predischarge prosthetic baseline",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-04-17 14:10:00",
+      "content": "Findings\nWell-seated transcatheter valve with mean gradient 10 mmHg and trace paravalvular regurgitation. LVEF 44% with persistent moderate mitral insufficiency. Estimated right ventricular systolic pressure 41 mmHg. No pericardial effusion.\n\nImpression\nGood early prosthetic function without a significant leak. Use this examination as the postimplant comparison."
+    },
+    "2026-12-10-radiology_report": {
+      "visit_key": "2026-12-10",
+      "note_type": "radiology_report",
+      "title": "Valve assessment with recurrent effort pressure",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-12-10 13:00:00",
+      "content": "Findings\nThe bioprosthetic leaflets move freely and the mean gradient is 11 mmHg compared with 10 after implant. Trace paravalvular jet unchanged. LVEF 50%, mild mitral regurgitation and estimated RV systolic pressure 36 mmHg.\n\nImpression\nStable prosthesis with improved systolic function. The resting examination does not assess inducible ischemia."
+    },
+    "2026-05-18-radiology_report": {
+      "visit_key": "2026-05-18",
+      "note_type": "radiology_report",
+      "title": "One-month transcatheter valve assessment",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-05-18 14:35:00",
+      "content": "Findings\nThe mean gradient across the tissue valve is 10 mmHg, averaged over beats with similar preceding intervals. Trace paravalvular flow is unchanged. Left ventricular ejection fraction is 46%. Mitral regurgitation is now mild to moderate. No pericardial collection.\n\nImpression\nStable valve position and systolic flow one month after the transfemoral procedure. At review he reports improved walking on level ground. I forwarded the results and the repeat chemistry after the diuretic restart, potassium 4.6 and creatinine 1.8, to the liver team."
+    }
+  },
+  "visits": {
+    "2026-03-06": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-06 07:30:00",
+      "discharge_date": "2026-03-06 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Structural heart service"
+    },
+    "2026-03-18": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-18 07:30:00",
+      "discharge_date": "2026-03-19 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Interventional cardiology"
+    },
+    "2026-04-16": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-04-16 07:30:00",
+      "discharge_date": "2026-04-18 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Structural heart service"
+    },
+    "2026-05-12": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-12 07:30:00",
+      "discharge_date": "2026-05-12 18:30:00",
+      "attending_provider": "Ferran Lestrel, MD",
+      "department": "Hepatology"
+    },
+    "2026-09-18": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-09-18 07:30:00",
+      "discharge_date": "2026-09-18 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Cardiology"
+    },
+    "2026-12-10": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-10 07:30:00",
+      "discharge_date": "2026-12-10 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Cardiology"
+    },
+    "2025-11-01": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-11-01 07:30:00",
+      "discharge_date": "2025-11-01 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-03-09": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-09 07:30:00",
+      "discharge_date": "2026-03-09 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-05-18": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-18 07:30:00",
+      "discharge_date": "2026-05-18 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Structural heart service"
+    }
+  },
+  "imaging_series": {
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.106297889548008003836242873641354591818",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Outflow and valve Doppler",
+      "num_instances": 23
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.32734371890640189748129682996695162592",
+      "series_number": 2,
+      "modality": "XA",
+      "description": "Right coronary runs",
+      "num_instances": 52
+    },
+    "base-1-3": {
+      "study_key": "base-1",
+      "series_uid": "2.25.288271484593322653965549058467047400702",
+      "series_number": 3,
+      "modality": "XA",
+      "description": "Vein graft injections",
+      "num_instances": 64
+    },
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.19907231222629403516700643870957374842",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Sagittal sternal relationship",
+      "num_instances": 83
+    },
+    "base-3-2": {
+      "study_key": "base-3",
+      "series_uid": "2.25.126070156907214896149261585743158373870",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Portal and hepatic vein waveforms",
+      "num_instances": 12
+    },
+    "2026-03-09-CT-1": {
+      "study_key": "2026-03-09-CT",
+      "series_uid": "2.25.36354590002502699405961020886790507224",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Systolic annulus",
+      "num_instances": 158
+    },
+    "2026-03-09-CT-2": {
+      "study_key": "2026-03-09-CT",
+      "series_uid": "2.25.147294309059460318441848816807174253506",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Iliofemoral centerlines",
+      "num_instances": 87
+    },
+    "2026-04-17-US-1": {
+      "study_key": "2026-04-17-US",
+      "series_uid": "2.25.238300175111522992976214242768168745888",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Apical and parasternal cine",
+      "num_instances": 32
+    },
+    "2026-04-17-US-2": {
+      "study_key": "2026-04-17-US",
+      "series_uid": "2.25.175284039909346207661185373238969716001",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Outflow and valve Doppler",
+      "num_instances": 23
+    },
+    "2026-12-10-US-1": {
+      "study_key": "2026-12-10-US",
+      "series_uid": "2.25.202189963223360341670195980750693418290",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Apical and parasternal cine",
+      "num_instances": 32
+    },
+    "2026-12-10-US-2": {
+      "study_key": "2026-12-10-US",
+      "series_uid": "2.25.56581681856289810003301029949522416833",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Outflow and valve Doppler",
+      "num_instances": 23
+    },
+    "2026-05-18-US1": {
+      "study_key": "2026-05-18-US",
+      "series_uid": "2.25.146809084116347567510359067296930012814",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Parasternal and apical valve views",
+      "num_instances": 25
+    },
+    "2026-05-18-US2": {
+      "study_key": "2026-05-18-US",
+      "series_uid": "2.25.123289358909973990678856606486977113324",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Pulsed and continuous wave Doppler",
+      "num_instances": 21
+    }
+  },
+  "imaging_measurements": {
+    "base-3-0": {
+      "study_key": "base-3",
+      "measurement_name": "Splenic length",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Spleen",
+      "laterality": "left",
+      "value_numeric": 160,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-11-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-3"
+    },
+    "2026-03-09-CT-0": {
+      "study_key": "2026-03-09-CT",
+      "measurement_name": "Annular area",
+      "measurement_type": "area",
+      "target_lesion": false,
+      "body_site": "Aortic annulus",
+      "value_numeric": 489,
+      "unit": "mm2",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-03-09 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-03-09-CT-1"
+    },
+    "2026-03-09-CT-1": {
+      "study_key": "2026-03-09-CT",
+      "measurement_name": "Right iliofemoral minimum caliber",
+      "measurement_type": "diameter",
+      "target_lesion": false,
+      "body_site": "Iliofemoral route",
+      "laterality": "right",
+      "value_numeric": 7.1,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-03-09 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-03-09-CT-2"
+    },
+    "2026-04-17-US-0": {
+      "study_key": "2026-04-17-US",
+      "measurement_name": "Mean aortic gradient",
+      "measurement_type": "pressure",
+      "target_lesion": false,
+      "body_site": "Aortic valve",
+      "value_numeric": 10,
+      "unit": "mm[Hg]",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-04-17 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-04-17-US-2"
+    },
+    "2026-04-17-US-1": {
+      "study_key": "2026-04-17-US",
+      "measurement_name": "Left ventricular ejection fraction",
+      "measurement_type": "ejection_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 44,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-04-17 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-04-17-US-1"
+    },
+    "2026-04-17-US-2": {
+      "study_key": "2026-04-17-US",
+      "measurement_name": "Estimated RV systolic pressure",
+      "measurement_type": "pressure",
+      "target_lesion": false,
+      "body_site": "Right ventricle",
+      "laterality": "right",
+      "value_numeric": 41,
+      "unit": "mm[Hg]",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-04-17 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-04-17-US-2"
+    },
+    "2026-12-10-US-0": {
+      "study_key": "2026-12-10-US",
+      "measurement_name": "Mean aortic gradient",
+      "measurement_type": "pressure",
+      "target_lesion": false,
+      "body_site": "Aortic valve",
+      "value_numeric": 11,
+      "unit": "mm[Hg]",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-12-10 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-10-US-2"
+    },
+    "2026-12-10-US-1": {
+      "study_key": "2026-12-10-US",
+      "measurement_name": "Left ventricular ejection fraction",
+      "measurement_type": "ejection_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 50,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-12-10 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-10-US-1"
+    },
+    "2026-12-10-US-2": {
+      "study_key": "2026-12-10-US",
+      "measurement_name": "Estimated RV systolic pressure",
+      "measurement_type": "pressure",
+      "target_lesion": false,
+      "body_site": "Right ventricle",
+      "laterality": "right",
+      "value_numeric": 36,
+      "unit": "mm[Hg]",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-12-10 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-10-US-2"
+    },
+    "followup-mean": {
+      "study_key": "2026-05-18-US",
+      "series_key": "2026-05-18-US2",
+      "measurement_name": "Mean aortic gradient",
+      "measurement_type": "mean_gradient",
+      "body_site": "Aortic valve",
+      "value_numeric": 10,
+      "unit": "mm[Hg]",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-05-18 12:15:00",
+      "source": "clinician",
+      "target_lesion": false
+    },
+    "followup-ef": {
+      "study_key": "2026-05-18-US",
+      "series_key": "2026-05-18-US1",
+      "measurement_name": "Left ventricular ejection fraction",
+      "measurement_type": "ejection_fraction",
+      "body_site": "Left ventricle",
+      "value_numeric": 46,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-05-18 12:15:00",
+      "source": "clinician",
+      "target_lesion": false
+    }
+  },
+  "imaging_studies": {
+    "2026-03-09-CT": {
+      "study_uid": "2.25.256201522849677018179871172632914259728",
+      "study_date": "2026-03-09",
+      "modality": "CT",
+      "body_part": "chest_abdomen_pelvis",
+      "description": "Low-volume valve and access planning CT",
+      "accession_number": "AV5CC007AF",
+      "num_series": 2,
+      "num_instances": 245
+    },
+    "2026-04-17-US": {
+      "study_uid": "2.25.59076985163919838067707883205147126039",
+      "study_date": "2026-04-17",
+      "modality": "US",
+      "body_part": "heart",
+      "description": "Predischarge prosthetic baseline",
+      "accession_number": "AV7E59BCFD",
+      "num_series": 2,
+      "num_instances": 55
+    },
+    "2026-12-10-US": {
+      "study_uid": "2.25.178891599540211798551300483848756893966",
+      "study_date": "2026-12-10",
+      "modality": "US",
+      "body_part": "heart",
+      "description": "Valve assessment with recurrent effort pressure",
+      "accession_number": "AV016DDD94",
+      "num_series": 2,
+      "num_instances": 55
+    },
+    "2026-05-18-US": {
+      "study_uid": "2.25.32809025226015635606522734865509979730",
+      "modality": "US",
+      "study_date": "2026-05-18",
+      "description": "One-month transcatheter valve assessment",
+      "body_part": "heart",
+      "accession_number": "AVC75595A5",
+      "num_series": 2,
+      "num_instances": 46
+    }
+  }
+}

@@ -1,329 +1,191 @@
-import { useState, useRef, useEffect, type KeyboardEvent } from "react";
-import { Bold, Italic, Code, Paperclip, Link, X } from "lucide-react";
+import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { Bold, Briefcase, Code, Italic, Paperclip, X, type LucideIcon } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import type { ChannelMember, ObjectSearchResult } from "../../types";
-import { avatarColor } from "../../utils/avatarColor";
-import { ReferencePicker } from "./ReferencePicker";
+import { formatFileSize } from "../../utils/text";
+import { Initials } from "../Initials";
 import { dispatchAbbyMentionEvent } from "../abby/AbbyMentionHandler";
+import { ReferencePicker } from "./ReferencePicker";
+
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_HEIGHT_PX = 180;
+const ACCEPTED = "image/jpeg,image/png,image/gif,image/webp,.pdf,.csv,.json,.txt,.xlsx,.docx";
+
+export interface MessageReference { type: string; id: number; name: string }
 
 interface MessageComposerProps {
   channelName: string;
-  onSend: (body: string, references?: { type: string; id: number; name: string }[], files?: File[]) => void;
+  onSend: (body: string, references?: MessageReference[], files?: File[]) => void;
   disabled?: boolean;
   onKeyDown?: () => void;
   members?: ChannelMember[];
 }
 
+interface MentionState { query: string; start: number; index: number }
+
 export function MessageComposer({ channelName, onSend, disabled, onKeyDown, members = [] }: MessageComposerProps) {
   const [body, setBody] = useState("");
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [references, setReferences] = useState<ObjectSearchResult[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
+  const [rejected, setRejected] = useState<string[]>([]);
+  const [picking, setPicking] = useState(false);
+  const [mention, setMention] = useState<MentionState | null>(null);
+  const textarea = useRef<HTMLTextAreaElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
 
-  // Object references state
-  const [attachedRefs, setAttachedRefs] = useState<ObjectSearchResult[]>([]);
-  const [showRefPicker, setShowRefPicker] = useState(false);
-
-  // File attachments state
-  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  // @mentions state
-  const [mentionQuery, setMentionQuery] = useState<string | null>(null);
-  const [mentionIndex, setMentionIndex] = useState(0);
-  const [mentionStart, setMentionStart] = useState(0);
-
-  const mentionResults = mentionQuery !== null
-    ? members.filter((m) =>
-        m.user.name.toLowerCase().includes(mentionQuery.toLowerCase())
-      ).slice(0, 6)
+  const candidates = mention
+    ? members.filter((member) => member.user.name.toLowerCase().includes(mention.query.toLowerCase())).slice(0, 6)
     : [];
+  const canSend = !disabled && (body.trim().length > 0 || files.length > 0);
 
   useEffect(() => {
-    setMentionIndex(0);
-  }, [mentionQuery]);
+    const node = textarea.current;
+    if (!node) return;
+    node.style.height = "auto";
+    node.style.height = `${Math.min(node.scrollHeight, MAX_HEIGHT_PX)}px`;
+  }, [body]);
 
-  function handleChange(value: string) {
+  function change(value: string) {
     setBody(value);
+    const cursor = textarea.current?.selectionStart ?? value.length;
+    const match = /(?:^|\s)@([\p{L}\p{M}\p{N}_'-]*)$/u.exec(value.slice(0, cursor));
+    setMention(match ? { query: match[1], start: cursor - match[1].length - 1, index: 0 } : null);
+  }
 
-    const ta = textareaRef.current;
-    if (!ta) return;
-
-    const cursor = ta.selectionStart;
-    const textBeforeCursor = value.slice(0, cursor);
-
-    // Detect @mention trigger: @ at start or after whitespace
-    const match = textBeforeCursor.match(/(^|\s)@(\w*)$/);
-    if (match) {
-      setMentionQuery(match[2]);
-      setMentionStart(cursor - match[2].length - 1); // position of @
-    } else {
-      setMentionQuery(null);
-    }
+  function focusAt(position: number, end = position) {
+    requestAnimationFrame(() => {
+      textarea.current?.focus();
+      textarea.current?.setSelectionRange(position, end);
+    });
   }
 
   function insertMention(member: ChannelMember) {
-    const before = body.slice(0, mentionStart);
-    const after = body.slice(mentionStart + (mentionQuery?.length ?? 0) + 1);
+    if (!mention) return;
     const token = `@[${member.user_id}:${member.user.name}] `;
-    const newBody = `${before}${token}${after}`;
-    setBody(newBody);
-    setMentionQuery(null);
-    requestAnimationFrame(() => {
-      const ta = textareaRef.current;
-      if (ta) {
-        const pos = mentionStart + token.length;
-        ta.focus();
-        ta.setSelectionRange(pos, pos);
-      }
-    });
+    setBody(body.slice(0, mention.start) + token + body.slice(mention.start + mention.query.length + 1));
+    setMention(null);
+    focusAt(mention.start + token.length);
   }
 
-  function handleAddRef(result: ObjectSearchResult) {
-    if (!attachedRefs.some((r) => r.type === result.type && r.id === result.id)) {
-      setAttachedRefs((prev) => [...prev, result]);
-    }
-    setShowRefPicker(false);
-    textareaRef.current?.focus();
+  function wrap(mark: string) {
+    const node = textarea.current;
+    if (!node) return;
+    const { selectionStart: start, selectionEnd: end } = node;
+    setBody(body.slice(0, start) + mark + body.slice(start, end) + mark + body.slice(end));
+    focusAt(start + mark.length, end + mark.length);
   }
 
-  function handleRemoveRef(type: string, id: number) {
-    setAttachedRefs((prev) => prev.filter((r) => !(r.type === type && r.id === id)));
+  function addReference(result: ObjectSearchResult) {
+    setReferences((current) => (current.some((item) => item.type === result.type && item.id === result.id) ? current : [...current, result]));
+    setPicking(false);
+    textarea.current?.focus();
   }
 
-  function handleFileSelect() {
-    fileInputRef.current?.click();
+  function chooseFiles(event: ChangeEvent<HTMLInputElement>) {
+    const chosen = Array.from(event.target.files ?? []);
+    setFiles((current) => [...current, ...chosen.filter((file) => file.size <= MAX_FILE_BYTES)]);
+    setRejected(chosen.filter((file) => file.size > MAX_FILE_BYTES).map((file) => file.name));
+    event.target.value = "";
   }
 
-  function handleFilesChosen(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []);
-    // Max 10 MB per file
-    const valid = files.filter((f) => f.size <= 10 * 1024 * 1024);
-    setPendingFiles((prev) => [...prev, ...valid]);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  }
-
-  function handleRemoveFile(index: number) {
-    setPendingFiles((prev) => prev.filter((_, i) => i !== index));
-  }
-
-  function formatFileSize(bytes: number): string {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  }
-
-  function handleSubmit() {
+  function submit() {
+    if (!canSend) return;
     const trimmed = body.trim();
-    if (!trimmed && pendingFiles.length === 0) return;
-    const refs = attachedRefs.length > 0
-      ? attachedRefs.map((r) => ({ type: r.type, id: r.id, name: r.name }))
-      : undefined;
-    const files = pendingFiles.length > 0 ? [...pendingFiles] : undefined;
-    onSend(trimmed || "(file attachment)", refs, files);
-    // Dispatch @Abby mention event if the message contains @Abby
-    if (trimmed) {
-      dispatchAbbyMentionEvent(trimmed, "current-user");
-    }
+    onSend(
+      trimmed || "(file attachment)",
+      references.length > 0 ? references.map(({ type, id, name }) => ({ type, id, name })) : undefined,
+      files.length > 0 ? files : undefined,
+    );
+    if (trimmed) dispatchAbbyMentionEvent(trimmed);
     setBody("");
-    setAttachedRefs([]);
-    setPendingFiles([]);
-    setMentionQuery(null);
-    textareaRef.current?.focus();
+    setReferences([]);
+    setFiles([]);
+    setRejected([]);
+    setMention(null);
+    textarea.current?.focus();
   }
 
-  function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
-    // Handle mention navigation
-    if (mentionQuery !== null && mentionResults.length > 0) {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setMentionIndex((i) => Math.min(i + 1, mentionResults.length - 1));
-        return;
-      }
-      if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setMentionIndex((i) => Math.max(i - 1, 0));
-        return;
-      }
-      if (e.key === "Enter" || e.key === "Tab") {
-        e.preventDefault();
-        insertMention(mentionResults[mentionIndex]);
-        return;
-      }
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setMentionQuery(null);
-        return;
-      }
+  /** Returns true when the key belonged to the mention list. */
+  function handleMentionKey(event: KeyboardEvent<HTMLTextAreaElement>): boolean {
+    if (!mention || candidates.length === 0) return false;
+    const moves: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
+    if (event.key in moves) {
+      setMention({ ...mention, index: Math.max(0, Math.min(candidates.length - 1, mention.index + moves[event.key])) });
+    } else if (event.key === "Enter" || event.key === "Tab") {
+      insertMention(candidates[mention.index]);
+    } else if (event.key === "Escape") {
+      setMention(null);
+    } else {
+      return false;
     }
+    event.preventDefault();
+    return true;
+  }
 
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (handleMentionKey(event)) return;
     onKeyDown?.();
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSubmit();
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      submit();
     }
-  }
-
-  function wrapSelection(prefix: string, suffix: string) {
-    const ta = textareaRef.current;
-    if (!ta) return;
-    const start = ta.selectionStart;
-    const end = ta.selectionEnd;
-    const selected = body.slice(start, end);
-    const newBody = body.slice(0, start) + prefix + selected + suffix + body.slice(end);
-    setBody(newBody);
-    requestAnimationFrame(() => {
-      ta.focus();
-      ta.setSelectionRange(start + prefix.length, end + prefix.length);
-    });
   }
 
   return (
-    <div className="border-t border-white/[0.06] px-5 py-3 bg-gradient-to-t from-black/20 to-transparent">
-      <div className="relative rounded-lg border border-white/[0.08] bg-[#13131a] p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
-        <div className="text-xs text-muted-foreground mb-2">
-          Message #{channelName} — Markdown supported
+    <div className="composer">
+      <input ref={fileInput} type="file" aria-label="Attach files" multiple hidden onChange={chooseFiles} accept={ACCEPTED} />
+      {(files.length > 0 || references.length > 0) && (
+        <div className="composer-chips">
+          {files.map((file, index) => (
+            <span key={`${file.name}-${index}`} className="badge">
+              {file.name} ({formatFileSize(file.size)})
+              <button type="button" aria-label={`Remove attachment ${file.name}`} onClick={() => setFiles(files.filter((_, position) => position !== index))}><X size={13} aria-hidden="true" /></button>
+            </span>
+          ))}
+          {references.map((ref) => (
+            <span key={`${ref.type}-${ref.id}`} className="badge">
+              {ref.name}
+              <button type="button" aria-label={`Remove link to ${ref.name}`} onClick={() => setReferences(references.filter((item) => item !== ref))}><X size={13} aria-hidden="true" /></button>
+            </span>
+          ))}
         </div>
-
-        {/* Hidden file input */}
-        <input
-          ref={fileInputRef}
-          type="file"
-          aria-label="Attach files"
-          multiple
-          onChange={handleFilesChosen}
-          className="hidden"
-          accept="image/*,.pdf,.csv,.json,.txt,.xlsx,.docx"
-        />
-
-        {/* Pending file pills */}
-        {pendingFiles.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-2">
-            {pendingFiles.map((file, i) => (
-              <span
-                key={`${file.name}-${i}`}
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] text-foreground"
-              >
-                <Paperclip className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
-                <span className="max-w-[120px] truncate">{file.name}</span>
-                <span className="text-muted-foreground">({formatFileSize(file.size)})</span>
-                <button
-                  type="button"
-                  aria-label={`Remove attachment ${file.name}`}
-                  onClick={() => handleRemoveFile(i)}
-                  className="ml-0.5 rounded-full hover:bg-muted-foreground/20"
-                >
-                  <X className="h-3 w-3" aria-hidden="true" />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Attached reference pills */}
-        {attachedRefs.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-2">
-            {attachedRefs.map((ref) => (
-              <span
-                key={`${ref.type}-${ref.id}`}
-                className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] text-primary"
-              >
-                {ref.name}
-                <button
-                  onClick={() => handleRemoveRef(ref.type, ref.id)}
-                  className="ml-0.5 rounded-full hover:bg-primary/20"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Reference picker popup */}
-        {showRefPicker && (
-          <ReferencePicker
-            onSelect={handleAddRef}
-            onClose={() => setShowRefPicker(false)}
-          />
-        )}
-
-        {/* @mention autocomplete dropdown */}
-        {mentionQuery !== null && mentionResults.length > 0 && (
-          <div className="absolute bottom-full left-0 mb-1 w-64 rounded-md border border-border bg-card py-1 shadow-lg z-20">
-            {mentionResults.map((member, i) => (
-              <button
-                key={member.id}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  insertMention(member);
-                }}
-                className={`flex w-full items-center gap-2 px-3 py-1.5 text-sm ${
-                  i === mentionIndex ? "bg-muted text-foreground" : "text-foreground hover:bg-muted"
-                }`}
-              >
-                <div
-                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[8px] font-semibold text-white"
-                  style={{ backgroundColor: avatarColor(member.user_id) }}
-                >
-                  {member.user.name.split(" ").map((p) => p[0]).join("").toUpperCase().slice(0, 2)}
-                </div>
-                <span>{member.user.name}</span>
-                {member.role !== "member" && (
-                  <span className="ml-auto text-[10px] text-muted-foreground">{member.role}</span>
-                )}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <textarea
-          ref={textareaRef}
-          aria-label={`Message #${channelName}`}
-          value={body}
-          onChange={(e) => handleChange(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Write a message..."
-          rows={1}
-          disabled={disabled}
-          className="w-full resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-        />
-        <div className="flex items-center justify-between pt-2">
-          <div className="flex items-center gap-1">
-            <ToolbarButton icon={Bold} title="Bold" onClick={() => wrapSelection("**", "**")} />
-            <ToolbarButton icon={Italic} title="Italic" onClick={() => wrapSelection("*", "*")} />
-            <ToolbarButton icon={Code} title="Code" onClick={() => wrapSelection("`", "`")} />
-            <ToolbarButton icon={Link} title="Reference object" onClick={() => setShowRefPicker(!showRefPicker)} />
-            <ToolbarButton icon={Paperclip} title="Attach file" onClick={handleFileSelect} />
-          </div>
-          <button
-            onClick={handleSubmit}
-            disabled={disabled || (!body.trim() && pendingFiles.length === 0)}
-            className="rounded-md bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground transition-all duration-150 hover:bg-primary/90 hover:shadow-[0_0_12px_rgba(13,148,136,0.3)] disabled:opacity-40"
-          >
-            Send
-          </button>
+      )}
+      {rejected.length > 0 && <p role="alert" className="form-error" style={{ padding: "4px 13px 0" }}>Not attached, over 10 MB: {rejected.join(", ")}</p>}
+      {picking && <ReferencePicker onSelect={addReference} onClose={() => setPicking(false)} />}
+      {candidates.length > 0 && (
+        <div className="popover-above" role="listbox" aria-label="People to mention">
+          {candidates.map((member, index) => (
+            <button
+              key={member.id}
+              type="button"
+              role="option"
+              aria-selected={index === mention?.index}
+              className="menu-item"
+              style={index === mention?.index ? { background: "var(--surface-overlay)" } : undefined}
+              onMouseDown={(event) => { event.preventDefault(); insertMention(member); }}
+            >
+              <Initials name={member.user.name} small />{member.user.name}
+            </button>
+          ))}
         </div>
+      )}
+      <textarea ref={textarea} aria-label={`Message #${channelName}`} value={body} onChange={(event) => change(event.target.value)} onKeyDown={handleKeyDown} placeholder="Write a message..." rows={1} disabled={disabled} />
+      <div className="composer-bar">
+        <ComposerButton icon={Paperclip} label="Attach a file" onClick={() => fileInput.current?.click()} />
+        <ComposerButton icon={Briefcase} label="Link a case or patient" onClick={() => setPicking(true)} />
+        <ComposerButton icon={Bold} label="Bold" onClick={() => wrap("**")} />
+        <ComposerButton icon={Italic} label="Italic" onClick={() => wrap("*")} />
+        <ComposerButton icon={Code} label="Code" onClick={() => wrap("`")} />
+        <Button size="sm" variant="primary" disabled={!canSend} onClick={submit}>Send</Button>
       </div>
     </div>
   );
 }
 
-function ToolbarButton({
-  icon: Icon,
-  title,
-  onClick,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  onClick: () => void;
-}) {
+function ComposerButton({ icon: Icon, label, onClick }: { icon: LucideIcon; label: string; onClick: () => void }) {
   return (
-    <button
-      type="button"
-      title={title}
-      aria-label={title}
-      onClick={onClick}
-      className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-    >
-      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+    <button type="button" className="btn btn-ghost btn-icon btn-sm" title={label} aria-label={label} onClick={onClick}>
+      <Icon size={16} aria-hidden="true" />
     </button>
   );
 }

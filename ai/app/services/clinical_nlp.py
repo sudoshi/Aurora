@@ -73,6 +73,28 @@ _NEGATION_PATTERNS = [
     r"\b(?:no\s+evidence\s+of|unlikely|never)\s+",
 ]
 
+# A sentence ends at a stop before a capital, so "any sig. chest pain" stays one clause.
+# A line break ends a clause before a capital, a bullet or an empty line, not inside
+# wrapped text. "Not yet" keeps its negation.
+_CLAUSE_BREAK = re.compile(
+    r"[.!?](?=\s+[A-Z0-9\-*•])|[;:](?=\s|$)|\n(?=\s*[A-Z0-9\-*•]|\s*\n)"
+    r"|\b(?i:but|however|although|except|(?<!not )yet)\b"
+)
+
+
+def _without_overlaps(entities: list[ClinicalEntity]) -> list[ClinicalEntity]:
+    """Keep the longest match where matches of one label overlap."""
+    kept: list[ClinicalEntity] = []
+    for entity in sorted(entities, key=lambda e: (e.start - e.end, e.start)):
+        if not any(
+            entity.label == other.label
+            and entity.start < other.end
+            and other.start < entity.end
+            for other in kept
+        ):
+            kept.append(entity)
+    return sorted(kept, key=lambda e: e.start)
+
 
 class ClinicalNlpService:
     """Clinical NLP service using regex patterns + SapBERT concept linking."""
@@ -106,8 +128,15 @@ class ClinicalNlpService:
 
     def _is_negated(self, text: str, start: int) -> bool:
         """Check if entity at position is negated."""
-        # Look at the 50 characters before the entity
-        prefix = text[max(0, start - 50) : start]
+        # A negation applies within its own clause: "No fever. Pneumonia confirmed" and
+        # "denies pain but has pneumonia" both report pneumonia.
+        offset = max(0, start - 50)
+        clause_start = offset
+        # Search a little past the entity, because what follows a stop decides whether it ends the clause.
+        for boundary in _CLAUSE_BREAK.finditer(text[offset : start + 1]):
+            if offset + boundary.end() <= start:
+                clause_start = offset + boundary.end()
+        prefix = text[clause_start:start]
         for pattern in self._negation_patterns:
             if pattern.search(prefix):
                 return True
@@ -158,10 +187,7 @@ class ClinicalNlpService:
                         )
                     )
 
-        # Sort by position
-        entities.sort(key=lambda e: e.start)
-
-        return NlpResult(text=text, entities=entities)
+        return NlpResult(text=text, entities=_without_overlaps(entities))
 
     async def extract_and_link(
         self, text: str, link_concepts: bool = True

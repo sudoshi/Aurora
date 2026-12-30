@@ -42,12 +42,32 @@ function isFinitePositive(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value > 0;
 }
 
+function round(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+/** SUVmax is the region's highest value. Its mean is a different measure and is never stored as SUVmax. */
+function suvMaximum({ max, label }: OhifMeasurementPayload): OhifMeasurementValidationResult {
+  if (!isFinitePositive(max)) {
+    return { ok: false, reason: "Refused measurement: the viewer did not send the maximum SUV of this region." };
+  }
+  return { ok: true, data: { measurement_type: "suvmax", measurement_name: `[OHIF] ${label?.trim() || "ROI maximum"}`, value_as_number: round(max), unit: "SUV" } };
+}
+
+/** Water is 0 HU; fat and lung are below it. */
+function meanDensity({ mean, label }: OhifMeasurementPayload): OhifMeasurementValidationResult {
+  if (typeof mean !== "number" || !Number.isFinite(mean)) {
+    return { ok: false, reason: "Refused measurement: the mean density must be a number." };
+  }
+  return { ok: true, data: { measurement_type: "density_hu", measurement_name: `[OHIF] ${label?.trim() || "ROI Mean"}`, value_as_number: round(mean), unit: "HU" } };
+}
+
 /**
  * Validate and normalize an OHIF bridge measurement payload.
- * - Requires a finite positive numeric value and a recognized unit.
+ * - Requires a finite value and a recognized unit; only density may be zero or negative.
  * - Never saves 2D area as tumor_volume (refuses area-only measurements).
- * - Supports length / longestDiameter (mm, cm) and positive intensity (HU, SUV)
- *   only when not a 2D area measurement.
+ * - Supports length / longestDiameter (mm, cm), mean density (HU) and maximum
+ *   uptake (SUV), only when not a 2D area measurement.
  */
 export function validateOhifMeasurement(
   p: OhifMeasurementPayload,
@@ -108,29 +128,10 @@ export function validateOhifMeasurement(
     };
   }
 
-  if (p.mean != null) {
-    if (!isFinitePositive(p.mean)) {
-      return {
-        ok: false,
-        reason: "Refused measurement: value must be a finite positive number.",
-      };
-    }
+  if (p.mean != null || p.max != null) {
     const unit = RECOGNIZED_INTENSITY_UNITS[rawUnit];
-    if (!unit) {
-      return {
-        ok: false,
-        reason: "Refused measurement: unrecognized unit.",
-      };
-    }
-    return {
-      ok: true,
-      data: {
-        measurement_type: unit === "SUV" ? "suvmax" : "density_hu",
-        measurement_name: `[OHIF] ${p.label?.trim() || "ROI Mean"}`,
-        value_as_number: Math.round(p.mean * 100) / 100,
-        unit,
-      },
-    };
+    if (!unit) return { ok: false, reason: "Refused measurement: unrecognized unit." };
+    return unit === "SUV" ? suvMaximum(p) : meanDensity(p);
   }
 
   return {

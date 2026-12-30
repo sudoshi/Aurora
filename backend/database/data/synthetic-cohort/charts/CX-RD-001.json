@@ -1,0 +1,2028 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "CX-RD-001",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-FDD5DCAA",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "conditions": {
+    "R50.9": {
+      "concept_name": "Episodic fever without persistent infection",
+      "concept_code": "R50.9",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2023-07-10",
+      "resolution_date": "2026-11-17"
+    },
+    "R10.84": {
+      "concept_name": "Self-limited attacks of generalized abdominal pain",
+      "concept_code": "R10.84",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2023-09-16",
+      "resolution_date": "2026-11-17"
+    },
+    "M25.571": {
+      "concept_name": "Acute right ankle pain with synovitis",
+      "concept_code": "M25.571",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-05-14",
+      "resolution_date": "2026-05-16",
+      "laterality": "Right",
+      "body_site": "Ankle"
+    },
+    "12579009": {
+      "concept_name": "Familial Mediterranean fever",
+      "concept_code": "12579009",
+      "vocabulary": "SNOMED",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-11-17"
+    }
+  },
+  "condition_eras": {
+    "R50.9": {
+      "concept_name": "Episodic fever without persistent infection",
+      "era_start": "2023-07-10",
+      "era_end": "2026-11-17",
+      "occurrence_count": 1
+    },
+    "R10.84": {
+      "concept_name": "Self-limited attacks of generalized abdominal pain",
+      "era_start": "2023-09-16",
+      "era_end": "2026-11-17",
+      "occurrence_count": 1
+    },
+    "M25.571": {
+      "concept_name": "Acute right ankle pain with synovitis",
+      "era_start": "2026-05-14",
+      "era_end": "2026-05-16",
+      "occurrence_count": 1
+    },
+    "12579009": {
+      "concept_name": "Familial Mediterranean fever",
+      "era_start": "2026-11-17",
+      "occurrence_count": 1
+    }
+  },
+  "medications": {
+    "161-2026-02-07": {
+      "drug_name": "Acetaminophen",
+      "concept_code": "161",
+      "vocabulary": "RxNorm",
+      "dose_value": 480,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 6 hours as needed",
+      "start_date": "2026-02-07",
+      "end_date": "2026-02-09",
+      "status": "completed",
+      "prescriber": "Risa Delvine, MD"
+    },
+    "5640-2026-05-14": {
+      "drug_name": "Ibuprofen",
+      "concept_code": "5640",
+      "vocabulary": "RxNorm",
+      "dose_value": 300,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 8 hours as needed",
+      "start_date": "2026-05-14",
+      "end_date": "2026-05-16",
+      "status": "completed",
+      "prescriber": "Risa Delvine, MD"
+    },
+    "2683-2026-11-18": {
+      "drug_name": "Colchicine",
+      "concept_code": "2683",
+      "vocabulary": "RxNorm",
+      "dose_value": 0.6,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "start_date": "2026-11-18",
+      "status": "active",
+      "prescriber": "Sieva Ardel, MD"
+    }
+  },
+  "drug_eras": {
+    "161-2026-02-07": {
+      "drug_name": "Acetaminophen",
+      "era_start": "2026-02-07",
+      "era_end": "2026-02-09",
+      "gap_days": 0
+    },
+    "5640-2026-05-14": {
+      "drug_name": "Ibuprofen",
+      "era_start": "2026-05-14",
+      "era_end": "2026-05-16",
+      "gap_days": 0
+    },
+    "2683-2026-11-18": {
+      "drug_name": "Colchicine",
+      "era_start": "2026-11-18",
+      "gap_days": 0
+    }
+  },
+  "observations": {
+    "drug-161-2026-02-07": {
+      "observation_name": "Medication indication · Acetaminophen",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Fever with abdominal pain",
+      "observed_at": "2026-02-07 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-5640-2026-05-14": {
+      "observation_name": "Medication indication · Ibuprofen",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Inflammatory pain at the right ankle while drinking well",
+      "observed_at": "2026-05-14 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-2683-2026-11-18": {
+      "observation_name": "Medication indication · Colchicine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Prevention of attacks and inflammatory renal complications",
+      "observed_at": "2026-11-18 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No reported drug allergy. Lactose causes bloating without rash or respiratory symptoms.",
+      "observed_at": "2026-12-14 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Maternal uncle recalls short attacks of abdominal pain as a child. Neither parent has recurrent fever or known renal disease. Parents report no shared ancestry within three generations.",
+      "observed_at": "2026-12-14 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Lives with both parents. Missed nine school days in the spring. Plays goalkeeper when well. No household tobacco smoke.",
+      "observed_at": "2026-12-14 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Lansky 100/100 between attacks. Joins full recess and has no persistent gait limitation. Family diary documents one to two days of restricted play per attack.",
+      "observed_at": "2026-12-14 11:15:00",
+      "category": "functional_status"
+    },
+    "reason-2026-02-07": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recurrent fever and a tender abdomen",
+      "observed_at": "2026-02-07 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-08": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Abdominal symptoms resolve during observation",
+      "observed_at": "2026-02-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Assessment during a symptom-free interval",
+      "observed_at": "2026-03-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "A febrile episode with new ankle swelling",
+      "observed_at": "2026-05-14 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Resolution of the ankle effusion clinically",
+      "observed_at": "2026-05-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-29": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Brief attacks with a normal examination between spells",
+      "observed_at": "2026-05-29 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-09-04": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Attack documented at the start of the school term",
+      "observed_at": "2026-09-04 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-09-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Consent for evaluation of an inherited fever syndrome",
+      "observed_at": "2026-09-28 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-17": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Biallelic MEFV finding reconciled with the attack diary",
+      "observed_at": "2026-11-17 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First month of preventive therapy",
+      "observed_at": "2026-12-14 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Transition from investigation to longitudinal follow-up",
+      "observed_at": "2026-12-28 08:00:00",
+      "category": "visit_reason"
+    },
+    "evidence-MEFV": {
+      "observation_name": "MEFV interpretation",
+      "concept_code": "53037-8",
+      "vocabulary": "LOINC",
+      "category": "genomics",
+      "observed_at": "2026-11-17 10:20:00",
+      "value_text": "NM_000243.3:c.2080A>G (p.Met694Val) · pathogenic. Review attacks and urinary protein with the pediatric inflammatory disease team. ClinVar 2538."
+    }
+  },
+  "measurements": {
+    "crp-2026-02-07": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "crp-2026-02-08": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 56.0,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "crp-2026-03-10": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.4,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "crp-2026-05-14": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 132.0,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "crp-2026-05-29": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.2,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "crp-2026-09-04": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "crp-2026-09-28": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "crp-2026-11-17": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.6,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "crp-2026-12-14": {
+      "measurement_name": "CRP",
+      "concept_code": "1988-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/L",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "wbc-2026-02-07": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 16.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "wbc-2026-02-08": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "wbc-2026-03-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "wbc-2026-05-14": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 15.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "wbc-2026-05-29": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "wbc-2026-09-04": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 14.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "wbc-2026-09-28": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "wbc-2026-11-17": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "wbc-2026-12-14": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4.5,
+      "reference_range_high": 13.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "hb-2026-02-07": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.5,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "hb-2026-02-08": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.1,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "hb-2026-03-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.6,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "hb-2026-05-14": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.4,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "hb-2026-05-29": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.7,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "hb-2026-09-04": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.5,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "hb-2026-09-28": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.7,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "hb-2026-11-17": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.6,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "hb-2026-12-14": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.8,
+      "unit": "g/dL",
+      "reference_range_low": 11.5,
+      "reference_range_high": 15.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "plt-2026-02-07": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 344.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "plt-2026-02-08": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 357.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "plt-2026-03-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 319.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "plt-2026-05-14": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 374.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "plt-2026-05-29": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 355.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "plt-2026-09-04": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 368.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "plt-2026-09-28": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 340.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "plt-2026-11-17": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 306.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "plt-2026-12-14": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 314.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "cr-2026-02-07": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.54,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "cr-2026-02-08": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.52,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "cr-2026-03-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.51,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "cr-2026-05-14": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.56,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "cr-2026-05-29": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.55,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "cr-2026-09-04": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.57,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "cr-2026-09-28": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.56,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "cr-2026-11-17": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.55,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "cr-2026-12-14": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.54,
+      "unit": "mg/dL",
+      "reference_range_low": 0.4,
+      "reference_range_high": 0.9,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "temp-2026-02-07": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 39.4,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "temp-2026-02-08": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.7,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "temp-2026-03-10": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 36.8,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "temp-2026-05-14": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 39.2,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "temp-2026-05-29": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 36.7,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "temp-2026-09-04": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 39.1,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "temp-2026-09-28": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 36.6,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "temp-2026-11-17": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 36.7,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "temp-2026-12-14": {
+      "measurement_name": "Body temperature",
+      "concept_code": "8310-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 36.6,
+      "unit": "Cel",
+      "reference_range_low": 36,
+      "reference_range_high": 37.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "pulse-2026-02-07": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 124.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "pulse-2026-02-08": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "pulse-2026-03-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 82.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "pulse-2026-05-14": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 119.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "pulse-2026-05-29": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 81.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "pulse-2026-09-04": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 116.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "pulse-2026-09-28": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "pulse-2026-11-17": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "pulse-2026-12-14": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 110,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "sbp-2026-02-07": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 104.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "sbp-2026-02-08": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 102.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "sbp-2026-03-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 106.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "sbp-2026-05-14": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 109.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "sbp-2026-05-29": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 103.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "sbp-2026-09-04": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 105.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "sbp-2026-09-28": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 105.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "sbp-2026-11-17": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 108.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "sbp-2026-12-14": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 107.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 119,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "dbp-2026-02-07": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-07 09:15:00"
+    },
+    "dbp-2026-02-08": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 61.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-08 09:15:00"
+    },
+    "dbp-2026-03-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "dbp-2026-05-14": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-14 09:15:00"
+    },
+    "dbp-2026-05-29": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 61.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "dbp-2026-09-04": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 66.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-04 09:15:00"
+    },
+    "dbp-2026-09-28": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "dbp-2026-11-17": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 67.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "dbp-2026-12-14": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 55,
+      "reference_range_high": 79,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "wt-2026-02-07": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 34.3,
+      "unit": "kg",
+      "measured_at": "2026-02-07 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-02-08": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 34.5,
+      "unit": "kg",
+      "measured_at": "2026-02-08 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-03-10": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 35.1,
+      "unit": "kg",
+      "measured_at": "2026-03-10 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-05-14": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 35.8,
+      "unit": "kg",
+      "measured_at": "2026-05-14 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-05-29": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 36.2,
+      "unit": "kg",
+      "measured_at": "2026-05-29 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-09-04": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.0,
+      "unit": "kg",
+      "measured_at": "2026-09-04 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-09-28": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.5,
+      "unit": "kg",
+      "measured_at": "2026-09-28 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-11-17": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 38.2,
+      "unit": "kg",
+      "measured_at": "2026-11-17 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-14": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 38.5,
+      "unit": "kg",
+      "measured_at": "2026-12-14 09:15:00",
+      "reference_range_low": 32,
+      "reference_range_high": 41,
+      "abnormal_flag": "N"
+    },
+    "upcr-2026-03-10": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 200,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "upcr-2026-05-29": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 200,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "upcr-2026-09-28": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 200,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "upcr-2026-11-17": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 81.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 200,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "upcr-2026-12-14": {
+      "measurement_name": "Urine protein/creatinine ratio",
+      "concept_code": "2890-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 69.0,
+      "unit": "mg/g",
+      "reference_range_low": 0,
+      "reference_range_high": 200,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    },
+    "alt-2026-03-10": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 16.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-10 09:15:00"
+    },
+    "alt-2026-05-29": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 18.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-29 09:15:00"
+    },
+    "alt-2026-09-28": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 17.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-28 09:15:00"
+    },
+    "alt-2026-11-17": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 20.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-17 09:15:00"
+    },
+    "alt-2026-12-14": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 18.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-14 09:15:00"
+    }
+  },
+  "procedures": {
+    "2026-02-07-76705": {
+      "procedure_name": "Focused abdominal ultrasound",
+      "concept_code": "76705",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-07",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Right lower quadrant",
+      "laterality": "Right",
+      "notes": "Compressible appendix, no focal inflammatory collection."
+    },
+    "2026-05-14-76882": {
+      "procedure_name": "Focused joint sonography",
+      "concept_code": "76882",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-05-14",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Ankle",
+      "laterality": "Right",
+      "notes": "Small tibiotalar effusion with intact adjacent tendons."
+    },
+    "2026-09-28-36415": {
+      "procedure_name": "Venous blood collection",
+      "concept_code": "36415",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-09-28",
+      "performer": "Sela Wynmere, RN",
+      "body_site": "Peripheral vein",
+      "notes": "Blood collected following parental permission and child assent for the periodic fever panel."
+    }
+  },
+  "imaging_studies": {
+    "2026-02-07-US": {
+      "study_uid": "2.25.299319270648442764760065140902240872203",
+      "modality": "US",
+      "study_date": "2026-02-07",
+      "description": "Normal compressible appendix with trace free fluid",
+      "body_part": "right_lower_quadrant",
+      "laterality": "Right",
+      "accession_number": "AVD6D9E551",
+      "num_series": 2,
+      "num_instances": 18
+    },
+    "2026-05-14-US": {
+      "study_uid": "2.25.102606678278011911722623086821334019795",
+      "modality": "US",
+      "study_date": "2026-05-14",
+      "description": "Small right tibiotalar effusion without a focal extra-articular collection",
+      "body_part": "ankle",
+      "laterality": "Right",
+      "accession_number": "AV8D7E6EC5",
+      "num_series": 2,
+      "num_instances": 17
+    }
+  },
+  "imaging_series": {
+    "2026-02-07-US1": {
+      "study_key": "2026-02-07-US",
+      "series_uid": "2.25.212666093634992134132872760108459533885",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Graded compression",
+      "num_instances": 12
+    },
+    "2026-02-07-US2": {
+      "study_key": "2026-02-07-US",
+      "series_uid": "2.25.168144678620897972603270749320583176738",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Color flow",
+      "num_instances": 6
+    },
+    "2026-05-14-US1": {
+      "study_key": "2026-05-14-US",
+      "series_uid": "2.25.44570396394517641214950552758888156904",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Anterior recess longitudinal",
+      "num_instances": 8
+    },
+    "2026-05-14-US2": {
+      "study_key": "2026-05-14-US",
+      "series_uid": "2.25.1072199285233479614323033776973553073",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Tendon survey",
+      "num_instances": 9
+    }
+  },
+  "imaging_measurements": {
+    "2026-02-07-US-0": {
+      "study_key": "2026-02-07-US",
+      "series_key": "2026-02-07-US1",
+      "measurement_type": "longest_diameter",
+      "measurement_name": "Outer appendiceal diameter",
+      "body_site": "Right lower quadrant",
+      "laterality": "Right",
+      "value_numeric": 4.3,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-07 12:20:00",
+      "source": "clinician"
+    },
+    "2026-05-14-US-0": {
+      "study_key": "2026-05-14-US",
+      "series_key": "2026-05-14-US1",
+      "measurement_type": "longest_diameter",
+      "measurement_name": "Depth of joint fluid",
+      "body_site": "Ankle",
+      "laterality": "Right",
+      "value_numeric": 3.1,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-05-14 12:20:00",
+      "source": "clinician"
+    }
+  },
+  "genomic_variants": {
+    "MEFV": {
+      "gene": "MEFV",
+      "variant": "NM_000243.3:c.2080A>G (p.Met694Val)",
+      "variant_type": "SNV",
+      "chromosome": "16",
+      "position": 3243407,
+      "ref_allele": "T",
+      "alt_allele": "C",
+      "zygosity": "homozygous",
+      "allele_frequency": 0.994,
+      "clinical_significance": "pathogenic",
+      "actionability": "Review attacks and urinary protein with the pediatric inflammatory disease team.",
+      "clinvar_disease": "Familial Mediterranean fever",
+      "clinvar_review_status": "criteria provided, multiple submitters, no conflicts",
+      "genome_build": "GRCh38"
+    }
+  },
+  "visits": {
+    "2026-02-07": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-07 07:30:00",
+      "discharge_date": "2026-02-07 18:30:00",
+      "attending_provider": "Risa Delvine, MD",
+      "department": "Pediatric emergency"
+    },
+    "2026-02-08": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-08 07:30:00",
+      "discharge_date": "2026-02-08 18:30:00",
+      "attending_provider": "Risa Delvine, MD",
+      "department": "Pediatrics"
+    },
+    "2026-03-10": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-10 07:30:00",
+      "discharge_date": "2026-03-10 18:30:00",
+      "attending_provider": "Risa Delvine, MD",
+      "department": "General pediatrics"
+    },
+    "2026-05-14": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-14 07:30:00",
+      "discharge_date": "2026-05-14 18:30:00",
+      "attending_provider": "Risa Delvine, MD",
+      "department": "Pediatric assessment"
+    },
+    "2026-05-16": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-16 07:30:00",
+      "discharge_date": "2026-05-16 18:30:00",
+      "attending_provider": "Taviel Jorlen, MD",
+      "department": "Pediatric orthopedics"
+    },
+    "2026-05-29": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-29 07:30:00",
+      "discharge_date": "2026-05-29 18:30:00",
+      "attending_provider": "Sieva Ardel, MD",
+      "department": "Pediatric rheumatology"
+    },
+    "2026-09-04": {
+      "visit_type": "urgent_care",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-09-04 07:30:00",
+      "discharge_date": "2026-09-04 18:30:00",
+      "attending_provider": "Risa Delvine, MD",
+      "department": "Pediatric urgent care"
+    },
+    "2026-09-28": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-09-28 07:30:00",
+      "discharge_date": "2026-09-28 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Pediatric genetics"
+    },
+    "2026-11-17": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-17 07:30:00",
+      "discharge_date": "2026-11-17 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Inflammatory genetics clinic"
+    },
+    "2026-12-14": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-14 07:30:00",
+      "discharge_date": "2026-12-14 18:30:00",
+      "attending_provider": "Sieva Ardel, MD",
+      "department": "Pediatric rheumatology"
+    },
+    "2026-12-28": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-28 07:30:00",
+      "discharge_date": "2026-12-28 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Genetics case conference"
+    }
+  },
+  "clinical_notes": {
+    "2026-02-07-history_and_physical": {
+      "visit_key": "2026-02-07",
+      "note_type": "history_and_physical",
+      "title": "Recurrent fever and a tender abdomen",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2026-02-07 14:10:00",
+      "content": "History and examination\nIlan woke with diffuse abdominal pain and a temperature above 39 degrees. He vomited once after trying to eat. This is the third spell his father recalls since autumn. He was playing football yesterday and has no chronic diarrhea, weight loss or mouth ulcers. Temperature here is 39.4, pulse 124. He lies still with both knees flexed. Tenderness is generalized, more marked in the right lower quadrant, without a fixed mass.\n\nInvestigations and plan\nWhite count 16.2 and CRP 108. On graded compression the appendix is seen to its tip, compressible at 4.3 mm with no adjacent collection. There is trace free fluid. The surgical examiner requested serial assessment. We arranged overnight observation given the pain and initially poor oral intake."
+    },
+    "2026-02-08-discharge_summary": {
+      "visit_key": "2026-02-08",
+      "note_type": "discharge_summary",
+      "title": "Abdominal symptoms resolve during observation",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2026-02-08 14:10:00",
+      "content": "Hospital course\nHe had no further vomiting and asked for breakfast this morning. He walks upright and can hop without pain. Abdomen soft throughout, with bowel sounds present and no focal guarding. Temperature 37.7, white count 12.7 and CRP 56. The surgical team agreed that an operation was unnecessary.\n\nDischarge plan\nHis father recognized the rapid resolution as typical of the other episodes. We have no definite infectious source. The family will record temperature, location of pain and recovery time for each spell and return for persistent focal pain or deteriorating intake. A repeat inflammatory profile while completely well is booked. He can finish the short as-needed acetaminophen course at home."
+    },
+    "2026-03-10-progress_note": {
+      "visit_key": "2026-03-10",
+      "note_type": "progress_note",
+      "title": "Assessment during a symptom-free interval",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2026-03-10 14:10:00",
+      "content": "Interval history and examination\nHe has been attending school every day since leaving hospital. Weight is up to 35.1 kg and the abdominal examination is normal. There is no palpable spleen, rash or joint restriction. CRP has fallen to 1.4 and the white count to 7.3. Urine protein to creatinine is 84 mg/g. Creatinine 0.51.\n\nAssessment and plan\nReview of the family calendar suggests about a day and a half of fever per episode without a regular monthly pattern. Several were attributed to school infections although no other household member was ill. I have asked for an examination during the next episode and for the school attendance record to supplement the diary."
+    },
+    "2026-05-14-consult_note": {
+      "visit_key": "2026-05-14",
+      "note_type": "consult_note",
+      "title": "A febrile episode with new ankle swelling",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2026-05-14 14:10:00",
+      "content": "Clinical findings\nFever returned overnight with abdominal discomfort and swelling over the right ankle. There was no injury. He bears weight with a limp and permits passive movement through most of the range. Temperature 39.2, CRP 132. Focused ultrasound shows 3.1 mm of fluid in the anterior tibiotalar recess without a drainable soft tissue collection. These appearances alone do not exclude infection.\n\nOpinion and recommendations\nPediatric orthopedics examined him urgently. Blood cultures were collected. Pain and gait improved during serial examinations and he was drinking well. We arranged monitored reassessment, with a low threshold for aspiration if motion or systemic findings worsened. A short course of ibuprofen was recorded for symptomatic relief."
+    },
+    "2026-05-16-progress_note": {
+      "visit_key": "2026-05-16",
+      "note_type": "progress_note",
+      "title": "Resolution of the ankle effusion clinically",
+      "author": "Taviel Jorlen, MD",
+      "authored_at": "2026-05-16 14:10:00",
+      "content": "Interval history and examination\nHe bounded up the examination step before removing his shoes. There is no appreciable ankle swelling, warmth or bony tenderness on the right. Passive inversion and dorsiflexion are now painless. Fever and abdominal symptoms have stopped. The cultures have shown no growth so far. He has had no antibiotic treatment during this spell.\n\nAssessment and plan\nThe speed of recovery and history of similar febrile abdominal episodes merit an inflammatory assessment. I documented the affected joint on the family's timeline, stopped the as-needed ibuprofen and gave them a direct route back for recurrent swelling. They will bring the photographs taken on the first morning to the consultation."
+    },
+    "2026-05-29-consult_note": {
+      "visit_key": "2026-05-29",
+      "note_type": "consult_note",
+      "title": "Brief attacks with a normal examination between spells",
+      "author": "Sieva Ardel, MD",
+      "authored_at": "2026-05-29 14:10:00",
+      "content": "Clinical findings\nThe school record adds two short absences to the diary. Symptom-free intervals vary from weeks to months. His parents deny persistent lymph node enlargement, oral ulceration or recurrent exudative sore throat. The maternal uncle had episodes of undiagnosed abdominal pain. No known kidney failure at a young age.\n\nOpinion and recommendations\nToday the ankle contours are symmetric. He has a normal gait and no evidence of chronic synovitis. CRP 2.2 and urine protein to creatinine 86 mg/g. Recurrent serosal pain with a transient lower limb arthritis raises a periodic fever disorder. I requested joint evaluation with genetics and continued paired sampling during illness and recovery."
+    },
+    "2026-09-04-progress_note": {
+      "visit_key": "2026-09-04",
+      "note_type": "progress_note",
+      "title": "Attack documented at the start of the school term",
+      "author": "Risa Delvine, MD",
+      "authored_at": "2026-09-04 14:10:00",
+      "content": "Interval history and examination\nThe school called when he developed shivering and diffuse abdominal pain. His mother brought the diary showing an otherwise uneventful summer. He is alert, temperature 39.1, pulse 116, pressure 105/66 and drinking small amounts frequently. Abdomen is tender without rigidity or localized rebound. Both ankles are mobile. No pharyngeal exudate or palpable cervical nodes.\n\nAssessment and plan\nWhite count 14.7 and CRP 96 reproduce the previous inflammatory pattern. We reassessed him after oral fluids and reviewed the surgical warning signs with his mother. She will record the time of defervescence. The genetics appointment has been moved forward given the additional documented episode."
+    },
+    "2026-09-28-genetics_consult": {
+      "visit_key": "2026-09-28",
+      "note_type": "genetics_consult",
+      "title": "Consent for evaluation of an inherited fever syndrome",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2026-09-28 14:10:00",
+      "content": "Phenotype and pedigree\nThe September symptoms lasted 32 hours. He now weighs 37.5 kg and is back in goal for his team. CRP 1.8, creatinine 0.56 and urine protein to creatinine 72 mg/g. There is no persistent rash, lymphadenopathy or splenic enlargement. The family has recorded short attacks since 2023, usually abdominal and once involving the right ankle.\n\nCounseling and testing\nWe reviewed the possibility of recessive inheritance, the limits of a panel result and why a finding in only one copy might require additional interpretation. Both parents participated. Ilan asked whether his younger cousin would need a blood draw. We deferred family testing and collected his sample with assent."
+    },
+    "2026-11-17-genetic_report": {
+      "visit_key": "2026-11-17",
+      "note_type": "genetic_report",
+      "title": "Biallelic MEFV finding reconciled with the attack diary",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2026-11-17 14:10:00",
+      "content": "Result and interpretation\nThe laboratory reports NM_000243.3:c.2080A>G, p.Met694Val in MEFV in the homozygous state. Alternate reads comprise 99.4% of the signal. The laboratory interprets the allele as pathogenic. The episodic fever, abdominal serositis, brief unilateral ankle involvement and normalization of inflammation between attacks support familial Mediterranean fever. There is no current evidence of persistent proteinuria.\n\nCounseling\nWe discussed the result in person. His parents understand that the absence of symptoms between spells does not remove the need for surveillance. Baseline counts, creatinine and transaminase are reassuring. Pediatric rheumatology has arranged colchicine 0.6 mg twice daily beginning tomorrow. We reviewed gastrointestinal tolerance, safe storage and reporting new medications."
+    },
+    "2026-12-14-progress_note": {
+      "visit_key": "2026-12-14",
+      "note_type": "progress_note",
+      "title": "First month of preventive therapy",
+      "author": "Sieva Ardel, MD",
+      "authored_at": "2026-12-14 14:10:00",
+      "content": "Interval history and examination\nHe takes colchicine with breakfast and again with the evening meal. There was a loose stool on each of the first two days, now resolved. No new febrile day is recorded. Given his previous long gaps between spells this interval alone cannot establish efficacy. He has been attending full school days and playing without ankle pain.\n\nAssessment and plan\nWeight 38.5 kg, CRP 0.9, white count 7.2, ALT 18 and creatinine 0.54. Urine protein to creatinine remains low at 69 mg/g. We retained the current dose and sent the updated diary to the joint conference. The family would like a single school contact and a clear schedule for urine checks."
+    },
+    "2026-12-28-mdt_note": {
+      "visit_key": "2026-12-28",
+      "note_type": "mdt_note",
+      "title": "Transition from investigation to longitudinal follow-up",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2026-12-28 14:10:00",
+      "content": "Conference review\nThe group compared the February, May and September attacks with the asymptomatic blood draws. The episodic pattern, right ankle involvement and biallelic result are concordant. We agreed to close the diagnostic workup for familial Mediterranean fever while retaining renal and inflammatory surveillance. There is no basis in the available urine results to label this child with renal amyloidosis.\n\nRecommendations and ownership\nHis father will continue to mark onset and recovery on the same page of the diary. Nursing will share a school plan and arrange a first-morning urine collection with the next clinic review. We offered the parents a separate counseling appointment to address inheritance and voluntary testing."
+    },
+    "2026-02-07-radiology_report": {
+      "visit_key": "2026-02-07",
+      "note_type": "radiology_report",
+      "title": "Focused graded compression of the right lower quadrant",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-07 13:16:00",
+      "content": "Findings\nA blind-ending tubular structure arising from the cecum can be followed from base to tip. Its maximum outer diameter is 4.3 mm under gentle pressure and the lumen compresses completely. The surrounding fat is not echogenic and Doppler shows no focal increase in flow. There is trace mobile free fluid without a walled collection.\n\nImpression\nThe visualized appendix is normal on this examination. The small volume of fluid is nonspecific. The sonographic findings do not account for the intensity of the generalized pain and fever. Serial clinical examination is planned."
+    },
+    "2026-05-14-radiology_report": {
+      "visit_key": "2026-05-14",
+      "note_type": "radiology_report",
+      "title": "Targeted right ankle sonography during fever",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-05-14 13:16:00",
+      "content": "Findings\nLongitudinal images show a shallow anechoic collection at the anterior recess of the right tibiotalar joint. Maximum fluid depth is 3.1 mm. Adjacent extensor tendons glide without a focal defect. No localized subcutaneous collection or foreign body is apparent. The contralateral anterior recess is less conspicuous on a single comparison view.\n\nImpression\nSmall right ankle effusion. Imaging does not establish its cause or exclude joint infection. The pediatric and orthopedic teams were informed of the finding during their assessment of weight bearing and passive range of motion."
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "wt-2026-02-07": {
+        "sha256": "90ed90cbda0840796989074ecc921435fe0b5bfe1269e757209fd5f2c1c31d56",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-02-08": {
+        "sha256": "7a61014984a332ec21d1a712bc490af383745fb4b66d1597a1d0e2100d2e22ba",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-03-10": {
+        "sha256": "1c57714c2bde4f981ea1786e8b89d028624beb0b5911319b5dfabd54605d1ac5",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-05-14": {
+        "sha256": "52c5f1661c33004370cfcb89d0851574172d2846d32cea5afc20ed7712a49fd5",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-05-29": {
+        "sha256": "28275dbdbde855eaaaca82577d8f5a04242a29f4d0abf4b2a7b0b141843aec60",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-09-04": {
+        "sha256": "2a562212f6578e0464f6ce5773dba476512cb8d12e97b5f5868495ac41dd9bc7",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-09-28": {
+        "sha256": "e172e0e57c0638b74b93e5fd3793e00920b30c70acbe59103d41ab0393d98967",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-11-17": {
+        "sha256": "ea5007b38e78cc2eba29fb189baac821b25fa63f0837ed54397347e72f3a8732",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      },
+      "wt-2026-12-14": {
+        "sha256": "6e5f7582eaacbe74c51f948ba481971c7b0286325032cb1ad8e413499a2091e3",
+        "fill": [
+          "measurement_name",
+          "reference_range_low",
+          "reference_range_high",
+          "abnormal_flag"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "2026-02-07-US": {
+        "sha256": "26c07d1e7c28471e794882f909b1897d42716f4d92da6c12a8782cf657d6ae62",
+        "fill": [
+          "body_part"
+        ]
+      },
+      "2026-05-14-US": {
+        "sha256": "363279df782fbfb5d5d52687fb86d5f8c27d884b80741b0a4ba6b2ea8ea13137",
+        "fill": [
+          "body_part"
+        ]
+      }
+    },
+    "imaging_measurements": {
+      "2026-02-07-US-0": {
+        "sha256": "79d6d787c084ec67268908beb8431de6d3f3ca4d550e9c2f958d54378681257f",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-05-14-US-0": {
+        "sha256": "f4c829757dfcd016b7d952cfff79af137b20ea2e699747dbd60ff77513b3bfb5",
+        "fill": [
+          "measurement_type"
+        ]
+      }
+    },
+    "genomic_variants": {
+      "MEFV": {
+        "sha256": "76341d021b65fe4a9e4002a190d737140564c53a46f8390cf4a409101cd0c138",
+        "fill": [
+          "chromosome"
+        ]
+      }
+    },
+    "clinical_notes": {
+      "2026-02-07-history_and_physical": {
+        "sha256": "87f36021a1ed201f3e785f235aa77bd2fba31ac4475bb18308f887119d2f35d1",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "69f51d0033c467e82250a070324bd1ed8757cdf607e125f4b2482c20c0273a73": [
+            "author",
+            "content"
+          ]
+        }
+      },
+      "2026-02-08-discharge_summary": {
+        "sha256": "bec4a1d2acf1a8665206b4bd40efca43b1e214c251b3d15f972195d52610bf55",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "848147ec6fa851111391989a007232e179800e439bfaaf58d9bee0255aae2903": [
+            "author"
+          ]
+        }
+      },
+      "2026-03-10-progress_note": {
+        "sha256": "22cefbff1afedfe971ec4d366b1102d922398d815afce7e619d312a2591e3124",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "e4438ae19a99d6dcc42cc7227d9962ed082510d506aacd108a6b7880d7e90339": [
+            "author"
+          ]
+        }
+      },
+      "2026-05-14-consult_note": {
+        "sha256": "8eea7c2a3a4b5269c0f1086f9624ae662fe78c880279c0ac870474caf0b1ded9",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "459a431a64663cff18f7f92768aaa48f9458b3945633c8ec5c7e2bbc6abcec2a": [
+            "author"
+          ]
+        }
+      },
+      "2026-05-16-progress_note": {
+        "sha256": "5beeb116c101611f5af79ef583f595377359deb12f848602bd2ea2214f6bc9f7",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-05-29-consult_note": {
+        "sha256": "02cb8c459b20d2c0d216e1c9421e508d739b9b90730c52c1a0332855dbfb8c03",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "2a98c10573135e3e7ccf687bf7d7827aedd0d2733804bba5da77a027b5aa39f8": [
+            "author"
+          ]
+        }
+      },
+      "2026-09-04-progress_note": {
+        "sha256": "22dac1a1f9752ae1e93774d36cd30e8b7f9b624e1aaaf03dfb447b710426462d",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "c0a8ddacbfde19e15b3ca7a4881e6b95980ae9066ff789201eeed94c2f29a6b3": [
+            "author"
+          ]
+        }
+      },
+      "2026-09-28-genetics_consult": {
+        "sha256": "3df6110ac7ce4d784f239d477835f675cf75368343d9b4f0dc54cca2dac7cd44",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-11-17-genetic_report": {
+        "sha256": "8a256e591566f183603b0ec8efa852e437a05712815aec3cc359253c8e1e54d3",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-14-progress_note": {
+        "sha256": "7ae6c1fe6d8c4034d9f908645b9242e60bf9aa9fb2e1fde3285d857167f05c24",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "c705d14c65884f54b2ba0ad9243129a9dc3c654f3a56d3d433a44348fa64ef89": [
+            "author"
+          ]
+        }
+      },
+      "2026-12-28-mdt_note": {
+        "sha256": "bc0fe786614a59891e57a07a2dcb4a1e0080789e890779f1260eed9d687d2650",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-02-07-radiology_report": {
+        "sha256": "5e6d2ec8201d3fd0d108969aeec65f3bab691b9cd4409a3786f40722d9b005e1",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2026-05-14-radiology_report": {
+        "sha256": "fe7814b13606fdcddec7eaa3c0d93adb2511b4f83ffa3874bce916027cfbaff2",
+        "fill": [
+          "authored_at"
+        ]
+      }
+    },
+    "medications": {
+      "161-2026-02-07": {
+        "sha256": "09feecf4f5a4f0c3fdbdacfcaf6acd8e19da449360d09e46a61924a68efbe77e",
+        "fill": [
+          "prescriber"
+        ]
+      },
+      "2683-2026-11-18": {
+        "sha256": "65f9a302b9a463b3424a3e6ff4557d67c23c6c5b2d900c9a2ef6ac00e00d55f6",
+        "fill": [
+          "prescriber"
+        ]
+      },
+      "5640-2026-05-14": {
+        "sha256": "a9377728be58b45875d7290e1792be278ff22c76017434adc10146ef911228ae",
+        "fill": [
+          "prescriber"
+        ]
+      }
+    },
+    "visits": {
+      "2026-02-07": {
+        "sha256": "c10b8ce7466f61e8395a6972ab3575044a326314ae20be9cdac24ca714ed67ef",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-02-08": {
+        "sha256": "f86f2319eebbb27901958788a9848733efb28fc3b6dd8011c0e47210b994f679",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-03-10": {
+        "sha256": "56126119caab96343b9844025f1433255583173eff3a26dd71e3045958449657",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-05-14": {
+        "sha256": "81508ded6d714d4eafe19875e1322ef7a161f8c40f6abda9809532b143fc93d0",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-05-29": {
+        "sha256": "ab52579ced25ba846ee55e6e2d1bd5fc249ce0c88617dc2491ae23e826072502",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-09-04": {
+        "sha256": "d2997381d3f67a688b2a3478766cdc05b378439839d56bf6798da3b3bb3b921b",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-12-14": {
+        "sha256": "41a11179979d73ca00e6f24c5acc1e9cf9d2f823e5a08e9d109cf5009680ddb5",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    }
+  }
+}

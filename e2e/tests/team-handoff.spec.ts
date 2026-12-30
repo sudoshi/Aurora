@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { fixturePassword } from "./helpers";
+import { fixturePassword, submitSignIn } from "./helpers";
 
 test("assign a case by name and let the second tester vote and close a follow-up", async ({
   page, browser, baseURL,
@@ -38,7 +38,7 @@ test("assign a case by name and let the second tester vote and close a follow-up
 
   const url = "/cases/" + record.id;
   await page.goto(url);
-  await page.getByRole("tab", { name: /Team/ }).click();
+  await page.getByRole("tab", { name: /^Team/ }).click();
   await page.getByRole("button", { name: "Add Member" }).click();
   const invite = page.getByRole("dialog", { name: "Add Team Member" });
   const teammate = invite.getByRole("combobox", { name: "Teammate" });
@@ -59,7 +59,7 @@ test("assign a case by name and let the second tester vote and close a follow-up
   await page.getByPlaceholder("What is the recommendation?").fill(proposal);
   await page.getByRole("button", { name: "Propose", exact: true }).click();
   await expect(page.getByText(proposal, { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Expand decision details" }).click();
+  await page.getByRole("button", { name: /^Votes and follow-up/ }).click();
   await page.getByLabel("Follow-up task title").fill(followUp);
   await page.getByRole("button", { name: "Add follow-up", exact: true }).click();
   await expect(page.getByText(followUp, { exact: true })).toBeVisible();
@@ -69,8 +69,8 @@ test("assign a case by name and let the second tester vote and close a follow-up
     await reviewer.goto("/login");
     await reviewer.getByLabel(/email/i).fill("reviewer@aurora.example");
     await reviewer.getByLabel(/password/i).fill(fixturePassword("reviewer"));
-    await reviewer.getByRole("button", { name: /^sign in$/i }).click();
-    await expect(reviewer.getByRole("heading", { name: /dashboard/i })).toBeVisible();
+    await submitSignIn(reviewer);
+    await expect(reviewer.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await reviewer.goto("/cases");
     await reviewer.getByLabel("Search cases").fill(title);
     await reviewer.getByText(title, { exact: true }).click();
@@ -78,7 +78,7 @@ test("assign a case by name and let the second tester vote and close a follow-up
     await expect(reviewer.getByText(proposal, { exact: true })).toBeVisible();
     await reviewer.getByRole("button", { name: /^Agree/ }).click();
     await expect(reviewer.getByText("1 vote", { exact: true })).toBeVisible();
-    await reviewer.getByRole("button", { name: "Expand decision details" }).click();
+    await reviewer.getByRole("button", { name: /^Votes and follow-up/ }).click();
     const task = reviewer.getByRole("checkbox", { name: new RegExp(followUp) });
     await expect(task).not.toBeChecked();
     await task.click();
@@ -86,7 +86,7 @@ test("assign a case by name and let the second tester vote and close a follow-up
     await page.reload();
     await page.getByRole("tab", { name: "Decisions" }).click();
     await expect(page.getByText("1 vote", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Expand decision details" }).click();
+    await page.getByRole("button", { name: /^Votes and follow-up/ }).click();
     await expect(page.getByRole("checkbox", { name: new RegExp(followUp) })).toBeChecked();
   } finally {
     await reviewer.close();

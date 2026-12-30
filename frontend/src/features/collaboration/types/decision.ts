@@ -67,6 +67,9 @@ export interface DecisionFilters {
   case_id?: number;
   status?: DecisionStatus;
   decision_type?: DecisionType;
+  urgency?: string;
+  session_id?: number;
+  patient_id?: number;
   page?: number;
   per_page?: number;
 }
@@ -82,9 +85,25 @@ export interface CreateDecisionData {
   board_review?: BoardReviewData;
 }
 
+export interface UpdateDecisionData {
+  recommendation?: string;
+  rationale?: string | null;
+  guideline_reference?: string | null;
+  decision_type?: DecisionType;
+  urgency?: string;
+}
+
 export interface CastVoteData {
   vote: VoteType;
   comment?: string;
+}
+
+export interface UpdateFollowUpData {
+  title?: string;
+  description?: string | null;
+  assigned_to?: number | null;
+  due_date?: string | null;
+  status?: string;
 }
 
 export interface CreateFollowUpData {

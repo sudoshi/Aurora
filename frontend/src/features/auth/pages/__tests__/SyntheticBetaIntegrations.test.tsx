@@ -32,6 +32,7 @@ describe("VITE_SYNTHETIC_BETA disconnected external controls", () => {
       http.get("/api/genomics/clinvar/status", () =>
         HttpResponse.json({
           data: {
+            sync_available: false,
             total_variants: 100,
             pathogenic_count: 20,
             last_sync: null,
@@ -59,8 +60,8 @@ describe("VITE_SYNTHETIC_BETA disconnected external controls", () => {
     // 3. External ClinVar sync disabled with note (P/LP Only sync button removed)
     const { unmount: u3 } = renderWithProviders(<ClinVarPanel />);
     expect(screen.queryByRole("button", { name: /p\/lp only/i })).not.toBeInTheDocument();
+    expect(await screen.findByRole("note")).toHaveTextContent(/not connected to NCBI/i);
     expect(screen.getByRole("button", { name: /full sync/i })).toBeDisabled();
-    expect(screen.getByRole("note")).toHaveTextContent(/external ncbi clinvar sync is disabled/i);
     u3();
 
     // 4. Remote Matchmaker Exchange search disabled with note
@@ -69,6 +70,14 @@ describe("VITE_SYNTHETIC_BETA disconnected external controls", () => {
       screen.getByRole("button", { name: /search matchmaker exchange/i }),
     ).toBeDisabled();
     expect(screen.getByRole("note")).toHaveTextContent(/matchmaker exchange/i);
+  });
+
+  it("enables drafting and says where questions go once a model is connected", () => {
+    vi.stubEnv("VITE_SYNTHETIC_BETA", "true");
+    vi.stubEnv("VITE_AI_CONNECTED", "true");
+    renderWithProviders(<AbbyDecisionDraft caseId={3} />);
+    expect(screen.getByRole("button", { name: /draft with abby/i })).toBeEnabled();
+    expect(screen.getByRole("note", { name: "Where your questions go" })).toHaveTextContent(/sent to Google/);
   });
 
   it("keeps external integration triggers enabled in standard builds", () => {

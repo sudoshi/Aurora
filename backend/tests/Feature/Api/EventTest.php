@@ -2,6 +2,7 @@
 
 use App\Models\Event;
 use App\Models\User;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     $this->user = User::factory()->create([
@@ -104,6 +105,7 @@ describe('PUT /api/events/{id}', function () {
     it('updates an existing event', function () {
         $event = Event::factory()->create([
             'title' => 'Original Title',
+            'created_by' => $this->user->id,
         ]);
 
         $response = $this->actingAs($this->user, 'sanctum')
@@ -135,7 +137,7 @@ describe('PUT /api/events/{id}', function () {
 
 describe('DELETE /api/events/{id}', function () {
     it('deletes an existing event', function () {
-        $event = Event::factory()->create();
+        $event = Event::factory()->create(['created_by' => $this->user->id]);
 
         $response = $this->actingAs($this->user, 'sanctum')
             ->deleteJson("/api/events/{$event->id}");
@@ -174,5 +176,45 @@ describe('GET /api/events/upcoming', function () {
             ->getJson('/api/events/upcoming?limit=3');
 
         $response->assertStatus(200);
+    });
+});
+
+describe('calendar ownership', function () {
+    it('records who added an entry and names people without their contact details', function () {
+        $colleague = User::factory()->create(['is_active' => true]);
+        $id = $this->actingAs($this->user, 'sanctum')->postJson('/api/events', [
+            'title' => 'Grand rounds', 'time' => now()->addDay()->toIso8601ZuluString(), 'duration' => 60,
+            'location' => 'Auditorium', 'category' => 'educational', 'team_members' => [['user_id' => $colleague->id]],
+        ])->assertCreated()->assertJsonPath('data.created_by', $this->user->id)->json('data.id');
+
+        $row = collect($this->getJson('/api/events')->json('data'))->firstWhere('id', $id);
+        expect($row['creator'])->toBe(['id' => $this->user->id, 'name' => $this->user->name])
+            ->and(array_keys($row['team_members'][0]))->toEqualCanonicalizing(['id', 'name', 'pivot']);
+    });
+
+    it('lets only the person who added an entry, or an administrator, change or delete it', function () {
+        $event = Event::factory()->create(['created_by' => $this->user->id, 'title' => 'Mine']);
+        $other = User::factory()->create(['is_active' => true, 'must_change_password' => false]);
+
+        $this->actingAs($other, 'sanctum')->putJson("/api/events/{$event->id}", ['title' => 'Taken'])->assertForbidden();
+        $this->deleteJson("/api/events/{$event->id}")->assertForbidden();
+        $this->getJson("/api/events/{$event->id}")->assertOk()->assertJsonPath('data.title', 'Mine');
+
+        Role::findOrCreate('admin', 'web');
+        $other->assignRole('admin');
+        $this->actingAs($other->fresh(), 'sanctum')->putJson("/api/events/{$event->id}", ['title' => 'Corrected'])->assertOk();
+        $this->deleteJson("/api/events/{$event->id}")->assertOk();
+    });
+
+    it('lists the soonest first when asked, and refuses an impossible length', function () {
+        $later = Event::factory()->create(['time' => now()->addDays(9)]);
+        $soon = Event::factory()->create(['time' => now()->addDays(2)]);
+        Event::factory()->create(['time' => now()->subDay()]);
+
+        $ids = $this->actingAs($this->user, 'sanctum')
+            ->getJson('/api/events?order=asc&start_date='.now()->toIso8601ZuluString())->json('data.*.id');
+        expect($ids)->toBe([$soon->id, $later->id]);
+
+        $this->putJson("/api/events/{$soon->id}", ['duration' => 0])->assertUnprocessable();
     });
 });

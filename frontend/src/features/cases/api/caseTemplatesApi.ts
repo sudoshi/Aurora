@@ -14,3 +14,8 @@ export const getCaseTemplates = (activeOnly = true): Promise<CaseTemplate[]> =>
   apiClient
     .get("/case-templates", { params: activeOnly ? { active: 1 } : {} })
     .then((r) => unwrap<CaseTemplate[]>(r));
+
+export const getCaseTemplate = (slug: string): Promise<CaseTemplate> =>
+  apiClient
+    .get(`/case-templates/${encodeURIComponent(slug)}`)
+    .then((r) => unwrap<CaseTemplate>(r));

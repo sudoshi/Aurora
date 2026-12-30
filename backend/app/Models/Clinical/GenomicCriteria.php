@@ -2,6 +2,7 @@
 
 namespace App\Models\Clinical;
 
+use App\Models\Concerns\SharedByAuthor;
 use App\Models\User;
 use Database\Factories\Clinical\GenomicCriteriaFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GenomicCriteria extends Model
 {
-    use HasFactory;
+    use HasFactory, SharedByAuthor;
 
     protected $connection = 'pgsql';
 

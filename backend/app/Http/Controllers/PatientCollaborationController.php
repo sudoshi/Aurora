@@ -25,12 +25,11 @@ class PatientCollaborationController extends Controller
             $discussionsQuery->where('domain', $domain);
         }
 
-        // Standalone tasks
+        // Standalone tasks. Open work is never cut short: a hidden overdue item is a risk.
         $tasksQuery = $patientModel->tasks()
             ->with(['assignee:id,name', 'creator:id,name'])
             ->pending()
-            ->orderByDesc('created_at')
-            ->limit(10);
+            ->orderByDesc('created_at');
         if ($domain) {
             $tasksQuery->forDomain($domain);
         }
@@ -40,15 +39,13 @@ class PatientCollaborationController extends Controller
             ->visibleTo($user)
             ->with(['assignee:id,name', 'decision:id,recommendation'])
             ->whereIn('status', ['pending', 'in_progress'])
-            ->orderByDesc('created_at')
-            ->limit(10);
+            ->orderByDesc('created_at');
 
         // Flags
         $flagsQuery = $patientModel->flags()
             ->with(['flagger:id,name'])
             ->unresolved()
-            ->orderByDesc('created_at')
-            ->limit(10);
+            ->orderByDesc('created_at');
         if ($domain) {
             $flagsQuery->forDomain($domain);
         }

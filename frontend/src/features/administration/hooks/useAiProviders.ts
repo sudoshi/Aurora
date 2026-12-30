@@ -3,8 +3,8 @@ import {
   activateAiProvider,
   disableAiProvider,
   enableAiProvider,
-  fetchAiProvider,
   fetchAiProviders,
+  fetchAiUsage,
   fetchServiceDetail,
   fetchSystemHealth,
   testAiProvider,
@@ -14,12 +14,13 @@ import {
 const QUERY_KEY = "ai-providers";
 const HEALTH_KEY = "system-health";
 
-export function useAiProviders() {
-  return useQuery({ queryKey: [QUERY_KEY], queryFn: fetchAiProviders });
+/** Super-admins only; pass false for anyone else. */
+export function useAiProviders(enabled = true) {
+  return useQuery({ queryKey: [QUERY_KEY], queryFn: fetchAiProviders, enabled });
 }
 
-export function useAiProvider(type: string) {
-  return useQuery({ queryKey: [QUERY_KEY, type], queryFn: () => fetchAiProvider(type) });
+export function useAiUsage(enabled: boolean) {
+  return useQuery({ queryKey: [QUERY_KEY, "usage"], queryFn: fetchAiUsage, enabled, refetchInterval: 60_000 });
 }
 
 export function useUpdateAiProvider() {

@@ -1,31 +1,34 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getDecisions,
   getDecision,
   createDecision,
-  updateDecisionStatus,
+  updateDecision,
   finalizeDecision,
   castVote,
   getVotes,
   getFollowUps,
   createFollowUp,
-  updateFollowUpStatus,
+  updateFollowUp,
   getDecisionDashboard,
 } from "../api/decisionsApi";
 import type {
   DecisionFilters,
   CreateDecisionData,
-  DecisionStatus,
+  UpdateDecisionData,
+  UpdateFollowUpData,
   CastVoteData,
   CreateFollowUpData,
 } from "../types/decision";
 
 // ── Decision queries ─────────────────────────────────────────────────────────
 
-export const useDecisions = (filters: DecisionFilters = {}) =>
+export const useDecisions = (filters: DecisionFilters = {}, enabled = true) =>
   useQuery({
     queryKey: ["decisions", filters],
     queryFn: () => getDecisions(filters),
+    placeholderData: keepPreviousData,
+    enabled,
   });
 
 export const useDecision = (id: number) =>
@@ -50,20 +53,16 @@ export const useCreateDecision = () => {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["decisions"] });
       qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
 
-export const useUpdateDecisionStatus = () => {
+export const useUpdateDecision = () => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, status }: { id: number; status: DecisionStatus }) =>
-      updateDecisionStatus(id, status),
-    onSuccess: (_data, variables) => {
-      qc.invalidateQueries({ queryKey: ["decisions"] });
-      qc.invalidateQueries({ queryKey: ["decisions", variables.id] });
-      qc.invalidateQueries({ queryKey: ["cases"] });
-    },
+    mutationFn: ({ id, data }: { id: number; data: UpdateDecisionData }) => updateDecision(id, data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["decisions"] }),
   });
 };
 
@@ -83,6 +82,7 @@ export const useFinalizeDecision = () => {
       qc.invalidateQueries({ queryKey: ["decisions"] });
       qc.invalidateQueries({ queryKey: ["decisions", id] });
       qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
@@ -113,6 +113,7 @@ export const useCastVote = () => {
         queryKey: ["decisions", variables.decisionId, "votes"],
       });
       qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
@@ -142,6 +143,7 @@ export const useCreateFollowUp = () => {
         queryKey: ["decisions", variables.decisionId, "follow-ups"],
       });
       qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
@@ -155,10 +157,22 @@ export const useUpdateFollowUpStatus = () => {
     }: {
       followUpId: number;
       status: string;
-    }) => updateFollowUpStatus(followUpId, status),
+    }) => updateFollowUp(followUpId, { status }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["decisions"] });
       qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
+    },
+  });
+};
+
+export const useUpdateFollowUp = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ followUpId, data }: { followUpId: number; data: UpdateFollowUpData }) => updateFollowUp(followUpId, data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["decisions"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };

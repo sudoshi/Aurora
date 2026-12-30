@@ -47,7 +47,7 @@ if (process.env.AURORA_BETA_BASELINE === "1") {
       await first.getByLabel(/email/i).fill("reviewer@aurora.example");
       await first.getByLabel(/password/i).fill(fixturePassword("reviewer"));
       await first.getByRole("button", { name: /^sign in$/i }).click();
-      await expect(first.getByRole("heading", {name:/dashboard/i})).toBeVisible();
+      await expect(first.getByRole("heading", {name:"Today", exact:true})).toBeVisible();
       const readers = [first, ...await Promise.all([1,2,3].map(() => reader.newPage()))];
       const clients = [sender, ...readers];
       // Track only transport outcomes, never request headers, channel payloads
@@ -80,7 +80,7 @@ if (process.env.AURORA_BETA_BASELINE === "1") {
       await Promise.all(clients.map(async (page) => {
         if (page !== sender) measureFrame(page,received,pending,subscriptions);
         await page.goto("/imaging");
-        await expect(page.getByRole("link",{name:"Details"}).first()).toBeVisible();
+        await expect(page.getByRole("table").getByRole("link").first()).toBeVisible();
       }));
       for (let i=0; i<6; i++) {
         await Promise.all(clients.map(async page => {

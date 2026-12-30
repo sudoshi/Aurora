@@ -9,6 +9,7 @@ use App\Models\Clinical\ClassificationCriterion;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\VariantClassification;
 use App\Services\Genomics\Acmg\AcmgCriteriaCatalog;
+use App\Services\Genomics\Acmg\ClassificationLockedException;
 use App\Services\Genomics\Acmg\ClassificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -46,6 +47,19 @@ class VariantClassificationController extends Controller
         return ApiResponse::success($classification->load('criteria'), 'Created', 201);
     }
 
+    /** Every classification of a variant, newest first. */
+    public function index(int $variant): JsonResponse
+    {
+        GenomicVariant::findOrFail($variant);
+
+        return ApiResponse::success(
+            VariantClassification::with('criteria')
+                ->where('genomic_variant_id', $variant)
+                ->orderByDesc('id')
+                ->get()
+        );
+    }
+
     public function show(int $classification): JsonResponse
     {
         $model = VariantClassification::with(['criteria', 'variant:id,gene'])->findOrFail($classification);
@@ -65,20 +79,24 @@ class VariantClassificationController extends Controller
                 $request->user()->id,
                 $request->validated()['rationale'] ?? null,
             );
+        } catch (ClassificationLockedException $e) {
+            return ApiResponse::error($e->getMessage(), 409);
         } catch (InvalidArgumentException $e) {
             return ApiResponse::error($e->getMessage(), 422);
         }
 
-        return ApiResponse::success($this->service->recompute($model->fresh('criteria')));
+        return ApiResponse::success($model->fresh('criteria'));
     }
 
     public function destroyCriterion(int $criterion): JsonResponse
     {
         $model = ClassificationCriterion::findOrFail($criterion);
-        $classification = $model->classification;
-        $model->delete();
 
-        return ApiResponse::success($this->service->recompute($classification->fresh('criteria')));
+        try {
+            return ApiResponse::success($this->service->removeCriterion($model));
+        } catch (ClassificationLockedException $e) {
+            return ApiResponse::error($e->getMessage(), 409);
+        }
     }
 
     public function confirm(ConfirmClassificationRequest $request, int $classification): JsonResponse
@@ -92,6 +110,8 @@ class VariantClassificationController extends Controller
                 $request->user()->id,
                 $request->validated()['override_reason'] ?? null,
             );
+        } catch (ClassificationLockedException $e) {
+            return ApiResponse::error($e->getMessage(), 409);
         } catch (InvalidArgumentException $e) {
             return ApiResponse::error($e->getMessage(), 422);
         }

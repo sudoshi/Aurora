@@ -7,7 +7,7 @@ test.describe("Rare-disease diagnostic odyssey", () => {
 
     // Worklist heading
     await expect(
-      page.getByRole("heading", { name: /rare-disease odysseys/i })
+      page.getByRole("heading", { name: "Rare disease", exact: true })
     ).toBeVisible();
 
     // Open the create-odyssey dialog ("+ New Odyssey" button)
@@ -15,7 +15,7 @@ test.describe("Rare-disease diagnostic odyssey", () => {
 
     // Dialog renders with role="dialog" and the "New Diagnostic Odyssey" title
     await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByText(/new diagnostic odyssey/i)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "New diagnostic odyssey" })).toBeVisible();
   });
 });
 
@@ -27,9 +27,9 @@ test("capture observed and absent example terms offline and export a Phenopacket
   await page.getByRole("button", { name: /new odyssey/i }).click();
   const create = page.getByRole("dialog");
   await create.getByLabel("Patient").fill("SYN-PAGE-001");
-  await create.locator("li button").first().click();
+  await create.getByRole("option").first().click();
   await create.getByLabel("Title").fill(title);
-  await create.getByRole("button", { name: "Create" }).click();
+  await create.getByRole("button", { name: "Create odyssey" }).click();
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
   await page.getByRole("button", { name: "Phenotyping", exact: true }).click();
   await expect(page.locator('[aria-current="step"]')).toHaveText("Phenotyping");
@@ -41,7 +41,7 @@ test("capture observed and absent example terms offline and export a Phenopacket
     await expect(page.getByRole("option", { name: new RegExp(label) })).toBeVisible();
     await search.press("ArrowDown");
     await search.press("Enter");
-    if (excluded) await page.getByLabel("Explicitly absent").check();
+    if (excluded) await page.getByLabel("Looked for and not present").check();
     await page.getByRole("button", { name: "Add phenotype" }).click();
     await expect(page.getByRole("button", { name: "Remove " + label })).toBeVisible();
   }

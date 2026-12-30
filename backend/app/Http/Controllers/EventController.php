@@ -9,6 +9,7 @@ use App\Models\Event;
 use App\Services\EventService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class EventController extends Controller
 {
@@ -21,7 +22,7 @@ class EventController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $filters = $request->only(['search', 'start_date', 'end_date', 'category', 'per_page']);
+        $filters = $request->only(['search', 'start_date', 'end_date', 'category', 'order', 'per_page']);
 
         $events = $this->eventService->list($filters);
 
@@ -33,7 +34,7 @@ class EventController extends Controller
      */
     public function show(Event $event): JsonResponse
     {
-        $event->load(['teamMembers', 'patients']);
+        $event->load(['teamMembers', 'patients', 'creator:id,name']);
 
         $eventData = $event->toArray();
 
@@ -61,7 +62,7 @@ class EventController extends Controller
      */
     public function store(StoreEventRequest $request): JsonResponse
     {
-        $event = $this->eventService->create($request->validated());
+        $event = $this->eventService->create([...$request->validated(), 'created_by' => $request->user()->id]);
 
         return ApiResponse::success($event, 'Event created successfully.', 201);
     }
@@ -71,6 +72,8 @@ class EventController extends Controller
      */
     public function update(UpdateEventRequest $request, Event $event): JsonResponse
     {
+        Gate::authorize('manage', $event);
+
         $updatedEvent = $this->eventService->update($event, $request->validated());
 
         return ApiResponse::success($updatedEvent, 'Event updated successfully.');
@@ -81,6 +84,8 @@ class EventController extends Controller
      */
     public function destroy(Event $event): JsonResponse
     {
+        Gate::authorize('manage', $event);
+
         $this->eventService->delete($event);
 
         return ApiResponse::success(null, 'Event deleted successfully.');

@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { renderWithProviders, resetStores } from "@/test/utils";
 import type { ImagingMeasurement, MeasurementSource } from "../types";
 import MeasurementPanel from "./MeasurementPanel";
@@ -48,6 +49,11 @@ vi.mock("../hooks/useImaging", () => ({
   }),
   useCreateMeasurement: () => ({ mutate: vi.fn(), isPending: false }),
   useDeleteMeasurement: () => ({ mutate: vi.fn(), isPending: false }),
+  useUpdateMeasurement: () => ({ mutate: vi.fn(), isPending: false }),
+  useSuggestTemplate: () => ({
+    data: { template: "recist", fields: [{ type: "longest_diameter", name: "Target Lesion 1", unit: "mm" }], rationale: "CT" },
+    isError: false,
+  }),
   useAiExtractMeasurements: () => ({
     mutate: vi.fn(),
     isPending: false,
@@ -62,16 +68,25 @@ describe("MeasurementPanel source provenance", () => {
   });
 
   it("renders a Source column", () => {
-    renderWithProviders(<MeasurementPanel studyId={1} personId={10} />);
+    renderWithProviders(<MeasurementPanel studyId={1} />);
     expect(screen.getByText("Source")).toBeInTheDocument();
   });
 
   it("labels clinician-entered and computed measurements with accessible text", () => {
-    renderWithProviders(<MeasurementPanel studyId={1} personId={10} />);
+    renderWithProviders(<MeasurementPanel studyId={1} />);
 
     // Not color-only: each provenance is conveyed by an explicit text label.
     expect(screen.getByText("Clinician")).toBeInTheDocument();
     expect(screen.getByText("AI / computed")).toBeInTheDocument();
     expect(screen.getByText("Unspecified")).toBeInTheDocument();
+  });
+
+  it("starts a measurement from the suggested template", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<MeasurementPanel studyId={1} />);
+    await user.click(screen.getByRole("button", { name: "Target Lesion 1 (mm)" }));
+    expect(screen.getByLabelText("Name")).toHaveValue("Target Lesion 1");
+    expect(screen.getByLabelText("Unit")).toHaveValue("mm");
+    expect(screen.getByLabelText("Target lesion")).toBeChecked();
   });
 });

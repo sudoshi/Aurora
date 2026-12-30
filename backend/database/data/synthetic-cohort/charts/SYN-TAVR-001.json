@@ -1,0 +1,1986 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "SYN-TAVR-001",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-4F94B6C0",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "cases": {
+      "base-0": {
+        "sha256": "1f239f574e77c888e01ee9753a1c356e58ea2198033a639cc4d556481a07afa4",
+        "set": {
+          "clinical_question": "Does her exertional limitation warrant valve replacement now, and how do the transfemoral anatomy, recovery needs and her wish to remain independent affect the choice of approach?",
+          "summary": "At 82 she reports NYHA II symptoms with a valve area of 0.8 cm², mean gradient 44 mmHg and LVEF 55%. Five meters took 6.2 seconds. Creatinine is 1.1 mg/dL. The supplied STS-PROM of 3.1% is a fictional input and was not calculated by Aurora.",
+          "scheduled_at": "2026-12-31 14:00:00",
+          "created_at": "2026-12-16 11:06:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "02d385067b72cd2a8cd455b33cc31803d81a1f9e28e271a67a4c8e70d2e00eae": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "patients": {
+      "base-0": {
+        "sha256": "5dd4abaeb02a145a23e03af3eaa4f40a84f1830232cbb6921eeeeda46360ac9d",
+        "set": {
+          "first_name": "Elowen",
+          "last_name": "Marvale",
+          "race": "White",
+          "ethnicity": "Not Hispanic or Latino"
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "b0f00ef87187e9b59e46d8e98058e3c30688b3beedd81f9ea82db691a281499f",
+        "set": {
+          "body_site": "Aortic valve",
+          "onset_date": "2026-04-29"
+        }
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "ef05107ed3bffa93f34e0d24381ea92052ff856c3ee5a20c874f9bbc1f667290",
+        "set": {
+          "study_uid": "2.25.187185633125877120108004117764488142211",
+          "body_part": "heart",
+          "num_series": 3,
+          "num_instances": 39,
+          "description": "Repeat Doppler for progressive exertional dyspnea",
+          "accession_number": "AVBA9D4CEB",
+          "study_date": "2026-11-24"
+        }
+      },
+      "base-1": {
+        "sha256": "4cd2d3e4052f814e60a24dda1531dfd08a996d881694073a8d00c6e6a3c03fbd",
+        "set": {
+          "study_uid": "2.25.281345805494811748111106094570034655431",
+          "body_part": "heart_and_iliofemoral_arteries",
+          "num_series": 3,
+          "num_instances": 396,
+          "description": "Valve sizing and transfemoral access CT",
+          "accession_number": "AVB6715F82",
+          "study_date": "2026-12-15"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "83b269f7c2862866802ec6547e93f3149c2423e7620469b1c3df692b0ba3879a",
+        "set": {
+          "series_uid": "2.25.31926831988097842825756870833499960706",
+          "description": "Parasternal valve views",
+          "num_instances": 12
+        }
+      },
+      "base-1": {
+        "sha256": "ded7c0b2b19becdf2f8e6cfc3b6b8e933efb4a20129cc5c66023ca47f32aae27",
+        "set": {
+          "series_uid": "2.25.65218205181101241051943692193577865773",
+          "description": "ECG-gated systolic root",
+          "num_instances": 210
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0": {
+        "sha256": "17a0f86c79fc000d62387f8d0d4c9e3cc9a0072ecf9f1cc80e11b5b48aff1e87",
+        "set": {
+          "measurement_name": "Effective aortic orifice",
+          "measurement_type": "valve_area",
+          "body_site": "Aortic valve",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2026-11-24 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-3"
+        }
+      },
+      "base-1": {
+        "sha256": "820127ed6f3ab0de43705079494d38a999e364017e827a394d51fe5b20b69802",
+        "set": {
+          "measurement_name": "Mean systolic gradient",
+          "measurement_type": "mean_gradient",
+          "body_site": "Aortic valve",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2026-11-24 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-3"
+        }
+      },
+      "base-2": {
+        "sha256": "e4557309f1febdee08230e614c6d62b21dd9ee96274d1de35513cd340b2d493b",
+        "set": {
+          "measurement_name": "Left ventricular ejection fraction",
+          "measurement_type": "ejection_fraction",
+          "body_site": "Left ventricle",
+          "laterality": "left",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2026-11-24 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      }
+    },
+    "clinical_notes": {
+      "2026-04-29-radiology_report": {
+        "sha256": "5171ebb9ca5721195690cc32ee8386c0fc2c49bb217c53ecc79d3ed46f20d6cd",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2026-08-21-progress_note": {
+        "sha256": "d184c41471c236449acdaaf8bda0f9ee2e2c734614c535c78c5c2c6fa9597ca8",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-17-progress_note": {
+        "sha256": "8c576b492d7b551b1ee0414d79d95b6da4ce55d232a2d0d260a22074c16547eb",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-12-22-consult_note": {
+        "sha256": "ab8800091f37bb1a2a7bb3479620c8ef9f1bf3e1bb63634234e81509cbd7cc09",
+        "fill": [
+          "author"
+        ]
+      }
+    },
+    "visits": {
+      "2026-12-22": {
+        "sha256": "723eda6905ca0badec240a2b92edfe6a2546a8b2917eba64ff34edebec8f1f12",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Nonrheumatic aortic (valve) stenosis",
+      "era_start": "2026-04-29",
+      "occurrence_count": 1
+    },
+    "I10": {
+      "concept_name": "Essential hypertension",
+      "era_start": "2014-08-12",
+      "occurrence_count": 1
+    },
+    "E78.00": {
+      "concept_name": "Hypercholesterolemia",
+      "era_start": "2018-09-21",
+      "occurrence_count": 1
+    },
+    "M17.0": {
+      "concept_name": "Primary osteoarthritis of both knees",
+      "era_start": "2020-02-17",
+      "occurrence_count": 1
+    },
+    "N18.31": {
+      "concept_name": "Chronic kidney disease, stage 3a",
+      "era_start": "2026-08-21",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "I10": {
+      "concept_name": "Essential hypertension",
+      "concept_code": "I10",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2014-08-12"
+    },
+    "E78.00": {
+      "concept_name": "Hypercholesterolemia",
+      "concept_code": "E78.00",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2018-09-21"
+    },
+    "M17.0": {
+      "concept_name": "Primary osteoarthritis of both knees",
+      "concept_code": "M17.0",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2020-02-17",
+      "laterality": "bilateral",
+      "body_site": "Knees"
+    },
+    "N18.31": {
+      "concept_name": "Chronic kidney disease, stage 3a",
+      "concept_code": "N18.31",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-08-21"
+    }
+  },
+  "medications": {
+    "17767-2014-08-12": {
+      "drug_name": "Amlodipine",
+      "concept_code": "17767",
+      "vocabulary": "RxNorm",
+      "dose_value": 5,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "each morning",
+      "start_date": "2014-08-12",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "301542-2018-09-21": {
+      "drug_name": "Rosuvastatin",
+      "concept_code": "301542",
+      "vocabulary": "RxNorm",
+      "dose_value": 10,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "nightly",
+      "start_date": "2018-09-21",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "161-2020-02-17": {
+      "drug_name": "Acetaminophen",
+      "concept_code": "161",
+      "vocabulary": "RxNorm",
+      "dose_value": 500,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 8 hours as needed",
+      "start_date": "2020-02-17",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    }
+  },
+  "drug_eras": {
+    "17767-2014-08-12": {
+      "drug_name": "Amlodipine",
+      "era_start": "2014-08-12",
+      "gap_days": 0
+    },
+    "301542-2018-09-21": {
+      "drug_name": "Rosuvastatin",
+      "era_start": "2018-09-21",
+      "gap_days": 0
+    },
+    "161-2020-02-17": {
+      "drug_name": "Acetaminophen",
+      "era_start": "2020-02-17",
+      "gap_days": 0
+    }
+  },
+  "observations": {
+    "drug-17767-2014-08-12": {
+      "observation_name": "Medication indication · Amlodipine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Longstanding high blood pressure without postural symptoms",
+      "observed_at": "2014-08-12 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-301542-2018-09-21": {
+      "observation_name": "Medication indication · Rosuvastatin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Primary prevention with elevated LDL cholesterol",
+      "observed_at": "2018-09-21 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-161-2020-02-17": {
+      "observation_name": "Medication indication · Acetaminophen",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Knee discomfort on long walks",
+      "observed_at": "2020-02-17 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Cough on lisinopril, resolved after withdrawal. Contact irritation with thick adhesive tape. No reaction to contrast on prior abdominal imaging.",
+      "observed_at": "2026-12-11 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Mother lived to 91 with a heart murmur. Brother had a pacemaker in his late seventies. No known aortic dissection or sudden cardiac death.",
+      "observed_at": "2026-12-11 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Retired map librarian living alone on the third floor of a building with an elevator. Never smoked. A niece visits on Saturdays and can arrange a short stay after discharge.",
+      "observed_at": "2026-12-11 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "NYHA II with symptoms on the uphill return from the market. Clinical Frailty Scale 3. Katz ADL 6/6. Walked five meters in 6.2 seconds without a device.",
+      "observed_at": "2026-12-11 11:15:00",
+      "category": "functional_status"
+    },
+    "nyha": {
+      "observation_name": "NYHA functional capacity",
+      "vocabulary": "LOINC",
+      "concept_code": "88020-3",
+      "value_text": "Class II, comfortable at rest with exertional breathlessness on stairs and inclines.",
+      "observed_at": "2026-12-11 10:20:00",
+      "category": "functional_status"
+    },
+    "reason-2026-04-29": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "First echocardiogram for a late systolic murmur",
+      "observed_at": "2026-04-29 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-08-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Shorter trips to the market",
+      "observed_at": "2026-08-21 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-06": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Breathlessness after walking up three flights",
+      "observed_at": "2026-11-06 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-24": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Repeat Doppler for progressive exertional dyspnea",
+      "observed_at": "2026-11-24 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-03": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Heart Team referral for symptomatic aortic stenosis",
+      "observed_at": "2026-12-03 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Timed walking and recovery support",
+      "observed_at": "2026-12-11 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Valve sizing and transfemoral access CT",
+      "observed_at": "2026-12-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-17": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Renal findings after gated imaging",
+      "observed_at": "2026-12-17 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-22": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of recovery expectations before valve conference",
+      "observed_at": "2026-12-22 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Support arrangements for the Heart Team visit",
+      "observed_at": "2026-12-28 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "measurements": {
+    "hb-2026-04-29": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.8,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "hb-2026-08-21": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.6,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "hb-2026-11-06": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "hb-2026-11-24": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.5,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "hb-2026-12-11": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "hb-2026-12-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.5,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "hb-2026-12-17": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "hb-2026-12-22": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "cr-2026-04-29": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.0,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "cr-2026-08-21": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.02,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "cr-2026-11-06": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.06,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "cr-2026-11-24": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.08,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "cr-2026-12-11": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "cr-2026-12-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "cr-2026-12-17": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.12,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "cr-2026-12-22": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "bun-2026-04-29": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 20.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "bun-2026-08-21": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 21.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "bun-2026-11-06": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 22.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "bun-2026-11-24": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 22.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "bun-2026-12-11": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 23.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "bun-2026-12-15": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 24.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "bun-2026-12-17": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 24.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "bun-2026-12-22": {
+      "measurement_name": "BUN",
+      "concept_code": "3094-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 22.0,
+      "unit": "mg/dL",
+      "reference_range_low": 7,
+      "reference_range_high": 20,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "na-2026-04-29": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "na-2026-08-21": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "na-2026-11-06": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "na-2026-11-24": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "na-2026-12-11": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "na-2026-12-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "na-2026-12-17": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "na-2026-12-22": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "k-2026-04-29": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "k-2026-08-21": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "k-2026-11-06": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.5,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "k-2026-11-24": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "k-2026-12-11": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "k-2026-12-15": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "k-2026-12-17": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.5,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "k-2026-12-22": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "wbc-2026-04-29": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "wbc-2026-08-21": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "wbc-2026-11-06": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "wbc-2026-11-24": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "wbc-2026-12-11": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "wbc-2026-12-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.1,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "wbc-2026-12-17": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "wbc-2026-12-22": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "plt-2026-04-29": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 225.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "plt-2026-08-21": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 214.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "plt-2026-11-06": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 220.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "plt-2026-11-24": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 216.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "plt-2026-12-11": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 221.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "plt-2026-12-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 217.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "plt-2026-12-17": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 221.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "plt-2026-12-22": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 219.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "wt-2026-04-29": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 61.0,
+      "unit": "kg",
+      "measured_at": "2026-04-29 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-08-21": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.9,
+      "unit": "kg",
+      "measured_at": "2026-08-21 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-11-06": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.8,
+      "unit": "kg",
+      "measured_at": "2026-11-06 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-11-24": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.6,
+      "unit": "kg",
+      "measured_at": "2026-11-24 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-11": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.8,
+      "unit": "kg",
+      "measured_at": "2026-12-11 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-15": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.9,
+      "unit": "kg",
+      "measured_at": "2026-12-15 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-17": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 61.0,
+      "unit": "kg",
+      "measured_at": "2026-12-17 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-22": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.7,
+      "unit": "kg",
+      "measured_at": "2026-12-22 09:15:00",
+      "reference_range_low": 58,
+      "reference_range_high": 64,
+      "abnormal_flag": "N"
+    },
+    "sbp-2026-04-29": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 141.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "sbp-2026-08-21": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 135.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "sbp-2026-11-06": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 148.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "sbp-2026-11-24": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "sbp-2026-12-11": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 134.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "sbp-2026-12-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 136.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "sbp-2026-12-17": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "sbp-2026-12-22": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "dbp-2026-04-29": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "dbp-2026-08-21": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "dbp-2026-11-06": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "dbp-2026-11-24": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "dbp-2026-12-11": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "dbp-2026-12-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "dbp-2026-12-17": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "dbp-2026-12-22": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "pulse-2026-04-29": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "pulse-2026-08-21": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "pulse-2026-11-06": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "pulse-2026-11-24": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "pulse-2026-12-11": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "pulse-2026-12-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "pulse-2026-12-17": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "pulse-2026-12-22": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "o2-2026-04-29": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "o2-2026-08-21": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "o2-2026-11-06": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "o2-2026-11-24": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "o2-2026-12-11": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "o2-2026-12-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "o2-2026-12-17": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "o2-2026-12-22": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-22 09:15:00"
+    },
+    "egfr-2026-04-29": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 57,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-29 09:15:00"
+    },
+    "egfr-2026-08-21": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 55,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-08-21 09:15:00"
+    },
+    "egfr-2026-11-06": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 52,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-06 09:15:00"
+    },
+    "egfr-2026-11-24": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 51,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-11-24 09:15:00"
+    },
+    "egfr-2026-12-11": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 50,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "egfr-2026-12-15": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 50,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "egfr-2026-12-17": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 49,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-17 09:15:00"
+    },
+    "egfr-2026-12-22": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 50,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-22 09:15:00"
+    }
+  },
+  "procedures": {
+    "2026-04-29-93306": {
+      "procedure_name": "Complete transthoracic echocardiogram with Doppler",
+      "concept_code": "93306",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-04-29",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Aortic valve",
+      "notes": "Initial Doppler assessment of a systolic murmur."
+    },
+    "2026-11-06-93000": {
+      "procedure_name": "Twelve-lead electrocardiogram",
+      "concept_code": "93000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-06",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sinus rhythm with voltage criteria for LV hypertrophy."
+    },
+    "2026-11-24-93306": {
+      "procedure_name": "Complete transthoracic echocardiogram with Doppler",
+      "concept_code": "93306",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-11-24",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Aortic valve",
+      "notes": "Reassessment after increasing breathlessness."
+    },
+    "2026-12-11-97750": {
+      "procedure_name": "Timed physical performance assessment with written report",
+      "concept_code": "97750",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-11",
+      "performer": "Elian Veylor, MD",
+      "body_site": "Lower extremities",
+      "notes": "Timed gait and transfer assessment for the valve team."
+    },
+    "2026-12-15-75572": {
+      "procedure_name": "Gated contrast cardiac CT with three-dimensional valve reconstruction",
+      "concept_code": "75572",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-15",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Aortic root",
+      "notes": "Systolic annular and coronary measurements with subsequent access assessment."
+    }
+  },
+  "imaging_studies": {
+    "2026-04-29-US": {
+      "study_uid": "2.25.156210242184682340326741003575304710369",
+      "study_date": "2026-04-29",
+      "modality": "US",
+      "body_part": "heart",
+      "description": "First echocardiogram for a late systolic murmur",
+      "accession_number": "AVF9EBBD78",
+      "num_series": 3,
+      "num_instances": 39
+    }
+  },
+  "imaging_series": {
+    "2026-04-29-US-1": {
+      "study_key": "2026-04-29-US",
+      "series_uid": "2.25.184692074963232468168751216517972024899",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Parasternal valve views",
+      "num_instances": 12
+    },
+    "2026-04-29-US-2": {
+      "study_key": "2026-04-29-US",
+      "series_uid": "2.25.177666268959222176026077669242364218858",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Apical chamber loops",
+      "num_instances": 16
+    },
+    "2026-04-29-US-3": {
+      "study_key": "2026-04-29-US",
+      "series_uid": "2.25.237169433619407750605677489927415421622",
+      "series_number": 3,
+      "modality": "US",
+      "description": "Continuous and pulsed wave Doppler",
+      "num_instances": 11
+    },
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.222368092446820610417094266499471660164",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Apical chamber loops",
+      "num_instances": 16
+    },
+    "base-0-3": {
+      "study_key": "base-0",
+      "series_uid": "2.25.243557772046459868288671584387194618275",
+      "series_number": 3,
+      "modality": "US",
+      "description": "Continuous and pulsed wave Doppler",
+      "num_instances": 11
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.24978976731483531184512710427945048408",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Annular double-oblique reformats",
+      "num_instances": 68
+    },
+    "base-1-3": {
+      "study_key": "base-1",
+      "series_uid": "2.25.315337131171726721941904241112600441301",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Iliofemoral centerline reconstructions",
+      "num_instances": 118
+    }
+  },
+  "imaging_measurements": {
+    "2026-04-29-US-0": {
+      "study_key": "2026-04-29-US",
+      "measurement_name": "Effective aortic orifice",
+      "measurement_type": "valve_area",
+      "target_lesion": false,
+      "body_site": "Aortic valve",
+      "value_numeric": 0.96,
+      "unit": "cm²",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-04-29 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-04-29-US-3"
+    },
+    "2026-04-29-US-1": {
+      "study_key": "2026-04-29-US",
+      "measurement_name": "Mean systolic gradient",
+      "measurement_type": "mean_gradient",
+      "target_lesion": false,
+      "body_site": "Aortic valve",
+      "value_numeric": 36,
+      "unit": "mmHg",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-04-29 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-04-29-US-3"
+    },
+    "2026-04-29-US-2": {
+      "study_key": "2026-04-29-US",
+      "measurement_name": "Left ventricular ejection fraction",
+      "measurement_type": "ejection_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 58,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2026-04-29 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-04-29-US-2"
+    },
+    "base-1-0": {
+      "study_key": "base-1",
+      "measurement_name": "Annular cross-sectional area",
+      "measurement_type": "area",
+      "target_lesion": false,
+      "body_site": "Aortic annulus",
+      "value_numeric": 401,
+      "unit": "mm²",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1-2"
+    },
+    "base-1-1": {
+      "study_key": "base-1",
+      "measurement_name": "Left main ostial height",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Aortic root",
+      "laterality": "left",
+      "value_numeric": 12,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1-2"
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "measurement_name": "Right coronary ostial height",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Aortic root",
+      "laterality": "right",
+      "value_numeric": 15,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1-2"
+    },
+    "base-1-3": {
+      "study_key": "base-1",
+      "measurement_name": "Minimum right access diameter",
+      "measurement_type": "short_axis",
+      "target_lesion": false,
+      "body_site": "Right external iliac artery",
+      "laterality": "right",
+      "value_numeric": 6.7,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1-3"
+    },
+    "base-1-4": {
+      "study_key": "base-1",
+      "measurement_name": "Minimum left access diameter",
+      "measurement_type": "short_axis",
+      "target_lesion": false,
+      "body_site": "Left external iliac artery",
+      "laterality": "left",
+      "value_numeric": 5.6,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1-3"
+    }
+  },
+  "visits": {
+    "2026-04-29": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-04-29 07:30:00",
+      "discharge_date": "2026-04-29 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Cardiac imaging"
+    },
+    "2026-08-21": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-08-21 07:30:00",
+      "discharge_date": "2026-08-21 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Primary care"
+    },
+    "2026-11-06": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-06 07:30:00",
+      "discharge_date": "2026-11-06 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Emergency medicine"
+    },
+    "2026-11-24": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-24 07:30:00",
+      "discharge_date": "2026-11-24 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Cardiac imaging"
+    },
+    "2026-12-03": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-03 07:30:00",
+      "discharge_date": "2026-12-03 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Structural cardiology"
+    },
+    "2026-12-11": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-11 07:30:00",
+      "discharge_date": "2026-12-11 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Geriatric assessment"
+    },
+    "2026-12-15": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-15 07:30:00",
+      "discharge_date": "2026-12-15 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-12-17": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-17 07:30:00",
+      "discharge_date": "2026-12-17 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Renal and contrast review"
+    },
+    "2026-12-22": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-22 07:30:00",
+      "discharge_date": "2026-12-22 18:30:00",
+      "attending_provider": "Adrin Velland, MD",
+      "department": "Cardiac surgery"
+    },
+    "2026-12-28": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-28 07:30:00",
+      "discharge_date": "2026-12-28 18:30:00",
+      "attending_provider": "Sela Wynmere, RN",
+      "department": "Valve coordination"
+    }
+  },
+  "clinical_notes": {
+    "2026-04-29-radiology_report": {
+      "visit_key": "2026-04-29",
+      "note_type": "radiology_report",
+      "title": "First echocardiogram for a late systolic murmur",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-04-29 13:32:00",
+      "content": "Findings\nThe trileaflet aortic valve is calcified with reduced excursion. Peak velocity is 3.9 m/s. Continuity equation area is 0.96 cm² and the mean gradient is 36 mmHg. Left ventricular walls are concentrically thickened. Biplane ejection fraction is 58% with no regional wall motion abnormality. There is mild aortic regurgitation.\n\nImpression\nCalcific aortic stenosis with a small calculated area and a gradient below the severe high-gradient range. Recheck the outflow measurement and review walking tolerance in clinic. There is no important second valve lesion on these images."
+    },
+    "2026-04-29-consult_note": {
+      "visit_key": "2026-04-29",
+      "note_type": "consult_note",
+      "title": "Change in walking pace with a newly characterized murmur",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-04-29 14:10:00",
+      "content": "Clinical findings\nElowen still shops independently and walks to the library. She pauses at the top of the hill because of knee stiffness and is uncertain whether her breathing has changed. There is a harsh ejection murmur radiating toward both carotids. Lungs are clear and there is no ankle edema. Blood pressure is 141/74. The first echo shows a small valve area with a mean gradient of 36 mmHg.\n\nOpinion and recommendations\nWe reviewed the uncertainty in assigning her limitation to the valve. She will keep track of what makes her stop on the usual walk. A repeat Doppler study is planned after interval review or sooner for new exertional symptoms."
+    },
+    "2026-08-21-progress_note": {
+      "visit_key": "2026-08-21",
+      "note_type": "progress_note",
+      "title": "Shorter trips to the market",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-08-21 14:10:00",
+      "content": "Interval history and examination\nHer notebook shows that she can walk the flat route to the shops but now stops halfway up the return incline. She describes needing to catch her breath even on days without knee aching. She denies chest pain, blackout, orthopnea or waking breathless. Pressure 135/72, pulse 70, saturation 98%. Weight remains near 61 kg and hemoglobin is 12.6. Estimated filtration is 55 mL/min/1.73 m², persistently reduced since April at 57. I added stage 3a chronic kidney disease to her longitudinal list.\n\nAssessment and plan\nI contacted the valve clinic to bring forward reassessment. She uses occasional acetaminophen for longer walks and has no symptoms after amlodipine. We discussed when to seek urgent help and how her niece can assist with heavier shopping until the appointment."
+    },
+    "2026-11-06-emergency": {
+      "visit_key": "2026-11-06",
+      "note_type": "emergency",
+      "title": "Breathlessness after walking up three flights",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-11-06 14:10:00",
+      "content": "Presentation and examination\nWith the building lift under repair she climbed three flights carrying groceries. At the second landing she became unusually short of breath and had to sit. Symptoms settled before transport. There was no chest pressure, syncope or focal neurologic change. Pulse 88, pressure 148/76 and saturation 97% at rest. Lungs are clear. ECG shows sinus rhythm and left ventricular voltage without acute ischemic changes.\n\nEmergency course and disposition\nShe remained comfortable during observation and walked on level ground without desaturation. The on-call cardiologist confirmed an expedited Doppler appointment. Her niece will accompany her home and take over carrying groceries while the lift is unavailable. She understands the urgent return precautions."
+    },
+    "2026-11-24-radiology_report": {
+      "visit_key": "2026-11-24",
+      "note_type": "radiology_report",
+      "title": "Repeat Doppler for progressive exertional dyspnea",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-11-24 14:10:00",
+      "content": "Findings\nA heavily calcified trileaflet aortic valve opens poorly. Peak velocity is 4.3 m/s from the right parasternal window, mean gradient 44 mmHg and continuity equation area 0.8 cm². Stroke volume index is 39 mL/m². Left ventricular ejection fraction is 55% with concentric hypertrophy. There is only mild mitral regurgitation. Blood pressure during the study was 132/72.\n\nImpression\nSevere high-gradient aortic stenosis with preserved systolic function. The mean gradient has increased from 36 mmHg in April. Repeat sampling of the outflow tract confirms the current valve area. Structural consultation is appropriate in the context of increasing exertional limitation."
+    },
+    "2026-12-03-history_and_physical": {
+      "visit_key": "2026-12-03",
+      "note_type": "history_and_physical",
+      "title": "Heart Team referral for symptomatic aortic stenosis",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-12-03 14:10:00",
+      "content": "History and examination\nShe is comfortable dressing, cooking and walking indoors but has given up the uphill route to the market. She denies angina and has never lost consciousness. Carotid upstroke is delayed and the second sound is soft. There is no clinical congestion. She knows of no ischemic heart disease or prior stroke. The record of an outside breathlessness admission is incomplete, so heart failure history remains uncertain.\n\nInvestigations and plan\nI reviewed the November echo with her and discussed catheter and surgical approaches. She wants to remain in her apartment and asks how quickly she can climb stairs after either procedure. We requested gait assessment, gated planning CT, renal testing and joint Heart Team review."
+    },
+    "2026-12-11-consult_note": {
+      "visit_key": "2026-12-11",
+      "note_type": "consult_note",
+      "title": "Timed walking and recovery support",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-12-11 14:10:00",
+      "content": "Clinical findings\nShe walked five meters without a device in 6.2 seconds and rose from a chair without using her arms. The right knee was stiff on the first step without instability. She manages all six basic activities and pays her own bills. Clinical Frailty Scale 3. Her activity history is consistent with NYHA class II. Creatinine 1.1, hemoglobin 12.3 and weight 60.8 kg.\n\nOpinion and recommendations\nHer niece can help for a short period if given notice. We asked the coordinator to verify overnight availability and confirm that the building lift is working. A written discharge plan with a backup contact would help preserve her independence after any intervention."
+    },
+    "2026-12-15-radiology_report": {
+      "visit_key": "2026-12-15",
+      "note_type": "radiology_report",
+      "title": "Valve sizing and transfemoral access CT",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-15 14:10:00",
+      "content": "Findings\nSystolic annular area is 401 mm² with a perimeter of 72 mm. Left main and right coronary ostial heights are 12 and 15 mm. There is bulky calcium on the noncoronary cusp without major subannular extension. Minimum external iliac diameter measures 6.7 mm on the right and 5.6 mm on the left, where there is heavier near-circumferential calcium.\n\nImpression\nThe right iliofemoral course is less tortuous and more capacious. The left main height and leaflet configuration merit procedural review before choosing a device. The study is for root and access planning. Heavy calcium limits assessment of obstructive coronary disease."
+    },
+    "2026-12-17-progress_note": {
+      "visit_key": "2026-12-17",
+      "note_type": "progress_note",
+      "title": "Renal findings after gated imaging",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2026-12-17 14:10:00",
+      "content": "Interval history and examination\nShe resumed her usual meals and fluid intake after the planning scan and has not noticed a change in urine output. Weight is 61 kg, pulse 74 and pressure 132/75. Creatinine is 1.12 compared with 1.1 before the scan. Estimated filtration is 49 compared with 50 mL/min/1.73 m² before contrast. Potassium is 4.5. She is not using oral anti-inflammatory drugs for her knees.\n\nAssessment and plan\nThe small change in creatinine does not indicate a substantial decline after this examination. A further check will be available at surgical assessment. The procedural teams should coordinate any additional coronary imaging with review of the current dataset to avoid unnecessary repeat exposure."
+    },
+    "2026-12-22-consult_note": {
+      "visit_key": "2026-12-22",
+      "note_type": "consult_note",
+      "title": "Review of recovery expectations before valve conference",
+      "author": "Adrin Velland, MD",
+      "authored_at": "2026-12-22 14:10:00",
+      "content": "Clinical findings\nThe November examination documented a valve area of 0.8 cm² with a 44 mmHg mean gradient. LVEF is 55%. Current creatinine is 1.1 and hemoglobin 12.4. The referral lists STS-PROM 3.1% as a simulated input. No risk model was run here. She has no insulin exposure. She remains concerned about managing stairs if the lift fails again.\n\nOpinion and recommendations\nWe discussed recovery after surgery and the competing vascular and conduction considerations of catheter replacement. She would like the imaging and anesthesia teams to review both approaches before deciding. No intervention or access side has been selected. Her niece can participate by telephone at the joint visit."
+    },
+    "2026-12-28-telephone_follow_up": {
+      "visit_key": "2026-12-28",
+      "note_type": "telephone_follow_up",
+      "title": "Support arrangements for the Heart Team visit",
+      "author": "Sela Wynmere, RN",
+      "authored_at": "2026-12-28 14:10:00",
+      "content": "Telephone history\nShe has the date and time of the December 31 meeting. She reports no new rest symptoms, chest pain or fainting. The apartment lift is working again. Her niece can join by telephone and is checking leave availability for the first few days after a possible procedure. She plans to bring her medication bottles and walking diary.\n\nAgreed next steps\nWe reviewed the questions she wants answered about access, anesthesia and return to her apartment. The team still needs to document agreement on the images and a recovery contact. She understands that the meeting is for evaluation and no procedure has been booked."
+    }
+  }
+}

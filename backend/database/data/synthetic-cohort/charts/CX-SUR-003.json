@@ -1,0 +1,1954 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "CX-SUR-003",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-13B4AF5B",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "conditions": {
+    "H53.2": {
+      "concept_name": "Binocular horizontal diplopia",
+      "concept_code": "H53.2",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-04-09"
+    },
+    "H49.22": {
+      "concept_name": "Partial left abducens palsy",
+      "concept_code": "H49.22",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-04-16",
+      "laterality": "Left",
+      "body_site": "Abducens nerve"
+    },
+    "R51.9": {
+      "concept_name": "Occipital headache",
+      "concept_code": "R51.9",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-04-19",
+      "resolution_date": "2026-10-23"
+    },
+    "D32.0": {
+      "concept_name": "Left petroclival meningioma, CNS WHO grade 1",
+      "concept_code": "D32.0",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2026-04-20",
+      "laterality": "Left",
+      "body_site": "Petroclival dura"
+    },
+    "G89.18": {
+      "concept_name": "Acute pain after craniectomy",
+      "concept_code": "G89.18",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2026-10-07",
+      "resolution_date": "2026-10-24"
+    }
+  },
+  "condition_eras": {
+    "H53.2": {
+      "concept_name": "Binocular horizontal diplopia",
+      "era_start": "2026-04-09",
+      "occurrence_count": 1
+    },
+    "H49.22": {
+      "concept_name": "Partial left abducens palsy",
+      "era_start": "2026-04-16",
+      "occurrence_count": 1
+    },
+    "R51.9": {
+      "concept_name": "Occipital headache",
+      "era_start": "2026-04-19",
+      "era_end": "2026-10-23",
+      "occurrence_count": 1
+    },
+    "D32.0": {
+      "concept_name": "Left petroclival meningioma, CNS WHO grade 1",
+      "era_start": "2026-04-20",
+      "occurrence_count": 1
+    },
+    "G89.18": {
+      "concept_name": "Acute pain after craniectomy",
+      "era_start": "2026-10-07",
+      "era_end": "2026-10-24",
+      "occurrence_count": 1
+    }
+  },
+  "medications": {
+    "161-2026-04-19": {
+      "drug_name": "Acetaminophen",
+      "concept_code": "161",
+      "vocabulary": "RxNorm",
+      "dose_value": 650,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 8 hours as needed",
+      "start_date": "2026-04-19",
+      "end_date": "2026-04-25",
+      "status": "completed",
+      "prescriber": "Elian Veylor, MD"
+    },
+    "3264-2026-10-07": {
+      "drug_name": "Dexamethasone",
+      "concept_code": "3264",
+      "vocabulary": "RxNorm",
+      "dose_value": 4,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "every 12 hours",
+      "start_date": "2026-10-07",
+      "end_date": "2026-10-08",
+      "status": "completed",
+      "prescriber": "Ilar Velsert, MD"
+    },
+    "3264-2026-10-09": {
+      "drug_name": "Dexamethasone",
+      "concept_code": "3264",
+      "vocabulary": "RxNorm",
+      "dose_value": 2,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "start_date": "2026-10-09",
+      "end_date": "2026-10-10",
+      "status": "completed",
+      "prescriber": "Ilar Velsert, MD"
+    },
+    "26225-2026-10-07": {
+      "drug_name": "Ondansetron",
+      "concept_code": "26225",
+      "vocabulary": "RxNorm",
+      "dose_value": 4,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "every 8 hours as needed",
+      "start_date": "2026-10-07",
+      "end_date": "2026-10-09",
+      "status": "completed",
+      "prescriber": "Ilar Velsert, MD"
+    },
+    "161-2026-10-08": {
+      "drug_name": "Acetaminophen",
+      "concept_code": "161",
+      "vocabulary": "RxNorm",
+      "dose_value": 650,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "every 6 hours as needed",
+      "start_date": "2026-10-08",
+      "end_date": "2026-10-24",
+      "status": "completed",
+      "prescriber": "Ilar Velsert, MD"
+    }
+  },
+  "drug_eras": {
+    "161-2026-04-19": {
+      "drug_name": "Acetaminophen",
+      "era_start": "2026-04-19",
+      "era_end": "2026-04-25",
+      "gap_days": 0
+    },
+    "3264-2026-10-07": {
+      "drug_name": "Dexamethasone",
+      "era_start": "2026-10-07",
+      "era_end": "2026-10-08",
+      "gap_days": 0
+    },
+    "3264-2026-10-09": {
+      "drug_name": "Dexamethasone",
+      "era_start": "2026-10-09",
+      "era_end": "2026-10-10",
+      "gap_days": 0
+    },
+    "26225-2026-10-07": {
+      "drug_name": "Ondansetron",
+      "era_start": "2026-10-07",
+      "era_end": "2026-10-09",
+      "gap_days": 0
+    },
+    "161-2026-10-08": {
+      "drug_name": "Acetaminophen",
+      "era_start": "2026-10-08",
+      "era_end": "2026-10-24",
+      "gap_days": 0
+    }
+  },
+  "observations": {
+    "drug-161-2026-04-19": {
+      "observation_name": "Medication indication · Acetaminophen",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Occipital headache",
+      "observed_at": "2026-04-19 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-3264-2026-10-07": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Perioperative edema at the brainstem interface",
+      "observed_at": "2026-10-07 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-3264-2026-10-09": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Step down after postoperative edema improved",
+      "observed_at": "2026-10-09 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-26225-2026-10-07": {
+      "observation_name": "Medication indication · Ondansetron",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Nausea with head movement after anesthesia",
+      "observed_at": "2026-10-07 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-161-2026-10-08": {
+      "observation_name": "Medication indication · Acetaminophen",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Retromastoid incision pain",
+      "observed_at": "2026-10-08 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Pruritic rash with codeine in early adulthood. No reaction to gadolinium.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Mother has migraine without aura. No family member with a nerve sheath tumor, meningioma or early bilateral hearing loss.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Repairs optical instruments and relies on precise binocular alignment. Partner drives to visits. Avoids alcohol while using a temporary prism. Never smoked.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 90/100. Walking and self-care independent. Restricted from driving due to gaze-dependent diplopia.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "value_text": "ECOG 1",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "functional_status"
+    },
+    "reason-2026-04-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Two images on left gaze",
+      "observed_at": "2026-04-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-04-19": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "New posterior headache with ocular misalignment",
+      "observed_at": "2026-04-19 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-04-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Dural lesion along the left clivus",
+      "observed_at": "2026-04-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Priorities for treatment at the petrous apex",
+      "observed_at": "2026-05-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-09-24": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Progressive abduction weakness during surveillance",
+      "observed_at": "2026-09-24 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-10-07": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Left retrosigmoid decompression and subtotal excision",
+      "observed_at": "2026-10-07 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-03": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Improving alignment with persistent lateral diplopia",
+      "observed_at": "2026-11-03 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Matched thin sections and motility correlation",
+      "observed_at": "2026-12-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Surveillance of the cavernous sinus margin",
+      "observed_at": "2026-12-28 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "measurements": {
+    "hb-2026-04-19": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.6,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "hb-2026-04-20": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.5,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "hb-2026-09-24": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "hb-2026-10-07": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "hb-2026-10-08": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.2,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "hb-2026-10-11": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "hb-2026-11-03": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "hb-2026-12-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.1,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "wbc-2026-04-19": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "wbc-2026-04-20": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "wbc-2026-09-24": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "wbc-2026-10-07": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "wbc-2026-10-08": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "wbc-2026-10-11": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 9.5,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "wbc-2026-11-03": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "wbc-2026-12-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.4,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "na-2026-04-19": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "na-2026-04-20": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "na-2026-09-24": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "na-2026-10-07": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "na-2026-10-08": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 137.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "na-2026-10-11": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "na-2026-11-03": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 139.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "na-2026-12-15": {
+      "measurement_name": "Sodium",
+      "concept_code": "2951-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 140.0,
+      "unit": "mmol/L",
+      "reference_range_low": 135,
+      "reference_range_high": 145,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "glu-2026-04-19": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 101.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "glu-2026-04-20": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "glu-2026-09-24": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "glu-2026-10-07": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "glu-2026-10-08": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 163.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "glu-2026-10-11": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 114.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "glu-2026-11-03": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 103.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "glu-2026-12-15": {
+      "measurement_name": "Glucose",
+      "concept_code": "2345-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "mg/dL",
+      "reference_range_low": 70,
+      "reference_range_high": 140,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "cr-2026-04-19": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.76,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "cr-2026-04-20": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.73,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "cr-2026-09-24": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.74,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "cr-2026-10-07": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.76,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "cr-2026-10-08": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "cr-2026-10-11": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.74,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "cr-2026-11-03": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.76,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "cr-2026-12-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.73,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "sbp-2026-04-19": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 141.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "sbp-2026-04-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 124.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "sbp-2026-09-24": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "sbp-2026-10-07": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 128.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "sbp-2026-10-08": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 131.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "sbp-2026-10-11": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 116.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "sbp-2026-11-03": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 114.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "sbp-2026-12-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 119.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "dbp-2026-04-19": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "dbp-2026-04-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "dbp-2026-09-24": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "dbp-2026-10-07": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "dbp-2026-10-08": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "dbp-2026-10-11": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "dbp-2026-11-03": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "dbp-2026-12-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "pulse-2026-04-19": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 88.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "pulse-2026-04-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "pulse-2026-09-24": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "pulse-2026-10-07": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "pulse-2026-10-08": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "pulse-2026-10-11": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "pulse-2026-11-03": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "pulse-2026-12-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    },
+    "o2-2026-04-19": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-19 09:15:00"
+    },
+    "o2-2026-04-20": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-20 09:15:00"
+    },
+    "o2-2026-09-24": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-24 09:15:00"
+    },
+    "o2-2026-10-07": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-07 09:15:00"
+    },
+    "o2-2026-10-08": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-08 09:15:00"
+    },
+    "o2-2026-10-11": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-10-11 09:15:00"
+    },
+    "o2-2026-11-03": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-11-03 09:15:00"
+    },
+    "o2-2026-12-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-15 09:15:00"
+    }
+  },
+  "procedures": {
+    "2026-04-19-70450": {
+      "procedure_name": "Noncontrast head CT",
+      "concept_code": "70450",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-04-19",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Head",
+      "notes": "Extra-axial density at the left petroclival junction. No hemorrhage."
+    },
+    "2026-04-20-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-04-20",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Skull base",
+      "laterality": "Left",
+      "notes": "Left dural-based mass indents the pons."
+    },
+    "2026-09-24-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-09-24",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Skull base",
+      "laterality": "Left",
+      "notes": "Interval growth with increasing mass effect."
+    },
+    "2026-10-07-61519": {
+      "procedure_name": "Posterior fossa craniectomy for meningioma",
+      "concept_code": "61519",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-07",
+      "performer": "Ilar Velsert, MD",
+      "body_site": "Posterior fossa",
+      "laterality": "Left",
+      "notes": "Left retrosigmoid excision with a small intentional remnant at the cavernous margin."
+    },
+    "2026-10-08-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-10-08",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Skull base",
+      "laterality": "Left",
+      "notes": "Early baseline following decompression."
+    },
+    "2026-12-15-70553": {
+      "procedure_name": "Brain MRI without and with contrast",
+      "concept_code": "70553",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-15",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Skull base",
+      "laterality": "Left",
+      "notes": "Thin-section comparison of the residual enhancing tissue."
+    }
+  },
+  "imaging_studies": {
+    "2026-04-20-MR": {
+      "study_uid": "2.25.220309987472626837312373241603078229447",
+      "modality": "MR",
+      "study_date": "2026-04-20",
+      "description": "Left petroclival mass with a dural tail and mild pontine flattening",
+      "body_part": "petroclival_dura",
+      "laterality": "Left",
+      "accession_number": "AV1013B96F",
+      "num_series": 3,
+      "num_instances": 232
+    },
+    "2026-09-24-MR": {
+      "study_uid": "2.25.95870533552734258146255941250381475199",
+      "modality": "MR",
+      "study_date": "2026-09-24",
+      "description": "Increased indentation of the left ventral pons",
+      "body_part": "petroclival_dura",
+      "laterality": "Left",
+      "accession_number": "AV003BCB4D",
+      "num_series": 3,
+      "num_instances": 232
+    },
+    "2026-10-08-MR": {
+      "study_uid": "2.25.230473063452767857052996100940617613878",
+      "modality": "MR",
+      "study_date": "2026-10-08",
+      "description": "Nodular enhancement at the left cavernous sinus margin distinct from the linear operative bed",
+      "body_part": "petroclival_dura",
+      "laterality": "Left",
+      "accession_number": "AV87333E15",
+      "num_series": 3,
+      "num_instances": 232
+    },
+    "2026-12-15-MR": {
+      "study_uid": "2.25.309164443035264077134447256526411439816",
+      "modality": "MR",
+      "study_date": "2026-12-15",
+      "description": "Stable enhancing remnant with resolving enhancement along the surgical corridor",
+      "body_part": "petroclival_dura",
+      "laterality": "Left",
+      "accession_number": "AV0C0BB25B",
+      "num_series": 3,
+      "num_instances": 232
+    },
+    "2026-04-19-CT": {
+      "study_uid": "2.25.286286845953717553394872288142663493069",
+      "modality": "CT",
+      "study_date": "2026-04-19",
+      "description": "Left petroclival hyperdensity without hydrocephalus",
+      "body_part": "head",
+      "laterality": "Left",
+      "accession_number": "AVFF53108D",
+      "num_series": 2,
+      "num_instances": 126
+    }
+  },
+  "imaging_series": {
+    "2026-04-20-MR1": {
+      "study_key": "2026-04-20-MR",
+      "series_uid": "2.25.30151210581866113514470946980706380648",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial T2",
+      "num_instances": 64
+    },
+    "2026-04-20-MR2": {
+      "study_key": "2026-04-20-MR",
+      "series_uid": "2.25.183355793302683855150377177358787438600",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast coronal T1 thin section",
+      "num_instances": 112
+    },
+    "2026-04-20-MR3": {
+      "study_key": "2026-04-20-MR",
+      "series_uid": "2.25.215299327152850181782204533250775000338",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion weighted images",
+      "num_instances": 56
+    },
+    "2026-09-24-MR1": {
+      "study_key": "2026-09-24-MR",
+      "series_uid": "2.25.263680722766648470362252978848302767487",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial T2",
+      "num_instances": 64
+    },
+    "2026-09-24-MR2": {
+      "study_key": "2026-09-24-MR",
+      "series_uid": "2.25.217533328484493555420783737696381755550",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast coronal T1 thin section",
+      "num_instances": 112
+    },
+    "2026-09-24-MR3": {
+      "study_key": "2026-09-24-MR",
+      "series_uid": "2.25.79354672319389457636988092373340998989",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion weighted images",
+      "num_instances": 56
+    },
+    "2026-10-08-MR1": {
+      "study_key": "2026-10-08-MR",
+      "series_uid": "2.25.198351386672316694353496708838354376622",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial T2",
+      "num_instances": 64
+    },
+    "2026-10-08-MR2": {
+      "study_key": "2026-10-08-MR",
+      "series_uid": "2.25.332202997327334504951820127965119688556",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast coronal T1 thin section",
+      "num_instances": 112
+    },
+    "2026-10-08-MR3": {
+      "study_key": "2026-10-08-MR",
+      "series_uid": "2.25.207145169220869439533136102051464249935",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion weighted images",
+      "num_instances": 56
+    },
+    "2026-12-15-MR1": {
+      "study_key": "2026-12-15-MR",
+      "series_uid": "2.25.195505394714797093385522279320562030775",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Axial T2",
+      "num_instances": 64
+    },
+    "2026-12-15-MR2": {
+      "study_key": "2026-12-15-MR",
+      "series_uid": "2.25.30353537436909860274328359444802114684",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast coronal T1 thin section",
+      "num_instances": 112
+    },
+    "2026-12-15-MR3": {
+      "study_key": "2026-12-15-MR",
+      "series_uid": "2.25.121286205444185012484403636624535024663",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Diffusion weighted images",
+      "num_instances": 56
+    },
+    "2026-04-19-CT1": {
+      "study_key": "2026-04-19-CT",
+      "series_uid": "2.25.232836337708402942117769166721906002219",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Axial brain windows",
+      "num_instances": 52
+    },
+    "2026-04-19-CT2": {
+      "study_key": "2026-04-19-CT",
+      "series_uid": "2.25.235595911398501562229041570602241783254",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Coronal bone windows",
+      "num_instances": 74
+    }
+  },
+  "imaging_measurements": {
+    "2026-04-20-MR-0": {
+      "study_key": "2026-04-20-MR",
+      "series_key": "2026-04-20-MR2",
+      "measurement_type": "longest_diameter",
+      "measurement_name": "Craniocaudal extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 26,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-04-20 12:20:00",
+      "source": "clinician"
+    },
+    "2026-04-20-MR-1": {
+      "study_key": "2026-04-20-MR",
+      "series_key": "2026-04-20-MR2",
+      "measurement_type": "perpendicular_diameter",
+      "measurement_name": "Transverse extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 20,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-04-20 12:20:00",
+      "source": "clinician"
+    },
+    "2026-09-24-MR-0": {
+      "study_key": "2026-09-24-MR",
+      "series_key": "2026-09-24-MR2",
+      "measurement_type": "longest_diameter",
+      "measurement_name": "Craniocaudal extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 29,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-09-24 12:20:00",
+      "source": "clinician"
+    },
+    "2026-09-24-MR-1": {
+      "study_key": "2026-09-24-MR",
+      "series_key": "2026-09-24-MR2",
+      "measurement_type": "perpendicular_diameter",
+      "measurement_name": "Transverse extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 22,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-09-24 12:20:00",
+      "source": "clinician"
+    },
+    "2026-10-08-MR-0": {
+      "study_key": "2026-10-08-MR",
+      "series_key": "2026-10-08-MR2",
+      "measurement_type": "longest_diameter",
+      "measurement_name": "Craniocaudal extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 7,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-10-08 12:20:00",
+      "source": "clinician"
+    },
+    "2026-10-08-MR-1": {
+      "study_key": "2026-10-08-MR",
+      "series_key": "2026-10-08-MR2",
+      "measurement_type": "perpendicular_diameter",
+      "measurement_name": "Transverse extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 4,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-10-08 12:20:00",
+      "source": "clinician"
+    },
+    "2026-12-15-MR-0": {
+      "study_key": "2026-12-15-MR",
+      "series_key": "2026-12-15-MR2",
+      "measurement_type": "longest_diameter",
+      "measurement_name": "Craniocaudal extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 7,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-15 12:20:00",
+      "source": "clinician"
+    },
+    "2026-12-15-MR-1": {
+      "study_key": "2026-12-15-MR",
+      "series_key": "2026-12-15-MR2",
+      "measurement_type": "perpendicular_diameter",
+      "measurement_name": "Transverse extent",
+      "body_site": "Petroclival dura",
+      "laterality": "Left",
+      "value_numeric": 4,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-15 12:20:00",
+      "source": "clinician"
+    }
+  },
+  "visits": {
+    "2026-04-16": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-04-16 07:30:00",
+      "discharge_date": "2026-04-16 18:30:00",
+      "attending_provider": "Marna Olven, MD",
+      "department": "Neuro-ophthalmology"
+    },
+    "2026-04-19": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-04-19 07:30:00",
+      "discharge_date": "2026-04-19 18:30:00",
+      "attending_provider": "Elian Veylor, MD",
+      "department": "Emergency medicine"
+    },
+    "2026-04-20": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-04-20 07:30:00",
+      "discharge_date": "2026-04-20 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Neuroradiology"
+    },
+    "2026-05-05": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-05 07:30:00",
+      "discharge_date": "2026-05-05 18:30:00",
+      "attending_provider": "Ilar Velsert, MD",
+      "department": "Cranial base surgery"
+    },
+    "2026-09-24": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-09-24 07:30:00",
+      "discharge_date": "2026-09-24 18:30:00",
+      "attending_provider": "Ilar Velsert, MD",
+      "department": "Cranial base surgery"
+    },
+    "2026-10-07": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-10-07 07:30:00",
+      "discharge_date": "2026-10-11 18:30:00",
+      "attending_provider": "Ilar Velsert, MD",
+      "department": "Neurosurgery"
+    },
+    "2026-11-03": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-03 07:30:00",
+      "discharge_date": "2026-11-03 18:30:00",
+      "attending_provider": "Ilar Velsert, MD",
+      "department": "Postoperative clinic"
+    },
+    "2026-12-15": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-15 07:30:00",
+      "discharge_date": "2026-12-15 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Neuro-ophthalmology"
+    },
+    "2026-12-28": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-28 07:30:00",
+      "discharge_date": "2026-12-28 18:30:00",
+      "attending_provider": "Ilar Velsert, MD",
+      "department": "Cranial base conference"
+    }
+  },
+  "clinical_notes": {
+    "2026-04-16-consult_note": {
+      "visit_key": "2026-04-16",
+      "note_type": "consult_note",
+      "title": "Two images on left gaze",
+      "author": "Marna Olven, MD",
+      "authored_at": "2026-04-16 14:10:00",
+      "content": "Clinical findings\nTessa first noticed two horizontally separated instrument dials last week. Closing either eye restores a single image. At distance there is esotropia increasing on left gaze with a subtle left abduction lag. Near alignment is better. Pupils are equal, both lids elevate fully and the discs are flat. Facial sensation is symmetric. She reports no limb symptoms, head injury or recent change in medication.\n\nOpinion and recommendations\nAn isolated partial left sixth nerve deficit is evident. She has no established vascular explanation and the deviation is increasing. We arranged prompt imaging of the brain and the course of the nerve. Her partner will drive until alignment is reliable."
+    },
+    "2026-04-19-emergency": {
+      "visit_key": "2026-04-19",
+      "note_type": "emergency",
+      "title": "New posterior headache with ocular misalignment",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2026-04-19 14:10:00",
+      "content": "Presentation and examination\nPain built gradually behind the left ear this morning and persisted despite resting in a dark room. Diplopia is now present looking straight ahead. There is a reproducible lag of the left eye on abduction, as previously recorded. No anisocoria, neck stiffness or new limb deficit. She walked independently in the department.\n\nEmergency course and disposition\nNoncontrast head CT demonstrates a focal extra-axial density against the left petrous apex. There is no acute blood or ventricular enlargement. The on-call surgical team reviewed the images and arranged contrast MRI tomorrow. A 650 mg dose of acetaminophen reduced her pain enough to eat and sleep."
+    },
+    "2026-04-20-radiology_report": {
+      "visit_key": "2026-04-20",
+      "note_type": "radiology_report",
+      "title": "Dural lesion along the left clivus",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-04-20 14:10:00",
+      "content": "Findings\nPrecontrast T1, high resolution fluid-sensitive sequences, diffusion and postcontrast thin sections were obtained through the brain and skull base. An avidly enhancing extra-axial lesion measures 26 mm craniocaudal by 20 mm transverse in the coronal plane. Attachment extends from the left petrous apex to the lateral clivus with tapering dural enhancement. The surface of the pons is gently flattened. Ventricular caliber is preserved.\n\nImpression\nThe lesion approaches the posterior cavernous sinus. The carotid flow void remains intact. A petroclival meningioma is favored. Its relation to the expected sixth nerve course could explain the ocular findings. There is no acute diffusion abnormality."
+    },
+    "2026-05-05-consult_note": {
+      "visit_key": "2026-05-05",
+      "note_type": "consult_note",
+      "title": "Priorities for treatment at the petrous apex",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-05-05 14:10:00",
+      "content": "Clinical findings\nShe can work for short periods with temporary occlusion but loses depth perception when adjusting a lens. Headache is intermittent. Facial movement, speech and swallowing are normal. The left eye stops just short of full abduction. I reviewed the coronal images with her and her partner and indicated the point at which the lesion approaches the carotid and ocular motor nerves.\n\nOpinion and recommendations\nWe discussed observation with a short interval scan, radiation and surgical decompression. Her immediate concern is the possibility of worse double vision after intervention. She prefers to trial a prism during close observation and asked to revisit surgery if function deteriorates."
+    },
+    "2026-09-24-history_and_physical": {
+      "visit_key": "2026-09-24",
+      "note_type": "history_and_physical",
+      "title": "Progressive abduction weakness during surveillance",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-09-24 14:10:00",
+      "content": "History and examination\nThe prism no longer provides single vision at the bench and she has stopped doing final optical alignment. On examination the left eye abducts just past midline. There is no facial asymmetry or tongue deviation. She stands without using her arms. Hearing is symmetric to conversation.\n\nInvestigations and plan\nOn comparable postcontrast coronal sections the mass is now 29 by 22 mm with greater indentation of the pons. There is no hydrocephalus. After reviewing the functional change and updated images she has elected decompression. We discussed preserving the nerve and artery if the cavernous component lacks a safe dissection plane. She accepts the possibility of residual tumor requiring surveillance."
+    },
+    "2026-10-07-operative_note": {
+      "visit_key": "2026-10-07",
+      "note_type": "operative_note",
+      "title": "Left retrosigmoid decompression and subtotal excision",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-10-07 14:10:00",
+      "content": "Exposure and findings\nFollowing induction and positioning, the left retrosigmoid corridor was opened under monitoring. Cerebrospinal fluid release allowed exposure of a firm vascular lesion arising from petroclival dura. Tissue was submitted for permanent sections. Internal debulking permitted separation of the capsule from the brainstem. The sixth nerve was attenuated along the medial surface. At the posterior cavernous margin the capsule was adherent near the carotid artery.\n\nExtent of resection and recovery\nA thin cuff was intentionally left at that interface. The visible nerve remained in continuity. Hemostasis was secured and the dura closed with a patch. She was extubated moving all four limbs and transferred for serial cranial nerve examination. Early contrast MRI was requested to document the residual."
+    },
+    "2026-10-08-radiology_report": {
+      "visit_key": "2026-10-07",
+      "note_type": "radiology_report",
+      "title": "First postoperative study for comparison",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-10-08 14:10:00",
+      "content": "Findings\nThe left ventral pons has regained its contour. Thin linear enhancement follows the operative route and margins of the resection bed. Separately, at the left posterior cavernous sinus there is a nodular enhancing focus measuring 7 by 4 mm in the coronal plane, corresponding to the interface described in the operative note.\n\nImpression\nNo restricted diffusion is seen in the brainstem. There is a small expected extra-axial fluid layer beneath the surgical exposure with no mass effect. Ventricles remain normal. The nodular focus will serve as the reference for later examinations. Matched thin postcontrast sections should help distinguish it from evolving postoperative enhancement."
+    },
+    "2026-10-10-pathology_report": {
+      "visit_key": "2026-10-07",
+      "note_type": "pathology_report",
+      "title": "Permanent sections from left petroclival tissue",
+      "author": "Avenn Tirrel, MD",
+      "authored_at": "2026-10-10 14:10:00",
+      "content": "Microscopy\nMultiple tan fragments from the left petroclival mass contain a meningothelial proliferation forming whorls in a collagenous background. Nuclei are bland with occasional intranuclear inclusions. Mitotic figures are rare. No spontaneous necrosis, sheet-like architecture or overt anaplastic features are identified. There is no brain invasion in the submitted interface fragments. Membranous staining for EMA supports the morphologic impression.\n\nDiagnosis and comment\nThe findings support a meningothelial meningioma, CNS WHO grade 1. The material was received in fragments for diagnosis. Extent of excision and the location of any remaining tumor must be assessed from the operative and imaging findings."
+    },
+    "2026-10-11-discharge_summary": {
+      "visit_key": "2026-10-07",
+      "note_type": "discharge_summary",
+      "title": "Home with occlusion for symptomatic diplopia",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-10-11 14:10:00",
+      "content": "Hospital course\nEarly postoperative nausea resolved as she resumed walking. The incision is dry without evidence of cerebrospinal fluid leakage. She still has limited left abduction with double vision in primary gaze. Facial strength, hearing and swallowing are unchanged. Occupational therapy demonstrated temporary occlusion for transfers and stair use. Partner observed an independent corridor walk.\n\nDischarge plan\nDexamethasone was reduced from 4 mg intravenously twice daily to 2 mg orally twice daily and finished yesterday. Glucose is down to 114. Acetaminophen remains available for incision discomfort. We discussed the grade 1 result and the small planned residual. Wound and ocular reviews are booked, with urgent assessment for drainage, fever or new neurologic symptoms."
+    },
+    "2026-11-03-progress_note": {
+      "visit_key": "2026-11-03",
+      "note_type": "progress_note",
+      "title": "Improving alignment with persistent lateral diplopia",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-11-03 14:10:00",
+      "content": "Interval history and examination\nThe incision is fully closed. She stopped taking acetaminophen on October 24. Headache has resolved and there has been no clear drainage or change in hearing. She can maintain single vision briefly in primary gaze with a temporary prism. On examination abduction on the left is better than at discharge but remains limited compared with the right.\n\nAssessment and plan\nWe practiced identifying the gaze position that brings on a second image. Detailed bench calibration and driving remain on hold. She will continue her graded return to reading and seated work. I asked the eye clinic to record alignment before the December scan is discussed."
+    },
+    "2026-12-15-imaging_report": {
+      "visit_key": "2026-12-15",
+      "note_type": "imaging_report",
+      "title": "Matched thin sections and motility correlation",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-15 14:10:00",
+      "content": "Findings\nThe discrete enhancing tissue along the posterior left cavernous sinus measures 7 mm vertically and 4 mm across. This is unchanged from October 8 on matched coronal images. The linear enhancement in the left retrosigmoid corridor has receded substantially. There is no new nodularity or mass effect on the pons.\n\nImpression\nThe 7 by 4 mm left cavernous remnant is stable. No new brainstem compression. The accompanying ocular examination documents single vision in primary gaze with prism correction and diplopia on sustained left gaze. She has returned to short shifts with magnified work. I sent both comparisons to the cranial base conference to discuss the interval for surveillance while ocular motility continues to recover."
+    },
+    "2026-12-28-mdt_note": {
+      "visit_key": "2026-12-28",
+      "note_type": "mdt_note",
+      "title": "Surveillance of the cavernous sinus margin",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-12-28 16:45:00",
+      "content": "Conference review\nThe operative team identified the retained cuff on the early scan and confirmed that it corresponds to the site where the sixth nerve was attenuated. The interval examination shows no measurable growth. The pathologist found no grade-raising feature in the specimen. Tessa reports a wider field of single vision and wishes to protect that gain.\n\nRecommendations and ownership\nWe agreed to follow the small residual with the same coronal sequence and a parallel motility assessment. New deterioration in alignment or change in the nodular focus would bring the images back for discussion of local treatment. The coordinator will transmit the sequence details with the appointment request."
+    },
+    "2026-04-19-radiology_report": {
+      "visit_key": "2026-04-19",
+      "note_type": "radiology_report",
+      "title": "Unenhanced CT in the setting of painful diplopia",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-04-19 14:10:00",
+      "content": "Findings\nA mildly hyperattenuating extra-axial process is visible at the junction of the left petrous apex and clivus. It effaces part of the adjacent prepontine cistern without distorting the fourth ventricle. Skull base beam hardening limits assessment of the cavernous sinus. No parenchymal hemorrhage, acute large territorial infarct or ventricular dilatation is evident.\n\nImpression\nLeft petroclival lesion requiring further characterization. Thin-section MR imaging before and after contrast should better define the dural contact, the course of the cranial nerves and the arterial interface."
+    },
+    "2026-09-24-radiology_report": {
+      "visit_key": "2026-09-24",
+      "note_type": "radiology_report",
+      "title": "Interval skull base MRI for worsening left gaze",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-09-24 13:38:00",
+      "content": "Findings\nMatched postcontrast coronal images demonstrate interval enlargement of the enhancing left petroclival mass from 26 by 20 mm to 29 by 22 mm. There is increased indentation of the left ventral pons. The lesion approaches the posterior cavernous sinus without loss of the cavernous carotid flow void. No new intraparenchymal signal change, infarct or ventricular obstruction.\n\nImpression\nModest but reproducible growth of the presumed meningioma with increasing local mass effect. The cavernous sinus interface and proximity to the expected left abducens course are relevant to the planned surgical discussion."
+    }
+  },
+  "repairs": {
+    "imaging_studies": {
+      "2026-04-20-MR": {
+        "sha256": "8a9ca646d285800f95a184fd479567c77d0def7f8372c83b3da5a0ca5402777e",
+        "fill": [
+          "body_part"
+        ]
+      },
+      "2026-09-24-MR": {
+        "sha256": "b241e46dbc4a27732feb360b6d025a53b06ab028d76a316b93c12edcce8fdf6a",
+        "fill": [
+          "body_part"
+        ]
+      },
+      "2026-10-08-MR": {
+        "sha256": "755222dcf58487a9ad56d5c29b32dd90d540962b969b785a63161008999bfdd8",
+        "fill": [
+          "body_part"
+        ]
+      },
+      "2026-12-15-MR": {
+        "sha256": "dad8cb74ec94a98175b6792dfb9f4c2c1edb4939c084c3fa597f62b71bcfde62",
+        "fill": [
+          "body_part"
+        ]
+      },
+      "2026-04-19-CT": {
+        "sha256": "71f48fb76488801fb943b2cd798caced5861de49b806b01f07e9c8e4903876fb",
+        "fill": [
+          "body_part"
+        ]
+      }
+    },
+    "imaging_measurements": {
+      "2026-04-20-MR-0": {
+        "sha256": "a1fc991b5301479a147c03e0d6e60aad67e18d5a6836ac939c0b992f65e4d69f",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-04-20-MR-1": {
+        "sha256": "936b3ffa445073cb8f54cdff1bcf44be8885c8a6bef3fc762d981ed2c3f4c15e",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-09-24-MR-0": {
+        "sha256": "e2ab76b7e738000985115c35be3f1bea1a25816b015227dcb1c570bd72cee468",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-09-24-MR-1": {
+        "sha256": "b975d532054088ddbb91fa08a018666339cda3779b59057c354831fa03ae66d4",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-10-08-MR-0": {
+        "sha256": "6231ef43fb9fd1bdb14e9a0bccba548e887deae2b9d3354b1febd6c361e34a07",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-10-08-MR-1": {
+        "sha256": "c77a2a042f429d7ef5d78420db85fc3b1c99f1aea1ef54bcca53c67b25a9affc",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-12-15-MR-0": {
+        "sha256": "f540cb3a964bec2177a96cc00e60125dd200d19f75cb40f4a4db7704938a64aa",
+        "fill": [
+          "measurement_type"
+        ]
+      },
+      "2026-12-15-MR-1": {
+        "sha256": "2e9bcb155ed5ce5041b2e6b11f3eff26937de218d690740566413fee0ba5a870",
+        "fill": [
+          "measurement_type"
+        ]
+      }
+    },
+    "clinical_notes": {
+      "2026-04-16-consult_note": {
+        "sha256": "4f06abe036bb79e310319b2588c419bfe31b588c0b343b522cec8db6671d0a27",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "e6345e9a107463676940ce0a74845fc299fff164ddb0cb0fef6576c96492cc68": [
+            "author"
+          ]
+        }
+      },
+      "2026-04-19-emergency": {
+        "sha256": "473b023aba8635fa9463711ef621bbf3ca4cadf061a32dd5ae63df4a3ce81301",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-04-20-radiology_report": {
+        "sha256": "ad3fba9756490c19af3a02bc3d28c9abf9fdf0304f4a0104e3b2f95c05fd0a56",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-05-05-consult_note": {
+        "sha256": "51c96faba39babbae26bddc4c9ae23bba71f6a2f86031d02c7087bd0bdad439e",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "b31141bbda5fdd3383bdcd2938d98030b9a240abf8d173da7992b14f95044152": [
+            "author"
+          ]
+        }
+      },
+      "2026-09-24-history_and_physical": {
+        "sha256": "17f7f22ce7cff9792b07b0393f1e56c4a69d2f065b1feca233faf8cbe527420f",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "bc3a64e90ac137b60d6b89b12cbc2c904a48aedffc2cdf826689dc50eb040af4": [
+            "author"
+          ]
+        }
+      },
+      "2026-10-07-operative_note": {
+        "sha256": "0db45bd0f3f45593cca47e8c540ffb7d32ecdf6128a3815609b614c92cf3d89e",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "f5a6c86fde1939a3186d96edb0c7736a78e40930de13dad33d795874be6e129f": [
+            "author"
+          ]
+        }
+      },
+      "2026-10-08-radiology_report": {
+        "sha256": "a8623c9a9d60b4c6a2aec96db3fe2cccde88526a82d4be3bf3b41bbde9272b5b",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-10-10-pathology_report": {
+        "sha256": "00afe1ed17559fc8bbec2e803107c597d55379184dac174c1af5a1ca26088541",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-10-11-discharge_summary": {
+        "sha256": "582478db1c15ad715b7ebf9035db1780bb2aa3259f31794998a58d9b6cde2b81",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "ceb6aa3d32b0b495bf6048df08c8389b16d8bee846def29eb21df834b28d67c0": [
+            "author"
+          ]
+        }
+      },
+      "2026-11-03-progress_note": {
+        "sha256": "855f314a8e301c46f236f7f00920c99c71a16f75329a375939e79990ad79122a",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "2541d25aa488a57403aed91307631df7c4a6ee264804dd64bab6958ff315e2bc": [
+            "author"
+          ]
+        }
+      },
+      "2026-12-15-imaging_report": {
+        "sha256": "18c972cc2218c68552f39b95d9c4848f36d95f526058c9e380efafeae28118ef",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "000bfebd8a2dc2f4d2f6041d2c424f8e33abde416a46b731088bf6fee1b91382": [
+            "content"
+          ]
+        }
+      },
+      "2026-12-28-mdt_note": {
+        "sha256": "a410335624bb587175ec503f11bf8d386062b1e34739809169a81297f1a2c06e",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "ce752f4e50150aba7b1f0054dfdf7d17c866a7c3603aaaaa3234227d20d75359": [
+            "author",
+            "authored_at"
+          ]
+        }
+      },
+      "2026-09-24-radiology_report": {
+        "sha256": "7a9bbf9c4a9a19e9fc1d757f966acbd8b47ca983060910c5dd1a39c42bd2a5bc",
+        "fill": [
+          "authored_at"
+        ]
+      }
+    },
+    "medications": {
+      "161-2026-04-19": {
+        "sha256": "8b4678c1994ddd9adba7f65b7a74003e9249217bcfc51b4a7e666b9ae3f4f111",
+        "fill": [
+          "prescriber"
+        ]
+      },
+      "161-2026-10-08": {
+        "sha256": "f72536f1942a959f175241fb6ae685bbfc4f1f780dca74bc47806e775d718326",
+        "fill": [
+          "prescriber"
+        ]
+      },
+      "26225-2026-10-07": {
+        "sha256": "8394cab7cee0ed5ae4bd8b223f2c9ac7079121bf3a2b6be7b3f6d0c59141d841",
+        "fill": [
+          "prescriber"
+        ]
+      },
+      "3264-2026-10-07": {
+        "sha256": "573cd168de77cae9f6dc527ec2d517efbb35ed658ea9000ce3b9f535b9878314",
+        "fill": [
+          "prescriber"
+        ]
+      },
+      "3264-2026-10-09": {
+        "sha256": "e9ed2811b2ff75c33c7d5fbb33213e3bbbfcd71afd9f1e67203d04bd194bcb9e",
+        "fill": [
+          "prescriber"
+        ]
+      }
+    },
+    "procedures": {
+      "2026-10-07-61519": {
+        "sha256": "ee799237354c843ffe2664b5e930af0a6ea9696a3cf926df34db2e8947908dbf",
+        "fill": [
+          "performer"
+        ]
+      }
+    },
+    "visits": {
+      "2026-04-16": {
+        "sha256": "23757fa3ffe23bc5bcad86a864c7f2e6defae4e2dbfa66a4d179fa33adab0a53",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-05-05": {
+        "sha256": "8610371b5d3342f5b9c82d909ef478090d0820baf803176dbc25465f419efb50",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-09-24": {
+        "sha256": "34a952206fa2ffd914e2c7890311aa59bdf4792dbee04793d98f3623a7b096c3",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-10-07": {
+        "sha256": "cb6db84150e8628ef6898b792011b2c753baa59ec216aae7d1689c32da9e8762",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-11-03": {
+        "sha256": "a379ba23a29dde6fdb62705fc41e6d1821c1cedbf85f216bffd261e8055a1e03",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-12-28": {
+        "sha256": "18367d19d83e2848ba33391b961a4a01bafa8616ae6cd5b340b09e44048bc379",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    }
+  }
+}

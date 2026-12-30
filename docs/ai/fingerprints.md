@@ -13,7 +13,7 @@ New synthetic roles receive defaults from [FingerprintPermissionSeeder](../../ba
 
 ## Reading the result
 
-The example site selects `structured-v2`. Each of clinical, genomic and imaging records has its own availability flag, date, input richness value and 256-component vector. Structured mode uses bounded counts and categories and leaves the semantic portion empty. The server compares the available dimensions using pgvector cosine similarity and the selected positive weights. The reference profile is excluded. A missing dimension supplies no positive contribution. Only compatible encoder versions participate. A profile with no shared, positively weighted dimension does not qualify.
+The example site selects `structured-v3`. Each of clinical, genomic and imaging records has its own availability flag, date, input richness value and 256-component vector. Structured mode uses bounded counts and categories and leaves the semantic portion empty. The server compares the available dimensions using pgvector cosine similarity and the selected positive weights. The reference profile is excluded. A missing dimension supplies no positive contribution. Only compatible encoder versions participate. A profile with no shared, positively weighted dimension does not qualify.
 
 Two patients can have similar record counts for unrelated reasons. A high result cannot establish clinical similarity, an outcome, diagnosis or treatment effect. Input richness is a heuristic. The beta does not send the vectors to other institutions. A separate [two-site exercise](../federation/compose-smoke.md) checks aggregate exchange with explicit source selection and generated vectors.
 

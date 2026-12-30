@@ -272,8 +272,8 @@ describe("W11-T03 profile ?sections= and /stats normalization", () => {
       "conditions,medications,procedures,measurements,observations,visits,imaging,condition_eras,drug_eras,observation_periods",
     );
     expect(requestedRecordsOnly).toBe("1");
-    expect(await screen.findByRole("button", { name: /imaging.*\(3\)/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /genomics.*\(19\)/i })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /^imaging\s*3$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^genomics\s*19$/i })).toBeInTheDocument();
     unmount();
 
     // Case 2: /stats fails with 500 -> Imaging and Genomics tabs MUST remain visible
@@ -291,8 +291,8 @@ describe("W11-T03 profile ?sections= and /stats normalization", () => {
     );
 
     expect(await screen.findByRole("heading", { level: 1, name: "Grace Hopper" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^imaging$/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^genomics$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^imaging/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^genomics/i })).toBeInTheDocument();
   });
 
   it("CopilotPage requests only conditions,medications sections without event_limit", async () => {

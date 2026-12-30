@@ -13,6 +13,9 @@ import {
   reorderSessionCases,
   addParticipant,
   removeParticipant,
+  updateSessionCase,
+  joinSession,
+  leaveSession,
 } from "../api/sessionsApi";
 import type {
   SessionFilters,
@@ -20,6 +23,7 @@ import type {
   UpdateSessionData,
   AddSessionCaseData,
   AddParticipantData,
+  UpdateSessionCaseData,
 } from "../types/session";
 
 // ── Session queries ──────────────────────────────────────────────────────────
@@ -43,7 +47,10 @@ export const useCreateSession = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (data: CreateSessionData) => createSession(data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["sessions"] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["sessions"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
+    },
   });
 };
 
@@ -55,6 +62,7 @@ export const useUpdateSession = () => {
     onSuccess: (_data, variables) => {
       qc.invalidateQueries({ queryKey: ["sessions"] });
       qc.invalidateQueries({ queryKey: ["sessions", variables.id] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
@@ -63,7 +71,11 @@ export const useDeleteSession = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => deleteSession(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["sessions"] }),
+    onSuccess: (_data, id) => {
+      qc.removeQueries({ queryKey: ["sessions", id] });
+      qc.invalidateQueries({ queryKey: ["sessions"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
+    },
   });
 };
 
@@ -73,9 +85,9 @@ export const useStartSession = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => startSession(id),
-    onSuccess: (_data, id) => {
+    onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sessions"] });
-      qc.invalidateQueries({ queryKey: ["sessions", id] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
@@ -84,9 +96,9 @@ export const useEndSession = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => endSession(id),
-    onSuccess: (_data, id) => {
+    onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sessions"] });
-      qc.invalidateQueries({ queryKey: ["sessions", id] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
@@ -95,9 +107,9 @@ export const useCancelSession = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => cancelSession(id),
-    onSuccess: (_data, id) => {
+    onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sessions"] });
-      qc.invalidateQueries({ queryKey: ["sessions", id] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
     },
   });
 };
@@ -114,8 +126,10 @@ export const useAddSessionCase = () => {
       sessionId: number;
       data: AddSessionCaseData;
     }) => addSessionCase(sessionId, data),
-    onSuccess: (_data, variables) =>
-      qc.invalidateQueries({ queryKey: ["sessions", variables.sessionId] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["sessions"] });
+      qc.invalidateQueries({ queryKey: ["cases"] });
+    },
   });
 };
 
@@ -129,8 +143,10 @@ export const useRemoveSessionCase = () => {
       sessionId: number;
       caseId: number;
     }) => removeSessionCase(sessionId, caseId),
-    onSuccess: (_data, variables) =>
-      qc.invalidateQueries({ queryKey: ["sessions", variables.sessionId] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["sessions"] });
+      qc.invalidateQueries({ queryKey: ["cases"] });
+    },
   });
 };
 
@@ -178,5 +194,25 @@ export const useRemoveParticipant = () => {
     }) => removeParticipant(sessionId, userId),
     onSuccess: (_data, variables) =>
       qc.invalidateQueries({ queryKey: ["sessions", variables.sessionId] }),
+  });
+};
+
+export const useUpdateSessionCase = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ sessionId, sessionCaseId, data }: { sessionId: number; sessionCaseId: number; data: UpdateSessionCaseData }) =>
+      updateSessionCase(sessionId, sessionCaseId, data),
+    onSuccess: (_data, variables) => qc.invalidateQueries({ queryKey: ["sessions", variables.sessionId] }),
+  });
+};
+
+/** Joins or leaves as the signed-in user. */
+export const useAttendance = (sessionId: number) => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (action: "join" | "leave"): Promise<void> => {
+      await (action === "join" ? joinSession(sessionId) : leaveSession(sessionId));
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sessions"] }),
   });
 };

@@ -3,27 +3,42 @@
 namespace App\Http\Controllers\Commons;
 
 use App\Http\Controllers\Controller;
+use App\Models\Clinical\ClinicalPatient;
+use App\Models\ClinicalCase;
 use App\Models\Commons\ObjectReference;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class ObjectReferenceController extends Controller
 {
+    private const PER_TYPE = 8;
+
     /**
-     * Search platform objects for the reference picker.
-     * Returns matching objects across available types.
+     * Search the cases and patients a message can link to.
      */
     public function search(Request $request): JsonResponse
     {
         $request->validate([
             'q' => 'required|string|min:2|max:100',
-            'type' => 'sometimes|string|max:50',
+            'type' => 'sometimes|string|in:case,patient',
         ]);
 
-        // Aurora's object reference search will be populated as clinical models are added
-        $results = [];
+        $type = $request->input('type');
+        $term = '%'.addcslashes((string) $request->input('q'), '\\%_').'%';
 
-        return response()->json(['data' => $results]);
+        $cases = $type !== null && $type !== 'case' ? collect() : ClinicalCase::accessibleTo($request->user())
+            ->where('title', 'ilike', $term)->orderByDesc('updated_at')->limit(self::PER_TYPE)->get(['id', 'title', 'status', 'clinical_question'])
+            ->map(fn (ClinicalCase $case) => ['type' => 'case', 'id' => $case->id, 'name' => $case->title, 'description' => $case->clinical_question, 'status' => $case->status]);
+        $patients = $type !== null && $type !== 'patient' ? collect() : ClinicalPatient::rosterVisible()
+            ->where(fn ($q) => $q->whereRaw("concat_ws(' ', first_name, last_name) ilike ?", [$term])->orWhere('mrn', 'ilike', $term))
+            ->orderBy('last_name')->orderBy('id')->limit(self::PER_TYPE)->get(['id', 'first_name', 'last_name', 'mrn'])
+            ->map(fn (ClinicalPatient $patient) => [
+                'type' => 'patient', 'id' => $patient->id,
+                'name' => trim($patient->first_name.' '.$patient->last_name) ?: $patient->mrn,
+                'description' => $patient->mrn,
+            ]);
+
+        return response()->json(['data' => $cases->concat($patients)->values()]);
     }
 
     /**

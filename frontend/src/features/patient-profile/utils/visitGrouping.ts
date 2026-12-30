@@ -18,6 +18,14 @@ interface IndexedVisit {
   groupIndex: number;
 }
 
+const DAY_MS = 86_400_000;
+
+/** A visit that ends on a date, with no time, includes that whole day. */
+function lastMoment(value: string | null | undefined): number {
+  const ms = value ? Date.parse(value) : Number.NaN;
+  return ms % DAY_MS === 0 ? ms + DAY_MS - 1 : ms;
+}
+
 /**
  * Group non-visit clinical events into visits sorted by start_date descending.
  *
@@ -41,7 +49,7 @@ export function groupEventsByVisit(events: ClinicalEvent[]): {
     const e = events[i];
     if (e.domain === "visit") {
       const startMs = e.start_date ? Date.parse(e.start_date) : Number.NaN;
-      const endMs = e.end_date ? Date.parse(e.end_date) : startMs;
+      const endMs = lastMoment(e.end_date ?? e.start_date);
       parsedVisits.push({ visit: e, startMs, endMs, origIdx: i });
     } else {
       nonVisitEvents.push(e);

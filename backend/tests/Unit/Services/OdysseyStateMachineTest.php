@@ -33,3 +33,14 @@ it('derives unsolved progress status for reanalysis', function () {
 it('derives in_progress for intermediate states', function () {
     expect($this->machine->progressStatusFor('testing'))->toBe('in_progress');
 });
+
+it('keeps a diagnosis when the odyssey closes', function () {
+    expect($this->machine->progressStatusFor('closed', 'solved'))->toBe('solved')
+        ->and($this->machine->progressStatusFor('closed', 'in_progress'))->toBe('unsolved');
+});
+
+it('lets an unsolved odyssey close after reanalysis', function () {
+    expect($this->machine->canTransition('reanalysis', 'closed'))->toBeTrue()
+        ->and($this->machine->canTransition('testing', 'closed'))->toBeFalse()
+        ->and($this->machine->progressStatusFor('closed', 'unsolved'))->toBe('unsolved');
+});

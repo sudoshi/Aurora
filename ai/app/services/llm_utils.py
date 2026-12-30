@@ -1,6 +1,7 @@
 """Shared LLM utility for decision support services.
 
-Provides a reusable async Ollama call with error handling and JSON parsing.
+Provides a reusable async call to the connected model, Gemini or Ollama,
+with error handling and JSON parsing.
 """
 
 import json
@@ -10,6 +11,7 @@ from typing import Any
 import httpx
 
 from app.config import settings
+from app.services import gemini
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +21,7 @@ async def call_ollama(
     system: str = "",
     json_mode: bool = True,
 ) -> str:
-    """Call Ollama and return the raw response text.
+    """Call the connected model and return the raw response text.
 
     Args:
         prompt: The user prompt to send.
@@ -32,6 +34,11 @@ async def call_ollama(
     Raises:
         httpx.HTTPError: If the request fails.
     """
+    if gemini.enabled():
+        return await gemini.generate(
+            [{"role": "user", "content": prompt}], system=system, json_mode=json_mode
+        )
+
     payload: dict[str, Any] = {
         "model": settings.ollama_model,
         "prompt": prompt,

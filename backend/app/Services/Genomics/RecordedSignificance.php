@@ -15,8 +15,13 @@ final class RecordedSignificance
 
     public const NORMALIZED = "lower(regexp_replace(btrim(coalesce(clinical_significance, '')), '[[:space:]_]+', '_', 'g'))";
 
+    /** Disease-causing labels: the germline terms, and the somatic terms for the same finding in a tumor. */
+    public const PATHOGENIC = ['pathogenic', 'likely_pathogenic', 'pathogenic/likely_pathogenic', 'oncogenic', 'likely_oncogenic', 'oncogenic/likely_oncogenic'];
+
+    private const BENIGN = ['benign', 'likely_benign', 'benign/likely_benign'];
+
     private const GROUP = 'CASE
-        WHEN '.self::NORMALIZED." IN ('pathogenic','likely_pathogenic','pathogenic/likely_pathogenic') THEN 'pathogenic'
+        WHEN '.self::NORMALIZED." IN ('pathogenic','likely_pathogenic','pathogenic/likely_pathogenic','oncogenic','likely_oncogenic','oncogenic/likely_oncogenic') THEN 'pathogenic'
         WHEN ".self::NORMALIZED." IN ('vus','uncertain_significance') THEN 'uncertain'
         WHEN ".self::NORMALIZED." = '' THEN 'unclassified'
         ELSE 'other' END";
@@ -25,6 +30,26 @@ final class RecordedSignificance
     {
         return GenomicVariant::query()->selectRaw(self::GROUP.' AS bucket, count(*) AS total')
             ->groupBy('bucket')->pluck('total', 'bucket')->all();
+    }
+
+    public static function isPathogenic(?string $label): bool
+    {
+        return in_array(self::normalize($label), self::PATHOGENIC, true);
+    }
+
+    public static function isBenign(?string $label): bool
+    {
+        return in_array(self::normalize($label), self::BENIGN, true);
+    }
+
+    public static function isUncertain(?string $label): bool
+    {
+        return in_array(self::normalize($label), ['vus', 'uncertain_significance'], true);
+    }
+
+    private static function normalize(?string $label): string
+    {
+        return strtolower((string) preg_replace('/[\s_]+/', '_', trim((string) $label)));
     }
 
     public static function applyFilter($query, string $text): void

@@ -95,12 +95,12 @@ export interface OutcomeSubScores {
 export interface OutcomeTrajectory {
   patient_id: number;
   has_outcome: boolean;
-  computed: {
+  computed?: {
     composite_score: number | null;
     sub_scores: OutcomeSubScores;
     computed_at: string | null;
   } | null;
-  assessment: {
+  assessment?: {
     rating: ClinicianRating;
     factors: string | null;
     decision_tags: string[];
@@ -140,4 +140,12 @@ export interface FingerprintStats {
   clinical_coverage: number;
   full_coverage: number;
   outcomes_annotated: number;
+}
+
+// ── Batch encoding ──────────────────────────────────────────────────
+
+export interface BatchEncodeResult {
+  encoded: number[];
+  /** Patients whose record holds nothing to encode. */
+  skipped: number[];
 }

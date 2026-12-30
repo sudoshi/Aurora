@@ -56,7 +56,7 @@ describe("TreatmentTimeline", () => {
         correlations={[mockCorrelation]}
       />,
     );
-    expect(screen.getByText("Treatment History")).toBeInTheDocument();
+    expect(screen.getByText("Treatment history")).toBeInTheDocument();
     expect(
       screen.getByText("2 drugs, 1 with genomic interactions"),
     ).toBeInTheDocument();

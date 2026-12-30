@@ -35,15 +35,28 @@ export interface KbChangeAlert {
 
 export interface KbAlertPage {
   data: KbChangeAlert[];
-  meta?: { total: number; current_page: number; last_page: number; per_page: number };
+  meta?: { total: number; page: number; last_page: number; per_page: number };
 }
 
 export const BUCKET_LABEL: Record<string, string> = {
   benign: "Benign",
-  likely_benign: "Likely Benign",
+  likely_benign: "Likely benign",
   vus: "VUS",
   conflicting: "Conflicting",
-  likely_pathogenic: "Likely Pathogenic",
+  likely_pathogenic: "Likely pathogenic",
   pathogenic: "Pathogenic",
   unknown: "Unknown",
 };
+
+export interface KbAlertFilters {
+  status?: KbAlertStatus;
+  severity?: KbAlertSeverity;
+  page?: number;
+}
+
+/** How a team closes an alert. */
+export type KbAlertResolution = "acknowledged" | "dismissed";
+
+export function alertGene(alert: KbChangeAlert): string {
+  return alert.variant?.gene ?? alert.evidence?.gene ?? "Unknown gene";
+}

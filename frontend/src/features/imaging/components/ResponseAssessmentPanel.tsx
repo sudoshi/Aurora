@@ -1,390 +1,146 @@
 import { useState } from "react";
-import {
-  Activity,
-  Loader2,
-  CheckCircle2,
-  XCircle,
-  MinusCircle,
-  HelpCircle,
-  ChevronDown,
-  ChevronUp,
-  Cpu,
-} from "lucide-react";
-import {
-  usePatientResponseAssessments,
-  useComputeResponse,
-} from "../hooks/useImaging";
-import type { ImagingResponseAssessment, TimelineStudy } from "../types";
+import { Badge, type BadgeVariant } from "@/components/ui/Badge";
 import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { toast } from "@/components/ui/Toast";
+import { apiErrorMessage } from "@/lib/api-error";
+import { formatDate } from "@/lib/dates";
+import { useAssessPreview, useComputeResponse, usePatientResponseAssessments } from "../hooks/useImaging";
+import type { ImagingResponseAssessment, ResponsePreview, TimelineStudy } from "../types";
+import { CRITERIA_NAMES, RESPONSE_NAMES, formatValue, modalityName, plural, signedPercent } from "../lib/labels";
+import { RecordResponseDialog } from "./RecordResponseDialog";
 
-// ── Response Category Styling ────────────────────────────────────────────
+const RESPONSE_TONES: Record<string, BadgeVariant> = { CR: "success", PR: "success", SD: "info", PD: "critical", NE: "inactive" };
+const FIRST_SHOWN = 6;
 
-const RESPONSE_STYLES: Record<
-  string,
-  { color: string; bg: string; icon: typeof CheckCircle2; label: string }
-> = {
-  CR: { color: "#2DD4BF", bg: "#2DD4BF", icon: CheckCircle2, label: "Complete Response" },
-  PR: { color: "#60A5FA", bg: "#60A5FA", icon: Activity, label: "Partial Response" },
-  SD: { color: "#9D75F8", bg: "#9D75F8", icon: MinusCircle, label: "Stable Disease" },
-  PD: { color: "#F0607A", bg: "#F0607A", icon: XCircle, label: "Progressive Disease" },
-  NE: { color: "#9AA3BA", bg: "#9AA3BA", icon: HelpCircle, label: "Not Evaluable" },
-};
-
-const CRITERIA_LABELS: Record<string, string> = {
-  recist: "RECIST 1.1",
-  ct_severity: "CT Severity",
-  deauville: "Deauville/Lugano",
-  rano: "RANO",
-};
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
+function CategoryBadge({ category }: { category: string | null | undefined }) {
+  const code = category?.trim().toUpperCase() ?? "";
+  if (!code) return <Badge variant="inactive">Category unavailable</Badge>;
+  return <Badge variant={RESPONSE_TONES[code] ?? "default"}>{RESPONSE_NAMES[code] ?? category}</Badge>;
 }
 
-function formatAssessmentDate(iso: string | null | undefined): string {
-  if (!iso) return "Just computed";
-  const dt = new Date(iso);
-  return Number.isNaN(dt.getTime()) ? "Date unavailable" : dt.toLocaleDateString();
+/** Only a person can confirm a response: a computed row is never shown as confirmed. */
+function standing(a: ImagingResponseAssessment): string {
+  if (a.source_type !== "manual") return "Computed · Unconfirmed";
+  return a.is_confirmed && a.assessed_by !== null ? "Clinician confirmed" : "Unconfirmed manual";
 }
 
-interface ResponseAssessmentPanelProps {
-  personId: number;
-  studies: TimelineStudy[];
+const isNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
+
+/** A missing value reads as missing: zero would mean the lesion had gone. */
+function Amount({ value, percent = false }: { value: number | null; percent?: boolean }) {
+  if (!isNumber(value)) return <span className="row-meta">Not available</span>;
+  return <>{percent ? signedPercent(value) : formatValue(value)}</>;
 }
 
-export default function ResponseAssessmentPanel({
-  personId,
-  studies,
-}: ResponseAssessmentPanelProps) {
-  const {
-    data: assessments,
-    isLoading,
-    isError,
-    isFetching,
-    refetch,
-  } = usePatientResponseAssessments(personId);
-  const computeMutation = useComputeResponse();
+function History({ rows, studies }: { rows: ImagingResponseAssessment[]; studies: TimelineStudy[] }) {
+  const [showAll, setShowAll] = useState(false);
+  const dateOf = (id: number) => studies.find((s) => s.id === id)?.study_date;
+  const sorted = [...rows].sort((a, b) => b.assessment_date.localeCompare(a.assessment_date));
+  const shown = showAll ? sorted : sorted.slice(0, FIRST_SHOWN);
+  return (
+    <>
+      <div className="panel panel-flush table-wrap" tabIndex={0} role="region" aria-label="Response assessments">
+        <table className="data-table">
+          <thead><tr><th scope="col">Assessed</th><th scope="col">Response</th><th scope="col">Criteria</th><th scope="col">Compared</th><th scope="col" className="right">Baseline</th><th scope="col" className="right">Current</th><th scope="col" className="right">Change</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            {shown.map((a) => (
+              <tr key={a.id}>
+                <td className="num" style={{ whiteSpace: "nowrap" }}>{formatDate(a.assessment_date)}</td>
+                <td style={{ minWidth: 220 }}><CategoryBadge category={a.response_category} />{a.rationale && <span className="row-meta">{a.rationale}</span>}</td>
+                <td style={{ whiteSpace: "nowrap" }}>{CRITERIA_NAMES[a.criteria_type] ?? a.criteria_type}</td>
+                <td className="num">{dateOf(a.baseline_study_id) && dateOf(a.current_study_id) ? <><span style={{ whiteSpace: "nowrap" }}>{formatDate(dateOf(a.current_study_id))}</span><span className="row-meta">against {formatDate(dateOf(a.baseline_study_id))}</span></> : `Study ${a.current_study_id} against ${a.baseline_study_id}`}</td>
+                {[a.baseline_value, a.current_value, a.percent_change_from_baseline].some(isNumber) ? <>
+                  <td className="num right"><Amount value={a.baseline_value} /></td>
+                  <td className="num right"><Amount value={a.current_value} /></td>
+                  <td className="num right"><Amount value={a.percent_change_from_baseline} percent /></td>
+                </> : <td colSpan={3} className="right"><span className="row-meta">Values not available</span></td>}
+                <td>{standing(a)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {sorted.length > shown.length && <button type="button" className="btn btn-secondary btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => setShowAll(true)}>Show {sorted.length - shown.length} older</button>}
+    </>
+  );
+}
 
-  const [selectedStudyId, setSelectedStudyId] = useState<number>(0);
-  const [selectedCriteria, setSelectedCriteria] = useState("auto");
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+function Result({ result, saved }: { result: ResponsePreview | ImagingResponseAssessment; saved: boolean }) {
+  return (
+    <div className="notice" role="status">
+      <span>
+        <CategoryBadge category={result.response_category} />{" "}
+        {saved ? "Saved as computed and unconfirmed." : "Preview only, nothing is saved."}{" "}
+        {isNumber(result.baseline_value) && isNumber(result.current_value) && `Target sum ${formatValue(result.baseline_value)} to ${formatValue(result.current_value)} mm${isNumber(result.percent_change_from_baseline) ? ` (${signedPercent(result.percent_change_from_baseline)})` : ""}. `}
+        {result.rationale}
+      </span>
+    </div>
+  );
+}
 
-  const handleCompute = () => {
-    if (!selectedStudyId) return;
-    computeMutation.mutate({
-      personId,
-      current_study_id: selectedStudyId,
-      criteria_type: selectedCriteria,
-    });
-  };
+/** Computes, records and lists treatment response. */
+export default function ResponseAssessmentPanel({ personId, studies }: { personId: number; studies: TimelineStudy[] }) {
+  const history = usePatientResponseAssessments(personId);
+  const compute = useComputeResponse();
+  const preview = useAssessPreview();
+  const [current, setCurrent] = useState(0);
+  const [baseline, setBaseline] = useState(0);
+  const [criteria, setCriteria] = useState("auto");
+  const [recording, setRecording] = useState(false);
+
+  const measured = studies.filter((s) => s.measurement_count > 0);
+  const request = { personId, current_study_id: current, criteria_type: criteria };
+  const failed = compute.isError ? compute.error : preview.isError ? preview.error : null;
+  const option = (s: TimelineStudy) => <option key={s.id} value={s.id}>{formatDate(s.study_date)}, {modalityName(s.modality)}, {plural(s.measurement_count, "measurement")}</option>;
 
   return (
-    <div className="space-y-4">
-      {/* Compute new assessment */}
-      <div className="rounded-lg border border-[#A78BFA]/30 bg-[#A78BFA]/5 p-4 space-y-3">
-        <div className="flex items-center gap-2">
-          <Activity size={14} className="text-[#A78BFA]" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-[#E8ECF4]">
-            Compute Response Assessment
-          </h3>
-        </div>
-        <p className="text-xs text-[var(--text-muted)]">
-          Limited research-only baseline target lesion comparison (RECIST 1.1 target sums only; nadir, non-target lesions, and new lesions are not evaluated). <strong className="text-[#E8ECF4]">NE</strong> means Not Evaluable — missing or incomparable measurements never imply zero. Auto-computed results are unconfirmed and require clinician review.
+    <section className="stack" style={{ gap: 12 }} aria-labelledby="response-title">
+      <div className="section-head" style={{ marginBottom: 0 }}>
+        <h2 className="section-title" id="response-title">Treatment response</h2>
+        <button type="button" className="btn btn-secondary btn-sm" disabled={studies.length < 2} onClick={() => setRecording(true)}>Record an assessment</button>
+      </div>
+
+      <div className="panel">
+        <p className="section-note" style={{ marginBottom: 12, maxWidth: "90ch" }}>
+          Limited research-only comparison of RECIST 1.1 target lesion sums: response from baseline, progression from the smallest earlier sum. Non-target lesions and new lesions are not evaluated. A computed result stays unconfirmed until a clinician reviews it.
         </p>
-        <div className="flex items-end gap-3 flex-wrap">
-          <div className="flex-1 min-w-[180px]">
-            <label
-              htmlFor="response-current-study"
-              className="block text-xs text-[var(--text-muted)] mb-1"
-            >
-              Current Study (timepoint)
-            </label>
-            <select
-              id="response-current-study"
-              className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:border-[#A78BFA] transition-colors"
-              value={selectedStudyId}
-              onChange={(e) => setSelectedStudyId(parseInt(e.target.value, 10))}
-            >
-              <option value="0">Select a study...</option>
-              {studies
-                .filter((s) => s.measurement_count > 0)
-                .map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.study_date ?? "Unknown"} -- {s.modality ?? "?"} · {s.measurement_count} measurements
-                  </option>
-                ))}
+        <div className="form-grid">
+          <div className="form-group">
+            <label className="form-label" htmlFor="response-current">Current study</label>
+            <select id="response-current" className="form-input form-select" value={current} onChange={(e) => { setCurrent(Number(e.target.value)); compute.reset(); preview.reset(); }}>
+              <option value={0}>{measured.length ? "Choose a study" : "No study has measurements"}</option>
+              {measured.map(option)}
             </select>
           </div>
-          <div className="min-w-[140px]">
-            <label
-              htmlFor="response-criteria-select"
-              className="block text-xs text-[var(--text-muted)] mb-1"
-            >
-              Criteria
-            </label>
-            <select
-              id="response-criteria-select"
-              className="w-full rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2 text-sm text-[#E8ECF4] focus:outline-none focus:border-[#A78BFA] transition-colors"
-              value={selectedCriteria}
-              onChange={(e) => setSelectedCriteria(e.target.value)}
-            >
-              <option value="auto">Auto (RECIST 1.1)</option>
+          <div className="form-group">
+            <label className="form-label" htmlFor="response-baseline">Baseline</label>
+            <select id="response-baseline" className="form-input form-select" value={baseline} onChange={(e) => setBaseline(Number(e.target.value))}>
+              <option value={0}>First study with target lesions</option>
+              {measured.filter((s) => s.id !== current).map(option)}
+            </select>
+          </div>
+          <div className="form-group">
+            <label className="form-label" htmlFor="response-criteria">Criteria</label>
+            <select id="response-criteria" className="form-input form-select" value={criteria} onChange={(e) => setCriteria(e.target.value)}>
+              <option value="auto">Automatic (RECIST 1.1)</option>
               <option value="recist">RECIST 1.1</option>
             </select>
           </div>
-          <button
-            type="button"
-            onClick={handleCompute}
-            disabled={!selectedStudyId || computeMutation.isPending}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#A78BFA] px-4 py-2 text-sm font-medium text-[#0A0A18] hover:bg-[#9370F5] disabled:opacity-50 transition-colors"
-          >
-            {computeMutation.isPending ? (
-              <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-            ) : (
-              <Activity size={14} aria-hidden="true" />
-            )}
-            Assess
-          </button>
         </div>
-
-        {/* Newly computed result — explicitly unconfirmed */}
-        {computeMutation.isSuccess && (
-          <ResponseBadge
-            assessment={{
-              ...(computeMutation.data as ImagingResponseAssessment),
-              source_type: "computed",
-              is_confirmed: false,
-              assessed_by: null,
-            }}
-            expanded
-          />
-        )}
-
-        {computeMutation.isError && (
-          <div
-            role="alert"
-            className="rounded-lg border border-[#F0607A]/30 bg-[#F0607A]/10 px-4 py-3 text-sm text-[#F0607A]"
-          >
-            Unable to compute response assessment for the selected study. Confirm longitudinal measurements are available and try again.
-          </div>
-        )}
+        <div className="toolbar">
+          <button type="button" className="btn btn-primary" disabled={!current || compute.isPending} onClick={() => { preview.reset(); compute.mutate({ ...request, baseline_study_id: baseline || undefined }, { onSuccess: () => toast.success("Response assessment saved.") }); }}>{compute.isPending ? "Computing" : "Compute and save"}</button>
+          <button type="button" className="btn btn-secondary" disabled={!current || baseline !== 0 || preview.isPending} title={baseline !== 0 ? "A preview always starts from the first study with target lesions." : undefined} onClick={() => { compute.reset(); preview.mutate(request); }}>{preview.isPending ? "Working" : "Preview"}</button>
+          {baseline !== 0 && <span className="section-note">Preview always starts from the first study with target lesions.</span>}
+        </div>
+        {(compute.data ?? preview.data) && <div style={{ marginTop: 12 }}><Result result={(compute.data ?? preview.data)!} saved={Boolean(compute.data)} /></div>}
+        {failed && <p role="alert" className="notice notice-critical" style={{ marginTop: 12 }}>{apiErrorMessage(failed, "Unable to compute a response for this study. Please try again.")}</p>}
       </div>
 
-      {/* Assessment History */}
-      <div className="rounded-lg border border-[#1C1C48] bg-[#10102A]">
-        <div className="px-4 py-3 border-b border-[#1C1C48]">
-          <h3 className="text-sm font-semibold text-[#E8ECF4] flex items-center gap-2">
-            <Activity size={14} className="text-[#2DD4BF]" aria-hidden="true" />
-            Assessment History
-          </h3>
-        </div>
-
-        {isLoading && (
-          <div className="flex items-center justify-center gap-2 py-8 text-xs text-[var(--text-muted)]">
-            <Loader2 size={16} className="animate-spin text-[#2DD4BF]" aria-hidden="true" />
-            <span>Loading response assessments...</span>
-          </div>
-        )}
-
-        {!isLoading && isError && (
-          <div className="p-4">
-            <QueryErrorState
-              compact
-              message="Unable to load response assessment history."
-              onRetry={() => void refetch()}
-              isRetrying={isFetching}
-            />
-          </div>
-        )}
-
-        {!isLoading && !isError && (!assessments || assessments.length === 0) && (
-          <div className="p-6 text-center text-sm text-[var(--text-muted)]">
-            No response assessments recorded yet. Select a study timepoint above to compute one.
-          </div>
-        )}
-
-        {!isLoading && !isError && assessments && assessments.length > 0 && (
-          <div className="divide-y divide-[#16163A]">
-            {assessments.map((a) => (
-              <div key={a.id} className="px-4 py-3">
-                <button
-                  type="button"
-                  onClick={() => setExpandedId(expandedId === a.id ? null : a.id)}
-                  className="w-full text-left"
-                  aria-expanded={expandedId === a.id}
-                >
-                  <ResponseBadge assessment={a} expanded={expandedId === a.id} />
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ── Response Badge ───────────────────────────────────────────────────────
-
-function ResponseBadge({
-  assessment,
-  expanded,
-}: {
-  assessment: Partial<ImagingResponseAssessment>;
-  expanded?: boolean;
-}) {
-  const rawCategory =
-    typeof assessment.response_category === "string"
-      ? assessment.response_category.trim()
-      : "";
-  const categoryKey = rawCategory.toUpperCase();
-  const hasCategory = rawCategory.length > 0;
-  const style = hasCategory
-    ? RESPONSE_STYLES[categoryKey] ?? {
-        color: "#9AA3BA",
-        bg: "#9AA3BA",
-        icon: HelpCircle,
-        label: rawCategory,
-      }
-    : {
-        color: "#9AA3BA",
-        bg: "#9AA3BA",
-        icon: HelpCircle,
-        label: "Category unavailable",
-      };
-  const Icon = style.icon;
-  const criteria = assessment.criteria_type
-    ? CRITERIA_LABELS[assessment.criteria_type] ?? assessment.criteria_type
-    : "Unspecified criteria";
-
-  const isManual = assessment.source_type === "manual";
-  const isClinicianConfirmed =
-    assessment.is_confirmed === true &&
-    assessment.assessed_by != null &&
-    assessment.source_type !== "computed";
-
-  const hasBaseline = isFiniteNumber(assessment.baseline_value);
-  const hasNadir = isFiniteNumber(assessment.nadir_value);
-  const hasCurrent = isFiniteNumber(assessment.current_value);
-  const hasAnyMetric = hasBaseline || hasNadir || hasCurrent;
-
-  const hasPctBaseline = isFiniteNumber(assessment.percent_change_from_baseline);
-  const hasPctNadir = isFiniteNumber(assessment.percent_change_from_nadir);
-
-  return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-center gap-2.5">
-        {/* Category badge */}
-        <div
-          className="flex items-center gap-1.5 rounded-full px-3 py-1"
-          style={{ backgroundColor: `${style.bg}18`, color: style.color }}
-        >
-          <Icon size={14} aria-hidden="true" />
-          <span className="text-xs font-semibold">
-            {hasCategory ? rawCategory : "Unavailable"}
-          </span>
-        </div>
-
-        <span className="text-xs text-[var(--text-muted)]">{style.label}</span>
-        <span className="text-[10px] text-[var(--text-muted)] bg-[#1C1C48] px-2 py-0.5 rounded">
-          {criteria}
-        </span>
-
-        {isClinicianConfirmed ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-2 py-0.5 text-[10px] font-medium text-[#2DD4BF]">
-            <CheckCircle2 size={10} aria-hidden="true" />
-            Clinician confirmed
-          </span>
-        ) : isManual ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2 py-0.5 text-[10px] font-medium text-[#F59E0B]">
-            <HelpCircle size={10} aria-hidden="true" />
-            Unconfirmed manual
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#A78BFA]/40 bg-[#A78BFA]/10 px-2 py-0.5 text-[10px] font-medium text-[#A78BFA]">
-            <Cpu size={10} aria-hidden="true" />
-            Computed · Unconfirmed
-          </span>
-        )}
-
-        <span className="text-xs text-[var(--text-muted)] ml-auto">
-          {formatAssessmentDate(assessment.assessment_date)}
-        </span>
-
-        {expanded ? (
-          <ChevronUp size={14} className="text-[var(--text-muted)]" aria-hidden="true" />
-        ) : (
-          <ChevronDown size={14} className="text-[var(--text-muted)]" aria-hidden="true" />
-        )}
-      </div>
-
-      {/* Server rationale (always shown when provided) */}
-      {assessment.rationale && (
-        <p className="pl-4 text-xs text-[var(--text-muted)] italic">
-          {assessment.rationale}
-        </p>
-      )}
-
-      {expanded && (
-        <div className="pl-4 space-y-2">
-          {/* Metrics (only render finite numeric values — never coerce missing values to 0) */}
-          {hasAnyMetric ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {hasBaseline && (
-                <MetricCard label="Baseline" value={assessment.baseline_value!} />
-              )}
-              {hasNadir && <MetricCard label="Nadir" value={assessment.nadir_value!} />}
-              {hasCurrent && (
-                <MetricCard label="Current" value={assessment.current_value!} />
-              )}
-            </div>
-          ) : (
-            <p className="text-xs text-[var(--text-muted)]">
-              Quantitative measurement values not available (not evaluable or missing — never zero).
-            </p>
-          )}
-
-          {/* Percent changes */}
-          {(hasPctBaseline || hasPctNadir) && (
-            <div className="flex flex-wrap gap-4">
-              {hasPctBaseline && (
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-[var(--text-muted)]">vs Baseline:</span>
-                  <PercentChip value={assessment.percent_change_from_baseline!} />
-                </div>
-              )}
-              {hasPctNadir && (
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-[var(--text-muted)]">vs Nadir:</span>
-                  <PercentChip value={assessment.percent_change_from_nadir!} />
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function MetricCard({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-lg bg-[#0A0A18] border border-[#1C1C48] px-3 py-2">
-      <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider">{label}</p>
-      <p className="text-sm font-semibold font-mono text-[#E8ECF4]">{value.toFixed(1)}</p>
-    </div>
-  );
-}
-
-function PercentChip({ value }: { value: number }) {
-  const color = value > 5 ? "#F0607A" : value < -5 ? "#2DD4BF" : "#9D75F8";
-  return (
-    <span
-      className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded"
-      style={{ backgroundColor: `${color}18`, color }}
-    >
-      {value > 0 ? "+" : ""}
-      {value.toFixed(1)}%
-    </span>
+      {history.isLoading && <div role="status" className="skeleton skeleton-card" aria-label="Loading response assessments" />}
+      {history.isError && <QueryErrorState compact message="Unable to load response assessment history." onRetry={() => history.refetch()} isRetrying={history.isFetching} />}
+      {history.data?.length === 0 && <p className="section-note">No response is assessed yet. It takes two dated studies.</p>}
+      {history.data && history.data.length > 0 && <History rows={history.data} studies={studies} />}
+      {recording && <RecordResponseDialog personId={personId} studies={studies} onClose={() => setRecording(false)} />}
+    </section>
   );
 }

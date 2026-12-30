@@ -8,6 +8,7 @@ const ROUTE_CONTEXT_MAP: [RegExp, string, string][] = [
   [/^\/cases\/\d+/, "case_detail", "Case Detail"],
   [/^\/cases/, "cases", "Cases"],
   [/^\/sessions/, "sessions", "Sessions"],
+  [/^\/calendar/, "calendar", "Calendar"],
   [/^\/decisions/, "decisions", "Decisions"],
   [/^\/imaging/, "imaging", "Imaging"],
   [/^\/genomics/, "genomics", "Genomics"],

@@ -2,6 +2,7 @@
 
 use App\Models\Clinical\ClinVarSyncLog;
 use App\Models\Clinical\ClinVarVariant;
+use App\Services\Genomics\Acmg\AcmgAutoEvidence;
 use App\Services\Genomics\ClinVarSyncService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Factory;
@@ -31,13 +32,24 @@ function clinVarFile(string $text): string
     return implode('', array_map(gzencode(...), str_split($text, 20000))).hex2bin(BGZF_END);
 }
 
+/** @param array<int, string> $names */
+function clinVarNames(array $names = [], string $build = 'GRCh38'): string
+{
+    $text = "#AlleleID\tType\tName\tAssembly\tVariationID\n";
+    foreach ($names as $id => $name) {
+        $text .= "9\tsnv\tolder {$name}\tGRCh37\t{$id}\n9\tsnv\t{$name}\t{$build}\t{$id}\n";
+    }
+
+    return gzencode($text);
+}
+
 function serveClinVar(string $body): void
 {
-    Http::fake(['ftp.ncbi.nlm.nih.gov/*' => Http::response($body)]);
+    Http::fake(['*/variant_summary.txt.gz' => fn () => Http::response(clinVarNames()), '*/clinvar.vcf.gz' => Http::response($body)]);
 }
 
 it('imports a whole block-compressed file and updates it on the next run', function () {
-    Http::fake(['ftp.ncbi.nlm.nih.gov/*' => Http::sequence()
+    Http::fake(['*/variant_summary.txt.gz' => fn () => Http::response(clinVarNames()), '*/clinvar.vcf.gz' => Http::sequence()
         ->push(clinVarFile(clinVarText(2500)))
         ->push(clinVarFile(clinVarText(2501, 'Benign')))]);
     $sync = app(ClinVarSyncService::class);
@@ -85,6 +97,67 @@ it('keeps the previous release when the new file is not whole', function (string
     ['other build', 'not for GRCh38'],
     ['no variants', 'no usable variants'],
 ]);
+
+it('writes only what changed, retires what is gone and restores what comes back', function () {
+    Http::fake([
+        '*/variant_summary.txt.gz' => Http::sequence()
+            ->push(clinVarNames([1 => 'NM_1.1(TESTGENEX):c.1A>G (p.Met1Val)']))
+            ->push(clinVarNames([1 => 'NM_1.2(TESTGENEX):c.1A>G (p.Met1Val)']))
+            ->push(clinVarNames([1 => 'NM_1.2(TESTGENEX):c.1A>G (p.Met1Val)'])),
+        '*/clinvar.vcf.gz' => Http::sequence()
+            ->push(clinVarFile(clinVarText(4)))->push(clinVarFile(clinVarText(3)))->push(clinVarFile(clinVarText(4))),
+    ]);
+    $sync = app(ClinVarSyncService::class);
+    $first = $sync->sync()['log_id'];
+    expect(ClinVarVariant::where('position', 1)->value('name'))->toBe('NM_1.1(TESTGENEX):c.1A>G (p.Met1Val)');
+
+    $second = $sync->sync();
+    expect($second)->toMatchArray(['inserted' => 0, 'updated' => 1, 'retired' => 1]);
+    expect(ClinVarVariant::orderBy('position')->pluck('last_sync_id')->all())->toBe([$second['log_id'], $first, $first, $first]);
+    expect(ClinVarVariant::current()->count())->toBe(3);
+
+    expect($sync->sync())->toMatchArray(['inserted' => 0, 'updated' => 1, 'retired' => 0]);
+    expect(ClinVarVariant::current()->count())->toBe(4);
+});
+
+it('keeps one row for a repeated variant and every character of its text', function () {
+    $text = clinVarText(1, 'Benign')
+        ."7\t1\t7\tA\tG\t.\t.\tCLNSIG=Pathogenic;CLNDN=Back\\slash_and_\\N|other;GENEINFO=TESTGENEX:1\n"
+        ."chr8\t5\t8\tA\tG,T\t.\t.\tCLNSIG=Benign\n";
+    serveClinVar(clinVarFile($text));
+
+    expect(app(ClinVarSyncService::class)->sync())->toMatchArray(['inserted' => 1, 'skipped' => 1]);
+    expect(ClinVarVariant::sole())->variation_id->toBe('7')->disease_name->toBe('Back\\slash and \\N; other')->gene_symbol->toBe('TESTGENEX');
+});
+
+it('keeps the previous release when the names cannot be read', function (string $body, string $reason) {
+    Http::fake(['*/variant_summary.txt.gz' => Http::response($body), '*/clinvar.vcf.gz' => Http::response(clinVarFile(clinVarText(3)))]);
+    expect(fn () => app(ClinVarSyncService::class)->sync())->toThrow(RuntimeException::class, $reason);
+    expect(ClinVarVariant::count())->toBe(0);
+})->with([
+    'not the summary' => [fn () => gzencode("one\ttwo\n"), 'no variant names'],
+    'damaged row' => [fn () => gzencode("#Name\tAssembly\tVariationID\na\tGRCh38\n"), 'damaged row'],
+    'cut short' => [fn () => substr(clinVarNames([1 => 'a']), 0, -9), 'incomplete'],
+]);
+
+it('finds PS1 evidence through the protein change in the ClinVar title', function () {
+    Http::fake([
+        '*/variant_summary.txt.gz' => Http::response(clinVarNames([2 => 'NM_1.1(TESTGENEX):c.6G>T (p.Met2Ile)'])),
+        '*/clinvar.vcf.gz' => Http::response(clinVarFile(clinVarText(2))),
+    ]);
+    app(ClinVarSyncService::class)->sync();
+    expect(app(AcmgAutoEvidence::class)->fromClinVar('TESTGENEX', 'p.Met2Ile'))->toHaveCount(1)
+        ->{0}->toMatchArray(['code' => 'PS1', 'evidence_value' => 'ClinVar pathogenic NM_1.1(TESTGENEX):c.6G>T (p.Met2Ile) (VID 2)']);
+});
+
+it('stays offline in a synthetic site until the operator connects it', function () {
+    serveClinVar(clinVarFile(clinVarText(2)));
+    config(['beta.synthetic' => true]);
+    expect(fn () => app(ClinVarSyncService::class)->sync())->toThrow(RuntimeException::class, 'not connected');
+    Http::assertNothingSent();
+    config(['beta.clinvar_connected' => true]);
+    expect(app(ClinVarSyncService::class)->sync())->toMatchArray(['inserted' => 2]);
+});
 
 it('counts the table a fixed number of times however large the file is', function () {
     serveClinVar(clinVarFile(clinVarText(5000)));

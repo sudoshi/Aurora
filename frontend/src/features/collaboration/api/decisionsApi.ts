@@ -8,7 +8,8 @@ import type {
   CastVoteData,
   FollowUp,
   CreateFollowUpData,
-  DecisionStatus,
+  UpdateDecisionData,
+  UpdateFollowUpData,
 } from "../types/decision";
 
 function unwrap<T>(raw: unknown): T {
@@ -79,9 +80,10 @@ export const createDecision = (data: CreateDecisionData) =>
     .post<unknown>(`/cases/${data.case_id}/decisions`, data)
     .then((r) => unwrap<Decision>(r.data));
 
-export const updateDecisionStatus = (id: number, status: DecisionStatus) =>
+/** Status is not part of this: the API changes it only through finalizeDecision. */
+export const updateDecision = (id: number, data: UpdateDecisionData) =>
   apiClient
-    .patch<unknown>(`/decisions/${id}`, { status })
+    .patch<unknown>(`/decisions/${id}`, data)
     .then((r) => unwrap<Decision>(r.data));
 
 export const finalizeDecision = (
@@ -116,12 +118,9 @@ export const createFollowUp = (decisionId: number, data: CreateFollowUpData) =>
     .post<unknown>(`/decisions/${decisionId}/follow-ups`, data)
     .then((r) => unwrap<FollowUp>(r.data));
 
-export const updateFollowUpStatus = (
-  followUpId: number,
-  status: string,
-) =>
+export const updateFollowUp = (followUpId: number, data: UpdateFollowUpData) =>
   apiClient
-    .patch<unknown>(`/follow-ups/${followUpId}`, { status })
+    .patch<unknown>(`/follow-ups/${followUpId}`, data)
     .then((r) => unwrap<FollowUp>(r.data));
 
 // ── Dashboard ────────────────────────────────────────────────────────────────

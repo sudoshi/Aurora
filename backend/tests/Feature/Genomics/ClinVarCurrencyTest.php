@@ -31,7 +31,7 @@ function loadRelease(array $alleles): array
         $text .= "7\t{$position}\t{$position}\t{$ref}\t{$alt}\t.\t.\tCLNSIG=Pathogenic;GENEINFO=TESTGENEX:1\n";
     }
     Http::swap(new Factory);
-    Http::fake(['ftp.ncbi.nlm.nih.gov/*' => Http::response(gzencode($text))]);
+    Http::fake(['*/variant_summary.txt.gz' => fn () => Http::response(gzencode("#Name\tAssembly\tVariationID\n")), 'ftp.ncbi.nlm.nih.gov/*' => Http::response(gzencode($text))]);
 
     return app(ClinVarSyncService::class)->sync();
 }
@@ -67,7 +67,7 @@ it('retires withdrawn variants without deleting them, and restores one that retu
     $other = clinVarCurrencyRow(['genome_build' => 'GRCh37']);
     loadRelease([10 => ['A', 'G'], 20 => ['A', 'G']]);
 
-    expect(loadRelease([10 => ['A', 'G']]))->toMatchArray(['updated' => 1, 'retired' => 1]);
+    expect(loadRelease([10 => ['A', 'G']]))->toMatchArray(['updated' => 0, 'retired' => 1]);
     expect(ClinVarSyncLog::latest('id')->first()->variants_retired)->toBe(1);
     expect(ClinVarVariant::where('genome_build', 'GRCh38')->pluck('is_current', 'position')->all())->toBe([10 => true, 20 => false]);
     expect($other->refresh()->is_current)->toBeTrue();

@@ -88,7 +88,8 @@ export function useDeleteWikiArticle() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: deleteWikiArticle,
-    onSuccess: () => void qc.invalidateQueries({ queryKey: [WIKI_KEY] }),
+    // The open article is left out: asking for it again would only answer 404.
+    onSuccess: (_result, slug) => void qc.invalidateQueries({ queryKey: [WIKI_KEY], predicate: ({ queryKey }) => queryKey[1] !== slug }),
   });
 }
 

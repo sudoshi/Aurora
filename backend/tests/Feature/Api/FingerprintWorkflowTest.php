@@ -28,7 +28,7 @@ function syntheticFingerprintResponse(ClientRequest $request, int $index = 0): a
     return [
         'patient_id' => $request['patient_id'],
         'dimension' => basename($request->url()),
-        'encoder_version' => 'structured-v2',
+        'encoder_version' => 'structured-v3',
         'vector' => json_encode($vector),
         'confidence' => 0.5,
     ];
@@ -91,7 +91,7 @@ it('roundtrips pgvector and ranks compatible encoders only without serializing v
         $encoded = $this->postJson("/api/fingerprint/patients/{$patient->id}/encode")->assertOk()
             ->assertJsonPath('data.has_fingerprint', true)
             ->assertJsonPath('data.dimension_count', 2)
-            ->assertJsonPath('data.encoder_version', 'structured-v2')
+            ->assertJsonPath('data.encoder_version', 'structured-v3')
             ->assertJsonPath('data.confidence.genomic', 0.5)
             ->assertJsonMissingPath('data.genomic_vector')
             ->assertJsonStructure(['data' => ['dimensions', 'confidence', 'encoded_at']])->json('data');

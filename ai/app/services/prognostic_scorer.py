@@ -6,6 +6,7 @@ Falls back to Ollama for complex risk stratification.
 
 import logging
 
+import re
 from app.models.decision_support import PrognosticScore
 from app.services.llm_utils import call_ollama_json
 
@@ -50,13 +51,16 @@ _CCI_WEIGHTS: dict[str, tuple[set[str], int]] = {
         },
         2,
     ),
-    "malignancy": ({"malignancy", "cancer", "tumor", "lymphoma", "leukemia"}, 2),
+    # Blood cancers are items of their own: a metastatic solid tumor does not replace them.
+    "leukemia": ({"leukemia"}, 2),
+    "lymphoma": ({"lymphoma"}, 2),
+    "malignancy": ({"malignancy", "cancer", "tumor"}, 2),
     "moderate_severe_liver": (
         {"moderate to severe liver disease", "cirrhosis", "liver failure"},
         3,
     ),
     "metastatic": ({"metastatic solid tumor", "metastatic cancer", "metastatic"}, 6),
-    "aids": ({"aids", "hiv/aids"}, 6),
+    "aids": ({"aids", "acquired immunodeficiency syndrome"}, 6),
 }
 
 
@@ -98,6 +102,19 @@ def calculate_ecog(ecog_value: int) -> PrognosticScore:
     )
 
 
+# The index counts only the more severe category of each of these pairs.
+_CCI_SUPERSEDES = {
+    "diabetes_complicated": "diabetes_uncomplicated",
+    "moderate_severe_liver": "mild_liver",
+    "metastatic": "malignancy",
+}
+
+
+def _names_condition(condition: str, terms: set[str]) -> bool:
+    """Match whole words: "mi" must not match "anemia", nor "sle" "sleep apnea"."""
+    return any(re.search(rf"\b{re.escape(term)}s?\b", condition) for term in terms)
+
+
 def calculate_charlson(
     conditions: list[str], age: int | None = None
 ) -> PrognosticScore:
@@ -114,16 +131,26 @@ def calculate_charlson(
     components: dict[str, float | int | str] = {}
     matched_categories: set[str] = set()
 
-    lowered = [c.lower().strip() for c in conditions]
+    # Hearing aids and walking aids are equipment, not the disease.
+    lowered = [
+        re.sub(r"\b(?:hearing|walking|mobility|visual) aids?\b", "", c.lower()).strip()
+        for c in conditions
+    ]
 
     for category, (terms, weight) in _CCI_WEIGHTS.items():
         for condition in lowered:
-            if any(term in condition for term in terms):
-                if category not in matched_categories:
-                    matched_categories.add(category)
-                    total += weight
-                    components[category] = weight
+            if _names_condition(condition, terms):
+                matched_categories.add(category)
                 break
+
+    for severe, mild in _CCI_SUPERSEDES.items():
+        if severe in matched_categories:
+            matched_categories.discard(mild)
+
+    for category, (_, weight) in _CCI_WEIGHTS.items():
+        if category in matched_categories:
+            total += weight
+            components[category] = weight
 
     # Age adjustment: 1 point per decade over 40 (some variants use 50).
     if age is not None and age >= 50:

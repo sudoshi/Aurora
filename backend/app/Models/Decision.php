@@ -67,6 +67,12 @@ class Decision extends Model
             ->orWhereIn('case_id', ClinicalCase::withTrashed()->accessibleTo($user)->select('id')));
     }
 
+    /** Leaves out decisions of archived cases, which can no longer be opened from a list. */
+    public function scopeInOpenableCase(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $q) => $q->whereNull('case_id')->orWhereHas('clinicalCase'));
+    }
+
     public function clinicalCase(): BelongsTo
     {
         return $this->belongsTo(ClinicalCase::class, 'case_id');

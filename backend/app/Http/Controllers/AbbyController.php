@@ -212,7 +212,8 @@ class AbbyController extends Controller
         }
 
         try {
-            $response = AiServiceClient::request()->acceptJson()->connectTimeout(3)->timeout(30)
+            $response = AiServiceClient::request()->acceptJson()->connectTimeout(3)->timeout(75)
+                ->withHeaders(['X-User-Id' => (string) $payload['user_id']])
                 ->post($base.'/api/ai/abby/chat', $payload);
         } catch (ConnectionException) {
             return $unavailable;

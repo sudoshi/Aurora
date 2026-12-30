@@ -1,0 +1,2404 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "GC-PDAC-04",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-590C88A1",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "d782cb467103d5a8f0cb85de917adc0471ac8616079575baf9c951ad844c3fc1",
+        "set": {
+          "concept_code": "24108-3",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-1": {
+        "sha256": "5a0f4e1c74a03533641df8ceae18b2e1db3f74878e56e103359c44b76f7e4c87",
+        "set": {
+          "concept_code": "24108-3",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-2": {
+        "sha256": "b7de1128faefa8e838eb7816c06a1e2e2c0c5551443550cf2026d17be5b1c578",
+        "set": {
+          "concept_code": "24108-3",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-3": {
+        "sha256": "5da15e2c2106afe8572b62af6b7e4b84fefd9a3db6908821ca5c34a5c153aaa5",
+        "set": {
+          "concept_code": "718-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-4": {
+        "sha256": "33f97d116ac3da684547e9b84130a03dd4cb83806ff935dc78efd713aae624dc",
+        "set": {
+          "concept_code": "718-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-5": {
+        "sha256": "e311e2e6880731e21016c66305a83511e7828973527b59d7590aa9e527e07577",
+        "set": {
+          "concept_code": "6690-2",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N",
+          "unit": "10*3/uL"
+        },
+        "earlier": {
+          "cd1f4c1d038716c599de95e822c175e6a2b2bd50eefe05533a755db2569870e8": [
+            "unit"
+          ]
+        }
+      },
+      "base-6": {
+        "sha256": "a53692f81f9db6114c1cc9ef7e62dd78ac529698475ba2c3599a3ca2497d20e0",
+        "set": {
+          "concept_code": "3016-3",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-7": {
+        "sha256": "81b77d1e9b1bd535dc634292e4b77945e8f42515bd1ffaa2740f51453149f355",
+        "set": {
+          "concept_code": "3016-3",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "H"
+        }
+      },
+      "base-8": {
+        "sha256": "b30cb72350a10cf1751de34f5a5adb43567767835be8a8ee47f4e9e75b9eeae6",
+        "set": {
+          "concept_code": "1742-6",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-9": {
+        "sha256": "8e44105a159ce23023ed85a4d5c7f392410146570f285b07dbdee505138eb72a",
+        "set": {
+          "concept_code": "1751-7",
+          "vocabulary": "LOINC",
+          "abnormal_flag": "N"
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "cc3114498eaf3743524f176917cd8d44100de0e72a619c81790a359cbb698a23",
+        "set": {
+          "concept_code": "C25.1",
+          "vocabulary": "ICD10CM"
+        }
+      },
+      "base-1": {
+        "sha256": "2295bf67c1cc18446f6e8303d78bfdf1b5fc8e4ac075e37516b5dfb9ec54971e",
+        "set": {
+          "concept_code": "735385007",
+          "onset_date": "2025-03-21"
+        }
+      },
+      "base-2": {
+        "sha256": "1b68fd52c7d562dea7b9912f416ea4f4fb99de2e72d7486db82adfaec59b9906",
+        "set": {
+          "concept_code": "716318002",
+          "onset_date": "2025-05-06"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "994a3641be2c27c08ee461fbdabb1a163dd2c17ac04b6c6a81ff9f75230e1e23",
+        "set": {
+          "concept_code": "1547545",
+          "vocabulary": "RxNorm",
+          "prescriber": "Liora Caspen, MD"
+        }
+      },
+      "base-1": {
+        "sha256": "69ddc0abda2365004f69acd616c4e8292bcea9e32235666b1ccde7835ddaaa4b",
+        "set": {
+          "concept_code": "12574",
+          "vocabulary": "RxNorm",
+          "prescriber": "Liora Caspen, MD"
+        }
+      }
+    },
+    "drug_eras": {
+      "base-1": {
+        "sha256": "2fdbaef93b12a94e6779aa7df5c8e60260c9ea2375f773c8290fa752b98d101d",
+        "set": {}
+      },
+      "base-0": {
+        "sha256": "697c0e3a2e34f054ac9e44658423301aa2efb1f2f79b6e402812bd4146c1a068",
+        "set": {}
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "746eecbad2ab8f2d25b82ae45a90cf8c8f1bbd7868be1df0518c726284410e81",
+        "set": {
+          "study_uid": "2.25.248786860783092584136989436045925509968",
+          "num_series": 3,
+          "num_instances": 404,
+          "description": "Pancreatic body lesion and a solitary liver focus",
+          "accession_number": "AV547176FA"
+        }
+      },
+      "base-1": {
+        "sha256": "e9215778a167ed328340ae17aafcf1a0972cd0b6c00606239ace45e5f5f8facd",
+        "set": {
+          "study_uid": "2.25.38221437837075222451730023973709718075",
+          "num_series": 3,
+          "num_instances": 404,
+          "description": "Regression following the regimen change",
+          "accession_number": "AVD58F6986"
+        }
+      },
+      "base-2": {
+        "sha256": "1617685cd507e2485edefd5f3124cd2585f73cc18be83f86cf66c8c4a94f5e52",
+        "set": {
+          "study_uid": "2.25.65729293552900940387487742349175195948",
+          "num_series": 3,
+          "num_instances": 404,
+          "description": "Continued response during autumn treatment",
+          "accession_number": "AV63A48C40"
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0": {
+        "sha256": "7ef01affaefce94ae6d02c4d87bd9bfb9f59a6dbf70015f7a6691fc6afdd64b5",
+        "set": {
+          "measurement_name": "Mass overlying splenic vein",
+          "measurement_type": "longest_diameter",
+          "body_site": "Pancreatic body",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-02-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-1"
+        }
+      },
+      "base-1": {
+        "sha256": "2360bce9a228c62688bd728bd0b58fefee0a0e48826e73afa9be0367270d6374",
+        "set": {
+          "measurement_name": "Segment IV deposit",
+          "measurement_type": "longest_diameter",
+          "body_site": "Liver segment IV",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-02-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      },
+      "base-2": {
+        "sha256": "0de8c8ae0a588faab4e6b3cdb3358b95e89e978cc058507dd32845c4c4449c3f",
+        "set": {
+          "measurement_name": "Mass overlying splenic vein",
+          "measurement_type": "longest_diameter",
+          "body_site": "Pancreatic body",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-06-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-1-1"
+        }
+      },
+      "base-3": {
+        "sha256": "5c09043002b07f7a76bcbd1bd610d829a014b60fd279d86c22e9870cd35a8d95",
+        "set": {
+          "measurement_name": "Segment IV deposit",
+          "measurement_type": "longest_diameter",
+          "body_site": "Liver segment IV",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-06-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-1-2"
+        }
+      },
+      "base-4": {
+        "sha256": "a27c9579c791e99adc03a389e738090f4dcddeec7b55cbcd5d647083533d2c89",
+        "set": {
+          "measurement_name": "Mass overlying splenic vein",
+          "measurement_type": "longest_diameter",
+          "body_site": "Pancreatic body",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-10-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-1"
+        }
+      },
+      "base-5": {
+        "sha256": "1fcbd823b37083b382265b1b6941471ea65d4fc4422280548665e49bcf082edd",
+        "set": {
+          "measurement_name": "Segment IV deposit",
+          "measurement_type": "longest_diameter",
+          "body_site": "Liver segment IV",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2025-10-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-2"
+        }
+      }
+    },
+    "outcome_trajectories": {
+      "base-0": {
+        "sha256": "0925ca913bc5e51a4751df040dc26d11f9ce15b1a1ec81b00a69140a20b597ce",
+        "set": {
+          "clinician_factors": "MSI-high pancreatic cancer with regression on pembrolizumab after early progression on gemcitabine. Residual 5 mm pancreatic focus with hepatic target no longer visible.",
+          "hindsight_note": "Constitutional MLH1 deletion was confirmed separately. Thyroid replacement continues with normalized TSH and free T4.",
+          "assessed_at": "2026-12-09 16:30:00",
+          "computed_at": "2026-12-09 16:30:00"
+        },
+        "earlier": {
+          "5dd6d96c28407c57283fdebf74faefcc687797105941eb79cc262d5ffb084375": [
+            "computed_at"
+          ]
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "fc46ffad9ef8822320a0d5385d383a2bbfb250c74030326af37947f55b37447a",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "MLH1 biallelic loss",
+          "position": null,
+          "clinical_significance": "oncogenic",
+          "actionability": "Tumor loss does not establish inherited status. See the separate constitutional report. MANE interval 3:36993518–37050846."
+        }
+      },
+      "allele-2": {
+        "sha256": "955f1cee98f1bc513074aca6fec7c1f305160f78e1c6a63ef404ee6ead210ac2",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_004985.5:c.35G>A (p.Gly12Asp)",
+          "position": 25245350,
+          "ref_allele": "C",
+          "alt_allele": "T",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-3": {
+        "sha256": "29ae0925a98966363b1a3be3cc03fc9703d1c8e429d28856a1cdb183eb4de20d",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000546.6:c.586C>T (p.Arg196Ter)",
+          "position": 7674945,
+          "ref_allele": "G",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-4": {
+        "sha256": "a3f99a86f910c58de2b4aea4803dc2474185c771a4ab29f6c53120b787a525d5",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_006015.6:c.4563del (p.Ala1522fs)",
+          "position": 26774786,
+          "ref_allele": "GC",
+          "alt_allele": "G",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, single submitter"
+        }
+      },
+      "allele-5": {
+        "sha256": "7579873aa73743f54162c924aa139e3df5a00cfbe0e1b67b94b256d64b4e5bec",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000314.8:c.388C>T (p.Arg130Ter)",
+          "position": 87933147,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-6": {
+        "sha256": "c615726aa0ee90ed50996e8cd73cc56c219ef730dfedd583c96e440808185c3f",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_017763.6:c.1976del (p.Gly659fs)",
+          "position": 58357799,
+          "ref_allele": "AC",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "VUS",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-7": {
+        "sha256": "b514d965dbc8da99ee95a4398b0b52d8ab5fe9ed020de3fdc59428339cf3f4dc",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_003242.6:c.1382_1384delinsACTGGGAAATGACATC (p.Cys461fs)",
+          "position": 30674232,
+          "ref_allele": "GTA",
+          "alt_allele": "ACTGGGAAATGACATC",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "VUS",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned.",
+          "clinvar_review_status": "criteria provided, single submitter"
+        }
+      },
+      "allele-8": {
+        "sha256": "29fd382b1c2f0e1d88861fc64eb4459315a5f454871a958d982489f6fb89cc11",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_006218.4:c.3140A>G (p.His1047Arg)",
+          "position": 179234297,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "reviewed by expert panel"
+        }
+      },
+      "allele-9": {
+        "sha256": "00af8a8380534f1c35e9c300e349ba4a4a514c5a342b302b66664b258f9a97cc",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_004048.4:c.43_44del (p.Leu15fs)",
+          "position": 44711582,
+          "ref_allele": "ACT",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined."
+        }
+      },
+      "allele-10": {
+        "sha256": "36f7d924d99eb78cce8797d92978dd17910ad9b2b7792a9d77090ecd7040fa48",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_002227.4:c.2108G>T (p.Ser703Ile)",
+          "position": 64845520,
+          "ref_allele": "C",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned.",
+          "clinvar_review_status": "no assertion criteria provided"
+        }
+      },
+      "allele-11": {
+        "sha256": "c7d9cc866ad9e276f4fb260509c2c8f30cec02f2d2864cfbfd8a485a1c7ef116",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000179.3:c.3261del (p.Phe1088fs)",
+          "position": 47803500,
+          "ref_allele": "AC",
+          "alt_allele": "A",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "VUS",
+          "actionability": "Tumor panel. No stand-alone treatment implication assigned.",
+          "clinvar_review_status": "reviewed by expert panel"
+        }
+      },
+      "allele-12": {
+        "sha256": "785031512d7c8b335276653ab8717b58427c2d2e942ba97bbe0de55637068b38",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_003482.4:c.9898G>T (p.Glu3300Ter)",
+          "position": 49037458,
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined."
+        }
+      },
+      "allele-13": {
+        "sha256": "9c7d10468c4ad30d57f72080fef33439d37292d106192c767af31b0192d94ed0",
+        "set": {
+          "genome_build": "GRCh38",
+          "variant": "NM_000051.4:c.8267del (p.Lys2756fs)",
+          "position": 108335958,
+          "ref_allele": "TA",
+          "alt_allele": "T",
+          "zygosity": "somatic, unphased",
+          "clinical_significance": "likely_oncogenic",
+          "actionability": "Somatic panel finding. Constitutional status has not been determined.",
+          "clinvar_review_status": "criteria provided, single submitter"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "49fe099962e082be736c09729b0c8412f020c4c05448e930d8e55767f4dc4528",
+        "set": {
+          "attending_provider": "Aniel Morvell, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-02-20 07:30:00",
+          "discharge_date": "2025-02-20 18:30:00"
+        },
+        "earlier": {
+          "1472504afbdf45b07e8e0592008e04ce861ca98f7b0415ebf338307360f8fbdf": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "bdec474fae419dd08f1db8021299f4def37cd7004d7fd9aff29e91debc41c84c",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-04-01 07:30:00",
+          "discharge_date": "2025-04-01 18:30:00"
+        }
+      },
+      "base-2": {
+        "sha256": "0777ac74ec7f752f689db6d89d57956cc9e6d5c4adf31750c4bb607024912a42",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-06-15 07:30:00",
+          "discharge_date": "2025-06-15 18:30:00"
+        },
+        "earlier": {
+          "0d1ad5cc600d3cd8c91d80a62972e1bf6857d5b4b0fdbd89b84bc2165ae3f1b8": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "8ccd1848fdcc085ae633bbb50b2b8ed1c970cc45196afa1428ca33849a401bcf",
+        "set": {
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion",
+          "admission_date": "2025-10-20 07:30:00",
+          "discharge_date": "2025-10-20 18:30:00"
+        },
+        "earlier": {
+          "25498eff89cc64f52ed668497f0aeacd1b4635a30e5c4bfe81153509148b1814": [
+            "attending_provider"
+          ]
+        }
+      },
+      "2025-02-01": {
+        "sha256": "6fc6c8f45ed612535775abd9ef33374a2419ab2e1c7c9749bd518c786242c94c",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2025-11-10": {
+        "sha256": "6ff2660d596848e6d75abd79beae7325bf81bfbaa2220cac84cbef8ce5c1d8ce",
+        "fill": [
+          "attending_provider"
+        ]
+      },
+      "2026-03-16": {
+        "sha256": "79301b22c6844ac90dfc2a8688312adf4f41432fe2d65b7fbf748bbb9a540dba",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    },
+    "imaging_segmentations": {
+      "base-0": {
+        "sha256": "ed129c161abe09bf8db7fff9ebd285e0622d8bcd369f6e6a76121a6b9dc03e8f",
+        "set": {
+          "segmentation_uid": "2.25.58129042081169264319953475758374935139",
+          "algorithm": "synthetic",
+          "label": "Mass overlying splenic vein",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-PDAC-04:imaging_segmentations:base-0"
+        }
+      },
+      "base-1": {
+        "sha256": "04d8fb4117873f7d577bc678124effe8055ea7c1ca2f6f3f0ed28efe9cde8e76",
+        "set": {
+          "segmentation_uid": "2.25.278356904800748983072967611081013210552",
+          "algorithm": "synthetic",
+          "label": "Segment IV deposit",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-PDAC-04:imaging_segmentations:base-1",
+          "volume_mm3": 3450
+        }
+      },
+      "base-2": {
+        "sha256": "bd71be4c2222f09015e5a2f5e293a8c79c897b18d9c00e8de1252b9310cc1e4f",
+        "set": {
+          "segmentation_uid": "2.25.34746438008998667283244759874639570450",
+          "algorithm": "synthetic",
+          "label": "Mass overlying splenic vein",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-PDAC-04:imaging_segmentations:base-2",
+          "volume_mm3": 10250
+        }
+      },
+      "base-3": {
+        "sha256": "56e88800ea6b3d0807ba1279cc68096891afc103c3a6cd4cf20573d5ce097dca",
+        "set": {
+          "segmentation_uid": "2.25.2970195910875300542102199125920493631",
+          "algorithm": "synthetic",
+          "label": "Segment IV deposit",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-PDAC-04:imaging_segmentations:base-3",
+          "volume_mm3": 650
+        }
+      },
+      "base-4": {
+        "sha256": "800dc4b5a5813fb292b95263415c29de4d4b5e75c2ae763f7ab76c5e4b260c68",
+        "set": {
+          "segmentation_uid": "2.25.171127573348950824817904271353836032785",
+          "algorithm": "synthetic",
+          "label": "Mass overlying splenic vein",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-PDAC-04:imaging_segmentations:base-4",
+          "volume_mm3": 6250
+        }
+      },
+      "base-5": {
+        "sha256": "3ce11c5422dd2682789fbef44759c40c51c8c79b99bb8ba02084f27be567889c",
+        "set": {
+          "segmentation_uid": "2.25.36171692908033721480954713821774835098",
+          "algorithm": "synthetic",
+          "label": "Segment IV deposit",
+          "source_type": "synthetic",
+          "source_id": "aurora_cohort_20261229:GC-PDAC-04:imaging_segmentations:base-5",
+          "volume_mm3": 170
+        }
+      }
+    },
+    "clinical_notes": {
+      "2025-02-01-procedure_note": {
+        "sha256": "3d0d00e9040d96d4feef11d55622f0ac05b27ab8039b2b957b3b6bf5d5268418",
+        "fill": [
+          "author"
+        ]
+      },
+      "2025-11-10-consult_note": {
+        "sha256": "4b1af782eb0f314aebbf8cabdf5423a153d25f84ce5445d40b2d13da75a8a683",
+        "fill": [
+          "author",
+          "content"
+        ]
+      },
+      "2026-03-16-procedure_note": {
+        "sha256": "b0871eb04cfd2557bc45c1bda8c9717ad748f625777c46e6f7e4f2dc3364bbf2",
+        "fill": [
+          "author"
+        ]
+      },
+      "2026-12-09-radiology_report": {
+        "sha256": "7175503e7176465ed7b63a2c78191b0135281111c74e6cc03252be07ddbc197b",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "procedures": {
+      "2025-02-01-43242": {
+        "sha256": "6fbe3dd7dad8587421692dc9711b9f194479bc8a5a2ca8c113dc1f2c8ceedf6f",
+        "fill": [
+          "performer"
+        ]
+      },
+      "2026-03-16-45378": {
+        "sha256": "f6b8a3128daf5f4f03b1cf21a1bd3eae49d681b4bda208fba93e7acf3c649e6f",
+        "fill": [
+          "performer"
+        ]
+      }
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Pancreatic ductal adenocarcinoma",
+      "era_start": "2025-02-01",
+      "occurrence_count": 1
+    },
+    "history-1": {
+      "concept_name": "MSI-H / dMMR tumor",
+      "era_start": "2025-03-21",
+      "occurrence_count": 1
+    },
+    "history-2": {
+      "concept_name": "Lynch syndrome",
+      "era_start": "2025-05-06",
+      "occurrence_count": 1
+    },
+    "C78.7": {
+      "concept_name": "Metastatic deposit in segment IV",
+      "era_start": "2025-02-20",
+      "era_end": "2026-12-09",
+      "occurrence_count": 1
+    },
+    "E03.2": {
+      "concept_name": "Hypothyroidism during checkpoint treatment",
+      "era_start": "2025-11-10",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "C78.7": {
+      "concept_name": "Metastatic deposit in segment IV",
+      "concept_code": "C78.7",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "resolved",
+      "onset_date": "2025-02-20",
+      "resolution_date": "2026-12-09",
+      "body_site": "Liver"
+    },
+    "E03.2": {
+      "concept_name": "Hypothyroidism during checkpoint treatment",
+      "concept_code": "E03.2",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2025-11-10"
+    }
+  },
+  "observations": {
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Pembrolizumab",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Progressive metastatic MSI-high pancreatic adenocarcinoma after gemcitabine",
+      "observed_at": "2025-04-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Gemcitabine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Initial single-agent chemotherapy while recovering from weight loss",
+      "observed_at": "2025-03-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-10582-2025-11-10": {
+      "observation_name": "Medication indication · Levothyroxine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Low free thyroxine with rising TSH during checkpoint treatment",
+      "observed_at": "2025-11-10 10:30:00",
+      "category": "medication_history"
+    },
+    "germline-confirmation": {
+      "observation_name": "MLH1 blood dosage interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "Constitutional deletion spanning all tested MLH1 exons. Independent confirmation supports Lynch syndrome. Tumor copy loss reported separately.",
+      "observed_at": "2025-05-06 10:20:00",
+      "category": "genomics"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Mild adhesive dermatitis after peripheral lines. Has tolerated checkpoint infusions without an immediate reaction.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "His father had a right-sided colon cancer at 48 and his paternal aunt had endometrial cancer before menopause. Adult son has been offered a genetics appointment.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Repairs musical instruments, never smoked and has resumed weekly rehearsals. Hopes to travel for a graduation in the spring. Lives with his husband.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "ECOG 0. Able to carry a full instrument case up two flights of stairs. Karnofsky performance score 100.",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 0,
+      "value_text": "ECOG 0",
+      "observed_at": "2026-12-09 11:15:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "MLH1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "MLH1 biallelic loss. Tumor loss does not establish inherited status. See the separate constitutional report. MANE interval 3:36993518–37050846.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-2": {
+      "observation_name": "KRAS interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_004985.5:c.35G>A (p.Gly12Asp) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 12582.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-3": {
+      "observation_name": "TP53 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000546.6:c.586C>T (p.Arg196Ter) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 43589.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-4": {
+      "observation_name": "ARID1A interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_006015.6:c.4563del (p.Ala1522fs) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 2097717.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-5": {
+      "observation_name": "PTEN interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000314.8:c.388C>T (p.Arg130Ter) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 7819.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-6": {
+      "observation_name": "RNF43 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_017763.6:c.1976del (p.Gly659fs) · VUS. Tumor panel. No stand-alone treatment implication assigned. ClinVar 1319731.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-7": {
+      "observation_name": "TGFBR2 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_003242.6:c.1382_1384delinsACTGGGAAATGACATC (p.Cys461fs) · VUS. Tumor panel. No stand-alone treatment implication assigned. ClinVar 5047438.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-8": {
+      "observation_name": "PIK3CA interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_006218.4:c.3140A>G (p.His1047Arg) · oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 13652.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-9": {
+      "observation_name": "B2M interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_004048.4:c.43_44del (p.Leu15fs) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 3257997.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-10": {
+      "observation_name": "JAK1 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_002227.4:c.2108G>T (p.Ser703Ile) · VUS. Tumor panel. No stand-alone treatment implication assigned. ClinVar 977461.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-11": {
+      "observation_name": "MSH6 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000179.3:c.3261del (p.Phe1088fs) · VUS. Tumor panel. No stand-alone treatment implication assigned. ClinVar 89363.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-12": {
+      "observation_name": "KMT2D interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_003482.4:c.9898G>T (p.Glu3300Ter) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. Ensembl VEP.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-13": {
+      "observation_name": "ATM interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000051.4:c.8267del (p.Lys2756fs) · likely_oncogenic. Somatic panel finding. Constitutional status has not been determined. ClinVar 1762681.",
+      "observed_at": "2025-03-21 10:20:00",
+      "category": "genomics"
+    },
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Pancreatic body lesion and a solitary liver focus",
+      "observed_at": "2025-02-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Change after early progression on gemcitabine",
+      "observed_at": "2025-04-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Regression following the regimen change",
+      "observed_at": "2025-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Continued response during autumn treatment",
+      "observed_at": "2025-10-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-02-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Sampling a solid lesion near the splenic vessels",
+      "observed_at": "2025-02-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-02-24": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Segment IV tissue confirmation",
+      "observed_at": "2025-02-24 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-03-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Initial therapy with limited nutritional reserve",
+      "observed_at": "2025-03-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-03-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Repeat mismatch repair studies on liver tissue",
+      "observed_at": "2025-03-21 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-03-28": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Early reassessment for worsening backache",
+      "observed_at": "2025-03-28 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-05-06": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Separate MLH1 blood copy-number result",
+      "observed_at": "2025-05-06 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-11-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Cold intolerance after seven months of therapy",
+      "observed_at": "2025-11-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Surveillance colonoscopy after constitutional confirmation",
+      "observed_at": "2026-03-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-09": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Small residual pancreatic focus before duration review",
+      "observed_at": "2026-12-09 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "medications": {
+    "10582-2025-11-10": {
+      "drug_name": "Levothyroxine",
+      "concept_code": "10582",
+      "vocabulary": "RxNorm",
+      "dose_value": 50,
+      "dose_unit": "mcg",
+      "route": "oral",
+      "frequency": "each morning before food",
+      "start_date": "2025-11-10",
+      "status": "active",
+      "prescriber": "Elian Veylor, MD"
+    }
+  },
+  "drug_eras": {
+    "10582-2025-11-10": {
+      "drug_name": "Levothyroxine",
+      "era_start": "2025-11-10",
+      "gap_days": 0
+    }
+  },
+  "genomic_variants": {
+    "MLH1-blood": {
+      "gene": "MLH1",
+      "variant": "MLH1 constitutional whole-gene deletion",
+      "variant_type": "CNV",
+      "chromosome": "3",
+      "genome_build": "GRCh38",
+      "zygosity": "heterozygous_deletion",
+      "clinical_significance": "pathogenic",
+      "actionability": "Blood dosage assay. One copy lost across MANE 3:36993518–37050846. Breakpoints unresolved. Offer familial testing."
+    }
+  },
+  "measurements": {
+    "ca19-2025-03-28": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 712.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "H",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "ca19-2025-04-01": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 715.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "H",
+      "measured_at": "2025-04-01 09:15:00"
+    },
+    "ca19-2025-11-10": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 60.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "H",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "ca19-2026-03-16": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 37.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "ca19-2026-12-09": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 23.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "hb-2025-02-20": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "hb-2025-03-28": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "hb-2025-06-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.9,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "hb-2025-11-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "hb-2026-03-16": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.6,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "hb-2026-12-09": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 14.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "wbc-2025-02-20": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.2,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "wbc-2025-03-28": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 5.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "wbc-2025-06-15": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "wbc-2025-10-20": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.7,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "wbc-2025-11-10": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.3,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "wbc-2026-03-16": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.9,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "wbc-2026-12-09": {
+      "measurement_name": "WBC",
+      "concept_code": "6690-2",
+      "vocabulary": "LOINC",
+      "value_numeric": 6.8,
+      "unit": "10*3/uL",
+      "reference_range_low": 4,
+      "reference_range_high": 11,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "plt-2025-02-20": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 214.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "plt-2025-03-28": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 141.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "L",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "plt-2025-04-01": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 165.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-01 09:15:00"
+    },
+    "plt-2025-06-15": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 198.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "plt-2025-10-20": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 222.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "plt-2025-11-10": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 215.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "plt-2026-03-16": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 228.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "plt-2026-12-09": {
+      "measurement_name": "Platelets",
+      "concept_code": "777-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 232.0,
+      "unit": "10*3/uL",
+      "reference_range_low": 150,
+      "reference_range_high": 450,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "alb-2025-02-20": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "alb-2025-03-28": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.7,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "alb-2025-06-15": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.9,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "alb-2025-10-20": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.0,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "alb-2025-11-10": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "alb-2026-03-16": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "alb-2026-12-09": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "alt-2025-02-20": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 39.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "alt-2025-03-28": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 41.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "alt-2025-06-15": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 33.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "alt-2025-10-20": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 30.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "alt-2025-11-10": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 34.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "alt-2026-03-16": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 28.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "alt-2026-12-09": {
+      "measurement_name": "ALT",
+      "concept_code": "1742-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 24.0,
+      "unit": "U/L",
+      "reference_range_low": 7,
+      "reference_range_high": 45,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "cr-2025-02-20": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.92,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "cr-2025-03-28": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.93,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "cr-2025-04-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.94,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-01 09:15:00"
+    },
+    "cr-2025-06-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "cr-2025-10-20": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.98,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "cr-2025-11-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.01,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "cr-2026-03-16": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.97,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "cr-2026-12-09": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.99,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "tsh-2025-02-20": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.1,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "tsh-2025-06-15": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.4,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "tsh-2025-11-10": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.4,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "H",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "tsh-2026-03-16": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "tsh-2026-12-09": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.9,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "ft4-2025-02-20": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "ft4-2025-04-01": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-01 09:15:00"
+    },
+    "ft4-2025-06-15": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "ft4-2025-10-20": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "ft4-2025-11-10": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.64,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "L",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "ft4-2026-03-16": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.1,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "ft4-2026-12-09": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.2,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "sbp-2025-02-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 119.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "sbp-2025-03-28": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "sbp-2025-04-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-01 09:15:00"
+    },
+    "sbp-2025-06-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 123.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "sbp-2025-10-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 129.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "sbp-2025-11-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 122.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "sbp-2026-03-16": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 126.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "sbp-2026-12-09": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "dbp-2025-02-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "dbp-2025-03-28": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "dbp-2025-04-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 73.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-01 09:15:00"
+    },
+    "dbp-2025-06-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "dbp-2025-10-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "dbp-2025-11-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "dbp-2026-03-16": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "dbp-2026-12-09": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "pulse-2025-02-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 81.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-02-20 09:15:00"
+    },
+    "pulse-2025-03-28": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 82.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-03-28 09:15:00"
+    },
+    "pulse-2025-04-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-04-01 09:15:00"
+    },
+    "pulse-2025-06-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "pulse-2025-10-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-10-20 09:15:00"
+    },
+    "pulse-2025-11-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 58.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "pulse-2026-03-16": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-16 09:15:00"
+    },
+    "pulse-2026-12-09": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-09 09:15:00"
+    },
+    "am-cortisol": {
+      "measurement_name": "AM Cortisol",
+      "concept_code": "2143-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 18.6,
+      "unit": "ug/dL",
+      "reference_range_low": 6,
+      "reference_range_high": 24,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 08:02:00"
+    },
+    "tsh-2025-12-22": {
+      "measurement_name": "TSH",
+      "concept_code": "3016-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mIU/L",
+      "reference_range_low": 0.4,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-22 09:15:00"
+    },
+    "ft4-2025-12-22": {
+      "measurement_name": "Free T4",
+      "concept_code": "3024-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.0,
+      "unit": "ng/dL",
+      "reference_range_low": 0.8,
+      "reference_range_high": 1.8,
+      "abnormal_flag": "N",
+      "measured_at": "2025-12-22 09:15:00"
+    }
+  },
+  "procedures": {
+    "2025-02-01-43242": {
+      "procedure_name": "Upper endoscopic ultrasound with tissue acquisition",
+      "concept_code": "43242",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-02-01",
+      "performer": "Emryn Carrisse, MD",
+      "body_site": "Pancreatic body",
+      "notes": "Core submitted for morphology and molecular testing."
+    },
+    "2025-02-24-47000": {
+      "procedure_name": "Percutaneous liver core biopsy",
+      "concept_code": "47000",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-02-24",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Hepatic segment IV",
+      "notes": "Matched metastatic adenocarcinoma."
+    },
+    "2025-03-01-96413": {
+      "procedure_name": "Intravenous antineoplastic infusion",
+      "concept_code": "96413",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-03-01",
+      "performer": "Liora Caspen, MD",
+      "body_site": "Peripheral vein",
+      "notes": "First gemcitabine dose."
+    },
+    "2025-04-01-96413": {
+      "procedure_name": "Intravenous antineoplastic infusion",
+      "concept_code": "96413",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-04-01",
+      "performer": "Liora Caspen, MD",
+      "body_site": "Peripheral vein",
+      "notes": "Initial checkpoint treatment after progression."
+    },
+    "2026-03-16-45378": {
+      "procedure_name": "Complete diagnostic colonoscopy",
+      "concept_code": "45378",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-03-16",
+      "performer": "Emryn Carrisse, MD",
+      "body_site": "Colon",
+      "notes": "Cecum reached with adequate preparation. No polyp identified."
+    },
+    "2025-03-28-74177": {
+      "procedure_name": "Contrast CT of the abdomen and pelvis",
+      "concept_code": "74177",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2025-03-28",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Abdomen and pelvis",
+      "notes": "Tumor growth on gemcitabine in both the pancreas and segment IV."
+    },
+    "2026-12-09-74177": {
+      "procedure_name": "Contrast CT of the abdomen and pelvis",
+      "concept_code": "74177",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-09",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Abdomen and pelvis",
+      "notes": "Small residual pancreatic focus with resolution of the segment IV deposit."
+    }
+  },
+  "visits": {
+    "2025-02-01": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-02-01 07:30:00",
+      "discharge_date": "2025-02-01 18:30:00",
+      "attending_provider": "Emryn Carrisse, MD",
+      "department": "Endoscopic ultrasound"
+    },
+    "2025-02-24": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-02-24 07:30:00",
+      "discharge_date": "2025-02-24 18:30:00",
+      "attending_provider": "Ilyan Marreth, MD",
+      "department": "Liver pathology"
+    },
+    "2025-03-01": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-01 07:30:00",
+      "discharge_date": "2025-03-01 18:30:00",
+      "attending_provider": "Liora Caspen, MD",
+      "department": "GI oncology"
+    },
+    "2025-03-21": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-21 07:30:00",
+      "discharge_date": "2025-03-21 18:30:00",
+      "attending_provider": "Ilyan Marreth, MD",
+      "department": "Molecular pathology"
+    },
+    "2025-03-28": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-03-28 07:30:00",
+      "discharge_date": "2025-03-28 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2025-05-06": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-05-06 07:30:00",
+      "discharge_date": "2025-05-06 18:30:00",
+      "attending_provider": "Inez Sorevin, MD",
+      "department": "Hereditary cancer service"
+    },
+    "2025-11-10": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-11-10 07:30:00",
+      "discharge_date": "2025-11-10 18:30:00",
+      "attending_provider": "Meya Ternall, MD",
+      "department": "Endocrine review"
+    },
+    "2026-03-16": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-16 07:30:00",
+      "discharge_date": "2026-03-16 18:30:00",
+      "attending_provider": "Emryn Carrisse, MD",
+      "department": "Hereditary GI clinic"
+    },
+    "2026-12-09": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-09 07:30:00",
+      "discharge_date": "2026-12-09 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    }
+  },
+  "clinical_notes": {
+    "2025-02-01-procedure_note": {
+      "visit_key": "2025-02-01",
+      "note_type": "procedure_note",
+      "title": "Sampling a solid lesion near the splenic vessels",
+      "author": "Emryn Carrisse, MD",
+      "authored_at": "2025-02-01 14:10:00",
+      "content": "Indication and technique\nProgressive backache and a reduction in meal size led to imaging of the upper abdomen. His father’s early colon cancer prompted a discussion of family history before the procedure. Ultrasound from the stomach showed a hypoechoic tumor in the pancreatic body in close contact with the splenic vein.\n\nFindings and disposition\nCore tissue was obtained from the solid margin. Additional fragments were fixed for mismatch repair staining because of the family history. He recovered without evidence of bleeding or pancreatitis. Cross-sectional staging will determine whether distal resection can be considered. His husband was present for the recovery discussion."
+    },
+    "2025-02-20-radiology_report": {
+      "visit_key": "base-0",
+      "note_type": "radiology_report",
+      "title": "Pancreatic body lesion and a solitary liver focus",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-02-20 14:10:00",
+      "content": "Findings\nAn irregular mass centered in the pancreatic body measures 45 mm. It narrows but does not occlude the splenic vein. There is a discrete hypoenhancing 20 mm lesion in liver segment IV away from the falciform ligament. No pancreatic head obstruction or biliary dilatation. No widespread adenopathy or ascites.\n\nImpression\nThe two lesions total 65 mm. The hepatic appearance is suspicious for metastatic disease. Given the impact on surgical planning, sampling of the solitary liver focus should be considered before an operation is scheduled."
+    },
+    "2025-02-24-pathology_report": {
+      "visit_key": "2025-02-24",
+      "note_type": "pathology_report",
+      "title": "Segment IV tissue confirmation",
+      "author": "Ilyan Marreth, MD",
+      "authored_at": "2025-02-24 14:10:00",
+      "content": "Microscopy\nMetastatic gland-forming carcinoma replaces part of the liver core. The irregular glands and focal mucin production closely resemble the pancreatic material. There is sufficient viable tumor for expanded testing. Internal controls on an initial stain panel were suboptimal and additional tissue sections have been requested.\n\nDiagnosis and comment\nThe morphology supports metastatic pancreatic ductal adenocarcinoma. The surgical team has been informed. His family history merits formal genetic counseling irrespective of the screening stain result. Tumor profiling will be completed on tissue with adequate controls before the report is finalized."
+    },
+    "2025-03-01-consult_note": {
+      "visit_key": "2025-03-01",
+      "note_type": "consult_note",
+      "title": "Initial therapy with limited nutritional reserve",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-03-01 14:10:00",
+      "content": "Clinical findings\nThe liver core confirms stage IV disease. He has lost muscle and spends the afternoon resting after a morning at the repair shop. There is no jaundice or vomiting. He prefers a single supervised infusion over an intensive combination while he rebuilds his intake. The pending testing was discussed with him and his husband.\n\nOpinion and recommendations\nGemcitabine 1000 mg/m² began today with three weekly doses planned in a four-week period. We will meet early to reassess pain and activity. If he worsens we will obtain an earlier scan. The hereditary referral was accepted and he consented to additional testing."
+    },
+    "2025-03-21-pathology_report": {
+      "visit_key": "2025-03-21",
+      "note_type": "pathology_report",
+      "title": "Repeat mismatch repair studies on liver tissue",
+      "author": "Ilyan Marreth, MD",
+      "authored_at": "2025-03-21 14:10:00",
+      "content": "Microscopy\nTumor nuclei lack MLH1 and PMS2 expression while the internal lymphocyte controls stain appropriately. MSH2 and MSH6 expression is retained. The molecular assay demonstrates high microsatellite instability. Tumor dosage analysis shows loss of both MLH1 copies and sequencing identifies a KRAS p.Gly12Asp alteration.\n\nDiagnosis and comment\nThe findings establish mismatch repair deficiency in the tumor. An inherited defect cannot be assigned from this tissue alone. We requested constitutional analysis including exon dosage through the genetics service and communicated the MSI result directly to oncology in view of worsening back pain."
+    },
+    "2025-03-28-radiology_report": {
+      "visit_key": "2025-03-28",
+      "note_type": "radiology_report",
+      "title": "Early reassessment for worsening backache",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-03-28 14:10:00",
+      "content": "Findings\nThe pancreatic body lesion now measures 55 mm. The segment IV hepatic lesion has enlarged from 20 to 27 mm on matched portal images. There is more extensive contact with the splenic vein, which still opacifies distally. There is no biliary obstruction or new fluid collection.\n\nImpression\nThe sum has risen from 65 to 82 mm with both sites increasing. This represents progression during the first gemcitabine cycle and corresponds to the increase in pain and CA 19-9. The findings were conveyed to the infusion service before the next planned cycle."
+    },
+    "2025-04-01-medication_review": {
+      "visit_key": "base-1",
+      "note_type": "medication_review",
+      "title": "Change after early progression on gemcitabine",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2025-04-01 14:10:00",
+      "content": "Medication reconciliation\nGemcitabine was discontinued on March 28 after both lesions enlarged. He remains unable to tolerate intensive cytotoxic therapy and has reviewed the MSI-high result. TSH 2.5, free T4 1.1, ALT 35, hemoglobin 12.5 and albumin 3.8. There is no history of inflammatory bowel disease or prior organ transplant.\n\nClinical assessment\nWe began pembrolizumab 200 mg intravenously every three weeks. His symptom diary will include changes in bowel pattern, new cough and fatigue. The inherited cancer team will review the separate blood result with him. He understands that the indication for treatment rests on the tumor finding."
+    },
+    "2025-05-06-genetic_report": {
+      "visit_key": "2025-05-06",
+      "note_type": "genetic_report",
+      "title": "Separate MLH1 blood copy-number result",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2025-05-06 14:10:00",
+      "content": "Result and interpretation\nPeripheral blood testing demonstrates loss of one copy across all interrogated MLH1 exons. An independent dosage method confirmed the finding. The exact deletion boundaries are unresolved. This differs from the tumor result showing loss of both copies. His father and paternal aunt had cancers in the Lynch spectrum at relatively young ages.\n\nCounseling\nThe constitutional result supports Lynch syndrome. We offered a family letter and an individual discussion with his adult son if requested. He will coordinate colon surveillance with the GI team as his oncology status permits. He prefers the two laboratory reports to remain separately labeled."
+    },
+    "2025-06-15-radiology_report": {
+      "visit_key": "base-2",
+      "note_type": "radiology_report",
+      "title": "Regression following the regimen change",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-06-15 14:10:00",
+      "content": "Findings\nThe pancreatic body tumor has decreased to 30 mm with less narrowing of the adjacent splenic vein. The segment IV lesion now measures 12 mm. There is no new deposit in the liver or peritoneum. No acute abnormality of the visible bowel. The pancreas remains atrophic beyond the primary.\n\nImpression\nThe combined measurement of 42 mm is smaller than both the 82 mm immediately before checkpoint therapy and the initial 65 mm. This is a partial response in either comparison. CA 19-9 has decreased to 180."
+    },
+    "2025-10-20-radiology_report": {
+      "visit_key": "base-3",
+      "note_type": "radiology_report",
+      "title": "Continued response during autumn treatment",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-10-20 14:10:00",
+      "content": "Findings\nPersistent soft tissue measures 25 mm along the pancreatic body. A residual 8 mm hypodense focus remains in hepatic segment IV, best seen on the portal phase. The splenic vein remains patent. No new mass, ascites, bowel wall thickening or intrahepatic duct dilatation.\n\nImpression\nBoth lesions continue to regress. The current sum is 33 mm. Measurable tissue remains at both original sites, supporting continued partial response. Changes in energy reported by the clinic have no clear explanation on abdominal imaging."
+    },
+    "2025-11-10-consult_note": {
+      "visit_key": "2025-11-10",
+      "note_type": "consult_note",
+      "title": "Cold intolerance after seven months of therapy",
+      "author": "Meya Ternall, MD",
+      "authored_at": "2025-11-10 14:10:00",
+      "content": "Clinical findings\nTSH rose from 6.8 in October to 12.4 today with free T4 now 0.64. He has slowed at work and needs a blanket during rehearsals. Pulse 58 with normal blood pressure. No headache, postural dizziness or vomiting. Morning cortisol was 18.6 µg/dL. Appetite is improved despite the new cold intolerance.\n\nOpinion and recommendations\nThe findings support primary hypothyroidism during checkpoint treatment. We started levothyroxine 50 micrograms each morning and arranged repeat thyroid testing in six weeks. The cancer team will continue symptom review at infusion visits. He has written instructions for separating the tablet from breakfast."
+    },
+    "2026-03-16-procedure_note": {
+      "visit_key": "2026-03-16",
+      "note_type": "procedure_note",
+      "title": "Surveillance colonoscopy after constitutional confirmation",
+      "author": "Emryn Carrisse, MD",
+      "authored_at": "2026-03-16 14:10:00",
+      "content": "Indication and technique\nWith improved activity and a normal thyroid profile he elected to proceed with surveillance. Hemoglobin is 13.6, platelets 228 and creatinine 0.97. The preparation was adequate. The examination reached the cecum with identification of the appendiceal opening and ileocecal valve. Withdrawal included a second examination of the proximal colon.\n\nFindings and disposition\nNo polyp, mass or inflammatory change was identified. No tissue was removed. We reviewed the need for continued individualized surveillance with the inherited cancer service. He requested that future endoscopy dates be coordinated with oncology visits and his planned family travel."
+    },
+    "2026-12-09-radiology_report": {
+      "visit_key": "2026-12-09",
+      "note_type": "radiology_report",
+      "title": "Small residual pancreatic focus before duration review",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-09 14:10:00",
+      "content": "Findings\nThe previously bulky pancreatic body lesion persists as a small nodular focus measuring 5 mm adjacent to the splenic vein. The segment IV deposit has disappeared on all phases and is recorded as zero. There is no new hepatic focus, suspicious node or peritoneal disease. Splenic venous opacification is normal.\n\nImpression\nMajor persistent partial response. The remaining pancreatic nodule precludes calling complete response despite normal CA 19-9 and disappearance of the hepatic deposit. A matched early phase will be important for future comparison of this small focus."
+    }
+  },
+  "imaging_series": {
+    "base-0-1": {
+      "study_key": "base-0",
+      "series_uid": "2.25.271189873689597364832593430803667954427",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Pancreatic phase axial images",
+      "num_instances": 116
+    },
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.58489431322108980704859667986901449613",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Portal venous series",
+      "num_instances": 192
+    },
+    "base-0-3": {
+      "study_key": "base-0",
+      "series_uid": "2.25.178023950726159149160689332036141316144",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal and sagittal vascular reformats",
+      "num_instances": 96
+    },
+    "2025-03-28-CT-1": {
+      "study_key": "2025-03-28-CT",
+      "series_uid": "2.25.195365039639450676840760483325436504957",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Pancreatic phase axial images",
+      "num_instances": 116
+    },
+    "2025-03-28-CT-2": {
+      "study_key": "2025-03-28-CT",
+      "series_uid": "2.25.244628397883426272307597142930778899954",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Portal venous series",
+      "num_instances": 192
+    },
+    "2025-03-28-CT-3": {
+      "study_key": "2025-03-28-CT",
+      "series_uid": "2.25.23054472222715252116579095723858902858",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal and sagittal vascular reformats",
+      "num_instances": 96
+    },
+    "base-1-1": {
+      "study_key": "base-1",
+      "series_uid": "2.25.251060305214246338743878847162926030344",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Pancreatic phase axial images",
+      "num_instances": 116
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.306409304238787607617486202510991513420",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Portal venous series",
+      "num_instances": 192
+    },
+    "base-1-3": {
+      "study_key": "base-1",
+      "series_uid": "2.25.306721563727359013072642672272297719415",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal and sagittal vascular reformats",
+      "num_instances": 96
+    },
+    "base-2-1": {
+      "study_key": "base-2",
+      "series_uid": "2.25.86229885122312078287427512111616510120",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Pancreatic phase axial images",
+      "num_instances": 116
+    },
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.201365036985233273101173213939428885537",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Portal venous series",
+      "num_instances": 192
+    },
+    "base-2-3": {
+      "study_key": "base-2",
+      "series_uid": "2.25.152876395514274308827252132078485380947",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal and sagittal vascular reformats",
+      "num_instances": 96
+    },
+    "2026-12-09-CT-1": {
+      "study_key": "2026-12-09-CT",
+      "series_uid": "2.25.152175812487876469613516363197632237828",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Pancreatic phase axial images",
+      "num_instances": 116
+    },
+    "2026-12-09-CT-2": {
+      "study_key": "2026-12-09-CT",
+      "series_uid": "2.25.26268060001195202557257020045366502004",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Portal venous series",
+      "num_instances": 192
+    },
+    "2026-12-09-CT-3": {
+      "study_key": "2026-12-09-CT",
+      "series_uid": "2.25.35868551413063184936925603390157147163",
+      "series_number": 3,
+      "modality": "CT",
+      "description": "Coronal and sagittal vascular reformats",
+      "num_instances": 96
+    }
+  },
+  "imaging_studies": {
+    "2025-03-28-CT": {
+      "study_uid": "2.25.140808685718019724231158655070862250812",
+      "study_date": "2025-03-28",
+      "modality": "CT",
+      "body_part": "abdomen_pelvis",
+      "description": "Early reassessment for worsening backache",
+      "accession_number": "AV26329355",
+      "num_series": 3,
+      "num_instances": 404
+    },
+    "2026-12-09-CT": {
+      "study_uid": "2.25.320940513821712177643915113337096469788",
+      "study_date": "2026-12-09",
+      "modality": "CT",
+      "body_part": "abdomen_pelvis",
+      "description": "Small residual pancreatic focus before duration review",
+      "accession_number": "AV59A66974",
+      "num_series": 3,
+      "num_instances": 404
+    }
+  },
+  "imaging_measurements": {
+    "2025-03-28-CT-0": {
+      "study_key": "2025-03-28-CT",
+      "measurement_name": "Mass overlying splenic vein",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 1,
+      "body_site": "Pancreatic body",
+      "value_numeric": 55,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-03-28 12:15:00",
+      "source": "clinician",
+      "series_key": "2025-03-28-CT-1"
+    },
+    "2025-03-28-CT-1": {
+      "study_key": "2025-03-28-CT",
+      "measurement_name": "Segment IV deposit",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 2,
+      "body_site": "Liver segment IV",
+      "value_numeric": 27,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-03-28 12:15:00",
+      "source": "clinician",
+      "series_key": "2025-03-28-CT-2"
+    },
+    "2026-12-09-CT-0": {
+      "study_key": "2026-12-09-CT",
+      "measurement_name": "Mass overlying splenic vein",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 1,
+      "body_site": "Pancreatic body",
+      "value_numeric": 5,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-09 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-09-CT-1"
+    },
+    "2026-12-09-CT-1": {
+      "study_key": "2026-12-09-CT",
+      "measurement_name": "Segment IV deposit",
+      "measurement_type": "longest_diameter",
+      "target_lesion": true,
+      "target_lesion_number": 2,
+      "body_site": "Liver segment IV",
+      "value_numeric": 0,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-09 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-09-CT-2"
+    }
+  }
+}

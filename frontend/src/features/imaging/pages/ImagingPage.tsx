@@ -1,99 +1,40 @@
-import { useState, useRef, type KeyboardEvent } from "react";
-import { ScanLine, BarChart3, Filter, Brain, Activity } from "lucide-react";
-import PatientImagingTimeline from "../components/PatientImagingTimeline";
+import { useSearchParams } from "react-router-dom";
+import { TabBar, TabPanel } from "@/components/ui/Tabs";
+import { ImagingAnalyticsTab } from "../components/ImagingAnalyticsTab";
+import { ImagingCriteriaTab } from "../components/ImagingCriteriaTab";
+import { ImagingFeaturesTab } from "../components/ImagingFeaturesTab";
 import { ImagingStatsBar } from "../components/ImagingStatsBar";
 import { ImagingStudiesTab } from "../components/ImagingStudiesTab";
-import { ImagingFeaturesTab } from "../components/ImagingFeaturesTab";
-import { ImagingCriteriaTab } from "../components/ImagingCriteriaTab";
-import { ImagingAnalyticsTab } from "../components/ImagingAnalyticsTab";
+import PatientImagingTimeline from "../components/PatientImagingTimeline";
 
 const TABS = [
-  { id: "studies", label: "Studies", icon: ScanLine },
-  { id: "features", label: "AI Features", icon: Brain },
-  { id: "criteria", label: "Imaging Criteria", icon: Filter },
-  { id: "timeline", label: "Patient Timeline", icon: Activity },
-  { id: "analytics", label: "Population Analytics", icon: BarChart3 },
-] as const;
-
-type Tab = (typeof TABS)[number]["id"];
+  { id: "studies", label: "Studies" },
+  { id: "timeline", label: "Patient history" },
+  { id: "features", label: "AI features" },
+  { id: "criteria", label: "Imaging criteria" },
+  { id: "analytics", label: "Population" },
+];
 
 export default function ImagingPage() {
-  const [tab, setTab] = useState<Tab>("studies");
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    let nextIdx: number | null = null;
-    if (e.key === "ArrowRight") nextIdx = (idx + 1) % TABS.length;
-    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + TABS.length) % TABS.length;
-    else if (e.key === "Home") nextIdx = 0;
-    else if (e.key === "End") nextIdx = TABS.length - 1;
-
-    if (nextIdx !== null) {
-      e.preventDefault();
-      setTab(TABS[nextIdx].id);
-      tabRefs.current[nextIdx]?.focus();
-    }
-  };
+  const [params, setParams] = useSearchParams();
+  const requested = params.get("tab");
+  const tab = TABS.some((t) => t.id === requested) ? requested! : "studies";
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center justify-center w-9 h-9 rounded-md bg-[#60A5FA]/12 flex-shrink-0">
-          <ScanLine size={18} style={{ color: "#60A5FA" }} aria-hidden="true" />
-        </div>
+    <div className="stack">
+      <header className="page-header" style={{ marginBottom: 0 }}>
         <div>
-          <h1 className="text-2xl font-bold text-[#E8ECF4]">Medical Imaging</h1>
-          <p className="text-sm text-[var(--text-muted)]">
-            Longitudinal imaging analysis, treatment response assessment, and outcomes research
-          </p>
+          <h1 className="page-title">Medical imaging</h1>
+          <p className="page-subtitle">Every study in the workspace, what was measured on it, and how each patient's disease responded.</p>
         </div>
-      </div>
-
+      </header>
       <ImagingStatsBar />
-
-      {/* Accessible tab bar */}
-      <div role="tablist" aria-label="Medical imaging views" className="flex gap-1 border-b border-[#1C1C48] overflow-x-auto">
-        {TABS.map(({ id, label, icon: Icon }, idx) => {
-          const active = tab === id;
-          return (
-            <button
-              key={id}
-              ref={(el) => {
-                tabRefs.current[idx] = el;
-              }}
-              id={`imaging-tab-${id}`}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              aria-controls={`imaging-panel-${id}`}
-              tabIndex={active ? 0 : -1}
-              onClick={() => setTab(id)}
-              onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              className={`flex items-center gap-1.5 whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-                active
-                  ? "border-[#2DD4BF] text-[#2DD4BF]"
-                  : "border-transparent text-[var(--text-muted)] hover:text-[#E8ECF4]"
-              }`}
-            >
-              <Icon size={14} aria-hidden="true" />
-              {label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div
-        id={`imaging-panel-${tab}`}
-        role="tabpanel"
-        aria-labelledby={`imaging-tab-${tab}`}
-      >
-        {tab === "timeline" && <PatientImagingTimeline />}
-        {tab === "studies" && <ImagingStudiesTab />}
-        {tab === "features" && <ImagingFeaturesTab />}
-        {tab === "criteria" && <ImagingCriteriaTab />}
-        {tab === "analytics" && <ImagingAnalyticsTab />}
-      </div>
+      <TabBar tabs={TABS} activeTab={tab} onTabChange={(id) => setParams(id === "studies" ? {} : { tab: id }, { replace: true })} />
+      <TabPanel id="studies" active={tab === "studies"}><ImagingStudiesTab /></TabPanel>
+      <TabPanel id="timeline" active={tab === "timeline"}><PatientImagingTimeline /></TabPanel>
+      <TabPanel id="features" active={tab === "features"}><ImagingFeaturesTab /></TabPanel>
+      <TabPanel id="criteria" active={tab === "criteria"}><ImagingCriteriaTab /></TabPanel>
+      <TabPanel id="analytics" active={tab === "analytics"}><ImagingAnalyticsTab /></TabPanel>
     </div>
   );
 }

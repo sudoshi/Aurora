@@ -1,40 +1,13 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  fetchAbbyProfile,
-  updateAbbyProfile,
-  resetAbbyProfile,
-} from '../api/abbyApi';
-import type { AbbyProfileUpdateRequest } from '../types/memory';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { fetchAbbyProfile, resetAbbyProfile, updateAbbyProfile } from "../api/abbyApi";
+
+const KEY = ["abby-profile"];
 
 export function useAbbyProfile() {
   const queryClient = useQueryClient();
-
-  const profileQuery = useQuery({
-    queryKey: ['abby-profile'],
-    queryFn: fetchAbbyProfile,
-    staleTime: 5 * 60 * 1000,
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: (data: AbbyProfileUpdateRequest) => updateAbbyProfile(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['abby-profile'] });
-    },
-  });
-
-  const resetMutation = useMutation({
-    mutationFn: resetAbbyProfile,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['abby-profile'] });
-    },
-  });
-
-  return {
-    profile: profileQuery.data?.data,
-    isLoading: profileQuery.isLoading,
-    error: profileQuery.error,
-    updateProfile: updateMutation.mutate,
-    resetProfile: resetMutation.mutate,
-    isUpdating: updateMutation.isPending,
-  };
+  const refresh = () => queryClient.invalidateQueries({ queryKey: KEY });
+  const query = useQuery({ queryKey: KEY, queryFn: fetchAbbyProfile, staleTime: 5 * 60 * 1000 });
+  const update = useMutation({ mutationFn: updateAbbyProfile, onSuccess: refresh });
+  const reset = useMutation({ mutationFn: resetAbbyProfile, onSuccess: refresh });
+  return { profile: query.data?.data, isLoading: query.isLoading, error: query.error, refetch: query.refetch, update, reset };
 }

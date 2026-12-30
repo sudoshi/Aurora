@@ -1,0 +1,2532 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-PS-002",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-E6E91A60",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "41958524653c699f3633da20cb1b0914cc803d17cf053f71515762b383e08763",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-1": {
+        "sha256": "1de41b559bf65872d8183bee6b91f0082dbf0a3f91675a409f5eb5e8c62a35fe",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "cc37d8a077eabf77ec13b5ba0056ffa1e6bf0d3381488cd2bc7ff17109b2f267": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "7a1c20f797e1cef378665fc527edbf7b3d652969c71262e1f68882355261b994",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "10*3/uL"
+        }
+      },
+      "base-3": {
+        "sha256": "a4a9a8422687f4fc0e83c3e380506a28ccec19e359931153fbe8ad9c3f430bc5",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "{ratio}",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-4": {
+        "sha256": "c55b6a974b74c7bc548061f396fb354ca457979820d86b8fbade3eff88a6317d",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "s",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-5": {
+        "sha256": "02d1b65b48b99dfa93a6bda5264a03dd81d469dc44ba5eea9d949517f75fdd07",
+        "set": {
+          "concept_code": "78688-9",
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "{PRU}",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-6": {
+        "sha256": "61374457b3b80e8d95b458a2278a86aa1d652949224d6f1567736fe067ab36be",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "ng/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-7": {
+        "sha256": "6a5c98a478c2ffd362079b9c35eedbf222090384f00a147498f261d05ea5761f",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "U/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-8": {
+        "sha256": "7ef2f425b3b4a744594c3bd8ad318d6e4dbf7b0dcae6c8d33397d4edbcd1dc9e",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "U/mL",
+          "reference_range_low": 0
+        }
+      },
+      "base-9": {
+        "sha256": "a07f8ef7b2ed82fcde1e8d99f512d57b287d45c26024fed9de0bfbac8d8301c0",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-10": {
+        "sha256": "26040642b86b27aa2a1d4092023aab95f6f4348e74355e26504b4890c933ee7e",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "abnormal_flag": "N",
+          "value_numeric": 76
+        },
+        "earlier": {
+          "801bfd7bf389cfe6ff7aa82db71c19acf64a291c8d0bf50cca00cbf3e6e59c4e": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-11": {
+        "sha256": "bf65d9e882db81f9470e1798c02de4be70542d31e1e7a6edda52e4c7af25725b",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-12": {
+        "sha256": "a9375b4fb93a526207fd5c9c65fe08cddeb50a74be040b18d3c7f088f9f7c007",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-13": {
+        "sha256": "eb5a003f4261f5d0307fa8809cb882df7417507ae0c7d7ad589aaa4fc369880c",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-14": {
+        "sha256": "d7daecd441c0a1aa6391d8624256e5ed45c48026bdb203639e577874a673b212",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "%",
+          "reference_range_low": 4,
+          "reference_range_high": 5.6
+        },
+        "earlier": {
+          "a3fbddb66e5a5469b9b7fd84ed49c9f9721ea08f8e2a6eb6e1a0ec8de72ea2cf": [
+            "reference_range_low",
+            "reference_range_high"
+          ]
+        }
+      },
+      "base-15": {
+        "sha256": "3a002efaccc430222f8bd318092765864b20ba7083728e5d4d4efd32c6c63235",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-16": {
+        "sha256": "fa5537b9fbc13865d3558310bc7a350936e11bcae3d23f7c3959c7ba883f866e",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-17": {
+        "sha256": "1b2279e1cc3b082643023078ef546ec78c09733ed87ed37a71f5cb9ca59191db",
+        "set": {
+          "measured_at": "2026-03-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-18": {
+        "sha256": "43b224bdaf43d0209d0f7b6348f85891549abf1978608bbc029926af03d7f010",
+        "set": {
+          "measured_at": "2026-02-01 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-19": {
+        "sha256": "39cea8874073378e5990904fedb306021fbda78ce64d0a6c291a1f46c24d92bb",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "prealb-2026-02-01": {
+        "sha256": "20001a72b8fbdcae88ff586641158bb4cc269c9f538f1cc848678b2ea57e9b99",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "prealb-2026-02-15": {
+        "sha256": "4483ef2a26ade5a4b03b5b72be50d9d4f3db45c53bd6b9f88e02b38e2d04a521",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "prealb-2026-03-01": {
+        "sha256": "d1e2d7575e17340d6189e296e06adfb3ecae009bd7a0858256e592888916f654",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "ca125-2026-03-01": {
+        "sha256": "5345339794c070195f573e2f90e3c66bd444929454cc2145fe3d5d9cc05fdb32",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "4bc3b3dd1b4ef8aa6a9663cee1d8feff5194b55c727b5d4a3cda9b96dbff1163",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "97816-3",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "978ea5421df0dffdf70a5647303342798f89bce261e64893349721dbc047201f",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "67213-9",
+          "observed_at": "2026-02-18 10:15:00"
+        }
+      },
+      "base-2": {
+        "sha256": "fdad9995d7f0e6eec74cc0a71c980dc260a3ee75042c95135bdbedb58d4c5052",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "448236008",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-3": {
+        "sha256": "e3123538236fe08e5991feff5cce8401e2b5b352a7ecce7065c24b3c8863aa19",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "225338004",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-4": {
+        "sha256": "955626a264d5f020a8ef2524c43641cefdd1cc59d15c2117c88cb19fd12cdd7c",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "101819-1",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      },
+      "base-5": {
+        "sha256": "fedeb4d84c196dc23b30f3457b848bb8ac6e1d6f387e679cce5a3ea1fe0745c2",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "89247-1",
+          "observed_at": "2026-03-01 10:15:00"
+        }
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "a2532e0aea5f5a5a401da1f7b23a7586cb8943ea9240c7b8d5baac90f143af57",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "7d27020b369e6066d4a2b7385cec532458a9bb84f74c7056df048c4e7aadb740",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "5f594650c79876d4eae07666b2e73b9e6028db86cbbfeb699f69f500b7d50281",
+        "set": {
+          "admission_date": "2026-02-18 07:30:00",
+          "discharge_date": "2026-02-18 18:30:00",
+          "attending_provider": "Tavian Pellin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-1": {
+        "sha256": "b6998ef856d113a76461a6cef420eb34c63d0040956ca77c04a29893301856a8",
+        "set": {
+          "admission_date": "2026-02-20 07:30:00",
+          "discharge_date": "2026-02-20 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-2": {
+        "sha256": "979b2b231a4424b95a15847ef2f5267fb849acdc91b28041ce663d1069c070f6",
+        "set": {
+          "admission_date": "2026-02-22 07:30:00",
+          "discharge_date": "2026-02-22 18:30:00",
+          "attending_provider": "Liora Caspen, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-3": {
+        "sha256": "c0cabed54a1a6c273b6f82ad6ff8108df0cf9a1e098b59586d62def54753dbed",
+        "set": {
+          "admission_date": "2026-02-25 07:30:00",
+          "discharge_date": "2026-02-25 18:30:00",
+          "attending_provider": "Urla Tannick, RD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "234f9323856be0f81b61a30290ba20915b7fe6ff2fda088c505023bd0c4b573f": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "70415ba000be4174bc4a448a3ecc5f7536d40cab67eed3849948927058b53485",
+        "set": {
+          "admission_date": "2026-02-26 07:30:00",
+          "discharge_date": "2026-02-26 18:30:00",
+          "attending_provider": "Meya Ternall, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "fc87b509deca684f142064f592eb5cd48e47b03dcfcbc58610a15655c90c1c0f",
+        "set": {
+          "admission_date": "2026-02-28 07:30:00",
+          "discharge_date": "2026-02-28 18:30:00",
+          "attending_provider": "Arlo Sennick, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "630e09ad94ecb7ecd8130be30d4e6f65179c51e4fd3025cbf674b913ea1f4af3",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Tavian Pellin, MD",
+          "concept_code": "49321",
+          "procedure_name": "Laparoscopic peritoneal and omental biopsies",
+          "body_site": "Peritoneal cavity",
+          "notes": "Mucin sampled from the pelvis, omentum and right diaphragm. No attempted debulking."
+        }
+      },
+      "base-1": {
+        "sha256": "dc6fc9dfa6cc9803137efb84fc5cab3fb529d41d0d46eeb97087e97cb1feb097",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Roya Fenwicke, MD",
+          "body_site": "Proximal LAD",
+          "notes": "Treated the culprit lesion during an acute coronary syndrome."
+        }
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "8841d525885a240977bbb0c534951d8e3b845b9700d01de1b22bf4d29ce16d54",
+        "set": {
+          "title": "Resectability of low-grade mucinous peritoneal disease after coronary stenting",
+          "clinical_question": "Has the interval change along the distal small bowel altered the prospect of complete cytoreduction now that planned clopidogrel treatment is finished and intake has improved?",
+          "summary": "Biopsy showed low-grade mucinous epithelium in the peritoneum, with an appendiceal primary favored. Laparoscopic PCI was 22. She has had nutritional support and serial imaging without systemic chemotherapy. Clopidogrel ended November 10 and she continues aspirin.",
+          "scheduled_at": "2026-12-31 09:00:00",
+          "created_at": "2026-12-16 11:36:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "046495cd5d21b22389cc7770a3c4b8bf823d78f23ba37fe4b5041922662a0b1f": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "7bb104b6b5d4084d212c6f3e2809658d7d33528d4236034e3b435001b67433e1",
+        "set": {
+          "concept_name": "Low-grade mucinous carcinoma peritonei with pseudomyxoma peritonei",
+          "onset_date": "2026-02-18"
+        }
+      },
+      "base-1": {
+        "sha256": "bd51e73462f7efc462ce126656331301a0cc61f5e9ce027424e0bc498a1a5e55",
+        "set": {
+          "concept_name": "Suspected appendiceal mucinous neoplasm, grade of primary pending excision"
+        }
+      },
+      "base-2": {
+        "sha256": "caef19b90cc84ccf88764e11218acd0a11f135237cc0e077bde685baf79cbb0a",
+        "set": {
+          "onset_date": "2025-11-10"
+        }
+      },
+      "base-3": {
+        "sha256": "c2ff61b7871198c2e80c718c2bf98a7b75465c6fc250264f318b405c8a6f7ce4",
+        "set": {
+          "onset_date": "2025-11-10"
+        }
+      },
+      "base-4": {
+        "sha256": "7ccc3b02fc33f6f5d91893a7f5087e1540801242754fa4592f71f5aeae90f347",
+        "set": {}
+      },
+      "base-5": {
+        "sha256": "91f34fbafaa4b9e83968cef46ea8a66affe6da8942907291688f3dd5554ac093",
+        "set": {
+          "concept_name": "Type 2 diabetes with hyperglycemia"
+        }
+      },
+      "base-6": {
+        "sha256": "778e8e0440c522d57fc0b89885cbe439c9f0412d3a1045b6f0b6e400944c05f1",
+        "set": {}
+      },
+      "base-7": {
+        "sha256": "3d3eaefa101839f0d41a7f060d9e0800e990667b9bb059177549f8bf9f99b854",
+        "set": {}
+      },
+      "base-8": {
+        "sha256": "a5dfcdddb761fb6a9c28a4981e04e4ee2022e85aa4d7f6ca5a176d3832134b31",
+        "set": {
+          "status": "resolved",
+          "resolution_date": "2026-09-14"
+        }
+      },
+      "base-9": {
+        "sha256": "834f26036ebff1cbcff0df9b3e8a5f64693fcbc5bdfbb167f5ed26b14f35258b",
+        "set": {}
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "f760f8cd482df34d2534b2d509656f9c4c7f58ec0ee2af6fce73f46cedeb1b64",
+        "set": {
+          "drug_name": "Aspirin",
+          "concept_code": "1191",
+          "dose_value": 81,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Roya Fenwicke, MD",
+          "start_date": "2025-11-10"
+        }
+      },
+      "base-1": {
+        "sha256": "9ebd2d85406e437765641522ff815994b0f288a8335b93739b4f7d08d4475513",
+        "set": {
+          "drug_name": "Clopidogrel",
+          "dose_value": 75,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Roya Fenwicke, MD",
+          "start_date": "2025-11-10",
+          "end_date": "2026-11-10",
+          "status": "completed"
+        }
+      },
+      "base-2": {
+        "sha256": "5686ea85bf776e25857f4925dff8212b4e1e556366eea15a78458437e43f6d4a",
+        "set": {
+          "drug_name": "Metformin",
+          "dose_value": 1000,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily with food",
+          "prescriber": "Meya Ternall, MD",
+          "status": "completed"
+        }
+      },
+      "base-3": {
+        "sha256": "04848fe5bd05a65f6a99765de8d2f018e7a9ee8806e530a68e25938302e39813",
+        "set": {
+          "drug_name": "Empagliflozin",
+          "dose_value": 10,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "each morning",
+          "prescriber": "Meya Ternall, MD",
+          "status": "completed"
+        }
+      },
+      "base-4": {
+        "sha256": "cda5e12ad332a70b37f68ec2fcc7130ead10420b4496b03565ccf4d4e4a4add5",
+        "set": {
+          "drug_name": "Lisinopril",
+          "dose_value": 20,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Elian Veylor, MD"
+        }
+      },
+      "base-5": {
+        "sha256": "970e485fec0a5a50bc285ee9827e07f43ca5daaa0081336513a4bdc33c37afba",
+        "set": {
+          "drug_name": "Amlodipine",
+          "dose_value": 5,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Elian Veylor, MD"
+        }
+      },
+      "base-6": {
+        "sha256": "247187e3f4089460d314a868ec775755434f7f919aa2faad7fa599b6e6048a3c",
+        "set": {
+          "drug_name": "Levothyroxine",
+          "dose_value": 75,
+          "dose_unit": "mcg",
+          "route": "oral",
+          "frequency": "before breakfast",
+          "prescriber": "Meya Ternall, MD"
+        }
+      },
+      "base-7": {
+        "sha256": "446ced6c1aa00bfa8c8d8a03b5027b143423fecf491c6155508bc9319c54a6ef",
+        "set": {
+          "drug_name": "Sertraline",
+          "dose_value": 100,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Mira Sevrel, MD"
+        }
+      },
+      "base-8": {
+        "sha256": "7e8409cdff1b6f390da53b6febb3d1351814bc13df9b4d5541256dee2a8ed4d1",
+        "set": {
+          "drug_name": "Ferrous sulfate",
+          "concept_code": "24947",
+          "dose_value": 325,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily at midday",
+          "prescriber": "Elian Veylor, MD",
+          "end_date": "2026-09-14",
+          "status": "completed"
+        }
+      },
+      "base-9": {
+        "sha256": "327950166c013e57de50bf736eadb4564c6d94c5b17c5e99c09ec4968bc16068",
+        "set": {
+          "drug_name": "High-energy oral supplement",
+          "concept_code": "373453009",
+          "dose_value": 237,
+          "dose_unit": "mL",
+          "frequency": "three times daily between meals",
+          "prescriber": "Tavian Pellin, MD",
+          "vocabulary": "SNOMED"
+        }
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "1ed06fa8cf19645bf7f06f12002e1100092123cf6edc92afd75132cfbe5a3dd7",
+        "set": {
+          "concept_name": "Low-grade mucinous carcinoma peritonei with pseudomyxoma peritonei",
+          "era_start": "2026-02-18"
+        }
+      },
+      "base-1": {
+        "sha256": "880047d71fa031e0bfe07ead4bc6a6195598dd514f1716dc1d76685bd5292070",
+        "set": {
+          "concept_name": "Coronary artery disease, status post drug-eluting stent to LAD",
+          "era_start": "2025-11-10"
+        }
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "f3d9757d22d6fb34e1b117ad6c865967b54f1af7f2d14710eb246d2793882fd1",
+        "set": {
+          "author": "Tavian Pellin, MD",
+          "authored_at": "2026-02-18 14:20:00",
+          "visit_key": "base-0",
+          "note_type": "consult_note",
+          "title": "Distribution of peritoneal disease and surgical options",
+          "content": "Clinical findings\nI reviewed the February 14 laparoscopy and the omental and pelvic slides with pathology. The burden is greatest under the right diaphragm, over the greater omentum and in the pelvis. The omental component measures 12 by 8 cm. Estimated peritoneal cancer index 22 of 39. The small bowel largely fell away from the mucin and the mesenteric root appeared mobile.\n\nOpinion and recommendations\nDiscussed aiming for macroscopic clearance with heated intraperitoneal therapy if anatomy permits. The March 5 date is provisional. Obtain cardiology advice on the recent LAD stent and assess whether she can maintain intake before undertaking a prolonged procedure."
+        }
+      },
+      "base-1": {
+        "sha256": "782f6edebebed2d99285e496d5e82cb3990fac3fdb737c69a026cf0212637197",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2026-02-20 14:20:00",
+          "visit_key": "base-1",
+          "note_type": "consult_note",
+          "title": "Antiplatelet exposure and the proposed March date",
+          "content": "Clinical findings\nA drug-eluting stent was placed in the LAD for an acute coronary syndrome on November 10. She has had no recurrent angina on aspirin and clopidogrel. The brief diagnostic procedure required little dissection. Major peritonectomy would present a different bleeding problem. LVEF on February 10 was 55%.\n\nOpinion and recommendations\nIf the disease course permits, favor deferring elective surgery through completion of the planned antiplatelet course. If obstructive symptoms develop we will reconsider earlier surgery jointly. Do not implement the provisional clopidogrel hold without a confirmed plan. No infusion bridge has been ordered."
+        }
+      },
+      "base-2": {
+        "sha256": "5d742501a452c3f4dc712de773f3d0ed658edf2a7362e2d603fead013f08d320",
+        "set": {
+          "author": "Avin Arlith, RD",
+          "authored_at": "2026-02-25 14:20:00",
+          "visit_key": "base-3",
+          "note_type": "consult_note",
+          "title": "Nutritional preparation with early satiety",
+          "content": "Clinical findings\nEarly fullness has displaced evening meals. At 169 cm her weight has fallen from 72.5 to about 63 kg in three months despite abdominal distention. There is visible temporal and shoulder muscle loss. Prealbumin increased from 8 to 10 mg/dL between February 1 and 15 and reached 11 on February 22. Her spouse records two or three supplement cartons most days.\n\nOpinion and recommendations\nOffer smaller portions at more frequent intervals, separating the 237 mL supplement from main meals. Review intake and grip function alongside weight because retained mucin obscures tissue loss. Repeat chemistry including phosphate and magnesium before an operation."
+        },
+        "earlier": {
+          "8456d515c27284983a6ba79d80c8ecd965792cf2875336fa53f995da84eaa745": [
+            "content"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "aad8d88cba550756eeb209a6a45a22173fda9c068cb884ed901ecef117c4f1b7",
+        "set": {
+          "author": "Arlo Sennick, MD",
+          "authored_at": "2026-02-28 14:20:00",
+          "visit_key": "base-5",
+          "note_type": "consult_note",
+          "title": "Preoperative review while taking two antiplatelet agents",
+          "content": "Clinical findings\nASA III with preserved ventricular function after LAD stenting, diabetes, hypertension and moderate malnutrition. Airway examination is reassuring. The prolonged dissection and heated perfusion would require close assessment of temperature, circulation, coagulation and renal function. She confirms she is still taking clopidogrel and aspirin despite a proposed stop date on an earlier worksheet.\n\nOpinion and recommendations\nDiscuss timing with the surgeon before scheduling. No neuraxial procedure is planned during P2Y12 inhibition. Verify fasting medication instructions, arrange early postoperative observation and assess the electrolyte trend if a date is confirmed. Anesthetic clearance remains pending joint review."
+        }
+      },
+      "base-4": {
+        "sha256": "111a5c885f1a9824993b5a9fb654597e1a59ac498479d5e0ebb14c0bc25a7d23",
+        "set": {
+          "author": "Ilyan Marreth, MD",
+          "authored_at": "2026-02-18 12:36:00",
+          "visit_key": "base-0",
+          "note_type": "pathology_report",
+          "title": "Peritoneal sampling from February 14",
+          "content": "Microscopy\nOmental, pelvic and right diaphragmatic biopsies contain mucin dissecting through fibrous tissue with scattered strips of bland columnar mucinous epithelium. Cytology of 250 mL of viscous fluid shows similar cells. No signet-ring component or high-grade cytologic change. Tumor cells express CK20, CDX2 and MUC2 and lack CK7. Ki-67 is below 5%.\n\nDiagnosis and comment\nLow-grade mucinous carcinoma peritonei. The distribution, intestinal phenotype and dilated appendix favor an appendiceal source. No appendix is present in these specimens, so definitive classification of the primary requires resection."
+        },
+        "earlier": {
+          "6abc73471e71dc48f2a9a4f72830031738ab19d54ea39a43125af1ad6e7515bf": [
+            "authored_at"
+          ]
+        }
+      },
+      "2026-02-14-operative_note": {
+        "sha256": "26f254939c1e7ab8395d73ce264458633b197416b7939a0b4ccb260ab828de65",
+        "fill": [
+          "content"
+        ]
+      },
+      "2026-03-01-mdt_note": {
+        "sha256": "f5ddd596a4f29f68efc1e879140f6d3bced4ebb5e1dcd31224bf7637b38c3c39",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "f88f170487c90a8deb39e4fec478c9042973b8a877afa9ab218764bfbb7ba22b",
+        "set": {
+          "study_uid": "2.25.57988475202015666520180924372955797443",
+          "body_part": "abdomen_pelvis",
+          "num_series": 2,
+          "num_instances": 296,
+          "description": "Peritoneal distribution and appendiceal morphology",
+          "accession_number": "AV3DEFC478"
+        }
+      },
+      "base-1": {
+        "sha256": "0f325089bfd881800863f8b192c4ec9a0a48621b8bde3a81700bb25b38894f13",
+        "set": {
+          "study_uid": "2.25.309812556393133155828517194202879116717",
+          "body_part": "chest",
+          "num_series": 2,
+          "num_instances": 317,
+          "description": "Thoracic staging before peritoneal biopsy",
+          "accession_number": "AV5C29A1AE"
+        }
+      },
+      "base-2": {
+        "sha256": "a5ed771f65282e0449a9b5489f67aa11a08bb6f4c32e5e81ff38373f1349cb3e",
+        "set": {
+          "study_uid": "2.25.160399691796168286327639201277686262476",
+          "modality": "PT",
+          "body_part": "whole_body",
+          "num_series": 3,
+          "num_instances": 548,
+          "description": "FDG PET with low-dose CT correlation",
+          "accession_number": "AV2DECFEDE"
+        }
+      },
+      "base-3": {
+        "sha256": "c84114eeef60078cbaaca186501730fbb22dd231ef8eca356f2578364fee5886",
+        "set": {
+          "study_uid": "2.25.203377640110451357112922515385297636257",
+          "body_part": "heart",
+          "num_series": 2,
+          "num_instances": 38,
+          "description": "Ventricular reserve after LAD stenting",
+          "accession_number": "AV48D6C4A8"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "6f0f73fdaed73f64b29f4c3d89ff419e52ee7d6e493fb7e052e7cd0cf7dd26c6",
+        "set": {
+          "series_uid": "2.25.239666073660275019528478098267718912413",
+          "description": "Portal venous abdomen and pelvis",
+          "num_instances": 224
+        }
+      },
+      "base-1": {
+        "sha256": "dc4385d7c3abc837058f911cc0a3d32984b45185fa64d11707f77a01bd26a302",
+        "set": {
+          "series_uid": "2.25.60827660991394142723239323416389851176",
+          "description": "Thin lung reconstructions",
+          "num_instances": 228
+        }
+      },
+      "base-2": {
+        "sha256": "e84915c8ef514e3d051fc22293da9fe01288c9daaf33bcdf90b24bbb466b0235",
+        "set": {
+          "series_uid": "2.25.114498068500659891786310112738514881189",
+          "modality": "PT",
+          "description": "Attenuation correction CT",
+          "num_instances": 262
+        }
+      },
+      "base-3": {
+        "sha256": "3c5a02473e180b4dd040e4c1afd1608d160dc28c93d136b6b6fd81c73ee6de53",
+        "set": {
+          "series_uid": "2.25.289530367704625359939918877350694267861",
+          "description": "Biplane apical cine",
+          "num_instances": 22
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0": {
+        "sha256": "454f8a64ed21d041cac0a77f680ac4f8722d6da7f80bf0c99f247f2f700471aa",
+        "set": {
+          "measurement_name": "Peak uptake in peritoneal deposits",
+          "measurement_type": "suvmax",
+          "body_site": "Peritoneum",
+          "unit": "{SUV}",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2026-02-05 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-2"
+        }
+      },
+      "base-1": {
+        "sha256": "e4557309f1febdee08230e614c6d62b21dd9ee96274d1de35513cd340b2d493b",
+        "set": {
+          "measurement_name": "Left ventricular ejection fraction",
+          "measurement_type": "ejection_fraction",
+          "body_site": "Left ventricle",
+          "laterality": "left",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2026-02-10 12:15:00",
+          "source": "clinician",
+          "series_key": "base-3"
+        }
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Estimate of peritoneal distribution after laparoscopic sampling",
+      "observed_at": "2026-02-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Duration of antiplatelet treatment following an acute coronary syndrome",
+      "observed_at": "2026-02-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Implications of low-grade histology for treatment sequence",
+      "observed_at": "2026-02-22 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Weight loss and early fullness with meals",
+      "observed_at": "2026-02-25 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Diabetes medicines around prolonged fasting",
+      "observed_at": "2026-02-26 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Bleeding, cardiac and metabolic risks during extensive peritoneal surgery",
+      "observed_at": "2026-02-28 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Aspirin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Long-term secondary prevention after an acute coronary syndrome",
+      "observed_at": "2025-11-10 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Clopidogrel",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Planned year of platelet inhibition after the LAD drug-eluting stent",
+      "observed_at": "2025-11-10 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Metformin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Diabetes control, briefly interrupted for the proposed March admission",
+      "observed_at": "2018-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Empagliflozin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Type 2 diabetes, paused during reduced intake and preparation for surgery",
+      "observed_at": "2023-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Lisinopril",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Longstanding hypertension with diabetes",
+      "observed_at": "2015-06-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-5": {
+      "observation_name": "Medication indication · Amlodipine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Additional pressure control on an ACE inhibitor",
+      "observed_at": "2019-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-6": {
+      "observation_name": "Medication indication · Levothyroxine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Replacement for primary hypothyroidism",
+      "observed_at": "2020-03-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-7": {
+      "observation_name": "Medication indication · Sertraline",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Prevention of recurrent depressive symptoms during cancer evaluation",
+      "observed_at": "2022-03-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-8": {
+      "observation_name": "Medication indication · Ferrous sulfate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Iron deficiency, spaced from morning thyroid replacement",
+      "observed_at": "2025-12-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-9": {
+      "observation_name": "Medication indication · High-energy oral supplement",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Early satiety and loss of lean mass before cytoreduction",
+      "observed_at": "2025-12-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-6809-2026-03-04": {
+      "observation_name": "Medication indication · Metformin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Resumption after surgery was deferred and eating was reliable",
+      "observed_at": "2026-03-04 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-83367-2025-11-10": {
+      "observation_name": "Medication indication · Atorvastatin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Post-coronary syndrome lipid lowering",
+      "observed_at": "2025-11-10 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Developed nausea with oral iron when taken before food. No rash, swelling or immediate drug allergy.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Paternal aunt had colon cancer in her seventies. No early gastrointestinal polyposis or known appendiceal tumors in the family.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Lives with her spouse and prepares school lunches part time. Never smoked. No alcohol since the coronary admission. Her sister can stay after an operation.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 80. Shops with a cart and walks for twenty minutes most days. Abdominal fullness limits lifting and she rests after larger meals.",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "value_text": "ECOG 1",
+      "observed_at": "2026-12-15 11:15:00",
+      "category": "functional_status"
+    },
+    "reason-2025-11-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Coronary intervention during evaluation of abdominal distention",
+      "observed_at": "2025-11-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Staging laparoscopy and directed sampling",
+      "observed_at": "2026-02-14 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-03-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Decision to defer the March operation",
+      "observed_at": "2026-03-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-09-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Improved intake during observation of low-grade disease",
+      "observed_at": "2026-09-14 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-11-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Completion of the coronary antiplatelet course",
+      "observed_at": "2026-11-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Renewed assessment of the small bowel before cytoreduction",
+      "observed_at": "2026-12-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Peritoneal distribution and appendiceal morphology",
+      "observed_at": "2026-02-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "FDG PET with low-dose CT correlation",
+      "observed_at": "2026-02-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-02-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Ventricular reserve after LAD stenting",
+      "observed_at": "2026-02-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-05-07": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Interval mucin burden during nutritional support",
+      "observed_at": "2026-05-07 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Preoperative mapping of distal ileal contact",
+      "observed_at": "2026-12-11 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "condition_eras": {
+    "history-1": {
+      "concept_name": "Suspected appendiceal mucinous neoplasm, grade of primary pending excision",
+      "era_start": "2025-11-01",
+      "occurrence_count": 1
+    },
+    "history-3": {
+      "concept_name": "Presence of coronary artery drug-eluting stent",
+      "era_start": "2025-11-10",
+      "occurrence_count": 1
+    },
+    "history-4": {
+      "concept_name": "Essential hypertension",
+      "era_start": "2015-01-01",
+      "occurrence_count": 1
+    },
+    "history-5": {
+      "concept_name": "Type 2 diabetes with hyperglycemia",
+      "era_start": "2018-01-01",
+      "occurrence_count": 1
+    },
+    "history-6": {
+      "concept_name": "Hypothyroidism, unspecified",
+      "era_start": "2020-01-01",
+      "occurrence_count": 1
+    },
+    "history-7": {
+      "concept_name": "Moderate protein-calorie malnutrition",
+      "era_start": "2025-12-01",
+      "occurrence_count": 1
+    },
+    "history-8": {
+      "concept_name": "Iron deficiency anemia, unspecified",
+      "era_start": "2025-11-01",
+      "era_end": "2026-09-14",
+      "occurrence_count": 1
+    },
+    "history-9": {
+      "concept_name": "Major depressive disorder, recurrent, moderate",
+      "era_start": "2022-01-01",
+      "occurrence_count": 1
+    },
+    "E11.319": {
+      "concept_name": "Diabetic retinopathy without macular edema",
+      "era_start": "2024-06-14",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "E11.319": {
+      "concept_name": "Diabetic retinopathy without macular edema",
+      "concept_code": "E11.319",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2024-06-14"
+    }
+  },
+  "drug_eras": {
+    "prior-0": {
+      "drug_name": "Aspirin",
+      "era_start": "2025-11-10",
+      "gap_days": 0
+    },
+    "prior-1": {
+      "drug_name": "Clopidogrel",
+      "era_start": "2025-11-10",
+      "era_end": "2026-11-10",
+      "gap_days": 0
+    },
+    "prior-2": {
+      "drug_name": "Metformin",
+      "era_start": "2018-06-01",
+      "era_end": "2026-02-28",
+      "gap_days": 0
+    },
+    "prior-3": {
+      "drug_name": "Empagliflozin",
+      "era_start": "2023-01-01",
+      "era_end": "2026-02-27",
+      "gap_days": 0
+    },
+    "prior-4": {
+      "drug_name": "Lisinopril",
+      "era_start": "2015-06-01",
+      "gap_days": 0
+    },
+    "prior-5": {
+      "drug_name": "Amlodipine",
+      "era_start": "2019-01-01",
+      "gap_days": 0
+    },
+    "prior-6": {
+      "drug_name": "Levothyroxine",
+      "era_start": "2020-03-01",
+      "gap_days": 0
+    },
+    "prior-7": {
+      "drug_name": "Sertraline",
+      "era_start": "2022-03-01",
+      "gap_days": 0
+    },
+    "prior-8": {
+      "drug_name": "Ferrous sulfate",
+      "era_start": "2025-12-01",
+      "era_end": "2026-09-14",
+      "gap_days": 0
+    },
+    "prior-9": {
+      "drug_name": "High-energy oral supplement",
+      "era_start": "2025-12-15",
+      "gap_days": 0
+    },
+    "6809-2026-03-04": {
+      "drug_name": "Metformin",
+      "era_start": "2026-03-04",
+      "gap_days": 0
+    },
+    "83367-2025-11-10": {
+      "drug_name": "Atorvastatin",
+      "era_start": "2025-11-10",
+      "gap_days": 0
+    }
+  },
+  "medications": {
+    "6809-2026-03-04": {
+      "drug_name": "Metformin",
+      "concept_code": "6809",
+      "vocabulary": "RxNorm",
+      "dose_value": 1000,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "twice daily with food",
+      "start_date": "2026-03-04",
+      "status": "active",
+      "prescriber": "Meya Ternall, MD"
+    },
+    "83367-2025-11-10": {
+      "drug_name": "Atorvastatin",
+      "concept_code": "83367",
+      "vocabulary": "RxNorm",
+      "dose_value": 80,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency": "nightly",
+      "start_date": "2025-11-10",
+      "status": "active",
+      "prescriber": "Roya Fenwicke, MD"
+    }
+  },
+  "procedures": {
+    "2026-02-01-71250": {
+      "procedure_name": "Noncontrast chest CT",
+      "concept_code": "71250",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-01",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Chest",
+      "notes": "No intrathoracic implants."
+    },
+    "2026-02-10-93306": {
+      "procedure_name": "Complete transthoracic echo and Doppler",
+      "concept_code": "93306",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-10",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Preserved systolic function."
+    },
+    "2026-02-18-88342": {
+      "procedure_name": "Immunohistochemistry on biopsy tissue",
+      "concept_code": "88342",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-18",
+      "performer": "Ilyan Marreth, MD",
+      "body_site": "Omentum",
+      "notes": "Intestinal immunophenotype in low-grade mucinous epithelium."
+    },
+    "2026-12-11-74177": {
+      "procedure_name": "Contrast CT of the abdomen and pelvis",
+      "concept_code": "74177",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-11",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Abdomen and pelvis",
+      "notes": "Restaging for possible cytoreduction."
+    }
+  },
+  "measurements": {
+    "sbp-2025-11-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 151.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "sbp-2026-02-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 121.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "sbp-2026-02-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "sbp-2026-03-01": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 122.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "sbp-2026-05-07": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 117.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "sbp-2026-09-14": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 124.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "sbp-2026-12-11": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 126.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "dbp-2025-11-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "H",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "dbp-2026-02-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "dbp-2026-02-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 69.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "dbp-2026-03-01": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "dbp-2026-05-07": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "dbp-2026-09-14": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "dbp-2026-12-11": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "pulse-2025-11-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 102.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "H",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "pulse-2026-02-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "pulse-2026-02-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "pulse-2026-03-01": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 82.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "pulse-2026-05-07": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 79.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "pulse-2026-09-14": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 81.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "pulse-2026-12-11": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "o2-2025-11-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "o2-2026-02-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "o2-2026-02-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "o2-2026-03-01": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 99.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "o2-2026-05-07": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "o2-2026-09-14": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "o2-2026-12-11": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "hb-2025-11-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "hb-2026-02-01": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.2,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "hb-2026-02-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 10.5,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "hb-2026-05-07": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 11.4,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "hb-2026-09-14": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.3,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "hb-2026-12-11": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.1,
+      "unit": "g/dL",
+      "reference_range_low": 12,
+      "reference_range_high": 16,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "wt-2025-11-10": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.5,
+      "unit": "kg",
+      "measured_at": "2025-11-10 09:15:00",
+      "reference_range_low": 63,
+      "reference_range_high": 73,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-02-01": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.1,
+      "unit": "kg",
+      "measured_at": "2026-02-01 09:15:00",
+      "reference_range_low": 63,
+      "reference_range_high": 73,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-02-15": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.5,
+      "unit": "kg",
+      "measured_at": "2026-02-15 09:15:00",
+      "reference_range_low": 63,
+      "reference_range_high": 73,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-03-01": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 63.1,
+      "unit": "kg",
+      "measured_at": "2026-03-01 09:15:00",
+      "reference_range_low": 63,
+      "reference_range_high": 73,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-05-07": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.4,
+      "unit": "kg",
+      "measured_at": "2026-05-07 09:15:00",
+      "reference_range_low": 63,
+      "reference_range_high": 73,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-09-14": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 65.0,
+      "unit": "kg",
+      "measured_at": "2026-09-14 09:15:00",
+      "reference_range_low": 63,
+      "reference_range_high": 73,
+      "abnormal_flag": "N"
+    },
+    "wt-2026-12-11": {
+      "measurement_name": "Body weight (personal monitoring range)",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 64.8,
+      "unit": "kg",
+      "measured_at": "2026-12-11 09:15:00",
+      "reference_range_low": 63,
+      "reference_range_high": 73,
+      "abnormal_flag": "N"
+    },
+    "alb-2025-11-10": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "alb-2026-02-01": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.8,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "alb-2026-02-15": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.9,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "alb-2026-05-07": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.4,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "alb-2026-09-14": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.7,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "alb-2026-12-11": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "prealb-2026-02-01": {
+      "measurement_name": "Prealbumin",
+      "concept_code": "14338-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 9,
+      "unit": "mg/dL",
+      "reference_range_low": 20,
+      "reference_range_high": 40,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-10 09:15:00"
+    },
+    "prealb-2026-02-15": {
+      "measurement_name": "Prealbumin",
+      "concept_code": "14338-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 11,
+      "unit": "mg/dL",
+      "reference_range_low": 20,
+      "reference_range_high": 40,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-22 09:15:00"
+    },
+    "prealb-2026-03-01": {
+      "measurement_name": "Prealbumin",
+      "concept_code": "14338-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 14,
+      "unit": "mg/dL",
+      "reference_range_low": 20,
+      "reference_range_high": 40,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-02 09:15:00"
+    },
+    "prealb-2026-05-07": {
+      "measurement_name": "Prealbumin",
+      "concept_code": "14338-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 16.0,
+      "unit": "mg/dL",
+      "reference_range_low": 20,
+      "reference_range_high": 40,
+      "abnormal_flag": "L",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "prealb-2026-09-14": {
+      "measurement_name": "Prealbumin",
+      "concept_code": "14338-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 20.0,
+      "unit": "mg/dL",
+      "reference_range_low": 20,
+      "reference_range_high": 40,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "prealb-2026-12-11": {
+      "measurement_name": "Prealbumin",
+      "concept_code": "14338-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 19.0,
+      "unit": "mg/dL",
+      "reference_range_low": 20,
+      "reference_range_high": 40,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "cea-2026-02-01": {
+      "measurement_name": "CEA",
+      "concept_code": "2039-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.5,
+      "unit": "ng/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "cea-2026-05-07": {
+      "measurement_name": "CEA",
+      "concept_code": "2039-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 14.8,
+      "unit": "ng/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "cea-2026-09-14": {
+      "measurement_name": "CEA",
+      "concept_code": "2039-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 16.3,
+      "unit": "ng/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "cea-2026-12-11": {
+      "measurement_name": "CEA",
+      "concept_code": "2039-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 17.1,
+      "unit": "ng/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "ca125-2026-02-01": {
+      "measurement_name": "CA-125",
+      "concept_code": "10334-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "ca125-2026-03-01": {
+      "measurement_name": "CA-125",
+      "concept_code": "10334-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 85,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-02 09:15:00"
+    },
+    "ca125-2026-05-07": {
+      "measurement_name": "CA-125",
+      "concept_code": "10334-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "ca125-2026-09-14": {
+      "measurement_name": "CA-125",
+      "concept_code": "10334-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "ca125-2026-12-11": {
+      "measurement_name": "CA-125",
+      "concept_code": "10334-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 35,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "ca19-2026-02-01": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 45.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "ca19-2026-05-07": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 51.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "ca19-2026-09-14": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 55.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "ca19-2026-12-11": {
+      "measurement_name": "CA 19-9",
+      "concept_code": "24108-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 58.0,
+      "unit": "U/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 37,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "cr-2025-11-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "cr-2026-02-01": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "cr-2026-02-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "cr-2026-05-07": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "cr-2026-09-14": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "cr-2026-12-11": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.55,
+      "reference_range_high": 1.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "mag-2026-05-07": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "mag-2026-09-14": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "mag-2026-12-11": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.9,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "a1c-2026-05-07": {
+      "measurement_name": "HbA1c",
+      "concept_code": "4548-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.2,
+      "unit": "%",
+      "reference_range_low": 4,
+      "reference_range_high": 5.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-05-07 09:15:00"
+    },
+    "a1c-2026-09-14": {
+      "measurement_name": "HbA1c",
+      "concept_code": "4548-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.0,
+      "unit": "%",
+      "reference_range_low": 4,
+      "reference_range_high": 5.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-09-14 09:15:00"
+    },
+    "a1c-2026-12-11": {
+      "measurement_name": "HbA1c",
+      "concept_code": "4548-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 7.1,
+      "unit": "%",
+      "reference_range_low": 4,
+      "reference_range_high": 5.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-11 09:15:00"
+    },
+    "alc-2026-03-01": {
+      "measurement_name": "Absolute lymphocyte count",
+      "concept_code": "731-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.64,
+      "unit": "10*3/uL",
+      "reference_range_low": 1,
+      "reference_range_high": 4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-01 09:15:00"
+    },
+    "mag-2026-03-04": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.8,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-04 09:15:00"
+    },
+    "phos-2026-03-04": {
+      "measurement_name": "Phosphorus",
+      "concept_code": "2777-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.7,
+      "unit": "mg/dL",
+      "reference_range_low": 2.5,
+      "reference_range_high": 4.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-04 09:15:00"
+    },
+    "ferr-2025-11-10": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 8,
+      "unit": "ng/mL",
+      "reference_range_low": 15,
+      "reference_range_high": 150,
+      "abnormal_flag": "L",
+      "measured_at": "2025-11-10 09:15:00"
+    },
+    "ferr-2026-09-14": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80,
+      "unit": "ng/mL",
+      "reference_range_low": 15,
+      "reference_range_high": 150,
+      "abnormal_flag": "N",
+      "measured_at": "2026-09-14 09:15:00"
+    }
+  },
+  "visits": {
+    "2025-11-10": {
+      "visit_type": "inpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-11-10 07:30:00",
+      "discharge_date": "2025-11-12 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Coronary care"
+    },
+    "2026-02-14": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-14 07:30:00",
+      "discharge_date": "2026-02-14 18:30:00",
+      "attending_provider": "Tavian Pellin, MD",
+      "department": "Surgical oncology"
+    },
+    "2026-03-01": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-03-01 07:30:00",
+      "discharge_date": "2026-03-01 18:30:00",
+      "attending_provider": "Tavian Pellin, MD",
+      "department": "Peritoneal malignancy service"
+    },
+    "2026-09-14": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-09-14 07:30:00",
+      "discharge_date": "2026-09-14 18:30:00",
+      "attending_provider": "Tavian Pellin, MD",
+      "department": "Surgical oncology"
+    },
+    "2026-11-10": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-11-10 07:30:00",
+      "discharge_date": "2026-11-10 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Cardiology"
+    },
+    "2026-12-15": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-15 07:30:00",
+      "discharge_date": "2026-12-15 18:30:00",
+      "attending_provider": "Tavian Pellin, MD",
+      "department": "Surgical oncology"
+    },
+    "2026-02-01": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-01 07:30:00",
+      "discharge_date": "2026-02-01 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-02-05": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-05 07:30:00",
+      "discharge_date": "2026-02-05 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-02-10": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-02-10 07:30:00",
+      "discharge_date": "2026-02-10 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Radiology"
+    },
+    "2026-05-07": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-05-07 07:30:00",
+      "discharge_date": "2026-05-07 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-12-11": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-11 07:30:00",
+      "discharge_date": "2026-12-11 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    }
+  },
+  "clinical_notes": {
+    "2025-11-10-procedure_note": {
+      "visit_key": "2025-11-10",
+      "note_type": "procedure_note",
+      "title": "Coronary intervention during evaluation of abdominal distention",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2025-11-10 14:10:00",
+      "content": "Indication and technique\nUnder evaluation for a dilated appendix and abdominal fluid when prolonged central chest pain prompted emergency assessment. Angiography showed a focal culprit lesion in the proximal LAD. A single drug-eluting stent was placed with good final flow. She is now walking on the unit without recurrent pain or access bleeding.\n\nFindings and disposition\nPlan discharge after monitored recovery with aspirin, clopidogrel and atorvastatin. The planned antiplatelet course and the need to call before interruption were shared directly with the abdominal surgery team."
+    },
+    "2026-02-14-operative_note": {
+      "visit_key": "2026-02-14",
+      "note_type": "operative_note",
+      "title": "Staging laparoscopy and directed sampling",
+      "author": "Tavian Pellin, MD",
+      "authored_at": "2026-02-14 14:10:00",
+      "content": "Exposure and findings\nAccess was obtained away from the distended midline. Thick mucin coated the greater omentum, right diaphragm and pelvic peritoneum. The appendix was distended and fixed to adjacent mucin. Small bowel loops could be separated over most of their length. No bowel obstruction. Small superficial samples were taken from three sites and viscous fluid collected for cytology.\n\nProcedure and recovery\nNo stripping or organ resection was attempted. Each biopsy site was dry on low-pressure inspection. The port sites were closed and checked again during recovery given the antiplatelet exposure."
+    },
+    "2026-02-22-consult_note": {
+      "visit_key": "base-2",
+      "note_type": "consult_note",
+      "title": "Histologic grade and the role of surveillance",
+      "author": "Liora Caspen, MD",
+      "authored_at": "2026-02-22 14:10:00",
+      "content": "Clinical findings\nThe symptomatic burden is largely mechanical. Slides show scant low-grade epithelium in abundant mucin and chest staging is negative. The PET findings are faint despite the large volume of material. She can pass stool and take small meals without vomiting. She is concerned about losing time during cardiac recovery.\n\nOpinion and recommendations\nNo induction chemotherapy has been given. Favor nutritional support with measured reassessment of disease distribution. Reconsider the timing of surgery for increasing pain, obstruction or a change in the apparent small bowel involvement."
+    },
+    "2026-02-26-medication_review": {
+      "visit_key": "base-4",
+      "note_type": "medication_review",
+      "title": "Reconciliation of diabetes medicines before planned admission",
+      "author": "Meya Ternall, MD",
+      "authored_at": "2026-02-26 14:10:00",
+      "content": "Medication reconciliation\nIntake is irregular and mostly small meals. She takes metformin 1000 mg twice daily and empagliflozin 10 mg each morning. She has no home insulin. The aspirin and clopidogrel decisions remain with cardiology. She has separate instruction sheets and is unsure which dates apply.\n\nClinical assessment\nSuspend empagliflozin after tomorrow while intake is poor. The provisional metformin pause starts after February 28. Contact our office if the procedure is delayed so we can promptly restore an appropriate outpatient regimen."
+    },
+    "2026-03-01-mdt_note": {
+      "visit_key": "2026-03-01",
+      "note_type": "mdt_note",
+      "title": "Decision to defer the March operation",
+      "author": "Tavian Pellin, MD",
+      "authored_at": "2026-03-01 14:10:00",
+      "content": "Conference review\nCurrent weight 63.1 kg, albumin 3.0 and prealbumin 12 mg/dL. Absolute lymphocyte count 1.64 × 10³/µL gives a nutritional index of 38.2 with the current albumin. Magnesium 1.6 and phosphorus 2.2 mg/dL. The antiplatelet assay is 68 PRU on clopidogrel. This lies within the displayed treatment interval and indicates a drug effect. It cannot certify hemostasis for major surgery.\n\nRecommendations and ownership\nCancel the March slot. She will remain on aspirin and clopidogrel. Dietetics will review electrolyte intake and arrange repeat testing. Plan resumption of metformin after confirmation of oral intake and interval scanning while the antiplatelet course proceeds."
+    },
+    "2026-09-14-progress_note": {
+      "visit_key": "2026-09-14",
+      "note_type": "progress_note",
+      "title": "Improved intake during observation of low-grade disease",
+      "author": "Tavian Pellin, MD",
+      "authored_at": "2026-09-14 14:10:00",
+      "content": "Interval history and examination\nHer weight is 65 kg with better shoulder bulk. Albumin 3.7, prealbumin 20 and hemoglobin 12.3. She is taking three small meals in addition to the supplement. There is some daytime bloating without obstipation or nocturnal vomiting. CEA has drifted up to 16.3 and she asks whether this means the disease is more aggressive.\n\nAssessment and plan\nStop oral iron now that iron stores and anemia have recovered. Use repeat CT to assess distribution because the marker trend alone cannot establish grade. Plan the surgical review after the November cardiology visit."
+    },
+    "2026-11-10-medication_review": {
+      "visit_key": "2026-11-10",
+      "note_type": "medication_review",
+      "title": "Completion of the coronary antiplatelet course",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-11-10 14:10:00",
+      "content": "Medication reconciliation\nOne year since the LAD intervention. There has been no recurrent pressure, resting dyspnea or unscheduled coronary assessment. She still takes both antiplatelet agents. She is keen to settle the timing of abdominal surgery because of ongoing early satiety.\n\nClinical assessment\nToday is the last planned dose of clopidogrel. Continue aspirin and statin. The anesthesia and peritoneal surgery teams will review the bleeding implications of aspirin for the final operative plan. No coronary bridging infusion is scheduled."
+    },
+    "2026-12-15-history_and_physical": {
+      "visit_key": "2026-12-15",
+      "note_type": "history_and_physical",
+      "title": "Renewed assessment of the small bowel before cytoreduction",
+      "author": "Tavian Pellin, MD",
+      "authored_at": "2026-12-15 14:10:00",
+      "content": "History and examination\nDistention is more apparent at the end of the day. She tolerates liquids and soft meals, has daily bowel movements and describes no colicky pain. Abdomen is full with a firm mobile upper abdominal component and no guarding. Weight 64.8 kg, albumin 3.6 and CEA 17.1. The current CT shows mucin adjacent to the terminal ileum.\n\nInvestigations and plan\nReview the small bowel and root of the mesentery with the operating team. She would accept a temporary stoma but wants to avoid prolonged dependence on intravenous nutrition. Include her spouse in the discussion of stopping criteria if extensive serosal disease is found."
+    },
+    "2026-02-01-radiology_report": {
+      "visit_key": "2026-02-01",
+      "note_type": "radiology_report",
+      "title": "Peritoneal distribution and appendiceal morphology",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-01 14:10:00",
+      "content": "Findings\nLow-attenuation material scallops the surface of the liver without parenchymal invasion. An irregular omental rind measures approximately 120 by 80 mm. Pelvic deposits surround a distended partly calcified appendix. The mesenteric root is spared and there is no transition point.\n\nImpression\nAppearance favors pseudomyxoma peritonei of appendiceal origin. The confluent mucin is unsuitable as a discrete solid response target."
+    },
+    "2026-02-01-radiology_report-2": {
+      "visit_key": "2026-02-01",
+      "note_type": "radiology_report",
+      "title": "Thoracic staging before peritoneal biopsy",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-01 14:10:00",
+      "content": "Findings\nClear pleural spaces without nodular thickening. No suspicious pulmonary nodule or mediastinal adenopathy. Coronary stent visible in the LAD distribution. Upper abdominal mucin lies beneath the diaphragm.\n\nImpression\nNo CT evidence of thoracic spread. The subdiaphragmatic deposits are described on the companion study."
+    },
+    "2026-02-05-radiology_report": {
+      "visit_key": "2026-02-05",
+      "note_type": "radiology_report",
+      "title": "FDG PET with low-dose CT correlation",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-05 14:10:00",
+      "content": "Findings\nScattered foci of mild uptake along the omental surface with SUVmax 3.2. Much of the mucin is photopenic. No focal extra-abdominal uptake concerning for distant disease.\n\nImpression\nLow metabolic activity in the known peritoneal process. Limited sensitivity for hypocellular mucinous deposits. Use anatomic imaging to follow distribution."
+    },
+    "2026-02-10-radiology_report": {
+      "visit_key": "2026-02-10",
+      "note_type": "radiology_report",
+      "title": "Ventricular reserve after LAD stenting",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-02-10 14:10:00",
+      "content": "Findings\nNormal ventricular dimensions with biplane ejection fraction 55%. No focal resting wall motion abnormality. Right ventricular function is preserved. No significant stenotic valve lesion or pericardial effusion.\n\nImpression\nPreserved resting systolic function. This study cannot determine the risk of interrupting antiplatelet therapy."
+    },
+    "2026-05-07-radiology_report": {
+      "visit_key": "2026-05-07",
+      "note_type": "radiology_report",
+      "title": "Interval mucin burden during nutritional support",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-05-07 14:10:00",
+      "content": "Findings\nThe omental rind spans 123 by 82 mm compared with 120 by 80 mm. Similar right subdiaphragmatic scalloping and pelvic fluid. The central small bowel and root of the mesentery are free of confluent deposits.\n\nImpression\nLittle change in distribution. No obstruction, hydronephrosis or new visceral disease."
+    },
+    "2026-12-11-radiology_report": {
+      "visit_key": "2026-12-11",
+      "note_type": "radiology_report",
+      "title": "Preoperative mapping of distal ileal contact",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-11 14:10:00",
+      "content": "Findings\nConfluent omental material now measures approximately 132 by 88 mm. Pelvic mucin contacts the distal ileal serosa over a short segment. The bowel is nondilated and no focal transition is identified. The mesenteric vessels are not encased.\n\nImpression\nSlow increase in peritoneal burden with new terminal ileal contact. Direct surgical inspection may be needed to determine the extent of superficial bowel involvement."
+    }
+  },
+  "imaging_series": {
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.129255382952344305237026987233900534021",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Coronal peritoneal reformats",
+      "num_instances": 72
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.194233218771904643673488106421954107681",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Mediastinal windows",
+      "num_instances": 89
+    },
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.121828814966467885305317874830147657796",
+      "series_number": 2,
+      "modality": "PT",
+      "description": "Fused axial PET",
+      "num_instances": 262
+    },
+    "base-2-3": {
+      "study_key": "base-2",
+      "series_uid": "2.25.195008174859228234481110789602475669673",
+      "series_number": 3,
+      "modality": "PT",
+      "description": "Maximum intensity projection",
+      "num_instances": 24
+    },
+    "base-3-2": {
+      "study_key": "base-3",
+      "series_uid": "2.25.302841308144402866945573441383718717095",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Color and spectral Doppler",
+      "num_instances": 16
+    },
+    "2026-05-07-CT-1": {
+      "study_key": "2026-05-07-CT",
+      "series_uid": "2.25.43116622592322845800793988022382700232",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Portal venous abdomen and pelvis",
+      "num_instances": 224
+    },
+    "2026-05-07-CT-2": {
+      "study_key": "2026-05-07-CT",
+      "series_uid": "2.25.5135749696211630760257277694706957616",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Coronal peritoneal reformats",
+      "num_instances": 72
+    },
+    "2026-12-11-CT-1": {
+      "study_key": "2026-12-11-CT",
+      "series_uid": "2.25.66973207675017765179525484879553453068",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Portal venous abdomen and pelvis",
+      "num_instances": 224
+    },
+    "2026-12-11-CT-2": {
+      "study_key": "2026-12-11-CT",
+      "series_uid": "2.25.180533169493753184401485997828636689255",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Coronal peritoneal reformats",
+      "num_instances": 72
+    }
+  },
+  "imaging_measurements": {
+    "base-0-0": {
+      "study_key": "base-0",
+      "measurement_name": "Omental mucinous rind, longitudinal extent",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Omentum",
+      "value_numeric": 120,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-01 12:15:00",
+      "source": "clinician",
+      "series_key": "base-0-2"
+    },
+    "base-0-1": {
+      "study_key": "base-0",
+      "measurement_name": "Omental rind, thickness",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Omentum",
+      "value_numeric": 80,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-01 12:15:00",
+      "source": "clinician",
+      "series_key": "base-0"
+    },
+    "2026-05-07-CT-0": {
+      "study_key": "2026-05-07-CT",
+      "measurement_name": "Omental mucinous rind, longitudinal extent",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Omentum",
+      "value_numeric": 123,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-05-07 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-05-07-CT-2"
+    },
+    "2026-05-07-CT-1": {
+      "study_key": "2026-05-07-CT",
+      "measurement_name": "Omental rind, thickness",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Omentum",
+      "value_numeric": 82,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-05-07 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-05-07-CT-1"
+    },
+    "2026-12-11-CT-0": {
+      "study_key": "2026-12-11-CT",
+      "measurement_name": "Omental mucinous rind, longitudinal extent",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Omentum",
+      "value_numeric": 132,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-11 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-11-CT-2"
+    },
+    "2026-12-11-CT-1": {
+      "study_key": "2026-12-11-CT",
+      "measurement_name": "Omental rind, thickness",
+      "measurement_type": "length",
+      "target_lesion": false,
+      "body_site": "Omentum",
+      "value_numeric": 88,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-11 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-11-CT-1"
+    }
+  },
+  "imaging_studies": {
+    "2026-05-07-CT": {
+      "study_uid": "2.25.55158232897554040235253036397737857634",
+      "study_date": "2026-05-07",
+      "modality": "CT",
+      "body_part": "abdomen_pelvis",
+      "description": "Interval mucin burden during nutritional support",
+      "accession_number": "AVA9F10929",
+      "num_series": 2,
+      "num_instances": 296
+    },
+    "2026-12-11-CT": {
+      "study_uid": "2.25.65419976529441782465162311954918091172",
+      "study_date": "2026-12-11",
+      "modality": "CT",
+      "body_part": "abdomen_pelvis",
+      "description": "Preoperative mapping of distal ileal contact",
+      "accession_number": "AV0514D694",
+      "num_series": 2,
+      "num_instances": 296
+    }
+  }
+}

@@ -53,23 +53,20 @@ export default function OidcCallbackPage() {
 
   return (
     <AuthLayout>
-      <div className="flex justify-center mb-6">
-        <img src="/image/aurora.svg" alt="Aurora" className="w-32 h-32" />
-      </div>
-      <h2>Single Sign-On</h2>
-      <p className="auth-form-subtitle">Completing your Authentik login</p>
+      <h1 className="page-title">Single sign-on</h1>
+      <p className="page-subtitle auth-intro">Completing your Authentik login</p>
 
       {error ? (
         <>
-          <div className="auth-form-error">{error}</div>
+          <p role="alert" className="notice notice-critical">{error}</p>
           <p className="auth-footer">
             <Link to="/login">Return to sign in</Link>
           </p>
         </>
       ) : (
-        <div className="auth-callback-status">
-          <Loader2 className="auth-callback-spinner" size={22} aria-hidden="true" />
-          <span>Verifying session...</span>
+        <div role="status" className="toolbar">
+          <Loader2 className="auth-spinner" size={18} aria-hidden="true" />
+          <span>Checking your session</span>
         </div>
       )}
     </AuthLayout>

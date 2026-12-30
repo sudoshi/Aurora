@@ -13,9 +13,7 @@ import json
 import uuid
 from typing import Any
 
-import httpx
-
-from app.config import settings
+from app.services.llm_utils import call_ollama
 
 # Body-site to expected structures mapping
 BODY_SITE_STRUCTURES: dict[str, list[dict[str, Any]]] = {
@@ -110,19 +108,7 @@ async def run_segmentation(
             algorithm=effective_algorithm,
             structures=json.dumps(structures),
         )
-        async with httpx.AsyncClient(timeout=settings.ollama_timeout) as client:
-            response = await client.post(
-                f"{settings.ollama_base_url}/api/generate",
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": prompt,
-                    "stream": False,
-                    "format": "json",
-                },
-            )
-            response.raise_for_status()
-            result = response.json()
-            ai_analysis = json.loads(result.get("response", "{}"))
+        ai_analysis = json.loads(await call_ollama(prompt))
     except Exception:
         ai_analysis = {
             "summary": f"Segmentation completed for {body_site} using {effective_algorithm}",

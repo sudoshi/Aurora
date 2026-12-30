@@ -16,12 +16,14 @@ export interface Channel {
   name: string;
   slug: string;
   description: string | null;
-  type: "topic" | "case" | "custom" | "dm";
+  type: "topic" | "case" | "custom" | "dm" | "announcement";
   visibility: "public" | "private";
   case_id: number | null;
   created_by: number;
   archived_at: string | null;
   members_count: number;
+  /** Set on archived channels only. */
+  can_restore?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -149,7 +151,7 @@ export interface ReviewRequest {
 export interface CommonsNotification {
   id: number;
   user_id: number;
-  type: "mention" | "dm" | "review_assigned" | "review_resolved" | "thread_reply";
+  type: "mention" | "dm" | "channel_message" | "review_assigned" | "review_resolved" | "thread_reply";
   title: string;
   body: string | null;
   channel_id: number | null;
@@ -183,7 +185,7 @@ export interface Announcement {
   title: string;
   body: string;
   body_html: string | null;
-  category: "general" | "case_update" | "data_update" | "milestone" | "policy";
+  category: "general" | "study_recruitment" | "data_update" | "milestone" | "policy";
   is_pinned: boolean;
   expires_at: string | null;
   created_at: string;
@@ -221,7 +223,5 @@ export interface CreateChannelPayload {
   name: string;
   slug: string;
   description?: string;
-  type: "topic" | "case" | "custom";
   visibility: "public" | "private";
-  case_id?: number;
 }

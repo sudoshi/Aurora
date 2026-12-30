@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Commons\Channel;
 use App\Models\Commons\Message;
 use App\Models\Commons\ReviewRequest;
+use App\Services\Commons\MessageNotifier;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class ReviewRequestController extends Controller
         return response()->json(['data' => $reviews]);
     }
 
-    public function store(Request $request, string $slug): JsonResponse
+    public function store(Request $request, string $slug, MessageNotifier $notifier): JsonResponse
     {
         $channel = Channel::where('slug', $slug)->firstOrFail();
         $this->authorize('view', $channel);
@@ -61,10 +62,12 @@ class ReviewRequestController extends Controller
 
         $review->load(['requester:id,name', 'reviewer:id,name']);
 
+        $notifier->reviewRequested($review, $channel, $message, $request->user());
+
         return response()->json(['data' => $review], 201);
     }
 
-    public function resolve(Request $request, int $id): JsonResponse
+    public function resolve(Request $request, int $id, MessageNotifier $notifier): JsonResponse
     {
         $review = ReviewRequest::with('channel')->findOrFail($id);
         $this->authorize('view', $review->channel);
@@ -80,6 +83,7 @@ class ReviewRequestController extends Controller
             'comment' => $request->input('comment'),
             'resolved_at' => now(),
         ]);
+        $notifier->reviewResolved($review, $review->channel, $request->user());
 
         $review->load(['requester:id,name', 'reviewer:id,name']);
 

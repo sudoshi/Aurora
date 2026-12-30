@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\UserAuditLog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\Rules\Password;
@@ -175,6 +176,44 @@ class UserController extends Controller
             && ($target?->hasRole('super-admin') || in_array('super-admin', $roles, true))) {
             abort(403, 'Only a super-admin can manage super-admin accounts.');
         }
+    }
+
+    /**
+     * Switch an account on or off. An inactive account keeps its records but
+     * cannot sign in, and its open sessions end at once.
+     */
+    public function setActive(Request $request, User $user): JsonResponse
+    {
+        $validated = $request->validate(['is_active' => 'required|boolean']);
+        $active = (bool) $validated['is_active'];
+
+        $this->authorizeAccountChange($request, $user);
+        if (! $active && ($user->isSuperuser() || $user->id === $request->user()->id)) {
+            return response()->json(['message' => $user->isSuperuser()
+                ? 'The superuser account must stay active.'
+                : 'You cannot deactivate your own account.'], 422);
+        }
+        if (! $active && $user->hasRole('super-admin')
+            && User::role('super-admin')->where('id', '!=', $user->id)->where('is_active', true)->doesntExist()) {
+            return response()->json(['message' => 'Cannot deactivate the only active super-admin account.'], 422);
+        }
+
+        DB::transaction(function () use ($request, $user, $active) {
+            $user->update(['is_active' => $active]);
+            if (! $active) {
+                $user->tokens()->delete();
+            }
+            UserAuditLog::create([
+                'user_id' => $request->user()->id,
+                'action' => $active ? 'account_activated' : 'account_deactivated',
+                'feature' => 'admin.users',
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+                'metadata' => ['target_user_id' => $user->id],
+            ]);
+        });
+
+        return response()->json($this->formatUser($user->load('roles')));
     }
 
     public function destroy(Request $request, User $user): JsonResponse

@@ -38,6 +38,7 @@ const mockCase = {
   urgency: "urgent",
   status: "active",
   patient_id: PATIENT_ID,
+  patient: { id: PATIENT_ID, mrn: "MRN-0007", first_name: "Jane", last_name: "Doe" },
   case_type: "tumor_board",
   template_id: null,
   state: null,
@@ -163,30 +164,28 @@ describe("CaseDetailPage", () => {
       await screen.findByRole("heading", { name: "Stage III Colorectal Tumor Board" }),
     ).toBeInTheDocument();
 
-    // Status, specialty, and urgency badges (rendered with _ replaced by space).
-    expect(screen.getByText("active")).toBeInTheDocument();
-    expect(screen.getByText("oncology")).toBeInTheDocument();
-    expect(screen.getByText("urgent")).toBeInTheDocument();
+    expect(screen.getByText("Active")).toBeInTheDocument();
+    expect(screen.getByText("Oncology")).toBeInTheDocument();
+    expect(screen.getAllByText("Urgent").length).toBeGreaterThan(0);
   });
 
-  it("renders the collapsible case context with clinical question, summary, and activity counts", async () => {
+  it("renders the clinical question, summary, and activity counts", async () => {
     mockCaseEndpoints();
     renderCaseDetail();
 
     await screen.findByRole("heading", { name: "Stage III Colorectal Tumor Board" });
 
-    expect(screen.getByText("Case Context")).toBeInTheDocument();
     expect(
       screen.getByText("Is the patient a candidate for neoadjuvant therapy?"),
     ).toBeInTheDocument();
     expect(
       screen.getByText("62yo with newly diagnosed locally advanced colorectal carcinoma."),
     ).toBeInTheDocument();
-    expect(screen.getByText("3 discussions")).toBeInTheDocument();
-    expect(screen.getByText("1 documents")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /discussion\s*3/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /documents\s*1/i })).toBeInTheDocument();
   });
 
-  it("renders the four primary tabs", async () => {
+  it("renders every tab", async () => {
     mockCaseEndpoints();
     renderCaseDetail();
 
@@ -194,26 +193,20 @@ describe("CaseDetailPage", () => {
 
     const tablist = screen.getByRole("tablist");
     expect(tablist).toBeInTheDocument();
-    for (const label of ["Overview", "Decisions", "Documents", "Team"]) {
+    for (const label of ["Overview", "Discussion", "Decisions", "Documents", "Annotations", "Team"]) {
       expect(screen.getByRole("tab", { name: new RegExp(label) })).toBeInTheDocument();
     }
   });
 
-  it("renders the populated patient overview with demographics and clinical events", async () => {
+  it("renders the populated patient overview with the embedded record", async () => {
     mockCaseEndpoints();
     renderCaseDetail();
 
     await screen.findByRole("heading", { name: "Stage III Colorectal Tumor Board" });
 
-    // Demographics card shows the linked patient once the profile loads.
-    await waitFor(() =>
-      expect(screen.getByText("Jane Doe")).toBeInTheDocument(),
-    );
-
-    // Clinical Events control bar reflects the aggregated event count
-    // (1 condition + 1 medication + 1 measurement = 3).
-    expect(screen.getByText("Clinical Events (3)")).toBeInTheDocument();
-    expect(screen.getByText("Full profile")).toBeInTheDocument();
+    // The record itself belongs to patient-profile; here it only has to be embedded.
+    expect(await screen.findByRole("navigation", { name: "Record views" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Jane Doe" })).toHaveAttribute("href", `/profiles/${PATIENT_ID}`);
   });
 
   it("renders a not-found state when the case does not exist", async () => {
@@ -372,13 +365,13 @@ describe("CaseDetailPage", () => {
       }),
     );
 
+    server.use(http.get("/api/case-templates/cardiac-heart-team-tavr", () => HttpResponse.json({ success: true, data: cardiacTemplate })));
     renderCaseDetail();
 
     // Renders board-specific fields, stage, and annotations
     expect(await screen.findByText("Cardiac Heart Team / TAVR (research demo)")).toBeInTheDocument();
     expect(screen.getByTestId("case-stage-badge")).toHaveTextContent(/heart team review/i);
     expect(screen.getByText("Severe AS review")).toBeInTheDocument();
-    expect(screen.getByText("Echo shows calcified trileaflet aortic valve.")).toBeInTheDocument();
 
     // Inline correction via PUT /cases/{id} sends whole string/null map and surfaces meta.warnings
     await user.click(screen.getByRole("button", { name: /edit inputs/i }));

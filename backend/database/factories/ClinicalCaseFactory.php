@@ -25,7 +25,8 @@ class ClinicalCaseFactory extends Factory
             'title' => fake()->sentence(4),
             'specialty' => fake()->randomElement(['oncology', 'surgical', 'rare_disease', 'complex_medical']),
             'case_type' => fake()->randomElement(['tumor_board', 'surgical_review', 'rare_disease', 'medical_complex']),
-            'status' => fake()->randomElement(['draft', 'active', 'in_review', 'closed']),
+            // Fixed, because closed cases refuse edits.
+            'status' => 'active',
             'patient_id' => ClinicalPatient::factory(),
             'created_by' => User::factory(),
         ];

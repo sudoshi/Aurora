@@ -28,7 +28,7 @@ class CaseAnnotationController extends Controller
         $this->authorize('view', $clinicalCase);
 
         $annotations = CaseAnnotation::where('case_id', $case)
-            ->with('user')
+            ->with('user:id,name')
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -68,7 +68,7 @@ class CaseAnnotationController extends Controller
         ]);
 
         return ApiResponse::success(
-            $annotation->load('user'),
+            $annotation->load('user:id,name'),
             'Annotation created',
             201,
         );

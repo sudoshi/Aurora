@@ -6,6 +6,8 @@ use App\Models\Clinical\ClinicalPatient;
 use App\Models\Clinical\GeneDrugInteraction;
 use App\Models\Clinical\GenomicVariant;
 use App\Models\Clinical\ImagingStudy;
+use App\Services\Genomics\Acmg\HgvsProtein;
+use App\Services\Genomics\RecordedSignificance;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +25,7 @@ class RadiogenomicsService
 
         // Fetch genomic variants - ordered by clinical significance
         $variants = GenomicVariant::where('patient_id', $patientId)
-            ->orderByRaw("CASE WHEN clinical_significance = 'pathogenic' THEN 0 WHEN clinical_significance = 'likely_pathogenic' THEN 1 WHEN clinical_significance = 'VUS' THEN 2 ELSE 3 END")
+            ->orderByRaw('CASE '.RecordedSignificance::NORMALIZED." WHEN 'pathogenic' THEN 0 WHEN 'pathogenic/likely_pathogenic' THEN 0 WHEN 'oncogenic' THEN 0 WHEN 'oncogenic/likely_oncogenic' THEN 0 WHEN 'likely_pathogenic' THEN 1 WHEN 'likely_oncogenic' THEN 1 WHEN 'vus' THEN 2 WHEN 'uncertain_significance' THEN 2 ELSE 3 END")
             ->orderBy('gene')
             ->get();
 
@@ -34,8 +36,8 @@ class RadiogenomicsService
             ->get();
 
         // Classify variants
-        $actionable = $variants->filter(fn ($v) => in_array($v->clinical_significance, ['pathogenic', 'likely_pathogenic']));
-        $vus = $variants->filter(fn ($v) => $v->clinical_significance === 'VUS');
+        $actionable = $variants->filter(fn ($v) => RecordedSignificance::isPathogenic($v->clinical_significance));
+        $vus = $variants->filter(fn ($v) => RecordedSignificance::isUncertain($v->clinical_significance));
 
         // Build drug exposure timeline from drug_eras
         $drugExposures = DB::table('drug_eras')
@@ -61,7 +63,7 @@ class RadiogenomicsService
                 'first_name' => $patient->first_name,
                 'last_name' => $patient->last_name,
                 'date_of_birth' => $patient->date_of_birth,
-                'gender' => $patient->gender,
+                'gender' => $patient->sex,
             ],
             'variants' => [
                 'all' => $variants->toArray(),
@@ -100,6 +102,7 @@ class RadiogenomicsService
         $knownInteractions = [];
         foreach ($dbInteractions as $row) {
             $knownInteractions[strtoupper($row->gene)][] = [
+                'pattern' => $row->variant_pattern,
                 'drug' => $row->drug,
                 'relationship' => $row->relationship,
                 'evidence' => $row->evidence_level,
@@ -113,6 +116,9 @@ class RadiogenomicsService
         foreach ($variants as $variant) {
             $interactions = $knownInteractions[strtoupper($variant->gene)] ?? [];
             foreach ($interactions as $interaction) {
+                if (! $this->patternMatches($interaction['pattern'], $variant)) {
+                    continue;
+                }
                 $matchedDrug = collect($drugExposures)->first(
                     fn ($d) => str_contains(strtolower($d['drug_name']), strtolower($interaction['drug']))
                 );
@@ -134,10 +140,30 @@ class RadiogenomicsService
         return $correlations;
     }
 
+    /**
+     * '*' stands for any variant of the gene that is not known to be harmless or uncertain. A variant
+     * with no recorded significance still counts, so a resistance warning is not lost with the label.
+     * Any other pattern is a protein change, however it is spelled: G12C is p.Gly12Cys.
+     */
+    private function patternMatches(?string $pattern, GenomicVariant $variant): bool
+    {
+        if ($pattern === null || $pattern === '*') {
+            return ! RecordedSignificance::isBenign($variant->clinical_significance)
+                && ! RecordedSignificance::isUncertain($variant->clinical_significance);
+        }
+
+        if (stripos((string) $variant->variant, $pattern) !== false) {
+            return true;
+        }
+        $wanted = HgvsProtein::parse($pattern);
+
+        return $wanted !== null && $wanted === HgvsProtein::parse($variant->variant);
+    }
+
     private function buildRecommendations(Collection $variants, array $correlations): array
     {
         $recommendations = [];
-        $pathogenic = $variants->filter(fn ($v) => in_array($v->clinical_significance, ['pathogenic', 'likely_pathogenic']));
+        $pathogenic = $variants->filter(fn ($v) => RecordedSignificance::isPathogenic($v->clinical_significance));
 
         foreach ($pathogenic as $variant) {
             $variantCorrelations = collect($correlations)->where('variant_id', $variant->id);

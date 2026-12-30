@@ -64,7 +64,7 @@ class ImagingMeasurementService
             'algorithm_name' => $algorithmName,
             'confidence' => $validated['confidence'] ?? null,
             'measured_at' => $validated['measured_at'] ?? now(),
-            'source' => 'clinician',
+            'source' => $algorithmName !== null ? 'computed' : 'clinician',
             'source_id' => $seriesId,
             'source_type' => $seriesId ? 'series' : 'manual',
         ]);

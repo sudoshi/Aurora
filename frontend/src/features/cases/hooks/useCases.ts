@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getCases,
   getCase,
@@ -11,13 +11,16 @@ import {
   searchTeamCandidates,
   addTeamMember,
   removeTeamMember,
+  restoreCase,
   getDiscussions,
+  attachToDiscussion,
   createDiscussion,
   getAnnotations,
   createAnnotation,
   getDocuments,
   uploadDocument,
   deleteDocument,
+  downloadDocument,
 } from "../api/casesApi";
 import type {
   CaseFilters,
@@ -33,6 +36,7 @@ export const useCases = (filters: CaseFilters = {}) =>
   useQuery({
     queryKey: ["cases", filters],
     queryFn: () => getCases(filters),
+    placeholderData: keepPreviousData,
   });
 
 export const useCase = (id: number) =>
@@ -92,7 +96,12 @@ export const useDeleteCase = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => deleteCase(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["cases"] }),
+    onSuccess: (_data, id) => {
+      // Dropped first, so the open page does not ask for a case that is gone.
+      qc.removeQueries({ queryKey: ["cases", id] });
+      qc.invalidateQueries({ queryKey: ["cases"] });
+      qc.invalidateQueries({ queryKey: ["workspace"] });
+    },
   });
 };
 
@@ -148,6 +157,14 @@ export const useRemoveTeamMember = () => {
   });
 };
 
+export const useRestoreCase = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: restoreCase,
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["cases"] }); },
+  });
+};
+
 // ── Discussion queries & mutations ───────────────────────────────────────────
 
 export const useCaseDiscussions = (caseId: number) =>
@@ -170,7 +187,22 @@ export const useCreateDiscussion = () => {
       parentId?: number;
     }) => createDiscussion(caseId, content, parentId),
     onSuccess: (_data, variables) =>
-      qc.invalidateQueries({ queryKey: ["cases", variables.caseId, "discussions"] }),
+      qc.invalidateQueries({ queryKey: ["cases", variables.caseId] }),
+  });
+};
+
+/** Attaches files one by one and returns those the server refused, with the reason. */
+export const useAttachToDiscussion = (caseId: number) => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ discussionId, files }: { discussionId: number; files: File[] }) => {
+      const refused: { file: File; error: unknown }[] = [];
+      for (const file of files) {
+        try { await attachToDiscussion(discussionId, file); } catch (error) { refused.push({ file, error }); }
+      }
+      return refused;
+    },
+    onSettled: () => { void qc.invalidateQueries({ queryKey: ["cases", caseId] }); },
   });
 };
 
@@ -194,7 +226,7 @@ export const useCreateAnnotation = () => {
       data: CreateAnnotationData;
     }) => createAnnotation(caseId, data),
     onSuccess: (_data, variables) =>
-      qc.invalidateQueries({ queryKey: ["cases", variables.caseId, "annotations"] }),
+      qc.invalidateQueries({ queryKey: ["cases", variables.caseId] }),
   });
 };
 
@@ -222,7 +254,7 @@ export const useUploadDocument = () => {
       description?: string;
     }) => uploadDocument(caseId, file, documentType, description),
     onSuccess: (_data, variables) =>
-      qc.invalidateQueries({ queryKey: ["cases", variables.caseId, "documents"] }),
+      qc.invalidateQueries({ queryKey: ["cases", variables.caseId] }),
   });
 };
 
@@ -233,3 +265,6 @@ export const useDeleteDocument = () => {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["cases"] }),
   });
 };
+
+export const useDownloadDocument = () =>
+  useMutation({ mutationFn: (document: { id: number; filename: string }) => downloadDocument(document) });

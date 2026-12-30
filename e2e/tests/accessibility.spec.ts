@@ -6,9 +6,10 @@ import { expect, test, type Page } from "@playwright/test";
 const areas = {
   access: ["/login", "/register"],
   casework: ["/", "/cases", "/cases/1", "/cases/1?tab=decisions", "/sessions", "/decisions"],
-  records: ["/profiles", "/profiles/1", "/imaging", "/imaging/studies/1", "/copilot"],
+  records: ["/profiles", "/profiles/1", "/imaging", "/imaging/studies/1", "/similarity", "/copilot"],
   genomics: ["/genomics", "/genomics/analysis", "/genomics/tumor-board", "/rare-disease", "/kb-alerts"],
   teamwork: ["/commons/general", "/settings", "/settings?tab=notifications"],
+  reference: ["/capabilities", "/handbook", "/handbook/response-assessment"],
   administration: ["/admin", "/admin/users", "/admin/user-audit", "/admin/roles", "/admin/auth-providers", "/admin/ai-providers", "/admin/system-health"],
 };
 

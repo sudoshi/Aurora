@@ -1,0 +1,3241 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-RD-001",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-CCC0F9BD",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "bb6d024b063aec6898a428bdac0eb21a004e30aec8cfa49f6efaae3e14076aad",
+        "set": {
+          "measured_at": "2018-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-1": {
+        "sha256": "e7e235741d7fa47d0a4446a3bfe61719b26e3dcbedf42265326c326e73551bc5",
+        "set": {
+          "measured_at": "2018-05-10 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-2": {
+        "sha256": "4cce066a7cd117bc2f10ce7d247bd7f83574f7f0fbac857707fb5361697012b2",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2018-05-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "reference_range_low": 60,
+          "abnormal_flag": "N"
+        },
+        "earlier": {
+          "8493faa4f73a33fdcd201c6bb76b254f39753d0cce49fb2a9e1cdded9aa865a2": [
+            "reference_range_low",
+            "abnormal_flag"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "6bc373280f0c38bdcda159f0f574168c660677de4c5eaf6e089cce358991bf07",
+        "set": {
+          "measured_at": "2018-05-10 09:15:00",
+          "unit": "g/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-4": {
+        "sha256": "037c43e8f2ac53daf769b36178fe77b8098d4c803776e3e33a32604ca1f006d0",
+        "set": {
+          "measured_at": "2018-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-5": {
+        "sha256": "feaca1fa18fd601b0d15062e8f61f038da7b26f1b11967b4c3449d996d41d8e5",
+        "set": {
+          "measured_at": "2020-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-6": {
+        "sha256": "24da56b583a2c0ee669387bb91c616a5dbb0d60c00a8a7bf348855ca5f95a3e8",
+        "set": {
+          "measured_at": "2020-05-10 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-7": {
+        "sha256": "2cfe3941e75d52fabaf8190d3e80f8f084d971cf493c3349347c016e32065bf6",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2020-05-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "reference_range_low": 60,
+          "abnormal_flag": "N"
+        },
+        "earlier": {
+          "90242450e4a09a6086164f9078bfcbc25cf0fb52e37d8ec388e96f75cc26e02f": [
+            "reference_range_low",
+            "abnormal_flag"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "5d3b2d1eb4197dc81b0c99703f23cd127fa47015af7f28a8dbf66099527a7bb5",
+        "set": {
+          "measured_at": "2020-05-10 09:15:00",
+          "unit": "g/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-9": {
+        "sha256": "fa136358e7fb7f6f1200727e2b0f71bbf912d1beacf377e6e741766342ce4ff4",
+        "set": {
+          "measured_at": "2020-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-10": {
+        "sha256": "25aab8748fc4a8aac05f266b4a8b06d7306d0b8f0c97244c963b32e4e69f0d25",
+        "set": {
+          "concept_code": "104544-2",
+          "measured_at": "2020-05-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-11": {
+        "sha256": "dbc458892f47280c5875ef970b07d49da992d4efb46251ee9b65b086a3a9c1d2",
+        "set": {
+          "concept_code": "33944-0",
+          "measured_at": "2020-05-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-12": {
+        "sha256": "b39d25ee003182066d6184b6c7ef14f18699e2e389468f52dce8b7ebb02fadaa",
+        "set": {
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-13": {
+        "sha256": "0a7391fdb34bbbb5b966c2a1ea5b6aa3c8920813ec5b68d1ac705e2e711ccb43",
+        "set": {
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-14": {
+        "sha256": "d342c25f9ce504e7ad4e36b583f91fda26e1bc64cf95aad9889a44138c413235",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "reference_range_low": 60,
+          "abnormal_flag": "L"
+        },
+        "earlier": {
+          "b709664c583aa9d30a5309e1e66d9e315f272279d2cb79bbd9c15e77787c1474": [
+            "reference_range_low"
+          ]
+        }
+      },
+      "base-15": {
+        "sha256": "e40cac487e1f081b22bf11b6314d56b8118b54a46e8dfa87adc4e113f156aac5",
+        "set": {
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-16": {
+        "sha256": "0d260ab3557ed9d92373db0eb53e4aebefb156c0c62ca248df85fd6630cc3edb",
+        "set": {
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-17": {
+        "sha256": "1d4e5dde5a9662fedc2fa7c6c5ef512fc34fccaefb24c56c49ddd710399639f7",
+        "set": {
+          "concept_code": "14338-8",
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "mg/dL"
+        }
+      },
+      "base-18": {
+        "sha256": "3b54cd1a6febb798ca5b615ccabe50b1dfc201fd63cf32cfbedd68bcc83168a3",
+        "set": {
+          "concept_code": "104544-2",
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-19": {
+        "sha256": "a1fd2c813ad24407076dc92c624b2bd59823a408e68478c16fcc6a59f1382d2a",
+        "set": {
+          "concept_code": "33944-0",
+          "measured_at": "2022-05-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-20": {
+        "sha256": "3ad7053cfe72e39dbdf6553e83e1ae05526f952841582bd04b256e6f85b57286",
+        "set": {
+          "measured_at": "2023-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-21": {
+        "sha256": "bd72cea7ec88e589aaf01970615324a4639072490b7678231c6b4ebef571bc3c",
+        "set": {
+          "measured_at": "2023-05-10 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-22": {
+        "sha256": "7106976ebc9b41914130fd0e1e58d174dc4e8222f00185d458a533e5b6975463",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2023-05-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "reference_range_low": 60,
+          "abnormal_flag": "L"
+        },
+        "earlier": {
+          "52d759d1e1517126a2f787e97c99e32c74b2adef63eafce8139d3bf9c457bbb8": [
+            "reference_range_low"
+          ]
+        }
+      },
+      "base-23": {
+        "sha256": "4b94cdd09cbcdd7e53c2832a52be9004b0fe606e506733a1b3e85ebde11ebac7",
+        "set": {
+          "measured_at": "2023-05-10 09:15:00",
+          "unit": "g/dL",
+          "abnormal_flag": "L"
+        }
+      },
+      "base-24": {
+        "sha256": "ba3d0e49a865985084845076d63622af6636c2558842e5758ec9ae501e1cbb11",
+        "set": {
+          "measured_at": "2023-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-25": {
+        "sha256": "d7182a64ed57837d2d87b726e046e6b5bdf6a4f2e2b5844315319cc0cbbdbbfc",
+        "set": {
+          "concept_code": "14338-8",
+          "measured_at": "2023-05-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-26": {
+        "sha256": "46b5eb78bc9c5def77f320ed35fbe31f9a99ceb1265a5a5ff33405edd6892aac",
+        "set": {
+          "measured_at": "2025-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-27": {
+        "sha256": "4db1693a823f3922d3a8472c23bd092d95a6d3284ffe3f175162b347d5bb8bc2",
+        "set": {
+          "measured_at": "2025-05-10 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-28": {
+        "sha256": "92eecde56ec6e03b0ee32dd0d4ee9012a56e75b1e524c068e7703ef111bee144",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2025-05-10 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "reference_range_low": 60,
+          "abnormal_flag": "L"
+        },
+        "earlier": {
+          "9286b645c79521589eb2e4c59e427a55eea930623fd4a8ef9b676ef77e4ae70d": [
+            "reference_range_low"
+          ]
+        }
+      },
+      "base-29": {
+        "sha256": "9844769423f22d43b780b3ae039d4cd4f77cb564212b685af57c6eeadd9ea3a5",
+        "set": {
+          "measured_at": "2025-05-10 09:15:00",
+          "unit": "g/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-30": {
+        "sha256": "8dd94715b3fea4e8d8887ed324bc82de27db28bb07ce5857da3c403eff1907e3",
+        "set": {
+          "measured_at": "2025-05-10 09:15:00",
+          "unit": "pg/mL"
+        }
+      },
+      "base-31": {
+        "sha256": "cb0145e0636d4afeefe8e9dedd64600f8e3fb226fe1e54fedef2d132b19770e6",
+        "set": {
+          "concept_code": "14338-8",
+          "measured_at": "2025-05-10 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "fc58f9e6d105c42b90d0632b1ce405cfa4e06dee299c2e765f7f58a36b782926",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "88020-3",
+          "observed_at": "2018-05-10 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "0faad487f5a27583ecbe36fa4f78cf9fe6b481ac20fc882732fe53e440d2dd2d",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "88020-3",
+          "observed_at": "2020-06-10 10:15:00"
+        }
+      },
+      "base-2": {
+        "sha256": "67d0201b8fa6c5d2c8d29055991648c5715b555d3f47d0a83c8e6f31ec1b8404",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "88020-3",
+          "observed_at": "2022-06-20 10:15:00"
+        }
+      },
+      "base-3": {
+        "sha256": "fcd7e77a6d2a5fc4b427b87b2139715b0b23cf5dcde8077d0da0dbab9a3964c5",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "88020-3",
+          "observed_at": "2024-05-10 10:15:00"
+        }
+      },
+      "base-4": {
+        "sha256": "2bf908d2d1c068398f17b590ee6571da8623db97426937c74b1b7b0bee6db20d",
+        "set": {
+          "observed_at": "2018-05-10 10:15:00"
+        }
+      },
+      "base-5": {
+        "sha256": "0fb3686e9146af98e3effd0da2eb0ccebe469b840f5213467b40337fd7c1f655",
+        "set": {
+          "observed_at": "2020-06-10 10:15:00"
+        }
+      },
+      "base-6": {
+        "sha256": "589af8ef113e47c068abc4497e179e1b64ec1b5de1281affca7450e0e51dd420",
+        "set": {
+          "observed_at": "2022-06-20 10:15:00"
+        }
+      },
+      "base-7": {
+        "sha256": "e68950573536ba85a4ca57dd1895f570bfe453d4f50cccd90738e3bc04c9f5f1",
+        "set": {
+          "observed_at": "2024-05-10 10:15:00"
+        }
+      },
+      "base-8": {
+        "sha256": "b937dab37887f0f0096b92a9599c264ae9cf1b52da4b6fc3d30f954fbee9dc79",
+        "set": {
+          "observed_at": "2022-06-20 10:15:00"
+        }
+      },
+      "base-9": {
+        "sha256": "4a8d09b125bc2ca8515423c12d79c1d4cfab32bc2ef9d211b92ca354a3e92e9d",
+        "set": {
+          "observed_at": "2018-05-10 10:15:00"
+        }
+      },
+      "base-10": {
+        "sha256": "e20b3b271bc78b00ff9faaf7fef1532210a8d9667ea92f7117a666c0079f844f",
+        "set": {
+          "observed_at": "2022-06-20 10:15:00"
+        }
+      },
+      "base-11": {
+        "sha256": "69fca518ebf9c293776e3a6c4002033e612c3e1745023488e424d53f7e1bc2b1",
+        "set": {
+          "observed_at": "2024-05-10 10:15:00"
+        }
+      },
+      "drug-prior-1": {
+        "sha256": "e5de863f788d33c877a4be1e5edbe88ac2ea8b4aae2c006fc7f6f07909af3c66",
+        "fill": [
+          "value_text"
+        ]
+      },
+      "ecog": {
+        "sha256": "11baaa6b4485c2aa021526fecdf047d61483103e9ac4ae79d7d172bc8ef42bb1",
+        "fill": [
+          "value_numeric",
+          "value_text"
+        ]
+      },
+      "reason-base-17": {
+        "sha256": "278f0277e8e49ddf54a70434692a1595368314dbae5ba20d75be1b4c661105ce",
+        "fill": [
+          "value_text"
+        ]
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "a1b82e179d92e2058d0cc48d4a02dd0d358497c740cb0f5a87f82f72b4074eae",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "2f76d2966e79525ca63f87d711d633f4a18ca00a8b52fb0da64a2292fa1e1433",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "a8a75162871468e450fb286716677682f02a85fe9f2521689aa43e5a7a5c5ad9",
+        "set": {
+          "admission_date": "2018-03-10 07:30:00",
+          "discharge_date": "2018-03-10 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-1": {
+        "sha256": "bde67fb942ebba5566bb492df924fd813c278fef593c9542216c15877db5ccba",
+        "set": {
+          "admission_date": "2018-05-01 07:30:00",
+          "discharge_date": "2018-05-01 18:30:00",
+          "attending_provider": "Selin Calvorn, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "744b2b9a225e1e0705f3f1640e6333d33cba6700e96e818ded2763d44505a238": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "9fc113640157cfd269906e9825ffc1f5f524a53d79a06f76a45486ca336c0ed5",
+        "set": {
+          "admission_date": "2018-05-10 07:30:00",
+          "discharge_date": "2018-05-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-3": {
+        "sha256": "7a3524c745dd47123f21400b1264209f6030dd1c102b139dee6bbc3d7bc2100c",
+        "set": {
+          "admission_date": "2019-03-12 07:30:00",
+          "discharge_date": "2019-03-12 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "03f52bca3afe74f1ae022e19ab692feba78807ef96aca482994e507ae30e24a6": []
+        }
+      },
+      "base-4": {
+        "sha256": "1fccca25434f7374ef89a3295ed1d7f8abbc207ab0baa5f4ed012db9e44ea4bf",
+        "set": {
+          "admission_date": "2019-06-15 07:30:00",
+          "discharge_date": "2019-06-15 18:30:00",
+          "attending_provider": "Lissen Waverell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "ecaa1893fe5cd36cdd2a8d099bd354dbdb39bd9510ae6efd485a4ac246179b2e",
+        "set": {
+          "admission_date": "2019-09-20 07:30:00",
+          "discharge_date": "2019-09-20 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "8ceb0e6590d0945a2d71efefaf93ab0281328be63704ae5384e10d6924ba193d": []
+        }
+      },
+      "base-6": {
+        "sha256": "0a4482d069584c8fb80dcb97b1afed645e9f6598bd8f9c9e25b3d88e0e246fad",
+        "set": {
+          "admission_date": "2020-03-15 07:30:00",
+          "discharge_date": "2020-03-15 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "a42327cd11f7bb64c55b97b6fa39c30bf27c7af60b3facf919fbac86bb98a729": []
+        }
+      },
+      "base-7": {
+        "sha256": "fd125594d42ca90c8551ab41202b02d247c76b28246a7f6f73e48e68c1c41eda",
+        "set": {
+          "admission_date": "2020-06-08 07:30:00",
+          "discharge_date": "2020-06-14 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "b64e4fc5c013e57d0d0f6c87d714ae765b180632d16d43352080bc5326cbbd19": []
+        }
+      },
+      "base-8": {
+        "sha256": "4d844dbb55723d88cb823a4e0f060a44ac654207416e88891b5ed9a6010e4fbe",
+        "set": {
+          "admission_date": "2020-12-15 07:30:00",
+          "discharge_date": "2020-12-15 18:30:00",
+          "attending_provider": "Miko Alvren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-9": {
+        "sha256": "af0532e2f6d94699370df852ebde151b9b12c9d4c446219b982a0d89b1476afd",
+        "set": {
+          "admission_date": "2021-02-10 07:30:00",
+          "discharge_date": "2021-02-10 18:30:00",
+          "attending_provider": "Ferran Lestrel, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-10": {
+        "sha256": "6da77a9d59ddf4ece2295ab0f6e9c123a0c9b64e023515f87723656c56c15da1",
+        "set": {
+          "admission_date": "2021-06-20 07:30:00",
+          "discharge_date": "2021-06-20 18:30:00",
+          "attending_provider": "Miko Alvren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-11": {
+        "sha256": "480f061d78a5a775b003b3cb81643481f0bac5c3069727bde933a62fb76aa345",
+        "set": {
+          "admission_date": "2021-09-15 07:30:00",
+          "discharge_date": "2021-09-15 18:30:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-12": {
+        "sha256": "439a85a218d1b193eb46d7d0646c5cd0500cb741865f4cda7c8b203f39ca5358",
+        "set": {
+          "admission_date": "2022-03-20 07:30:00",
+          "discharge_date": "2022-03-20 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-13": {
+        "sha256": "73a52bedc134a0f237a5cc0e986afc1b55edc081ceff23d1d96b10894c0c2573",
+        "set": {
+          "admission_date": "2022-03-15 07:30:00",
+          "discharge_date": "2022-03-15 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-14": {
+        "sha256": "328480b77f3ee52245dc715d4360ee11b533b19579bf7fd4483f841f0081d8dc",
+        "set": {
+          "admission_date": "2022-05-10 07:30:00",
+          "discharge_date": "2022-05-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-15": {
+        "sha256": "81a602cf73e6bc061630c9792cc2cb4b0c84a28a23436e8d0ea3e7a50168e261",
+        "set": {
+          "admission_date": "2022-06-20 07:30:00",
+          "discharge_date": "2022-06-20 12:00:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-16": {
+        "sha256": "130e98ac313eaf807097f3a76a07ce618dbb41cb9d8ebe66f9f4ee666210f226",
+        "set": {
+          "admission_date": "2022-06-20 12:30:00",
+          "discharge_date": "2022-06-20 18:30:00",
+          "attending_provider": "Lissen Waverell, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-17": {
+        "sha256": "6b54577c43de714ac884b84f53cae4035b526845c11568add8fcdafae982206b",
+        "set": {
+          "admission_date": "2022-09-10 07:30:00",
+          "discharge_date": "2022-09-10 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-18": {
+        "sha256": "aa4f9aa72c8e282b8ee667327c43b95a514651f6260a9a3d60b9622a8b89bdb7",
+        "set": {
+          "admission_date": "2023-05-10 07:30:00",
+          "discharge_date": "2023-05-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-19": {
+        "sha256": "f2ff887e7e819434cf0a87d4cc4cf4af866db30d16466b5d205eebcc6cae9fd2",
+        "set": {
+          "admission_date": "2023-08-09 07:30:00",
+          "discharge_date": "2023-08-12 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-20": {
+        "sha256": "c13c705589ef182ad6fbf10225e72b338670acee8d87b26400e6de22a501ca04",
+        "set": {
+          "admission_date": "2023-11-15 07:30:00",
+          "discharge_date": "2023-11-15 18:30:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "81bc31cfdba47349d5907e0255667ab58fe64c125a96b7c055bfc4418bcc7cd8": []
+        }
+      },
+      "base-21": {
+        "sha256": "0a8b9faab928a61cd67107f8e7bae7ca5c84c538a742050fae57da7b18a5e41d",
+        "set": {
+          "admission_date": "2024-03-14 07:30:00",
+          "discharge_date": "2024-03-14 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "824b32121081e78105ced84d0dae46828747a95d5dc1c085837d36bb0fb3d0aa": []
+        }
+      },
+      "base-22": {
+        "sha256": "0a7aeea3f0b5186812ae12751d7cba6281ab31ee572dbc19e3daebeb16ed5da7",
+        "set": {
+          "admission_date": "2024-05-10 07:30:00",
+          "discharge_date": "2024-05-10 18:30:00",
+          "attending_provider": "Roya Fenwicke, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-23": {
+        "sha256": "651e9d64bca7b9276e884a0f19d6f77893a275baa3d82309f89f7b9c0bc8dd38",
+        "set": {
+          "admission_date": "2024-11-20 07:30:00",
+          "discharge_date": "2024-11-20 18:30:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "cc33bbece2e211750e63040ed6a24608110c9b9a1fc68717f72c5eed29775934": []
+        }
+      },
+      "base-24": {
+        "sha256": "a8010ebcbeb6e600dc86722aeede481f185d4c3e90d3ce754b4f2aa5eca59625",
+        "set": {
+          "admission_date": "2025-05-10 07:30:00",
+          "discharge_date": "2025-05-10 18:30:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-25": {
+        "sha256": "d97eee11fd0d3f60dd2caff9008902e1fd65f122d3791052bf49c7dcb5455c60",
+        "set": {
+          "admission_date": "2025-09-15 07:30:00",
+          "discharge_date": "2025-09-15 18:30:00",
+          "attending_provider": "Elian Veylor, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "f999c9d95812a3ffb9392e6f798fcaaf26ead2a31ba8aaf5f2da778fc82a4828": []
+        }
+      },
+      "2018-09-15": {
+        "sha256": "a66fb0a363297d0749dcc4ec277118cb1e1e1124ec11e49fc4112d4f7f661099",
+        "fill": [
+          "attending_provider"
+        ]
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "12d8dc0307a98cd949c183cf89cd90eab1a22575a315988087298ac6429b5491",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Selin Calvorn, MD"
+        },
+        "earlier": {
+          "083d5478f38aaff22c870c031492466189251a8208e066f02865f505a67ae409": [
+            "performer"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "cd83ee8fa3dcfa323812edce68860b650b0b461d21f72087b567dd8ad4fa02f0",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Roya Fenwicke, MD",
+          "procedure_name": "Right heart catheterization",
+          "body_site": "Right heart",
+          "notes": "Elevated right atrial and wedge pressures despite initial diuresis."
+        },
+        "earlier": {
+          "b2077f04b5e2e2957fa65f66b8b1158410b5eddd1c004f3ac6c2053051613e9d": [
+            "body_site",
+            "notes"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "ad9d46cbca7ce0ebedb6d35e167f1eb62d848b5546c5f92cdb8c1e6786d35d3f",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Roya Fenwicke, MD"
+        }
+      },
+      "base-3": {
+        "sha256": "790ff7d3ff9ad5ef47ea2084b385c30d595bca11b18897c5013e0c09c37c5969",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Annika Dorven, MD",
+          "concept_code": "10021",
+          "procedure_name": "Abdominal fat pad fine needle aspiration"
+        }
+      },
+      "base-4": {
+        "sha256": "d94c18e1278d23cbb501d1e7733944f7f23fa0dd58727103eea5ee23027fe289",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Roya Fenwicke, MD",
+          "procedure_name": "Implantation of a transvenous cardiac defibrillator"
+        }
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "b48ffb6948569fbffaf627573ad0879e1bb376ae090f4d1da673bf2608410479",
+        "set": {
+          "title": "Disabling postural symptoms in hereditary transthyretin amyloidosis",
+          "clinical_question": "What is driving the recent near-falls and early satiety despite lower NT-proBNP, and how should we evaluate neuropathy progression before changing disease-modifying therapy?",
+          "summary": "At 60 he has biopsy-typed cardiac ATTR and a pathogenic TTR p.Val142Ile result. NT-proBNP fell from 4500 before tafamidis to 3100, then 2400 and most recently 2280 pg/mL. He already has a defibrillator for sustained ventricular tachycardia.",
+          "scheduled_at": "2026-12-30 10:30:00",
+          "created_at": "2026-12-16 11:12:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "4b5f23ba85988cca592138110cb8659d17ba9e53193706aa0b0b60f27343da43": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "7087c7193513f44979860b2d66b64f1f4f9fd6e9a1893feeb2f56110aea58d02",
+        "set": {
+          "onset_date": "2021-09-15"
+        }
+      },
+      "base-1": {
+        "sha256": "cae1f55f4d1543313ea7e44354b0e80cfc249ed72bec147c1a8f12791f6d08af",
+        "set": {
+          "concept_name": "Restrictive cardiomyopathy due to amyloid infiltration"
+        }
+      },
+      "base-2": {
+        "sha256": "11fa50023c312343253ba0b2d12621a9c8be8e7c06f583069cbd4c24b81fe261",
+        "set": {
+          "concept_code": "G56.03",
+          "status": "resolved",
+          "resolution_date": "2018-12-12"
+        }
+      },
+      "base-3": {
+        "sha256": "7afa3ff13706e7edf682bc6d86dbccbc335c57b7e7af048e146469f3f68b29a4",
+        "set": {
+          "concept_name": "Autonomic neuropathy associated with amyloidosis",
+          "concept_code": "G99.0"
+        }
+      },
+      "base-4": {
+        "sha256": "4d1056931e750b9aa83eed9aa4427fa3b25eb4b159e7ad378a1a9ccf05923c56",
+        "set": {
+          "onset_date": "2022-09-10"
+        }
+      },
+      "base-5": {
+        "sha256": "3e05d900d7244d0c4eaf20ebdd3b1d58085c6717f0526734ab1bccfcb1051c68",
+        "set": {}
+      },
+      "base-6": {
+        "sha256": "7342203515ae9a215c51d3a2a0bb9b50416afd09b08a86bdeb886d92a51147bb",
+        "set": {
+          "concept_name": "Length-dependent amyloid polyneuropathy",
+          "concept_code": "G63"
+        }
+      },
+      "base-7": {
+        "sha256": "117bbc08275d2ada31e243907b78cfa58b8db3afc0f0587c7eb8aac0e8459168",
+        "set": {
+          "concept_name": "Moderate protein-calorie malnutrition",
+          "status": "resolved",
+          "resolution_date": "2025-05-10"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "07db4ff371220a059cd486af52431c6b859262aab2cfeefd0b2af784003eb445",
+        "set": {
+          "drug_name": "Tafamidis",
+          "concept_code": "1545063",
+          "prescriber": "Roya Fenwicke, MD"
+        }
+      },
+      "base-1": {
+        "sha256": "952cd2e528ac7b97c6de1cc93abf86d02cc833c4310dfe80dfd82933730e3bda",
+        "set": {
+          "concept_code": "6963",
+          "frequency": "one morning dose only",
+          "prescriber": "Orien Haldren, MD",
+          "dose_value": 2.5,
+          "end_date": "2022-06-20",
+          "status": "completed"
+        },
+        "earlier": {
+          "b780cc48271b1bad2f863997ff6fd738105bc857b50ffb2366985a7733c14f2c": [
+            "frequency",
+            "prescriber",
+            "dose_value",
+            "end_date",
+            "status"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "74eb84a32b824c8602c3a459bd225bea6845e89c4935b25b0b7eba1f39330d71",
+        "set": {
+          "frequency": "twice daily",
+          "prescriber": "Lissen Waverell, MD"
+        }
+      },
+      "base-3": {
+        "sha256": "55d28e6834c09bfcb1850a6c75761e8a3821c7cafb416aa87fc627728c240924",
+        "set": {
+          "prescriber": "Orien Haldren, MD",
+          "end_date": "2023-06-20",
+          "status": "completed"
+        },
+        "earlier": {
+          "6b95869a5325fe329bc71c239c573b9ed684bb2cf4c5f5b08d3de7125d5c5c8d": [
+            "prescriber"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "921467980949af4f9291189f3fe334a50d58be6a2af2a8e877a5d63fb4ad6ab1",
+        "set": {
+          "prescriber": "Roya Fenwicke, MD",
+          "frequency": "twice daily except during IV therapy"
+        },
+        "earlier": {
+          "a8f275c20dd14fcf02ce0807681547ad99d16eb9329f942d348b63521e8360fa": [
+            "frequency"
+          ]
+        }
+      },
+      "base-5": {
+        "sha256": "8a315f07cecbd83ccd02562c7e93392af15897184cac71c91e84c34ccb10d029",
+        "set": {
+          "prescriber": "Roya Fenwicke, MD",
+          "status": "completed"
+        }
+      }
+    },
+    "drug_eras": {
+      "base-2": {
+        "sha256": "2b699b212e5365f1dcbfb8d10dc549946c99bfe4d93fdbbc13a9a4eaa9f4c5c1",
+        "set": {
+          "era_end": "2022-06-20"
+        }
+      },
+      "base-3": {
+        "sha256": "7417dbb17cbe7473bd8ce3d6388d349b72f1f0ef0e6490bfc522be92bb00f388",
+        "set": {}
+      },
+      "base-4": {
+        "sha256": "51706a0e5c488fad7f84e557aad4d2a669ab402ad4f1161c9b358f38b6040d9f",
+        "set": {
+          "era_end": "2023-06-20"
+        }
+      },
+      "base-0": {
+        "sha256": "eb069a6941c384077764d3dcea512a0547b655f61be36eba9119b9ea672a3d03",
+        "set": {}
+      },
+      "base-1": {
+        "sha256": "d3a016ab6627d9883adc9c03109f7af88fe0ff288641b6914feb494561d449bd",
+        "set": {}
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "6df3840da86b7694f1f7af10bac96bdad3faa855719d8f0e3d777d7b255e8153",
+        "set": {
+          "concept_name": "Chronic heart failure with preserved ejection fraction"
+        }
+      },
+      "base-1": {
+        "sha256": "185eef3df42204edd3b4a2c5ff0b3a5a39a0fadcd5aa5720ee0a0520c2e49af5",
+        "set": {
+          "concept_name": "Length-dependent amyloid polyneuropathy"
+        }
+      },
+      "base-2": {
+        "sha256": "08758170d390993875cb4fc95c2957aa3a5df657de8011284fab1b4ed52e65ab",
+        "set": {
+          "concept_name": "Chronic kidney disease stage 3a",
+          "era_start": "2022-09-10"
+        }
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "5162f542463076735404cecdefc53fde085161b3455bbd44c28246103e66534e",
+        "set": {
+          "author": "Elian Veylor, MD",
+          "authored_at": "2018-03-10 14:20:00",
+          "visit_key": "base-0",
+          "content": "Clinical review\nPatient presents with bilateral hand numbness and tingling worsening over 3 months. Reports difficulty with fine motor tasks. Referred to orthopedic surgery for carpal tunnel evaluation. Incidental finding of mild lower extremity edema noted.\n\nAddendum\nHe wakes with both hands asleep and has begun dropping the small brass fasteners he uses in the workshop. Numbness is greatest in the first three fingers. Mild pitting at both ankles is new to him. Arrange wrist splints while awaiting the hand clinic and return to assess the ankle swelling separately if it persists."
+        },
+        "earlier": {
+          "1a7f33f5166db28a8e3e18025b2e1e85040671cb1d3b5f8bf2062d6f5b15d8c0": [
+            "content"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "8eacd88a475d486c271d8ff8c30426148769078e036d19efdedcd20e166a1e80",
+        "set": {
+          "author": "Selin Calvorn, MD",
+          "authored_at": "2018-05-01 14:20:00",
+          "visit_key": "base-1",
+          "content": "Clinical review\nEMG confirms bilateral carpal tunnel syndrome, moderate-to-severe. Bilateral carpal tunnel release recommended. There is palpable fullness over the volar wrists, with suspected thickening along the flexor tendons.\n\nAddendum\nSplints have eased the nocturnal aching but he continues to lose his grip when turning a screwdriver. Discussed the recovery period for staged or simultaneous decompression. He wants to arrange help with meals and dressing before setting a date. I sent the concern about synovial thickening to his primary clinician."
+        },
+        "earlier": {
+          "471993fc1d0c3bf206024e16ad035b72ba21f680a8994d952d19395779ec0674": [
+            "author",
+            "content"
+          ],
+          "8dc427374595e76e744d4ad6076804610cc7774b5ab55bc5ecb09490f048c3e0": [
+            "author",
+            "content"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "edd09968b49ae6346895c58a0c0e665792fc78f3c6ca34f22a6e21f691a94422",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2018-05-10 14:20:00",
+          "visit_key": "base-2",
+          "content": "Clinical review\nTTE shows concentric LV hypertrophy (wall thickness 12mm) with diastolic dysfunction grade II. NT-proBNP elevated at 1850. No valvular disease. Differential includes hypertensive heart disease vs infiltrative cardiomyopathy. Will follow closely.\n\nAddendum\nThe degree of edema is modest for this peptide result. In combination with median nerve entrapment on both sides, the discrepancy warrants comparison with previous pressure records. He will track breathlessness carrying tools and bring morning pressures to follow-up. I asked for earlier review for orthopnea or rapid weight gain."
+        },
+        "earlier": {
+          "6ba6151c4b71bb6e3ee1f7dba889f2f1281250c8a4c8d7dc6afce04e48669347": [
+            "content"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "2ae885b00bcdac002a46678067d040614809faee46874ddb9768b2d7feb18e57",
+        "set": {
+          "author": "Lissen Waverell, MD",
+          "authored_at": "2019-06-15 14:20:00",
+          "visit_key": "base-4",
+          "content": "Clinical review\nEMG/NCS of bilateral lower extremities reveals length-dependent axonal sensorimotor polyneuropathy. Findings suggest a systemic process beyond typical diabetic or alcoholic neuropathy. Autonomic testing demonstrates orthostatic hypotension with 25mmHg systolic drop. Recommended workup for systemic amyloidosis.\n\nAddendum\nDistal sensory loss affects the safety of his footing on stairs. His wife will check whether he needs a second handrail at home. The combination of the postural pressure change and symmetric axonal findings warrants review with cardiology alongside a screen for other treatable neuropathies."
+        },
+        "earlier": {
+          "a2685bc50d10bfa6e84e8ba0a343144bded510c2fda7450963998462b48c73ea": [
+            "content"
+          ]
+        }
+      },
+      "base-4": {
+        "sha256": "7d6eb2908c96c5be80a37e7b673c87ab2b1169ef992ff72922d780207841e5b0",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2020-06-14 14:20:00",
+          "visit_key": "base-7",
+          "content": "Hospital course\nAdmitted for acute decompensated heart failure with volume overload. Diuresed 8 liters over 5 days with IV furosemide. TTE shows progressive concentric hypertrophy (14mm) with granular texture. The combination of restrictive filling and progressive hypertrophy with the earlier neuropathy raises concern for cardiac amyloidosis. Cardiac MRI ordered as outpatient.\n\nDischarge arrangements\nThe intravenous course ended on June 12. He remained comfortable on oral diuresis during the last two nights and can now lie level without cough. He has a weight log and a follow-up blood draw arranged. He and his wife will call for renewed breathlessness, continued weight gain or dizziness on standing."
+        },
+        "earlier": {
+          "cac9a8319d64afb10e0d77d9286a9ab8ca7e6db74ae1122219d0eaf6bb12eb87": [
+            "content"
+          ],
+          "0a6bdeaba47837ea696feff7ed92d7cbcf279056b2a5dfc373e72563097054b0": [
+            "content"
+          ]
+        }
+      },
+      "base-5": {
+        "sha256": "0416ee9ab12a39545a591f7a5567e92ea0a811d55374871aac7374d73b795f2b",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2020-12-15 14:20:00",
+          "visit_key": "base-8",
+          "note_type": "radiology_report",
+          "title": "Cardiac MR tissue characterization",
+          "content": "Findings\nMarked concentric thickening is accompanied by diffuse subendocardial late enhancement that extends toward the outer wall in basal segments. Nulling of the myocardium is difficult. Native T1 is 1150 ms at 1.5 T against a local upper reference of 1050 ms. Calculated extracellular volume is 0.55. There is no territorial scar pattern.\n\nImpression\nAn infiltrative cardiomyopathy is likely. The findings support evaluation for amyloid and do not specify fibril type. We recommend monoclonal protein studies alongside consideration of bone-avid tracer imaging. The distribution was reviewed with the heart failure service."
+        }
+      },
+      "base-6": {
+        "sha256": "cc149404c85ad35dc625c9d7c1b36a8d9ae56d1e365dd3cde95657562a5a4abe",
+        "set": {
+          "author": "Ferran Lestrel, MD",
+          "authored_at": "2021-02-10 14:20:00",
+          "visit_key": "base-9",
+          "content": "Clinical review\nHis weight has fallen from 195 to 170 pounds over two years with early satiety and intermittent diarrhea. Albumin declining (3.2). Autonomic GI dysmotility suspected secondary to amyloid infiltration. Started nutritional supplementation and referred to dietitian.\n\nAddendum\nHe finds a full evening meal particularly difficult but tolerates smaller portions earlier in the day. There is no visible blood in the stool. The dietitian will quantify intake and review sodium content with the heart failure team. The cause of his symptoms remains under investigation pending tissue characterization."
+        },
+        "earlier": {
+          "9f80a195527cd0a86321aa6ceba80a2aed02888d5724e4279290f5d35b9e384d": [
+            "content"
+          ],
+          "7e4ecbd7aab4209b97c9ed1cf0ddb45300a80045d7684694c0219a9c58eb3e19": [
+            "content"
+          ]
+        }
+      },
+      "base-7": {
+        "sha256": "d72d0bc053d071bd3d45c8d89bf288dd55e09b745132a0b320381c38654b2174",
+        "set": {
+          "author": "Miko Alvren, MD",
+          "authored_at": "2021-06-20 14:20:00",
+          "visit_key": "base-10",
+          "note_type": "radiology_report",
+          "title": "Myocardial pyrophosphate uptake on SPECT",
+          "content": "Findings\nThere is diffuse intense myocardial activity on the delayed planar images with a heart to contralateral chest ratio of 1.8. Tomographic views confirm tracer localization in the ventricular walls rather than the blood pool. Uptake exceeds adjacent rib activity and is graded three. No focal infarct pattern is evident.\n\nImpression\nThe pattern strongly favors transthyretin cardiac amyloid in the appropriate clinical setting. Serum and urine immunofixation and serum free light chains should be reviewed together to assess for a monoclonal process. A hereditary and wild-type form cannot be distinguished from this scan alone."
+        }
+      },
+      "base-8": {
+        "sha256": "dd05c218648d643e84777b2f56444cd7772c628b30ffcb26335c003f7e956139",
+        "set": {
+          "author": "Inez Sorevin, MD",
+          "authored_at": "2021-09-15 14:20:00",
+          "visit_key": "base-11",
+          "note_type": "genetic_report",
+          "title": "TTR result in a family with cardiac symptoms",
+          "content": "Result and interpretation\nBlood testing identified a heterozygous pathogenic TTR variant, NM_000371.4:c.424G>A, predicting p.Val142Ile. This fits the imaging, median nerve history and progressive distal sensory symptoms. His father died with an incompletely characterized cardiomyopathy. We discussed variable expression within a family and the importance of confirming the type of cardiac deposit in this case.\n\nCounseling\nHe requested a family letter and will discuss voluntary testing with his sons. The team will complete hematologic review and tissue typing before selecting long-term therapy. I forwarded the transcript-specific result so the neurologic and cardiac records refer to the same allele."
+        }
+      },
+      "base-9": {
+        "sha256": "8c8005f7cfe88d0db59d7c75652275014ad66adc3fda43f26f236ec4c7443116",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2022-03-20 14:20:00",
+          "visit_key": "base-12",
+          "content": "Clinical findings\nAbdominal fat aspirate contains scant Congo red positive deposits with characteristic birefringence. Serum and urine immunofixation did not demonstrate a monoclonal band. Prior free light chains were balanced. Repeat quantitative testing is arranged alongside the next cardiac panel. There is no unexplained monoclonal spike to account for the cardiac imaging.\n\nOpinion and recommendations\nThe current evidence favors the inherited transthyretin process. Direct typing of the recently obtained myocardial tissue will be more informative than the scant aspirate. We will return the hematology assessment to the treating team with the remaining laboratory results."
+        }
+      },
+      "base-10": {
+        "sha256": "6907acab7148aeab1584f3fd0b4f0437a23dd1035c48e20b556b344aedc97e6d",
+        "set": {
+          "author": "Ilyan Marreth, MD",
+          "authored_at": "2022-03-15 14:20:00",
+          "visit_key": "base-13",
+          "note_type": "pathology_report",
+          "content": "Microscopy\nMultiple myocardial fragments show expansion of the interstitium and small vessel walls by extracellular eosinophilic material. The deposits show apple-green birefringence on polarized examination of Congo red stained sections. The sampled tissue contains extensive deposition with attenuation of adjacent myocytes. There is no active inflammatory infiltrate.\n\nDiagnosis and comment\nThe specimen confirms myocardial amyloid. His germline TTR finding raises the possibility of hereditary amyloidosis but does not establish the identity of the deposits. A block has been selected for proteomic typing. Preliminary findings communicated to cardiology."
+        },
+        "earlier": {
+          "af84676ffb74749420666bd484711fed755e0a5751293b9d2c2f710b18d72f32": [
+            "content"
+          ]
+        }
+      },
+      "base-11": {
+        "sha256": "819e627e80199b901d4d17c164573b2b7059f82b48e0b12237ce2d0077720438",
+        "set": {
+          "author": "Roya Fenwicke, MD",
+          "authored_at": "2022-06-20 11:10:00",
+          "visit_key": "base-15",
+          "content": "Clinical review\nFour-year diagnostic odyssey from first symptoms to confirmed diagnosis. Confirmed hATTR-CM with V142I variant. Starting tafamidis 61mg daily as TTR stabilizer. Begin gabapentin for neuropathic pain. His outside clinician prescribed midodrine for orthostatic symptoms. He took the first 2.5 mg this morning. Given his severe organic heart disease we stopped the prescription at review and spoke to the dispensing pharmacy. Comprehensive treatment plan coordinated across cardiology, neurology, genetics, and nutrition. Follow-up every 3 months.\n\nAddendum\nWe reviewed the difference between treatment of the cardiac deposits and symptomatic management of pain and postural intolerance. His wife will help monitor supine and upright pressure during changes in diuretic timing. Check for daytime somnolence on gabapentin before he resumes work with power tools."
+        },
+        "earlier": {
+          "c76e7337b1754a3d64908ecb00f1dd790833436427b254d3a9ffa6c86b63bb5e": [
+            "content"
+          ],
+          "3efd81fd75b2f95ee88dd5e30202c34ac8a4ea31e81fc75a5ae2258df6c1f1d7": [
+            "content"
+          ]
+        }
+      },
+      "2018-09-15-operative_note": {
+        "sha256": "8ed8f8d2db3471b66120b469ad1330fc040f2bc9281029d50140d7e4432f053b",
+        "fill": [
+          "author",
+          "content"
+        ],
+        "earlier": {
+          "743497b4991a31d5e042e6c31153fc85785a938b1bb55808f463edae97c89ca0": [
+            "author"
+          ]
+        }
+      },
+      "2023-08-10-operative_note": {
+        "sha256": "ab05e02c91508c39965fd047451203720be0b7ea362e4159af1dbed950c2c60e",
+        "fill": [
+          "content"
+        ],
+        "earlier": {
+          "3b07df0c351ca57a89d011393043098c3e774eac2daab200998f1730642ef311": [
+            "content"
+          ]
+        }
+      },
+      "2019-06-15-radiology_report": {
+        "sha256": "2ac53db2d0fc594981f34e2ea3a858dfc6a3545a5aec9e690208534cb783df83",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2023-06-20-medication_review": {
+        "sha256": "3325ee2b49e703f97aa74b5a5a0fe55acba3e72fc0002565c4cf0c37872e9b87",
+        "fill": [
+          "content"
+        ]
+      },
+      "2025-05-10-progress_note": {
+        "sha256": "e4713cb9aa3fbb22bb0ffdf1376c35218263386ab71c3b9d8ef4afc0eae9ef6a",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-0": {
+        "sha256": "f003607d4e56417fa4e50f279fe69879ff46bd3601a583e170fd7d3b6a8f37c3",
+        "set": {
+          "study_uid": "2.25.15512236280231715507147368097143057696",
+          "body_part": "heart",
+          "num_series": 3,
+          "num_instances": 39,
+          "description": "Initial echo for ankle edema",
+          "accession_number": "AVA59E71D9"
+        }
+      },
+      "base-1": {
+        "sha256": "69fec3080a996669610f3023d3ee3d8abb6d90b3162cfe8e60a5289590128dfc",
+        "set": {
+          "study_uid": "2.25.199942624944579285728496493061482870984",
+          "body_part": "heart",
+          "num_series": 3,
+          "num_instances": 39,
+          "description": "Ventricular filling during admission for congestion",
+          "accession_number": "AV8157FAF9"
+        }
+      },
+      "base-2": {
+        "sha256": "3338683cca1c8aa29f20915c4e0d202133d6da22aed8273bc7ef25e4f1814c9d",
+        "set": {
+          "study_uid": "2.25.283457728830747045219984573105413177756",
+          "modality": "MR",
+          "body_part": "heart",
+          "num_series": 4,
+          "num_instances": 275,
+          "description": "Cardiac MRI at 1.5 T with contrast",
+          "accession_number": "AVA655F4CA"
+        }
+      },
+      "base-3": {
+        "sha256": "ed8c41fb0171b61e0d8f69b2223e8cd38b336cf3d383d019843f336d61ced4c7",
+        "set": {
+          "study_uid": "2.25.204527162900864920502552969516990989127",
+          "body_part": "heart",
+          "description": "Pyrophosphate planar and tomographic images",
+          "accession_number": "AVEFD975C8"
+        }
+      },
+      "base-4": {
+        "sha256": "78f2d44b531cc631dd42702b0c23ce68f594d0241560228c1cbf368905ebfff1",
+        "set": {
+          "study_uid": "2.25.302123280970794559841044016949493153654",
+          "body_part": "lower_extremities",
+          "num_series": 2,
+          "num_instances": 20,
+          "description": "Initial lower limb electrophysiologic study",
+          "accession_number": "AV5EFB102F"
+        }
+      },
+      "base-5": {
+        "sha256": "92bd276f609cbe857e13434fbc75aa3c01063a833be003dec139b6f636fe31de",
+        "set": {
+          "study_uid": "2.25.6172609245043231027493175336350873406",
+          "body_part": "lower_extremities",
+          "num_series": 2,
+          "num_instances": 20,
+          "description": "Comparison of distal nerve function after three years",
+          "accession_number": "AV52864288"
+        }
+      },
+      "base-6": {
+        "sha256": "19ad93e34548303a7f5762c4fb3dbebbee5bfaf9d0405e12ea8be91379335ef0",
+        "set": {
+          "study_uid": "2.25.323975957396005390499906589489367320618",
+          "body_part": "wrists",
+          "num_series": 2,
+          "description": "Median nerve ultrasound following release",
+          "accession_number": "AV27E92233"
+        }
+      },
+      "base-7": {
+        "sha256": "b5bf215d2ed1960afd3c896813afae916dbf3dab995e71e2cfd4856e31d12233",
+        "set": {
+          "study_uid": "2.25.44770931902548942796901079452992662379",
+          "body_part": "heart",
+          "num_series": 3,
+          "num_instances": 39,
+          "description": "Cardiac baseline before tafamidis",
+          "accession_number": "AVA4DF88FF"
+        }
+      },
+      "base-8": {
+        "sha256": "536c93095247cda9891fb9fb98dcd9e7d070f3c53a72efc186e4ae5e56bc2706",
+        "set": {
+          "study_uid": "2.25.59252143326832822929554960953242208052",
+          "body_part": "heart",
+          "num_series": 3,
+          "num_instances": 39,
+          "description": "Comparison on transthyretin stabilizer therapy",
+          "accession_number": "AVE9948F99"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-0": {
+        "sha256": "b2654ad2719d03f74b31c1f072e06715c778507b9863433374255c1adc1d7d51",
+        "set": {
+          "series_uid": "2.25.179521255995135797189986416483540889304",
+          "description": "Parasternal valve views",
+          "num_instances": 12
+        }
+      },
+      "base-1": {
+        "sha256": "f4058dd6c7fd355facfa853f8f5592d38672253bf486cc6d990a1eda3287252a",
+        "set": {
+          "series_uid": "2.25.6128403711852465848323771094970195214",
+          "description": "Parasternal valve views",
+          "num_instances": 12
+        }
+      },
+      "base-2": {
+        "sha256": "ebb66e74772eabf24d3f1e79561b27288b124d9b91e593def917b63f6b6f13fc",
+        "set": {
+          "series_uid": "2.25.330873047816944494575084648591038188342",
+          "modality": "MR",
+          "description": "Short axis cine stack",
+          "num_instances": 180
+        }
+      },
+      "base-3": {
+        "sha256": "68c9db807c7635be6a10373d9960aa8190d14ab33fdb41d849c960a16093deba",
+        "set": {
+          "series_uid": "2.25.196142855059050783142037525160075923674",
+          "description": "Delayed planar images",
+          "num_instances": 4
+        }
+      },
+      "base-4": {
+        "sha256": "a778f9415e6f54d23db874b59619d8b2efed41b55a20e99fd267a54d04b7d763",
+        "set": {
+          "series_uid": "2.25.208557337958872966903373640049394900731",
+          "description": "Bilateral sensory and motor responses",
+          "num_instances": 12
+        }
+      },
+      "base-5": {
+        "sha256": "84fa1bbbbdacfb3bb27e42f47062ebf5df5192f80255ee9a77c2c5ffa18dce8f",
+        "set": {
+          "series_uid": "2.25.173333527981895124147404636929965032323",
+          "description": "Bilateral sensory and motor responses",
+          "num_instances": 12
+        }
+      },
+      "base-6": {
+        "sha256": "ae4b69fcaf096aafdddd394994d504d720a62f18085293309cbb1f7982e981e0",
+        "set": {
+          "series_uid": "2.25.150793940173076910620885828435054847949",
+          "description": "Axial wrist inlets",
+          "num_instances": 8
+        }
+      },
+      "base-7": {
+        "sha256": "b2c23cb14217dfc7512f692df0007bf2f323a0558c37a86ff14c8704cf3690b7",
+        "set": {
+          "series_uid": "2.25.191476411157688756730981681151395810477",
+          "description": "Parasternal valve views",
+          "num_instances": 12
+        }
+      },
+      "base-8": {
+        "sha256": "088e2d2dbf431efe0e59e6a427a318f9ed66e305cb460f32e2e81739424c45b0",
+        "set": {
+          "series_uid": "2.25.204283009052836925549732683265055676716",
+          "description": "Parasternal valve views",
+          "num_instances": 12
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "b4c25883c7b989d96e61de42afdcdc310094da4c62373caf2856f17059db626a",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "18",
+          "variant": "NM_000371.4:c.424G>A (p.Val142Ile)",
+          "position": 31598655,
+          "ref_allele": "G",
+          "alt_allele": "A",
+          "actionability": "Confirm the hereditary subtype during cardiac and neurologic staging.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-2": {
+        "sha256": "e81ab7ec6c68280d726c9acabe80249829dc7080b26ba53803ae29b38c156b0a",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "10",
+          "variant": "NM_000771.4:c.1075A>C (p.Ile359Leu)",
+          "position": 94981296,
+          "ref_allele": "A",
+          "alt_allele": "C",
+          "allele_frequency": 0.493,
+          "clinical_significance": "drug response",
+          "actionability": "CYP2C9 *1/*3 on the reported panel. Review anticoagulant exposure and measured response."
+        }
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Tingling in both hands and difficulty fastening buttons",
+      "observed_at": "2018-03-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Assessment for bilateral median nerve decompression",
+      "observed_at": "2018-05-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Ankle swelling and disproportionate left ventricular wall thickness",
+      "observed_at": "2018-05-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of salt intake and morning diuretic response",
+      "observed_at": "2019-03-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Distal numbness and a pressure drop on standing",
+      "observed_at": "2019-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of exercise intolerance and peripheral edema",
+      "observed_at": "2019-09-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-6": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Unintended weight loss and reduced hand strength",
+      "observed_at": "2020-03-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-7": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Congestion and assessment of restrictive filling pressures",
+      "observed_at": "2020-06-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-8": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Tissue characterization for unexplained ventricular thickening",
+      "observed_at": "2020-12-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-9": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Early satiety, diarrhea and declining nutritional markers",
+      "observed_at": "2021-02-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-10": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Scintigraphy for a suspected infiltrative cardiomyopathy",
+      "observed_at": "2021-06-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-11": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Discussion of a familial transthyretin result",
+      "observed_at": "2021-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-12": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Light chain evaluation and abdominal fat aspirate",
+      "observed_at": "2022-03-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-13": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Myocardial tissue sampling to establish fibril type",
+      "observed_at": "2022-03-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-14": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Repeat echo and pre-treatment biomarker review",
+      "observed_at": "2022-05-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Joint discussion of treatment after tissue confirmation",
+      "observed_at": "2022-06-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Repeat lower limb nerve conduction assessment",
+      "observed_at": "2022-06-20 13:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-17": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Standing tolerance after stopping a brief midodrine exposure",
+      "observed_at": "2022-09-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-18": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Comparison of cardiac markers on tafamidis",
+      "observed_at": "2023-05-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-19": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Secondary prevention after sustained ventricular tachycardia",
+      "observed_at": "2023-08-09 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of analgesic exposure and edema",
+      "observed_at": "2023-11-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-21": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Unsteadiness on first standing in the morning",
+      "observed_at": "2024-03-14 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-22": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Annual echo and functional reassessment",
+      "observed_at": "2024-05-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-23": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Appetite and interval neuropathic pain",
+      "observed_at": "2024-11-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-24": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Cardiac biomarker trend and renal surveillance",
+      "observed_at": "2025-05-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-25": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Medication timing before meals and diuresis",
+      "observed_at": "2025-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Tafamidis",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Disease modification for hereditary transthyretin cardiomyopathy",
+      "observed_at": "2022-06-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Midodrine",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "One outside dose for symptomatic postural hypotension, stopped by the cardiac service because of severe cardiomyopathy",
+      "observed_at": "2022-06-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Gabapentin",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Pain from axonal polyneuropathy",
+      "observed_at": "2022-06-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Diflunisal",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Brief outside trial for neuropathic symptoms, stopped at medication review for renal risk and duplication",
+      "observed_at": "2023-06-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Furosemide",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Maintenance of euvolemia in restrictive heart failure",
+      "observed_at": "2019-01-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-5": {
+      "observation_name": "Medication indication · Spironolactone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Additional diuresis before discontinuation for postural symptoms",
+      "observed_at": "2019-01-15 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-4603-2020-06-08": {
+      "observation_name": "Medication indication · Furosemide",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Monitored inpatient treatment for congestion",
+      "observed_at": "2020-06-08 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "No anaphylaxis or urticaria with medication. An outside diflunisal prescription was stopped after reconciliation because of renal and fluid concerns.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Father died with unexplained thickening of the heart. A paternal aunt had late-onset walking difficulty. Two adult sons have received information about voluntary testing.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Former furniture restorer. Never smoked and drinks rarely. His wife drives after breakfast when lightheadedness is most troublesome. The bedroom is now on the entry level.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 70. Independent with personal care and uses a rail on stairs. NYHA II to III symptoms vary with edema. He has had two near-falls without loss of consciousness.",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 2,
+      "value_text": "ECOG 2",
+      "observed_at": "2026-12-07 11:15:00",
+      "category": "functional_status"
+    },
+    "postural": {
+      "observation_name": "Standing blood pressure",
+      "vocabulary": "SNOMED",
+      "concept_code": "75367002",
+      "value_text": "90/56 mmHg at three minutes compared with 118/69 supine. Lightheaded during the maneuver.",
+      "observed_at": "2026-12-07 10:20:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "TTR interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000371.4:c.424G>A (p.Val142Ile) · pathogenic. Confirm the hereditary subtype during cardiac and neurologic staging. ClinVar 13426.",
+      "observed_at": "2021-09-15 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-2": {
+      "observation_name": "CYP2C9 interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000771.4:c.1075A>C (p.Ile359Leu) · drug response. CYP2C9 *1/*3 on the reported panel. Review anticoagulant exposure and measured response. Ensembl rs1057910.",
+      "observed_at": "2023-06-20 10:20:00",
+      "category": "genomics"
+    },
+    "reason-2018-09-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Release of both median nerves at the wrists",
+      "observed_at": "2018-09-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2022-06-25": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Median nerve ultrasound following release",
+      "observed_at": "2022-06-25 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2023-06-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Reconciliation of an outside diflunisal trial",
+      "observed_at": "2023-06-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-07": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Near-falls on rising after breakfast",
+      "observed_at": "2026-12-07 08:00:00",
+      "category": "visit_reason"
+    },
+    "weight-2019-03-12": {
+      "observation_name": "Body Weight",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_text": "195 lb",
+      "value_numeric": 195,
+      "observed_at": "2019-03-12 10:15:00",
+      "category": "vital_signs"
+    },
+    "weight-2021-02-10": {
+      "observation_name": "Body Weight",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_text": "170 lb",
+      "value_numeric": 170,
+      "observed_at": "2021-02-10 10:15:00",
+      "category": "vital_signs"
+    },
+    "weight-2025-05-10": {
+      "observation_name": "Body Weight",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_text": "171 lb",
+      "value_numeric": 171,
+      "observed_at": "2025-05-10 10:15:00",
+      "category": "vital_signs"
+    },
+    "weight-2026-12-07": {
+      "observation_name": "Body Weight",
+      "concept_code": "29463-7",
+      "vocabulary": "LOINC",
+      "value_text": "170 lb",
+      "value_numeric": 170,
+      "observed_at": "2026-12-07 10:15:00",
+      "category": "vital_signs"
+    },
+    "orthostatic-2019": {
+      "observation_name": "Orthostatic Blood Pressure Drop",
+      "concept_code": "75367002",
+      "vocabulary": "SNOMED",
+      "value_text": "128/73 supine to 103/61 standing, systolic fall 25 mmHg",
+      "value_numeric": 25,
+      "observed_at": "2019-06-15 10:15:00",
+      "category": "vital_signs"
+    },
+    "reason-2022-04-05": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Return of proteomic typing from the March 15 endomyocardial biopsy",
+      "observed_at": "2022-04-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2023-05-26": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Brief spells of racing heartbeat while seated",
+      "observed_at": "2023-05-26 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2023-06-01": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Presyncope during sustained monomorphic ventricular tachycardia",
+      "observed_at": "2023-06-01 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Hereditary transthyretin amyloidosis",
+      "era_start": "2021-09-15",
+      "occurrence_count": 1
+    },
+    "history-1": {
+      "concept_name": "Restrictive cardiomyopathy due to amyloid infiltration",
+      "era_start": "2019-01-01",
+      "occurrence_count": 1
+    },
+    "history-2": {
+      "concept_name": "Bilateral carpal tunnel syndrome",
+      "era_start": "2018-03-01",
+      "era_end": "2018-12-12",
+      "occurrence_count": 1
+    },
+    "history-3": {
+      "concept_name": "Autonomic neuropathy associated with amyloidosis",
+      "era_start": "2019-06-01",
+      "occurrence_count": 1
+    },
+    "history-5": {
+      "concept_name": "Ventricular tachycardia",
+      "era_start": "2023-06-01",
+      "occurrence_count": 1
+    },
+    "history-7": {
+      "concept_name": "Moderate protein-calorie malnutrition",
+      "era_start": "2021-01-01",
+      "era_end": "2025-05-10",
+      "occurrence_count": 1
+    },
+    "Z95.810": {
+      "concept_name": "Implanted cardiac defibrillator in place",
+      "era_start": "2023-08-10",
+      "occurrence_count": 1
+    }
+  },
+  "conditions": {
+    "I50.32": {
+      "concept_name": "Chronic heart failure with preserved ejection fraction",
+      "concept_code": "I50.32",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2019-01-01"
+    },
+    "Z95.810": {
+      "concept_name": "Implanted cardiac defibrillator in place",
+      "concept_code": "Z95.810",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2023-08-10"
+    }
+  },
+  "drug_eras": {
+    "prior-5": {
+      "drug_name": "Spironolactone",
+      "era_start": "2019-01-15",
+      "era_end": "2021-01-10",
+      "gap_days": 0
+    },
+    "4603-2020-06-08": {
+      "drug_name": "Furosemide",
+      "era_start": "2020-06-08",
+      "era_end": "2020-06-12",
+      "gap_days": 0
+    }
+  },
+  "medications": {
+    "4603-2020-06-08": {
+      "drug_name": "Furosemide",
+      "concept_code": "4603",
+      "vocabulary": "RxNorm",
+      "dose_value": 80,
+      "dose_unit": "mg",
+      "route": "IV",
+      "frequency": "twice daily, oral doses held",
+      "start_date": "2020-06-08",
+      "end_date": "2020-06-12",
+      "status": "completed",
+      "prescriber": "Roya Fenwicke, MD"
+    }
+  },
+  "procedures": {
+    "2019-06-15-95886": {
+      "procedure_name": "Needle electromyography with nerve conduction studies",
+      "concept_code": "95886",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2019-06-15",
+      "performer": "Lissen Waverell, MD",
+      "body_site": "Lower limbs",
+      "laterality": "Bilateral",
+      "notes": "Symmetric distal axonal involvement on paired testing."
+    },
+    "2020-12-15-75561": {
+      "procedure_name": "Cardiac MRI with contrast and functional assessment",
+      "concept_code": "75561",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2020-12-15",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Late enhancement and elevated T1 in a noncoronary pattern."
+    },
+    "2022-06-25-76882": {
+      "procedure_name": "Focused nonvascular ultrasound of the wrist",
+      "concept_code": "76882",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2022-06-25",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Median nerves",
+      "laterality": "Bilateral",
+      "notes": "Bilateral wrist survey after decompression."
+    },
+    "2018-05-01-95910": {
+      "procedure_name": "Bilateral upper limb nerve conduction studies",
+      "concept_code": "95910",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2018-05-01",
+      "performer": "Lissen Waverell, MD",
+      "body_site": "Wrists",
+      "notes": "Eight conduction studies localize focal median slowing across both wrists."
+    },
+    "2022-06-20-95886": {
+      "procedure_name": "Repeat needle electromyography with nerve conduction studies",
+      "concept_code": "95886",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2022-06-20",
+      "performer": "Lissen Waverell, MD",
+      "body_site": "Both lower limbs",
+      "notes": "Progressive length-dependent axonal loss compared with June 2019."
+    },
+    "2023-05-26-93242": {
+      "procedure_name": "Seven-day ambulatory electrocardiographic recording",
+      "concept_code": "93242",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2023-05-26",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Chest",
+      "notes": "Symptoms to be marked on the monitor and diary."
+    },
+    "2023-06-01-93244": {
+      "procedure_name": "Review of seven-day rhythm recording",
+      "concept_code": "93244",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2023-06-01",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Sustained monomorphic ventricular tachycardia coinciding with presyncope."
+    }
+  },
+  "measurements": {
+    "alb-2021-02-10": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.2,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2021-02-10 09:15:00"
+    },
+    "alb-2022-09-10": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.3,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "L",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "alb-2024-05-10": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.5,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "alb-2026-12-07": {
+      "measurement_name": "Albumin",
+      "concept_code": "1751-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 3.6,
+      "unit": "g/dL",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "hb-2018-05-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 14.0,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2018-05-10 09:15:00"
+    },
+    "hb-2020-05-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.4,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2020-05-10 09:15:00"
+    },
+    "hb-2021-02-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2021-02-10 09:15:00"
+    },
+    "hb-2022-05-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.5,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2022-05-10 09:15:00"
+    },
+    "hb-2022-09-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 12.8,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "hb-2023-05-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2023-05-10 09:15:00"
+    },
+    "hb-2024-05-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.0,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "hb-2025-05-10": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2025-05-10 09:15:00"
+    },
+    "hb-2026-12-07": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 13.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "k-2018-05-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2018-05-10 09:15:00"
+    },
+    "k-2020-05-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.6,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2020-05-10 09:15:00"
+    },
+    "k-2021-02-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.0,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2021-02-10 09:15:00"
+    },
+    "k-2022-05-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.1,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2022-05-10 09:15:00"
+    },
+    "k-2022-09-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "k-2023-05-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2023-05-10 09:15:00"
+    },
+    "k-2024-05-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.2,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "k-2025-05-10": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.4,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-10 09:15:00"
+    },
+    "k-2026-12-07": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "bnp-2024-05-10": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2730.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "bnp-2026-12-07": {
+      "measurement_name": "NT-proBNP",
+      "concept_code": "33762-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 2280.0,
+      "unit": "pg/mL",
+      "reference_range_low": 0,
+      "reference_range_high": 125,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "sbp-2018-05-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 132.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2018-05-10 09:15:00"
+    },
+    "sbp-2020-05-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 127.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2020-05-10 09:15:00"
+    },
+    "sbp-2021-02-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 115.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2021-02-10 09:15:00"
+    },
+    "sbp-2022-05-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 119.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2022-05-10 09:15:00"
+    },
+    "sbp-2022-09-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 119.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "sbp-2023-05-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 121.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2023-05-10 09:15:00"
+    },
+    "sbp-2024-05-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "sbp-2025-05-10": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 116.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-10 09:15:00"
+    },
+    "sbp-2026-12-07": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "dbp-2018-05-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2018-05-10 09:15:00"
+    },
+    "dbp-2020-05-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2020-05-10 09:15:00"
+    },
+    "dbp-2021-02-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2021-02-10 09:15:00"
+    },
+    "dbp-2022-05-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2022-05-10 09:15:00"
+    },
+    "dbp-2022-09-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "dbp-2023-05-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2023-05-10 09:15:00"
+    },
+    "dbp-2024-05-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "dbp-2025-05-10": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 66.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-10 09:15:00"
+    },
+    "dbp-2026-12-07": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 69.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "pulse-2018-05-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2018-05-10 09:15:00"
+    },
+    "pulse-2020-05-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 82.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2020-05-10 09:15:00"
+    },
+    "pulse-2021-02-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2021-02-10 09:15:00"
+    },
+    "pulse-2022-05-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2022-05-10 09:15:00"
+    },
+    "pulse-2022-09-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 78.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "pulse-2023-05-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-05-10 09:15:00"
+    },
+    "pulse-2024-05-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 79.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "pulse-2025-05-10": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-10 09:15:00"
+    },
+    "pulse-2026-12-07": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "o2-2018-05-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 98.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2018-05-10 09:15:00"
+    },
+    "o2-2020-05-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2020-05-10 09:15:00"
+    },
+    "o2-2021-02-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2021-02-10 09:15:00"
+    },
+    "o2-2022-05-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2022-05-10 09:15:00"
+    },
+    "o2-2022-09-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "o2-2023-05-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 96.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2023-05-10 09:15:00"
+    },
+    "o2-2024-05-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "o2-2025-05-10": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-05-10 09:15:00"
+    },
+    "o2-2026-12-07": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 97.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "egfr-2022-09-10": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 57.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "egfr-2024-05-10": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 54.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "egfr-2026-12-07": {
+      "measurement_name": "eGFR",
+      "concept_code": "98979-8",
+      "vocabulary": "LOINC",
+      "value_numeric": 51.0,
+      "unit": "mL/min/{1.73_m2}",
+      "reference_range_low": 60,
+      "reference_range_high": 130,
+      "abnormal_flag": "L",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "cr-2018-05-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.21,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2018-05-10 09:15:00"
+    },
+    "cr-2020-05-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.3,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2020-05-10 09:15:00"
+    },
+    "cr-2022-05-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.42,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2022-05-10 09:15:00"
+    },
+    "cr-2023-05-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.48,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2023-05-10 09:15:00"
+    },
+    "cr-2025-05-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.53,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2025-05-10 09:15:00"
+    },
+    "cr-2022-09-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.44,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2022-09-10 09:15:00"
+    },
+    "cr-2024-05-10": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.5,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2024-05-10 09:15:00"
+    },
+    "cr-2026-12-07": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 1.55,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "H",
+      "measured_at": "2026-12-07 09:15:00"
+    },
+    "k-2023-06-01": {
+      "measurement_name": "Potassium",
+      "concept_code": "2823-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 4.3,
+      "unit": "mmol/L",
+      "reference_range_low": 3.5,
+      "reference_range_high": 5.1,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-01 09:15:00"
+    },
+    "mag-2023-06-01": {
+      "measurement_name": "Magnesium",
+      "concept_code": "19123-9",
+      "vocabulary": "LOINC",
+      "value_numeric": 2.1,
+      "unit": "mg/dL",
+      "reference_range_low": 1.7,
+      "reference_range_high": 2.4,
+      "abnormal_flag": "N",
+      "measured_at": "2023-06-01 09:15:00"
+    }
+  },
+  "visits": {
+    "2018-09-15": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2018-09-15 07:30:00",
+      "discharge_date": "2018-09-15 18:30:00",
+      "attending_provider": "Selin Calvorn, MD",
+      "department": "Hand surgery"
+    },
+    "2022-06-25": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2022-06-25 07:30:00",
+      "discharge_date": "2022-06-25 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Peripheral nerve imaging"
+    },
+    "2023-06-20": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2023-06-20 07:30:00",
+      "discharge_date": "2023-06-20 18:30:00",
+      "attending_provider": "Nara Astorel, MD",
+      "department": "Medication safety"
+    },
+    "2026-12-07": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-07 07:30:00",
+      "discharge_date": "2026-12-07 18:30:00",
+      "attending_provider": "Lissen Waverell, MD",
+      "department": "Autonomic neurology"
+    },
+    "2022-04-05": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2022-04-05 07:30:00",
+      "discharge_date": "2022-04-05 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Cardiac pathology review"
+    },
+    "2023-05-26": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2023-05-26 07:30:00",
+      "discharge_date": "2023-05-26 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Rhythm monitoring"
+    },
+    "2023-06-01": {
+      "visit_type": "emergency",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2023-06-01 07:30:00",
+      "discharge_date": "2023-06-01 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Acute cardiology"
+    }
+  },
+  "clinical_notes": {
+    "2018-09-15-operative_note": {
+      "visit_key": "2018-09-15",
+      "note_type": "operative_note",
+      "title": "Release of both median nerves at the wrists",
+      "author": "Selin Calvorn, MD",
+      "authored_at": "2018-09-15 14:10:00",
+      "content": "Exposure and findings\nSymptoms on both sides persisted despite night splints. The thenar musculature was preserved but sensation at the thumb and index fingertips was diminished. He elected bilateral decompression after arranging help at home for the early recovery period. At each wrist a thickened transverse ligament compressed the median nerve.\n\nProcedure and recovery\nThe ligaments were released under direct visualization with the motor branches protected. Flexor tissue was unusually thick. Both hands were well perfused at completion. He will return for wound inspection and gradual resumption of fine hand work. The primary team was informed about the tissue appearance in view of the cardiac evaluation."
+    },
+    "2018-05-10-radiology_report": {
+      "visit_key": "base-2",
+      "note_type": "radiology_report",
+      "title": "Initial echo for ankle edema",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2018-05-10 14:10:00",
+      "content": "Findings\nConcentric thickening of the left ventricular walls is present with septal thickness 12 mm in diastole. Systolic contraction appears preserved. Transmitral and tissue velocities support grade II diastolic dysfunction. There is no important stenotic or regurgitant valve lesion. There is no significant effusion.\n\nImpression\nMild concentric thickening with elevated filling pressures. The cause is unclear at this examination. The degree of natriuretic peptide elevation and the bilateral wrist symptoms merit clinical follow-up if thickening or exercise intolerance progresses."
+    },
+    "2020-06-10-radiology_report": {
+      "visit_key": "base-7",
+      "note_type": "radiology_report",
+      "title": "Ventricular filling during admission for congestion",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2020-06-10 14:10:00",
+      "content": "Findings\nSeptal thickness has increased to 14 mm compared with 12 mm two years ago. Both atria are enlarged and mitral inflow is restrictive with reduced annular tissue velocities. Wall motion remains globally preserved. The myocardium has a granular appearance. The inferior vena cava is dilated with reduced inspiratory change.\n\nImpression\nProgressive thickening with grade III diastolic dysfunction during fluid overload. The texture alone is nonspecific. Comparison with right heart pressures and further tissue characterization by cardiac magnetic resonance after decongestion are recommended."
+    },
+    "2019-06-15-radiology_report": {
+      "visit_key": "base-4",
+      "note_type": "radiology_report",
+      "title": "Initial lower limb electrophysiologic study",
+      "author": "Lissen Waverell, MD",
+      "authored_at": "2019-06-15 12:10:00",
+      "content": "Findings\nSensory amplitudes are reduced at the ankles with lesser reduction of distal motor amplitudes. Conduction velocities are relatively preserved without focal block. Needle examination demonstrates chronic neurogenic changes in distal muscles on both sides. Proximal muscles are relatively spared. The pattern extends beyond a single root or entrapment site.\n\nImpression\nLength-dependent axonal sensorimotor polyneuropathy. The accompanying postural symptoms raise concern for autonomic involvement. These findings provide a baseline for comparison if balance or walking deteriorates. Evaluation for systemic causes is in progress."
+    },
+    "2022-06-20-radiology_report": {
+      "visit_key": "base-16",
+      "note_type": "radiology_report",
+      "title": "Comparison of distal nerve function after three years",
+      "author": "Lissen Waverell, MD",
+      "authored_at": "2022-06-20 14:10:00",
+      "content": "Findings\nThe sural responses are now unobtainable and tibial motor amplitudes have fallen on both sides since the earlier study. Chronic denervation is more evident distally, particularly in the intrinsic foot muscles. There is no new focal conduction block. Proximal weakness is limited on examination.\n\nImpression\nInterval progression of a length-dependent axonal neuropathy compatible with his established amyloid disorder. The study precedes any meaningful exposure to the new stabilizer. Gait and sensory function should be assessed in parallel with his postural symptoms."
+    },
+    "2022-06-25-radiology_report": {
+      "visit_key": "2022-06-25",
+      "note_type": "radiology_report",
+      "title": "Median nerve ultrasound following release",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2022-06-25 14:10:00",
+      "content": "Findings\nThe median nerves remain enlarged at both carpal inlets with a maximum cross-sectional area of 18 mm². The overlying transverse ligaments show prior release. There is no discrete compressive cyst, retained fluid or asymmetric mass. The nerve fascicles remain visible on longitudinal images.\n\nImpression\nPersistent nerve enlargement after bilateral decompression. No new focal lesion is apparent to explain the more diffuse sensory difficulties. Correlation with the recent lower limb study is advised before attributing all symptoms to recurrent carpal tunnel entrapment."
+    },
+    "2022-05-10-radiology_report": {
+      "visit_key": "base-14",
+      "note_type": "radiology_report",
+      "title": "Cardiac baseline before tafamidis",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2022-05-10 14:10:00",
+      "content": "Findings\nEnd-diastolic septal thickness is 15 mm with concentric involvement of the remaining walls. The biplane ejection fraction is 55%. Mitral inflow remains restrictive and both atria remain enlarged. There is mild right ventricular wall thickening without a substantial pericardial collection. No major interval valve abnormality.\n\nImpression\nRestrictive filling in the setting of tissue-confirmed cardiac amyloid. Systolic fraction remains preserved despite a high symptom burden and NT-proBNP of 4500. This examination provides a pre-treatment comparison for subsequent assessments."
+    },
+    "2023-06-20-medication_review": {
+      "visit_key": "2023-06-20",
+      "note_type": "medication_review",
+      "title": "Reconciliation of an outside diflunisal trial",
+      "author": "Nara Astorel, MD",
+      "authored_at": "2023-06-20 14:10:00",
+      "content": "Medication reconciliation\nHe brought a newly dispensed bottle of diflunisal 250 mg twice a day, begun five days ago for neuropathic symptoms. He continued tafamidis throughout. He reports more swelling at the ankles. Filtration was 55 mL/min/1.73 m² on the May panel. An outside pharmacogenetics panel reviewed today reports CYP2C9 *1/*3. No anticoagulant is being taken.\n\nClinical assessment\nWe stopped the short diflunisal trial given the risk of fluid retention and renal deterioration with limited reserve. The prescriber and amyloid clinic were contacted directly. He will record weights and standing symptoms while the team reviews his diuretic requirement. Gabapentin remains at 300 mg twice daily."
+    },
+    "2023-08-10-operative_note": {
+      "visit_key": "base-19",
+      "note_type": "operative_note",
+      "title": "Defibrillator implantation after sustained ventricular tachycardia",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2023-08-10 14:10:00",
+      "content": "Exposure and findings\nAmbulatory recordings in June documented sustained ventricular tachycardia associated with presyncope. No transient electrolyte or ischemic trigger was identified on subsequent review. He initially deferred implantation and accepted a wearable device while considering the alternatives with his family. At follow-up he chose secondary prevention after discussion of his amyloid cardiomyopathy and the limits of device protection. A transvenous defibrillator lead was advanced to the right ventricle and secured after satisfactory measurements.\n\nProcedure and recovery\nThe generator was seated in a left prepectoral pocket. Sensing and capture were satisfactory after closure. Monitoring continued on the ward. He received instructions on arm movement, wound inspection and the response to a shock. Device clinic follow-up was arranged before discharge."
+    },
+    "2024-05-10-radiology_report": {
+      "visit_key": "base-22",
+      "note_type": "radiology_report",
+      "title": "Comparison on transthyretin stabilizer therapy",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2024-05-10 14:10:00",
+      "content": "Findings\nEnd-diastolic septal thickness remains 15 mm. The biplane ejection fraction is 52% compared with 55% on the prior study. The device lead traverses the tricuspid valve. Diastolic filling remains abnormal without a new severe valve lesion. There is no hemodynamically important pericardial effusion.\n\nImpression\nThere is no meaningful increase in wall thickness. The small change in systolic fraction should be interpreted with volume status and measurement variability. Neurologic limitation and postural blood pressure may contribute to exertional symptoms despite stable structure."
+    },
+    "2025-05-10-progress_note": {
+      "visit_key": "base-24",
+      "note_type": "progress_note",
+      "title": "Biomarker improvement despite ongoing gait limitation",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2025-05-10 14:10:00",
+      "content": "Interval history and examination\nNT-proBNP is now 2400 compared with 3100 in May 2023 and the pretreatment peak of 4500. Albumin is 3.6 after improved meal frequency and the dietitian no longer finds moderate malnutrition. Filtration remains reduced at 52. He describes less ankle swelling but increasing numbness beneath both feet. No recent defibrillator shock.\n\nAssessment and plan\nWe continued tafamidis free acid 61 mg daily. We discussed why a falling peptide does not measure the sensory neuropathy. His wife will record standing symptoms in relation to diuresis and meals. He has regained six pounds over the last year. The rehab team will assess the handrail and lighting on the stairs at home."
+    },
+    "2026-12-07-consult_note": {
+      "visit_key": "2026-12-07",
+      "note_type": "consult_note",
+      "title": "Near-falls on rising after breakfast",
+      "author": "Lissen Waverell, MD",
+      "authored_at": "2026-12-07 14:10:00",
+      "content": "Clinical findings\nHe has nearly fallen twice when rising from breakfast but has not lost consciousness or felt a device discharge. Supine blood pressure was 118/69 and after three minutes standing 90/56 with reproduction of lightheadedness. Sensation is reduced to the midcalves. Early satiety has returned without renewed major weight loss. NT-proBNP is down to 2280 and eGFR is 51.\n\nOpinion and recommendations\nWe requested the device interrogation, a home pressure diary and a nutrition review. The inherited disease board will consider whether neurologic progression or the timing of morning medication best explains his limitation. For now he will stand with assistance during symptomatic periods. His wife has the contact instructions for new syncope."
+    },
+    "2020-06-10-procedure_note": {
+      "visit_key": "base-7",
+      "note_type": "procedure_note",
+      "title": "Filling pressures after the first two days of IV diuresis",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2020-06-10 14:35:00",
+      "content": "Indication and access\nPersistent exertional breathlessness with high jugular venous pressure, swollen ankles and a progressively thickened left ventricle. Under local anesthesia a balloon catheter was introduced from the right internal jugular vein. Waveforms were reviewed at end expiration.\n\nHemodynamics\nMean right atrial pressure 12 mmHg, pulmonary artery 46/22 with mean 30, wedge 23 and thermodilution output 4.6 L/min. The raised left filling pressure is concordant with the restrictive echo pattern. Sheath removed and hemostasis obtained. Return to the ward for continued monitored diuresis."
+    },
+    "2022-04-05-pathology_report": {
+      "visit_key": "2022-04-05",
+      "note_type": "pathology_report",
+      "title": "Proteomic addendum to the March myocardial specimen",
+      "author": "Ilyan Marreth, MD",
+      "authored_at": "2022-04-05 14:35:00",
+      "content": "Material reviewed\nAreas of birefringent material were isolated from the endomyocardial biopsy of March 15. Proteomic analysis of these deposits detects abundant transthyretin peptides with the associated amyloid protein signature. The profile does not support an immunoglobulin light chain as the principal fibril component.\n\nFinal interpretation\nCardiac transthyretin amyloidosis. The separate blood report of TTR p.Val142Ile establishes the hereditary context. I reviewed the final typing with the cardiac team and sent a copy for his multidisciplinary visit."
+    },
+    "2023-06-01-history_and_physical": {
+      "visit_key": "2023-06-01",
+      "note_type": "history_and_physical",
+      "title": "Rapid regular ventricular rhythm during seated presyncope",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2023-06-01 14:35:00",
+      "content": "Present illness\nHe felt his heart racing and his vision dimmed as he sat at the breakfast table. The symptoms stopped before the ambulance arrived. He did not stand before the spell. The monitor worn since May 26 records a 38-second run of monomorphic ventricular tachycardia at 174 beats per minute with spontaneous return to sinus rhythm during the diary event.\n\nInitial plan\nNo chest pain or new ischemic ECG changes. Potassium 4.3 and magnesium 2.1. Transfer for monitored assessment of reversible causes and discussion of secondary prevention in the context of infiltrative disease. He will avoid driving pending specialist review."
+    },
+    "follow-up-3": {
+      "visit_key": "base-3",
+      "note_type": "progress_note",
+      "title": "Morning diuresis and salt exposure at work",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2019-03-12 18:13:00",
+      "content": "Weight diary\nWeight is 195 lb today. He passes urine several times after the first furosemide dose. On days spent in the workshop he eats soup from a tin and notices a deeper sock line by supper. No breathlessness lying flat. There is mild symmetric ankle edema.\n\nAgreement with patient\nHe will take a packed lunch for the next fortnight and put a mark beside each day with swelling. Leave furosemide at 80 mg twice a day and spironolactone at 25 mg daily pending review of the diary."
+    },
+    "follow-up-5": {
+      "visit_key": "base-5",
+      "note_type": "progress_note",
+      "title": "Exertional limitation with a postural pressure drop",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2019-09-20 18:11:00",
+      "content": "Symptoms\nHe can manage light finishing work seated but now rests before carrying a chair upstairs. Swelling has returned around both ankles. He also describes greying of his vision when he stands at the bench. The June neurology record shows a fall in systolic pressure from 128 to 103 mmHg.\n\nAssessment\nCongestion is only part of his limitation. I am reluctant to intensify diuresis on the basis of the ankle examination alone. We will compare morning and afternoon symptoms with weights and review the unexplained axonal neuropathy with neurology."
+    },
+    "follow-up-6": {
+      "visit_key": "base-6",
+      "note_type": "progress_note",
+      "title": "Change in grip and fit of work clothes",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2020-03-15 18:10:00",
+      "content": "Patient account\nHe has taken in his belt twice although his ankles still swell by evening. A full lunch leaves him uncomfortable for the rest of the afternoon. The release procedures relieved nocturnal tingling, but he struggles to turn a small screwdriver and has lost confidence on the shop steps.\n\nExamination and plan\nReduced finger pinch on both sides and diminished vibration at the toes. The pattern extends beyond the median nerves. Arrange nutrition and chemistry assessment with the next cardiac blood draw. He will bring an intake record and his wife will help track weight."
+    },
+    "follow-up-20": {
+      "visit_key": "base-20",
+      "note_type": "medication_review",
+      "title": "Reconciliation of outside pain medicines",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2023-11-15 17:56:00",
+      "content": "Medication check\nHe brought his pharmacy list and the bottles he uses. Diflunisal remains on an old printout but he has taken none since the June review. Ankle swelling eased when he stopped it. Gabapentin 300 mg twice daily helps the burning at night, with some morning grogginess. No shock from the defibrillator since implantation.\n\nDisposition\nWe crossed out the obsolete entry on his copy and sent the corrected list to his primary clinician. He will report recurrent swelling and avoid using leftover tablets for breakthrough foot pain."
+    },
+    "follow-up-21": {
+      "visit_key": "base-21",
+      "note_type": "progress_note",
+      "title": "Lightheadedness between bed and bathroom",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2024-03-14 17:55:00",
+      "content": "History\nOn waking he walks directly to the bathroom and has had to steady himself on the door frame. There is no preceding rapid heartbeat, loss of awareness or device therapy. By the time he is dressed he can cross the room comfortably. Distal sensation remains poor.\n\nHome safety\nHis wife can place a chair at the bedside. He will sit before standing, keep the route clear and record early symptoms against the timing of furosemide. We reviewed the reason the outside midodrine trial was stopped. No new prescription today."
+    },
+    "follow-up-23": {
+      "visit_key": "base-23",
+      "note_type": "progress_note",
+      "title": "Evening pain and smaller meals",
+      "author": "Inez Sorevin, MD",
+      "authored_at": "2024-11-20 17:53:00",
+      "content": "Interval review\nBurning now reaches above both ankles by the end of the day. He sleeps better with the evening gabapentin but occasionally naps after breakfast. His appetite is best before noon. He has been splitting the evening meal into two portions and finishing both on most days.\n\nPlan with dietetics\nBring a list of the snacks he can tolerate without early fullness and compare their sodium content at the next nutrition review. We will follow weight and standing tolerance before considering any increase in a sedating analgesic."
+    },
+    "follow-up-25": {
+      "visit_key": "base-25",
+      "note_type": "medication_review",
+      "title": "Coordinating breakfast, travel and diuretic doses",
+      "author": "Elian Veylor, MD",
+      "authored_at": "2025-09-15 17:51:00",
+      "content": "Reconciliation\nHe sometimes postpones his first furosemide until after a morning appointment, then brings the two doses close together. The lightheaded spells occur on ordinary mornings too, particularly when he stands to clear the breakfast table. He continues tafamidis 61 mg daily and gabapentin twice a day.\n\nPractical arrangements\nHis wife will drive to appointments. We agreed on a written record of meal times, both diuretic doses and symptoms on standing. He will review scheduling with cardiology before changing the daily amount."
+    }
+  },
+  "imaging_series": {
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.114986845511747114672020479613289433703",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Apical chamber loops",
+      "num_instances": 16
+    },
+    "base-0-3": {
+      "study_key": "base-0",
+      "series_uid": "2.25.181334882921450922192453161235386372523",
+      "series_number": 3,
+      "modality": "US",
+      "description": "Continuous and pulsed wave Doppler",
+      "num_instances": 11
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.148786932912907857781850751519329942483",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Apical chamber loops",
+      "num_instances": 16
+    },
+    "base-1-3": {
+      "study_key": "base-1",
+      "series_uid": "2.25.218839026803348618622010762439816321738",
+      "series_number": 3,
+      "modality": "US",
+      "description": "Continuous and pulsed wave Doppler",
+      "num_instances": 11
+    },
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.111375633866154419242143727667651759485",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Native T1 map",
+      "num_instances": 9
+    },
+    "base-2-3": {
+      "study_key": "base-2",
+      "series_uid": "2.25.148665459509253160340554529275791975414",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Delayed enhancement",
+      "num_instances": 78
+    },
+    "base-2-4": {
+      "study_key": "base-2",
+      "series_uid": "2.25.19425405156550693163057711086597079670",
+      "series_number": 4,
+      "modality": "MR",
+      "description": "Extracellular volume map",
+      "num_instances": 8
+    },
+    "base-3-2": {
+      "study_key": "base-3",
+      "series_uid": "2.25.161755236464375990959915075291548700038",
+      "series_number": 2,
+      "modality": "NM",
+      "description": "Cardiac SPECT",
+      "num_instances": 60
+    },
+    "base-4-2": {
+      "study_key": "base-4",
+      "series_uid": "2.25.106422947390294362694483690454661742343",
+      "series_number": 2,
+      "modality": "EMG",
+      "description": "Needle examination",
+      "num_instances": 8
+    },
+    "base-5-2": {
+      "study_key": "base-5",
+      "series_uid": "2.25.298700038869148414031051403415314457718",
+      "series_number": 2,
+      "modality": "EMG",
+      "description": "Needle examination",
+      "num_instances": 8
+    },
+    "base-6-2": {
+      "study_key": "base-6",
+      "series_uid": "2.25.218038370653379218054420708992073806754",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Longitudinal median nerves",
+      "num_instances": 4
+    },
+    "base-7-2": {
+      "study_key": "base-7",
+      "series_uid": "2.25.163245452754424676829749447301721620031",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Apical chamber loops",
+      "num_instances": 16
+    },
+    "base-7-3": {
+      "study_key": "base-7",
+      "series_uid": "2.25.165448352225323711221120086526650613816",
+      "series_number": 3,
+      "modality": "US",
+      "description": "Continuous and pulsed wave Doppler",
+      "num_instances": 11
+    },
+    "base-8-2": {
+      "study_key": "base-8",
+      "series_uid": "2.25.239561018610130899498208543522867487039",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Apical chamber loops",
+      "num_instances": 16
+    },
+    "base-8-3": {
+      "study_key": "base-8",
+      "series_uid": "2.25.317069178896622073372055233489625820651",
+      "series_number": 3,
+      "modality": "US",
+      "description": "Continuous and pulsed wave Doppler",
+      "num_instances": 11
+    }
+  },
+  "imaging_measurements": {
+    "base-0-0": {
+      "study_key": "base-0",
+      "measurement_name": "Septal thickness at end diastole",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Interventricular septum",
+      "value_numeric": 12,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2018-05-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-0"
+    },
+    "base-1-0": {
+      "study_key": "base-1",
+      "measurement_name": "Septal thickness at end diastole",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Interventricular septum",
+      "value_numeric": 14,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2020-06-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-1"
+    },
+    "base-2-0": {
+      "study_key": "base-2",
+      "measurement_name": "Native myocardial T1",
+      "measurement_type": "relaxation_time",
+      "target_lesion": false,
+      "body_site": "Septal myocardium",
+      "value_numeric": 1150,
+      "unit": "ms",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2020-12-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-2-2"
+    },
+    "base-2-1": {
+      "study_key": "base-2",
+      "measurement_name": "Myocardial extracellular volume",
+      "measurement_type": "volume_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 0.55,
+      "unit": "{ratio}",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2020-12-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-2-4"
+    },
+    "base-3-0": {
+      "study_key": "base-3",
+      "measurement_name": "Heart to contralateral ratio",
+      "measurement_type": "uptake_ratio",
+      "target_lesion": false,
+      "body_site": "Myocardium",
+      "value_numeric": 1.8,
+      "unit": "{ratio}",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2021-06-20 12:15:00",
+      "source": "clinician",
+      "series_key": "base-3"
+    },
+    "base-6-0": {
+      "study_key": "base-6",
+      "measurement_name": "Median nerve area",
+      "measurement_type": "area",
+      "target_lesion": false,
+      "body_site": "Carpal tunnel",
+      "laterality": "bilateral",
+      "value_numeric": 18,
+      "unit": "mm²",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2022-06-25 12:15:00",
+      "source": "clinician",
+      "series_key": "base-6"
+    },
+    "base-7-0": {
+      "study_key": "base-7",
+      "measurement_name": "Septal thickness at end diastole",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Interventricular septum",
+      "value_numeric": 15,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2022-05-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-7"
+    },
+    "base-7-1": {
+      "study_key": "base-7",
+      "measurement_name": "Biplane LVEF",
+      "measurement_type": "ejection_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 55,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2022-05-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-7-2"
+    },
+    "base-8-0": {
+      "study_key": "base-8",
+      "measurement_name": "Septal thickness at end diastole",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Interventricular septum",
+      "value_numeric": 15,
+      "unit": "mm",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2024-05-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-8"
+    },
+    "base-8-1": {
+      "study_key": "base-8",
+      "measurement_name": "Biplane LVEF",
+      "measurement_type": "ejection_fraction",
+      "target_lesion": false,
+      "body_site": "Left ventricle",
+      "laterality": "left",
+      "value_numeric": 52,
+      "unit": "%",
+      "measured_by": "Roya Fenwicke, MD",
+      "measured_at": "2024-05-10 12:15:00",
+      "source": "clinician",
+      "series_key": "base-8-2"
+    }
+  }
+}

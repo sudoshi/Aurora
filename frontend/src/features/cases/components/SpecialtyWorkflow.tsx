@@ -1,376 +1,52 @@
-import { useState, useEffect } from "react";
-import {
-  Layout,
-  BookOpen,
-  Users,
-  CheckSquare,
-  Loader2,
-  AlertCircle,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { humanize } from "@/lib/dates";
+import { useCaseTemplate, useCaseTemplates } from "../hooks/useCaseTemplates";
+import type { CaseTemplate } from "../types/case";
 
-// ── Types ───────────────────────────────────────────────────────────────────
+const words = (values: string[] | null | undefined) => (values ?? []).map(humanize).join(", ");
 
-interface CaseTemplate {
-  id: number;
-  name: string;
-  slug: string;
-  specialty: string;
-  case_type: string;
-  description: string;
-  clinical_question_prompt: string;
-  recommended_tabs: string[];
-  decision_types: string[];
-  guideline_sets: string[];
-  default_team_roles: string[];
+function Fact({ term, children }: { term: string; children: ReactNode }) {
+  return children ? <><dt>{term}</dt><dd>{children}</dd></> : null;
 }
 
-interface SpecialtyWorkflowProps {
-  templateSlug: string;
-  onTabSelect?: (tab: string) => void;
-  onDecisionTypeSelect?: (type: string) => void;
-  className?: string;
-}
-
-// ── Tab display config ──────────────────────────────────────────────────────
-
-const TAB_LABELS: Record<string, string> = {
-  imaging: "Imaging",
-  imaging_3d: "3D Imaging",
-  anatomy: "Anatomy",
-  pathology: "Pathology",
-  genomics: "Genomics",
-  medications: "Medications",
-  labs: "Labs",
-  vitals: "Vitals",
-  clinical_notes: "Clinical Notes",
-  treatment_history: "Treatment History",
-  clinical_trials: "Clinical Trials",
-  biomarkers: "Biomarkers",
-  phenotype: "Phenotype",
-  family_history: "Family History",
-  prior_workup: "Prior Workup",
-  similar_patients: "Similar Patients",
-  conditions: "Conditions",
-  comorbidities: "Comorbidities",
-  risk_scores: "Risk Scores",
-  anesthesia_notes: "Anesthesia",
-  social_history: "Social History",
-  drug_interactions: "Drug Interactions",
-};
-
-const DECISION_LABELS: Record<string, string> = {
-  treatment_recommendation: "Treatment Recommendation",
-  staging_consensus: "Staging Consensus",
-  surgical_candidacy: "Surgical Candidacy",
-  radiation_planning: "Radiation Planning",
-  systemic_therapy: "Systemic Therapy",
-  clinical_trial_eligibility: "Clinical Trial Eligibility",
-  variant_interpretation: "Variant Interpretation",
-  targeted_therapy_recommendation: "Targeted Therapy",
-  clinical_trial_matching: "Trial Matching",
-  biomarker_assessment: "Biomarker Assessment",
-  germline_referral: "Germline Referral",
-  companion_diagnostic: "Companion Diagnostic",
-  differential_diagnosis: "Differential Diagnosis",
-  additional_testing: "Additional Testing",
-  phenotype_matching: "Phenotype Matching",
-  variant_reclassification: "Variant Reclassification",
-  specialist_referral: "Specialist Referral",
-  research_enrollment: "Research Enrollment",
-  surgical_approach: "Surgical Approach",
-  risk_assessment: "Risk Assessment",
-  perioperative_planning: "Perioperative Planning",
-  anesthesia_strategy: "Anesthesia Strategy",
-  neoadjuvant_therapy: "Neoadjuvant Therapy",
-  reconstruction_plan: "Reconstruction Plan",
-  complication_contingency: "Complication Contingency",
-  treatment_optimization: "Treatment Optimization",
-  medication_reconciliation: "Medication Reconciliation",
-  care_coordination: "Care Coordination",
-  goals_of_care: "Goals of Care",
-  risk_stratification: "Risk Stratification",
-  discharge_planning: "Discharge Planning",
-};
-
-const ROLE_LABELS: Record<string, string> = {
-  medical_oncologist: "Medical Oncologist",
-  surgical_oncologist: "Surgical Oncologist",
-  radiation_oncologist: "Radiation Oncologist",
-  pathologist: "Pathologist",
-  radiologist: "Radiologist",
-  oncology_nurse: "Oncology Nurse",
-  tumor_board_coordinator: "TB Coordinator",
-  molecular_pathologist: "Molecular Pathologist",
-  genetic_counselor: "Genetic Counselor",
-  bioinformatician: "Bioinformatician",
-  clinical_trial_coordinator: "Trial Coordinator",
-  pharmacologist: "Pharmacologist",
-  clinical_geneticist: "Clinical Geneticist",
-  referring_specialist: "Referring Specialist",
-  metabolic_specialist: "Metabolic Specialist",
-  care_coordinator: "Care Coordinator",
-  primary_surgeon: "Primary Surgeon",
-  assisting_surgeon: "Assisting Surgeon",
-  anesthesiologist: "Anesthesiologist",
-  interventional_radiologist: "IR",
-  surgical_nurse: "Surgical Nurse",
-  patient_navigator: "Patient Navigator",
-  internist: "Internist",
-  hospitalist: "Hospitalist",
-  clinical_pharmacist: "Clinical Pharmacist",
-  social_worker: "Social Worker",
-  consulting_specialist: "Consulting Specialist",
-  primary_nurse: "Primary Nurse",
-};
-
-const SPECIALTY_ACCENT: Record<string, string> = {
-  Oncology: "#F0607A",
-  "Genomic Medicine": "#A78BFA",
-  "Rare Disease": "#F59E0B",
-  Surgery: "#60A5FA",
-  "Internal Medicine": "#2DD4BF",
-};
-
-// ── Component ───────────────────────────────────────────────────────────────
-
-export default function SpecialtyWorkflow({
-  templateSlug,
-  onTabSelect,
-  onDecisionTypeSelect,
-  className,
-}: SpecialtyWorkflowProps) {
-  const [template, setTemplate] = useState<CaseTemplate | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function fetchTemplate() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const token = localStorage.getItem("auth_token");
-        const response = await fetch("/api/case-templates", {
-          headers: {
-            Accept: "application/json",
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch templates: ${response.status}`);
-        }
-
-        const json = await response.json();
-        const templates: CaseTemplate[] = json.data ?? json;
-        const found = templates.find(
-          (t: CaseTemplate) => t.slug === templateSlug,
-        );
-
-        if (!cancelled) {
-          if (found) {
-            setTemplate(found);
-            setActiveTab(found.recommended_tabs[0] ?? null);
-          } else {
-            setError(`Template "${templateSlug}" not found`);
-          }
-          setLoading(false);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load template",
-          );
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchTemplate();
-    return () => {
-      cancelled = true;
-    };
-  }, [templateSlug]);
-
-  if (loading) {
-    return (
-      <div className={cn("flex items-center justify-center p-8", className)}>
-        <Loader2 className="h-5 w-5 animate-spin text-[var(--color-text-secondary)]" />
-        <span className="ml-2 text-sm text-[var(--color-text-secondary)]">
-          Loading workflow template...
-        </span>
-      </div>
-    );
-  }
-
-  if (error || !template) {
-    return (
-      <div
-        className={cn(
-          "flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-4",
-          className,
-        )}
-      >
-        <AlertCircle className="h-4 w-4 text-[#F0607A]" />
-        <span className="text-sm text-[var(--color-text-secondary)]">
-          {error ?? "Template not found"}
-        </span>
-      </div>
-    );
-  }
-
-  const accent = SPECIALTY_ACCENT[template.specialty] ?? "#2DD4BF";
-
-  function handleTabClick(tab: string) {
-    setActiveTab(tab);
-    onTabSelect?.(tab);
-  }
-
-  function handleDecisionClick(type: string) {
-    onDecisionTypeSelect?.(type);
-  }
-
+/** What a board template prepares: its question, agenda, inputs, roles and stages. */
+export function TemplateGuide({ template }: { template: CaseTemplate }) {
   return (
-    <div
-      className={cn(
-        "rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden",
-        className,
-      )}
-    >
-      {/* Header */}
-      <div
-        className="px-5 py-4 border-b border-[var(--color-border)]"
-        style={{ borderLeftWidth: 3, borderLeftColor: accent }}
-      >
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-base font-semibold text-[var(--color-text-primary)]">
-              {template.name}
-            </h3>
-            <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
-              {template.specialty} &middot; {template.case_type.replace(/_/g, " ")}
-            </p>
-          </div>
-          <span
-            className="rounded-full px-2.5 py-0.5 text-xs font-medium"
-            style={{ backgroundColor: `${accent}15`, color: accent }}
-          >
-            {template.specialty}
-          </span>
-        </div>
-        <p className="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">
-          {template.description}
-        </p>
-      </div>
+    <>
+      {template.clinical_question_prompt && <p className="prose" style={{ marginBottom: 12 }}>{template.clinical_question_prompt}</p>}
+      <dl className="definition">
+        <Fact term="Agenda">{(template.agenda ?? []).join(", ")}</Fact>
+        <Fact term="Decisions">{words(template.decision_types)}</Fact>
+        <Fact term="Guidelines">{(template.guideline_sets ?? []).join(", ")}</Fact>
+        <Fact term="Roles">{words(template.default_team_roles)}</Fact>
+        <Fact term="Review first">{words(template.recommended_tabs)}</Fact>
+        <Fact term="Board inputs">{(template.data_schema ?? []).map((f) => f.label).join(", ")}</Fact>
+        <Fact term="Candidacy">{(template.candidacy_rubric ?? []).map((r) => r.label).join(", ")}</Fact>
+        <Fact term="Stages">{words(template.state_machine?.states)}</Fact>
+        <Fact term="Time model">{humanize(template.time_model)}</Fact>
+      </dl>
+    </>
+  );
+}
 
-      {/* Clinical Question */}
-      <div className="px-5 py-3 border-b border-[var(--color-border)] bg-[var(--color-surface-elevated)]">
-        <p className="text-xs font-medium text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
-          Clinical Question
-        </p>
-        <p className="text-sm text-[var(--color-text-primary)] italic">
-          &ldquo;{template.clinical_question_prompt}&rdquo;
-        </p>
-      </div>
-
-      {/* Recommended Data Tabs */}
-      <div className="px-5 py-4 border-b border-[var(--color-border)]">
-        <div className="flex items-center gap-1.5 mb-3">
-          <Layout className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
-          <span className="text-xs font-medium text-[var(--color-text-secondary)] uppercase tracking-wider">
-            Recommended Data Tabs
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {template.recommended_tabs.map((tab) => {
-            const isActive = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                onClick={() => handleTabClick(tab)}
-                className={cn(
-                  "rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
-                  isActive
-                    ? "text-white"
-                    : "bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
-                )}
-                style={
-                  isActive
-                    ? { backgroundColor: accent }
-                    : undefined
-                }
-              >
-                {TAB_LABELS[tab] ?? tab.replace(/_/g, " ")}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Decision Types */}
-      <div className="px-5 py-4 border-b border-[var(--color-border)]">
-        <div className="flex items-center gap-1.5 mb-3">
-          <CheckSquare className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
-          <span className="text-xs font-medium text-[var(--color-text-secondary)] uppercase tracking-wider">
-            Decision Types
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {template.decision_types.map((dt) => (
-            <button
-              key={dt}
-              onClick={() => handleDecisionClick(dt)}
-              className="rounded-md bg-[var(--color-surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
-            >
-              {DECISION_LABELS[dt] ?? dt.replace(/_/g, " ")}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Guidelines */}
-      <div className="px-5 py-4 border-b border-[var(--color-border)]">
-        <div className="flex items-center gap-1.5 mb-3">
-          <BookOpen className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
-          <span className="text-xs font-medium text-[var(--color-text-secondary)] uppercase tracking-wider">
-            Applicable Guidelines
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {template.guideline_sets.map((g) => (
-            <span
-              key={g}
-              className="rounded-md bg-[var(--color-surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)]"
-            >
-              {g.replace(/_/g, " ")}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Team Roles */}
-      <div className="px-5 py-4">
-        <div className="flex items-center gap-1.5 mb-3">
-          <Users className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
-          <span className="text-xs font-medium text-[var(--color-text-secondary)] uppercase tracking-wider">
-            Suggested Team Composition
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {template.default_team_roles.map((role) => (
-            <span
-              key={role}
-              className="rounded-md border border-[var(--color-border)] px-2.5 py-1 text-xs text-[var(--color-text-secondary)]"
-            >
-              {ROLE_LABELS[role] ?? role.replace(/_/g, " ")}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
+/** The guide for a case: its own template, or the one written for its case type. */
+export function SpecialtyWorkflow({ templateSlug, caseType }: { templateSlug?: string | null; caseType: string }) {
+  const templates = useCaseTemplates();
+  const matched = templates.data?.find((t) => t.case_type === caseType);
+  const slug = templateSlug ?? matched?.slug ?? null;
+  const detail = useCaseTemplate(slug);
+  if (detail.isError || templates.isError) {
+    return <QueryErrorState compact message="Unable to load the board guide." onRetry={() => (detail.isError ? detail.refetch() : templates.refetch())} isRetrying={detail.isFetching || templates.isFetching} />;
+  }
+  if (!detail.data) return null;
+  return (
+    <details className="panel guide">
+      <summary>
+        <h2 className="section-title">Board guide</h2>
+        <span className="section-note" style={{ order: 1, flexBasis: "100%" }}>{detail.data.name}{templateSlug ? "" : ", suggested for this case type"}</span>
+      </summary>
+      <TemplateGuide template={detail.data} />
+    </details>
   );
 }

@@ -1,146 +1,34 @@
 import type { ConditionEra, DrugEra } from "../types/profile";
+import { dateMs, eventDates } from "../utils/events";
 
-interface EraTimelineProps {
-  conditionEras: ConditionEra[];
-  drugEras: DrugEra[];
-}
+interface Era { key: string; lane: "condition" | "medication"; name: string; start: string; end: string | null; note: string }
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-function EraBar({
-  startDate,
-  endDate,
-  minDate,
-  maxDate,
-  color,
-}: {
-  startDate: string;
-  endDate: string;
-  minDate: number;
-  maxDate: number;
-  color: string;
-}) {
-  const range = maxDate - minDate || 1;
-  const start = new Date(startDate).getTime();
-  const end = new Date(endDate).getTime();
-  const left = ((start - minDate) / range) * 100;
-  const width = Math.max(((end - start) / range) * 100, 0.5);
+/** Unbroken periods of a problem or a drug, merged from the separate entries. */
+export function EraTimeline({ conditionEras, drugEras }: { conditionEras: ConditionEra[]; drugEras: DrugEra[] }) {
+  const eras: Era[] = [
+    ...conditionEras.map((e): Era => ({ key: `c${e.id}`, lane: "condition", name: e.condition_name, start: e.start_date, end: e.end_date, note: e.occurrence_count > 1 ? `, ${e.occurrence_count} entries` : "" })),
+    ...drugEras.map((e): Era => ({ key: `d${e.id}`, lane: "medication", name: e.drug_name, start: e.start_date, end: e.end_date, note: e.gap_days > 0 ? `, ${e.gap_days} days without a supply` : "" })),
+  ].sort((a, b) => a.lane.localeCompare(b.lane) || dateMs(a.start) - dateMs(b.start));
+  if (eras.length === 0) return null;
+  const now = Date.now();
+  const min = Math.min(...eras.map((e) => dateMs(e.start)));
+  const span = Math.max(now, ...eras.map((e) => (e.end ? dateMs(e.end) : now))) - min || 1;
+  const at = (ms: number) => ((ms - min) / span) * 100;
 
   return (
-    <div
-      className="absolute top-0 h-full rounded-sm"
-      style={{
-        left: `${left}%`,
-        width: `${width}%`,
-        backgroundColor: color,
-        opacity: 0.7,
-      }}
-    />
-  );
-}
-
-export function EraTimeline({ conditionEras, drugEras }: EraTimelineProps) {
-  const allDates = [
-    ...conditionEras.flatMap((e) => [
-      new Date(e.start_date).getTime(),
-      new Date(e.end_date).getTime(),
-    ]),
-    ...drugEras.flatMap((e) => [
-      new Date(e.start_date).getTime(),
-      new Date(e.end_date).getTime(),
-    ]),
-  ];
-
-  if (allDates.length === 0) {
-    return (
-      <div className="rounded-lg border border-dashed border-[var(--border-default)] bg-[var(--surface-raised)] p-6 text-center">
-        <p className="text-xs text-[var(--text-muted)]">No era data available</p>
-      </div>
-    );
-  }
-
-  const minDate = Math.min(...allDates);
-  const maxDate = Math.max(...allDates);
-
-  return (
-    <div className="space-y-4">
-      {conditionEras.length > 0 && (
-        <div>
-          <h4 className="text-xs font-semibold text-[var(--domain-condition)] mb-2 uppercase tracking-wider">
-            Condition Eras ({conditionEras.length})
-          </h4>
-          <div className="space-y-1">
-            {conditionEras.map((era) => (
-              <div key={era.id} className="flex items-center gap-3 group">
-                <div className="w-48 shrink-0 truncate">
-                  <span className="text-xs text-[var(--text-primary)]">{era.condition_name}</span>
-                </div>
-                <div className="flex-1 relative h-4 rounded bg-[var(--surface-overlay)] border border-[var(--border-default)]">
-                  <EraBar
-                    startDate={era.start_date}
-                    endDate={era.end_date}
-                    minDate={minDate}
-                    maxDate={maxDate}
-                    color="#00D68F"
-                  />
-                </div>
-                <div className="w-28 shrink-0 text-right">
-                  <span className="text-[10px] text-[var(--text-muted)]">
-                    {formatDate(era.start_date)} - {formatDate(era.end_date)}
-                  </span>
-                </div>
-                <div className="w-12 shrink-0 text-right">
-                  <span className="text-[10px] font-mono text-[var(--text-ghost)]">
-                    x{era.occurrence_count}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {drugEras.length > 0 && (
-        <div>
-          <h4 className="text-xs font-semibold text-[var(--domain-drug)] mb-2 uppercase tracking-wider">
-            Drug Eras ({drugEras.length})
-          </h4>
-          <div className="space-y-1">
-            {drugEras.map((era) => (
-              <div key={era.id} className="flex items-center gap-3 group">
-                <div className="w-48 shrink-0 truncate">
-                  <span className="text-xs text-[var(--text-primary)]">{era.drug_name}</span>
-                </div>
-                <div className="flex-1 relative h-4 rounded bg-[var(--surface-overlay)] border border-[var(--border-default)]">
-                  <EraBar
-                    startDate={era.start_date}
-                    endDate={era.end_date}
-                    minDate={minDate}
-                    maxDate={maxDate}
-                    color="#60A5FA"
-                  />
-                </div>
-                <div className="w-28 shrink-0 text-right">
-                  <span className="text-[10px] text-[var(--text-muted)]">
-                    {formatDate(era.start_date)} - {formatDate(era.end_date)}
-                  </span>
-                </div>
-                <div className="w-12 shrink-0 text-right">
-                  <span className="text-[10px] font-mono text-[var(--text-ghost)]">
-                    x{era.exposure_count}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+    <>
+      <div className="section-head"><h2 className="section-title">Continuous periods</h2><span className="lane-legend"><span className="lane-key lane-condition">Problem</span><span className="lane-key lane-medication">Medication</span></span></div>
+      <ul className="eras">
+        {eras.map((e) => {
+          const left = at(dateMs(e.start));
+          const dates = `${eventDates({ start_date: e.start, end_date: e.end })}${e.end ? "" : " to now"}${e.note}`;
+          return (
+            <li key={e.key} title={dates}><span className="era-name">{e.name}</span>
+              <span className="era-track"><span className={`era-bar lane-${e.lane} ${e.end ? "" : "is-open"}`} style={{ left: `${left}%`, width: `${Math.max(at(e.end ? dateMs(e.end) : now) - left, 0.8)}%` }} /></span>
+              <span className="row-meta">{dates}</span></li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

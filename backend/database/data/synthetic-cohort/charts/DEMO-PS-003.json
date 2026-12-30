@@ -1,0 +1,3000 @@
+{
+  "patient_identifiers": {
+    "chart": {
+      "identifier_type": "hospital_mrn",
+      "identifier_value": "DEMO-PS-003",
+      "source_system": "Aster Vale"
+    },
+    "exchange": {
+      "identifier_type": "research_id",
+      "identifier_value": "SIM-4BDC3617",
+      "source_system": "Aurora fictional roster"
+    }
+  },
+  "repairs": {
+    "measurements": {
+      "base-0": {
+        "sha256": "65e983b622056cc30c3ec72fe3e0bdf7f7d06e00e495ee6505455c2b93393641",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "g/dL"
+        }
+      },
+      "base-1": {
+        "sha256": "9dfe9535131cab5dcdd50fa742c6d943f4a0eb3e61b040cecc785b726e74c53e",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "%"
+        }
+      },
+      "base-2": {
+        "sha256": "be2024ccba0ce0b2d962abe722092132af5741f55f0fdbebb4fcf19d927902d1",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N",
+          "measurement_name": "Platelets"
+        },
+        "earlier": {
+          "ca8d4c88d8a68a21de204154bb8f20809e6774d9a7b9fe5342f76c317b316544": [
+            "measurement_name"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "e03dfeb0d6b50bfebb5dc25ae3c8b7d7be5dce40cda3a1424289a7b0cc37a775",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "10*3/uL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-4": {
+        "sha256": "8deb435f8c488770dc92a889a3f747758068471ccba2a1823a463bd3a0047763",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "%"
+        }
+      },
+      "base-5": {
+        "sha256": "f8d3ac6ab832ad1c5af53b5726ab6d75f1ba80319839da8bb9d9c522a6f4fe6f",
+        "set": {
+          "concept_code": "15061-5",
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mIU/mL"
+        }
+      },
+      "base-6": {
+        "sha256": "5d7e9f716312ae6e5fb5f81e78b033b0b89af90c5b1b6204f432b36c54ba2cb9",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "ng/mL"
+        }
+      },
+      "base-7": {
+        "sha256": "3cfbaca7ca1b8f94cbf6d4d2099a92397d0674117f7339501e9ee462261ae7e7",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "{ratio}",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-8": {
+        "sha256": "efc722cdf21c62ef6e8deb2fa5eb55eac1beb8a5f717f17024af6e4bece58b13",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "s",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-9": {
+        "sha256": "667042cc93ae651d553bde460f6dd1177e5e452156a9a4aa58fb907992d2c1a9",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-10": {
+        "sha256": "400bdae7bd2f9c4e326bd3cf40d1c64846f25197594870f9d14a32689251e9fa",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mg/L FEU",
+          "reference_range_low": 0
+        }
+      },
+      "base-11": {
+        "sha256": "6f7601ef894eb7b23ed1ba1e858be09fec04163b7d1b19de7d6636ffa2a3ccf0",
+        "set": {
+          "concept_code": "49700-8",
+          "measured_at": "2026-02-10 09:15:00",
+          "unit": "nmol/L",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-12": {
+        "sha256": "2be9466e75d3aa19f436c821b79168f2880866319ff59437acdf311e082d8988",
+        "set": {
+          "concept_code": "40851-8",
+          "measured_at": "2026-02-10 09:15:00",
+          "unit": "nmol/L",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-13": {
+        "sha256": "c6666eb441f3dc57236392b98271cbbd7d2967741a9ba206c71913eeb800248d",
+        "set": {
+          "concept_code": "2609-6",
+          "measured_at": "2026-02-10 09:15:00",
+          "unit": "ug/24h",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-14": {
+        "sha256": "3952553b20adfac003b85752571275a9eb012b1241c7ef56169089d8af67ba85",
+        "set": {
+          "concept_code": "3122-9",
+          "measured_at": "2026-02-10 09:15:00",
+          "unit": "mg/24h",
+          "reference_range_low": 0,
+          "abnormal_flag": "N"
+        }
+      },
+      "base-15": {
+        "sha256": "0da5ad29c6a51c223ad4ba9cc72106bf9c7c413acc9f94d69e29b529cfc3edd6",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mm[Hg]"
+        }
+      },
+      "base-16": {
+        "sha256": "4e3c04860c485c0ae8d85f53b8798301157c05dab19be1fc67809564eb3a550c",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mm[Hg]"
+        }
+      },
+      "base-17": {
+        "sha256": "e61e5b23cfc3f4733f1e6ecb0ea68a42d9376f44e8254041c08ff415ee5fc93b",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "[pH]",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-18": {
+        "sha256": "ed962a6662532f6dc0874a1cb61dd28afec4eac03568a1f8de7c47c851bf0905",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "%"
+        }
+      },
+      "base-19": {
+        "sha256": "d2f295eabcd8c22db86fd233c03f9be1d996ab2dd0a734d12d293d5bfc667dfd",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mm[Hg]",
+          "reference_range_low": 0,
+          "value_numeric": 49
+        },
+        "earlier": {
+          "2e07b41ec1ce27008300daf3ae118272e58e5a140e2c09dc399cf8544e0844ef": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-20": {
+        "sha256": "c19535724f2836af5b5be30cc89272d00135cf58a866e18a3c9d43635d4089f2",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mg/dL",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-21": {
+        "sha256": "6698cce98915a392ba650ce9a449724ca1417ba9e061b8e59b45d3ebf9da7ba1",
+        "set": {
+          "concept_code": "98979-8",
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "mL/min/{1.73_m2}",
+          "reference_range_high": 130,
+          "abnormal_flag": "N",
+          "value_numeric": 115
+        },
+        "earlier": {
+          "b737492c52e70eacae37ef864640e786928f1288a7688a3eed9fface2323a21e": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-22": {
+        "sha256": "1a44bdc8b880a22a9dd9ac514e989d7d86f81cc63b9d5edbc87d7043f7f08045",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "base-23": {
+        "sha256": "7572d31ca9ac637941e930df14dec9ed7a7cc9d3340eabe4f5ce4fb4a0bd4a8c",
+        "set": {
+          "measured_at": "2026-02-15 09:15:00",
+          "unit": "U/L",
+          "abnormal_flag": "N"
+        }
+      },
+      "hct-2026-02-15": {
+        "sha256": "3dd577e74bff5884542d70403a5265d6057f44c76841c85eae94c2eed06a1416",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      },
+      "ferr-2026-02-15": {
+        "sha256": "b5370ca55767c5e6ff4c93f24e0a17e6dcb5fc374e9bff4415b08e6e2637c0d8",
+        "fill": [
+          "value_numeric",
+          "measured_at"
+        ]
+      }
+    },
+    "observations": {
+      "base-0": {
+        "sha256": "a99825256f978434d9a420ef1b7bd2eeff924161e2b1b52b05bc223521c7bdea",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "97816-3",
+          "observed_at": "2026-02-22 10:15:00"
+        }
+      },
+      "base-1": {
+        "sha256": "e3033480f926470cbdb206e8d8cc5fe48538afb3a389cae66f23c6dd159d0b9c",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "89243-0",
+          "observed_at": "2026-02-22 10:15:00",
+          "value_numeric": 50
+        },
+        "earlier": {
+          "f298407a0b50c0d29e366eb645b4d0f60f9d4ceddb6bd153d872007116a99b67": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "4417fa934b4eb573912695371d48f70f75e1113dde380662db64568cb63c5cbd",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "75859-9",
+          "observed_at": "2026-02-22 10:15:00",
+          "value_numeric": 4
+        },
+        "earlier": {
+          "e538b220727cb7b8df6bb2983b4de9a4013f86ef679d6775d3968ae363bdc18d": [
+            "value_numeric"
+          ]
+        }
+      },
+      "base-3": {
+        "sha256": "ea3d77c8a6317576f27bf815faec5dfc1e7c2fc264a675d8769292a9314b990b",
+        "set": {
+          "vocabulary": "LOINC",
+          "concept_code": "59408-5",
+          "observed_at": "2026-02-15 10:15:00"
+        }
+      },
+      "base-4": {
+        "sha256": "44fb47d52e3bc1c7412417b8b137b9f8be6570f625747d9a22bdeec9999d9509",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "225338004",
+          "observed_at": "2026-02-22 10:15:00",
+          "value_text": "Right-to-left shunting raises risk from intravascular air. Notify the procedural team in advance."
+        }
+      },
+      "base-5": {
+        "sha256": "f7f89fd6d83282ae024dd71a1af320cf70d60c868b40f5db6ecef1c8160cdc3c",
+        "set": {
+          "vocabulary": "SNOMED",
+          "concept_code": "246116008",
+          "observed_at": "2026-01-20 10:15:00",
+          "observation_name": "Largest pulmonary AVM sac diameter",
+          "value_text": "18 mm sac in the right lower lobe. Dominant arterial feeder 8 mm."
+        }
+      },
+      "reason-base-0": {
+        "sha256": "4aebcd1ee08794fb041e83d9d3b6df95711e41afb7f2a31bef026f9f01e45c0c",
+        "fill": [
+          "value_text"
+        ]
+      }
+    },
+    "patient_identifiers": {
+      "base-0": {
+        "sha256": "cd43db2a4588963dbf3303a02a73f4ae950f3546b02ff20d297188a6e124a77d",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      },
+      "base-1": {
+        "sha256": "c6405e46e1aef288fa86a03546fe9acfb24707722f0f9ba68bddb2da462003c3",
+        "set": {
+          "source_system": "Aster Vale archive"
+        }
+      }
+    },
+    "visits": {
+      "base-0": {
+        "sha256": "aa1a2d0c6c81520b4be07403c8f36963541cf4abc2a33ddd361de36b824e2d44",
+        "set": {
+          "admission_date": "2026-01-18 07:30:00",
+          "discharge_date": "2026-01-18 18:30:00",
+          "attending_provider": "Ilar Velsert, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "acecf4a2cc8ef82bc531f2d89a3f93616b3ef6c587f123ee28e53969fd43ba8d": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "3bc9f9dbb6701c23ba7b6ef95edeef30b4ca4615b4eebcddb252c3dc68f7cbc2",
+        "set": {
+          "admission_date": "2026-01-25 07:30:00",
+          "discharge_date": "2026-01-25 18:30:00",
+          "attending_provider": "Miko Alvren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "5483fd88032e739d835679986b4b6e4bdbdbb7e964914dd25eca0ed92d83a9d4": []
+        }
+      },
+      "base-2": {
+        "sha256": "020632a494d42619ebf2bcc48930364b4ebc914a6437bc8a7bc5d8859a7f70f1",
+        "set": {
+          "admission_date": "2026-02-01 07:30:00",
+          "discharge_date": "2026-02-01 18:30:00",
+          "attending_provider": "Aslen Vorne, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-3": {
+        "sha256": "679c742b0753198a10a59c564885f2d3a27008e0fb2f66c0cc1a250499ba6771",
+        "set": {
+          "admission_date": "2026-02-05 07:30:00",
+          "discharge_date": "2026-02-05 18:30:00",
+          "attending_provider": "Miko Alvren, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-4": {
+        "sha256": "516d5e43d2c0727e9b4ddfeb2c7197c4ac1f37445aaef6d0f9c8f82dcbc292d3",
+        "set": {
+          "admission_date": "2026-02-15 07:30:00",
+          "discharge_date": "2026-02-15 18:30:00",
+          "attending_provider": "Annika Dorven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-5": {
+        "sha256": "305e2df6cc5857234e50610a87e20d334c06be0e1c06f6f1e3f069d1a1956572",
+        "set": {
+          "admission_date": "2026-02-08 07:30:00",
+          "discharge_date": "2026-02-08 18:30:00",
+          "attending_provider": "Inez Sorevin, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-6": {
+        "sha256": "b4e62b830041f78aeac059d912da83ab94807d27befc788f6c5058ef5ee2e5c1",
+        "set": {
+          "admission_date": "2026-02-10 07:30:00",
+          "discharge_date": "2026-02-10 18:30:00",
+          "attending_provider": "Marna Olven, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        }
+      },
+      "base-7": {
+        "sha256": "4fabb20f450c852efc0c249423b695727ddd33bceb4c6d4f3d9ac4a1d3c6c8cd",
+        "set": {
+          "admission_date": "2026-02-20 07:30:00",
+          "discharge_date": "2026-03-02 18:30:00",
+          "visit_type": "inpatient",
+          "department": "Neurosurgery and neuroanesthesia",
+          "attending_provider": "Ilar Velsert, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "2afd1ef5ba9121f02d8d12e9ed9fcb927bcb4211913bd8b11139d40286a0e8d0": [
+            "attending_provider"
+          ]
+        }
+      },
+      "base-8": {
+        "sha256": "77c3ffd25ef818b09c947d7956a72768b6bc424fb39278463adc19bed25e6e73",
+        "set": {
+          "admission_date": "2026-02-12 07:30:00",
+          "discharge_date": "2026-02-12 18:30:00",
+          "attending_provider": "Merven Astre, MD",
+          "facility": "Aster Vale Teaching Pavilion"
+        },
+        "earlier": {
+          "e13bd412aa5a0666b58db1549f188cdc6975d25d380556341db0f7c4a44bc9bc": []
+        }
+      }
+    },
+    "procedures": {
+      "base-0": {
+        "sha256": "034e2471baa957e5d22b797112a8afc0863b628cd99578a24b9b36b8858fd4ec",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Ilar Velsert, MD",
+          "concept_code": "61518",
+          "procedure_name": "Resection of left cerebellar hemangioblastoma",
+          "laterality": "left",
+          "body_site": "Cerebellum",
+          "notes": "Prior lateral cavity separate from current midline lesion."
+        },
+        "earlier": {
+          "c4305110b8c9023bc93d020e212ca962b757f16c8ae7c04289370a1b525f76e6": [
+            "performer"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "5f2731dfa247fa132d9d854bad72e995bbc05bb82362ef72d4194098d27864d8",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Marna Olven, MD",
+          "concept_code": "67210",
+          "procedure_name": "Focal retinal laser for capillary hemangioblastoma",
+          "body_site": "Retina"
+        }
+      },
+      "base-2": {
+        "sha256": "4a4830b6a1c81c1603edc6d00746e7230b38f159c607f733e0a42294fe7d48f6",
+        "set": {
+          "vocabulary": "CPT4",
+          "performer": "Annika Dorven, MD",
+          "concept_code": "99232",
+          "procedure_name": "Inpatient hematology review of proposed venesection",
+          "performed_date": "2026-02-22",
+          "notes": "No blood removed. Hypoxemia with compensatory erythrocytosis and low iron stores favored observation."
+        }
+      },
+      "2026-02-23-61210": {
+        "sha256": "ac6c1be06c4afab1fc0d1a584c3bfd27b549dadf8ee65dab72c88d688632ad17",
+        "fill": [
+          "performer"
+        ]
+      },
+      "2026-02-23-61518": {
+        "sha256": "2114334c1f8a3b0cafaf1803b290e6b7b3977bb75e708bb3efb83145c9a0d5a6",
+        "fill": [
+          "performer"
+        ]
+      }
+    },
+    "cases": {
+      "base-0": {
+        "sha256": "65b1bfa1c65b708d1997e878998ff7cd409aa27ad19e3ad68c40af5d738775f0",
+        "set": {
+          "title": "Residual pulmonary shunt after posterior fossa surgery and staged embolization",
+          "clinical_question": "Is the residual left upper lobe communication now suitable for occlusion, and what precautions should accompany future procedures for VHL surveillance?",
+          "summary": "He is 41 with separate VHL and ENG findings. An obstructing vermian hemangioblastoma was removed in February. After two pulmonary procedures his resting saturation rose from 89% to 95%. A small upper lobe shunt persists and nosebleeds continue.",
+          "scheduled_at": "2026-12-31 09:00:00",
+          "urgency": "urgent",
+          "created_at": "2026-12-16 11:42:00",
+          "updated_at": "2026-12-29 08:30:00"
+        },
+        "earlier": {
+          "911421a5f1e0e84d24b7ac3f8b5fbecc5a0753ab18ea81e4243c170632dc153b": [
+            "created_at",
+            "updated_at"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "base-0": {
+        "sha256": "247b261da8e675a09aa064e0bb2eeff60b3ae35bd5803d0585d2bffab5efd181",
+        "set": {
+          "concept_name": "Cystic hemangioblastoma of the cerebellar vermis",
+          "status": "resolved",
+          "onset_date": "2025-06-15",
+          "resolution_date": "2026-02-23",
+          "body_site": "Cerebellar vermis"
+        },
+        "earlier": {
+          "cd2a7b3534c2bc722b3a90937049200cb9ad2b1857296af8fa714dc6a01add6f": [
+            "onset_date"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "f0d893920ffb0f743911d434e4451831dc8b9d55a19582f5bbba062a2348bab3",
+        "set": {
+          "concept_name": "Von Hippel-Lindau syndrome",
+          "concept_code": "Q85.83"
+        }
+      },
+      "base-2": {
+        "sha256": "deabd55e48f87914bea175b3b30fc492ccf8219b1a636ec28d75a81ed586b8f3",
+        "set": {}
+      },
+      "base-3": {
+        "sha256": "cff9743d7ddcb387fd549f9d93205f9dc42ada0a24a4fc839fe7ce9e50d1a75e",
+        "set": {}
+      },
+      "base-4": {
+        "sha256": "5928967f45c9c0ecf482f99814ac8964fca7b84fa7b2ececab8df3d694440e90",
+        "set": {
+          "concept_name": "Resting hypoxemia from pulmonary shunting",
+          "status": "resolved",
+          "resolution_date": "2026-12-04"
+        }
+      },
+      "base-5": {
+        "sha256": "0682ede342761f0e684a95dca91e29494df67fe3e545f8aed8d243d676db70a0",
+        "set": {
+          "status": "resolved",
+          "resolution_date": "2026-12-04"
+        }
+      },
+      "base-6": {
+        "sha256": "12d31cfb5770f1fe80bb8903313712d718e2ae6a6db0fcb7412f3f3caef0bc0f",
+        "set": {
+          "status": "resolved",
+          "onset_date": "2026-02-20",
+          "resolution_date": "2026-02-28"
+        }
+      },
+      "base-7": {
+        "sha256": "4b0a6355d04e03c9b24a435c6cba31c7eaac853a767be225be5d602f2e4e36ee",
+        "set": {
+          "concept_name": "Hepatic arteriovenous malformation",
+          "concept_code": "84150000",
+          "vocabulary": "SNOMED"
+        }
+      },
+      "base-8": {
+        "sha256": "e494b97def3393e37c8c9f9e35671db10e4e2eaf25cd1fc7c05c5a43524f07fe",
+        "set": {
+          "concept_name": "Prior left cerebellar hemangioblastoma",
+          "concept_code": "D33.1",
+          "laterality": "left",
+          "body_site": "Cerebellar hemisphere"
+        }
+      },
+      "base-9": {
+        "sha256": "db48bb9aaa362815b7d3b25a3864a60e9a3bff712c75d0be212dfbc131b19879",
+        "set": {
+          "concept_name": "Left retinal capillary hemangioblastoma treated with laser",
+          "concept_code": "D31.22"
+        }
+      }
+    },
+    "medications": {
+      "base-0": {
+        "sha256": "7ed82fb2f5a0f55cd61e755905848bcbe0bd69aa79a794e0c8470cbfa077c56c",
+        "set": {
+          "drug_name": "Dexamethasone",
+          "dose_value": 4,
+          "dose_unit": "mg",
+          "frequency": "every six hours then taper",
+          "prescriber": "Tavian Pellin, MD",
+          "end_date": "2026-02-28",
+          "status": "completed"
+        }
+      },
+      "base-1": {
+        "sha256": "4cabbe59b1d92fc0a9db838b7ebffa140ce5312881bfd3b5f8f576452d522cf9",
+        "set": {
+          "drug_name": "Levetiracetam",
+          "concept_code": "114477",
+          "dose_value": 500,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "prescriber": "Lissen Waverell, MD",
+          "start_date": "2026-02-23",
+          "end_date": "2026-03-01",
+          "status": "completed"
+        }
+      },
+      "base-2": {
+        "sha256": "41b85c78c68de6de762cafb1cf7a3683cd1de3ce9952103ab3c7cd097570432d",
+        "set": {
+          "drug_name": "Ferrous sulfate",
+          "concept_code": "24947",
+          "dose_value": 325,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Annika Dorven, MD"
+        }
+      },
+      "base-3": {
+        "sha256": "216569d3709d4fe2ee9900db1826c519907afe577d5ae45f6702556173eca852",
+        "set": {
+          "drug_name": "Omeprazole",
+          "dose_value": 20,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "daily",
+          "prescriber": "Elian Veylor, MD",
+          "end_date": "2026-03-02",
+          "status": "completed"
+        }
+      },
+      "base-4": {
+        "sha256": "4514caf0dbcbe404c714808b5bc95398e2beeff5a2a4f85bd575b4323f540882",
+        "set": {
+          "drug_name": "Bevacizumab",
+          "concept_code": "253337",
+          "dose_value": 5,
+          "dose_unit": "mg/kg",
+          "route": "intravenous",
+          "frequency": "every eight weeks after induction",
+          "prescriber": "Annika Dorven, MD",
+          "status": "completed"
+        }
+      },
+      "base-5": {
+        "sha256": "ef11c43b86fdfd154c8b1ff288969d495734828c160ded49ad529c748dfc576d",
+        "set": {
+          "drug_name": "Tranexamic acid",
+          "concept_code": "10691",
+          "dose_value": 1,
+          "dose_unit": "g",
+          "frequency": "once in the operating room",
+          "prescriber": "Arlo Sennick, MD",
+          "start_date": "2026-02-23",
+          "end_date": "2026-02-23",
+          "status": "completed"
+        }
+      }
+    },
+    "condition_eras": {
+      "base-0": {
+        "sha256": "24a0ba52083b578ea679e89ee3c5f3a8c7520a8a5eda98d3d5cd26c8d4a43c77",
+        "set": {
+          "concept_name": "Von Hippel-Lindau syndrome"
+        }
+      },
+      "base-1": {
+        "sha256": "5d96734820980bbf7a0505a7aedd31d9547cece8795183080d1b1f151cedc79f",
+        "set": {
+          "concept_name": "Hereditary hemorrhagic telangiectasia type 1"
+        }
+      },
+      "base-2": {
+        "sha256": "c5d5c47d365c5dad34f1fd07a2f1d67a2c7047268b8194ad574b2fedd105fdbf",
+        "set": {
+          "concept_name": "Resting hypoxemia from pulmonary shunting",
+          "era_end": "2026-12-04"
+        }
+      },
+      "history-0": {
+        "sha256": "a478d0231efff761735680f8f34429bb1f9ae83ffffd7f604da52623c186a4fd",
+        "fill": [
+          "era_start"
+        ]
+      }
+    },
+    "drug_eras": {
+      "base-0": {
+        "sha256": "278acb7536665fd17371c1b1ca12a9f6799ac57a3ef6bf166c88b775887bedbb",
+        "set": {}
+      },
+      "base-1": {
+        "sha256": "8cf78aa0bb6f40f6a3393f37754d83be6fdabdc09f9ca304ead3efdd3a7b45fc",
+        "set": {}
+      }
+    },
+    "clinical_notes": {
+      "base-0": {
+        "sha256": "7ee489a12c609c0480b979926d41a239b4dde983e8be29d813b30dc4c53b5752",
+        "set": {
+          "author": "Ilar Velsert, MD",
+          "authored_at": "2026-01-18 14:20:00",
+          "visit_key": "base-0",
+          "note_type": "consult_note",
+          "title": "Enlarging vermian lesion adjacent to the fourth ventricle",
+          "content": "Clinical findings\nSix weeks of headache and truncal imbalance. MRI shows a 4.2 cm cystic vermian lesion with an enhancing 2.1 cm nodule. The fourth ventricle is narrowed but there is no transependymal fluid or established upstream dilatation. His prior left hemispheric cavity is separate. He is alert without vomiting today and can walk with a broad base.\n\nOpinion and recommendations\nExpedite resection planning. The last bevacizumab dose was January 15. Review pulmonary shunt anatomy and previous operative access with anesthesia. We arranged close interval neurologic checks with instructions to return immediately for vomiting, somnolence or deteriorating gait. Ventricular drainage may be needed if obstruction develops."
+        },
+        "earlier": {
+          "281bdcca4a9dde35f2fc41e5e9d15e4a906e11dbf277055f18026c169ac969fe": [
+            "author",
+            "title"
+          ]
+        }
+      },
+      "base-1": {
+        "sha256": "1705a730887ccf134c1b5450e2ad091a6d5be08a262aa03ea59c3cf7dd9749ca",
+        "set": {
+          "author": "Arlo Sennick, MD",
+          "authored_at": "2026-02-22 14:20:00",
+          "visit_key": "base-7",
+          "note_type": "consult_note",
+          "title": "Neuroanesthesia review of pulmonary shunt and positioning",
+          "content": "Clinical findings\nAdmitted February 20 with new obstructive hydrocephalus. Awake on serial examinations. Staff assist him with transfers, walking and toileting because of severe truncal instability. Karnofsky 50, modified Rankin 4. Baseline saturation is 89% on room air. Marked delayed right-to-left passage on contrast echo and bilateral pulmonary communications increase the risk from venous air. Nasal telangiectasias bleed with minor trauma. Ferritin is low despite hematocrit 56% last week.\n\nOpinion and recommendations\nASA III. Discussed oral airway access and a prone approach with the surgeons. Review every infusion connection, remove air and use compatible air-eliminating devices where appropriate. Plan arterial monitoring and continuous assessment for air entrainment. Ventricular drainage and postoperative neurologic observation are arranged."
+        },
+        "earlier": {
+          "49ac1b70515199bd95cea91dbfdf7c9d4489d7020fb9e53afb8f79cd914ff190": [
+            "content"
+          ]
+        }
+      },
+      "base-2": {
+        "sha256": "ffd97a214d5d83169ef6089baedd41eef187b092908c2faad71b37c2d56702db",
+        "set": {
+          "author": "Aslen Vorne, MD",
+          "authored_at": "2026-02-01 14:20:00",
+          "visit_key": "base-2",
+          "note_type": "consult_note",
+          "title": "Pulmonary communications before posterior fossa surgery",
+          "content": "Clinical findings\nThere is a complex right lower lobe fistula with an 18 mm sac supplied by two branches. The dominant right feeder measures 8 mm. A left lower lobe fistula has a 4 mm feeder and there is a smaller left upper lobe connection. Contrast echo shows a substantial delayed shunt. Resting oxygenation has worsened slowly without an acute chest illness.\n\nOpinion and recommendations\nCoordinate embolization with the neurosurgical timetable. He understands that a decline in consciousness or balance would take priority over an elective pulmonary procedure. Review intravenous air precautions and infection prevention for procedures carrying a risk of bacteremia."
+        }
+      },
+      "base-3": {
+        "sha256": "5dc684054343e648feca5b04b5b6ad413dd8e4c5fef816e6e8471826cdd797e1",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2026-02-15 14:20:00",
+          "visit_key": "base-4",
+          "note_type": "consult_note",
+          "title": "Low iron stores despite compensatory erythrocytosis",
+          "content": "Clinical findings\nHemoglobin 18.4 g/dL, hematocrit 56%, erythropoietin 42 mIU/mL and ferritin 18 ng/mL. Room air PaO2 is 58 mmHg with saturation 89%. The combination favors compensatory erythrocytosis with depleted iron stores from nasal bleeding. There are no convincing hyperviscosity symptoms independent of the known posterior fossa lesion.\n\nOpinion and recommendations\nReview the prior request for routine venesection before proceeding. Removing red cells in this setting could compromise oxygen delivery. Continue iron replacement and recheck counts with treatment of the pulmonary shunt. Discuss any operative hemostatic medications directly with neuroanesthesia."
+        }
+      },
+      "base-4": {
+        "sha256": "43447f6d74b896439938666a027275375e42fda0566cc78198aaf303f9953576",
+        "set": {
+          "author": "Inez Sorevin, MD",
+          "authored_at": "2026-02-08 14:20:00",
+          "visit_key": "base-5",
+          "note_type": "genetics_consult",
+          "title": "Independent VHL and ENG findings in the family",
+          "content": "Phenotype and pedigree\nTwo separate inherited findings were confirmed on review of the original reports. VHL NM_000551.4:c.499C>T (p.Arg167Trp) fits his retinal and cerebellar tumors. ENG NM_001114753.3:c.1088G>A (p.Cys363Tyr) fits the recurrent epistaxis and pulmonary malformations. Neither report establishes that catecholamine-producing tumors can be excluded from surveillance.\n\nCounseling and testing\nObtain biochemical screening before anesthesia and maintain eye, neuroaxis and abdominal follow-up. The family can consider targeted testing for each change independently. A relative testing negative for one familial change may still carry the other. Separate letters prepared with his permission."
+        }
+      },
+      "base-5": {
+        "sha256": "dace474d398467a3947a6cba6b790c6059997e69dcf7f4c792fa1d63467b67fd",
+        "set": {
+          "author": "Annika Dorven, MD",
+          "authored_at": "2026-02-01 14:20:00",
+          "visit_key": "base-2",
+          "note_type": "medication_review",
+          "title": "Why systemic bleeding treatment was interrupted",
+          "content": "Medication reconciliation\nBevacizumab was prescribed for severe recurrent mucosal bleeding after local treatment failed. The initial course reduced the need for iron infusions and he then moved to spaced maintenance. Last systemic treatment was January 15. His principal current complaint is renewed crusting and intermittent bleeding from the left naris.\n\nClinical assessment\nContinue the interruption given concern for wound healing with planned cranial surgery. ENT will review local options. Reconsider systemic therapy according to bleeding severity and wound recovery. The pulmonary communications and the intracranial tumor each require their own management plan."
+        }
+      },
+      "2026-02-01-radiology_report": {
+        "sha256": "834c5bffa48964f4eb44cf1ebb1e6c2fc62fe30dad8e8be838e12ec68ebcafae",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2026-02-20-history_and_physical": {
+        "sha256": "9b57157abcd199c2c4350e92e9848d6af76c70ac96e438f21c691a9660667ce1",
+        "fill": [
+          "author"
+        ]
+      },
+      "2026-02-20-radiology_report": {
+        "sha256": "2f289fdb17fcfd9fce3c659d99b55b93e0eb4e633bdfb9f0f535ecd721ba64b4",
+        "fill": [
+          "authored_at"
+        ]
+      },
+      "2026-02-23-operative_note": {
+        "sha256": "a485ccdce45429683c86bce379162050ff31fec21437fed2635243ebba589097",
+        "fill": [
+          "author"
+        ]
+      },
+      "2026-03-02-discharge_summary": {
+        "sha256": "70c7bcf657246e90d5bc879303351780b0aad8809a65e1c26cd3b3ad50c5822b",
+        "fill": [
+          "author"
+        ]
+      },
+      "2026-12-08-mdt_note": {
+        "sha256": "1fcd9efe80f04cd92046c709728b798af2a11047a86de6a1fc091393498e2d1a",
+        "fill": [
+          "content"
+        ]
+      }
+    },
+    "imaging_studies": {
+      "base-7": {
+        "sha256": "2653725fca779ac95450d4e9036505a5970166e8f793aa246a875ad4388857fa",
+        "set": {
+          "study_uid": "2.25.203787799423091440435445891243405729629",
+          "modality": "MR",
+          "body_part": "brain",
+          "num_series": 3,
+          "num_instances": 249,
+          "description": "Surveillance of a small vermian lesion and prior left cavity",
+          "accession_number": "AV000721EF"
+        }
+      },
+      "base-0": {
+        "sha256": "cc07c77605d4defaf72d0ff5b57a9effc46d965f48c84ae426b139fdd5c342c3",
+        "set": {
+          "study_uid": "2.25.314024050792382845906985042210845689250",
+          "modality": "MR",
+          "body_part": "brain",
+          "num_series": 3,
+          "num_instances": 249,
+          "description": "Growth of the midline cystic posterior fossa lesion",
+          "accession_number": "AVF8CF6E69"
+        }
+      },
+      "base-1": {
+        "sha256": "b57a6bb650dd3ef8d08cca430328e0e2f37c7d216007ad78e992673433c17d94",
+        "set": {
+          "study_uid": "2.25.80552903592815802700778428536899955446",
+          "modality": "MR",
+          "body_part": "brain",
+          "num_series": 2,
+          "num_instances": 180,
+          "description": "Cerebral angiographic MR survey",
+          "accession_number": "AVABFE6D51"
+        }
+      },
+      "base-2": {
+        "sha256": "9f1bd65c69a8babe4c4675904f090fde0e0c592f672cc4e012f200b865665834",
+        "set": {
+          "study_uid": "2.25.54362038670533576718746565034398114725",
+          "body_part": "chest",
+          "num_series": 2,
+          "num_instances": 392,
+          "description": "Pulmonary vascular CT for hereditary hemorrhagic telangiectasia",
+          "accession_number": "AVF56C6B3F"
+        }
+      },
+      "base-3": {
+        "sha256": "96053dd1c066b7e69fe0b2885dd374a11fc717f9fba6d087fa9e10e376bf8c5d",
+        "set": {
+          "study_uid": "2.25.75797221166273386208132766753942421333",
+          "body_part": "heart",
+          "num_series": 2,
+          "num_instances": 43,
+          "description": "Agitated saline contrast echo for pulmonary shunting",
+          "accession_number": "AVD0F162E6"
+        }
+      },
+      "base-4": {
+        "sha256": "37d77d8b7d3b4254b9eed671ec5ed488975d05d0849b21b6506ba45b032acd5a",
+        "set": {
+          "study_uid": "2.25.318437605914645824198780602732868170791",
+          "modality": "XA",
+          "body_part": "chest",
+          "num_series": 2,
+          "num_instances": 135,
+          "description": "Selective pulmonary angiography for staging",
+          "accession_number": "AVE997E3C1"
+        }
+      },
+      "base-5": {
+        "sha256": "7ba93a9fb54e11271f2a3305cd5a89c216e48579e16c1029e6d746ff9e9ce580",
+        "set": {
+          "study_uid": "2.25.159800848953699893295949629864156470330",
+          "modality": "MR",
+          "body_part": "abdomen",
+          "num_series": 3,
+          "num_instances": 307,
+          "description": "Inherited tumor and hepatic vascular survey",
+          "accession_number": "AVBA32999D"
+        }
+      },
+      "base-6": {
+        "sha256": "86429a7b452a2103942f8d3bdedbd88538977baa557561aee8ddaa4af01a340d",
+        "set": {
+          "study_uid": "2.25.169824893300036008424913694783404863880",
+          "modality": "MR",
+          "body_part": "spine",
+          "num_series": 3,
+          "num_instances": 294,
+          "description": "Whole spine MRI in VHL surveillance",
+          "accession_number": "AV7E5D9298"
+        }
+      },
+      "base-8": {
+        "sha256": "c279c8930af746dadba22133474011340b38e382d35c7867422ef3fc3a159aef",
+        "set": {
+          "study_uid": "2.25.80264717639915818342997274418233113795",
+          "modality": "OP",
+          "body_part": "eyes",
+          "num_series": 2,
+          "num_instances": 10,
+          "laterality": "bilateral",
+          "description": "Retinal photography after focal laser",
+          "accession_number": "AVB05A971F"
+        }
+      }
+    },
+    "imaging_series": {
+      "base-7": {
+        "sha256": "310b91cde795a1946b3a25a9b2bdac7f3187ae782febb28e70c36dce0302017d",
+        "set": {
+          "series_uid": "2.25.174107752783477916554278417492124352027",
+          "modality": "MR",
+          "description": "Thin posterior fossa T2",
+          "num_instances": 65
+        }
+      },
+      "base-0": {
+        "sha256": "73faccb7166d1bf0cc1a142c5929c1dd14f0d3121e2bf3df8218cde1167b9948",
+        "set": {
+          "series_uid": "2.25.115270049670586074003778966787416066923",
+          "modality": "MR",
+          "description": "Thin posterior fossa T2",
+          "num_instances": 65
+        }
+      },
+      "base-1": {
+        "sha256": "8d71fbf8fcee19071667f64f229fd77966b5fe637c93be70aba60fdb515e8e15",
+        "set": {
+          "series_uid": "2.25.212666218133687413058019405219431317505",
+          "modality": "MR",
+          "description": "Time of flight",
+          "num_instances": 155
+        }
+      },
+      "base-2": {
+        "sha256": "8fe93babc42e1906202de9c28bdaa09c8aa15873459047e733e7d79e5f5555b9",
+        "set": {
+          "series_uid": "2.25.35335192020074817511695394427868769913",
+          "description": "Thin arterial sections",
+          "num_instances": 304
+        }
+      },
+      "base-3": {
+        "sha256": "e9fd10bac17264be42f5229ad6e8155d8c16b3f0775eef281951bab9d2d63bb2",
+        "set": {
+          "series_uid": "2.25.25374502020566616879519797814046864822",
+          "description": "Ventricular function",
+          "num_instances": 27
+        }
+      },
+      "base-4": {
+        "sha256": "97bec4b2747412f85ea05a3766652940f8154ab0f04975eeb03b0eab2a94720f",
+        "set": {
+          "series_uid": "2.25.63227533826300289581529008685399807600",
+          "modality": "XA",
+          "description": "Right lower lobe",
+          "num_instances": 61
+        }
+      },
+      "base-5": {
+        "sha256": "80981dfb2646dc07b7162ed7423a67e0ecfd0d0ac249b2823694b34c44757884",
+        "set": {
+          "series_uid": "2.25.153862534608653381699361180711737301584",
+          "modality": "MR",
+          "description": "T2 renal and pancreatic survey",
+          "num_instances": 68
+        }
+      },
+      "base-6": {
+        "sha256": "858cac593480a95e5a8e61baeaad1e915098225c8db74f586323ddb9d53fae8a",
+        "set": {
+          "series_uid": "2.25.3475687190899982783407595700693439381",
+          "modality": "MR",
+          "description": "Sagittal T2 cervical through lumbar",
+          "num_instances": 72
+        }
+      },
+      "base-8": {
+        "sha256": "5c6364f9940feace53b363f82ef6e699585e11a017eeffd061c1f5f292da389f",
+        "set": {
+          "series_uid": "2.25.165417513565294826484296697190623743117",
+          "modality": "OP",
+          "description": "Right color fundus",
+          "num_instances": 4
+        }
+      }
+    },
+    "imaging_measurements": {
+      "base-0": {
+        "sha256": "921409a7ae641707d03a21c79aefe778d83e840f0d8c0322ec8a14e28c4d6eac",
+        "set": {
+          "measurement_name": "Vermian cyst and mural nodule",
+          "measurement_type": "longest_diameter",
+          "target_lesion": false,
+          "body_site": "Cerebellar vermis",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2026-01-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0"
+        }
+      },
+      "base-1": {
+        "sha256": "2bf42f48a7cf28efdec100ec95d50f8e72f385d0acae8916281cea0925d37dd9",
+        "set": {
+          "measurement_name": "Enhancing mural nodule",
+          "measurement_type": "longest_diameter",
+          "body_site": "Cerebellar vermis",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2026-01-15 12:15:00",
+          "source": "clinician",
+          "series_key": "base-0-2"
+        }
+      },
+      "base-2": {
+        "sha256": "8cdff8e30587c15424de667508510d57a3aef4d1631ce90057669e57407c04e5",
+        "set": {
+          "measurement_name": "Complex right sac",
+          "measurement_type": "longest_diameter",
+          "body_site": "Lower lobe",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2026-01-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2"
+        }
+      },
+      "base-3": {
+        "sha256": "1179d0eb7fc0e0d45b725dd7a60d235e82964d5cdc8d5ca2ba12093aa1dfe1bf",
+        "set": {
+          "measurement_name": "Dominant right arterial feeder",
+          "measurement_type": "diameter",
+          "body_site": "Lower lobe",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2026-01-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-2"
+        }
+      },
+      "base-4": {
+        "sha256": "c4c2bd0620d490729b0aadc7f2545b9130b241998325c574667ff8aeb2117ed1",
+        "set": {
+          "measurement_name": "Left lower arterial feeder",
+          "measurement_type": "diameter",
+          "body_site": "Lower lobe",
+          "laterality": "left",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2026-01-20 12:15:00",
+          "source": "clinician",
+          "series_key": "base-2-2"
+        }
+      },
+      "base-5": {
+        "sha256": "208156df83c3f43a5ac4b8f2aa097ea4fa79d7ef7659d2903be1872b530c92c8",
+        "set": {
+          "measurement_name": "LVEF",
+          "measurement_type": "ejection_fraction",
+          "body_site": "Left ventricle",
+          "laterality": "left",
+          "measured_by": "Roya Fenwicke, MD",
+          "measured_at": "2026-01-22 12:15:00",
+          "source": "clinician",
+          "series_key": "base-3"
+        }
+      },
+      "base-6": {
+        "sha256": "308cd4a0156d831d09e27c29ed830bff567628ac33ccbb5f0d5791a9371a22a0",
+        "set": {
+          "measurement_name": "Hepatic vascular focus",
+          "measurement_type": "longest_diameter",
+          "body_site": "Liver",
+          "laterality": "right",
+          "measured_by": "Miko Alvren, MD",
+          "measured_at": "2026-02-05 12:15:00",
+          "source": "clinician",
+          "series_key": "base-5-2"
+        }
+      }
+    },
+    "genomic_variants": {
+      "allele-1": {
+        "sha256": "acb5375f09e0b9b53d464ffca0b8fdf44385a8f1b3d262cf39a87a2a31c096a2",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "3",
+          "variant": "NM_000551.4:c.499C>T (p.Arg167Trp)",
+          "position": 10149822,
+          "ref_allele": "C",
+          "alt_allele": "T",
+          "actionability": "Coordinate renal, retinal and central nervous system surveillance.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      },
+      "allele-2": {
+        "sha256": "ca889c03598ea47977059f763bb0184f9250b2645ce66917ee280a8c800e6ee6",
+        "set": {
+          "genome_build": "GRCh38",
+          "chromosome": "9",
+          "variant": "NM_001114753.3:c.1088G>A (p.Cys363Tyr)",
+          "position": 127824350,
+          "ref_allele": "C",
+          "alt_allele": "T",
+          "actionability": "Evaluate vascular malformations with the hereditary bleeding service.",
+          "clinvar_review_status": "criteria provided, multiple submitters, no conflicts"
+        }
+      }
+    }
+  },
+  "observations": {
+    "reason-base-0": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Six weeks of imbalance with an enlarging midline posterior fossa lesion",
+      "observed_at": "2026-01-18 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-1": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Review of vessels adjacent to the vermian mural nodule",
+      "observed_at": "2026-01-25 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-2": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Right-to-left shunting and poor resting oxygenation",
+      "observed_at": "2026-02-01 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-3": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Technical review of possible staged pulmonary occlusion",
+      "observed_at": "2026-02-05 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-4": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "High hematocrit with depleted iron stores",
+      "observed_at": "2026-02-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-5": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Separate inherited tumor and vascular diagnoses",
+      "observed_at": "2026-02-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-6": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Left retinal scar and risk of a new capillary lesion",
+      "observed_at": "2026-02-10 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-7": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Worsening gait, morning emesis and increasing ventricular caliber",
+      "observed_at": "2026-02-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-base-8": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Recurrent nosebleeds after interruption of systemic antiangiogenic therapy",
+      "observed_at": "2026-02-12 08:00:00",
+      "category": "visit_reason"
+    },
+    "drug-prior-0": {
+      "observation_name": "Medication indication · Dexamethasone",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Brief control of posterior fossa edema during treatment of obstruction",
+      "observed_at": "2026-02-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-1": {
+      "observation_name": "Medication indication · Levetiracetam",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Time-limited prophylaxis following ventricular catheter placement",
+      "observed_at": "2026-02-23 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-2": {
+      "observation_name": "Medication indication · Ferrous sulfate",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Chronic iron loss from frequent epistaxis",
+      "observed_at": "2020-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-3": {
+      "observation_name": "Medication indication · Omeprazole",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Dyspepsia during the preoperative period and steroid course",
+      "observed_at": "2026-01-20 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-4": {
+      "observation_name": "Medication indication · Bevacizumab",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Off-label maintenance for refractory HHT bleeding, stopped before cranial surgery",
+      "observed_at": "2024-01-01 10:30:00",
+      "category": "medication_history"
+    },
+    "drug-prior-5": {
+      "observation_name": "Medication indication · Tranexamic acid",
+      "vocabulary": "LOINC",
+      "concept_code": "10160-0",
+      "value_text": "Single documented perioperative hemostatic dose for vascular tumor resection",
+      "observed_at": "2026-02-23 10:30:00",
+      "category": "medication_history"
+    },
+    "10155-0": {
+      "observation_name": "Allergies and adverse reactions",
+      "concept_code": "10155-0",
+      "vocabulary": "LOINC",
+      "value_text": "Adhesive dressings irritate his skin. No prior anaphylaxis to contrast or medication. Bevacizumab stopped for wound healing considerations.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "allergies"
+    },
+    "10157-6": {
+      "observation_name": "Family history",
+      "concept_code": "10157-6",
+      "vocabulary": "LOINC",
+      "value_text": "Mother had a retinal vascular tumor and a familial VHL result. Father has frequent spontaneous nosebleeds and a familial ENG result. His sister requested separate counseling on both conditions.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "family_history"
+    },
+    "29762-2": {
+      "observation_name": "Social history",
+      "concept_code": "29762-2",
+      "vocabulary": "LOINC",
+      "value_text": "Restores wooden instruments and lives with his partner. Never used tobacco. He has resumed seated bench work and avoids working at heights while balance is recovering.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "social_history"
+    },
+    "54522-8": {
+      "observation_name": "Functional assessment",
+      "concept_code": "54522-8",
+      "vocabulary": "LOINC",
+      "value_text": "Karnofsky 80 and modified Rankin 2 after rehabilitation. Walks without assistance on even surfaces. Mild instability persists with tandem steps.",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "functional_status"
+    },
+    "ecog": {
+      "observation_name": "ECOG performance status",
+      "concept_code": "89247-1",
+      "vocabulary": "LOINC",
+      "value_numeric": 1,
+      "value_text": "ECOG 1",
+      "observed_at": "2026-12-08 11:15:00",
+      "category": "functional_status"
+    },
+    "genomic-1": {
+      "observation_name": "VHL interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_000551.4:c.499C>T (p.Arg167Trp) · pathogenic. Coordinate renal, retinal and central nervous system surveillance. ClinVar 2218.",
+      "observed_at": "2010-01-15 10:20:00",
+      "category": "genomics"
+    },
+    "genomic-2": {
+      "observation_name": "ENG interpretation",
+      "vocabulary": "LOINC",
+      "concept_code": "53037-8",
+      "value_text": "NM_001114753.3:c.1088G>A (p.Cys363Tyr) · pathogenic. Evaluate vascular malformations with the hereditary bleeding service. ClinVar 1788269.",
+      "observed_at": "2015-06-01 10:20:00",
+      "category": "genomics"
+    },
+    "reason-2026-04-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Occlusion of the complex right lower lobe communication",
+      "observed_at": "2026-04-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-06-09": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Staged treatment of the left lower lobe fistula",
+      "observed_at": "2026-06-09 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-08": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Residual shunt and recurrent epistaxis during recovery",
+      "observed_at": "2026-12-08 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2025-06-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Surveillance of a small vermian lesion and prior left cavity",
+      "observed_at": "2025-06-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-01-15": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Growth of the midline cystic posterior fossa lesion",
+      "observed_at": "2026-01-15 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-01-16": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Cerebral angiographic MR survey",
+      "observed_at": "2026-01-16 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-01-20": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Pulmonary vascular CT for hereditary hemorrhagic telangiectasia",
+      "observed_at": "2026-01-20 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-01-22": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Agitated saline contrast echo for pulmonary shunting",
+      "observed_at": "2026-01-22 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-04": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Residual shunt anatomy after bilateral lower lobe treatment",
+      "observed_at": "2026-12-04 08:00:00",
+      "category": "visit_reason"
+    },
+    "reason-2026-12-02": {
+      "observation_name": "Reason for visit",
+      "vocabulary": "LOINC",
+      "concept_code": "29299-5",
+      "value_text": "Assess residual right-to-left passage after two pulmonary embolization procedures",
+      "observed_at": "2026-12-02 08:00:00",
+      "category": "visit_reason"
+    }
+  },
+  "condition_eras": {
+    "history-0": {
+      "concept_name": "Cystic hemangioblastoma of the cerebellar vermis",
+      "era_start": "2025-06-15",
+      "era_end": "2026-02-23",
+      "occurrence_count": 1
+    },
+    "history-3": {
+      "concept_name": "Bilateral pulmonary arteriovenous malformations",
+      "era_start": "2015-06-01",
+      "occurrence_count": 1
+    },
+    "history-5": {
+      "concept_name": "Secondary erythrocytosis",
+      "era_start": "2016-01-01",
+      "era_end": "2026-12-04",
+      "occurrence_count": 1
+    },
+    "history-6": {
+      "concept_name": "Obstructive hydrocephalus",
+      "era_start": "2026-02-20",
+      "era_end": "2026-02-28",
+      "occurrence_count": 1
+    },
+    "history-7": {
+      "concept_name": "Hepatic arteriovenous malformation",
+      "era_start": "2020-01-01",
+      "occurrence_count": 1
+    },
+    "history-8": {
+      "concept_name": "Prior left cerebellar hemangioblastoma",
+      "era_start": "2018-03-01",
+      "era_end": "2018-03-15",
+      "occurrence_count": 1
+    },
+    "history-9": {
+      "concept_name": "Left retinal capillary hemangioblastoma treated with laser",
+      "era_start": "2014-01-01",
+      "occurrence_count": 1
+    },
+    "R04.0": {
+      "concept_name": "Recurrent epistaxis from nasal telangiectasias",
+      "era_start": "2014-05-16",
+      "occurrence_count": 1
+    },
+    "E61.1": {
+      "concept_name": "Iron deficiency with recurrent nasal blood loss",
+      "era_start": "2020-01-01",
+      "occurrence_count": 1
+    }
+  },
+  "drug_eras": {
+    "prior-0": {
+      "drug_name": "Dexamethasone",
+      "era_start": "2026-02-20",
+      "era_end": "2026-02-28",
+      "gap_days": 0
+    },
+    "prior-1": {
+      "drug_name": "Levetiracetam",
+      "era_start": "2026-02-23",
+      "era_end": "2026-03-01",
+      "gap_days": 0
+    },
+    "prior-3": {
+      "drug_name": "Omeprazole",
+      "era_start": "2026-01-20",
+      "era_end": "2026-03-02",
+      "gap_days": 0
+    },
+    "prior-5": {
+      "drug_name": "Tranexamic acid",
+      "era_start": "2026-02-23",
+      "era_end": "2026-02-23",
+      "gap_days": 0
+    }
+  },
+  "procedures": {
+    "2026-02-01-75743": {
+      "procedure_name": "Selective bilateral pulmonary angiography",
+      "concept_code": "75743",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-01",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Pulmonary arteries",
+      "laterality": "bilateral",
+      "notes": "Complex right lower and simpler left lower arterial communications mapped."
+    },
+    "2026-02-10-92250": {
+      "procedure_name": "Fundus photography with interpretation",
+      "concept_code": "92250",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-10",
+      "performer": "Marna Olven, MD",
+      "body_site": "Retina",
+      "laterality": "bilateral",
+      "notes": "Left temporal laser scar without recurrent exudation."
+    },
+    "2026-02-23-61210": {
+      "procedure_name": "Burr hole placement of ventricular catheter",
+      "concept_code": "61210",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-23",
+      "performer": "Ilar Velsert, MD",
+      "body_site": "Frontal horn",
+      "laterality": "right",
+      "notes": "Temporary external ventricular drain placed for obstructive hydrocephalus."
+    },
+    "2026-02-23-61518": {
+      "procedure_name": "Posterior fossa craniectomy for tumor excision",
+      "concept_code": "61518",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-23",
+      "performer": "Ilar Velsert, MD",
+      "body_site": "Cerebellar vermis",
+      "notes": "Suboccipital approach with removal of the enhancing nodule."
+    },
+    "2026-04-15-37242": {
+      "procedure_name": "Arterial embolization of a vascular malformation",
+      "concept_code": "37242",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-04-15",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Right lower lobe",
+      "laterality": "right",
+      "notes": "Two arterial channels occluded with preservation of adjacent branches."
+    },
+    "2026-06-09-37242": {
+      "procedure_name": "Arterial embolization of a vascular malformation",
+      "concept_code": "37242",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-06-09",
+      "performer": "Miko Alvren, MD",
+      "body_site": "Left lower lobe",
+      "laterality": "left",
+      "notes": "Occluded the dominant lower lobe communication. Upper lobe channel left for interval imaging."
+    },
+    "2026-02-12-31231": {
+      "procedure_name": "Diagnostic nasal endoscopy",
+      "concept_code": "31231",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-02-12",
+      "performer": "Merven Astre, MD",
+      "body_site": "Bilateral nasal cavities",
+      "notes": "Septal telangiectasias with crusting on the left, no posterior bleeding."
+    },
+    "2026-12-02-93308": {
+      "procedure_name": "Limited transthoracic echocardiogram",
+      "concept_code": "93308",
+      "vocabulary": "CPT4",
+      "domain": "procedure",
+      "performed_date": "2026-12-02",
+      "performer": "Roya Fenwicke, MD",
+      "body_site": "Heart",
+      "notes": "Reduced but persistent delayed left-sided opacification."
+    }
+  },
+  "measurements": {
+    "sbp-2025-06-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "sbp-2026-01-18": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 124.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "sbp-2026-02-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "sbp-2026-02-20": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 138.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-20 09:15:00"
+    },
+    "sbp-2026-02-24": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 126.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-24 09:15:00"
+    },
+    "sbp-2026-03-02": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 115.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-02 09:15:00"
+    },
+    "sbp-2026-04-15": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 124.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "sbp-2026-06-09": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 118.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "sbp-2026-08-05": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 119.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "sbp-2026-12-04": {
+      "measurement_name": "Systolic blood pressure",
+      "concept_code": "8480-6",
+      "vocabulary": "LOINC",
+      "value_numeric": 120.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 90,
+      "reference_range_high": 129,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    },
+    "dbp-2025-06-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "dbp-2026-01-18": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 75.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "dbp-2026-02-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "dbp-2026-02-20": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 82.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-20 09:15:00"
+    },
+    "dbp-2026-02-24": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 77.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-24 09:15:00"
+    },
+    "dbp-2026-03-02": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-02 09:15:00"
+    },
+    "dbp-2026-04-15": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 76.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "dbp-2026-06-09": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "dbp-2026-08-05": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 70.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "dbp-2026-12-04": {
+      "measurement_name": "Diastolic blood pressure",
+      "concept_code": "8462-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 71.0,
+      "unit": "mm[Hg]",
+      "reference_range_low": 60,
+      "reference_range_high": 84,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    },
+    "pulse-2025-06-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 84.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "pulse-2026-01-18": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 85.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "pulse-2026-02-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 87.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "pulse-2026-02-20": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 68.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-20 09:15:00"
+    },
+    "pulse-2026-02-24": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-24 09:15:00"
+    },
+    "pulse-2026-03-02": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 89.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-02 09:15:00"
+    },
+    "pulse-2026-04-15": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 86.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "pulse-2026-06-09": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 80.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "pulse-2026-08-05": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 74.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "pulse-2026-12-04": {
+      "measurement_name": "Heart rate",
+      "concept_code": "8867-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 72.0,
+      "unit": "/min",
+      "reference_range_low": 60,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    },
+    "o2-2025-06-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 91.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "o2-2026-01-18": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "o2-2026-02-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 89.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-15 09:15:00"
+    },
+    "o2-2026-02-20": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 89.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-20 09:15:00"
+    },
+    "o2-2026-02-24": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-24 09:15:00"
+    },
+    "o2-2026-03-02": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 90.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-03-02 09:15:00"
+    },
+    "o2-2026-04-15": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 89.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "o2-2026-06-09": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 93.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "o2-2026-08-05": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "o2-2026-12-04": {
+      "measurement_name": "Oxygen saturation",
+      "concept_code": "59408-5",
+      "vocabulary": "LOINC",
+      "value_numeric": 95.0,
+      "unit": "%",
+      "reference_range_low": 95,
+      "reference_range_high": 100,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    },
+    "hct-2025-06-15": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 51.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "H",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "hct-2026-01-18": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 54.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "hct-2026-02-15": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 55,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "hct-2026-02-20": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 55.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-20 09:15:00"
+    },
+    "hct-2026-02-24": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 47.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-24 09:15:00"
+    },
+    "hct-2026-03-02": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 48.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-02 09:15:00"
+    },
+    "hct-2026-04-15": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 51.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "hct-2026-06-09": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 49.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "H",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "hct-2026-08-05": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 47.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "hct-2026-12-04": {
+      "measurement_name": "Hematocrit",
+      "concept_code": "4544-3",
+      "vocabulary": "LOINC",
+      "value_numeric": 46.0,
+      "unit": "%",
+      "reference_range_low": 38.3,
+      "reference_range_high": 48.6,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    },
+    "hb-2025-06-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 17.1,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "hb-2026-01-18": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 18.0,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "hb-2026-02-20": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 18.2,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "H",
+      "measured_at": "2026-02-20 09:15:00"
+    },
+    "hb-2026-02-24": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 15.5,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-24 09:15:00"
+    },
+    "hb-2026-03-02": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 15.9,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-02 09:15:00"
+    },
+    "hb-2026-04-15": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 17.0,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "hb-2026-06-09": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 16.3,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "hb-2026-08-05": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 15.6,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "hb-2026-12-04": {
+      "measurement_name": "Hemoglobin",
+      "concept_code": "718-7",
+      "vocabulary": "LOINC",
+      "value_numeric": 15.3,
+      "unit": "g/dL",
+      "reference_range_low": 13.5,
+      "reference_range_high": 17.5,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    },
+    "ferr-2025-06-15": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 26.0,
+      "unit": "ng/mL",
+      "reference_range_low": 30,
+      "reference_range_high": 400,
+      "abnormal_flag": "L",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "ferr-2026-01-18": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 22.0,
+      "unit": "ng/mL",
+      "reference_range_low": 30,
+      "reference_range_high": 400,
+      "abnormal_flag": "L",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "ferr-2026-02-15": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 19,
+      "unit": "ng/mL",
+      "reference_range_low": 30,
+      "reference_range_high": 400,
+      "abnormal_flag": "L",
+      "measured_at": "2026-02-01 09:15:00"
+    },
+    "ferr-2026-04-15": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 20.0,
+      "unit": "ng/mL",
+      "reference_range_low": 30,
+      "reference_range_high": 400,
+      "abnormal_flag": "L",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "ferr-2026-06-09": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 24.0,
+      "unit": "ng/mL",
+      "reference_range_low": 30,
+      "reference_range_high": 400,
+      "abnormal_flag": "L",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "ferr-2026-08-05": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 32.0,
+      "unit": "ng/mL",
+      "reference_range_low": 30,
+      "reference_range_high": 400,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "ferr-2026-12-04": {
+      "measurement_name": "Ferritin",
+      "concept_code": "2276-4",
+      "vocabulary": "LOINC",
+      "value_numeric": 35.0,
+      "unit": "ng/mL",
+      "reference_range_low": 30,
+      "reference_range_high": 400,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    },
+    "cr-2025-06-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2025-06-15 09:15:00"
+    },
+    "cr-2026-01-18": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-01-18 09:15:00"
+    },
+    "cr-2026-02-20": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-20 09:15:00"
+    },
+    "cr-2026-02-24": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-02-24 09:15:00"
+    },
+    "cr-2026-03-02": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-03-02 09:15:00"
+    },
+    "cr-2026-04-15": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-04-15 09:15:00"
+    },
+    "cr-2026-06-09": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-06-09 09:15:00"
+    },
+    "cr-2026-08-05": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.8,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-08-05 09:15:00"
+    },
+    "cr-2026-12-04": {
+      "measurement_name": "Creatinine",
+      "concept_code": "2160-0",
+      "vocabulary": "LOINC",
+      "value_numeric": 0.9,
+      "unit": "mg/dL",
+      "reference_range_low": 0.7,
+      "reference_range_high": 1.3,
+      "abnormal_flag": "N",
+      "measured_at": "2026-12-04 09:15:00"
+    }
+  },
+  "clinical_notes": {
+    "2026-02-20-history_and_physical": {
+      "visit_key": "base-7",
+      "note_type": "history_and_physical",
+      "title": "New morning vomiting and inability to walk without help",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-02-20 14:10:00",
+      "content": "History and examination\nHis partner reports two episodes of vomiting on waking and a marked deterioration in balance. He is alert with gaze-evoked nystagmus, truncal sway and increasing difficulty sitting unsupported. No focal limb weakness. Repeat MRI shows new ventricular enlargement upstream of the vermian cyst. The endocrine tests from February 10 are within the reported limits.\n\nInvestigations and plan\nAdmit for monitored neurologic care and edema treatment. Bring forward the operation. He is being observed with immediate access to CSF diversion if alertness changes. Pulmonary and anesthesia services are aware of the right-to-left shunt."
+    },
+    "2026-02-22-progress_note": {
+      "visit_key": "base-7",
+      "note_type": "progress_note",
+      "title": "Joint decision on the proposed preoperative phlebotomy",
+      "author": "Annika Dorven, MD",
+      "authored_at": "2026-02-22 14:10:00",
+      "content": "Interval history and examination\nHis symptoms track with the change in ventricular caliber. There is no new visual blurring, acral pain or other feature directing us to excess viscosity as the cause. Baseline oxygen saturation remains low and the iron reserve is limited. The neurosurgical procedure is now scheduled for tomorrow.\n\nAssessment and plan\nThe team agreed to cancel the proposed phlebotomy. No blood was removed. Current counts and shunt status have been shared with the operating room. Follow hematocrit alongside saturation after recovery and again after pulmonary intervention."
+    },
+    "2026-02-23-operative_note": {
+      "visit_key": "base-7",
+      "note_type": "operative_note",
+      "title": "Removal of the vermian hemangioblastoma with temporary CSF diversion",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-02-23 14:10:00",
+      "content": "Exposure and findings\nA right frontal ventricular catheter was placed for monitored drainage. With the patient prone, a midline suboccipital exposure avoided the prior lateral cavity. Cyst decompression revealed a vascular mural nodule separable from the fourth ventricular floor. Feeding branches were controlled and the nodule was delivered intact. The anesthesia record documents one 1 g intravenous tranexamic acid dose.\n\nExtent of resection and recovery\nNo gross residual nodule was visible. The dura was closed with a graft and the ventricular drain retained for pressure observation. Transferred to neurocritical care with movement in all four limbs and continued precautions against intravenous air."
+    },
+    "2026-02-25-pathology_report": {
+      "visit_key": "base-7",
+      "note_type": "pathology_report",
+      "title": "Vermian mural nodule from the February 23 resection",
+      "author": "Ilyan Marreth, MD",
+      "authored_at": "2026-02-25 14:10:00",
+      "content": "Microscopy\nSections show delicate capillaries separating clusters of uniform stromal cells with vacuolated cytoplasm. The stromal cells label for inhibin alpha and lack PAX8 staining. No gland formation, marked pleomorphism or brisk mitotic activity. The sample is concordant with the imaging appearance.\n\nDiagnosis and comment\nHemangioblastoma, CNS WHO grade 1. This midline lesion is anatomically distinct from the previous left cerebellar tumor. Continue surveillance for additional lesions in the setting of VHL."
+    },
+    "2026-03-02-discharge_summary": {
+      "visit_key": "base-7",
+      "note_type": "discharge_summary",
+      "title": "Drain removed after recovery of fourth ventricular flow",
+      "author": "Ilar Velsert, MD",
+      "authored_at": "2026-03-02 14:10:00",
+      "content": "Hospital course\nAfter resection on February 23 the postoperative MRI showed no residual enhancing nodule. Ventricular size remained stable during clamping and the external drain was removed February 28. The steroid taper and brief levetiracetam course are complete. He is alert, eating and walking with a frame. Hemoglobin is 15.9 and room air saturation 90%.\n\nDischarge plan\nHome with his partner and supervised balance therapy. Return urgently for recurrent headache with vomiting, drowsiness or wound leakage. Bevacizumab remains on hold. Arrange staged pulmonary treatment once the cranial wound has healed."
+    },
+    "2026-04-15-procedure_note": {
+      "visit_key": "2026-04-15",
+      "note_type": "procedure_note",
+      "title": "Occlusion of the complex right lower lobe communication",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-04-15 14:10:00",
+      "content": "Indication and technique\nScalp wound fully closed and no further drainage. Saturation before treatment was 89% and hemoglobin 17 g/dL. Angiography confirmed separate channels entering the right lower lobe sac. Both were occluded selectively with preservation of the adjacent segmental branches. Completion images show no early venous filling from this sac.\n\nFindings and disposition\nObserve for pleuritic pain or neurologic change. The left-sided connections remain. Maintain the shunt precautions and return for staged left lower lobe treatment after recovery."
+    },
+    "2026-06-09-procedure_note": {
+      "visit_key": "2026-06-09",
+      "note_type": "procedure_note",
+      "title": "Staged treatment of the left lower lobe fistula",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-06-09 14:10:00",
+      "content": "Indication and technique\nHe reports more comfortable level walking since the right-sided procedure. Saturation is 93% at rest. The previously mapped 4 mm feeder to the left lower lobe communication was selectively occluded with no residual filling of the sac on completion. A separate slender tortuous upper lobe channel was seen.\n\nFindings and disposition\nDefer upper lobe intervention until interval review of its course and accessibility. Keep the alert in the record and arrange thin-section follow-up with the inherited vascular service."
+    },
+    "2026-12-08-mdt_note": {
+      "visit_key": "2026-12-08",
+      "note_type": "mdt_note",
+      "title": "Residual shunt and recurrent epistaxis during recovery",
+      "author": "Aslen Vorne, MD",
+      "authored_at": "2026-12-08 14:10:00",
+      "content": "Conference review\nResting saturation is now 95% and hematocrit 46%. His balance has improved with therapy. Nosebleeds remain troublesome but ferritin has improved to 35 ng/mL on oral replacement. Contrast echo still shows delayed passage, much less than in January. The December CT shows involution of the treated sacs with a small patent left upper lobe connection. There is no recurrent morning emesis.\n\nRecommendations and ownership\nReview the residual feeder with interventional radiology. Continue line precautions and local nasal care. Ask hematology to assess the current bleeding burden before any decision about restarting bevacizumab. The inherited tumor team will continue separate CNS and abdominal surveillance."
+    },
+    "2025-06-15-radiology_report": {
+      "visit_key": "2025-06-15",
+      "note_type": "radiology_report",
+      "title": "Surveillance of a small vermian lesion and prior left cavity",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2025-06-15 14:10:00",
+      "content": "Findings\nLeft lateral cerebellar resection cavity with a narrow gliotic rim and no nodular enhancement. A separate vermian cystic lesion spans 1.9 cm with an enhancing 0.8 cm nodule. The fourth ventricle and basal cisterns are open.\n\nImpression\nSmall additional lesion typical of hemangioblastoma. Establish interval growth on the next surveillance examination."
+    },
+    "2026-01-15-radiology_report": {
+      "visit_key": "2026-01-15",
+      "note_type": "radiology_report",
+      "title": "Growth of the midline cystic posterior fossa lesion",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-01-15 14:10:00",
+      "content": "Findings\nThe vermian mass has enlarged from 1.9 to 4.2 cm including the cyst. The avidly enhancing mural component now measures 2.1 cm. The fourth ventricle is compressed but the third and lateral ventricles remain normal in caliber. The old left cerebellar cavity is unchanged.\n\nImpression\nMarked growth of a presumed hemangioblastoma with narrowing of the CSF pathway. Neurosurgery was notified because further enlargement could produce obstruction."
+    },
+    "2026-01-16-radiology_report": {
+      "visit_key": "2026-01-16",
+      "note_type": "radiology_report",
+      "title": "Cerebral angiographic MR survey",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-01-16 14:10:00",
+      "content": "Findings\nProminent arterial branches course toward the known vermian nodule. No separate vascular nidus or aneurysm is seen in the supratentorial or posterior circulation. Major intracranial arterial flow is preserved.\n\nImpression\nVascular supply to the enhancing tumor without a separate cerebral arteriovenous malformation identified on this examination."
+    },
+    "2026-01-20-radiology_report": {
+      "visit_key": "2026-01-20",
+      "note_type": "radiology_report",
+      "title": "Pulmonary vascular CT for hereditary hemorrhagic telangiectasia",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-01-20 14:10:00",
+      "content": "Findings\nA complex right lower lobe malformation has an 18 mm sac and two feeding arteries, the larger 8 mm. The left lower lobe communication has a 4 mm feeder. A 2 mm tortuous feeder supplies a small left upper lobe focus. Early drainage into enlarged pulmonary veins.\n\nImpression\nMultiple bilateral pulmonary arteriovenous communications. The dominant measured sac and its arterial supply should be distinguished in procedural planning."
+    },
+    "2026-01-22-radiology_report": {
+      "visit_key": "2026-01-22",
+      "note_type": "radiology_report",
+      "title": "Agitated saline contrast echo for pulmonary shunting",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-01-22 14:10:00",
+      "content": "Findings\nLeft ventricular ejection fraction 60% with preserved right ventricular function. Dense delayed opacification of the left heart begins four cycles after right atrial filling. No clear early passage across the interatrial septum.\n\nImpression\nMarked delayed right-to-left shunt consistent with the known pulmonary vascular communications."
+    },
+    "2026-02-01-radiology_report": {
+      "visit_key": "base-2",
+      "note_type": "radiology_report",
+      "title": "Selective pulmonary angiography for staging",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-01 12:30:00",
+      "content": "Findings\nTwo right basal arterial channels lead into a common sac with rapid pulmonary venous return. The dominant feeder measures 8 mm. On the left a 4 mm lower lobe feeder is well seen. Small separate upper lobe communication.\n\nImpression\nAnatomy is suitable for staged selective occlusion. No device was placed at this mapping visit."
+    },
+    "2026-02-05-radiology_report": {
+      "visit_key": "base-3",
+      "note_type": "radiology_report",
+      "title": "Inherited tumor and hepatic vascular survey",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-05 14:10:00",
+      "content": "Findings\nA 2.3 cm vascular focus in the right hepatic lobe shows early venous return. Both kidneys have tiny simple cysts without an enhancing mass. Adrenals are normal in appearance. No solid pancreatic lesion identified.\n\nImpression\nKnown hepatic vascular malformation. No abdominal solid tumor requiring intervention on the current survey."
+    },
+    "2026-02-05-radiology_report-2": {
+      "visit_key": "base-3",
+      "note_type": "radiology_report",
+      "title": "Whole spine MRI in VHL surveillance",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-05 14:10:00",
+      "content": "Findings\nNormal cord caliber from the craniocervical junction to the conus. No focal intramedullary enhancement, syrinx or enhancing cauda equina nodule. No critical degenerative narrowing.\n\nImpression\nNo spinal hemangioblastoma or alternate structural explanation for the new gait disturbance."
+    },
+    "2026-02-10-radiology_report": {
+      "visit_key": "base-6",
+      "note_type": "radiology_report",
+      "title": "Retinal photography after focal laser",
+      "author": "Marna Olven, MD",
+      "authored_at": "2026-02-10 14:10:00",
+      "content": "Findings\nA pigmented temporal laser scar surrounds the prior capillary lesion on the left. No recurrent exudation or new dilated feeder. Right retinal vessels are normal in caliber without a visible mass.\n\nImpression\nStable treated left retinal lesion. Continue separate ophthalmic surveillance."
+    },
+    "2026-02-20-radiology_report": {
+      "visit_key": "base-7",
+      "note_type": "radiology_report",
+      "title": "Urgent MRI after morning vomiting",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-20 12:30:00",
+      "content": "Findings\nThe cyst has expanded to give an overall diameter of 4.5 cm. The mural nodule remains 2.1 cm. New effacement of the fourth ventricle with enlargement of the lateral and third ventricles and mild periventricular fluid signal.\n\nImpression\nNew obstructive hydrocephalus from interval cyst expansion. Discussed immediately with the admitting neurosurgical team."
+    },
+    "2026-02-24-radiology_report": {
+      "visit_key": "base-7",
+      "note_type": "radiology_report",
+      "title": "Early postoperative assessment after vermian resection",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-02-24 14:10:00",
+      "content": "Findings\nExpected blood products line the midline operative cavity. No residual enhancing nodule. Right frontal ventricular catheter terminates near the foramen of Monro. Fourth ventricular patency restored with decreasing upstream dilatation.\n\nImpression\nNo visible residual tumor or acute territorial infarct. Improving hydrocephalus with drainage in place."
+    },
+    "2026-12-04-radiology_report": {
+      "visit_key": "2026-12-04",
+      "note_type": "radiology_report",
+      "title": "Residual shunt anatomy after bilateral lower lobe treatment",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-12-04 14:10:00",
+      "content": "Findings\nMarked reduction of both lower lobe sacs distal to the occlusion devices. No convincing reperfusion. A separate patent left upper lobe communication has a tortuous feeder measuring 2.4 mm versus approximately 2 mm previously.\n\nImpression\nPersistent small left upper lobe malformation. The slight difference in measured caliber may be technical. Review accessibility with the intervention service."
+    },
+    "2026-02-12-procedure_note": {
+      "visit_key": "base-8",
+      "note_type": "procedure_note",
+      "title": "Anterior septal bleeding after the maintenance infusions were paused",
+      "author": "Merven Astre, MD",
+      "authored_at": "2026-02-12 14:35:00",
+      "content": "Recent bleeding\nHe wakes with crust on the left and has had three short episodes in the past week. They stop with direct pressure. He has had no bleeding into the throat. His last antiangiogenic infusion was on January 15. Pulmonary shunt precautions remain in place.\n\nNasal endoscopy\nMultiple small telangiectasias over both anterior septal surfaces, with adherent dry clot on the left. No active posterior source or obstructing mass. We left the clot undisturbed. He will resume humidification and record the frequency and duration of bleeding. I contacted anesthesia about avoiding unnecessary nasal instrumentation."
+    },
+    "2026-12-02-radiology_report": {
+      "visit_key": "2026-12-02",
+      "note_type": "radiology_report",
+      "title": "Delayed contrast transit after lower lobe embolization",
+      "author": "Roya Fenwicke, MD",
+      "authored_at": "2026-12-02 14:35:00",
+      "content": "Comparison with January 22\nNormal excursion of the right ventricular free wall. There is no convincing early passage across the atrial septum. Scattered bubbles enter the left atrium five cycles after dense right atrial opacification. The number is distinctly lower than on the pretreatment study, on which the entire left cavity filled.\n\nImpression\nResidual delayed right-to-left passage. This test cannot distinguish an untreated upper lobe communication from reperfusion or a smaller focus elsewhere. Review on the planned thin-section vascular CT before choosing a target."
+    },
+    "follow-up-1": {
+      "visit_key": "base-1",
+      "note_type": "consult_note",
+      "title": "Posterior fossa vascular anatomy for operative planning",
+      "author": "Miko Alvren, MD",
+      "authored_at": "2026-01-25 18:15:00",
+      "content": "Image review with neurosurgery\nOn the January 16 angiographic sequences, the conspicuous vessels converge on the solid portion of the vermian lesion. The old operative bed lies to the left. I cannot distinguish a second, independent nidus in the posterior fossa. The cyst accounts for much of the mass effect on the fourth ventricle.\n\nImplications\nI sent the annotated source images to the operating team for review of the approach. The pulmonary artery to vein communications on the chest study are a separate concern for anesthesia. No intracranial embolization was performed today."
+    }
+  },
+  "visits": {
+    "2026-04-15": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-04-15 07:30:00",
+      "discharge_date": "2026-04-15 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Pulmonary intervention"
+    },
+    "2026-06-09": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-06-09 07:30:00",
+      "discharge_date": "2026-06-09 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Pulmonary intervention"
+    },
+    "2026-12-08": {
+      "visit_type": "outpatient",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-08 07:30:00",
+      "discharge_date": "2026-12-08 18:30:00",
+      "attending_provider": "Aslen Vorne, MD",
+      "department": "Inherited vascular clinic"
+    },
+    "2025-06-15": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2025-06-15 07:30:00",
+      "discharge_date": "2025-06-15 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-01-15": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-01-15 07:30:00",
+      "discharge_date": "2026-01-15 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-01-16": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-01-16 07:30:00",
+      "discharge_date": "2026-01-16 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-01-20": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-01-20 07:30:00",
+      "discharge_date": "2026-01-20 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-01-22": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-01-22 07:30:00",
+      "discharge_date": "2026-01-22 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Radiology"
+    },
+    "2026-12-04": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-04 07:30:00",
+      "discharge_date": "2026-12-04 18:30:00",
+      "attending_provider": "Miko Alvren, MD",
+      "department": "Radiology"
+    },
+    "2026-12-02": {
+      "visit_type": "outpatient_procedure",
+      "facility": "Aster Vale Teaching Pavilion",
+      "admission_date": "2026-12-02 07:30:00",
+      "discharge_date": "2026-12-02 18:30:00",
+      "attending_provider": "Roya Fenwicke, MD",
+      "department": "Cardiac imaging"
+    }
+  },
+  "imaging_series": {
+    "base-7-2": {
+      "study_key": "base-7",
+      "series_uid": "2.25.98883151890710895809742750214824993522",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Sagittal T1 after contrast",
+      "num_instances": 128
+    },
+    "base-7-3": {
+      "study_key": "base-7",
+      "series_uid": "2.25.125835233701263302372330479527878376141",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 56
+    },
+    "base-0-2": {
+      "study_key": "base-0",
+      "series_uid": "2.25.148553345597452472305131799902141665229",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Sagittal T1 after contrast",
+      "num_instances": 128
+    },
+    "base-0-3": {
+      "study_key": "base-0",
+      "series_uid": "2.25.220070290898636723104604502556346009877",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 56
+    },
+    "base-1-2": {
+      "study_key": "base-1",
+      "series_uid": "2.25.248369194560411534575899383422527020281",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Rotating projections",
+      "num_instances": 25
+    },
+    "base-2-2": {
+      "study_key": "base-2",
+      "series_uid": "2.25.118882297013524701890855549913365509238",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Vascular projections",
+      "num_instances": 88
+    },
+    "base-3-2": {
+      "study_key": "base-3",
+      "series_uid": "2.25.163135699422260871176482216753937004471",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Contrast passage",
+      "num_instances": 16
+    },
+    "base-4-2": {
+      "study_key": "base-4",
+      "series_uid": "2.25.314107703444654807900832573718478692673",
+      "series_number": 2,
+      "modality": "XA",
+      "description": "Left lobar survey",
+      "num_instances": 74
+    },
+    "base-5-2": {
+      "study_key": "base-5",
+      "series_uid": "2.25.244568837573641048719408204469577951255",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Dynamic T1",
+      "num_instances": 188
+    },
+    "base-5-3": {
+      "study_key": "base-5",
+      "series_uid": "2.25.155369694909980068961091862075811113003",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Delayed coronal views",
+      "num_instances": 51
+    },
+    "base-6-2": {
+      "study_key": "base-6",
+      "series_uid": "2.25.238458302849418490682912569252467312322",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Postcontrast T1",
+      "num_instances": 120
+    },
+    "base-6-3": {
+      "study_key": "base-6",
+      "series_uid": "2.25.37547197918561356245042313872924828349",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Axial cord survey",
+      "num_instances": 102
+    },
+    "base-8-2": {
+      "study_key": "base-8",
+      "series_uid": "2.25.45756113260519649596150027522308760336",
+      "series_number": 2,
+      "modality": "OP",
+      "description": "Left temporal fields",
+      "num_instances": 6
+    },
+    "2026-02-20-MR-1": {
+      "study_key": "2026-02-20-MR",
+      "series_uid": "2.25.48250094932604263865304209402809125496",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Thin posterior fossa T2",
+      "num_instances": 65
+    },
+    "2026-02-20-MR-2": {
+      "study_key": "2026-02-20-MR",
+      "series_uid": "2.25.26525929263541242084121642631389093107",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Sagittal T1 after contrast",
+      "num_instances": 128
+    },
+    "2026-02-20-MR-3": {
+      "study_key": "2026-02-20-MR",
+      "series_uid": "2.25.259599477744786222490223430202794100227",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 56
+    },
+    "2026-02-24-MR-1": {
+      "study_key": "2026-02-24-MR",
+      "series_uid": "2.25.130016541510543247183459383843928550871",
+      "series_number": 1,
+      "modality": "MR",
+      "description": "Thin posterior fossa T2",
+      "num_instances": 65
+    },
+    "2026-02-24-MR-2": {
+      "study_key": "2026-02-24-MR",
+      "series_uid": "2.25.201507485389606920591692094275981171512",
+      "series_number": 2,
+      "modality": "MR",
+      "description": "Sagittal T1 after contrast",
+      "num_instances": 128
+    },
+    "2026-02-24-MR-3": {
+      "study_key": "2026-02-24-MR",
+      "series_uid": "2.25.40382825528122433721303206970684487921",
+      "series_number": 3,
+      "modality": "MR",
+      "description": "Axial FLAIR",
+      "num_instances": 56
+    },
+    "2026-12-04-CT-1": {
+      "study_key": "2026-12-04-CT",
+      "series_uid": "2.25.267660601558304711240300745038764669192",
+      "series_number": 1,
+      "modality": "CT",
+      "description": "Thin lung sections",
+      "num_instances": 270
+    },
+    "2026-12-04-CT-2": {
+      "study_key": "2026-12-04-CT",
+      "series_uid": "2.25.87321599140362927390871518425951424630",
+      "series_number": 2,
+      "modality": "CT",
+      "description": "Vascular reformats",
+      "num_instances": 83
+    },
+    "2026-12-02-US1": {
+      "study_key": "2026-12-02-US",
+      "series_uid": "2.25.248863961445613160223142412185251246460",
+      "series_number": 1,
+      "modality": "US",
+      "description": "Apical four-chamber views",
+      "num_instances": 12
+    },
+    "2026-12-02-US2": {
+      "study_key": "2026-12-02-US",
+      "series_uid": "2.25.224043405167453464106763646087310063164",
+      "series_number": 2,
+      "modality": "US",
+      "description": "Agitated saline transit at rest",
+      "num_instances": 8
+    }
+  },
+  "imaging_measurements": {
+    "base-7-0": {
+      "study_key": "base-7",
+      "measurement_name": "Vermian cyst and mural nodule",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Cerebellar vermis",
+      "value_numeric": 1.9,
+      "unit": "cm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-06-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-7"
+    },
+    "base-7-1": {
+      "study_key": "base-7",
+      "measurement_name": "Enhancing mural nodule",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Cerebellar vermis",
+      "value_numeric": 0.8,
+      "unit": "cm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2025-06-15 12:15:00",
+      "source": "clinician",
+      "series_key": "base-7-2"
+    },
+    "base-2-3": {
+      "study_key": "base-2",
+      "measurement_name": "Left upper arterial feeder",
+      "measurement_type": "diameter",
+      "target_lesion": false,
+      "body_site": "Upper lobe",
+      "laterality": "left",
+      "value_numeric": 2,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-01-20 12:15:00",
+      "source": "clinician",
+      "series_key": "base-2-2"
+    },
+    "base-4-0": {
+      "study_key": "base-4",
+      "measurement_name": "Dominant right arterial feeder",
+      "measurement_type": "diameter",
+      "target_lesion": false,
+      "body_site": "Lower lobe",
+      "laterality": "right",
+      "value_numeric": 8,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-01 12:15:00",
+      "source": "clinician",
+      "series_key": "base-4"
+    },
+    "base-4-1": {
+      "study_key": "base-4",
+      "measurement_name": "Left lower arterial feeder",
+      "measurement_type": "diameter",
+      "target_lesion": false,
+      "body_site": "Lower lobe",
+      "laterality": "left",
+      "value_numeric": 4,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-01 12:15:00",
+      "source": "clinician",
+      "series_key": "base-4-2"
+    },
+    "2026-02-20-MR-0": {
+      "study_key": "2026-02-20-MR",
+      "measurement_name": "Vermian cyst and mural nodule",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Cerebellar vermis",
+      "value_numeric": 4.5,
+      "unit": "cm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-20 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-02-20-MR-1"
+    },
+    "2026-02-20-MR-1": {
+      "study_key": "2026-02-20-MR",
+      "measurement_name": "Enhancing mural nodule",
+      "measurement_type": "longest_diameter",
+      "target_lesion": false,
+      "body_site": "Cerebellar vermis",
+      "value_numeric": 2.1,
+      "unit": "cm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-02-20 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-02-20-MR-2"
+    },
+    "2026-12-04-CT-0": {
+      "study_key": "2026-12-04-CT",
+      "measurement_name": "Left upper arterial feeder",
+      "measurement_type": "diameter",
+      "target_lesion": false,
+      "body_site": "Upper lobe",
+      "laterality": "left",
+      "value_numeric": 2.4,
+      "unit": "mm",
+      "measured_by": "Miko Alvren, MD",
+      "measured_at": "2026-12-04 12:15:00",
+      "source": "clinician",
+      "series_key": "2026-12-04-CT-2"
+    }
+  },
+  "imaging_studies": {
+    "2026-02-20-MR": {
+      "study_uid": "2.25.33117707282589650099856151482304208223",
+      "study_date": "2026-02-20",
+      "modality": "MR",
+      "body_part": "brain",
+      "description": "Urgent MRI after morning vomiting",
+      "accession_number": "AV9FC712D1",
+      "num_series": 3,
+      "num_instances": 249
+    },
+    "2026-02-24-MR": {
+      "study_uid": "2.25.201503269553582652939398211596198678991",
+      "study_date": "2026-02-24",
+      "modality": "MR",
+      "body_part": "brain",
+      "description": "Early postoperative assessment after vermian resection",
+      "accession_number": "AVDBC5C434",
+      "num_series": 3,
+      "num_instances": 249
+    },
+    "2026-12-04-CT": {
+      "study_uid": "2.25.47130125387998154518569022277820996498",
+      "study_date": "2026-12-04",
+      "modality": "CT",
+      "body_part": "chest",
+      "description": "Residual shunt anatomy after bilateral lower lobe treatment",
+      "accession_number": "AVD7AD02B0",
+      "num_series": 2,
+      "num_instances": 353
+    },
+    "2026-12-02-US": {
+      "study_uid": "2.25.80971034866773594121027978143563207274",
+      "modality": "US",
+      "study_date": "2026-12-02",
+      "description": "Limited contrast echocardiography after pulmonary embolotherapy",
+      "body_part": "heart",
+      "accession_number": "AV7F114FDD",
+      "num_series": 2,
+      "num_instances": 20
+    }
+  },
+  "conditions": {
+    "R04.0": {
+      "concept_name": "Recurrent epistaxis from nasal telangiectasias",
+      "concept_code": "R04.0",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2014-05-16",
+      "body_site": "Nasal mucosa"
+    },
+    "E61.1": {
+      "concept_name": "Iron deficiency with recurrent nasal blood loss",
+      "concept_code": "E61.1",
+      "vocabulary": "ICD10CM",
+      "domain": "condition",
+      "status": "active",
+      "onset_date": "2020-01-01"
+    }
+  }
+}

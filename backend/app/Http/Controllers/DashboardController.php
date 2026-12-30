@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Helpers\ApiResponse;
 use App\Models\Clinical\ClinicalPatient;
 use App\Models\ClinicalCase;
+use App\Models\Decision;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -49,7 +50,8 @@ class DashboardController extends Controller
                 ])
                 ->get();
 
-            $pendingDecisions = DB::table('app.decisions')
+            $pendingDecisions = Decision::query()
+                ->visibleTo($request->user())->inOpenableCase()
                 ->where('status', 'proposed')
                 ->count();
         } catch (\Exception $e) {

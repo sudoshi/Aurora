@@ -93,11 +93,12 @@ class WikiController extends Controller
             'edit_summary' => 'nullable|string|max:255',
         ]);
 
-        // Save revision if body changed
-        if (isset($validated['body']) && $validated['body'] !== $article->body) {
+        // A note about the change belongs in the history even when the text stays the same.
+        $bodyChanged = isset($validated['body']) && $validated['body'] !== $article->body;
+        if ($bodyChanged || filled($validated['edit_summary'] ?? null)) {
             WikiRevision::create([
                 'article_id' => $article->id,
-                'body' => $validated['body'],
+                'body' => $validated['body'] ?? $article->body,
                 'edited_by' => $request->user()->id,
                 'edit_summary' => $validated['edit_summary'] ?? null,
             ]);

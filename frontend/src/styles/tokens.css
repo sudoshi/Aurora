@@ -1,0 +1,175 @@
+/* Aurora design tokens.
+   Rule: colour belongs to the data. Chrome is neutral ink; hue marks a clinical
+   record type (--domain-*), a severity (--critical … --success), or machine-written
+   content (--accent). Night is for the reading room, Day for the conference room. */
+
+:root {
+  --font-display: 'Familjen Grotesk Variable', 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', 'Helvetica Neue', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+
+  --nav-width: 236px;
+  --nav-width-collapsed: 64px;
+  --topbar-height: 52px;
+
+  --z-dropdown: 40;
+  --z-sticky: 20;
+  --z-topbar: 50;
+  --z-sidebar: 60;
+  --z-modal-backdrop: 200;
+  --z-modal: 210;
+  --z-popover: 300;
+  --z-toast: 400;
+  --z-tooltip: 500;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+
+  --duration-fast: 100ms;
+  --duration-normal: 180ms;
+  --duration-slow: 260ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Night */
+:root, :root[data-theme='night'] {
+  color-scheme: dark;
+  --surface-darkest: #090D0F;
+  --surface-base: #0D1214;
+  --surface-raised: #141B1E;
+  --surface-overlay: #1C2529;
+  --surface-elevated: #243036;
+  --surface-accent: #243036;
+  --surface-highlight: #2E3C43;
+
+  --text-primary: #EAF0EF;
+  --text-secondary: #B9C5C6;
+  --text-muted: #96A5A8;
+  --text-ghost: #8E9EA2;
+  --text-disabled: #5E6D72;
+
+  --border-subtle: #1D272B;
+  --border-default: #29353A;
+  --border-hover: #43545B;
+  --border-focus: #9CC4FF;
+
+  --primary: #EAF0EF;
+  --on-primary: #0D1214;
+  --primary-hover: #FFFFFF;
+  --accent: #BDB1F7;
+  --focus: #9CC4FF;
+
+  --critical: #F5857F;
+  --serious: #F2A065;
+  --warning: #E3BC62;
+  --success: #78CFA0;
+  --info: #86B6F6;
+
+  --domain-condition: #F2917F;
+  --domain-medication: #86B6F6;
+  --domain-procedure: #E093CC;
+  --domain-measurement: #74D0A0;
+  --domain-observation: #D9C07A;
+  --domain-visit: #ACA6F4;
+  --domain-note: #A9BBC2;
+  --domain-imaging: #66C9DB;
+  --domain-genomic: #B9D26C;
+
+  --scrim: rgb(4 8 9 / 0.66);
+  --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.45);
+}
+
+/* Day */
+:root[data-theme='day'] {
+  color-scheme: light;
+  --surface-darkest: #E3E9E7;
+  --surface-base: #F1F4F3;
+  --surface-raised: #FFFFFF;
+  --surface-overlay: #E9EEEC;
+  --surface-elevated: #DEE5E3;
+  --surface-accent: #DEE5E3;
+  --surface-highlight: #CFD9D6;
+
+  --text-primary: #13201F;
+  --text-secondary: #3C4C4B;
+  --text-muted: #4F5F5E;
+  --text-ghost: #526261;
+  --text-disabled: #8C9A98;
+
+  --border-subtle: #E3E9E7;
+  --border-default: #D0D9D7;
+  --border-hover: #9AABA8;
+  --border-focus: #1D5FD0;
+
+  --primary: #13201F;
+  --on-primary: #FFFFFF;
+  --primary-hover: #2B3C3A;
+  --accent: #5B47A8;
+  --focus: #1D5FD0;
+
+  --critical: #A92C28;
+  --serious: #8E420C;
+  --warning: #745100;
+  --success: #1B6B45;
+  --info: #2459A8;
+
+  --domain-condition: #9F3826;
+  --domain-medication: #2459A8;
+  --domain-procedure: #8F3A7B;
+  --domain-measurement: #1B6B45;
+  --domain-observation: #6F570D;
+  --domain-visit: #544BB0;
+  --domain-note: #4A5E66;
+  --domain-imaging: #0E6679;
+  --domain-genomic: #4F660F;
+
+  --scrim: rgb(19 32 31 / 0.38);
+  --shadow-lg: 0 10px 28px rgb(19 32 31 / 0.16);
+}
+
+/* Derived: declared per theme root so they resolve against that theme. */
+:root, :root[data-theme] {
+  --primary-bg: color-mix(in srgb, var(--primary) 9%, transparent);
+  --primary-border: color-mix(in srgb, var(--primary) 30%, transparent);
+  --accent-bg: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 36%, transparent);
+  --critical-bg: color-mix(in srgb, var(--critical) 12%, transparent);
+  --critical-border: color-mix(in srgb, var(--critical) 38%, transparent);
+  --serious-bg: color-mix(in srgb, var(--serious) 12%, transparent);
+  --serious-border: color-mix(in srgb, var(--serious) 38%, transparent);
+  --warning-bg: color-mix(in srgb, var(--warning) 12%, transparent);
+  --warning-border: color-mix(in srgb, var(--warning) 38%, transparent);
+  --success-bg: color-mix(in srgb, var(--success) 12%, transparent);
+  --success-border: color-mix(in srgb, var(--success) 38%, transparent);
+  --info-bg: color-mix(in srgb, var(--info) 12%, transparent);
+  --info-border: color-mix(in srgb, var(--info) 38%, transparent);
+  --focus-ring: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--focus);
+  --domain-drug: var(--domain-medication);
+  --spectrum: linear-gradient(180deg, var(--domain-imaging), var(--domain-measurement) 35%, var(--domain-genomic) 65%, var(--domain-visit));
+}
+
+@media (prefers-contrast: more) {
+  :root, :root[data-theme] {
+    --border-default: var(--border-hover);
+    --text-muted: var(--text-secondary);
+    --text-ghost: var(--text-secondary);
+  }
+}

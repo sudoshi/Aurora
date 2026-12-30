@@ -11,16 +11,21 @@ use Illuminate\Support\Facades\Http;
 
 class AiProviderController extends Controller
 {
+    /** Shown in place of a stored key. Sent back unchanged, it leaves the stored key alone. */
+    private const SECRET_MASK = '__stored__';
+
     public function index(): JsonResponse
     {
-        return response()->json(AiProviderSetting::orderBy('provider_type')->get());
+        return response()->json(
+            AiProviderSetting::orderBy('provider_type')->get()->map(fn (AiProviderSetting $provider) => $this->present($provider))
+        );
     }
 
     public function show(string $type): JsonResponse
     {
         $provider = AiProviderSetting::where('provider_type', $type)->firstOrFail();
 
-        return response()->json($provider);
+        return response()->json($this->present($provider));
     }
 
     public function update(Request $request, string $type): JsonResponse
@@ -36,14 +41,14 @@ class AiProviderController extends Controller
         if (isset($validated['settings'])) {
             $validated['settings'] = array_merge(
                 $provider->settings ?? [],
-                $validated['settings'],
+                array_filter($validated['settings'], fn ($value) => $value !== self::SECRET_MASK),
             );
         }
 
         $provider->fill(array_merge($validated, ['updated_by' => $request->user()->id]));
         $provider->save();
 
-        return response()->json($provider->fresh());
+        return response()->json($this->present($provider->fresh()));
     }
 
     public function activate(Request $request, string $type): JsonResponse
@@ -56,7 +61,7 @@ class AiProviderController extends Controller
                 ->update(['is_active' => true, 'updated_by' => $request->user()->id]);
         });
 
-        return response()->json(AiProviderSetting::where('provider_type', $type)->first());
+        return response()->json($this->present(AiProviderSetting::where('provider_type', $type)->firstOrFail()));
     }
 
     public function enable(Request $request, string $type): JsonResponse
@@ -64,7 +69,7 @@ class AiProviderController extends Controller
         $provider = AiProviderSetting::where('provider_type', $type)->firstOrFail();
         $provider->update(['is_enabled' => true, 'updated_by' => $request->user()->id]);
 
-        return response()->json($provider->fresh());
+        return response()->json($this->present($provider->fresh()));
     }
 
     public function disable(Request $request, string $type): JsonResponse
@@ -72,7 +77,7 @@ class AiProviderController extends Controller
         $provider = AiProviderSetting::where('provider_type', $type)->firstOrFail();
         $provider->update(['is_enabled' => false, 'updated_by' => $request->user()->id]);
 
-        return response()->json($provider->fresh());
+        return response()->json($this->present($provider->fresh()));
     }
 
     public function test(Request $request, string $type): JsonResponse
@@ -93,6 +98,17 @@ class AiProviderController extends Controller
         };
 
         return response()->json($result);
+    }
+
+    /** @return array<string, mixed> */
+    private function present(AiProviderSetting $provider): array
+    {
+        $settings = collect($provider->settings ?? [])->map(
+            // A limit such as max_tokens is a plain number, not a credential.
+            fn ($value, $key) => preg_match('/(key|secret|token|password)/i', (string) $key) && ! preg_match('/^max_(\w+_)?tokens$/i', (string) $key) && filled($value) ? self::SECRET_MASK : $value
+        )->all();
+
+        return [...$provider->toArray(), 'settings' => (object) $settings];
     }
 
     // -- Private test helpers --

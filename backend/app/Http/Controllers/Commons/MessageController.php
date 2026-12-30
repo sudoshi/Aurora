@@ -4,16 +4,14 @@ namespace App\Http\Controllers\Commons;
 
 use App\Events\Commons\MessageSent;
 use App\Events\Commons\MessageUpdated;
-use App\Events\Commons\NotificationSent;
 use App\Http\Controllers\Controller;
 use App\Models\Commons\Channel;
 use App\Models\Commons\Message;
-use App\Models\Commons\Notification;
 use App\Models\Commons\ObjectReference;
+use App\Services\Commons\MessageNotifier;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class MessageController extends Controller
 {
@@ -51,7 +49,7 @@ class MessageController extends Controller
         return response()->json(['data' => $messages]);
     }
 
-    public function store(Request $request, string $slug): JsonResponse
+    public function store(Request $request, string $slug, MessageNotifier $notifier): JsonResponse
     {
         $channel = Channel::where('slug', $slug)->firstOrFail();
         $this->authorize('view', $channel);
@@ -66,6 +64,7 @@ class MessageController extends Controller
         ]);
 
         $depth = 0;
+        $parent = null;
         if (! empty($validated['parent_id'])) {
             $parent = $channel->messages()->whereNull('deleted_at')->findOrFail($validated['parent_id']);
             $depth = min($parent->depth + 1, 2);
@@ -104,23 +103,7 @@ class MessageController extends Controller
 
         broadcast(new MessageSent($message))->toOthers();
 
-        // Notify the parent author when someone replies to their message.
-        if ($message->parent_id) {
-            $parent ??= Message::find($message->parent_id);
-            if ($parent && $parent->user_id !== $message->user_id) {
-                $notification = Notification::create([
-                    'user_id' => $parent->user_id,
-                    'type' => 'thread_reply',
-                    'title' => 'New reply to your message',
-                    'body' => Str::limit($message->body, 140),
-                    'channel_id' => $channel->id,
-                    'message_id' => $message->id,
-                    'actor_id' => $message->user_id,
-                ]);
-
-                broadcast(new NotificationSent($notification));
-            }
-        }
+        $notifier->messagePosted($message, $channel, $parent, $request->user());
 
         return response()->json(['data' => $message], 201);
     }

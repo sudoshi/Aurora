@@ -50,12 +50,14 @@ export function usePatientSearch(query: string) {
     return () => clearTimeout(timer);
   }, [query]);
 
-  return useQuery({
+  const search = useQuery({
     queryKey: ["patient-search", debouncedQuery],
     queryFn: () => searchPatients(debouncedQuery),
     enabled: debouncedQuery.trim().length >= 1,
     staleTime: 30_000,
   });
+  // Until the pause in typing ends, the data still answers the previous words.
+  return { ...search, isStale: debouncedQuery !== query };
 }
 
 export function usePatientNotes(patientId: number | null, page = 1, perPage = 50) {

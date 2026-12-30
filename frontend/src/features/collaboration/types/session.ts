@@ -16,6 +16,8 @@ export interface Session {
   notes: string | null;
   created_at: string;
   creator?: { id: number; name: string };
+  session_cases_count?: number;
+  participants_count?: number;
   session_cases?: SessionCase[];
   participants?: SessionParticipant[];
 }
@@ -28,7 +30,8 @@ export interface SessionCase {
   presenter_id: number | null;
   time_allotted_minutes: number;
   status: string;
-  clinical_case?: { id: number; title: string; specialty: string; urgency: string };
+  /** Null when the signed-in user may not open the case. */
+  clinical_case?: { id: number; title: string; specialty: string; urgency: string; clinical_question?: string | null } | null;
   presenter?: { id: number; name: string };
 }
 
@@ -53,27 +56,33 @@ export interface PaginatedSessions {
 export interface SessionFilters {
   status?: SessionStatus;
   session_type?: SessionType;
-  search?: string;
   page?: number;
   per_page?: number;
 }
 
 export interface CreateSessionData {
   title: string;
-  description?: string;
+  description?: string | null;
   session_type: SessionType;
   scheduled_at: string;
   duration_minutes: number;
 }
 
 export interface UpdateSessionData extends Partial<CreateSessionData> {
-  status?: SessionStatus;
-  notes?: string;
+  notes?: string | null;
+}
+
+export type SessionCaseStatus = "pending" | "presenting" | "discussed" | "skipped";
+
+export interface UpdateSessionCaseData {
+  presenter_id?: number | null;
+  time_allotted_minutes?: number;
+  status?: SessionCaseStatus;
 }
 
 export interface AddSessionCaseData {
   case_id: number;
-  order: number;
+  order?: number;
   presenter_id?: number;
   time_allotted_minutes: number;
 }

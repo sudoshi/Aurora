@@ -1,19 +1,9 @@
-import { useState } from "react";
-import { Search, Briefcase, User, Hash, X } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
+import { Search } from "lucide-react";
+import { humanize } from "@/lib/dates";
+import { useDismiss } from "../../hooks/useDismiss";
 import { useSearchObjects } from "../../api";
-import type { ObjectSearchResult, ReferenceType } from "../../types";
-
-const TYPE_ICONS: Record<ReferenceType, React.ComponentType<{ className?: string }>> = {
-  case: Briefcase,
-  patient: User,
-  channel: Hash,
-};
-
-const TYPE_LABELS: Record<ReferenceType, string> = {
-  case: "Case",
-  patient: "Patient",
-  channel: "Channel",
-};
+import type { ObjectSearchResult } from "../../types";
 
 interface ReferencePickerProps {
   onSelect: (result: ObjectSearchResult) => void;
@@ -22,65 +12,30 @@ interface ReferencePickerProps {
 
 export function ReferencePicker({ onSelect, onClose }: ReferencePickerProps) {
   const [query, setQuery] = useState("");
-  const { data: results = [], isLoading } = useSearchObjects(query);
+  const ref = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => onClose(), [onClose]);
+  useDismiss(ref, true, close);
+  const { data: results = [], isLoading, isError } = useSearchObjects(query.trim());
+  const ready = query.trim().length >= 2;
 
   return (
-    <div className="absolute bottom-full left-0 mb-1 w-80 rounded-md border border-border bg-card shadow-lg z-20">
-      <div className="flex items-center justify-between border-b border-border px-3 py-2">
-        <span className="text-xs font-medium text-foreground">Reference an Object</span>
-        <button onClick={onClose} className="rounded p-0.5 text-muted-foreground hover:text-foreground">
-          <X className="h-3.5 w-3.5" />
+    <div ref={ref} className="popover-above" role="dialog" aria-label="Link a case or patient">
+      <div className="search-bar" style={{ margin: 4 }}>
+        <Search size={15} aria-hidden="true" />
+        <input autoFocus type="text" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search cases and patients" aria-label="Search cases and patients" />
+      </div>
+      {!ready && <p className="panel-empty" style={{ padding: 10 }}>Type at least two characters.</p>}
+      {ready && isLoading && <p className="panel-empty" style={{ padding: 10 }}>Searching</p>}
+      {ready && isError && <p role="alert" className="form-error" style={{ padding: 10 }}>The search failed. Try again.</p>}
+      {ready && !isLoading && !isError && results.length === 0 && <p className="panel-empty" style={{ padding: 10 }}>No case or patient matches “{query.trim()}”.</p>}
+      {results.map((result) => (
+        <button key={`${result.type}-${result.id}`} type="button" className="menu-item" onClick={() => onSelect(result)}>
+          <span className="row-main">
+            <span className="row-title">{result.name}</span>
+            <span className="row-meta clamp-3">{humanize(result.type)}{result.description ? `, ${result.description}` : ""}</span>
+          </span>
         </button>
-      </div>
-      <div className="px-3 py-2">
-        <div className="relative">
-          <Search className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search cases, patients, channels..."
-            autoFocus
-            className="w-full rounded border border-border bg-muted pl-7 pr-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-          />
-        </div>
-      </div>
-      <div className="max-h-48 overflow-y-auto">
-        {query.length < 2 ? (
-          <p className="px-3 py-3 text-center text-[11px] text-muted-foreground">
-            Type at least 2 characters
-          </p>
-        ) : isLoading ? (
-          <p className="px-3 py-3 text-center text-[11px] text-muted-foreground">Searching...</p>
-        ) : results.length === 0 ? (
-          <p className="px-3 py-3 text-center text-[11px] text-muted-foreground">No results</p>
-        ) : (
-          results.map((result) => {
-            const Icon = TYPE_ICONS[result.type];
-            return (
-              <button
-                key={`${result.type}-${result.id}`}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  onSelect(result);
-                }}
-                className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-muted"
-              >
-                <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-medium text-foreground truncate">{result.name}</span>
-                    <span className="shrink-0 text-[10px] text-muted-foreground">{TYPE_LABELS[result.type]}</span>
-                  </div>
-                  {result.description && (
-                    <p className="text-[11px] text-muted-foreground truncate">{result.description}</p>
-                  )}
-                </div>
-              </button>
-            );
-          })
-        )}
-      </div>
+      ))}
     </div>
   );
 }

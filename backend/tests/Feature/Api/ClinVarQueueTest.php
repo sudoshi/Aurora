@@ -60,12 +60,20 @@ it('requires an administrator, an asynchronous worker and a non-synthetic enviro
     $this->actingAs($this->admin, 'sanctum')->postJson('/api/genomics/clinvar/sync', ['papu_only' => true])->assertUnprocessable();
     config(['beta.synthetic' => true]);
     $this->postJson('/api/genomics/clinvar/sync')->assertForbidden();
+    $this->getJson('/api/genomics/clinvar/status')->assertJsonPath('data.sync_available', false);
     config(['beta.synthetic' => false, 'queue.default' => 'sync']);
     $this->postJson('/api/genomics/clinvar/sync')->assertStatus(503);
     config(['queue.default' => 'redis', 'queue.connections.redis.retry_after' => 90]);
     $this->postJson('/api/genomics/clinvar/sync')->assertStatus(503);
     Queue::assertNothingPushed();
     Http::assertNothingSent();
+});
+
+it('queues on its own worker in a connected synthetic site', function () {
+    config(['beta.synthetic' => true, 'beta.clinvar_connected' => true, 'services.clinvar.queue' => 'clinvar']);
+    $this->actingAs($this->admin, 'sanctum')->getJson('/api/genomics/clinvar/status')->assertJsonPath('data.sync_available', true);
+    $this->postJson('/api/genomics/clinvar/sync')->assertStatus(202);
+    Queue::assertPushedOn('clinvar', SyncClinVar::class);
 });
 
 it('distinguishes full refreshes from companion files and incomplete builds on both health screens', function () {
@@ -114,6 +122,17 @@ it('counts, searches and uses only the current GRCh38 release', function () {
     $this->getJson('/api/admin/system-health/clinvar_sync')->assertJsonPath('service.status', 'healthy')
         ->assertJsonPath('metrics.count', 1);
 });
+
+it('finds an entry by protein change, VCV, rs number, disease or gene, and reads no wildcard', function (array $query, int $found) {
+    ClinVarVariant::create(['chromosome' => '16', 'position' => 3243407, 'reference_allele' => 'T', 'alternate_allele' => 'C',
+        'genome_build' => 'GRCh38', 'gene_symbol' => 'MEFV', 'name' => 'NM_000243.3(MEFV):c.2080A>G (p.Met694Val)', 'variation_id' => '2538',
+        'rs_id' => 'rs61752717', 'disease_name' => 'Familial Mediterranean fever']);
+    $this->actingAs($this->admin, 'sanctum')->getJson('/api/genomics/clinvar/search?'.http_build_query($query))
+        ->assertOk()->assertJsonCount($found, 'data');
+})->with([
+    [['q' => 'met694val'], 1], [['q' => 'VCV2538'], 1], [['q' => 'vcv000002538.127'], 1], [['q' => 'VCV253'], 0], [['q' => 'rs6175271'], 0], [['q' => 'rs61752717'], 1], [['q' => 'mediterranean', 'gene' => 'mef'], 1],
+    [['q' => 'Met%Val'], 0], [['gene' => 'EFV'], 0], [['gene' => 'M_FV'], 0],
+]);
 
 it('does not suggest a GRCh38 refresh to annotate a GRCh37 upload', function () {
     $upload = GenomicUpload::factory()->create(['uploaded_by' => $this->admin->id, 'genome_build' => 'GRCh37']);

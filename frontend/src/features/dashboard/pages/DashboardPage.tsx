@@ -1,301 +1,184 @@
+import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Users,
-  Briefcase,
-  Activity,
-  Clock,
-  ArrowRight,
-  Loader2,
-  AlertTriangle,
-  FolderOpen,
-  MessageSquare,
-  Calendar,
-} from "lucide-react";
-import { MetricCard } from "@/components/ui/MetricCard";
-import { Panel } from "@/components/ui/Panel";
-import { Badge } from "@/components/ui/Badge";
-import { StatusDot } from "@/components/ui/StatusDot";
-import { useDashboardStats } from "../hooks/useDashboard";
+import { RecordSpectrum } from "@/components/charts/RecordSpectrum";
+import { mergeActivity } from "@/components/charts/spectrum";
+import { QueryErrorState } from "@/components/ui/QueryErrorState";
+import { StateBadge } from "@/components/ui/StateBadge";
+import { useRoster, useWorkspaceOverview, type RosterPatient, type WorkspaceOverview } from "@/features/workspace/api";
+import { formatDate, formatDateTime, humanize, relativeDay } from "@/lib/dates";
 import { useAuthStore } from "@/stores/authStore";
 
-const URGENCY_COLORS: Record<string, string> = {
-  emergent: "#F0607A",
-  urgent: "#F59E0B",
-  routine: "#2DD4BF",
-};
+function Figures({ counts }: { counts: WorkspaceOverview["counts"] }) {
+  const items: { label: string; value: number; to: string }[] = [
+    { label: "Patients", value: counts.patients, to: "/profiles" },
+    { label: "Open cases", value: counts.open_cases, to: "/cases" },
+    { label: "Upcoming sessions", value: counts.upcoming_sessions, to: "/sessions" },
+    { label: "Decisions awaiting you", value: counts.needs_my_vote, to: "/decisions" },
+    { label: "Open flags", value: counts.open_flags, to: "/profiles?show=flagged" },
+    { label: "Reanalysis alerts", value: counts.new_alerts, to: "/kb-alerts" },
+    { label: "Open odysseys", value: counts.open_odysseys, to: "/rare-disease" },
+    { label: "Variants", value: counts.variants, to: "/genomics" },
+    { label: "Imaging studies", value: counts.imaging_studies, to: "/imaging" },
+  ];
+  return (
+    <nav className="figures" aria-label="Workspace totals">
+      {items.map((item) => (
+        <Link key={item.label} to={item.to} className="figure">
+          <span className="figure-value">{item.value.toLocaleString()}</span>
+          <span className="figure-label">{item.label}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
-const STATUS_BADGE: Record<string, "success" | "warning" | "critical" | "info" | "default"> = {
-  draft: "default",
-  active: "info",
-  in_review: "warning",
-  closed: "success",
-  archived: "inactive" as "default",
-};
-
-const SPECIALTY_LABELS: Record<string, string> = {
-  oncology: "Oncology",
-  surgical: "Surgical",
-  rare_disease: "Rare Disease",
-  complex_medical: "Complex Medical",
-};
-
-export default function DashboardPage() {
-  const navigate = useNavigate();
-  const isAdmin = useAuthStore((s) => s.isAdmin);
-  const { data: stats, isLoading, error } = useDashboardStats();
+function DueList({ overview }: { overview: WorkspaceOverview }) {
+  const items = [
+    ...overview.tasks.map((t) => ({
+      key: `t${t.id}`, title: t.title, due: t.due_date, note: `${t.first_name} ${t.last_name}`, to: `/profiles/${t.patient_id}`,
+      priority: t.priority === "normal" || t.priority === "low" ? null : t.priority,
+    })),
+    ...overview.follow_ups.map((f) => ({
+      key: `f${f.id}`, title: f.title, due: f.due_date, note: "Follow-up from a decision", to: `/cases/${f.case_id}?tab=decisions`, priority: null,
+    })),
+  ].sort((a, b) => (a.due ?? "9999").localeCompare(b.due ?? "9999"));
 
   return (
-    <div className="space-y-8">
-      {/* Page header */}
-      <div>
-        <h1 className="text-2xl font-bold text-[#E8ECF4]">Dashboard</h1>
-        <p className="mt-1 text-sm text-[#7A8298]">
-          Aurora Clinical Case Intelligence Platform
-        </p>
-      </div>
-
-      {/* Error banner */}
-      {error && (
-        <div className="flex items-start gap-3 rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/5 px-4 py-3">
-          <AlertTriangle size={18} className="mt-0.5 shrink-0 text-[#F59E0B]" />
-          <div>
-            <p className="text-sm font-medium text-[#F59E0B]">Unable to load dashboard data</p>
-            <p className="mt-0.5 text-xs text-[#7A8298]">
-              The API may be unavailable. Please try again.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Metric cards */}
-      {isLoading ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-28 animate-pulse rounded-lg border border-[#1C1C48] bg-[#16163A]" />
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <MetricCard
-            label="Total Patients"
-            value={stats?.total_patients ?? 0}
-            description="Registered patients"
-            icon={<Users size={18} />}
-            to="/profiles"
-          />
-          <MetricCard
-            label="Active Cases"
-            value={stats?.active_cases ?? 0}
-            description={`${stats?.total_cases ?? 0} total`}
-            icon={<Briefcase size={18} />}
-            to="/cases"
-          />
-          <MetricCard
-            label="Team Members"
-            value={stats?.active_users ?? 0}
-            description={`${stats?.total_users ?? 0} total users`}
-            icon={<Activity size={18} />}
-          />
-          <MetricCard
-            label="Pending Decisions"
-            value={stats?.pending_decisions ?? 0}
-            description="Awaiting review"
-            icon={<Clock size={18} />}
-            variant={stats?.pending_decisions ? "warning" : "default"}
-            to="/decisions"
-          />
-        </div>
-      )}
-
-      {/* Two-column layout */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Recent Cases (2/3 width) */}
-        <div className="lg:col-span-2">
-          <Panel
-            header={
-              <div className="flex items-center justify-between w-full">
-                <span className="text-sm font-semibold text-[#E8ECF4]">Recent Cases</span>
-                <Link
-                  to="/cases"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#2DD4BF] transition-colors hover:text-[#25B8A5]"
-                >
-                  View All <ArrowRight size={12} />
+    <section className="panel panel-flush" aria-labelledby="due-title">
+      <div className="section-head"><h2 className="section-title" id="due-title">Tasks and follow-up</h2><span className="section-note">{items.length ? "Soonest first" : ""}</span></div>
+      {items.length === 0 ? <p className="panel-empty">Nothing is due. Tasks you add in a patient record appear here.</p> : (
+        <ul className="rows">
+          {items.map((item) => {
+            const due = relativeDay(item.due);
+            return (
+              <li key={item.key}>
+                <Link className="row" to={item.to}>
+                  <span className="row-main"><span className="row-title">{item.title}</span><span className="row-meta">{item.note}</span></span>
+                  <StateBadge value={item.priority} />
+                  <span className={due.overdue ? "due is-overdue" : "due"}>{due.label}</span>
                 </Link>
-              </div>
-            }
-          >
-            {isLoading ? (
-              <div className="flex h-48 items-center justify-center">
-                <Loader2 size={24} className="animate-spin text-[#7A8298]" />
-              </div>
-            ) : (stats?.recent_cases ?? []).length > 0 ? (
-              <div className="overflow-hidden rounded-lg border border-[#1C1C48] max-h-[480px] overflow-y-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="bg-[#16163A] sticky top-0 z-10">
-                      {["Case", "Specialty", "Status", "Urgency", "Created"].map((h) => (
-                        <th
-                          key={h}
-                          className="px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-[#7A8298]"
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(stats?.recent_cases ?? []).map((c, i) => (
-                      <tr
-                        key={c.id}
-                        tabIndex={0}
-                        role="link"
-                        className={`border-t border-[#16163A] transition-colors hover:bg-[#16163A]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer ${
-                          i % 2 === 0 ? "bg-[#10102A]" : "bg-[#16163A]"
-                        }`}
-                        onClick={() => navigate(`/cases/${c.id}`)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            navigate(`/cases/${c.id}`);
-                          }
-                        }}
-                      >
-                        <td className="px-4 py-2.5">
-                          <div className="text-sm font-medium text-[#B4BAC8]">{c.title}</div>
-                          <div className="text-xs text-[var(--text-muted)] mt-0.5">by {c.creator_name}</div>
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <Badge variant="default">
-                            {SPECIALTY_LABELS[c.specialty] ?? c.specialty}
-                          </Badge>
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <Badge variant={STATUS_BADGE[c.status] ?? "default"}>
-                            {c.status.replace(/_/g, " ")}
-                          </Badge>
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <span
-                            className="inline-flex items-center gap-1.5 text-xs font-medium"
-                            style={{ color: URGENCY_COLORS[c.urgency] ?? "#7A8298" }}
-                          >
-                            <span
-                              className="h-1.5 w-1.5 rounded-full"
-                              style={{ backgroundColor: URGENCY_COLORS[c.urgency] ?? "#7A8298" }}
-                            />
-                            {c.urgency}
-                          </span>
-                        </td>
-                        <td className="px-4 py-2.5 font-['IBM_Plex_Mono',monospace] text-xs text-[var(--text-muted)]">
-                          {new Date(c.created_at).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                          })}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="flex flex-col items-center justify-center py-12">
-                <Briefcase size={32} className="mb-3 text-[var(--text-muted)]" />
-                <p className="text-sm font-medium text-[#B4BAC8]">No cases yet</p>
-                <p className="mt-1 text-xs text-[#7A8298]">
-                  Cases will appear here as they are created.
-                </p>
-              </div>
-            )}
-          </Panel>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function Votes({ votes }: { votes: WorkspaceOverview["votes_needed"] }) {
+  return (
+    <section className="panel panel-flush" aria-labelledby="votes-title">
+      <div className="section-head"><h2 className="section-title" id="votes-title">Awaiting your vote</h2><Link className="link" to="/decisions">All decisions</Link></div>
+      {votes.length === 0 ? <p className="panel-empty">No open recommendation needs your vote.</p> : (
+        <ul className="rows">
+          {votes.map((vote) => (
+            <li key={vote.id}>
+              <Link className="row" to={`/decisions?open=${vote.id}`}>
+                <span className="row-main">
+                  <span className="row-title">{vote.recommendation}</span>
+                  <span className="row-meta">{[vote.clinical_case?.title, humanize(vote.decision_type)].filter(Boolean).join(", ")}</span>
+                </span>
+                {vote.urgency !== "routine" && <StateBadge value={vote.urgency} />}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function Sessions({ sessions }: { sessions: WorkspaceOverview["sessions"] }) {
+  return (
+    <section className="panel panel-flush" aria-labelledby="sessions-title">
+      <div className="section-head"><h2 className="section-title" id="sessions-title">Sessions</h2><Link className="link" to="/sessions">All sessions</Link></div>
+      {sessions.length === 0 ? <p className="panel-empty">No session is scheduled. <Link className="link" to="/sessions?new=1">Schedule one</Link></p> : (
+        <ul className="rows">
+          {sessions.map((s) => (
+            <li key={s.id}>
+              <Link className="row" to={`/sessions/${s.id}`}>
+                <span className="row-main">
+                  <span className="row-title">{s.title}</span>
+                  <span className="row-meta">{formatDateTime(s.scheduled_at)}, {s.duration_minutes} min, {s.session_cases_count} {s.session_cases_count === 1 ? "case" : "cases"}</span>
+                </span>
+                {s.status === "live" && <StateBadge value="live" />}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+const URGENCY_ORDER: Record<string, number> = { emergent: 0, urgent: 1, routine: 2 };
+
+function Questions({ roster }: { roster: RosterPatient[] }) {
+  const open = roster
+    .flatMap((p) => (p.case && !["closed", "archived"].includes(p.case.status) ? [{ patient: p, record: p.case }] : []))
+    .sort((a, b) => (URGENCY_ORDER[a.record.urgency] ?? 3) - (URGENCY_ORDER[b.record.urgency] ?? 3));
+  return (
+    <section className="panel panel-flush" aria-labelledby="questions-title">
+      <div className="section-head"><h2 className="section-title" id="questions-title">Open clinical questions</h2><Link className="link" to="/cases">All cases</Link></div>
+      {open.length === 0 ? <p className="panel-empty">No case is open. <Link className="link" to="/cases?new=1">Start one</Link></p> : (
+        <ul className="rows">
+          {open.slice(0, 10).map(({ patient, record }) => (
+            <li key={record.id}>
+              <Link className="row" to={`/cases/${record.id}`}>
+                <span className="row-main">
+                  <span className="row-title">{record.clinical_question || record.title}</span>
+                  <span className="row-meta">{patient.first_name} {patient.last_name}, {patient.primary_condition ?? "no diagnosis recorded"}</span>
+                </span>
+                {record.urgency !== "routine" && <StateBadge value={record.urgency} />}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export function DashboardPage() {
+  const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user);
+  const overview = useWorkspaceOverview();
+  const roster = useRoster();
+  const activity = useMemo(() => mergeActivity((roster.data ?? []).map((p) => p.activity)), [roster.data]);
+
+  return (
+    <div className="stack">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">Today</h1>
+          <p className="page-subtitle">
+            {formatDate(new Date().toISOString(), { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+            {user?.name ? `, signed in as ${user.name}` : ""}
+          </p>
         </div>
+        <div className="page-actions">
+          <Link className="btn btn-secondary" to="/sessions?new=1">Schedule session</Link>
+          <Link className="btn btn-primary" to="/cases?new=1">New case</Link>
+        </div>
+      </header>
 
-        {/* Quick Actions + System Health */}
-        <div className="space-y-6">
-          {/* Quick Actions */}
-          <Panel
-            header={
-              <span className="text-sm font-semibold text-[#E8ECF4]">Quick Actions</span>
-            }
-          >
-            <div className="flex flex-col gap-2">
-              <Link
-                to="/cases"
-                className="flex items-center gap-3 rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3 text-sm text-[#B4BAC8] transition-colors hover:border-[#2DD4BF]/30 hover:text-[#2DD4BF]"
-              >
-                <FolderOpen size={16} />
-                Browse Cases
-              </Link>
-              <Link
-                to="/sessions"
-                className="flex items-center gap-3 rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3 text-sm text-[#B4BAC8] transition-colors hover:border-[#2DD4BF]/30 hover:text-[#2DD4BF]"
-              >
-                <Calendar size={16} />
-                Sessions
-              </Link>
-              <Link
-                to="/profiles"
-                className="flex items-center gap-3 rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3 text-sm text-[#B4BAC8] transition-colors hover:border-[#2DD4BF]/30 hover:text-[#2DD4BF]"
-              >
-                <Users size={16} />
-                Patient Profiles
-              </Link>
-              <Link
-                to="/commons"
-                className="flex items-center gap-3 rounded-lg border border-[#1C1C48] bg-[#10102A] px-4 py-3 text-sm text-[#B4BAC8] transition-colors hover:border-[#2DD4BF]/30 hover:text-[#2DD4BF]"
-              >
-                <MessageSquare size={16} />
-                Open Commons
-              </Link>
-            </div>
-          </Panel>
+      {overview.isError && <QueryErrorState message="Unable to load today's work. Please try again." onRetry={() => overview.refetch()} isRetrying={overview.isFetching} />}
+      {overview.data ? <Figures counts={overview.data.counts} /> : overview.isLoading && <div className="skeleton" style={{ height: 68 }} />}
 
-          {/* System Health */}
-          <Panel
-            header={
-              <div className="flex items-center justify-between w-full">
-                <span className="text-sm font-semibold text-[#E8ECF4]">System Health</span>
-                {isAdmin() && (
-                  <Link
-                    to="/admin/system-health"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#2DD4BF] transition-colors hover:text-[#25B8A5]"
-                  >
-                    Details <ArrowRight size={12} />
-                  </Link>
-                )}
-              </div>
-            }
-          >
-            {isLoading ? (
-              <div className="flex h-24 items-center justify-center">
-                <Loader2 size={18} className="animate-spin text-[#7A8298]" />
-              </div>
-            ) : stats?.system_health ? (
-              <div className="space-y-2">
-                {Object.entries(stats.system_health).map(([name, status]) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between rounded-md border border-[#1C1C48] bg-[#10102A] px-3 py-2"
-                  >
-                    <span className="text-xs text-[#7A8298] capitalize">{name}</span>
-                    <div className="flex items-center gap-2">
-                      <StatusDot
-                        status={
-                          status === "healthy"
-                            ? "healthy"
-                            : status === "degraded"
-                              ? "degraded"
-                              : "critical"
-                        }
-                      />
-                      <span className="text-xs text-[#B4BAC8] capitalize">{status}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-[#7A8298]">No health data available.</p>
-            )}
-          </Panel>
+      {roster.isError && <QueryErrorState message="Unable to load patient records. Please try again." onRetry={() => roster.refetch()} isRetrying={roster.isFetching} />}
+      {roster.data && (
+        <div className="panel">
+          <RecordSpectrum activity={activity} title={`Records for all ${roster.data.length} patients`} onLane={(lane) => navigate(`/profiles?has=${lane}`)} />
+        </div>
+      )}
+
+      <div className="halves">
+        <div className="stack">
+          {roster.data && <Questions roster={roster.data} />}
+        </div>
+        <div className="stack">
+          {overview.data && <><Sessions sessions={overview.data.sessions} /><Votes votes={overview.data.votes_needed} /><DueList overview={overview.data} /></>}
         </div>
       </div>
     </div>

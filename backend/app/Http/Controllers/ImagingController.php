@@ -185,7 +185,7 @@ class ImagingController extends Controller
 
     public function criteriaIndex(Request $request): JsonResponse
     {
-        $criteria = ImagingCriteria::query()
+        $criteria = ImagingCriteria::visibleTo($request->user())
             ->when($request->filled('type'), fn ($q) => $q->where('criteria_type', $request->input('type')))
             ->orderByDesc('created_at')
             ->get();
@@ -218,12 +218,15 @@ class ImagingController extends Controller
     //  10. DELETE /imaging/criteria/{id}
     // =====================================================================
 
-    public function criteriaDestroy(int $id): JsonResponse
+    public function criteriaDestroy(Request $request, int $id): JsonResponse
     {
-        $criterion = ImagingCriteria::find($id);
+        $criterion = ImagingCriteria::visibleTo($request->user())->find($id);
 
         if (! $criterion) {
             return ApiResponse::error('Criterion not found', 404);
+        }
+        if (! $criterion->isEditableBy($request->user())) {
+            return ApiResponse::error('Only the author or an administrator can change this criterion', 403);
         }
 
         $criterion->delete();

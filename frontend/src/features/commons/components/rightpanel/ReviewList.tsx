@@ -1,182 +1,72 @@
 import { useState } from "react";
-import { Check, X, Clock, ClipboardCheck } from "lucide-react";
-import { useReviews, useResolveReview } from "../../api";
-import { avatarColor } from "../../utils/avatarColor";
+import { Button } from "@/components/ui/Button";
+import { StateBadge } from "@/components/ui/StateBadge";
+import { apiErrorMessage } from "@/lib/api-error";
+import { formatDateTime } from "@/lib/dates";
+import { useResolveReview, useReviews } from "../../api";
+import type { ReviewRequest } from "../../types";
+import { plainText } from "../../utils/text";
 
-interface ReviewListProps {
-  slug: string;
-}
+export function ReviewList({ slug }: { slug: string }) {
+  const { data: reviews = [], isLoading, isError } = useReviews(slug);
 
-export function ReviewList({ slug }: ReviewListProps) {
-  const { data: reviews = [], isLoading } = useReviews(slug);
+  if (isLoading) return <div className="skeleton skeleton-card" />;
+  if (isError) return <p role="alert" className="form-error">The reviews could not be loaded.</p>;
+  if (reviews.length === 0) return <p className="section-note">No review requests. Ask for one from the menu on any message.</p>;
 
-  const pending = reviews.filter((r) => r.status === "pending");
-  const resolved = reviews.filter((r) => r.status !== "pending");
-
-  if (isLoading) {
-    return <p className="p-4 text-sm text-muted-foreground">Loading...</p>;
-  }
-
-  if (reviews.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
-        <ClipboardCheck className="h-8 w-8 text-muted-foreground/40" />
-        <p className="text-sm text-muted-foreground">No review requests yet</p>
-        <p className="text-xs text-muted-foreground">
-          Use the message menu to request a review
-        </p>
-      </div>
-    );
-  }
+  const groups = [
+    { label: "Waiting", items: reviews.filter((review) => review.status === "pending") },
+    { label: "Resolved", items: reviews.filter((review) => review.status !== "pending") },
+  ].filter((group) => group.items.length > 0);
 
   return (
-    <div className="space-y-1">
-      {pending.length > 0 && (
-        <>
-          <p className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-            Pending ({pending.length})
-          </p>
-          {pending.map((review) => (
-            <ReviewItem key={review.id} review={review} slug={slug} />
-          ))}
-        </>
-      )}
-      {resolved.length > 0 && (
-        <>
-          <p className="px-4 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-            Resolved ({resolved.length})
-          </p>
-          {resolved.map((review) => (
-            <ReviewItem key={review.id} review={review} slug={slug} />
-          ))}
-        </>
-      )}
+    <div className="stack">
+      {groups.map((group) => (
+        <section key={group.label}>
+          <h3 className="section-note">{group.label} ({group.items.length})</h3>
+          <ul className="rows">{group.items.map((review) => <ReviewItem key={review.id} review={review} slug={slug} />)}</ul>
+        </section>
+      ))}
     </div>
   );
 }
 
-function ReviewItem({
-  review,
-  slug,
-}: {
-  review: {
-    id: number;
-    status: "pending" | "approved" | "changes_requested";
-    comment: string | null;
-    created_at: string;
-    resolved_at: string | null;
-    message?: { id: number; body: string; user: { id: number; name: string }; created_at: string };
-    requester?: { id: number; name: string };
-    reviewer?: { id: number; name: string } | null;
-  };
-  slug: string;
-}) {
+function ReviewItem({ review, slug }: { review: ReviewRequest; slug: string }) {
   const resolve = useResolveReview();
   const [comment, setComment] = useState("");
-  const [showResolve, setShowResolve] = useState(false);
-
-  const statusConfig = {
-    pending: { icon: Clock, color: "text-amber-400", bg: "bg-amber-400/10", label: "Pending" },
-    approved: { icon: Check, color: "text-green-400", bg: "bg-green-400/10", label: "Approved" },
-    changes_requested: { icon: X, color: "text-red-400", bg: "bg-red-400/10", label: "Changes Requested" },
-  };
-
-  const cfg = statusConfig[review.status];
-  const StatusIcon = cfg.icon;
+  const [asking, setAsking] = useState(false);
+  const pending = review.status === "pending";
 
   return (
-    <div className="border-b border-border px-4 py-3">
-      <div className="flex items-start gap-2">
-        <div className={`mt-0.5 rounded-full p-1 ${cfg.bg}`}>
-          <StatusIcon className={`h-3 w-3 ${cfg.color}`} />
+    <li style={{ padding: "11px 0" }}>
+      <p className="clamp-3">{review.message ? plainText(review.message.body) : "The message was deleted."}</p>
+      <p className="section-note" style={{ marginTop: 3 }}>
+        Asked by {review.requester?.name ?? "a former user"}{review.reviewer && pending ? ` of ${review.reviewer.name}` : ""}, {formatDateTime(review.created_at)}
+      </p>
+      {!pending && (
+        <div style={{ marginTop: 6 }}>
+          <StateBadge value={review.status} />
+          <p className="section-note" style={{ marginTop: 4 }}>
+            {review.reviewer?.name ?? "A reviewer"}{review.resolved_at ? `, ${formatDateTime(review.resolved_at)}` : ""}{review.comment ? `: “${review.comment}”` : ""}
+          </p>
         </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <span className={`text-[10px] font-semibold ${cfg.color}`}>{cfg.label}</span>
-            <span className="text-[10px] text-muted-foreground">
-              by {review.requester?.name ?? "Unknown"}
-            </span>
+      )}
+      {pending && !asking && (
+        <div className="toolbar" style={{ marginTop: 8 }}>
+          <Button size="sm" disabled={resolve.isPending} onClick={() => resolve.mutate({ id: review.id, slug, status: "approved" })}>Approve</Button>
+          <Button size="sm" variant="ghost" onClick={() => setAsking(true)}>Ask for changes</Button>
+        </div>
+      )}
+      {pending && asking && (
+        <div style={{ marginTop: 8 }}>
+          <input autoFocus className="form-input" aria-label="What needs to change" placeholder="What needs to change" value={comment} onChange={(event) => setComment(event.target.value)} />
+          <div className="toolbar" style={{ marginTop: 8 }}>
+            <Button size="sm" disabled={resolve.isPending || !comment.trim()} onClick={() => resolve.mutate({ id: review.id, slug, status: "changes_requested", comment: comment.trim() })}>Send</Button>
+            <Button size="sm" variant="ghost" onClick={() => setAsking(false)}>Cancel</Button>
           </div>
-
-          {review.message && (
-            <p className="mt-1 text-xs text-foreground/80 line-clamp-2">
-              {review.message.body}
-            </p>
-          )}
-
-          {review.message?.user && (
-            <div className="mt-1.5 flex items-center gap-1.5">
-              <div
-                className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[7px] font-semibold text-white"
-                style={{ backgroundColor: avatarColor(review.message.user.id) }}
-              >
-                {review.message.user.name[0]?.toUpperCase()}
-              </div>
-              <span className="text-[10px] text-muted-foreground">
-                {review.message.user.name}
-              </span>
-            </div>
-          )}
-
-          {review.comment && (
-            <p className="mt-1 text-[11px] italic text-muted-foreground">
-              &ldquo;{review.comment}&rdquo;
-              {review.reviewer && (
-                <span className="ml-1 not-italic">— {review.reviewer.name}</span>
-              )}
-            </p>
-          )}
-
-          {review.status === "pending" && (
-            <>
-              {!showResolve ? (
-                <div className="mt-2 flex gap-1.5">
-                  <button
-                    onClick={() => resolve.mutate({ id: review.id, slug, status: "approved" })}
-                    className="rounded bg-green-600/20 px-2 py-0.5 text-[10px] font-medium text-green-400 hover:bg-green-600/30"
-                  >
-                    Approve
-                  </button>
-                  <button
-                    onClick={() => setShowResolve(true)}
-                    className="rounded bg-red-600/20 px-2 py-0.5 text-[10px] font-medium text-red-400 hover:bg-red-600/30"
-                  >
-                    Request Changes
-                  </button>
-                </div>
-              ) : (
-                <div className="mt-2 space-y-1.5">
-                  <input
-                    type="text"
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    placeholder="What needs to change?"
-                    className="w-full rounded border border-border bg-muted px-2 py-1 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                  />
-                  <div className="flex gap-1.5">
-                    <button
-                      onClick={() => {
-                        resolve.mutate({ id: review.id, slug, status: "changes_requested", comment });
-                        setShowResolve(false);
-                        setComment("");
-                      }}
-                      className="rounded bg-red-600/20 px-2 py-0.5 text-[10px] font-medium text-red-400 hover:bg-red-600/30"
-                    >
-                      Submit
-                    </button>
-                    <button
-                      onClick={() => { setShowResolve(false); setComment(""); }}
-                      className="rounded px-2 py-0.5 text-[10px] text-muted-foreground hover:text-foreground"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
         </div>
-      </div>
-    </div>
+      )}
+      {resolve.isError && <p role="alert" className="form-error">{apiErrorMessage(resolve.error, "The review was not saved. Try again.")}</p>}
+    </li>
   );
 }

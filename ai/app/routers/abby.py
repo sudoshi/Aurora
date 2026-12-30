@@ -22,12 +22,13 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, model_validator
 
-from app.config import settings
+from app.config import active_model, settings
 from app.models.decision_support import (
     AI_STATUS_OK,
     LLM_ADVISORY_DISCLAIMER,
     LLM_ADVISORY_GRADE,
 )
+from app.services import gemini
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -384,13 +385,48 @@ def _get_help_context(page_context: str) -> str:
     return "\n\nFEATURE DOCUMENTATION:\n" + "\n\n".join(sections)
 
 
+def _turns(
+    user_message: str, history: list[ChatMessage] | None
+) -> list[dict[str, str]]:
+    """The last 10 turns and the new message, in the order they were said."""
+    recent = [{"role": m.role, "content": m.content} for m in (history or [])[-10:]]
+    return [*recent, {"role": "user", "content": user_message}]
+
+
+async def _stream_gemini(
+    system_prompt: str, user_message: str, history: list[ChatMessage] | None
+) -> AsyncGenerator[str, None]:
+    """Stream an answer from Gemini as SSE events."""
+    full_content = ""
+    try:
+        async for token in gemini.stream(
+            _turns(user_message, history), system=system_prompt
+        ):
+            full_content += token
+            yield f"data: {json.dumps({'token': token})}\n\n"
+        _, suggestions = _extract_suggestions(full_content)
+        if suggestions:
+            yield f"data: {json.dumps({'suggestions': suggestions})}\n\n"
+    except gemini.GeminiError as exc:
+        yield f"data: {json.dumps({'error': str(exc)})}\n\n"
+    yield "data: [DONE]\n\n"
+
+
 async def call_ollama(
     system_prompt: str,
     user_message: str,
     history: list[ChatMessage] | None = None,
     temperature: float = 0.1,
 ) -> str:
-    """Call Ollama with the configured MedGemma model."""
+    """Call the connected model, Gemini or the local one."""
+    if gemini.enabled():
+        try:
+            return await gemini.generate(
+                _turns(user_message, history), system=system_prompt
+            )
+        except gemini.GeminiError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+
     messages = [{"role": "system", "content": system_prompt}]
 
     if history:
@@ -557,10 +593,9 @@ def _build_chat_system_prompt(request: ChatRequest) -> str:
             if request.user_profile.roles
             else "clinician"
         )
-        system_prompt += (
-            f"\n\nYou are assisting {request.user_profile.name}, "
-            f"who has roles: {role_str}."
-        )
+        # Testers are real people, so an outside provider is not told their names.
+        who = "a colleague" if gemini.enabled() else request.user_profile.name
+        system_prompt += f"\n\nYou are assisting {who}, who has roles: {role_str}."
 
     # User research/expertise profile context
     if request.user_profile and request.user_profile.research_profile:
@@ -708,7 +743,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
         reply=reply,
         suggestions=suggestions,
         routing={
-            "model": settings.ollama_model,
+            "model": active_model(),
             "reason": "default",
             "stage": 0,
         },
@@ -778,13 +813,13 @@ async def chat_stream(request: ChatRequest) -> StreamingResponse:
     responses as Server-Sent Events for real-time display in the UI.
     """
     system_prompt = _build_chat_system_prompt(request)
+    answer = _stream_gemini if gemini.enabled() else _stream_ollama
 
     return StreamingResponse(
-        _stream_ollama(
+        answer(
             system_prompt=system_prompt,
             user_message=request.message,
             history=request.history,
-            temperature=0.3,
         ),
         media_type="text/event-stream",
         headers={

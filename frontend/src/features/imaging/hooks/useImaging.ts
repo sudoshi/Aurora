@@ -7,7 +7,8 @@ export const IMAGING_KEYS = {
   study: (id: number) => ["imaging", "study", id] as const,
   features: (params?: object) => ["imaging", "features", params] as const,
   criteria: (params?: object) => ["imaging", "criteria", params] as const,
-  population: () => ["imaging", "population"] as const,
+  population: (modality?: string) => ["imaging", "population", modality] as const,
+  ingestionRuns: ["imaging", "ingestion-runs"] as const,
   // Outcomes research keys
   patients: (params?: object) => ["imaging", "patients", params] as const,
   patientTimeline: (personId: number) => ["imaging", "timeline", personId] as const,
@@ -76,7 +77,21 @@ export function useIndexFromDicomweb() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: imagingApi.indexFromDicomweb,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["imaging", "studies"] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["imaging", "studies"] });
+      qc.invalidateQueries({ queryKey: IMAGING_KEYS.ingestionRuns });
+    },
+  });
+}
+
+const ACTIVE_RUN = new Set(["queued", "running"]);
+
+/** Checks again every five seconds while a run is still working. */
+export function useIngestionRuns() {
+  return useQuery({
+    queryKey: IMAGING_KEYS.ingestionRuns,
+    queryFn: () => imagingApi.getIngestionRuns({ per_page: 10 }),
+    refetchInterval: (query) => (query.state.data?.data.some((run) => ACTIVE_RUN.has(run.status)) ? 5000 : false),
   });
 }
 
@@ -98,10 +113,10 @@ export function useExtractNlp() {
   });
 }
 
-export function usePopulationAnalytics() {
+export function usePopulationAnalytics(modality?: string) {
   return useQuery({
-    queryKey: IMAGING_KEYS.population(),
-    queryFn: () => imagingApi.getPopulationAnalytics(),
+    queryKey: IMAGING_KEYS.population(modality),
+    queryFn: () => imagingApi.getPopulationAnalytics(modality),
   });
 }
 
@@ -112,6 +127,7 @@ export function useImportLocalDicom() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["imaging", "studies"] });
       qc.invalidateQueries({ queryKey: ["imaging", "stats"] });
+      qc.invalidateQueries({ queryKey: IMAGING_KEYS.ingestionRuns });
     },
   });
 }
@@ -141,28 +157,22 @@ export function usePatientStudies(personId: number) {
   });
 }
 
+/** A linked study moves between records, so every imaging view may change. */
 export function useLinkStudyToPerson() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ studyId, personId }: { studyId: number; personId: number }) =>
       imagingApi.linkStudyToPerson(studyId, personId),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["imaging", "studies"] });
-      qc.invalidateQueries({ queryKey: ["imaging", "patients"] });
-      qc.invalidateQueries({ queryKey: ["imaging", "stats"] });
-    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["imaging"] }),
   });
 }
 
-export function useAutoLinkStudies() {
+export function useBulkLinkStudies() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: imagingApi.autoLinkStudies,
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["imaging", "studies"] });
-      qc.invalidateQueries({ queryKey: ["imaging", "patients"] });
-      qc.invalidateQueries({ queryKey: ["imaging", "stats"] });
-    },
+    mutationFn: ({ studyIds, personId }: { studyIds: number[]; personId: number }) =>
+      imagingApi.bulkLinkStudies(studyIds, personId),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["imaging"] }),
   });
 }
 
@@ -185,7 +195,23 @@ export function useCreateMeasurement() {
       qc.invalidateQueries({ queryKey: IMAGING_KEYS.studyMeasurements(variables.studyId) });
       qc.invalidateQueries({ queryKey: ["imaging", "patient-measurements"] });
       qc.invalidateQueries({ queryKey: ["imaging", "trends"] });
+      qc.invalidateQueries({ queryKey: ["imaging", "response-assessments"] });
       qc.invalidateQueries({ queryKey: ["imaging", "timeline"] });
+    },
+  });
+}
+
+export function useUpdateMeasurement() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...payload }: Parameters<typeof imagingApi.updateMeasurement>[1] & { id: number }) =>
+      imagingApi.updateMeasurement(id, payload),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["imaging", "study-measurements"] });
+      qc.invalidateQueries({ queryKey: ["imaging", "patient-measurements"] });
+      qc.invalidateQueries({ queryKey: ["imaging", "trends"] });
+      qc.invalidateQueries({ queryKey: ["imaging", "timeline"] });
+      qc.invalidateQueries({ queryKey: ["imaging", "response-assessments"] });
     },
   });
 }
@@ -198,6 +224,7 @@ export function useDeleteMeasurement() {
       qc.invalidateQueries({ queryKey: ["imaging", "study-measurements"] });
       qc.invalidateQueries({ queryKey: ["imaging", "patient-measurements"] });
       qc.invalidateQueries({ queryKey: ["imaging", "trends"] });
+      qc.invalidateQueries({ queryKey: ["imaging", "response-assessments"] });
       qc.invalidateQueries({ queryKey: ["imaging", "timeline"] });
     },
   });
@@ -240,6 +267,14 @@ export function useCreateResponseAssessment() {
   });
 }
 
+/** Works out a response without saving it. */
+export function useAssessPreview() {
+  return useMutation({
+    mutationFn: ({ personId, ...payload }: Parameters<typeof imagingApi.assessPreview>[1] & { personId: number }) =>
+      imagingApi.assessPreview(personId, payload),
+  });
+}
+
 export function useComputeResponse() {
   const qc = useQueryClient();
   return useMutation({
@@ -257,7 +292,8 @@ export function useComputeResponse() {
 export function useAiExtractMeasurements() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: imagingApi.aiExtractMeasurements,
+    mutationFn: ({ studyId, measurementType }: { studyId: number; measurementType: "tumor_volume" | "organ_volume" }) =>
+      imagingApi.aiExtractMeasurements(studyId, measurementType),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["imaging", "study-measurements"] });
       qc.invalidateQueries({ queryKey: ["imaging", "patient-measurements"] });

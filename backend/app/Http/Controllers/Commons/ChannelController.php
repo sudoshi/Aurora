@@ -13,11 +13,16 @@ class ChannelController extends Controller
 {
     use AuthorizesRequests;
 
+    /**
+     * List the channels the user can read. With `archived=1`, list the archived ones instead.
+     */
     public function index(Request $request): JsonResponse
     {
+        $request->validate(['archived' => 'sometimes|boolean']);
         $user = $request->user();
+        $archived = $request->boolean('archived');
 
-        $channels = Channel::whereNull('archived_at')
+        $channels = Channel::query()->when($archived, fn ($q) => $q->whereNotNull('archived_at'), fn ($q) => $q->whereNull('archived_at'))
             ->where('type', '!=', 'dm')
             ->where(function ($query) use ($user) {
                 $query->where('visibility', 'public')
@@ -26,6 +31,9 @@ class ChannelController extends Controller
             ->withCount('members')
             ->orderBy('name')
             ->get();
+        if ($archived) {
+            $channels->each(fn (Channel $channel) => $channel->setAttribute('can_restore', $user->can('update', $channel)));
+        }
 
         return response()->json(['data' => $channels]);
     }
@@ -91,6 +99,17 @@ class ChannelController extends Controller
         $this->authorize('update', $channel);
 
         $channel->update(['archived_at' => now()]);
+
+        return response()->json(['data' => $channel]);
+    }
+
+    /** Put an archived channel, with its messages and members, back in the channel list. */
+    public function restore(string $slug): JsonResponse
+    {
+        $channel = Channel::where('slug', $slug)->firstOrFail();
+        $this->authorize('update', $channel);
+
+        $channel->update(['archived_at' => null]);
 
         return response()->json(['data' => $channel]);
     }

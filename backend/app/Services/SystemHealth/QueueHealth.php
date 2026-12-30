@@ -10,7 +10,7 @@ final class QueueHealth
     {
         $driver = config('queue.default');
         $default = config("queue.connections.{$driver}.queue", 'default');
-        $queues = array_unique([$default, 'genomics', 'imaging']);
+        $queues = array_unique([$default, 'genomics', 'imaging', config('services.clinvar.queue')]);
         $size = 0;
         foreach ($queues as $queue) {
             $size += Queue::connection()->size($queue);

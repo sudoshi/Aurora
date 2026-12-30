@@ -12,6 +12,7 @@ use App\Models\Clinical\ClinVarVariant;
 use App\Models\Clinical\GeneDrugInteraction;
 use App\Models\Clinical\GenomicCriteria;
 use App\Models\Clinical\GenomicUpload;
+use App\Models\Clinical\GenomicUploadVariant;
 use App\Models\Clinical\GenomicVariant;
 use App\Services\Genomics\ClinVarSyncService;
 use App\Services\Genomics\FhirGenomicsReportExporter;
@@ -20,10 +21,8 @@ use App\Services\Genomics\GenomicUploadIngestionService;
 use App\Services\Genomics\RecordedSignificance;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class GenomicsController extends Controller
 {
@@ -141,6 +140,31 @@ class GenomicsController extends Controller
         }
 
         return ApiResponse::success($this->formatUpload($upload), 'Upload retrieved');
+    }
+
+    /**
+     * GET /api/genomics/uploads/{id}/staged-variants
+     * Variants read from the file, with how each was matched to a patient, before they are imported.
+     */
+    public function stagedVariants(Request $request, int $id): JsonResponse
+    {
+        $input = $request->validate([
+            'mapping_status' => 'sometimes|string|max:50',
+            'per_page' => 'sometimes|integer|min:1|max:100',
+            'page' => 'sometimes|integer|min:1',
+        ]);
+        GenomicUpload::findOrFail($id);
+
+        $page = GenomicUploadVariant::where('genomic_upload_id', $id)
+            ->when($input['mapping_status'] ?? null, fn ($query, $status) => $query->where('mapping_status', $status))
+            ->with('patient:id,first_name,last_name,mrn')
+            ->orderBy('id')
+            ->paginate((int) ($input['per_page'] ?? 25), [
+                'id', 'patient_id', 'sample_id', 'mapping_status', 'mapping_message', 'chromosome', 'position',
+                'reference_allele', 'alternate_allele', 'gene_symbol', 'variant', 'zygosity', 'allele_frequency', 'clinical_significance',
+            ]);
+
+        return ApiResponse::paginated($page, 'Staged variants retrieved');
     }
 
     /**
@@ -399,7 +423,11 @@ class GenomicsController extends Controller
      */
     public function listCriteria(Request $request): JsonResponse
     {
-        return ApiResponse::success(GenomicCriteria::all(), 'Criteria retrieved');
+        $criteria = GenomicCriteria::visibleTo($request->user())
+            ->when($request->string('type')->toString(), fn ($q, string $type) => $q->where('criteria_type', $type))
+            ->orderBy('name')->orderBy('id')->get();
+
+        return ApiResponse::success($criteria, 'Criteria retrieved');
     }
 
     /**
@@ -411,7 +439,7 @@ class GenomicsController extends Controller
             'name' => 'required|string|max:255',
             'criteria_type' => 'required|string',
             'criteria_definition' => 'required|array',
-            'description' => 'sometimes|string|max:1000',
+            'description' => 'sometimes|nullable|string|max:1000',
             'is_shared' => 'sometimes|boolean',
         ]);
 
@@ -427,17 +455,20 @@ class GenomicsController extends Controller
      */
     public function updateCriterion(Request $request, int $id): JsonResponse
     {
-        $criterion = GenomicCriteria::find($id);
+        $criterion = GenomicCriteria::visibleTo($request->user())->find($id);
 
         if (! $criterion) {
             return ApiResponse::error('Criterion not found', 404);
+        }
+        if (! $criterion->isEditableBy($request->user())) {
+            return ApiResponse::error('Only the author or an administrator can change this criterion', 403);
         }
 
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
             'criteria_type' => 'sometimes|string',
             'criteria_definition' => 'sometimes|array',
-            'description' => 'sometimes|string|max:1000',
+            'description' => 'sometimes|nullable|string|max:1000',
             'is_shared' => 'sometimes|boolean',
         ]);
 
@@ -449,12 +480,15 @@ class GenomicsController extends Controller
     /**
      * DELETE /api/genomics/criteria/{id}
      */
-    public function destroyCriterion(int $id): JsonResponse
+    public function destroyCriterion(Request $request, int $id): JsonResponse
     {
-        $criterion = GenomicCriteria::find($id);
+        $criterion = GenomicCriteria::visibleTo($request->user())->find($id);
 
         if (! $criterion) {
             return ApiResponse::error('Criterion not found', 404);
+        }
+        if (! $criterion->isEditableBy($request->user())) {
+            return ApiResponse::error('Only the author or an administrator can change this criterion', 403);
         }
 
         $criterion->delete();
@@ -491,6 +525,7 @@ class GenomicsController extends Controller
         return response()->json([
             'data' => [
                 'sync_status' => $state,
+                'sync_available' => ClinVarSyncService::available(),
                 'total_variants' => (int) $totals->total,
                 'pathogenic_count' => (int) $totals->pathogenic,
                 'last_sync' => $latestSync?->finished_at,
@@ -520,18 +555,13 @@ class GenomicsController extends Controller
         $query = ClinVarVariant::current()->where('genome_build', ClinVarSyncService::BUILD);
 
         if ($request->filled('q')) {
-            $term = '%'.$request->string('q').'%';
-            $query->where(function ($q) use ($term) {
-                $q->where('gene_symbol', 'ilike', $term)
-                    ->orWhere('hgvs', 'ilike', $term)
-                    ->orWhere('disease_name', 'ilike', $term)
-                    ->orWhere('variation_id', 'ilike', $term)
-                    ->orWhere('rs_id', 'ilike', $term);
-            });
+            $query->matching($request->string('q')->toString());
         }
 
         if ($request->filled('gene')) {
-            $query->where('gene_symbol', 'ilike', $request->string('gene').'%');
+            $query->genePrefix($request->string('gene')->toString())
+                // Sorted this way, PostgreSQL starts from the gene and not from the first row of the table.
+                ->orderByRaw('upper(gene_symbol)');
         }
 
         if ($request->filled('significance')) {
@@ -544,6 +574,7 @@ class GenomicsController extends Controller
 
         $results = $query->orderBy('gene_symbol')
             ->orderByDesc('is_pathogenic')
+            ->orderBy('id')
             ->paginate($request->integer('per_page', 50));
 
         return response()->json($results);
@@ -558,7 +589,7 @@ class GenomicsController extends Controller
             'papu_only' => 'nullable|boolean',
         ]);
 
-        if (config('beta.synthetic')) {
+        if (! ClinVarSyncService::available()) {
             return ApiResponse::error('External reference downloads are disabled for the synthetic beta.', 403);
         }
         if (! $request->user()->hasAnyRole(['admin', 'super-admin'])) {
@@ -573,20 +604,11 @@ class GenomicsController extends Controller
             return ApiResponse::error('Configure the genomics worker and a retry interval above 3600 seconds.', 503);
         }
 
-        $job = new SyncClinVar((string) Str::uuid());
         try {
-            if (! Cache::add(SyncClinVar::STATE.'.pending', $job->id, SyncClinVar::TIMEOUT + 60)) {
+            if (! SyncClinVar::start()) {
                 return ApiResponse::error('A reference refresh is already queued or running.', 409);
             }
-            Cache::put(SyncClinVar::STATE, 'queued', SyncClinVar::TIMEOUT + 60);
-            Bus::dispatch($job);
-        } catch (\Throwable $e) {
-            try {
-                $job->failed($e);
-            } catch (\Throwable) {
-                // A cache outage will also prevent releasing this expiring lease.
-            }
-
+        } catch (\Throwable) {
             return ApiResponse::error('Cannot schedule a reference refresh. Check queue availability.', 503);
         }
 

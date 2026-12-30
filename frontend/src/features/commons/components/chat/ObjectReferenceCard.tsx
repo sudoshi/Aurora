@@ -1,36 +1,52 @@
-import { useNavigate } from "react-router-dom";
-import { Briefcase, User, Hash } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Briefcase, Hash, User, type LucideIcon } from "lucide-react";
+import { Drawer } from "@/components/ui/Drawer";
+import { formatDateTime, humanize } from "@/lib/dates";
 import type { ObjectReference, ReferenceType } from "../../types";
+import { useObjectDiscussions } from "../../api";
+import { plainText } from "../../utils/text";
 
-const TYPE_CONFIG: Record<ReferenceType, { icon: React.ComponentType<{ className?: string }>; label: string; color: string; accent: string }> = {
-  case: { icon: Briefcase, label: "Case", color: "text-teal-400 bg-teal-400/10", accent: "border-l-teal-500" },
-  patient: { icon: User, label: "Patient", color: "text-blue-400 bg-blue-400/10", accent: "border-l-blue-500" },
-  channel: { icon: Hash, label: "Channel", color: "text-purple-400 bg-purple-400/10", accent: "border-l-purple-500" },
-};
+const ICONS: Record<ReferenceType, LucideIcon> = { case: Briefcase, patient: User, channel: Hash };
 
-interface ObjectReferenceCardProps {
-  reference: ObjectReference;
-}
+const PATHS: Record<ReferenceType, string> = { case: "/cases", patient: "/profiles", channel: "/commons" };
 
-export function ObjectReferenceCard({ reference }: ObjectReferenceCardProps) {
-  const navigate = useNavigate();
-  const config = TYPE_CONFIG[reference.referenceable_type];
-  const Icon = config.icon;
-
-  const urlMap: Record<ReferenceType, string> = {
-    case: `/cases/${reference.referenceable_id}`,
-    patient: `/patients/${reference.referenceable_id}`,
-    channel: `/commons/${reference.referenceable_id}`,
-  };
+/** A case or patient a message points to, and the other messages about it. */
+export function ObjectReferenceCard({ reference }: { reference: ObjectReference }) {
+  const { referenceable_type: type, referenceable_id: id, display_name: name } = reference;
+  const [open, setOpen] = useState(false);
+  const discussions = useObjectDiscussions(type, id, open);
+  const Icon = ICONS[type] ?? Hash;
+  const path = `${PATHS[type] ?? "/commons"}/${id}`;
 
   return (
-    <button
-      onClick={() => navigate(urlMap[reference.referenceable_type])}
-      className={`inline-flex items-center gap-1.5 rounded-md border-l-2 border border-white/[0.06] ${config.accent} px-2.5 py-1 text-[11px] font-medium transition-all duration-150 hover:bg-white/[0.04] hover:border-white/[0.1] ${config.color}`}
-    >
-      <Icon className="h-3 w-3 shrink-0" />
-      <span className="opacity-60">{config.label}</span>
-      <span className="max-w-[200px] truncate">{reference.display_name}</span>
-    </button>
+    <>
+      <button type="button" className="filter-chip" onClick={() => setOpen(true)} aria-label={`${humanize(type)}: ${name}`}>
+        <Icon size={14} aria-hidden="true" />
+        {name}
+      </button>
+      {open && (
+        <Drawer open onClose={() => setOpen(false)} title={name} footer={<Link className="btn btn-primary" to={path}>Open {type}</Link>}>
+          <div className="section-head">
+            <h3 className="section-title">Messages about this {type}</h3>
+            {discussions.data && <span className="section-note num">{discussions.data.length}</span>}
+          </div>
+          {discussions.isLoading && <div className="skeleton skeleton-card" />}
+          {discussions.isError && <p role="alert" className="form-error">The messages could not be loaded.</p>}
+          <ul className="rows">
+            {(discussions.data ?? []).map((message) => (
+              <li key={message.id}>
+                <Link className="row" to={`/commons/${message.channel.slug}?highlight=${message.id}`} onClick={() => setOpen(false)}>
+                  <span className="row-main">
+                    <span className="row-title clamp-3">{plainText(message.body)}</span>
+                    <span className="row-meta">{message.user.name} in #{message.channel.slug}, {formatDateTime(message.created_at)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Drawer>
+      )}
+    </>
   );
 }

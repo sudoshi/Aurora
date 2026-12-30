@@ -1,54 +1,30 @@
-import { useRef, useEffect } from "react";
+import { useCallback, useRef, useState } from "react";
+import { SmilePlus } from "lucide-react";
+import { opensUpward, useDismiss } from "../../hooks/useDismiss";
+import { EMOJI } from "./emoji";
 
-const EMOJI_MAP: Record<string, { emoji: string; label: string }> = {
-  thumbsup: { emoji: "\ud83d\udc4d", label: "Like" },
-  heart: { emoji: "\u2764\ufe0f", label: "Love" },
-  laugh: { emoji: "\ud83d\ude02", label: "Haha" },
-  surprised: { emoji: "\ud83d\ude2e", label: "Wow" },
-  celebrate: { emoji: "\ud83c\udf89", label: "Celebrate" },
-  eyes: { emoji: "\ud83d\udc40", label: "Looking" },
-};
-
-// eslint-disable-next-line react-refresh/only-export-components
-export const EMOJI_KEYS = Object.keys(EMOJI_MAP);
-export const EMOJI_DISPLAY = EMOJI_MAP;
-
-interface EmojiPickerProps {
-  onSelect: (emoji: string) => void;
-  onClose: () => void;
-}
-
-export function EmojiPicker({ onSelect, onClose }: EmojiPickerProps) {
+/** An "Add reaction" button and the six reactions it offers. */
+export function EmojiPicker({ onSelect }: { onSelect: (emoji: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        onClose();
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [onClose]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(ref, open, close);
 
   return (
-    <div
-      ref={ref}
-      className="absolute bottom-full left-0 z-20 mb-1 flex gap-1 rounded-lg border border-border bg-card p-1.5 shadow-lg"
-    >
-      {EMOJI_KEYS.map((key) => (
-        <button
-          key={key}
-          onClick={() => {
-            onSelect(key);
-            onClose();
-          }}
-          title={EMOJI_MAP[key].label}
-          className="flex h-8 w-8 items-center justify-center rounded-md text-lg hover:bg-muted"
-        >
-          {EMOJI_MAP[key].emoji}
-        </button>
-      ))}
+    <div ref={ref} className="relative">
+      <button type="button" className="btn btn-ghost btn-icon btn-sm" aria-label="Add reaction" title="Add reaction" aria-expanded={open} onClick={(event) => { setUp(opensUpward(event.currentTarget)); setOpen(!open); }}>
+        <SmilePlus size={16} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className={up ? "menu is-up" : "menu"} style={{ minWidth: 0 }}>
+          <div className="emoji-row">
+            {Object.entries(EMOJI).map(([key, { emoji, label }]) => (
+              <button key={key} type="button" aria-label={label} title={label} onClick={() => { onSelect(key); close(); }}>{emoji}</button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

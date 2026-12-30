@@ -65,7 +65,7 @@ export function DataTable<T>({
                     <button
                       type="button"
                       onClick={() => onSort(col.key)}
-                      className="inline-flex items-center gap-1 bg-transparent border-0 p-0 text-inherit font-inherit uppercase tracking-inherit cursor-pointer"
+                      className="inline-flex items-center gap-1 bg-transparent border-0 p-0 text-inherit font-inherit tracking-inherit cursor-pointer"
                     >
                       {col.header}
                       {isSorted ? (

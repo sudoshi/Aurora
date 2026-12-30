@@ -11,12 +11,12 @@ afterEach(() => {
   server.resetHandlers();
 });
 
-function renderForm(clinicalCase?: ClinicalCase | null) {
+function renderForm(clinicalCase?: ClinicalCase | null, presetPatient?: { id: number; first_name: string; last_name: string; mrn: string }) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const onSubmit = vi.fn();
   const rendered = render(
     <QueryClientProvider client={qc}>
-      <CaseForm clinicalCase={clinicalCase} onSubmit={onSubmit} onClose={() => {}} />
+      <CaseForm clinicalCase={clinicalCase} presetPatient={presetPatient} onSubmit={onSubmit} onClose={() => {}} />
     </QueryClientProvider>,
   );
   return { onSubmit, ...rendered };
@@ -46,7 +46,18 @@ describe("CaseForm template-driven fields", () => {
     );
   });
 
-  it("scrolls within viewport and renders number/select fields sending strings for Cardiac Heart Team template", async () => {
+  it("links the preset patient, and leaves it out once cleared", async () => {
+    const { onSubmit } = renderForm(null, { id: 43, first_name: "Orla", last_name: "Tevrin", mrn: "CX-RD-003" });
+    expect(screen.getByRole("status")).toHaveTextContent("Orla Tevrin · MRN CX-RD-003");
+    fireEvent.change(screen.getByLabelText(/title/i), { target: { value: "Ataxia" } });
+    fireEvent.click(screen.getByRole("button", { name: /create case/i }));
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ patient_id: 43 }));
+    fireEvent.click(screen.getByRole("button", { name: /clear patient/i }));
+    fireEvent.click(screen.getByRole("button", { name: /create case/i }));
+    expect(onSubmit.mock.lastCall?.[0]).not.toHaveProperty("patient_id");
+  });
+
+  it("renders number/select fields sending strings for Cardiac Heart Team template", async () => {
     server.use(
       http.get("/api/case-templates", () =>
         HttpResponse.json({
@@ -77,8 +88,7 @@ describe("CaseForm template-driven fields", () => {
     );
 
     const { onSubmit } = renderForm();
-    const dialog = screen.getByRole("dialog", { name: /new case/i });
-    expect(dialog.className).toContain("max-h-[90vh]");
+    expect(screen.getByRole("dialog", { name: /new case/i })).toBeInTheDocument();
 
     fireEvent.change(await screen.findByLabelText(/title/i), {
       target: { value: "Synthetic TAVR Review" },

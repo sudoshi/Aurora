@@ -1,0 +1,225 @@
+{
+  "CX-RD-001": {
+    "NM_000243.3:c.2080A>G (p.Met694Val)": {
+      "assessed_at": "2026-12-28 12:40:00",
+      "criteria": {
+        "PM3": {
+          "strength": "supporting",
+          "finding": "Homozygous MEFV c.2080A>G",
+          "rationale": "One homozygous observation in a symptomatic child is counted at reduced weight. Parental segregation and independent observations are outside this worksheet."
+        },
+        "PP4": {
+          "strength": "supporting",
+          "finding": "Short fever attacks with serositis and ankle synovitis",
+          "rationale": "The attack diary and normal interval assessments favor the familial Mediterranean fever phenotype. Other recurrent fever syndromes can overlap."
+        }
+      },
+      "reason": "Retain the laboratory call for p.Met694Val after reviewing the biallelic result and recurrent inflammatory attacks with pediatrics. The limited local score excludes the published case series in ClinVar 2538.",
+      "simulation": {
+        "when": "2026-12-28 12:14:00",
+        "prior": "unknown",
+        "prior_stars": 0,
+        "status": "acknowledged",
+        "action": "Reconcile the MEFV report with the family counseling record",
+        "context": "An empty local evidence summary acquired the established p.Met694Val interpretation. The family was counseled on the confirmed homozygous result and ongoing urine screening."
+      }
+    }
+  },
+  "CX-RD-002": {
+    "NM_000169.3:c.644A>G (p.Asn215Ser)": {
+      "assessed_at": "2026-12-28 13:08:00",
+      "criteria": {
+        "PP4": {
+          "strength": "supporting",
+          "finding": "Hemizygous p.Asn215Ser with reduced leukocyte enzyme activity",
+          "rationale": "Low enzyme activity on two specimens with low myocardial T1 and inferolateral enhancement supports a predominantly cardiac Fabry phenotype."
+        }
+      },
+      "reason": "The source laboratory and published clinical observations in ClinVar 10730 support pathogenicity of p.Asn215Ser. The calculation here captures the phenotype only. Preserved urine albumin does not exclude this presentation.",
+      "simulation": {
+        "when": "2026-12-28 12:29:00",
+        "prior": "unknown",
+        "prior_stars": 0,
+        "status": "new",
+        "action": "Attach the updated GLA interpretation to the metabolic cardiology handoff",
+        "context": "The first local comparison filled a missing interpretation. Confirm that the referral includes the repeat leukocyte enzyme measurement and family history."
+      }
+    }
+  },
+  "DEMO-RD-001": {
+    "NM_000371.4:c.424G>A (p.Val142Ile)": {
+      "assessed_at": "2026-12-21 10:25:00",
+      "criteria": {
+        "PP4": {
+          "strength": "supporting",
+          "finding": "Transthyretin identified in myocardial deposits",
+          "rationale": "Proteomic typing, bilateral nerve entrapment and the paternal history support a TTR process. Typing by itself cannot establish inheritance."
+        }
+      },
+      "reason": "The constitutional result is concordant with the independently typed biopsy. The inherited amyloidosis report addresses the population and penetrance data omitted from this local worksheet. Retain its pathogenic interpretation for p.Val142Ile.",
+      "simulation": {
+        "when": "2026-12-21 09:45:00",
+        "prior": "vus",
+        "prior_stars": 1,
+        "status": "acknowledged",
+        "action": "Check that the inherited amyloid letter identifies TTR p.Val142Ile",
+        "context": "A local uncertain entry was matched to the current transcript. The original clinical report already identified the allele. The counselor reconciled the family letter with the molecular and tissue reports."
+      }
+    }
+  },
+  "DEMO-RD-002": {
+    "NM_000548.5:c.5024C>T (p.Pro1675Leu)": {
+      "assessed_at": "2026-12-22 15:05:00",
+      "criteria": {
+        "PM6": {
+          "strength": "moderate",
+          "finding": "Parental blood samples negative for TSC2 c.5024C>T",
+          "rationale": "The infant had cortical tubers and multiple cardiac rhabdomyomas. Neither parent carried the change in blood. Parentage was not independently established and low-level parental mosaicism remains possible."
+        }
+      },
+      "reason": "Retain the laboratory interpretation supported by prior reports of this exact allele in ClinVar 12393. Only the apparent de novo occurrence in this family is scored here. Keep the low residual recurrence risk in counseling."
+    }
+  },
+  "DEMO-RD-003": {
+    "NM_000186.4:c.2850G>T (p.Gln950His)": {
+      "assessed_at": "2026-12-09 13:20:00",
+      "criteria": {
+        "BS1": {
+          "strength": "supporting",
+          "finding": "Population frequency concern for a highly penetrant CFH disorder",
+          "rationale": "A submission in ClinVar 294510 describes a frequency above that expected for a monogenic cause. Reduced weight reflects uncertainty about penetrance and phenotype. The chart retains the laboratory VUS while submissions disagree."
+        }
+      },
+      "pending": true
+    }
+  },
+  "DEMO-PS-003": {
+    "NM_000551.4:c.499C>T (p.Arg167Trp)": {
+      "assessed_at": "2026-12-16 14:22:00",
+      "criteria": {
+        "PP4": {
+          "strength": "supporting",
+          "finding": "Retinal and recurrent cerebellar hemangioblastomas",
+          "rationale": "The combination of retinal and distinct cerebellar tumors is characteristic of VHL. Pulmonary shunts and nosebleeds are attributable to a separate vascular condition."
+        }
+      },
+      "reason": "The molecular report and well-described p.Arg167Trp association in ClinVar 2218 support the reported pathogenic classification beyond this phenotype-only review. Maintain independent VHL surveillance."
+    },
+    "NM_001114753.3:c.1088G>A (p.Cys363Tyr)": {
+      "assessed_at": "2026-12-18 12:12:00",
+      "criteria": {
+        "PS3": {
+          "strength": "supporting",
+          "finding": "Abnormal processing and localization of endoglin",
+          "rationale": "Functional reports indexed under ClinVar 1788269 describe defective protein processing. Use supporting weight without an independent calibration of the assay. See PMID 11440987 and 22022569."
+        },
+        "PM2": {
+          "strength": "supporting",
+          "finding": "Very rare ENG c.1088G>A",
+          "rationale": "Population evidence summarized by the clinical laboratory for this allele supports rarity. The patient allele fraction is a specimen measurement, separate from reference population frequency."
+        }
+      },
+      "reason": "The vascular genetics report aligns with published observations of this change in hereditary hemorrhagic telangiectasia and the personal history of pulmonary malformations. Retain the laboratory call independently of the VHL result.",
+      "simulation": {
+        "when": "2026-12-18 11:50:00",
+        "prior": "vus",
+        "prior_stars": 1,
+        "status": "new",
+        "action": "Review the ENG counseling letter independently of VHL",
+        "context": "An older local missense entry has been reconciled with the pathogenic endoglin report. Check whether both familial findings are listed separately on the offer of targeted testing."
+      }
+    }
+  },
+  "DEMO-UD-003": {
+    "NM_000383.4:c.769C>T (p.Arg257Ter)": {
+      "assessed_at": "2026-12-17 08:40:00",
+      "criteria": {
+        "PVS1": {
+          "strength": "very_strong",
+          "finding": "Premature stop at AIRE residue 257",
+          "rationale": "Early truncation is consistent with loss of function in recessive autoimmune polyendocrine syndrome type 1."
+        },
+        "PM3": {
+          "strength": "moderate",
+          "finding": "Other parental allele carries c.967_979del",
+          "rationale": "The family study established opposite parental origin of the two changes. The deletion has independent pathogenic evidence in ClinVar 3309."
+        },
+        "PP4": {
+          "strength": "supporting",
+          "finding": "Endocrine failure and chronic candidiasis",
+          "rationale": "The complete clinical triad, enamel changes and interferon-directed autoantibodies strongly support AIRE deficiency."
+        }
+      }
+    },
+    "NM_000383.4:c.967_979del (p.Leu323fs)": {
+      "assessed_at": "2026-12-17 09:20:00",
+      "criteria": {
+        "PVS1": {
+          "strength": "very_strong",
+          "finding": "Out-of-frame deletion beginning at Leu323",
+          "rationale": "Loss of thirteen coding bases disrupts the reading frame and truncates the remaining AIRE coding sequence. Recessive disease is associated with loss of function."
+        },
+        "PM3": {
+          "strength": "moderate",
+          "finding": "p.Arg257Ter confirmed on the opposite parental allele",
+          "rationale": "Targeted testing segregated the deletion separately from the established loss-of-function allele described in ClinVar 3307."
+        }
+      }
+    }
+  },
+  "DEMO-ON-003": {
+    "NM_007294.4:c.5266dup (p.Gln1756ProfsTer74)": {
+      "assessed_at": "2026-12-23 13:30:00",
+      "criteria": {
+        "PVS1": {
+          "strength": "very_strong",
+          "finding": "Constitutional c.5266dup with altered BRCT sequence",
+          "rationale": "The duplication changes the reading frame and disrupts the functionally important C-terminal region in a gene with established loss-of-function disease. This assessment excludes the later unphased plasma deletion."
+        }
+      },
+      "reason": "Preserve the expert panel conclusion for ClinVar 17677 alongside the separate blood report. The score here only captures truncation. Neither phase nor restored function can be inferred from the plasma call."
+    }
+  },
+  "GC-BRCA-02": {
+    "NM_007294.4:c.5266dup (p.Gln1756ProfsTer74)": {
+      "assessed_at": "2026-12-14 13:35:00",
+      "criteria": {
+        "PVS1": {
+          "strength": "very_strong",
+          "finding": "Germline BRCA1 p.Gln1756ProfsTer74",
+          "rationale": "The confirmed blood allele disrupts the reading frame within the C-terminal BRCT region. Loss of BRCA1 function is a recognized mechanism of cancer predisposition."
+        }
+      },
+      "reason": "Expert panel review in ClinVar 17677 and the constitutional report support the pathogenic call. The worksheet omits the additional external family and case evidence.",
+      "simulation": {
+        "when": "2026-12-14 12:45:00",
+        "prior": "pathogenic",
+        "prior_stars": 2,
+        "status": "dismissed",
+        "action": "Reconcile the BRCA1 expert review with the previous genetics visit",
+        "context": "The local summary acquired expert panel review without a change in category. The family already has the signed blood result. Close this duplicate referral prompt."
+      }
+    }
+  },
+  "GC-PDAC-01": {
+    "NM_000059.4:c.5946del (p.Ser1982ArgfsTer22)": {
+      "assessed_at": "2026-12-29 08:15:00",
+      "criteria": {
+        "PVS1": {
+          "strength": "very_strong",
+          "finding": "Early stop after BRCA2 c.5946del",
+          "rationale": "The single-base deletion predicts termination early in the second half of BRCA2 and loss of the downstream DNA-binding region. Loss of function is an established predisposition mechanism."
+        }
+      },
+      "reason": "The pancreatic genetics service retains the laboratory and expert panel classification for ClinVar 9325. This focused review counts truncation alone. Do not infer constitutional status from tumor allele fraction.",
+      "simulation": {
+        "when": "2026-12-29 08:00:00",
+        "prior": "pathogenic",
+        "prior_stars": 1,
+        "status": "new",
+        "action": "Add the BRCA2 expert review to the pancreatic cancer family packet",
+        "context": "The local evidence summary advanced from a single submitter to expert review without a change in pathogenicity. Check the relative testing instructions against the blood report."
+      }
+    }
+  }
+}

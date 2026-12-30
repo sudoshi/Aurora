@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useId, useState } from "react";
+import { Modal } from "@/components/ui/Modal";
+import { apiErrorMessage } from "@/lib/api-error";
 import { useImportPhenopacket } from "../hooks/useRareDisease";
 import { validatePhenopacket } from "../types/phenopacketSchema";
 
@@ -8,61 +10,55 @@ interface PhenopacketImportDialogProps {
   onClose: () => void;
 }
 
-export function PhenopacketImportDialog({ odysseyId, open, onClose }: PhenopacketImportDialogProps) {
+export function PhenopacketImportDialog({ open, ...props }: PhenopacketImportDialogProps) {
+  return open ? <ImportForm {...props} /> : null;
+}
+
+function ImportForm({ odysseyId, onClose }: Omit<PhenopacketImportDialogProps, "open">) {
+  const id = useId();
   const [raw, setRaw] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<string | null>(null);
-  const importMut = useImportPhenopacket(odysseyId);
+  const [problem, setProblem] = useState<string | null>(null);
+  const importing = useImportPhenopacket(odysseyId);
 
-  if (!open) return null;
-
-  function submit() {
-    setError(null);
-    setResult(null);
+  const submit = () => {
+    setProblem(null);
+    importing.reset();
     let parsed: unknown;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      setError("Invalid JSON");
+      setProblem("Invalid JSON. Check that the whole file was pasted.");
       return;
     }
     const check = validatePhenopacket(parsed);
     if (!check.success || !check.data) {
-      setError(check.error ?? "Invalid phenopacket");
+      setProblem(check.error ?? "This is not a valid phenopacket.");
       return;
     }
-    importMut.mutate(check.data as Record<string, unknown>, {
-      onSuccess: (r) => setResult(`Imported ${r.imported}, skipped ${r.skipped}`),
-      onError: () => setError("Import failed"),
-    });
-  }
+    importing.mutate(check.data as Record<string, unknown>);
+  };
+  const error = problem ?? (importing.isError ? apiErrorMessage(importing.error, "The phenopacket was not imported. Try again.") : null);
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="w-full max-w-lg rounded-lg border border-[var(--surface-elevated)] bg-[var(--surface-raised)] p-4">
-        <h3 className="mb-2 text-sm font-semibold text-[var(--text-primary)]">Import Phenopacket (GA4GH v2)</h3>
-        <label htmlFor="pp-json" className="mb-1 block text-xs text-[var(--text-secondary)]">Phenopacket JSON</label>
-        <textarea
-          id="pp-json"
-          rows={10}
-          value={raw}
-          onChange={(e) => setRaw(e.target.value)}
-          className="w-full rounded-md border border-[var(--surface-elevated)] bg-[var(--surface-base)] p-2 font-mono text-xs text-[var(--text-primary)]"
-        />
-        {error && <p className="mt-2 text-sm text-[var(--primary)]">{error}</p>}
-        {result && <p className="mt-2 text-sm text-[var(--teal)]">{result}</p>}
-        <div className="mt-3 flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-md px-3 py-1 text-sm text-[var(--text-secondary)]">Close</button>
-          <button
-            type="button"
-            onClick={submit}
-            disabled={importMut.isPending}
-            className="rounded-md bg-[var(--accent)] px-3 py-1 text-sm text-black disabled:opacity-50"
-          >
-            Import
-          </button>
+    <Modal open onClose={onClose} title="Import Phenopacket" size="lg" footer={
+      <>
+        <button type="button" className="btn btn-ghost" onClick={onClose}>{importing.isSuccess ? "Done" : "Cancel"}</button>
+        <button type="button" className="btn btn-primary" disabled={raw.trim() === "" || importing.isPending} onClick={submit}>{importing.isPending ? "Importing" : "Import"}</button>
+      </>
+    }>
+      <div className="stack">
+        <p className="row-meta">Adds the phenotypes of a GA4GH Phenopacket (version 2) to this odyssey. Terms already recorded are skipped.</p>
+        <div className="form-group">
+          <label className="form-label" htmlFor={`${id}-file`}>Choose a file</label>
+          <input id={`${id}-file`} type="file" accept=".json,application/json" className="form-input" onChange={(e) => { const file = e.target.files?.[0]; if (file) void file.text().then(setRaw); }} />
         </div>
+        <div className="form-group">
+          <label className="form-label" htmlFor={`${id}-json`}>Phenopacket JSON</label>
+          <textarea id={`${id}-json`} className="form-input form-textarea mono" rows={10} value={raw} onChange={(e) => setRaw(e.target.value)} />
+        </div>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        {importing.isSuccess && <p role="status">Imported {importing.data.imported}, skipped {importing.data.skipped}.</p>}
       </div>
-    </div>
+    </Modal>
   );
 }

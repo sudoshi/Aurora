@@ -43,7 +43,7 @@ describe("GenomicBriefing", () => {
       <GenomicBriefing briefingData={briefingDataEmpty} />,
     );
     expect(
-      screen.getByText(/no recorded pathogenic or likely pathogenic variants available/i),
+      screen.getByText(/no recorded pathogenic or oncogenic variants available/i),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /generate briefing/i })).toBeDisabled();
   });

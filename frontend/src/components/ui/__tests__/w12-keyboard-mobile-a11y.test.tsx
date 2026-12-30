@@ -9,6 +9,7 @@ import { createMockUser } from "@/test/factories";
 import { useAuthStore } from "@/stores/authStore";
 import ChangePasswordModal from "@/features/auth/components/ChangePasswordModal";
 import { Header } from "@/components/layout/Header";
+import { Sidebar } from "@/components/layout/Sidebar";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { TabBar, TabPanel } from "../Tabs";
 import { DataTable, type Column } from "../DataTable";
@@ -192,6 +193,7 @@ describe("W12 keyboard, mobile, and accessibility verification", () => {
 
     const { baseElement } = renderWithProviders(
       <>
+        <Sidebar />
         <Header />
         <CommandPalette />
       </>,
@@ -199,18 +201,20 @@ describe("W12 keyboard, mobile, and accessibility verification", () => {
 
     await waitFor(() => expect(unreadLoaded).toBe(true));
 
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
     const mobileToggle = screen.getByRole("button", { name: /open navigation menu/i });
+    mobileToggle.focus();
     fireEvent.click(mobileToggle);
-    expect(screen.getByRole("dialog", { name: /mobile navigation/i })).toBeInTheDocument();
+    expect(nav).toHaveAttribute("data-open", "true");
+    expect(nav).toContainElement(document.activeElement as HTMLElement);
     expect(await axe(baseElement)).toHaveNoViolations();
 
     fireEvent.keyDown(document, { key: "Escape" });
-    await waitFor(() =>
-      expect(screen.queryByRole("dialog", { name: /mobile navigation/i })).not.toBeInTheDocument(),
-    );
+    await waitFor(() => expect(nav).toHaveAttribute("data-open", "false"));
+    expect(mobileToggle).toHaveFocus();
 
     // Open CommandPalette via search trigger and verify accessible dialog
-    fireEvent.click(screen.getByRole("button", { name: /open search and command palette/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^search/i }));
     expect(screen.getByRole("dialog", { name: /command palette/i })).toBeInTheDocument();
     expect(screen.getByRole("listbox")).toBeInTheDocument();
     expect(await axe(baseElement)).toHaveNoViolations();
