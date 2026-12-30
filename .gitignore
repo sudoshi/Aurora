@@ -8,6 +8,8 @@
 
 # Environment
 .env
+runtime.env
+.runtime.env
 .demousers
 .demousers.*
 /backend/.env
